@@ -1,0 +1,140 @@
+{
+  "cargo_executed": false,
+  "clock_unchanged": true,
+  "diagnostic_interpretation": "The original concurrency test passed once in each unchanged profile. This does not establish a cause or remove the original full-suite failure.",
+  "earlier_setup_failure": {
+    "bytes": 2645,
+    "no_test_executed": true,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r1/result.json",
+    "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+  },
+  "execution_host": "desktop",
+  "formal_artifacts_unchanged": true,
+  "invocations_per_profile": 1,
+  "is_complete_qualification": false,
+  "lock_deadline_milliseconds": 500,
+  "native_unchanged": true,
+  "original_failed_command": {
+    "argv": [
+      "/home/qian-qi/chain-hia-913b-lookup-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+    "directory": "079-selfhost-trnm-worker-agent-full-suite",
+    "exit_code": 101,
+    "launch_error": null,
+    "name": "selfhost-trnm-worker-agent-full-suite",
+    "seconds": 107.24046853696927,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 118393,
+      "sha256": "36582be7bf0d05ef0b73804f0462f7bb23672c3844f35b1f2f804ce393bd954a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    },
+    "tool_before": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    }
+  },
+  "original_failure_retained": true,
+  "original_full_qualification": {
+    "bytes": 548756,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/result.json",
+    "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+  },
+  "original_test_and_source_modified": false,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "runs": [
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-lookup-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+        "--exact",
+        "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+        "--test-threads=1",
+        "--format=pretty",
+        "--show-output"
+      ],
+      "artifact": {
+        "bytes": 6252832,
+        "sha256": "32ec8496bc84ba810ee4c8493b4b163a1db731f2b46fab7abac5a7ad88dcdd87"
+      },
+      "artifact_unchanged": true,
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+      "exit_code": 0,
+      "filtered_test_diagnostic_only": true,
+      "launch_error": null,
+      "mode": "default",
+      "seconds": 0.11515104211866856,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 334,
+        "sha256": "97bc6b095228cd02463006c9d2a12c2a8048708ac6abfe3879e7c6fcb5b926bb"
+      },
+      "timed_out": false,
+      "timeout_seconds": 20
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-hia-913b-lookup-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+        "--exact",
+        "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+        "--test-threads=1",
+        "--format=pretty",
+        "--show-output"
+      ],
+      "artifact": {
+        "bytes": 8792752,
+        "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+      },
+      "artifact_unchanged": true,
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+      "exit_code": 0,
+      "filtered_test_diagnostic_only": true,
+      "launch_error": null,
+      "mode": "selfhost",
+      "seconds": 0.11479481169953942,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 334,
+        "sha256": "f9228f0aa64be80378e486fa7c7fefadfa5e5a43ff92e9e1223d281a8aaf25b0"
+      },
+      "timed_out": false,
+      "timeout_seconds": 20
+    }
+  ],
+  "runtime_failure_relabelled_as_pass": false,
+  "runtime_policy": {
+    "LANG": "C.UTF-8",
+    "LANGUAGE": "C",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/tmp",
+    "all_TRNM_variables_removed": true,
+    "dynamic_loader_overrides_removed": true,
+    "fresh_temporary_directory_on_same_filesystem": true
+  },
+  "schema": "trnm.twelfth-original-journal-binary-diagnostic.v1",
+  "source_unchanged": true,
+  "status": "PASS",
+  "test_name": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen"
+}

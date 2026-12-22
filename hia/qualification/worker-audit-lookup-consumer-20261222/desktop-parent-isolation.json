@@ -1,0 +1,467 @@
+{
+  "schema": "trnm.alternate-linux-eleventh-qualified-parent.v1",
+  "status": "PASS",
+  "scope": "exact eleventh parent in a new isolated worktree; no twelfth sources installed or tested",
+  "host": "desktop",
+  "repository": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+  "preserved_existing_worktree": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+  "existing_head_and_status_preserved": true,
+  "old_base": "ba097ddc9a1eb1efeb36c28e352ea5a11b04c4a0",
+  "base": "efdd1f4f063f7b0d782c521e73231d2fc72120a4",
+  "bundle": {
+    "bytes": 874308,
+    "sha256": "78642038e718be6e2e3278bebad8671b43b7a5d287fa10798dceb45145e6d66f"
+  },
+  "source_count": 670,
+  "captured_source_count": 672,
+  "source_index_binding": {
+    "bytes": 134049,
+    "sha256": "43fae879ca3c4e7e2a76291e4a64d04937a03911262a7a5a08233ad892bdbe69"
+  },
+  "sources": {
+    "bytes": 117595,
+    "sha256": "38843c7cf1f685b249fde33b8663df27d28dddec038840c1a32323c9ade48fb1"
+  },
+  "original_hooks_used": true,
+  "forced_git_update": false,
+  "commands": [
+    {
+      "name": "existing-head-before",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.004663034807890654,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e37fad6968cf16772d891f41348ae304c87f3cfe8a4d4a06a0cb8196fd489dc7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-status-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.30709277698770165,
+      "stdout": {
+        "bytes": 1630,
+        "sha256": "e7828948b9b702c68f66a672460e97c089d588d832a493d20af45444f23816b0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-worktree-config",
+      "argv": [
+        "git",
+        "config",
+        "--bool",
+        "extensions.worktreeConfig"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.0024720756337046623,
+      "stdout": {
+        "bytes": 5,
+        "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-project-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.1281619230285287,
+      "stdout": {
+        "bytes": 193,
+        "sha256": "9d1edc818487f31269762a56fdf2cd5118133c3eab49290902181f88624498bd"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "copy-parent-git-bundle",
+      "argv": [
+        "scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "qq@10.77.0.2:/home/qq/chain-hia-913b-audit-index-validation-efdd1f4f.bundle",
+        "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1/parent.bundle"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1",
+      "exit_code": 0,
+      "seconds": 0.3964226748794317,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "copy-eleventh-source-map",
+      "argv": [
+        "scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "qq@10.77.0.2:/home/qq/chain-hia-913b-index-validation-qualified-source-r1/source-index-binding.json",
+        "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1/eleventh-source-index-binding.json"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1",
+      "exit_code": 0,
+      "seconds": 0.40736947720870376,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "verify-parent-bundle",
+      "argv": [
+        "git",
+        "bundle",
+        "verify",
+        "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1/parent.bundle"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.027503071818500757,
+      "stdout": {
+        "bytes": 207,
+        "sha256": "f458259b9630404983d9c434e968b36793cc904377d37fb2d5df3c202ecf9b30"
+      },
+      "stderr": {
+        "bytes": 80,
+        "sha256": "05996375b4a26efb915c0be3a73f6c098d090ec9126f65656f44e78253a24183"
+      }
+    },
+    {
+      "name": "parent-bundle-heads",
+      "argv": [
+        "git",
+        "bundle",
+        "list-heads",
+        "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1/parent.bundle"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.00331879872828722,
+      "stdout": {
+        "bytes": 46,
+        "sha256": "9ad7b04293666eccb7a69b5e4023ff3cab84a2bec22161b8dc4e71a804e9e182"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "fetch-exact-parent",
+      "argv": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1/parent.bundle",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.4746333258226514,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 123,
+        "sha256": "e49de62aa9ace156d92e8f3dd3fa0034d55dbd439bc97c08cb7d83bf8e0f3b5c"
+      }
+    },
+    {
+      "name": "exact-parent-commit",
+      "argv": [
+        "git",
+        "rev-parse",
+        "FETCH_HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.0039056199602782726,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "3ddb64711a0a585c5919e96615867a80a19fc3a92eb36ca3e726128eca27aa17"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "exact-parent-ancestry",
+      "argv": [
+        "git",
+        "rev-parse",
+        "efdd1f4f063f7b0d782c521e73231d2fc72120a4^"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.003976023755967617,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e37fad6968cf16772d891f41348ae304c87f3cfe8a4d4a06a0cb8196fd489dc7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "add-isolated-worktree",
+      "argv": [
+        "git",
+        "-c",
+        "core.hooksPath=.githooks",
+        "worktree",
+        "add",
+        "--no-checkout",
+        "-b",
+        "feature/chain-hia-audit-lookup-desktop-20261222-913b",
+        "/home/qian-qi/chain-hia-913b-lookup-20261222",
+        "efdd1f4f063f7b0d782c521e73231d2fc72120a4"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.016517015639692545,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 86,
+        "sha256": "15b41f57fafc9ce23f4c4cd2206cf2d7262ce19bd16dcc3261a3a1323063a72d"
+      }
+    },
+    {
+      "name": "initialize-isolated-sparse-checkout",
+      "argv": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 0.0053687142208218575,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "materialize-complete-eleventh-source",
+      "argv": [
+        "git",
+        "-c",
+        "http.version=HTTP/1.1",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 0.0073551819659769535,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdin": {
+        "bytes": 190596,
+        "sha256": "cf48bff2b1452ac27a672af2cf230679e5016901872f0d907aeeb6716267b9ff"
+      }
+    },
+    {
+      "name": "materialize-new-worktree-index",
+      "argv": [
+        "git",
+        "read-tree",
+        "-m",
+        "-u",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 6.2369880909100175,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "new-original-project-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 0.10474872775375843,
+      "stdout": {
+        "bytes": 183,
+        "sha256": "eb2689b33dc4cae4576b9d6f9b83b3c2732b47846679c594398a9757293b2d0e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "exact-eleventh-source-composition",
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json\nfrom hia.platform.worker_decisions.qualify import native,sources,save\nnative.pinned_toolchain()\np=Path('/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1')\nbinding=json.loads((p/'eleventh-source-index-binding.json').read_bytes())\nobserved=sources()\nassert len(observed)==670 and all(binding['sources'].get(n)==v for n,v in observed.items())\nsave(p/'source-after.json',observed)\n"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 24.97674316074699,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "new-head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 0.004413608927279711,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "3ddb64711a0a585c5919e96615867a80a19fc3a92eb36ca3e726128eca27aa17"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "new-status-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222",
+      "exit_code": 0,
+      "seconds": 0.4968338548205793,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-head-after",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.003884830977767706,
+      "stdout": {
+        "bytes": 41,
+        "sha256": "e37fad6968cf16772d891f41348ae304c87f3cfe8a4d4a06a0cb8196fd489dc7"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "existing-status-after",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "exit_code": 0,
+      "seconds": 0.0689174490980804,
+      "stdout": {
+        "bytes": 1630,
+        "sha256": "e7828948b9b702c68f66a672460e97c089d588d832a493d20af45444f23816b0"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

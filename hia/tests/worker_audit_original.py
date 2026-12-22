@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The index validation inverse first recovers the exact final tenth parent.
+The lookup inverse first recovers the exact final eleventh parent.
+The index validation inverse then recovers the exact final tenth parent.
 The query inverse first recovers the exact final ninth parent.
 The provenance inverse then recovers the exact final eighth parent.
 The JSONL inverse then recovers the exact final seventh parent.
@@ -288,6 +289,49 @@ INDEX_VALIDATION_HISTORICAL_FILES = ((QUERY_ACTIVE_BYTES, QUERY_ACTIVE_SHA256),
                                    *QUERY_HISTORICAL_FILES)
 
 
+
+LOOKUP_ACTIVE_BYTES = 142392
+LOOKUP_ACTIVE_SHA256 = "ed7fedd0a942e743d8a2a37d2bc6b9caa4324c68f7d641fcc8d630763c64ddb9"
+LOOKUP_PARENT_BYTES = 132606
+LOOKUP_PARENT_SHA256 = "3367fd51f7bd2e1ee9e401e38ec09bd06d3e0e76976b70b7435ece143d03b4c6"
+LOOKUP_ORIGINAL_DECLARATION = b"pub(crate) fn normalize_provenance_fingerprint_lookup("
+LOOKUP_REGION_START = b"#[cfg(not(worker_decisions_hia))]\n" + LOOKUP_ORIGINAL_DECLARATION
+LOOKUP_SELECTED_DECLARATION = b"#[cfg(worker_decisions_hia)]\n" + LOOKUP_ORIGINAL_DECLARATION
+LOOKUP_REGION_END = b"pub(crate) fn query_audit_export_by_provenance_fingerprint<'a>("
+LOOKUP_RETAINED_DECLARATION = b"fn normalize_provenance_fingerprint_lookup_original("
+LOOKUP_REGION_BYTES = 1979
+LOOKUP_REGION_SHA256 = "0ef510332f9757ea05218fe37753f7c48263004431d1a07cf74d8c21c206a7e8"
+LOOKUP_ORIGINAL_REGION_BYTES = 1473
+LOOKUP_ORIGINAL_REGION_SHA256 = "3690bd087f3241048fb2e76bea5ddedc88af0d7a603f80a8d201232da2752543"
+LOOKUP_RETAINED_BYTES = 1470
+LOOKUP_RETAINED_SHA256 = "09859159a9d65516dc2e1a8cfbaacf923b23baefec42dd00acf1b18a28d11a14"
+LOOKUP_ORIGINAL_BYTES = 1472
+LOOKUP_ORIGINAL_SHA256 = "e6a0e61a6f38c7c12fd8ad48a4cd475c45d1cea2f0601be8d1cefe236334f049"
+LOOKUP_TESTS_START = b"\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_lookup_tests {\n"
+LOOKUP_TESTS_BYTES = 9287
+LOOKUP_TESTS_SHA256 = "13ee47d43592c42a36d5b5fa7fca25aa1de4643c9e6d7ea6e0d6db4b28bb00e9"
+LOOKUP_LIB_ADDITION = b"#[cfg(worker_decisions_hia)]\npub mod audit_lookup;\n\n"
+LOOKUP_LIB_ACTIVE_BYTES = 5452
+LOOKUP_LIB_ACTIVE_SHA256 = "d4fb4d6014a57115aa6535f65a8158b97a91de2a685fe3015c395d7e5f2955b2"
+LOOKUP_LIB_PARENT_BYTES = 5400
+LOOKUP_LIB_PARENT_SHA256 = "2d91d6082775732ca5a11f40ad41b941c766117d12994c6d97d0fb4c6307642c"
+LOOKUP_BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs"
+LOOKUP_BOUNDARY_BYTES = 5688
+LOOKUP_BOUNDARY_SHA256 = "7a82fcfe730b119fd81ab9b47c165dfcac85aaf3c12e373e30d17b9659637af5"
+LOOKUP_NATIVE = "hia/src/worker_agent/audit_lookup.hepta"
+LOOKUP_NATIVE_BYTES = 7740
+LOOKUP_NATIVE_SHA256 = "1e03702d0b2e03f1014acb7c6c1851fa8e53f8e44348f7114986489988a3c5db"
+LOOKUP_HISTORICAL_FILES = ((INDEX_VALIDATION_ACTIVE_BYTES, INDEX_VALIDATION_ACTIVE_SHA256),
+                         *INDEX_VALIDATION_HISTORICAL_FILES)
+LOOKUP_SELECTED_IMPORTS = b"use crate::{load_ingress_records, MessageIngressRecord};\n#[cfg(any(not(worker_decisions_hia), test))]\nuse crate::{\n    normalized_agent_protocol, normalized_compliance_profile, normalized_optional_field,\n    normalized_provenance_label, normalized_provider_request_id, reputation_gap_bps_from_best,\n    reputation_signal_from_delta, reputation_surface, trim_boundary_audit_fillers,\n};\n\n"
+LOOKUP_ORIGINAL_IMPORTS = b"use crate::{\n    load_ingress_records, normalized_optional_field, normalized_provenance_label,\n    trim_boundary_audit_fillers, MessageIngressRecord,\n};\n#[cfg(any(not(worker_decisions_hia), test))]\nuse crate::{\n    normalized_agent_protocol, normalized_compliance_profile, normalized_provider_request_id,\n    reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface,\n};\n\n"
+LOOKUP_IMPORTS_BYTES = 386
+LOOKUP_IMPORTS_SHA256 = "62460ecac84b7e3969a87f58dbf10f39fb77ac8901362afb9d8d3b70bd0e8c0b"
+LOOKUP_ORIGINAL_IMPORTS_BYTES = 393
+LOOKUP_ORIGINAL_IMPORTS_SHA256 = "66b3d809d1915e92d938ae94cf2ad92a959c91ae50ca5a6deabec10283abfda0"
+LOOKUP_GENERIC_QUERY_BYTES = 539
+LOOKUP_GENERIC_QUERY_SHA256 = "09ab304007cc0b85afc6609758eec43fa7a5c7c5323a2f274634f91948592f46"
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -437,6 +481,96 @@ def jsonl_tests_region(raw):
     require(exact(raw[start:], JSONL_TESTS_BYTES, JSONL_TESTS_SHA256),
             "Selected audit JSONL tests bytes differ")
     return start, len(raw)
+
+
+
+def lookup_imports_region(raw):
+    require(raw.count(LOOKUP_SELECTED_IMPORTS) == 1
+            and raw.count(LOOKUP_ORIGINAL_IMPORTS) == 0,
+            "Selected audit lookup imports differ")
+    start = raw.index(LOOKUP_SELECTED_IMPORTS)
+    end = start + len(LOOKUP_SELECTED_IMPORTS)
+    require(exact(raw[start:end], LOOKUP_IMPORTS_BYTES, LOOKUP_IMPORTS_SHA256),
+            "Selected audit lookup imports bytes differ")
+    return start, end
+
+
+def lookup_selected_region(raw):
+    require(raw.count(LOOKUP_REGION_START)
+            == raw.count(LOOKUP_SELECTED_DECLARATION)
+            == raw.count(LOOKUP_REGION_END)
+            == raw.count(LOOKUP_RETAINED_DECLARATION) == 1
+            and raw.count(LOOKUP_ORIGINAL_DECLARATION) == 2,
+            "Selected audit lookup region boundary differs")
+    start, end = raw.index(LOOKUP_REGION_START), raw.index(LOOKUP_REGION_END)
+    require(start < end and exact(raw[start:end], LOOKUP_REGION_BYTES, LOOKUP_REGION_SHA256),
+            "Selected audit lookup region bytes differ")
+    return start, end
+
+
+def lookup_tests_region(raw):
+    require(raw.count(LOOKUP_TESTS_START) == 1,
+            "Selected audit lookup tests boundary differs")
+    start = raw.index(LOOKUP_TESTS_START)
+    require(exact(raw[start:], LOOKUP_TESTS_BYTES, LOOKUP_TESTS_SHA256),
+            "Selected audit lookup tests bytes differ")
+    return start, len(raw)
+
+
+def recover_lookup_parent(raw):
+    # Every current file must first prove active twelve. Exact older complete
+    # byte strings remain pure inverse inputs only, never current-file binds.
+    imports_start, imports_end = lookup_imports_region(raw)
+    start, end = lookup_selected_region(raw)
+    tests_start, tests_end = lookup_tests_region(raw)
+    handler_start, handler_end = query_handler_region(raw)
+    generic = converter_block(raw, LOOKUP_REGION_END)
+    require(exact(generic, LOOKUP_GENERIC_QUERY_BYTES, LOOKUP_GENERIC_QUERY_SHA256),
+            "Original audit lookup generic query helper changed")
+    require(imports_start < imports_end <= start < end <= handler_start < handler_end
+            <= tests_start < tests_end,
+            "Selected audit lookup region order differs")
+    region = raw[start:end]
+    require(region.count(CFG + LOOKUP_RETAINED_DECLARATION) == 1,
+            "Retained original audit lookup cfg changed")
+    retained = converter_block(region, LOOKUP_RETAINED_DECLARATION)
+    require(exact(retained, LOOKUP_RETAINED_BYTES, LOOKUP_RETAINED_SHA256),
+            "Retained original audit lookup function changed")
+    original = retained.replace(LOOKUP_RETAINED_DECLARATION, LOOKUP_ORIGINAL_DECLARATION, 1)
+    require(exact(original, LOOKUP_ORIGINAL_BYTES, LOOKUP_ORIGINAL_SHA256),
+            "Original audit lookup identity differs")
+    original_region = original + b"\n"
+    require(exact(original_region, LOOKUP_ORIGINAL_REGION_BYTES, LOOKUP_ORIGINAL_REGION_SHA256),
+            "Original audit lookup region identity differs")
+    parent = (raw[:imports_start] + LOOKUP_ORIGINAL_IMPORTS + raw[imports_end:start]
+              + original_region + raw[end:tests_start])
+    require(exact(parent, LOOKUP_PARENT_BYTES, LOOKUP_PARENT_SHA256),
+            "Retained eleventh-selected audit parent changed")
+    require(exact(raw, LOOKUP_ACTIVE_BYTES, LOOKUP_ACTIVE_SHA256),
+            "Selected audit lookup module changed")
+    return parent
+
+
+def recover_lookup_lib_parent(raw):
+    require(exact(raw, LOOKUP_LIB_ACTIVE_BYTES, LOOKUP_LIB_ACTIVE_SHA256),
+            "Selected audit lookup lib identity differs")
+    require(raw.count(LOOKUP_LIB_ADDITION) == 1,
+            "Selected audit lookup module declaration differs")
+    parent = raw.replace(LOOKUP_LIB_ADDITION, b"", 1)
+    require(exact(parent, LOOKUP_LIB_PARENT_BYTES, LOOKUP_LIB_PARENT_SHA256),
+            "Retained eleventh lib changed")
+    return parent
+
+
+def read_lookup_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit lookup " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit lookup " + label + " source identity differs")
+    return raw
 
 
 def index_validation_selected_region(raw):
@@ -837,6 +971,9 @@ def recover_markdown_parent(raw):
 
 def recover_original_audit(raw):
     if not any(exact(raw, length, identity)
+               for length, identity in LOOKUP_HISTORICAL_FILES):
+        raw = recover_lookup_parent(raw)
+    if not any(exact(raw, length, identity)
                for length, identity in INDEX_VALIDATION_HISTORICAL_FILES):
         raw = recover_index_validation_parent(raw)
     if not any(exact(raw, length, identity) for length, identity in QUERY_HISTORICAL_FILES):
@@ -887,28 +1024,34 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active eleven. Earlier
+    # A file presented by a current extractor must be active twelve. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_index_validation_parent(path.read_bytes()))
+    return recover_original_audit(recover_lookup_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    index_validation_parent = recover_index_validation_parent(active)
+    lookup_parent = recover_lookup_parent(active)
+    index_validation_parent = recover_index_validation_parent(lookup_parent)
     query_parent = recover_query_parent(index_validation_parent)
     provenance_parent = recover_provenance_parent(query_parent)
     jsonl_parent = recover_jsonl_parent(provenance_parent)
     lib_path = Path(root) / JSONL_LIB
     require(lib_path.is_file() and lib_path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
-            "Selected audit index validation lib source is missing or aliased")
+            "Selected audit lookup lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    query_active_lib = recover_index_validation_lib_parent(active_lib)
+    index_validation_active_lib = recover_lookup_lib_parent(active_lib)
+    query_active_lib = recover_index_validation_lib_parent(index_validation_active_lib)
     provenance_active_lib = recover_query_lib_parent(query_active_lib)
     jsonl_active_lib = recover_provenance_lib_parent(provenance_active_lib)
     recover_jsonl_lib_parent(jsonl_active_lib)
+    read_lookup_source(root, LOOKUP_BOUNDARY, LOOKUP_BOUNDARY_BYTES,
+                       LOOKUP_BOUNDARY_SHA256, "boundary")
+    read_lookup_source(root, LOOKUP_NATIVE, LOOKUP_NATIVE_BYTES,
+                       LOOKUP_NATIVE_SHA256, "native")
     read_index_validation_source(root, INDEX_VALIDATION_BOUNDARY, INDEX_VALIDATION_BOUNDARY_BYTES,
                                  INDEX_VALIDATION_BOUNDARY_SHA256, "boundary")
     read_index_validation_source(root, INDEX_VALIDATION_NATIVE, INDEX_VALIDATION_NATIVE_BYTES,
@@ -925,7 +1068,8 @@ def original_audit_binding(root=ROOT):
     # JSONL helper/seam/tests belong to the exact verified eighth parent.
     # Provenance imports/converter/tests and lib bind the verified ninth parent.
     # Query helper/handler/tests bind the verified tenth parent.
-    # Index validation region/tests and its lib declaration bind active eleven.
+    # Index validation region/tests and lib bind the exact verified eleventh parent.
+    # Lookup imports/region/tests and its lib declaration bind active twelve.
     # Index handler/helper/tests
     # are verified in the exact recovered seventh parent. Selection and display
     # test extents are verified in the exact recovered sixth parent.
@@ -1077,9 +1221,9 @@ def original_audit_binding(root=ROOT):
         "index_validation_original_validator_sha256": INDEX_VALIDATION_ORIGINAL_SHA256,
         "index_validation_selected_tests_bytes": INDEX_VALIDATION_TESTS_BYTES,
         "index_validation_selected_tests_sha256": INDEX_VALIDATION_TESTS_SHA256,
-        "index_validation_selected_source": "active_file",
-        "index_validation_lib_file_bytes": len(active_lib),
-        "index_validation_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "index_validation_selected_source": "verified_lookup_parent",
+        "index_validation_lib_file_bytes": len(index_validation_active_lib),
+        "index_validation_lib_file_sha256": sha256(index_validation_active_lib).hexdigest(),
         "index_validation_parent_lib_bytes": len(query_active_lib),
         "index_validation_parent_lib_sha256": sha256(query_active_lib).hexdigest(),
         "index_validation_module_declaration_bytes": len(INDEX_VALIDATION_LIB_ADDITION),
@@ -1090,5 +1234,35 @@ def original_audit_binding(root=ROOT):
         "index_validation_native_file": INDEX_VALIDATION_NATIVE,
         "index_validation_native_bytes": INDEX_VALIDATION_NATIVE_BYTES,
         "index_validation_native_sha256": INDEX_VALIDATION_NATIVE_SHA256,
+        "lookup_projection_applied": True,
+        "lookup_parent_file_bytes": len(lookup_parent),
+        "lookup_parent_file_sha256": sha256(lookup_parent).hexdigest(),
+        "lookup_selected_imports_bytes": LOOKUP_IMPORTS_BYTES,
+        "lookup_selected_imports_sha256": LOOKUP_IMPORTS_SHA256,
+        "lookup_original_imports_bytes": LOOKUP_ORIGINAL_IMPORTS_BYTES,
+        "lookup_original_imports_sha256": LOOKUP_ORIGINAL_IMPORTS_SHA256,
+        "lookup_selected_region_bytes": LOOKUP_REGION_BYTES,
+        "lookup_selected_region_sha256": LOOKUP_REGION_SHA256,
+        "lookup_original_region_bytes": LOOKUP_ORIGINAL_REGION_BYTES,
+        "lookup_original_region_sha256": LOOKUP_ORIGINAL_REGION_SHA256,
+        "lookup_original_function_bytes": LOOKUP_ORIGINAL_BYTES,
+        "lookup_original_function_sha256": LOOKUP_ORIGINAL_SHA256,
+        "lookup_generic_query_bytes": LOOKUP_GENERIC_QUERY_BYTES,
+        "lookup_generic_query_sha256": LOOKUP_GENERIC_QUERY_SHA256,
+        "lookup_selected_tests_bytes": LOOKUP_TESTS_BYTES,
+        "lookup_selected_tests_sha256": LOOKUP_TESTS_SHA256,
+        "lookup_selected_source": "active_file",
+        "lookup_lib_file_bytes": len(active_lib),
+        "lookup_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "lookup_parent_lib_bytes": len(index_validation_active_lib),
+        "lookup_parent_lib_sha256": sha256(index_validation_active_lib).hexdigest(),
+        "lookup_module_declaration_bytes": len(LOOKUP_LIB_ADDITION),
+        "lookup_module_declaration_sha256": sha256(LOOKUP_LIB_ADDITION).hexdigest(),
+        "lookup_boundary_file": LOOKUP_BOUNDARY,
+        "lookup_boundary_bytes": LOOKUP_BOUNDARY_BYTES,
+        "lookup_boundary_sha256": LOOKUP_BOUNDARY_SHA256,
+        "lookup_native_file": LOOKUP_NATIVE,
+        "lookup_native_bytes": LOOKUP_NATIVE_BYTES,
+        "lookup_native_sha256": LOOKUP_NATIVE_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

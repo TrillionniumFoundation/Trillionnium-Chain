@@ -45747,6 +45747,45 @@
           "wa_word"
         ]
       }
+    ],
+    "src/worker_agent/audit_lookup.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/oracle/values.hepta",
+        "functions": [
+          "or_character",
+          "or_char_size",
+          "or_space",
+          "or_trim_start",
+          "or_trim_end"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_display_labels.hepta",
+        "functions": [
+          "wp_printable"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_provenance.hepta",
+        "functions": [
+          "ap_boundary",
+          "ap_trim_start",
+          "ap_trim_end",
+          "ap_lower"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

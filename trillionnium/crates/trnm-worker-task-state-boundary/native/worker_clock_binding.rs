@@ -1,5 +1,5 @@
 // Generated from the pinned full clock owner; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "4fd8dada11d76e5d0b28e8bd97cf26a153cb7609b6174415703e4f2ea9a6c240";
+pub const MANIFEST_SHA256: &str = "351b5c54044e1236522e7601f10002fa52ca9e5ca7fe986b1d45cd1f5849ae26";
 pub const MANIFEST_BYTES: usize = 17658;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
@@ -11,7 +11,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("PROJECT_BOUNDARY.json", 2002, "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"),
     ("PROJECT_ID", 19, "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"),
     ("config/portability-inventory-v1.json", 31818, "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"),
-    ("hia/components.json", 1098738, "c5dd341b7b6670dcee8a744276bc6a8bb2e1de4f154065494e22946e6f8ccc29"),
+    ("hia/components.json", 1099611, "7b2597cba5a315ac402c55ba75860d98435748f3d32edad86e55df5ee40971e9"),
     ("hia/platform/build.py", 11808, "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"),
     ("hia/platform/elf_object_storage.py", 6237, "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"),
     ("hia/platform/qualification_preflight.py", 1904, "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"),
@@ -101,5 +101,5 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8150, "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs", 5369, "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5400, "2d91d6082775732ca5a11f40ad41b941c766117d12994c6d97d0fb4c6307642c"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5452, "d4fb4d6014a57115aa6535f65a8158b97a91de2a685fe3015c395d7e5f2955b2"),
 ];

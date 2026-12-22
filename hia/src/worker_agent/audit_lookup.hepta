@@ -1,0 +1,164 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_lookup_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  native_size:usize = buffer.len(input)
+  size:u64 = int.cast(native_size) {"mode":"wrap"}
+  header:u64 = const() {"value":4}
+  enough:bool = compare.ge(size,header)
+  branch enough frame(input,output,size,header) invalid()
+block frame(fi:readbuf,fo:mutbuf,fs:u64,fh:u64)
+  magic_at:u64 = const() {"value":0}
+  magic:u64 = call(fi,magic_at,fh) {"function":"wa_read"}
+  expected:u64 = const() {"value":827082327}
+  good_magic:bool = compare.eq(magic,expected)
+  branch good_magic utf8(fi,fo,fs,fh) invalid()
+block utf8(ui:readbuf,uo:mutbuf,us:u64,uh:u64)
+  payload:u64 = int.sub.wrap(us,uh)
+  utf8_code:u64 = call(ui,uh,payload) {"function":"value_utf8"}
+  utf8_ok:u64 = const() {"value":1}
+  valid_utf8:bool = compare.eq(utf8_code,utf8_ok)
+  first_round:u64 = const() {"value":0}
+  branch valid_utf8 trim_space(ui,uo,uh,us,first_round) invalid()
+block trim_space(si:readbuf,so:mutbuf,ss:u64,se:u64,sround:u64)
+  space_span:u64 = int.sub.wrap(se,ss)
+  space_start:u64 = call(si,ss,space_span) {"function":"or_trim_start"}
+  space_left:u64 = int.sub.wrap(se,space_start)
+  space_end:u64 = call(si,space_start,space_left) {"function":"or_trim_end"}
+  space_nonempty:bool = compare.lt(space_start,space_end)
+  branch space_nonempty trim_boundary(si,so,space_start,space_end,sround) none(so)
+block trim_boundary(bi:readbuf,bo:mutbuf,bs:u64,be:u64,bround:u64)
+  boundary_span:u64 = int.sub.wrap(be,bs)
+  boundary_start:u64 = call(bi,bs,boundary_span) {"function":"ap_trim_start"}
+  boundary_left:u64 = int.sub.wrap(be,boundary_start)
+  boundary_end:u64 = call(bi,boundary_start,boundary_left) {"function":"ap_trim_end"}
+  boundary_nonempty:bool = compare.lt(boundary_start,boundary_end)
+  branch boundary_nonempty peel_range(bi,bo,boundary_start,boundary_end,bround) none(bo)
+block peel_range(pi:readbuf,po:mutbuf,ps:u64,pe:u64,pround:u64)
+  limit:u64 = const() {"value":16}
+  remaining_round:bool = compare.lt(pround,limit)
+  branch remaining_round peel_width(pi,po,ps,pe,pround) final_size(pi,po,ps,pe)
+block peel_width(wi:readbuf,wo:mutbuf,ws:u64,we:u64,wround:u64)
+  width:u64 = call(wi,ws,we) {"function":"al_peel_width"}
+  no_width:u64 = const() {"value":0}
+  peeled:bool = compare.gt(width,no_width)
+  branch peeled peeled_range(wi,wo,ws,we,wround,width) final_size(wi,wo,ws,we)
+block peeled_range(ri:readbuf,ro:mutbuf,rs:u64,re:u64,rround:u64,rwidth:u64)
+  inner_start:u64 = int.add.wrap(rs,rwidth)
+  inner_end:u64 = int.sub.wrap(re,rwidth)
+  round_step:u64 = const() {"value":1}
+  next_round:u64 = int.add.wrap(rround,round_step)
+  jump trim_space(ri,ro,inner_start,inner_end,next_round)
+block final_size(ci:readbuf,co:mutbuf,cs:u64,ce:u64)
+  final_span:u64 = int.sub.wrap(ce,cs)
+  max_label:u64 = const() {"value":128}
+  within_limit:bool = compare.le(final_span,max_label)
+  branch within_limit printable(ci,co,cs,ce,final_span) none(co)
+block printable(vi:readbuf,vo:mutbuf,vs:u64,ve:u64,vn:u64)
+  printable_ascii:bool = call(vi,vs,ve) {"function":"wp_printable"}
+  branch printable_ascii check_capacity(vi,vo,vs,ve,vn) none(vo)
+block check_capacity(ki:readbuf,ko:mutbuf,ks:u64,ke:u64,kn:u64)
+  extra_tag:u64 = const() {"value":1}
+  needed:u64 = int.add.wrap(kn,extra_tag)
+  native_capacity:usize = buffer.len(ko)
+  available:u64 = int.cast(native_capacity) {"mode":"wrap"}
+  fits:bool = compare.ge(available,needed)
+  branch fits write_tag(ki,ko,ks,ke,needed) capacity()
+block write_tag(ti:readbuf,to:mutbuf,ts:u64,te:u64,tn:u64)
+  tag_at:usize = const() {"value":0}
+  tag:u8 = const() {"value":1}
+  _ = buffer.store(to,tag_at,tag)
+  first_output:u64 = const() {"value":1}
+  jump write_span(ti,to,ts,te,first_output,tn)
+block write_span(di:readbuf,do:mutbuf,ds:u64,de:u64,da:u64,dn:u64)
+  input_at:usize = int.cast(ds) {"mode":"wrap"}
+  input_byte:u8 = buffer.load(di,input_at)
+  lowered:u8 = call(input_byte) {"function":"ap_lower"}
+  output_at:usize = int.cast(da) {"mode":"wrap"}
+  _ = buffer.store(do,output_at,lowered)
+  advance:u64 = const() {"value":1}
+  next_input:u64 = int.add.wrap(ds,advance)
+  next_output:u64 = int.add.wrap(da,advance)
+  more:bool = compare.lt(next_input,de)
+  branch more write_span(di,do,next_input,de,next_output,dn) written(dn)
+block written(n:u64)
+  result:u32 = int.cast(n) {"mode":"wrap"}
+  ret(result)
+block none(no:mutbuf)
+  none_capacity:usize = buffer.len(no)
+  minimum:usize = const() {"value":1}
+  none_fits:bool = compare.ge(none_capacity,minimum)
+  branch none_fits write_none(no) capacity()
+block write_none(nwo:mutbuf)
+  none_at:usize = const() {"value":0}
+  null_byte:u8 = const() {"value":0}
+  _ = buffer.store(nwo,none_at,null_byte)
+  null_size:u32 = const() {"value":1}
+  ret(null_size)
+block invalid()
+  invalid_result:u32 = const() {"value":4294967295}
+  ret(invalid_result)
+block capacity()
+  capacity_result:u32 = const() {"value":4294967294}
+  ret(capacity_result)
+end
+fn al_quote(byte:u8) -> (bool) effects() entry(entry)
+block entry(byte:u8)
+  single:u8 = const() {"value":39}
+  double:u8 = const() {"value":34}
+  backtick:u8 = const() {"value":96}
+  is_single:bool = compare.eq(byte,single)
+  is_double:bool = compare.eq(byte,double)
+  is_backtick:bool = compare.eq(byte,backtick)
+  either:bool = bool.or(is_single,is_double)
+  quoted:bool = bool.or(either,is_backtick)
+  ret(quoted)
+end
+fn al_peel_width(input:readbuf,start:u64,end_at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:u64,end_at:u64)
+  length:u64 = int.sub.wrap(end_at,start)
+  pair:u64 = const() {"value":2}
+  has_pair:bool = compare.ge(length,pair)
+  branch has_pair ordinary(input,start,end_at,length) unmatched()
+block ordinary(oi:readbuf,os:u64,oe:u64,on:u64)
+  one:u64 = const() {"value":1}
+  last_at:u64 = int.sub.wrap(oe,one)
+  first_index:usize = int.cast(os) {"mode":"wrap"}
+  last_index:usize = int.cast(last_at) {"mode":"wrap"}
+  first:u8 = buffer.load(oi,first_index)
+  last:u8 = buffer.load(oi,last_index)
+  same:bool = compare.eq(first,last)
+  recognized:bool = call(first) {"function":"al_quote"}
+  ordinary_pair:bool = bool.and(same,recognized)
+  branch ordinary_pair ordinary_match() escaped_size(oi,os,oe,on,first,last)
+block ordinary_match()
+  ordinary_width:u64 = const() {"value":1}
+  ret(ordinary_width)
+block escaped_size(ei:readbuf,es:u64,ee:u64,en:u64,efirst:u8,elast:u8)
+  escaped_min:u64 = const() {"value":4}
+  has_escaped_pair:bool = compare.ge(en,escaped_min)
+  branch has_escaped_pair escaped(ei,es,ee,efirst,elast) unmatched()
+block escaped(qi:readbuf,qs:u64,qe:u64,qfirst:u8,qlast:u8)
+  escaped_one:u64 = const() {"value":1}
+  escaped_two:u64 = const() {"value":2}
+  second_at:u64 = int.add.wrap(qs,escaped_one)
+  penultimate_at:u64 = int.sub.wrap(qe,escaped_two)
+  second_index:usize = int.cast(second_at) {"mode":"wrap"}
+  penultimate_index:usize = int.cast(penultimate_at) {"mode":"wrap"}
+  second:u8 = buffer.load(qi,second_index)
+  penultimate:u8 = buffer.load(qi,penultimate_index)
+  backslash:u8 = const() {"value":92}
+  starts_escape:bool = compare.eq(qfirst,backslash)
+  ends_escape:bool = compare.eq(penultimate,backslash)
+  paired_escapes:bool = bool.and(starts_escape,ends_escape)
+  same_quotes:bool = compare.eq(second,qlast)
+  recognized_quote:bool = call(second) {"function":"al_quote"}
+  quoted_pair:bool = bool.and(same_quotes,recognized_quote)
+  escaped_pair:bool = bool.and(paired_escapes,quoted_pair)
+  branch escaped_pair escaped_match() unmatched()
+block escaped_match()
+  escaped_width:u64 = const() {"value":2}
+  ret(escaped_width)
+block unmatched()
+  no_width:u64 = const() {"value":0}
+  ret(no_width)
+end

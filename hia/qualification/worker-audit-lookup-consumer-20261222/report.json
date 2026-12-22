@@ -1,0 +1,278 @@
+{
+  "actual_cli_refusal_invocations": 130,
+  "actual_cli_success_invocations": 306,
+  "actual_rust_tests": 879,
+  "captured_source_count": 682,
+  "clock_objects_and_archive_unchanged": true,
+  "clock_observations": 104,
+  "entry_role_refusals": 65,
+  "evidence_mirror_host": "ai395",
+  "exact_build_profiles": 10,
+  "execution_host": "desktop",
+  "formal_source_count": 680,
+  "formatting_passed": true,
+  "integration_parent": "efdd1f4f063f7b0d782c521e73231d2fc72120a4",
+  "lock_deadline_milliseconds": 500,
+  "mirror_operation_executed_tests": false,
+  "native_and_cli_oracle_tests": 59,
+  "native_decision_objects": 28,
+  "open_global_gates": 9,
+  "ordinary_objects": 27,
+  "original_desktop_paths_preserved": true,
+  "original_report_sources": {
+    "cli-formal-binding.json": {
+      "identity": {
+        "bytes": 15809,
+        "sha256": "2e94b3efe7562d00531c63aa12ac2a4d78df8195c5bd6fd1ccbb40f8de24761b"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-cli-r1/formal-binding.json"
+    },
+    "cli.json": {
+      "identity": {
+        "bytes": 2706801,
+        "sha256": "32f6ce3743759017829e83602bb2f33c1d9cfa4d7723f337b4d99388fd1a4a34"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-cli-r1/result.json"
+    },
+    "desktop-installation.json": {
+      "identity": {
+        "bytes": 138210,
+        "sha256": "5edf9d055d911a8b718ab08c665aaf7578a972fa2f580e65d385bf60e9eba25b"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-desktop-installation-r1/result.json"
+    },
+    "desktop-mirror-receipt.json": {
+      "identity": {
+        "bytes": 2787,
+        "sha256": "4e8ee5595c5fbddf69e7dbeacd516c51da8a3b7cec847b11bb02baf99c78be9c"
+      },
+      "path": "/home/qq/chain-hia-913b-twelfth-evidence-transfer-r1/mirror-receipt.json"
+    },
+    "desktop-parent-isolation.json": {
+      "identity": {
+        "bytes": 14065,
+        "sha256": "f069aa650fe83e8a609037648018f3bc177999f2a376db095bc8f67f9f58f006"
+      },
+      "path": "/home/qq/chain-hia-913b-desktop-eleventh-parent-r1/result.json"
+    },
+    "journal-cargo-selection.json": {
+      "identity": {
+        "bytes": 6907,
+        "sha256": "8911dbb0e665cc80a51da6635d9fcbeb14097850af18be18ef96a0ef499ef608"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-journal-review-c-r1/cargo-selection-observations.json"
+    },
+    "journal-diagnostic-r2.json": {
+      "identity": {
+        "bytes": 5071,
+        "sha256": "c39ad691bbd9edba0d68e92ddbc203298751348e797959778e80bc06b816f2cc"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-journal-diagnostic-r2/result.json"
+    },
+    "journal-diagnostic-setup-failed-r1.json": {
+      "identity": {
+        "bytes": 2645,
+        "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-journal-diagnostic-r1/result.json"
+    },
+    "journal-recovery.json": {
+      "identity": {
+        "bytes": 12778,
+        "sha256": "0716eac8e1529fbf973241c82800fd7d4639bdc97c2d2888e7830744469bfe4e"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-qualification-recovery-r1/result.json"
+    },
+    "journal-source-observations.json": {
+      "identity": {
+        "bytes": 19295,
+        "sha256": "1656be0fb7f88ee14c555a940f700c5026a2bd12a10ea4a9891a1715c9c9ca57"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-journal-review-c-r1/observations.json"
+    },
+    "journal-source-review.json": {
+      "identity": {
+        "bytes": 1902,
+        "sha256": "2716e6e2b3054960ef079b7beb1b40c03045c6586db0d046c21bb8d99d95cf27"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-journal-review-c-r1/review-conclusions.json"
+    },
+    "migration.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "c6e7858c1ceb4e5194006790d9c7fea5f05eb9c40b373c1d989f7451126e5b94"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-validation-r1/migration.json"
+    },
+    "native-installation.json": {
+      "identity": {
+        "bytes": 145064,
+        "sha256": "61b86dc98f87777b49c73332020f7d94bda6cecfe856f8f326a12f930a5dec9a"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-installation-r1/installation-and-staging.json"
+    },
+    "prevalidation.json": {
+      "identity": {
+        "bytes": 297249,
+        "sha256": "56f93fb8f63dbde391b25fac1e64449c6e00a8c69c52815a359a976f9462f3ff"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-validation-r1/result.json"
+    },
+    "profiles-formal-binding.json": {
+      "identity": {
+        "bytes": 604,
+        "sha256": "a343dbe86b4ebe16a149e559c5dfb66d24daf5dc364d7a413203446fd8535495"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-profiles-r1/formal-binding.json"
+    },
+    "profiles.json": {
+      "identity": {
+        "bytes": 474978,
+        "sha256": "78b8feac295f554069ca0445e99eba0edef4364098264c9476c6cb6a17df11bc"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-profiles-r1/result.json"
+    },
+    "qualification-failed-r1.json": {
+      "identity": {
+        "bytes": 548756,
+        "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-qualification-r1/result.json"
+    },
+    "qualification-recovery-binding.json": {
+      "identity": {
+        "bytes": 3822,
+        "sha256": "bdc8db187808e993b6ba0bff5766c07fd794ddbcdcfc14dacb2fb9cd24d4412a"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-qualified-source-r1/qualification-recovery-binding.json"
+    },
+    "qualification.json": {
+      "identity": {
+        "bytes": 555784,
+        "sha256": "1a195c0547600a15a0e5370954d0dcef90dd66bdcf181985fea65f4011ccb20a"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-qualification-r2/result.json"
+    },
+    "source-index-binding.json": {
+      "identity": {
+        "bytes": 135833,
+        "sha256": "f3067eb7f4403ed9d2bd743eb8e11b452f3718a32bea5ceb0d4d5570d1e758ca"
+      },
+      "path": "/home/qq/chain-hia-913b-lookup-qualified-source-r1/source-index-binding.json"
+    }
+  },
+  "original_reports": {
+    "cli-formal-binding.json": {
+      "bytes": 15809,
+      "sha256": "2e94b3efe7562d00531c63aa12ac2a4d78df8195c5bd6fd1ccbb40f8de24761b"
+    },
+    "cli.json": {
+      "bytes": 2706801,
+      "sha256": "32f6ce3743759017829e83602bb2f33c1d9cfa4d7723f337b4d99388fd1a4a34"
+    },
+    "desktop-installation.json": {
+      "bytes": 138210,
+      "sha256": "5edf9d055d911a8b718ab08c665aaf7578a972fa2f580e65d385bf60e9eba25b"
+    },
+    "desktop-mirror-receipt.json": {
+      "bytes": 2787,
+      "sha256": "4e8ee5595c5fbddf69e7dbeacd516c51da8a3b7cec847b11bb02baf99c78be9c"
+    },
+    "desktop-parent-isolation.json": {
+      "bytes": 14065,
+      "sha256": "f069aa650fe83e8a609037648018f3bc177999f2a376db095bc8f67f9f58f006"
+    },
+    "journal-cargo-selection.json": {
+      "bytes": 6907,
+      "sha256": "8911dbb0e665cc80a51da6635d9fcbeb14097850af18be18ef96a0ef499ef608"
+    },
+    "journal-diagnostic-r2.json": {
+      "bytes": 5071,
+      "sha256": "c39ad691bbd9edba0d68e92ddbc203298751348e797959778e80bc06b816f2cc"
+    },
+    "journal-diagnostic-setup-failed-r1.json": {
+      "bytes": 2645,
+      "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+    },
+    "journal-recovery.json": {
+      "bytes": 12778,
+      "sha256": "0716eac8e1529fbf973241c82800fd7d4639bdc97c2d2888e7830744469bfe4e"
+    },
+    "journal-source-observations.json": {
+      "bytes": 19295,
+      "sha256": "1656be0fb7f88ee14c555a940f700c5026a2bd12a10ea4a9891a1715c9c9ca57"
+    },
+    "journal-source-review.json": {
+      "bytes": 1902,
+      "sha256": "2716e6e2b3054960ef079b7beb1b40c03045c6586db0d046c21bb8d99d95cf27"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "c6e7858c1ceb4e5194006790d9c7fea5f05eb9c40b373c1d989f7451126e5b94"
+    },
+    "native-installation.json": {
+      "bytes": 145064,
+      "sha256": "61b86dc98f87777b49c73332020f7d94bda6cecfe856f8f326a12f930a5dec9a"
+    },
+    "prevalidation.json": {
+      "bytes": 297249,
+      "sha256": "56f93fb8f63dbde391b25fac1e64449c6e00a8c69c52815a359a976f9462f3ff"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 604,
+      "sha256": "a343dbe86b4ebe16a149e559c5dfb66d24daf5dc364d7a413203446fd8535495"
+    },
+    "profiles.json": {
+      "bytes": 474978,
+      "sha256": "78b8feac295f554069ca0445e99eba0edef4364098264c9476c6cb6a17df11bc"
+    },
+    "qualification-failed-r1.json": {
+      "bytes": 548756,
+      "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+    },
+    "qualification-recovery-binding.json": {
+      "bytes": 3822,
+      "sha256": "bdc8db187808e993b6ba0bff5766c07fd794ddbcdcfc14dacb2fb9cd24d4412a"
+    },
+    "qualification.json": {
+      "bytes": 555784,
+      "sha256": "1a195c0547600a15a0e5370954d0dcef90dd66bdcf181985fea65f4011ccb20a"
+    },
+    "source-index-binding.json": {
+      "bytes": 135833,
+      "sha256": "f3067eb7f4403ed9d2bd743eb8e11b452f3718a32bea5ceb0d4d5570d1e758ca"
+    }
+  },
+  "original_timeout_claimed_fixed": false,
+  "original_timeout_root_cause_established": false,
+  "package_retirement_accepted": false,
+  "prevalidation_counts": {
+    "native-lookup-and-cli-oracles": 59,
+    "source-guards": 126
+  },
+  "prior_27_objects_unchanged": true,
+  "production_activation": false,
+  "qualification_tests_reexecuted": false,
+  "raw_archive_committed": false,
+  "raw_archive_readback_claimed": false,
+  "raw_archive_status": "PENDING_SEPARATE_EVIDENCE_COMMIT",
+  "raw_runtime_streams_committed": false,
+  "retained_audit_cli": 16,
+  "retained_failures": {
+    "qualification-failed-r1.json": {
+      "identity": {
+        "bytes": 548756,
+        "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+      },
+      "status": "FAIL"
+    }
+  },
+  "retired_packages": 0,
+  "schema": "trnm.worker-audit-lookup-publication.v2",
+  "source_guards": 126,
+  "status": "QUALIFIED_SOURCE_AND_FIXED_REPORTS",
+  "strict_clippy_both_profiles_passed": true,
+  "unit_objects": 28,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

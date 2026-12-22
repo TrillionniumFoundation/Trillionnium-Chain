@@ -1,0 +1,27 @@
+{
+  "schema": "trnm.worker-journal-timeout-static-review-conclusions.v1",
+  "status": "READONLY_REVIEW_COMPLETE_CAUSE_UNDETERMINED",
+  "tests_executed": 0,
+  "source_index_refs_modified": false,
+  "original_review_job": "1a29f753932-d253-cb28",
+  "cargo_review_job": "1a29f7a09cf-d253-cbaf",
+  "observations": {
+    "path": "observations.json",
+    "bytes": 19295,
+    "sha256": "1656be0fb7f88ee14c555a940f700c5026a2bd12a10ea4a9891a1715c9c9ca57"
+  },
+  "cargo_selection": {
+    "path": "cargo-selection-observations.json",
+    "bytes": 6907,
+    "sha256": "8911dbb0e665cc80a51da6635d9fcbeb14097850af18be18ef96a0ef499ef608"
+  },
+  "findings": [
+    "worker_journal.rs and tests_journal_security.rs are byte-identical to eleventh Git commit and to both formal source snapshots.",
+    "Boundary advance region is byte-identical; actual eleventh and twelfth Cargo build-script events do not select worker_task_state_hia. Both task-ID paths retain Rust checked_add and serde serialization.",
+    "Both complete unit suites use --test-threads=1. Eight concurrent callers are created inside the original case.",
+    "Stable dedicated snapshot lock serializes read/increment/file sync/rename/inode checks/parent-directory open. Guard drops before directory sync; no narrow-path leak, reentrant lock or rollback was found.",
+    "500 ms bounds each waiter's retry loop, not lock hold duration. One-millisecond polling has no FIFO guarantee. Accumulated critical sections and scheduling can exhaust the budget; no filesystem timing measurements were taken.",
+    "try_lock precedes the deadline check. A successful late acquisition is accepted; a refused waiter exits before state read or native computation.",
+    "Frozen default and selected ELF diagnostic passes establish non-reproduction only. Original q1 remains FAIL; cause is undetermined. No production code, test, deadline or quota was changed."
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "all_source_native_clock_inputs_equal": true,
+  "all_ten_formal_executable_bytes_equal": true,
+  "artifacts": {
+    "default/flush_bounded_runtime": {
+      "bytes": 1318552,
+      "sha256": "9d76a1ac02ed5ed655b854c3c8f5e2188979f2723257476137d6d89faa3755f2"
+    },
+    "default/private_submit_stdio": {
+      "bytes": 1636440,
+      "sha256": "184f18888ba44ce42e7f7dfe9b41c4b3e8568ef96bdfe13a4d50b6be96a96b93"
+    },
+    "default/trnm-worker-agent": {
+      "bytes": 6252832,
+      "sha256": "32ec8496bc84ba810ee4c8493b4b163a1db731f2b46fab7abac5a7ad88dcdd87"
+    },
+    "default/worker-dev": {
+      "bytes": 5330160,
+      "sha256": "4296a517b7e86841e3e244b1433d05b836a4e065cfff0e0c195fd71096436548"
+    },
+    "default/worker-test-profile": {
+      "bytes": 5284104,
+      "sha256": "22531bafeb21363510b223032394b297466f6e655025c4dee172d2fbb995a936"
+    },
+    "selfhost/flush_bounded_runtime": {
+      "bytes": 1318552,
+      "sha256": "fa1304525f8e0ffa1ef0e96bce350514baa7c1960e4a9ba426c382365b6fba69"
+    },
+    "selfhost/private_submit_stdio": {
+      "bytes": 1636328,
+      "sha256": "018eec984d1093c502d235aa75f41e2c3afc20b14ce5ab577c42aef3cb7f96a9"
+    },
+    "selfhost/trnm-worker-agent": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    },
+    "selfhost/worker-dev": {
+      "bytes": 6703568,
+      "sha256": "cdf91a0eb71a9e1d4f8000276f952bc6ffb5bb78e0947150234ed2ebc6275eff"
+    },
+    "selfhost/worker-test-profile": {
+      "bytes": 6657088,
+      "sha256": "0acea843f439eb59731e805dbe8926ebbfffae677e39df94c356dfedf97620a2"
+    }
+  },
+  "diagnostic_setup_failure": {
+    "bytes": 2645,
+    "no_tests_executed": true,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r1/result.json",
+    "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+  },
+  "execution_host": "desktop",
+  "final_complete_qualification": {
+    "bytes": 555784,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/result.json",
+    "sha256": "1a195c0547600a15a0e5370954d0dcef90dd66bdcf181985fea65f4011ccb20a"
+  },
+  "final_complete_qualification_status": "PASS",
+  "final_elf_controls": 65,
+  "final_strict_clippy_and_workspace_fmt": "PASS",
+  "first_complete_qualification": {
+    "bytes": 548756,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/result.json",
+    "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+  },
+  "first_complete_qualification_status": "FAIL",
+  "first_failed_command": {
+    "argv": [
+      "/home/qian-qi/chain-hia-913b-lookup-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+    "directory": "079-selfhost-trnm-worker-agent-full-suite",
+    "exit_code": 101,
+    "launch_error": null,
+    "name": "selfhost-trnm-worker-agent-full-suite",
+    "seconds": 107.24046853696927,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 118393,
+      "sha256": "36582be7bf0d05ef0b73804f0462f7bb23672c3844f35b1f2f804ce393bd954a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    },
+    "tool_before": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    }
+  },
+  "first_failed_test": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+  "first_failure_retained": true,
+  "first_failure_stream": {
+    "bytes": 118393,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/commands/079-selfhost-trnm-worker-agent-full-suite/stdout.raw",
+    "sha256": "36582be7bf0d05ef0b73804f0462f7bb23672c3844f35b1f2f804ce393bd954a"
+  },
+  "full_suite_command_roster_unchanged": true,
+  "full_suite_tests_filtered": false,
+  "full_suite_timeout_seconds": 240,
+  "initial_failure_observation": "Original eight-thread task identity test reached the unchanged 500 millisecond journal lock deadline in the selected complete suite.",
+  "initial_failure_root_cause_established": false,
+  "original_lock_and_test_inputs": {
+    "trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs": {
+      "bytes": 8041,
+      "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "bytes": 17316,
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    }
+  },
+  "original_lock_and_test_modified": false,
+  "original_lock_deadline_milliseconds": 500,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "rosters": {
+    "default": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 407
+    },
+    "selfhost": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 452
+    }
+  },
+  "runtime_failure_relabelled_as_pass": false,
+  "rust_test_executions_in_final_qualification": 879,
+  "same_binary_diagnostic": {
+    "bytes": 5071,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/result.json",
+    "runs": [
+      {
+        "argv": [
+          "/home/qian-qi/chain-hia-913b-lookup-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+          "--exact",
+          "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+          "--test-threads=1",
+          "--format=pretty",
+          "--show-output"
+        ],
+        "artifact": {
+          "bytes": 6252832,
+          "sha256": "32ec8496bc84ba810ee4c8493b4b163a1db731f2b46fab7abac5a7ad88dcdd87"
+        },
+        "artifact_unchanged": true,
+        "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+        "exit_code": 0,
+        "filtered_test_diagnostic_only": true,
+        "launch_error": null,
+        "mode": "default",
+        "seconds": 0.11515104211866856,
+        "status": "PASS",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 334,
+          "sha256": "97bc6b095228cd02463006c9d2a12c2a8048708ac6abfe3879e7c6fcb5b926bb"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      },
+      {
+        "argv": [
+          "/home/qian-qi/chain-hia-913b-lookup-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+          "--exact",
+          "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+          "--test-threads=1",
+          "--format=pretty",
+          "--show-output"
+        ],
+        "artifact": {
+          "bytes": 8792752,
+          "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+        },
+        "artifact_unchanged": true,
+        "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+        "exit_code": 0,
+        "filtered_test_diagnostic_only": true,
+        "launch_error": null,
+        "mode": "selfhost",
+        "seconds": 0.11479481169953942,
+        "status": "PASS",
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 334,
+          "sha256": "f9228f0aa64be80378e486fa7c7fefadfa5e5a43ff92e9e1223d281a8aaf25b0"
+        },
+        "timed_out": false,
+        "timeout_seconds": 20
+      }
+    ],
+    "sha256": "c39ad691bbd9edba0d68e92ddbc203298751348e797959778e80bc06b816f2cc"
+  },
+  "same_binary_diagnostic_interpretation": "One isolated execution in each profile passed. This does not identify the initial cause or establish a scheduling or filesystem latency bound.",
+  "schema": "trnm.twelfth-original-journal-qualification-recovery.v1",
+  "snapshots": {
+    "clock": {
+      "all_six_snapshots_equal": true,
+      "count": 7,
+      "snapshots": [
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/clock-before.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        },
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/clock-after.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        },
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/clock-before.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        },
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/clock-after.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        },
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/clock-before.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        },
+        {
+          "bytes": 941,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/clock-after.json",
+          "sha256": "3f75afe5aab85990f679a9c1a873776216a1a850b31167c2fc16b1eeba1d5277"
+        }
+      ]
+    },
+    "native": {
+      "all_six_snapshots_equal": true,
+      "count": 32,
+      "snapshots": [
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/native-before.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        },
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/native-after.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        },
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/native-before.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        },
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/native-after.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        },
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/native-before.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        },
+        {
+          "bytes": 4388,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/native-after.json",
+          "sha256": "6db55133fa55d63c5a41c1ceff1ab94db165510ed0cbbe18d885dedb0967dbb0"
+        }
+      ]
+    },
+    "source": {
+      "all_six_snapshots_equal": true,
+      "count": 680,
+      "snapshots": [
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/source-before.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        },
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/source-after.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        },
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/source-before.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        },
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/source-after.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        },
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/source-before.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        },
+        {
+          "bytes": 119197,
+          "path": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2/source-after.json",
+          "sha256": "864bcba2cfe369c6b48f5428232677858b61c687cf8e0f1c9b05910f815dac62"
+        }
+      ]
+    }
+  },
+  "status": "PASS",
+  "tests_executed_by_this_binding": 0,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

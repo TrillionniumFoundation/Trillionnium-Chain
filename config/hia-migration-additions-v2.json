@@ -2379,6 +2379,45 @@
         "hia/tests/worker_audit_tenth_parent_original.py",
         "hia/tests/worker_audit_verified_tenth_parent.py"
       ]
+    },
+    {
+      "id": "worker-agent/audit-lookup",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete original opaque audit-label lookup normalization over every valid UTF-8 &str, including empty values, controls, embedded NUL, arbitrary Unicode and unbounded raw length. WFL1 forwards every original byte to HIA, which owns the original Rust whitespace and exact boundary-filler handling, up to sixteen matching ordinary or backslash-quote wrapper peels, final nonempty printable-ASCII admission at 128 bytes, and ASCII lowercase folding. Rust performs only checked usize framing, guarded allocation, ABI invocation and strict returned tag, extent, canonical bytes, immutable input/scratch and atomic output validation; there is no host normalization predicate, raw-length shortcut or fallback. The original query handler and generic query helper each retain their separate normalization invocation. Inputs with more than sixteen wrappers may therefore use different keys for hit_indexes and records, including a nonempty first hit list with an empty second normalization. Generic indexes, duplicate and unordered hits, more than 100000 records, original reads, Serde parsing, generic index validation and final output boundaries remain unchanged. Opaque punctuation labels are accepted exactly as before; no hexadecimal validation or cryptographic construction is introduced, and existing fingerprint construction and libraries remain untouched. The entire original Rust normalizer body and all prior tests are retained under explicit default-or-test gates. Standalone native ABI and original Rust oracle execution are separate from complete Worker and real CLI qualification. Whole-node integration, original package retirement, production activation, cross-target activation and service-budget gates remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_lookup.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_lookup.md",
+        "hia/tests/test_worker_audit_lookup.py",
+        "hia/tests/rust_worker_audit_lookup_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_lookup_cli.py",
+        "hia/tests/test_worker_audit_lookup_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/test_worker_audit_jsonl_original.py",
+        "hia/tests/test_worker_audit_provenance_original.py",
+        "hia/tests/test_worker_audit_query_original.py",
+        "hia/tests/test_worker_audit_index_validation_original.py",
+        "hia/tests/test_worker_audit_lookup_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/worker_audit_eighth_parent_original.py",
+        "hia/tests/worker_audit_verified_eighth_parent.py",
+        "hia/tests/worker_audit_ninth_parent_original.py",
+        "hia/tests/worker_audit_verified_ninth_parent.py",
+        "hia/tests/worker_audit_tenth_parent_original.py",
+        "hia/tests/worker_audit_verified_tenth_parent.py",
+        "hia/tests/worker_audit_eleventh_parent_original.py",
+        "hia/tests/worker_audit_verified_eleventh_parent.py"
+      ]
     }
   ],
   "production_activation": false,

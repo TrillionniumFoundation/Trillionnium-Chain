@@ -497,5 +497,12 @@ class AuditIndexValidationRecovery(unittest.TestCase):
         self.assertIs(reference.original_audit_binding()["index_validation_projection_applied"], True)
 
 
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact 9 index_validation guards through the verified eleventh parent."""
+    from hia.tests.worker_audit_verified_eleventh_parent import verified_eleventh_suite
+    return verified_eleventh_suite(loader, Path(__file__), kind="index_validation")
+
 if __name__ == "__main__":
     unittest.main()

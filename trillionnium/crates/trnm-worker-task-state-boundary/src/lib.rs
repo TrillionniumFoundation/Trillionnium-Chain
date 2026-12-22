@@ -30,6 +30,9 @@ pub mod audit_query;
 pub mod audit_index_validation;
 
 #[cfg(worker_decisions_hia)]
+pub mod audit_lookup;
+
+#[cfg(worker_decisions_hia)]
 pub mod audit_reputation;
 
 #[cfg(worker_decisions_hia)]

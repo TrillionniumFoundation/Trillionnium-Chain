@@ -547,3 +547,21 @@ preserve actual desktop execution, two original failed runs, cache and
 sparse-file formatting recovery, and final source/CLI/profile bindings.
 Complete raw evidence is published separately. Whole Worker/chain completion,
 production activation and retirement remain unaccepted; nine gates stay OPEN.
+
+
+## Audit lookup through HIA - 2026-12-22
+
+The selected ordinary Worker preserves the original audit lookup
+contract through HIA. Desktop v13 qualification passed 879 Rust executions,
+both strict Clippy profiles and workspace formatting, 65 ELF refusals,
+16 retained audit CLI calls and 104 clock observations. Additional actual CLI
+passed 306 successes and 130 exact refusals; ten build profiles include eight
+configuration refusals. All 682 reviewed source inputs bind exact Git blobs.
+
+The [fixed reports](../../qualification/worker-audit-lookup-consumer-20261222/README.md)
+preserve actual desktop execution, isolated parent evidence, the original
+lock-timeout failure and diagnostic setup failure, and final source/CLI/profile
+bindings. The second full qualification used unchanged inputs and ten unchanged
+executable images; the initial timeout cause remains undetermined.
+Complete raw evidence is published separately. Whole Worker/chain completion,
+production activation and retirement remain unaccepted; nine gates stay OPEN.

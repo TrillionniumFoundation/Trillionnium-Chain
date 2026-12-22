@@ -17,14 +17,12 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use crate::{
-    load_ingress_records, normalized_optional_field, normalized_provenance_label,
-    trim_boundary_audit_fillers, MessageIngressRecord,
-};
+use crate::{load_ingress_records, MessageIngressRecord};
 #[cfg(any(not(worker_decisions_hia), test))]
 use crate::{
-    normalized_agent_protocol, normalized_compliance_profile, normalized_provider_request_id,
-    reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface,
+    normalized_agent_protocol, normalized_compliance_profile, normalized_optional_field,
+    normalized_provenance_label, normalized_provider_request_id, reputation_gap_bps_from_best,
+    reputation_signal_from_delta, reputation_surface, trim_boundary_audit_fillers,
 };
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -171,7 +169,19 @@ pub(crate) fn query_audit_export_by_task_id<'a>(
         .collect()
 }
 
+#[cfg(not(worker_decisions_hia))]
 pub(crate) fn normalize_provenance_fingerprint_lookup(value: &str) -> Option<String> {
+    normalize_provenance_fingerprint_lookup_original(value)
+}
+
+#[cfg(worker_decisions_hia)]
+pub(crate) fn normalize_provenance_fingerprint_lookup(value: &str) -> Option<String> {
+    trnm_worker_task_state_boundary::audit_lookup::normalize(value)
+        .expect("native audit lookup projection must preserve its complete typed contract")
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn normalize_provenance_fingerprint_lookup_original(value: &str) -> Option<String> {
     let mut normalized =
         trim_boundary_audit_fillers(normalized_optional_field(Some(value))?.as_str()).to_string();
 
@@ -3367,5 +3377,237 @@ mod native_audit_index_validation_tests {
         );
         assert_eq!(std::fs::read(&artifact).unwrap(), original_artifact);
         assert_eq!(std::fs::read(&index_path).unwrap(), original_index);
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_lookup_tests {
+    use super::*;
+
+    fn paired(value: &str) -> Option<String> {
+        let expected = normalize_provenance_fingerprint_lookup_original(value);
+        let observed = normalize_provenance_fingerprint_lookup(value);
+        assert_eq!(observed, expected, "source bytes: {}", value.len());
+        observed
+    }
+
+    fn record(request_id: &str, task_id: u64) -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: request_id.to_owned(),
+            task_id,
+            status: "opaque-status".to_owned(),
+            provider_request_id: None,
+            provenance_schema_version: None,
+            provenance_fingerprint: None,
+            provider: None,
+            model: None,
+            adapter: None,
+            agent_protocol: None,
+            compliance_profile: None,
+            reputation_label: None,
+            reputation_delta: None,
+            reputation_tier: None,
+            reputation_weight_bps: None,
+            reputation_score_bps: None,
+            reputation_rank_ordinal: None,
+            reputation_gap_bps_from_best: None,
+        }
+    }
+
+    fn empty_index(total_records: usize) -> AuditExportIndex {
+        AuditExportIndex {
+            version: 1,
+            total_records,
+            by_task_id: BTreeMap::new(),
+            by_status: BTreeMap::new(),
+            by_status_phase: BTreeMap::new(),
+            by_provider: BTreeMap::new(),
+            by_model: BTreeMap::new(),
+            by_agent_protocol: BTreeMap::new(),
+            by_compliance_profile: BTreeMap::new(),
+            by_provenance_fingerprint: BTreeMap::new(),
+        }
+    }
+
+    #[test]
+    fn selected_audit_lookup_preserves_complete_original_scalar_domain() {
+        for value in [
+            "",
+            " \t\r\n",
+            "ABC",
+            "***",
+            "A  B",
+            "'ABC\"",
+            "\\",
+            "\\'",
+            "\u{212a}",
+            "A\u{e9}B",
+            "A\0B",
+            "\u{60} A \u{60}",
+        ] {
+            paired(value);
+        }
+        for byte in 0..=127u8 {
+            paired(&format!("A{}B", char::from(byte)));
+        }
+        let whitespace = (9..=13)
+            .chain([32, 133, 160, 5760])
+            .chain(8192..=8202)
+            .chain([8232, 8233, 8239, 8287, 12288]);
+        let fillers = [
+            0xfeff, 0x200b, 0x200c, 0x200d, 0x200e, 0x200f, 0x061c, 0x2060, 0x2061, 0x2062, 0x2063,
+            0x2064, 0x2066, 0x2067, 0x2068, 0x2069, 0x00ad, 0x034f, 0x180e, 0xfe0e, 0xfe0f,
+        ];
+        for code in whitespace.chain(fillers).chain((0..=31).chain(127..=159)) {
+            let value = char::from_u32(code).unwrap();
+            assert_eq!(
+                paired(&format!("{value}ABC{value}")).as_deref(),
+                Some("abc")
+            );
+            paired(&format!("A{value}B"));
+            assert_eq!(
+                paired(&format!("'{value}ABC{value}'")).as_deref(),
+                Some("abc")
+            );
+        }
+        for quote in ['\'', '"', '\u{60}'] {
+            for escaped in [false, true] {
+                let token = if escaped {
+                    format!("\\{quote}")
+                } else {
+                    quote.to_string()
+                };
+                for depth in [0, 1, 15, 16, 17, 31, 32, 33, 64, 79] {
+                    paired(&format!(
+                        "{}ABC{}",
+                        token.repeat(depth),
+                        token.repeat(depth)
+                    ));
+                    paired(&token.repeat(depth * 2));
+                }
+            }
+        }
+        for code in [0x202a, 0x202e, 0x2065, 0x206f] {
+            let value = char::from_u32(code).unwrap();
+            assert_eq!(paired(&format!("{value}ABC{value}")), None);
+        }
+    }
+
+    #[test]
+    fn selected_audit_lookup_preserves_two_stage_generic_query_semantics() {
+        let exports = vec![record("a", 0), record("b", 1), record("c", 2)];
+        for depth in [17usize, 32, 33] {
+            let raw = format!("{}ABC{}", "'".repeat(depth), "'".repeat(depth));
+            let first_key = format!("{}abc{}", "'".repeat(depth - 16), "'".repeat(depth - 16));
+            let second_depth = depth.saturating_sub(32);
+            let second_key = format!(
+                "{}abc{}",
+                "'".repeat(second_depth),
+                "'".repeat(second_depth)
+            );
+            assert_ne!(first_key, second_key);
+            let mut index = empty_index(exports.len());
+            index
+                .by_provenance_fingerprint
+                .insert(first_key.clone(), vec![2, 0, 2]);
+            index
+                .by_provenance_fingerprint
+                .insert(second_key.clone(), vec![1, 1, 0]);
+            validate_audit_export_index(&index, exports.len()).unwrap();
+            let normalized = paired(&raw).unwrap();
+            assert_eq!(normalized, first_key);
+            assert_eq!(index.by_provenance_fingerprint[&normalized], [2, 0, 2]);
+            assert_eq!(paired(&normalized).as_deref(), Some(second_key.as_str()));
+            let rows = query_audit_export_by_provenance_fingerprint(&exports, &index, &normalized);
+            assert_eq!(
+                rows.iter()
+                    .map(|row| row.request_id.as_str())
+                    .collect::<Vec<_>>(),
+                ["b", "b", "a"]
+            );
+            let out = QueryAuditOutput {
+                hit_indexes: index.by_provenance_fingerprint[&normalized].clone(),
+                records: rows
+                    .into_iter()
+                    .cloned()
+                    .map(QueryAuditRecord::from)
+                    .collect(),
+                provenance_fingerprint: Some(normalized),
+            };
+            assert_eq!(
+                serialize_constructed_query_audit_output(&out).unwrap(),
+                serde_json::to_string_pretty(&out).unwrap(),
+            );
+        }
+        let mut index = empty_index(exports.len());
+        index
+            .by_provenance_fingerprint
+            .insert("''".to_owned(), vec![2, 0]);
+        validate_audit_export_index(&index, exports.len()).unwrap();
+        let normalized = paired(&"'".repeat(34)).unwrap();
+        assert_eq!(normalized, "''");
+        assert_eq!(index.by_provenance_fingerprint[&normalized], [2, 0]);
+        assert_eq!(paired(&normalized), None);
+        let rows = query_audit_export_by_provenance_fingerprint(&exports, &index, &normalized);
+        assert!(rows.is_empty());
+        let out = QueryAuditOutput {
+            hit_indexes: index.by_provenance_fingerprint[&normalized].clone(),
+            records: rows
+                .into_iter()
+                .cloned()
+                .map(QueryAuditRecord::from)
+                .collect(),
+            provenance_fingerprint: Some(normalized),
+        };
+        assert_eq!(out.hit_indexes, [2, 0]);
+        assert!(out.records.is_empty());
+        assert_eq!(
+            serialize_constructed_query_audit_output(&out).unwrap(),
+            serde_json::to_string_pretty(&out).unwrap(),
+        );
+    }
+
+    #[test]
+    fn selected_audit_lookup_retains_wide_input_domain_and_final_admission() {
+        for character in ['\u{200b}', '\u{3000}'] {
+            let mut value = character.to_string().repeat(6 * 1024 * 1024);
+            value.push_str("ABC");
+            assert!(value.len() > 17 * 1024 * 1024);
+            assert_eq!(paired(&value).as_deref(), Some("abc"));
+        }
+        assert_eq!(paired(&"A".repeat(18 * 1024 * 1024)), None);
+        assert_eq!(paired(&"A".repeat(128)), Some("a".repeat(128)));
+        assert_eq!(paired(&"A".repeat(129)), None);
+        let valid = format!("{}{}{}", "'".repeat(17), "A".repeat(126), "'".repeat(17));
+        let refused = format!("{}{}{}", "'".repeat(17), "A".repeat(127), "'".repeat(17));
+        assert_eq!(paired(&valid).as_ref().map(String::len), Some(128));
+        assert_eq!(paired(&refused), None);
+    }
+
+    #[test]
+    fn selected_audit_lookup_preserves_large_generic_duplicate_and_unordered_hits() {
+        let mut exports = vec![record("generic", 0); 100_001];
+        for (at, row) in exports.iter_mut().enumerate() {
+            row.request_id = format!("generic-{at}");
+            row.task_id = at as u64;
+        }
+        let mut index = empty_index(exports.len());
+        let mut expected = vec![100_000, 0, 99_999, 100_000, 1];
+        expected.extend(std::iter::repeat_n(100_000, 100_001));
+        index
+            .by_provenance_fingerprint
+            .insert("***".to_owned(), expected.clone());
+        index
+            .by_status
+            .insert("\0\n任意索引键".to_owned(), vec![99_999, 0, 0]);
+        validate_audit_export_index(&index, exports.len()).unwrap();
+        let normalized = paired("  ***  ").unwrap();
+        assert_eq!(normalized, "***");
+        assert_eq!(index.by_provenance_fingerprint[&normalized], expected);
+        let rows = query_audit_export_by_provenance_fingerprint(&exports, &index, &normalized);
+        assert_eq!(rows.len(), expected.len());
+        for (row, expected_index) in rows.into_iter().zip(expected) {
+            assert!(std::ptr::eq(row, &exports[expected_index]));
+        }
     }
 }
