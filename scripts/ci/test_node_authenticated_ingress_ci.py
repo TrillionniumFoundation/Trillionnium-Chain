@@ -159,12 +159,18 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
     def test_runner_and_step_contexts_are_refused_before_job_start(self):
         for stage in STAGES:
             body = jobs(self.text)[PREFIX + stage]
+            stage_env = "      TRNM_NODE_AUTH_STAGE: " + stage + "\n"
+            self.assertEqual(body.count(stage_env), 1)
             for context in ("runner.temp", "steps.setup.outputs.path", "job.status", "env.PATH"):
-                changed = body.replace("    env:\n",
-                    "    env:\n      TRNM_CI_RECEIPT_DIR: " + expression(context) + "\n", 1)
-                with self.subTest(stage=stage, context=context), self.assertRaisesRegex(
-                        ValueError, "job-level environment context"):
-                    validate_workflow(self.text.replace(body, changed, 1))
+                # Replace an existing value; an extra row can hit the byte cap first.
+                changed = body.replace(stage_env,
+                    "      TRNM_NODE_AUTH_STAGE: " + expression(context) + "\n", 1)
+                mutant = self.text.replace(body, changed, 1)
+                with self.subTest(stage=stage, context=context):
+                    self.assertLessEqual(len(mutant.encode()), 490_000,
+                                         "context fixture must fit the hosted byte limit")
+                    with self.assertRaisesRegex(ValueError, "job-level environment context"):
+                        validate_workflow(mutant)
 
     def test_missing_default_producer_is_refused(self):
         body = jobs(self.text)[PREFIX + "default"]
