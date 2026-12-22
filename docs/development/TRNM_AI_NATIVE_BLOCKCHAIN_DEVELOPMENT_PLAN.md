@@ -18827,3 +18827,29 @@ See the [ordinary example and evidence boundaries](../../trillionnium/crates/trn
 This is byte/codec functionality, not model semantics, Hepta JSON adoption,
 full-model availability, performance qualification, consensus or activation.
 Both cancelled R8 cohorts remain incomplete.
+
+### Bounded external artifact transport and actual negative result (2026-12-21)
+
+The Linux `cell_artifact_transport_v1` example now uses existing CellStore and
+BEP52 APIs for one external opaque file, independently pinned length/content,
+fresh cache, one peer/connection, original deadline and complete read-only reopen
+and materialization. Seven scoped native tests, strict example Clippy, formatting
+and build passed on ordinary snapshot parent `05b0288fe6828e244987f2c9b496f47d78d0f8e2`.
+No storage core, scheduler, workspace dependency or activation changed.
+
+A new actual operation used the historical 598-byte Hepta canonical JSON file,
+never embedded in Chain source. Source ready → actual receiver start → original
+source PID/listener/deadline observation established the preregistered causal
+window. The receiver's only connection nevertheless timed out: one refusal,
+zero wire payload bytes, zero completed fetches. The source accepted no
+connection and naturally reached its original deadline. Both exits were 1,
+without runtime cancellation/timeout. The final receiver cache had one manifest,
+zero chunks and no output file, so no independent offline readback or new Hepta
+decoder call ran. The precise packet-path cause remains unresolved; readable
+route/namespace/slice observations are not proof of general network allowance.
+
+See the [ordinary artifact example and evidence](../../trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1/README.md).
+Local loopback functionality is verified; real two-host byte transport, native
+decoder interoperability on newly fetched bytes, a current learning-owner grant,
+full-model composition, public availability and adoption remain open. Prior
+dense-transfer/diagnostic failures and both incomplete R8 cohorts are unchanged.

@@ -1,0 +1,1141 @@
+{
+  "archive_verification": {
+    "receiver": {
+      "all_file_bytes_verified": true,
+      "archive": "/workspace/scratch/518996f5e270/storage_materialization/hepta_artifact/real-artifact-receiver-evidence-v1.tar.gz",
+      "bytes": 8068,
+      "indexed_files": 13,
+      "sha256": "171f178285bd9d463ab6ca27175715ab3b36370f70c36e6bd8cbe672332e5359",
+      "total_archive_files": 14
+    },
+    "source": {
+      "all_file_bytes_verified": true,
+      "archive": "/workspace/scratch/518996f5e270/storage_materialization/hepta_artifact/real-artifact-source-evidence-v1.tar.gz",
+      "bytes": 7477,
+      "indexed_files": 12,
+      "sha256": "e7bddb219b48914662b0894ad44754ffc4a9d4caaee51fb69e7d589c3cc37189",
+      "total_archive_files": 13
+    }
+  },
+  "artifact_bytes": 598,
+  "artifact_sha256": "f7bd8376a89a7398a7e7c392f2f357d4c15681e8bb8e2d6fac397c79c2a0d7e0",
+  "authoritative_status": {
+    "receiver": {
+      "at_unix_ms": 1797921259122,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a29c751483-d253-856f",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 5131,
+          "stored": 5131
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "source": {
+      "at_unix_ms": 1797921544349,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a29c7406a9-d253-854e",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 5681,
+          "stored": 5681
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    }
+  },
+  "authoritative_status_projection": {
+    "all_other_terminal_fields_retained": true,
+    "omitted_fields": [
+      "source.launch_nonce",
+      "receiver.launch_nonce"
+    ],
+    "private_original_status_and_raw_archives_unchanged": true,
+    "reason": "omit internal runtime launch identifiers from the public evidence projection",
+    "scope": "public copy of original terminal status"
+  },
+  "causal_case_A": true,
+  "causal_tool_order": {
+    "receiver_request_client_end_ms": 1797921249308,
+    "receiver_request_client_start_ms": 1797921245398,
+    "receiver_start_observed_client_ms": 1797921256784,
+    "source_observer_request_client_end_ms": 1797921259583,
+    "source_observer_request_client_start_ms": 1797921256784,
+    "source_ready_observed_client_ms": 1797921201051,
+    "source_request_client_end_ms": 1797921189157,
+    "source_request_client_start_ms": 1797921150111
+  },
+  "controller_durations_are_not_throughput_or_hard_realtime_bound": true,
+  "decoder_executed": false,
+  "exact_native_streams": {
+    "receiver": {
+      "stderr": "cell_artifact_transport_v1: cell: BEP52 storage pinned chunks unavailable\n",
+      "stdout": "{\"endpoint\":\"10.77.0.2:46521\",\"event\":\"artifact_receiver_started\",\"initial_chunk_rows\":0,\"initial_manifest_rows\":0,\"operation\":\"1c154f736587d6056f8fb07fa72ddee4116325af31aa320d33aeda636d6423f4\",\"original_deadline_debug\":\"Instant { tv_sec: 1448330, tv_nsec: 221014220 }\",\"receiver_pid\":1756227,\"run_id\":\"chain-real-head-598b-v1-518996\"}\n{\"error\":\"cell: BEP52 storage pinned chunks unavailable\",\"event\":\"artifact_receiver_failed\",\"model_authority\":false,\"operation\":\"1c154f736587d6056f8fb07fa72ddee4116325af31aa320d33aeda636d6423f4\",\"original_deadline_debug\":\"Instant { tv_sec: 1448330, tv_nsec: 221014220 }\",\"original_deadline_retained\":true,\"owner_deadline_debug\":\"Instant { tv_sec: 1448330, tv_nsec: 221014220 }\",\"performance_measurement\":false,\"progress\":{\"completed_fetch_report\":null,\"initial_chunk_rows\":0,\"initial_manifest_rows\":0,\"phase\":\"network_fetch\"},\"refusals\":[{\"error\":\"cell I/O: connection timed out\",\"peer\":\"10.77.0.2:46521\"}],\"run_id\":\"chain-real-head-598b-v1-518996\",\"wire\":{\"completed_fetches\":0,\"connections\":1,\"dht_query_attempts\":0,\"received_bytes\":0,\"received_messages\":0,\"refused_connections\":1,\"refused_dht_queries\":0,\"sent_bytes\":0,\"sent_messages\":0}}\n"
+    },
+    "source": {
+      "stderr": "cell_artifact_transport_v1: original operation deadline\n",
+      "stdout": "{\"allowed_peer_ip\":\"10.77.0.1\",\"artifact_bytes\":598,\"artifact_sha256\":\"f7bd8376a89a7398a7e7c392f2f357d4c15681e8bb8e2d6fac397c79c2a0d7e0\",\"control_sha256\":\"941a9709c9e6e7a2890c074fe4d4d58cdc71030185e38db4a55a259ba624755d\",\"endpoint\":\"10.77.0.2:46521\",\"endpoints_sha256\":\"20d593604c7343c180d5a1c25fd43d58a7bed8627a5fc9baa0146b3f80a3b3a3\",\"event\":\"artifact_source_ready\",\"original_deadline_debug\":\"Instant { tv_sec: 4947306, tv_nsec: 920648987 }\",\"remaining_deadline_ms\":359996,\"run_id\":\"chain-real-head-598b-v1-518996\",\"source_operation\":\"021f7955b103119fc2a5d3064b156cd2287fa9d010292e75b364d015bd03bf9e\",\"source_pid\":1977215}\n{\"error\":\"original operation deadline\",\"event\":\"artifact_source_failed\",\"model_authority\":false,\"operation\":\"021f7955b103119fc2a5d3064b156cd2287fa9d010292e75b364d015bd03bf9e\",\"original_deadline_debug\":\"Instant { tv_sec: 4947306, tv_nsec: 920648987 }\",\"original_deadline_retained\":true,\"owner_deadline_debug\":\"Instant { tv_sec: 4947306, tv_nsec: 920648987 }\",\"performance_measurement\":false,\"progress\":{\"phase\":\"accept\"},\"refusals\":[],\"run_id\":\"chain-real-head-598b-v1-518996\",\"wire\":{\"completed_fetches\":0,\"connections\":0,\"dht_query_attempts\":0,\"received_bytes\":0,\"received_messages\":0,\"refused_connections\":0,\"refused_dht_queries\":0,\"sent_bytes\":0,\"sent_messages\":0}}\n"
+    }
+  },
+  "model_adoption": false,
+  "native_inference_executed": false,
+  "new_connection_retry": false,
+  "no_explicit_access_control_denial_observed": true,
+  "observer_job": "1a29c753bb0-d253-8577",
+  "offline_executed": false,
+  "old_failed_operations_unchanged": true,
+  "outcome": "failed before byte transport; one TCP connection timed out",
+  "policy_root_cause": "not established",
+  "readonly_collector_opens_network_socket_false_label_scope": "No TCP/UDP connection was attempted; ip control commands can open AF_NETLINK. The original label is retained but is not evidence of absence of all socket syscalls.",
+  "readonly_ip_uses_netlink": true,
+  "readonly_network_observations": {
+    "ai395": {
+      "commands": [
+        {
+          "after_unix_ns": 1797921363326568683,
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show",
+            "dev",
+            "br-usb4"
+          ],
+          "before_unix_ns": 1797921363324344700,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"ifindex\":6,\"ifname\":\"br-usb4\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:77:00:00:00:02\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.0.2\",\"prefixlen\":24,\"broadcast\":\"10.77.0.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"br-usb4\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921363328595584,
+          "argv": [
+            "ip",
+            "-j",
+            "link",
+            "show",
+            "dev",
+            "br-usb4"
+          ],
+          "before_unix_ns": 1797921363326569873,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"ifindex\":6,\"ifname\":\"br-usb4\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:77:00:00:00:02\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n"
+        },
+        {
+          "after_unix_ns": 1797921363329299859,
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "get",
+            "10.77.0.1"
+          ],
+          "before_unix_ns": 1797921363328596344,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"dst\":\"10.77.0.1\",\"dev\":\"br-usb4\",\"prefsrc\":\"10.77.0.2\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921363330375942,
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show",
+            "to",
+            "10.77.0.1",
+            "dev",
+            "br-usb4"
+          ],
+          "before_unix_ns": 1797921363329300409,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"dst\":\"10.77.0.1\",\"lladdr\":\"02:a8:d7:9c:3b:14\",\"state\":[\"STALE\"]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921363335314982,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "hepta-runtime-job-1a29c7406a9-d253-854e.service",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363330376372,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=hepta-runtime-job-1a29c7406a9-d253-854e.service\nLoadState=loaded\nActiveState=active\nSlice=app.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29c7406a9-d253-854e.service\nIPAddressAllow=\nIPAddressDeny=\nPrivateNetwork=no\nRestrictAddressFamilies=~\nNetworkNamespacePath=\n"
+        },
+        {
+          "after_unix_ns": 1797921363342524324,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "app.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363335317162,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=app.slice\nLoadState=loaded\nActiveState=active\nSlice=-.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921363343462552,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "-.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363342525784,
+          "returncode": 1,
+          "stderr": "systemctl: invalid option -- '.'\nHint: to specify units starting with a dash, use \"--\":\n      systemctl [OPTIONS...] COMMAND -- -.slice ...\n",
+          "stdout": ""
+        },
+        {
+          "after_unix_ns": 1797921363349420467,
+          "argv": [
+            "systemctl",
+            "show",
+            "user@1000.service",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363343463322,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user@1000.service\nLoadState=loaded\nActiveState=active\nSlice=user-1000.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service\nIPAddressAllow=\nIPAddressDeny=\nPrivateNetwork=no\nRestrictAddressFamilies=~\nNetworkNamespacePath=\n"
+        },
+        {
+          "after_unix_ns": 1797921363352962755,
+          "argv": [
+            "systemctl",
+            "show",
+            "user-1000.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363349421597,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user-1000.slice\nLoadState=loaded\nActiveState=active\nSlice=user.slice\nControlGroup=/user.slice/user-1000.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921363355984081,
+          "argv": [
+            "systemctl",
+            "show",
+            "user.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363352963505,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user.slice\nLoadState=loaded\nActiveState=active\nSlice=-.slice\nControlGroup=/user.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921363356911059,
+          "argv": [
+            "systemctl",
+            "show",
+            "-.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921363355985981,
+          "returncode": 1,
+          "stderr": "systemctl: invalid option -- '.'\nHint: to specify units starting with a dash, use \"--\":\n      systemctl [OPTIONS...] COMMAND -- -.slice ...\n",
+          "stdout": ""
+        }
+      ],
+      "root_slice_option_correction": [
+        {
+          "after_unix_ns": 1797921492682694560,
+          "argv": [
+            "systemctl",
+            "--user",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies",
+            "show",
+            "--",
+            "-.slice"
+          ],
+          "before_unix_ns": 1797921492676934029,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=-.slice\nLoadState=loaded\nActiveState=active\nSlice=\nControlGroup=/user.slice/user-1000.slice/user@1000.service\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921492687842733,
+          "argv": [
+            "systemctl",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies",
+            "show",
+            "--",
+            "-.slice"
+          ],
+          "before_unix_ns": 1797921492682700060,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=-.slice\nLoadState=loaded\nActiveState=active\nSlice=\nControlGroup=/\nIPAddressAllow=\nIPAddressDeny=\n"
+        }
+      ],
+      "same_host_observer_namespace_equals_recorded_native": true
+    },
+    "rog": {
+      "commands": [
+        {
+          "after_unix_ns": 1797921376697873172,
+          "argv": [
+            "ip",
+            "-j",
+            "address",
+            "show",
+            "dev",
+            "thunderbolt0"
+          ],
+          "before_unix_ns": 1797921376693350546,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"ifindex\":92,\"ifname\":\"thunderbolt0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:a8:d7:9c:3b:14\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\",\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.77.0.1\",\"prefixlen\":24,\"broadcast\":\"10.77.0.255\",\"scope\":\"global\",\"noprefixroute\":true,\"label\":\"thunderbolt0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295},{\"family\":\"inet6\",\"local\":\"fe80::e436:8ea5:5881:485d\",\"prefixlen\":64,\"scope\":\"link\",\"noprefixroute\":true,\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921376698758134,
+          "argv": [
+            "ip",
+            "-j",
+            "link",
+            "show",
+            "dev",
+            "thunderbolt0"
+          ],
+          "before_unix_ns": 1797921376697877179,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"ifindex\":92,\"ifname\":\"thunderbolt0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"fq_codel\",\"operstate\":\"UP\",\"linkmode\":\"DEFAULT\",\"group\":\"default\",\"txqlen\":1000,\"link_type\":\"ether\",\"address\":\"02:a8:d7:9c:3b:14\",\"broadcast\":\"ff:ff:ff:ff:ff:ff\"}]\n"
+        },
+        {
+          "after_unix_ns": 1797921376699705904,
+          "argv": [
+            "ip",
+            "-j",
+            "route",
+            "get",
+            "10.77.0.2"
+          ],
+          "before_unix_ns": 1797921376698760098,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"dst\":\"10.77.0.2\",\"dev\":\"thunderbolt0\",\"prefsrc\":\"10.77.0.1\",\"flags\":[],\"uid\":1000,\"cache\":[]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921376700629709,
+          "argv": [
+            "ip",
+            "-j",
+            "neigh",
+            "show",
+            "to",
+            "10.77.0.2",
+            "dev",
+            "thunderbolt0"
+          ],
+          "before_unix_ns": 1797921376699706445,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "[{\"dst\":\"10.77.0.2\",\"lladdr\":\"02:77:00:00:00:02\",\"state\":[\"STALE\"]}]\n"
+        },
+        {
+          "after_unix_ns": 1797921376704565409,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "hepta-runtime-job-1a29c751483-d253-856f.service",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376700630210,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=hepta-runtime-job-1a29c751483-d253-856f.service\nLoadState=not-found\nActiveState=inactive\nSlice=\nControlGroup=\nIPAddressAllow=\nIPAddressDeny=\nPrivateNetwork=no\nRestrictAddressFamilies=~\nNetworkNamespacePath=\n"
+        },
+        {
+          "after_unix_ns": 1797921376711484330,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "app.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376704567233,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=app.slice\nLoadState=loaded\nActiveState=active\nSlice=-.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service/app.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921376712766464,
+          "argv": [
+            "systemctl",
+            "--user",
+            "show",
+            "-.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376711485813,
+          "returncode": 1,
+          "stderr": "systemctl: invalid option -- '.'\nHint: to specify units starting with a dash, use \"--\":\n      systemctl [OPTIONS...] COMMAND -- -.slice ...\n",
+          "stdout": ""
+        },
+        {
+          "after_unix_ns": 1797921376723831618,
+          "argv": [
+            "systemctl",
+            "show",
+            "user@1000.service",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376712767246,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user@1000.service\nLoadState=loaded\nActiveState=active\nSlice=user-1000.slice\nControlGroup=/user.slice/user-1000.slice/user@1000.service\nIPAddressAllow=\nIPAddressDeny=\nPrivateNetwork=no\nRestrictAddressFamilies=~\nNetworkNamespacePath=\n"
+        },
+        {
+          "after_unix_ns": 1797921376726343068,
+          "argv": [
+            "systemctl",
+            "show",
+            "user-1000.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376723832730,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user-1000.slice\nLoadState=loaded\nActiveState=active\nSlice=user.slice\nControlGroup=/user.slice/user-1000.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921376730997039,
+          "argv": [
+            "systemctl",
+            "show",
+            "user.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376726344310,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=user.slice\nLoadState=loaded\nActiveState=active\nSlice=-.slice\nControlGroup=/user.slice\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921376732237746,
+          "argv": [
+            "systemctl",
+            "show",
+            "-.slice",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies"
+          ],
+          "before_unix_ns": 1797921376730999514,
+          "returncode": 1,
+          "stderr": "systemctl: invalid option -- '.'\nHint: to specify units starting with a dash, use \"--\":\n      systemctl [OPTIONS...] COMMAND -- -.slice ...\n",
+          "stdout": ""
+        }
+      ],
+      "root_slice_option_correction": [
+        {
+          "after_unix_ns": 1797921528950029722,
+          "argv": [
+            "systemctl",
+            "--user",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies",
+            "show",
+            "--",
+            "-.slice"
+          ],
+          "before_unix_ns": 1797921528946181104,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=-.slice\nLoadState=loaded\nActiveState=active\nSlice=\nControlGroup=/user.slice/user-1000.slice/user@1000.service\nIPAddressAllow=\nIPAddressDeny=\n"
+        },
+        {
+          "after_unix_ns": 1797921528953871477,
+          "argv": [
+            "systemctl",
+            "--no-pager",
+            "-p",
+            "Id",
+            "-p",
+            "LoadState",
+            "-p",
+            "ActiveState",
+            "-p",
+            "Slice",
+            "-p",
+            "ControlGroup",
+            "-p",
+            "IPAddressDeny",
+            "-p",
+            "IPAddressAllow",
+            "-p",
+            "PrivateNetwork",
+            "-p",
+            "NetworkNamespacePath",
+            "-p",
+            "RestrictAddressFamilies",
+            "show",
+            "--",
+            "-.slice"
+          ],
+          "before_unix_ns": 1797921528950037486,
+          "returncode": 0,
+          "stderr": "",
+          "stdout": "Id=-.slice\nLoadState=loaded\nActiveState=active\nSlice=\nControlGroup=/\nIPAddressAllow=\nIPAddressDeny=\n"
+        }
+      ],
+      "same_host_observer_namespace_equals_recorded_native": true
+    }
+  },
+  "received_bin_exists": false,
+  "receiver_argv_evidence": "controller exact Popen argv plus actual native receiver-start/failure events; initial /proc cmdline capture was empty",
+  "receiver_failure": {
+    "error": "cell: BEP52 storage pinned chunks unavailable",
+    "event": "artifact_receiver_failed",
+    "model_authority": false,
+    "operation": "1c154f736587d6056f8fb07fa72ddee4116325af31aa320d33aeda636d6423f4",
+    "original_deadline_debug": "Instant { tv_sec: 1448330, tv_nsec: 221014220 }",
+    "original_deadline_retained": true,
+    "owner_deadline_debug": "Instant { tv_sec: 1448330, tv_nsec: 221014220 }",
+    "performance_measurement": false,
+    "progress": {
+      "completed_fetch_report": null,
+      "initial_chunk_rows": 0,
+      "initial_manifest_rows": 0,
+      "phase": "network_fetch"
+    },
+    "refusals": [
+      {
+        "error": "cell I/O: connection timed out",
+        "peer": "10.77.0.2:46521"
+      }
+    ],
+    "run_id": "chain-real-head-598b-v1-518996",
+    "wire": {
+      "completed_fetches": 0,
+      "connections": 1,
+      "dht_query_attempts": 0,
+      "received_bytes": 0,
+      "received_messages": 0,
+      "refused_connections": 1,
+      "refused_dht_queries": 0,
+      "sent_bytes": 0,
+      "sent_messages": 0
+    }
+  },
+  "receiver_initial_proc_cmdline_empty": true,
+  "receiver_job": "1a29c751483-d253-856f",
+  "receiver_leaf_policy_at_runtime": "unavailable after unit unloaded; not-found defaults are not policy evidence",
+  "receiver_native_pid": 1756227,
+  "receiver_observed_controller_duration_ns": 10084309690,
+  "receiver_original_deadline_retained": true,
+  "run_id": "chain-real-head-598b-v1-518996",
+  "schema": "chain-real-hepta-artifact-functional-outcome-v1",
+  "source_failure": {
+    "error": "original operation deadline",
+    "event": "artifact_source_failed",
+    "model_authority": false,
+    "operation": "021f7955b103119fc2a5d3064b156cd2287fa9d010292e75b364d015bd03bf9e",
+    "original_deadline_debug": "Instant { tv_sec: 4947306, tv_nsec: 920648987 }",
+    "original_deadline_retained": true,
+    "owner_deadline_debug": "Instant { tv_sec: 4947306, tv_nsec: 920648987 }",
+    "performance_measurement": false,
+    "progress": {
+      "phase": "accept"
+    },
+    "refusals": [],
+    "run_id": "chain-real-head-598b-v1-518996",
+    "wire": {
+      "completed_fetches": 0,
+      "connections": 0,
+      "dht_query_attempts": 0,
+      "received_bytes": 0,
+      "received_messages": 0,
+      "refused_connections": 0,
+      "refused_dht_queries": 0,
+      "sent_bytes": 0,
+      "sent_messages": 0
+    }
+  },
+  "source_job": "1a29c7406a9-d253-854e",
+  "source_listener_remaining_ns": 285207256904,
+  "source_native_pid": 1977215,
+  "source_observed_controller_duration_ns": 360060368579,
+  "source_observer": {
+    "conservative_source_deadline_remaining_ns": 285207256904,
+    "controller_pid": 1977957,
+    "expected_runtime_unit": "hepta-runtime-job-1a29c7406a9-d253-854e.service",
+    "fd_read_errors": [],
+    "leaf_unit_observation": {
+      "argv": [
+        "systemctl",
+        "--user",
+        "show",
+        "hepta-runtime-job-1a29c7406a9-d253-854e.service",
+        "--no-pager",
+        "-p",
+        "LoadState",
+        "-p",
+        "ActiveState",
+        "-p",
+        "PrivateNetwork",
+        "-p",
+        "NetworkNamespacePath",
+        "-p",
+        "IPAddressDeny",
+        "-p",
+        "IPAddressAllow",
+        "-p",
+        "RestrictAddressFamilies"
+      ],
+      "inherited_policy_assessed": false,
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "LoadState=loaded\nActiveState=active\nIPAddressAllow=\nIPAddressDeny=\nPrivateNetwork=no\nRestrictAddressFamilies=~\nNetworkNamespacePath=\n"
+    },
+    "listener_observed_monotonic_ns": 4947021711536417,
+    "listener_observed_unix_ns": 1797921259000162120,
+    "listeners": [
+      {
+        "inode": "1107552114",
+        "local": "02004D0A:B5B9",
+        "owned_by_exact_source_pid": true,
+        "state": "0A"
+      }
+    ],
+    "observation_complete": true,
+    "observation_finish_monotonic_ns": 4947021716841744,
+    "observation_finish_unix_ns": 1797921259005422219,
+    "observation_start_monotonic_ns": 4947021710286519,
+    "observation_start_unix_ns": 1797921258998866295,
+    "observer_network_namespace": "net:[4026531833]",
+    "observer_time_namespace": "time:[4026531834]",
+    "opens_network_socket": false,
+    "original_listener_eligible": true,
+    "overlap_established_by_this_observation": false,
+    "requires_prior_receiver_start_evidence": true,
+    "run_id": "chain-real-head-598b-v1-518996",
+    "schema": "chain-single-artifact-source-observation-v1",
+    "source_after": {
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29c7406a9-d253-854e.service\n",
+      "cmdline": [
+        "/home/qq/chain-single-artifact-transport-20261221-518996/target/release/examples/cell_artifact_transport_v1",
+        "serve",
+        "/home/qq/chain-single-artifact-transport-20261221-518996/real-artifact-v1/prepared-source",
+        "941a9709c9e6e7a2890c074fe4d4d58cdc71030185e38db4a55a259ba624755d",
+        "/home/qq/chain-single-artifact-transport-20261221-518996/real-artifact-v1/endpoints.json",
+        "chain-real-head-598b-v1-518996",
+        "10.77.0.2",
+        "10.77.0.1"
+      ],
+      "network_namespace": "net:[4026531833]",
+      "start_ticks": 494694692,
+      "state": "S",
+      "time_namespace": "time:[4026531834]"
+    },
+    "source_before": {
+      "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a29c7406a9-d253-854e.service\n",
+      "cmdline": [
+        "/home/qq/chain-single-artifact-transport-20261221-518996/target/release/examples/cell_artifact_transport_v1",
+        "serve",
+        "/home/qq/chain-single-artifact-transport-20261221-518996/real-artifact-v1/prepared-source",
+        "941a9709c9e6e7a2890c074fe4d4d58cdc71030185e38db4a55a259ba624755d",
+        "/home/qq/chain-single-artifact-transport-20261221-518996/real-artifact-v1/endpoints.json",
+        "chain-real-head-598b-v1-518996",
+        "10.77.0.2",
+        "10.77.0.1"
+      ],
+      "network_namespace": "net:[4026531833]",
+      "start_ticks": 494694692,
+      "state": "S",
+      "time_namespace": "time:[4026531834]"
+    },
+    "source_operation": "021f7955b103119fc2a5d3064b156cd2287fa9d010292e75b364d015bd03bf9e",
+    "source_pid": 1977215,
+    "source_pid_stable": true,
+    "source_policy_changed": false,
+    "source_runtime_unit_matches": true
+  },
+  "source_original_deadline_retained": true,
+  "terminal_census": {
+    "receiver": {
+      "artifact_byte_roundtrip_complete": false,
+      "cache_readonly_row_counts": {
+        "cell_cache_quota_v4": 1,
+        "cell_chunks_v1": 0,
+        "cell_manifests_v1": 1
+      },
+      "cache_was_not_materialized_by_collector": true,
+      "census": {
+        "controller_pid": 1756222,
+        "controller_pid_present": false,
+        "native_pid": 1756227,
+        "native_pid_present": false,
+        "original_process_group": {
+          "argv": [
+            "pgrep",
+            "-a",
+            "-g",
+            "1756222"
+          ],
+          "returncode": 1,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      "decoder_executed": false,
+      "finalized_unix_ns": 1797921646342522978,
+      "native_returncode": 1,
+      "no_new_network_attempt": true,
+      "offline_executed": false,
+      "original_failure_preserved": true,
+      "original_job": "1a29c751483-d253-856f",
+      "received_bin_exists": false,
+      "receiver_files": [
+        {
+          "bytes": 28672,
+          "name": "received.sqlite"
+        },
+        {
+          "bytes": 32768,
+          "name": "received.sqlite-shm"
+        },
+        {
+          "bytes": 12392,
+          "name": "received.sqlite-wal"
+        },
+        {
+          "bytes": 0,
+          "name": "received.sqlite-writer-lock-v4"
+        }
+      ],
+      "role": "receiver",
+      "run_id": "chain-real-head-598b-v1-518996",
+      "schema": "chain-real-artifact-terminal-evidence-v1"
+    },
+    "source": {
+      "artifact_byte_roundtrip_complete": false,
+      "census": {
+        "controller_pid": 1977207,
+        "controller_pid_present": false,
+        "native_pid": 1977215,
+        "native_pid_present": false,
+        "original_process_group": {
+          "argv": [
+            "pgrep",
+            "-a",
+            "-g",
+            "1977207"
+          ],
+          "returncode": 1,
+          "stderr": "",
+          "stdout": ""
+        }
+      },
+      "decoder_executed": false,
+      "finalized_unix_ns": 1797921634733120447,
+      "native_returncode": 1,
+      "no_new_network_attempt": true,
+      "offline_executed": false,
+      "original_failure_preserved": true,
+      "original_job": "1a29c7406a9-d253-854e",
+      "role": "source",
+      "run_id": "chain-real-head-598b-v1-518996",
+      "schema": "chain-real-artifact-terminal-evidence-v1"
+    }
+  }
+}

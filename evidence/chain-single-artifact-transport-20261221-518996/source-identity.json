@@ -1,0 +1,97 @@
+{
+  "base": "05b0288fe6828e244987f2c9b496f47d78d0f8e2",
+  "binary_bytes": 3624552,
+  "binary_path": "/home/qq/chain-single-artifact-transport-20261221-518996/target/release/examples/cell_artifact_transport_v1",
+  "binary_sha256": "24007d35cd33d3e14a7810305e697d84c5027c1093548e4e9e6d49bee9376d3e",
+  "branch": "feature/chain-single-artifact-transport-20261221-518996",
+  "cache_copy_initial_bytes": 296640640,
+  "cache_copy_symlinks_followed": false,
+  "cache_source_read_only": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/target",
+  "files": [
+    {
+      "bytes": 372,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1.rs",
+      "sha256": "1092d4bfb8d4a741f8c3f3957645a181105c9d4b0b2d000335e8c7841dc15965"
+    },
+    {
+      "bytes": 5627,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1/control.rs",
+      "sha256": "0210c00c08bb2ab4af81051fbcf9da4bf6f34ef3f97a0b3767c6dff1428be73e"
+    },
+    {
+      "bytes": 8838,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1/driver.rs",
+      "sha256": "ae7615167452a77dfcf2373906795d5fb14f86d75f9e137f9d873b22d7d4898f"
+    },
+    {
+      "bytes": 12542,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1/tests.rs",
+      "sha256": "8d1f1c89dcd75521005109fa01cd7fc78096c31a93e094bcfa4bd7f4f8d8df20"
+    },
+    {
+      "bytes": 14485,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1/transport.rs",
+      "sha256": "ea63b9c37cd8ee8292f649dfc1a45f082adf885aaf373a8695d49961d43a9605"
+    }
+  ],
+  "native_benchmark_run": false,
+  "object_store_dependencies": {
+    "historical_blob_contents_fully_present_or_audited": false,
+    "lazy_fetch_enabled": false,
+    "local_object_stores": [
+      {
+        "alternates_bytes": 78,
+        "alternates_sha256": "1c58561f8e4e8da066c1724abd38a42be2cdc3f50f39eac447219e6a32ae697a",
+        "object_directory": "/home/qq/chain-single-artifact-transport-20261221-518996/repo/.git/objects",
+        "references": [
+          {
+            "literal": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/.git/objects",
+            "resolved": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/.git/objects"
+          }
+        ]
+      },
+      {
+        "alternates_bytes": 70,
+        "alternates_sha256": "ba60fcb9c9685f6876445779653168f16375ec83576dd2554cf0257890cea091",
+        "object_directory": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/.git/objects",
+        "references": [
+          {
+            "literal": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo/.git/objects",
+            "resolved": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo/.git/objects"
+          }
+        ]
+      },
+      {
+        "alternates_bytes": 65,
+        "alternates_sha256": "773cd7cfe58eb7cd262b4043de36d7e3cae95307be5dc549254c1f93bc9e20c0",
+        "object_directory": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo/.git/objects",
+        "references": [
+          {
+            "literal": "/home/qq/chain-storage-r7-batch-phase-4dcd2e25/repo/.git/objects",
+            "resolved": "/home/qq/chain-storage-r7-batch-phase-4dcd2e25/repo/.git/objects"
+          }
+        ]
+      },
+      {
+        "alternates_bytes": 0,
+        "alternates_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "object_directory": "/home/qq/chain-storage-r7-batch-phase-4dcd2e25/repo/.git/objects",
+        "references": []
+      }
+    ],
+    "shared_clone_is_self_contained": false
+  },
+  "observation_scope": {
+    "later_operation_outcome": "failed before byte transfer; no new offline or decoder qualification",
+    "later_result": "actual-twohost-negative.json",
+    "real_hepta_payload_processed_false_and_two_host_gate_run_false_refer_to": "the earlier native gate only",
+    "runtime_job": "1a29c5cc6b6-d253-82ba",
+    "scope": "snapshot frozen at the completed native example gate",
+    "subsequent_actual_598_byte_operation": "recorded separately after this gate"
+  },
+  "old_two_host_failure_unchanged": true,
+  "real_hepta_payload_processed": false,
+  "scoped_example_tests_expected": 7,
+  "target_is_independent_copy": true,
+  "two_host_gate_run": false
+}

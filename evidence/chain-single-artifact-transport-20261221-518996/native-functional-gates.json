@@ -1,0 +1,237 @@
+{
+  "benchmark": false,
+  "cancelled": false,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finish_monotonic_ns": 4945424387107489,
+      "finished_unix_ns": 1797919661675687424,
+      "returncode": 0,
+      "start_monotonic_ns": 4945424228470167,
+      "started_unix_ns": 1797919661517050532,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-twohost-snapshot-diagnostics-20261221-518996\", \"remote_policy_mutated\": false}\n",
+      "stdout_bytes": 189,
+      "stdout_sha256": "8371b8179d142dd8ad9cd83f9dc29d4d08e34ddd0c378a4a5d8538578d42dee7"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945426288026780,
+      "finished_unix_ns": 1797919663576607255,
+      "returncode": 0,
+      "start_monotonic_ns": 4945426184702183,
+      "started_unix_ns": 1797919663473281178,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-single-artifact-transport-20261221-518996\", \"remote_policy_mutated\": false}\n",
+      "stdout_bytes": 186,
+      "stdout_sha256": "18d942f5f54db3f558ed917e24bd83546e6e794edb73617c2b2cbad8c482b537"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1.rs"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945427422009329,
+      "finished_unix_ns": 1797919664710588984,
+      "returncode": 0,
+      "start_monotonic_ns": 4945426374461391,
+      "started_unix_ns": 1797919663663040586,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "trillionnium/crates/trnm-data-availability/examples/cell_artifact_transport_v1.rs"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945427512664551,
+      "finished_unix_ns": 1797919664801244436,
+      "returncode": 0,
+      "start_monotonic_ns": 4945427440890139,
+      "started_unix_ns": 1797919664729470104,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945427612129375,
+      "finished_unix_ns": 1797919664900709190,
+      "returncode": 0,
+      "start_monotonic_ns": 4945427535462833,
+      "started_unix_ns": 1797919664824043148,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-single-artifact-transport-20261221-518996\", \"remote_policy_mutated\": false}\n",
+      "stdout_bytes": 186,
+      "stdout_sha256": "18d942f5f54db3f558ed917e24bd83546e6e794edb73617c2b2cbad8c482b537"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_artifact_transport_v1",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium",
+      "finish_monotonic_ns": 4945461846260461,
+      "finished_unix_ns": 1797919699134840576,
+      "returncode": 0,
+      "start_monotonic_ns": 4945432548385962,
+      "started_unix_ns": 1797919669836966137,
+      "stderr": "   Compiling trnm-protocol v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-protocol)\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-crypto-primitives)\n   Compiling trnm-data-availability v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-data-availability)\n    Finished `release` profile [optimized] target(s) in 28.50s\n     Running unittests examples/cell_artifact_transport_v1.rs (/home/qq/chain-single-artifact-transport-20261221-518996/target/release/examples/cell_artifact_transport_v1-154709c5717c8621)\n",
+      "stderr_bytes": 684,
+      "stderr_sha256": "03d247920609220359f9b31bdcee75f21f2cdacad3ccbe48d09eb35be5e182ca",
+      "stdout": "\nrunning 7 tests\ntest driver::tests::closed_peer_retains_one_attempt_original_deadline_and_typed_error ... {\"endpoint\":\"127.0.0.1:40283\",\"event\":\"artifact_receiver_started\",\"initial_chunk_rows\":0,\"initial_manifest_rows\":0,\"operation\":\"2f4d6b81b7bfb6bf29d5f3daf178cf73f2f56f5c1955fef2795637b29e2208f3\",\"original_deadline_debug\":\"Instant { tv_sec: 4945471, tv_nsec: 438240604 }\",\"receiver_pid\":1950815,\"run_id\":\"closed-peer\"}\nok\ntest driver::tests::endpoint_identity_rejected_before_cache_or_connection ... ok\ntest driver::tests::expired_original_deadlines_do_not_publish_endpoints_or_receiver_output ... ok\ntest driver::tests::external_file_roundtrip_reopen_and_independent_offline_bytes ... {\"endpoint\":\"127.0.0.1:41883\",\"event\":\"artifact_receiver_started\",\"initial_chunk_rows\":0,\"initial_manifest_rows\":0,\"operation\":\"20a223baf62cba84e211398885f63f78f064ff9729dd2c1fa20ae935936fa40f\",\"original_deadline_debug\":\"Instant { tv_sec: 4945471, tv_nsec: 539025924 }\",\"receiver_pid\":1950815,\"run_id\":\"external-file-roundtrip\"}\nok\ntest driver::tests::incomplete_offline_cache_has_no_network_fallback_or_output ... ok\ntest driver::tests::independent_input_and_payload_pins_fail_before_output_creation ... ok\ntest driver::tests::non_regular_input_paths_are_rejected_before_open_or_output_creation ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s\n\n",
+      "stdout_bytes": 1390,
+      "stdout_sha256": "ac3798cce919a6ea2be67a227323e7ebb707e496de13f801247cba711d8313e1"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "clippy",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_artifact_transport_v1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium",
+      "finish_monotonic_ns": 4945468280393214,
+      "finished_unix_ns": 1797919705568973659,
+      "returncode": 0,
+      "start_monotonic_ns": 4945461853451684,
+      "started_unix_ns": 1797919699142032679,
+      "stderr": "    Checking trnm-protocol v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-protocol)\n    Checking trnm-crypto-primitives v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-crypto-primitives)\n    Checking trnm-data-availability v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-data-availability)\n    Finished `release` profile [optimized] target(s) in 6.33s\n",
+      "stderr_bytes": 494,
+      "stderr_sha256": "19ae6d10429efe3155c1cec25ebf3f6592bca15f93d270938c5035d81c3225b2",
+      "stdout": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_artifact_transport_v1"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium",
+      "finish_monotonic_ns": 4945469877710111,
+      "finished_unix_ns": 1797919707166290306,
+      "returncode": 0,
+      "start_monotonic_ns": 4945468288772188,
+      "started_unix_ns": 1797919705577353293,
+      "stderr": "   Compiling trnm-data-availability v0.1.0 (/home/qq/chain-single-artifact-transport-20261221-518996/repo/trillionnium/crates/trnm-data-availability)\n    Finished `release` profile [optimized] target(s) in 1.52s\n",
+      "stderr_bytes": 212,
+      "stderr_sha256": "0507e09f0ab9622581d77dbdd2d0d243bbd5edb0361a0164a3fbe224618563ed",
+      "stdout": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/chain-single-artifact-transport-20261221-518996/target/release/examples/cell_artifact_transport_v1",
+        "--help"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945469881711069,
+      "finished_unix_ns": 1797919707170292414,
+      "returncode": 0,
+      "start_monotonic_ns": 4945469879240661,
+      "started_unix_ns": 1797919707167821986,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "cell_artifact_transport_v1 prepare INPUT_FILE ARTIFACT_SHA256 ARTIFACT_BYTES NEW_SOURCE_ROOT\nserve SOURCE_ROOT CONTROL_SHA256 NEW_ENDPOINTS_JSON RUN_ID BIND_IPV4 ALLOWED_PEER_IPV4\nfetch CONTROL_JSON CONTROL_SHA256 ENDPOINTS_JSON ENDPOINTS_SHA256 RUN_ID SOURCE_IPV4 ARTIFACT_SHA256 ARTIFACT_BYTES NEW_DESTINATION_ROOT\nreadback CONTROL_JSON CONTROL_SHA256 CACHE_SQLITE ARTIFACT_SHA256 ARTIFACT_BYTES RUN_ID NEW_OUTPUT_ROOT\nOne opaque artifact of at most 16384 bytes; external native decoding is a separate result.\n",
+      "stdout_bytes": 512,
+      "stdout_sha256": "cfb6f9417c3af7bb3577f2d0376a8f870a59bc1417a5163aa643b7cc4b6a5241"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-single-artifact-transport-20261221-518996/repo",
+      "finish_monotonic_ns": 4945470449276365,
+      "finished_unix_ns": 1797919707737856820,
+      "returncode": 0,
+      "start_monotonic_ns": 4945469882632779,
+      "started_unix_ns": 1797919707171214144,
+      "stderr": "",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cpu_quota_percent": 200,
+  "exit_code": 0,
+  "full_19_command_archive": {
+    "all_89_indexed_files_locally_verified": true,
+    "bytes": 110894,
+    "sha256": "02208ac9dca7f59e27d325128aba49b500c58c5ccb201c6a409f1d67735bb99b"
+  },
+  "historical_missing_git_blob_contents_fully_audited": false,
+  "memory_max_bytes": 4294967296,
+  "native_tests_passed": 7,
+  "new_native_build_after_freeze": false,
+  "output_complete": true,
+  "output_durable": true,
+  "real_hepta_artifact_processed_by_this_gate": false,
+  "runtime_job": "1a29c5cc6b6-d253-82ba",
+  "schema": "chain-single-artifact-native-functional-evidence-v1",
+  "source_parent": "05b0288fe6828e244987f2c9b496f47d78d0f8e2",
+  "timed_out": false,
+  "timeout_seconds": 1800
+}
