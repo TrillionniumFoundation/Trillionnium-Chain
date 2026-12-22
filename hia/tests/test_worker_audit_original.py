@@ -671,5 +671,12 @@ class AuditDisplayRecovery(unittest.TestCase):
 
 
 
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact 29 historical guards on the verified sixth parent."""
+    from hia.tests.worker_audit_verified_sixth_parent import verified_sixth_suite
+    return verified_sixth_suite(loader, Path(__file__))
+
 if __name__ == "__main__":
     unittest.main()

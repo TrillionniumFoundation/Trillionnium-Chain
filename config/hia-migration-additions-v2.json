@@ -328,6 +328,36 @@
       "hia/tests/test_worker_audit_original.py",
       "hia/tests/test_worker_audit_display_cli.py",
       "hia/tests/rust_worker_audit_display_boundary.rs"
+    ],
+    "worker-agent/audit-index-group": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/audit_index_cli.py",
+      "hia/platform/worker_decisions/audit_display_cli.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/test_worker_audit_index_cli.py",
+      "hia/tests/rust_worker_audit_index_boundary.rs",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/worker_audit_sixth_parent_original.py",
+      "hia/tests/worker_audit_verified_sixth_parent.py",
+      "hia/tests/test_worker_audit_index_original.py"
+    ],
+    "worker-agent/audit-index-wire": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/audit_index_cli.py",
+      "hia/platform/worker_decisions/audit_display_cli.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/test_worker_audit_index_cli.py",
+      "hia/tests/rust_worker_audit_index_boundary.rs",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/worker_audit_sixth_parent_original.py",
+      "hia/tests/worker_audit_verified_sixth_parent.py",
+      "hia/tests/test_worker_audit_index_original.py"
     ]
   },
   "native_foundations": [
@@ -1958,6 +1988,60 @@
       "node_integration_complete": false,
       "retirement_accepted": false,
       "scope": "Additive full-width LLM attempt decision with exact 17-byte input and 9-byte output: success, non-retriable failure, exhaustion, or continuation with original saturating u64 backoff. Input shape, outcome and attempt bounds precede output capacity; all refusals preserve output and scratch. The sole imported reader retains its frozen adapter-retry-policy source identity. Direct and explicitly pinned Selfhost machine executions cover decisions, precedence, u32 attempt and u64 delay boundaries, malformed frames and exact output extents. Adapter execution, original error text, loop state and sleep remain with the ordinary Rust consumer; whole-loop differential integration and native image inspection have separate gates. Whole-node integration, package retirement and production activation remain unaccepted."
+    },
+    {
+      "id": "worker-agent/audit-index-group-wig2",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Complete canonical Worker audit-index grouping from one ordered WIG2 input of 0 through 100000 already-converted records. HIA retains the old WIG1 leaf, owns all leaf scheduling, global ordinal rebasing and balanced eight-map merges, and returns one exact WIX1 frame. Checked native scratch has a derived 93027440-byte maximum; this is not the whole process memory bound. New Direct and pinned Selfhost small cases and a separately identified Selfhost maximum-input 100000-row run preserve complete wire/pretty bytes and atomic refusals. The selected Worker boundary retains the original main-output, query, serialization and index-write order; complete current Worker/CLI and immutable-source qualification are separate gates. Original package retirement, whole-node integration, cross-target activation and service budgets remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_index_group_wig2.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_index_group_wig2.md",
+        "hia/tests/test_worker_audit_index_group_wig2.py",
+        "hia/tests/worker_audit_index_wig2_large.py",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_index_cli.py",
+        "hia/platform/worker_decisions/audit_display_cli.py",
+        "hia/platform/worker_decisions/audit_selection_cli.py",
+        "hia/tests/test_worker_audit_index_cli.py",
+        "hia/tests/rust_worker_audit_index_boundary.rs",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/test_worker_audit_index_original.py"
+      ]
+    },
+    {
+      "id": "worker-agent/audit-index-wire-measure",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Exact complete WIX1 pretty-JSON length through the unchanged original HIA wire validator with emission disabled. Every map is validated before returning a length; output and scratch are unchanged. The selected typed boundary allocates precisely this native result and then invokes the unchanged wire emitter after the original first-row query. Empty index is 236 bytes; full 100000-row Selfhost execution is independently observed. Host grouping and host serialization fallback are absent from the selected export-index path. Generic original Rust APIs and retained tests remain intact; package retirement, whole-node integration, cross-target activation and production activation remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_index_wire_measure.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_index_wire_measure.md",
+        "hia/tests/test_worker_audit_index_wire_measure.py",
+        "hia/tests/worker_audit_index_wig2_large.py",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_index_cli.py",
+        "hia/platform/worker_decisions/audit_display_cli.py",
+        "hia/platform/worker_decisions/audit_selection_cli.py",
+        "hia/tests/test_worker_audit_index_cli.py",
+        "hia/tests/rust_worker_audit_index_boundary.rs",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/test_worker_audit_index_original.py"
+      ]
     }
   ],
   "production_activation": false,

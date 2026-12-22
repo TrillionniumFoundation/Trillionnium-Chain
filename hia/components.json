@@ -45289,6 +45289,94 @@
         ],
         "source": "src/protocol/state_root.hepta"
       }
+    ],
+    "src/worker_agent/audit_index_group_wig2.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_display_labels.hepta",
+        "functions": [
+          "wp_printable"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_select.hepta",
+        "functions": [
+          "ws_selected"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_index_group.hepta",
+        "functions": [
+          "wg_cell",
+          "wg_fields",
+          "wg_copy_key",
+          "wg_stage",
+          "wg_mask",
+          "wg_map",
+          "wg_pick",
+          "wg_member",
+          "wg_length",
+          "wg_compare",
+          "wg_group"
+        ]
+      }
+    ],
+    "src/worker_agent/audit_index_wire_measure.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_integer_size",
+          "value_integer_write",
+          "value_utf8"
+        ]
+      },
+      {
+        "source": "src/state/json_string.hepta",
+        "functions": [
+          "json_ascii_encode",
+          "json_short_escape"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_jsonl_row.hepta",
+        "functions": [
+          "wj_string_size"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_index_wire.hepta",
+        "functions": [
+          "wx_index",
+          "wx_map",
+          "wx_offsets",
+          "wx_key_after",
+          "wx_key",
+          "wx_decimal",
+          "wx_prefix",
+          "wx_map_header"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

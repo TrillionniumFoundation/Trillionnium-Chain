@@ -401,3 +401,40 @@ blobs. See [the complete audit display qualification](../../qualification/worker
 Whole-Worker and whole-chain native completion, production activation and
 package retirement remain false. The original eight-worker concurrency and
 500 ms journal deadline remain unchanged.
+
+
+## Complete audit index consumer — 2026-12-22
+
+The selected ordinary Worker now builds the complete eight-map audit index
+through HIA after the primary JSONL or Markdown file has finished writing.
+The new WIG2 owner performs leaf grouping, global ordinal rebasing, key
+comparison, merging and hit concatenation for up to the original 100,000
+selected-row limit. Rust frames canonical rows and validates the complete
+returned WIX1 structure. It retains the original first-task query, then
+measures and emits the original pretty JSON through the native WIX1 owner
+before the existing index file write.
+
+The original 64-row leaf and WIX1 serializer remain byte-for-byte unchanged.
+Two new HIA components expose global grouping and exact JSON measurement;
+the existing wire serializer supplies the third newly linked object. The
+selected path has no host grouping, sorting, merging or serialization
+fallback. The default path, eighteen-field primary export, original generic
+index helpers, query behavior and file-operation order remain available and
+preserved by the strict source inverse.
+
+The complete final qualification executed 407 default and 432 selected unit
+tests, plus ten integration tests in each profile: 859 actual Rust test
+executions. Both strict Clippy passes and formatting passed. All 38 exact
+ELF refusal controls, the original 16 audit CLI processes and 104 clock
+observations passed. Additional evidence contains 48 actual export processes
+and 30 actual query processes, ten build-profile observations, 82 source
+guards, 27 native/CLI oracle tests, ten independent Rust ABI tests and a
+separate 100,000-row high-cardinality ABI test. All 620 union sources match
+the captured snapshot and integrated Git blobs.
+
+The original journal limits remain 64 MiB and 100,000 rows. Internal Worker
+concurrency remains eight and the journal lock deadline remains 500 ms.
+The full-domain native grouping scratch bound is 93,027,440 bytes; that is
+scratch alone, not a process-memory or service-budget qualification. Whole
+Worker/chain completion, production activation and package retirement remain
+false. See [the complete audit index qualification](../../qualification/worker-audit-index-consumer-20261222/README.md).

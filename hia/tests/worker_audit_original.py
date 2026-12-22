@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The display inverse first recovers the exact selection-selected parent.
+The index inverse first recovers the exact display-selected sixth parent.
+The display inverse then recovers the exact selection-selected parent.
 The selection inverse then recovers the exact Markdown-selected parent.
 The Markdown inverse then recovers the exact reputation-selected parent.
 The existing conversion inverse then recovers the whole original file. Each
@@ -110,6 +111,41 @@ DISPLAY_TESTS_START = (b"\n#[cfg(all(test, worker_decisions_hia))]\n"
                        b"mod native_audit_display_tests {\n")
 
 
+INDEX_ACTIVE_BYTES = 71752
+INDEX_ACTIVE_SHA256 = "b8e172c40bd31098d6fc7f744531a4cb4342f0d55bfe0aff04675a651b2b6e93"
+INDEX_PARENT_BYTES = 57890
+INDEX_PARENT_SHA256 = "906f3dfa5508861680739f62cd79825150c622037c0216461d7606064f49c6a3"
+INDEX_HANDLER_BYTES = 1350
+INDEX_HANDLER_SHA256 = "ed1802cd1588ad667b41d414f652f78b4318d09d477d19e398b33105e34343e0"
+INDEX_ORIGINAL_HANDLER_BYTES = 1348
+INDEX_ORIGINAL_HANDLER_SHA256 = "da491f3d9860bab5af82458e6562d54f96dc3aef2b56683fc4e210a45f24d7b5"
+INDEX_HELPER_BYTES = 3384
+INDEX_HELPER_SHA256 = "f8367c3586fcfcbd7e9d04c77e3795b8851ca1235df841af1899c1da3565ad15"
+INDEX_PHASE_BYTES = 190
+INDEX_PHASE_SHA256 = "3e86e78b540b4609beeffc49a5dff0ef1a4cb4de8ebf0a254b02051f3d95a8bf"
+INDEX_BUILDER_BYTES = 2714
+INDEX_BUILDER_SHA256 = "cb42f0973e119189ee102cb0551e4592f5ceb0b076d015aec7089d39ff876241"
+INDEX_GATE_BYTES = 45
+INDEX_GATE_SHA256 = "bfc94cbab7a651e0dab82727e0d01a66c56db561cc1eeb577435e43e4ccd3e63"
+INDEX_TESTS_BYTES = 10386
+INDEX_TESTS_SHA256 = "3d34b6c03b64ebf4ef954bf13c75ee243e27af78ae2ea04c2d5bf7d808bab544"
+INDEX_HANDLER_START = b"pub(crate) fn handle_export_audit("
+INDEX_HELPER_START = b"struct PreparedAuditExportIndex {\n"
+INDEX_HELPER_END = b"fn collect_audit_exports("
+INDEX_PHASE_DECLARATION = b"pub(crate) fn audit_status_phase("
+INDEX_BUILDER_DECLARATION = b"pub(crate) fn build_audit_export_index("
+INDEX_TESTS_START = (b"\n#[cfg(all(test, worker_decisions_hia))]\n"
+                     b"mod native_audit_index_tests {\n")
+INDEX_HANDLER_REPLACEMENTS = (
+    (b"    let index = prepare_export_audit_index(&exports)?;\n",
+     b"    let index = build_audit_export_index(&exports);\n"),
+    (b"        let _ = query_audit_export_by_task_id(&exports, index.for_query(), first.task_id);\n",
+     b"        let _ = query_audit_export_by_task_id(&exports, &index, first.task_id);\n"),
+    (b"    fs::write(&index_file, index.serialize_pretty()?)?;\n",
+     b"    fs::write(&index_file, serde_json::to_string_pretty(&index)?)?;\n"),
+)
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -189,6 +225,86 @@ def display_tests_region(raw):
     require(exact(raw[start:], DISPLAY_TESTS_BYTES, DISPLAY_TESTS_SHA256),
             "Selected audit display tests bytes differ")
     return start, len(raw)
+
+
+def index_handler_region(raw):
+    require(raw.count(INDEX_HANDLER_START) == raw.count(INDEX_HELPER_START) == 1,
+            "Selected audit index handler boundary differs")
+    start, end = raw.index(INDEX_HANDLER_START), raw.index(INDEX_HELPER_START)
+    require(end > start and exact(raw[start:end], INDEX_HANDLER_BYTES, INDEX_HANDLER_SHA256),
+            "Selected audit index handler bytes differ")
+    return start, end
+
+
+def index_helper_region(raw):
+    require(raw.count(INDEX_HELPER_START) == raw.count(INDEX_HELPER_END) == 1,
+            "Selected audit index helper boundary differs")
+    start, end = raw.index(INDEX_HELPER_START), raw.index(INDEX_HELPER_END)
+    require(end > start and exact(raw[start:end], INDEX_HELPER_BYTES, INDEX_HELPER_SHA256),
+            "Selected audit index helper bytes differ")
+    return start, end
+
+
+def index_retained_region(raw, declaration, length, identity):
+    start_marker = CFG + declaration
+    require(raw.count(declaration) == raw.count(start_marker) == 1
+            and raw.count(CFG + start_marker) == 0,
+            "Selected audit index retained helper boundary differs")
+    start = raw.index(start_marker)
+    body = converter_block(raw, declaration) + b"\n"
+    end = start + len(CFG) + len(body)
+    require(exact(raw[start:start + len(CFG)], INDEX_GATE_BYTES, INDEX_GATE_SHA256)
+            and exact(body, length, identity)
+            and raw[start + len(CFG):end] == body,
+            "Retained original audit index helper changed")
+    return start, end
+
+
+def index_tests_region(raw):
+    require(raw.count(INDEX_TESTS_START) == 1,
+            "Selected audit index tests boundary differs")
+    start = raw.index(INDEX_TESTS_START)
+    require(exact(raw[start:], INDEX_TESTS_BYTES, INDEX_TESTS_SHA256),
+            "Selected audit index tests bytes differ")
+    return start, len(raw)
+
+
+def recover_index_parent(raw):
+    # This entry accepts only active seven. Earlier complete fixed files are
+    # historical inputs to recover_original_audit, never an active-seven bind.
+    handler_start, handler_end = index_handler_region(raw)
+    helper_start, helper_end = index_helper_region(raw)
+    phase_start, phase_end = index_retained_region(
+        raw, INDEX_PHASE_DECLARATION, INDEX_PHASE_BYTES, INDEX_PHASE_SHA256)
+    builder_start, builder_end = index_retained_region(
+        raw, INDEX_BUILDER_DECLARATION, INDEX_BUILDER_BYTES, INDEX_BUILDER_SHA256)
+    tests_start, tests_end = index_tests_region(raw)
+    require(phase_start < phase_end <= builder_start < builder_end <= handler_start
+            < handler_end == helper_start < helper_end <= tests_start < tests_end,
+            "Selected audit index region order differs")
+    prior_handler = raw[handler_start:handler_end]
+    for selected, original in INDEX_HANDLER_REPLACEMENTS:
+        require(prior_handler.count(selected) == 1 and prior_handler.count(original) == 0,
+                "Selected audit index caller differs")
+        prior_handler = prior_handler.replace(selected, original, 1)
+    require(exact(prior_handler, INDEX_ORIGINAL_HANDLER_BYTES, INDEX_ORIGINAL_HANDLER_SHA256),
+            "Retained display-selected audit handler changed")
+    replacements = (
+        (tests_start, tests_end, b""),
+        (helper_start, helper_end, b""),
+        (handler_start, handler_end, prior_handler),
+        (builder_start, builder_start + len(CFG), b""),
+        (phase_start, phase_start + len(CFG), b""),
+    )
+    parent = raw
+    for start, end, replacement in replacements:
+        parent = parent[:start] + replacement + parent[end:]
+    require(exact(parent, INDEX_PARENT_BYTES, INDEX_PARENT_SHA256),
+            "Retained display-selected audit parent changed")
+    require(exact(raw, INDEX_ACTIVE_BYTES, INDEX_ACTIVE_SHA256),
+            "Selected audit index module changed")
+    return parent
+
 
 
 def recover_display_parent(raw):
@@ -284,6 +400,17 @@ def recover_markdown_parent(raw):
 
 
 def recover_original_audit(raw):
+    # Historical files are accepted only at their complete fixed identities.
+    # Every other input must first pass the active seventh inverse.
+    historical = (
+        (DISPLAY_ACTIVE_BYTES, DISPLAY_ACTIVE_SHA256),
+        (DISPLAY_PARENT_BYTES, DISPLAY_PARENT_SHA256),
+        (SELECTION_PARENT_BYTES, SELECTION_PARENT_SHA256),
+        (MARKDOWN_PARENT_BYTES, MARKDOWN_PARENT_SHA256),
+        (ORIGINAL_BYTES, ORIGINAL_SHA256),
+    )
+    if not any(exact(raw, length, identity) for length, identity in historical):
+        raw = recover_index_parent(raw)
     if not exact(raw, ORIGINAL_BYTES, ORIGINAL_SHA256):
         raw = recover_markdown_parent(raw)
         start, end = selected_region(raw)
@@ -319,16 +446,17 @@ def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    # Preserve the older Markdown/selection rollback diagnostics. Their active
-    # regions are unchanged; the reputation region is verified in the exact
-    # display parent because its selected converter prefix has now migrated.
-    markdown_selected_region(active)
-    selection_selected_region(active)
-    display_parent = recover_display_parent(active)
+    index_parent = recover_index_parent(active)
+    # Historical selection and display-test extents are verified in the exact
+    # recovered sixth parent. The changed handler and appended index tests
+    # belong to active seven and are not mislabeled as sixth source.
+    markdown_selected_region(index_parent)
+    selection_selected_region(index_parent)
+    display_parent = recover_display_parent(index_parent)
     selected_region(display_parent)
-    display_selected_region(active)
-    display_schema_region(active)
-    display_tests_region(active)
+    display_selected_region(index_parent)
+    display_schema_region(index_parent)
+    display_tests_region(index_parent)
     return {
         "retained_file_bytes": ORIGINAL_BYTES,
         "retained_file_sha256": ORIGINAL_SHA256,
@@ -369,5 +497,25 @@ def original_audit_binding(root=ROOT):
         "display_schema_cfg_sha256": DISPLAY_SCHEMA_CFG_SHA256,
         "display_selected_tests_bytes": DISPLAY_TESTS_BYTES,
         "display_selected_tests_sha256": DISPLAY_TESTS_SHA256,
+        "index_projection_applied": True,
+        "index_parent_file_bytes": INDEX_PARENT_BYTES,
+        "index_parent_file_sha256": INDEX_PARENT_SHA256,
+        "index_selected_handler_bytes": INDEX_HANDLER_BYTES,
+        "index_selected_handler_sha256": INDEX_HANDLER_SHA256,
+        "index_original_handler_bytes": INDEX_ORIGINAL_HANDLER_BYTES,
+        "index_original_handler_sha256": INDEX_ORIGINAL_HANDLER_SHA256,
+        "index_selected_helper_bytes": INDEX_HELPER_BYTES,
+        "index_selected_helper_sha256": INDEX_HELPER_SHA256,
+        "index_original_phase_bytes": INDEX_PHASE_BYTES,
+        "index_original_phase_sha256": INDEX_PHASE_SHA256,
+        "index_original_builder_bytes": INDEX_BUILDER_BYTES,
+        "index_original_builder_sha256": INDEX_BUILDER_SHA256,
+        "index_retained_cfg_bytes_each": INDEX_GATE_BYTES,
+        "index_retained_cfg_sha256_each": INDEX_GATE_SHA256,
+        "index_selected_tests_bytes": INDEX_TESTS_BYTES,
+        "index_selected_tests_sha256": INDEX_TESTS_SHA256,
+        "selection_selected_region_source": "verified_index_parent",
+        "display_selected_tests_source": "verified_index_parent",
+        "display_parent_source": "verified_index_parent",
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

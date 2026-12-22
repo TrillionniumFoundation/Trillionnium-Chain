@@ -48,6 +48,12 @@ ENTRIES = (
      "trnm_worker_audit_select_hia_v1"),
     ("audit_display_labels", "hia/src/worker_agent/audit_display_labels.hepta",
      "trnm_worker_audit_display_labels_hia_v1"),
+    ("audit_index_group_wig2", "hia/src/worker_agent/audit_index_group_wig2.hepta",
+     "trnm_worker_audit_index_group_wig2_hia_v1"),
+    ("audit_index_wire_measure", "hia/src/worker_agent/audit_index_wire_measure.hepta",
+     "trnm_worker_audit_index_wire_measure_hia_v1"),
+    ("audit_index_wire", "hia/src/worker_agent/audit_index_wire.hepta",
+     "trnm_worker_audit_index_wire_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -81,6 +87,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_selection.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_display.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_index.rs",
 )
 
 
@@ -123,6 +130,19 @@ def source_map():
                   ROOT / "hia/tests/rust_worker_audit_display_boundary.rs",
                   ROOT / "hia/tests/test_worker_audit_display_cli.py",
                   ROOT / "hia/platform/worker_decisions/audit_display_cli.py",
+                  ROOT / "hia/tests/worker_audit_sixth_parent_original.py",
+                  ROOT / "hia/tests/worker_audit_verified_sixth_parent.py",
+                  ROOT / "hia/tests/test_worker_audit_index_original.py",
+                  ROOT / "hia/tests/test_worker_audit_index_group.py",
+                  ROOT / "hia/tests/test_worker_audit_index_wire.py",
+                  ROOT / "hia/tests/test_worker_audit_index_group_wig2.py",
+                  ROOT / "hia/tests/test_worker_audit_index_wire_measure.py",
+                  ROOT / "hia/tests/worker_audit_index_wig2_large.py",
+                  ROOT / "hia/tests/rust_worker_audit_index_boundary.rs",
+                  ROOT / "hia/tests/test_worker_audit_index_cli.py",
+                  ROOT / "hia/platform/worker_decisions/audit_index_cli.py",
+                  ROOT / "hia/src/worker_agent/audit_index_group_wig2.md",
+                  ROOT / "hia/src/worker_agent/audit_index_wire_measure.md",
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))

@@ -1,0 +1,43 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_index_wix1_measure
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  native_size:usize = buffer.len(input)
+  size:u64 = int.cast(native_size) {"mode":"wrap"}
+  minimum:u64 = const() {"value":40}
+  enough:bool = compare.ge(size,minimum)
+  branch enough bound(input,output,size) malformed()
+block bound(bi:readbuf,bo:mutbuf,bn:u64)
+  maximum:u64 = const() {"value":4294967293}
+  allowed:bool = compare.le(bn,maximum)
+  branch allowed header(bi,bo,bn) capacity()
+block header(hi:readbuf,ho:mutbuf,hn:u64)
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  expected:u64 = const() {"value":827869527}
+  magic:u64 = call(hi,zero,four) {"function":"wa_read"}
+  records:u64 = call(hi,four,four) {"function":"wa_read"}
+  max_records:u64 = const() {"value":100000}
+  ours:bool = compare.eq(magic,expected)
+  bounded:bool = compare.le(records,max_records)
+  valid:bool = bool.and(ours,bounded)
+  branch valid measure(hi,ho,hn,records) malformed()
+block measure(mi:readbuf,mo:mutbuf,mn:u64,mr:u64)
+  no:bool = const() {"value":false}
+  bytes:u64 = call(mi,mo,mn,mr,no) {"function":"wx_index"}
+  none:u64 = const() {"value":0}
+  valid_measure:bool = compare.ne(bytes,none)
+  branch valid_measure representable(bytes) malformed()
+block representable(needed:u64)
+  maximum_return:u64 = const() {"value":4294967293}
+  fits:bool = compare.le(needed,maximum_return)
+  branch fits done(needed) capacity()
+block done(value:u64)
+  result:u32 = int.cast(value) {"mode":"wrap"}
+  ret(result)
+block malformed()
+  invalid:u32 = const() {"value":4294967295}
+  ret(invalid)
+block capacity()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end

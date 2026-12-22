@@ -68,6 +68,7 @@ pub(crate) struct AuditExportIndex {
     pub(crate) by_provenance_fingerprint: BTreeMap<String, Vec<usize>>,
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn audit_status_phase(status: &str) -> &'static str {
     match status {
         "completed" | "slashed" | "rejected" | "cancelled" => "terminal",
@@ -75,6 +76,7 @@ pub(crate) fn audit_status_phase(status: &str) -> &'static str {
     }
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn build_audit_export_index(
     exports: &[EnterpriseAuditExportRecord],
 ) -> AuditExportIndex {
@@ -887,12 +889,12 @@ pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -
         }
     }
 
-    let index = build_audit_export_index(&exports);
+    let index = prepare_export_audit_index(&exports)?;
     if let Some(first) = exports.first() {
-        let _ = query_audit_export_by_task_id(&exports, &index, first.task_id);
+        let _ = query_audit_export_by_task_id(&exports, index.for_query(), first.task_id);
     }
     let index_file = audit_export_index_path(&output_file);
-    fs::write(&index_file, serde_json::to_string_pretty(&index)?)?;
+    fs::write(&index_file, index.serialize_pretty()?)?;
 
     println!(
         "[agent] exported audit records={} file={} index_file={} format={:?}",
@@ -902,6 +904,96 @@ pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -
         detect_audit_export_format(&output_file)
     );
     Ok(())
+}
+
+struct PreparedAuditExportIndex {
+    index: AuditExportIndex,
+    #[cfg(worker_decisions_hia)]
+    wire: trnm_worker_task_state_boundary::audit_index::IndexWire,
+}
+
+impl PreparedAuditExportIndex {
+    fn for_query(&self) -> &AuditExportIndex {
+        #[cfg(all(test, worker_decisions_hia))]
+        AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow_mut().push("query"));
+        &self.index
+    }
+
+    fn serialize_pretty(&self) -> Result<String> {
+        #[cfg(not(worker_decisions_hia))]
+        {
+            Ok(serde_json::to_string_pretty(&self.index)?)
+        }
+        #[cfg(worker_decisions_hia)]
+        {
+            // Measurement and emission happen only here, after the handler's
+            // original first-task query. Reuse the exact native grouped wire.
+            let json = self
+                .wire
+                .serialize_pretty()
+                .map_err(|error| anyhow!("native audit index serialization failed: {error:?}"))?;
+            #[cfg(test)]
+            AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow_mut().push("serialize"));
+            Ok(json)
+        }
+    }
+}
+
+fn prepare_export_audit_index(
+    exports: &[EnterpriseAuditExportRecord],
+) -> Result<PreparedAuditExportIndex> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        Ok(PreparedAuditExportIndex {
+            index: build_audit_export_index(exports),
+        })
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        use trnm_worker_task_state_boundary::audit_index::{group, IndexRow};
+
+        // These are the complete already-selected and converted rows, in their
+        // original order. No Rust key construction, normalization, grouping,
+        // sorting or chunking takes place on the selected path.
+        let rows: Vec<_> = exports
+            .iter()
+            .map(|record| IndexRow {
+                task_id: record.task_id,
+                status: record.status.as_str(),
+                provider: record.provider.as_deref(),
+                model: record.model.as_deref(),
+                agent_protocol: record.agent_protocol.as_deref(),
+                compliance_profile: record.compliance_profile.as_deref(),
+                provenance_fingerprint: record.provenance_fingerprint.as_deref(),
+            })
+            .collect();
+        let native = group(&rows)
+            .map_err(|error| anyhow!("native audit index grouping failed: {error:?}"))?;
+        #[cfg(test)]
+        AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow_mut().push("group"));
+        let maps = native.maps;
+        Ok(PreparedAuditExportIndex {
+            index: AuditExportIndex {
+                version: 1,
+                total_records: maps.total_records,
+                by_task_id: maps.by_task_id,
+                by_status: maps.by_status,
+                by_status_phase: maps.by_status_phase,
+                by_provider: maps.by_provider,
+                by_model: maps.by_model,
+                by_agent_protocol: maps.by_agent_protocol,
+                by_compliance_profile: maps.by_compliance_profile,
+                by_provenance_fingerprint: maps.by_provenance_fingerprint,
+            },
+            wire: native.wire,
+        })
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static AUDIT_INDEX_NATIVE_STAGES: std::cell::RefCell<Vec<&'static str>> =
+        const { std::cell::RefCell::new(Vec::new()) };
 }
 
 fn collect_audit_exports(
@@ -1519,6 +1611,264 @@ mod native_audit_display_tests {
             let mut rec = record();
             set_label(&mut rec, 1, Some("m".repeat(bytes)));
             assert_eq!(compare(&rec).model, None);
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_index_tests {
+    use super::*;
+
+    fn record(index: usize, status: &str) -> MessageIngressRecord {
+        serde_json::from_value(serde_json::json!({
+            "request_id": format!("index|鏈\n\0{}", index % 3),
+            "task_id": ([2, 10, 20, u64::MAX, 0, 1][index % 6]),
+            "channel": "fixture",
+            "user_id": "local-test",
+            "session_id": "native-audit-index",
+            "text": "complete index fixture",
+            "idempotency_key": format!("native-audit-index-{index}"),
+            "status": status,
+            "created_at_unix_ms": index,
+            "provider_request_id": format!(" request-{index} "),
+            "provenance_schema_version": if index.is_multiple_of(5) { "llm1" } else { "LLM/v2" },
+            "llm_provenance": {
+                "provider": ([" Acme ", "Acme West", "Acme!", "acme", "A\"\\B"][index % 5]),
+                "model": if index.is_multiple_of(7) { String::new() } else { "M".repeat(128) },
+                "adapter": "local",
+                "agent_protocol": if index.is_multiple_of(3) { "A2A" } else { "MCP" },
+                "compliance_profile": if index.is_multiple_of(5) { "  " } else { "AUDIT_READONLY_V1" }
+            },
+            "reputation_delta": (index % 11) as i32 - 5
+        }))
+        .unwrap()
+    }
+
+    fn reset_stages() {
+        AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow_mut().clear());
+    }
+
+    fn stages() -> Vec<&'static str> {
+        AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow().clone())
+    }
+
+    fn compare(exports: &[EnterpriseAuditExportRecord]) {
+        let original = build_audit_export_index(exports);
+        reset_stages();
+        let prepared = prepare_export_audit_index(exports).unwrap();
+        assert_eq!(stages(), ["group"]);
+        assert!(
+            prepared.index == original,
+            "native complete canonical index differs from the preserved original builder"
+        );
+        validate_audit_export_index(&prepared.index, exports.len()).unwrap();
+        if let Some(first) = exports.first() {
+            assert_eq!(
+                query_audit_export_by_task_id(exports, prepared.for_query(), first.task_id),
+                query_audit_export_by_task_id(exports, &original, first.task_id)
+            );
+            if let Some(fingerprint) = first.provenance_fingerprint.as_deref() {
+                assert_eq!(
+                    query_audit_export_by_provenance_fingerprint(
+                        exports,
+                        &prepared.index,
+                        fingerprint,
+                    ),
+                    query_audit_export_by_provenance_fingerprint(exports, &original, fingerprint)
+                );
+            }
+        }
+        let json = prepared.serialize_pretty().unwrap();
+        assert!(
+            json == serde_json::to_string_pretty(&original).unwrap(),
+            "native entire pretty JSON differs from the original serde output"
+        );
+        assert!(!json.ends_with('\n'));
+        assert_eq!(
+            stages(),
+            if exports.is_empty() {
+                vec!["group", "serialize"]
+            } else {
+                vec!["group", "query", "serialize"]
+            }
+        );
+    }
+
+    fn original_exports(records: &[MessageIngressRecord]) -> Vec<EnterpriseAuditExportRecord> {
+        records
+            .iter()
+            .filter(|record| {
+                matches!(
+                    record.status.as_str(),
+                    "reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"
+                )
+            })
+            .map(to_enterprise_audit_export_original)
+            .collect()
+    }
+
+    fn write_journal(path: &Path, records: &[MessageIngressRecord]) {
+        let mut bytes = Vec::new();
+        for record in records {
+            bytes.extend_from_slice(&serde_json::to_vec(record).unwrap());
+            bytes.push(b'\n');
+        }
+        fs::write(path, bytes).unwrap();
+    }
+
+    fn expected_export(exports: &[EnterpriseAuditExportRecord], markdown: bool) -> Vec<u8> {
+        if markdown {
+            render_enterprise_audit_markdown_original(exports).into_bytes()
+        } else {
+            let mut bytes = Vec::new();
+            for export in exports {
+                bytes.extend_from_slice(&serde_json::to_vec(export).unwrap());
+                bytes.push(b'\n');
+            }
+            bytes
+        }
+    }
+
+    #[test]
+    fn selected_audit_index_canonical_maps_and_leaf_boundaries_match_original() {
+        let statuses = [
+            "rejected",
+            "failed_adapter",
+            "failed_submission",
+            "reveal_submitted",
+        ];
+        let exports: Vec<_> = (0..257)
+            .map(|i| to_enterprise_audit_export(&record(i, statuses[i % 4])))
+            .collect();
+        for count in [0, 1, 63, 64, 65, 127, 128, 129, 255, 256, 257] {
+            compare(&exports[..count]);
+        }
+        let original = build_audit_export_index(&exports);
+        let keys: Vec<_> = original.by_task_id.keys().map(String::as_str).collect();
+        assert_eq!(keys, ["0", "1", "10", "18446744073709551615", "2", "20"]);
+        assert!(original.by_provider.contains_key("A\"\\B"));
+        assert!(original.by_status_phase.contains_key("active"));
+        assert!(original.by_status_phase.contains_key("terminal"));
+        assert_eq!(original.total_records, 257);
+    }
+
+    #[test]
+    fn selected_audit_index_full_100000_row_domain_matches_complete_original() {
+        let base = to_enterprise_audit_export(&record(1, "rejected"));
+        let provider = "P".repeat(64);
+        let model = "M".repeat(128);
+        let compliance = format!("c{}-001", "a".repeat(59));
+        let exports: Vec<_> = (0..100_000)
+            .map(|i| {
+                let mut export = base.clone();
+                export.task_id = if i == 0 {
+                    u64::MAX
+                } else {
+                    (99_999 - i) as u64
+                };
+                export.status = [
+                    "rejected",
+                    "failed_adapter",
+                    "failed_submission",
+                    "reveal_submitted",
+                ][i % 4]
+                    .to_owned();
+                export.provider = Some(provider.clone());
+                export.model = Some(model.clone());
+                export.agent_protocol = Some(if i % 2 == 0 { "a2a" } else { "mcp" }.into());
+                export.compliance_profile = Some(compliance.clone());
+                export
+            })
+            .collect();
+        assert_eq!(exports.len(), 100_000);
+        assert!(exports.iter().all(|export| {
+            export
+                .provenance_fingerprint
+                .as_ref()
+                .is_some_and(|value| value.len() == 64)
+        }));
+        compare(&exports);
+    }
+
+    #[test]
+    fn selected_audit_index_actual_handler_keeps_complete_files_and_query_order() {
+        let directory = tempfile::tempdir().unwrap();
+        let ingress = directory.path().join("ingress.jsonl");
+        let statuses = [
+            "pending",
+            "rejected",
+            "failed_adapter",
+            "failed_submission",
+            "reveal_submitted",
+            "Rejected",
+            "rejected ",
+            "已拒绝",
+            "rejected\0",
+        ];
+        let records: Vec<_> = (0..300)
+            .map(|i| record(i, statuses[i % statuses.len()]))
+            .collect();
+        let expected = original_exports(&records);
+        assert!(expected.len() > 128);
+        write_journal(&ingress, &records);
+        for (extension, markdown) in [("jsonl", false), ("md", true)] {
+            let output = directory.path().join(format!("audit.{extension}"));
+            reset_stages();
+            handle_export_audit(ingress.clone(), output.clone()).unwrap();
+            assert_eq!(stages(), ["group", "query", "serialize"]);
+            assert_eq!(
+                fs::read(&output).unwrap(),
+                expected_export(&expected, markdown)
+            );
+            assert_eq!(
+                fs::read(audit_export_index_path(&output)).unwrap(),
+                serde_json::to_vec_pretty(&build_audit_export_index(&expected)).unwrap()
+            );
+        }
+    }
+
+    #[test]
+    fn selected_audit_index_empty_and_write_failure_keep_original_phase_order() {
+        let directory = tempfile::tempdir().unwrap();
+        let ingress = directory.path().join("ingress.jsonl");
+        for (case, records) in [
+            ("empty", Vec::new()),
+            (
+                "excluded",
+                vec![record(0, "pending"), record(1, "Rejected")],
+            ),
+        ] {
+            write_journal(&ingress, &records);
+            for (extension, markdown) in [("jsonl", false), ("md", true)] {
+                let output = directory.path().join(format!("{case}.{extension}"));
+                reset_stages();
+                handle_export_audit(ingress.clone(), output.clone()).unwrap();
+                assert_eq!(stages(), ["group", "serialize"]);
+                assert_eq!(fs::read(&output).unwrap(), expected_export(&[], markdown));
+                let bytes = fs::read(audit_export_index_path(&output)).unwrap();
+                assert_eq!(bytes.len(), 236);
+                assert_eq!(
+                    bytes,
+                    serde_json::to_vec_pretty(&build_audit_export_index(&[])).unwrap()
+                );
+            }
+        }
+        let records = [record(0, "rejected"), record(1, "failed_adapter")];
+        let expected = original_exports(&records);
+        write_journal(&ingress, &records);
+        for (extension, markdown) in [("jsonl", false), ("md", true)] {
+            let output = directory.path().join(format!("failure.{extension}"));
+            let index_path = audit_export_index_path(&output);
+            fs::create_dir(&index_path).unwrap();
+            reset_stages();
+            assert!(handle_export_audit(ingress.clone(), output.clone()).is_err());
+            assert_eq!(stages(), ["group", "query", "serialize"]);
+            assert_eq!(
+                fs::read(&output).unwrap(),
+                expected_export(&expected, markdown)
+            );
+            assert!(index_path.is_dir());
+            assert_eq!(fs::read_dir(index_path).unwrap().count(), 0);
         }
     }
 }
