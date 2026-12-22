@@ -138,6 +138,9 @@ class Integrity(unittest.TestCase):
                 (root/name).mkdir(parents=True,exist_ok=True)
             (root/'trillionnium/Cargo.toml').write_text('[workspace]\nmembers=[]\n')
             (root/'trillionnium/Cargo.lock').write_text('SOURCE_ONLY_FIXTURE_NOT_A_CARGO_BUILD\n')
+            toolchain=root/'rust-toolchain.toml'
+            toolchain_raw=(self.repository/'rust-toolchain.toml').read_bytes()
+            toolchain.write_bytes(toolchain_raw)
             (root/oracle.STORE).write_text('// source-only original inventory fixture\n')
             main=root/'trillionnium/crates/trnm-mvcc-fee/Cargo.toml'
             main.write_text('[package]\nname="trnm-mvcc-fee"\nversion="0.1.0"\n[dependencies]\ntrnm-protocol={path="../trnm-protocol"}\n')
@@ -146,6 +149,13 @@ class Integrity(unittest.TestCase):
             source.write_text('const DATA: &str=include_str!("../../../../tests/vectors/example.json");\n')
             fixture=root/'tests/vectors/example.json';fixture.write_bytes(b'{"n":1}\n')
             before=oracle.original_manifest(root)
+            self.assertEqual(before['rust-toolchain.toml'],oracle.file_identity(toolchain));counted()
+            toolchain.write_bytes(toolchain_raw+b'\n# source-only toolchain binding control\n')
+            self.assertNotEqual(oracle.original_manifest(root)['rust-toolchain.toml'],before['rust-toolchain.toml']);counted()
+            toolchain.unlink()
+            with self.assertRaises((ValueError,OSError)):oracle.original_manifest(root)
+            counted();toolchain.write_bytes(toolchain_raw)
+            self.assertEqual(oracle.original_manifest(root),before);counted()
             self.assertEqual(before['tests/vectors/example.json'],oracle.file_identity(fixture));counted()
             fixture.unlink()
             with self.assertRaises((ValueError,OSError)):oracle.original_manifest(root)
