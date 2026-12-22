@@ -17,6 +17,7 @@ from checkpoint_transport import (
 
 SCHEMA = "trajectory-useful-learning-durable-owner-v2"
 EVENT_SCHEMA = SCHEMA + "/event"
+COMPLETION_SCHEMA = SCHEMA + "/reserved-cancel-close-v1"
 PERMISSIONS = {
     "execution_authenticated": False, "independence_authenticated": False,
     "disclosure_authorized": False, "reward_authorized": False,
@@ -77,6 +78,16 @@ def decode_plan(value):
 
 class CommitUncertain(CheckpointError):
     """No disclosure result. Resolve by retrying the identical complete request."""
+
+
+
+@dataclass(frozen=True)
+class _TransitionPlan:
+    """Immutable, uncommitted bytes; never a current native checkpoint capability."""
+    request_bytes: bytes
+    state_bytes: bytes
+    target_bytes: bytes
+    object_bytes: tuple
 
 
 class TrialOwner:
@@ -179,6 +190,136 @@ class TrialOwner:
             "result": event["result"],
         }
 
+    def _plan(self, checkpoint, state, request):
+        """Compute the original transition bytes without allocating or advancing."""
+        closed(request, "request_id expected_checkpoint operation payload", "operation request")
+        request = decode(canonical(request))
+        request_id = request["request_id"]
+        gate.root(request_id)
+        operation = request["operation"]
+        gate.require(type(operation) is str and type(request["payload"]) is dict, "operation input")
+        actual = None if checkpoint is None else checkpoint.head
+        if request["expected_checkpoint"] != actual:
+            raise CompareFailed("stale owner checkpoint")
+        extra = ()
+        if state is None:
+            gate.require(operation == "initialize" and request["payload"] == {}, "uninitialized owner")
+            state = dict(schema=SCHEMA, policy=asdict(self.policy), generation=0,
+                         allocated_alpha_ppm=0, study_count=0, closed_studies=[], exposure_roots=[],
+                         current=None, requests={}, last_event=None)
+            result = dict(decision="OwnerInitialized", **PERMISSIONS)
+            generation = 0
+        else:
+            gate.require(operation != "initialize", "owner already initialized")
+            gate.require(request_id not in state["requests"], "request identifier already committed")
+            gate.require(len(state["requests"]) < self.policy.maximum_operations, "operation capacity exhausted")
+            state = deepcopy(state)
+            if operation == "close_study" and state["current"] is not None:
+                extra = (canonical(state["current"]),)
+            result = self._transition(state, operation, request["payload"])
+            generation = checkpoint.generation + 1
+        event = dict(schema=EVENT_SCHEMA, generation=generation, before_checkpoint=actual,
+                     before_state=None if checkpoint is None else checkpoint.state_root,
+                     request=request, request_digest=identity(request), result=result)
+        event_bytes = canonical(event)
+        event_root = identity(event)
+        state.update(generation=generation, last_event=event_root)
+        state["requests"][request_id] = event_root
+        state_bytes = canonical(state)
+        target = checkpoint_bytes(self.policy.owner_scope, self.policy.root, generation,
+                                  ZERO if checkpoint is None else checkpoint.raw[640:],
+                                  identity(state), event_root)
+        return _TransitionPlan(canonical(request), state_bytes, target,
+                               extra + (event_bytes, state_bytes))
+
+    def _completion_plans(self, checkpoint, state):
+        """One deterministic owner-controlled cancel/close path, with no writes.
+
+        Planning an abort is not evidence that an abort happened. The caller
+        must later choose and commit that exact request through the native CAS.
+        This does not reserve arbitrary finish payloads, execution, or payment.
+        """
+        if state is None or state["current"] is None:
+            return ()
+        result = []
+        if state["current"]["gate_state"]["pending"] is not None:
+            pending = state["current"]["gate_state"]["pending"]
+            request = dict(
+                request_id=identity([COMPLETION_SCHEMA, self.policy.root, checkpoint.head, "cancel-request"]),
+                expected_checkpoint=checkpoint.head, operation="abort",
+                payload=dict(
+                    plan_digest=gate.digest(state["current"]["plan"]),
+                    pending_digest=gate.digest(pending), reason="cancelled",
+                    owner_evidence_root=identity([
+                        COMPLETION_SCHEMA, self.policy.root, checkpoint.head,
+                        "owner-cancellation-control-intent",
+                    ]),
+                ),
+            )
+            planned = self._plan(checkpoint, state, request)
+            result.append(planned)
+            checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
+            state = decode(planned.state_bytes)
+        request = dict(
+            request_id=identity([COMPLETION_SCHEMA, self.policy.root, checkpoint.head, "close-request"]),
+            expected_checkpoint=checkpoint.head, operation="close_study",
+            payload=dict(
+                plan_digest=gate.digest(state["current"]["plan"]),
+                reason_evidence_root=identity([
+                    COMPLETION_SCHEMA, self.policy.root, checkpoint.head, "owner-study-closure-control-intent",
+                ]),
+            ),
+        )
+        result.append(self._plan(checkpoint, state, request))
+        return tuple(result)
+
+    def _materialize_plan(self, planned):
+        for raw in planned.object_bytes:
+            value = decode(raw)
+            gate.require(self.objects.put(value) == identity(value), "materialized object identity differs")
+        self._check_state(
+            decode(planned.state_bytes),
+            decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root),
+        )
+
+    def _verify_materialized_plan(self, planned):
+        for raw in planned.object_bytes:
+            value = self.objects.get(identity(decode(raw)))
+            gate.require(canonical(value) == raw, "reserved completion object differs")
+        self._check_state(
+            decode(planned.state_bytes),
+            decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root),
+        )
+
+    def reserved_completion(self, expected_checkpoint):
+        """Read the already-materialized exact requests for the current head.
+
+        The returned request dictionaries are historical control intents, not
+        authority. Missing legacy/corrupt objects are not silently recreated.
+        A caller may retain the exact request and retry apply after a lost ACK.
+        """
+        gate.root(expected_checkpoint)
+        checkpoint, state = self._load()
+        if checkpoint is None or checkpoint.head != expected_checkpoint:
+            raise CompareFailed("stale completion checkpoint")
+        plans = self._completion_plans(checkpoint, state)
+        for planned in plans:
+            self._verify_materialized_plan(planned)
+        self.objects.revalidate()
+        return tuple(decode(planned.request_bytes) for planned in plans)
+
+    def complete_reserved(self, expected_checkpoint):
+        """Commit at most one pre-materialized step after an explicit choice.
+
+        A pending trial first becomes Aborted; a second call closes the study.
+        No lifetime alpha, exposure, request, or trial budget is refunded.
+        The native owner is still the only mutable head. Availability of that
+        owner, disk fsync, and arbitrary finish capacity are not guaranteed.
+        """
+        requests = self.reserved_completion(expected_checkpoint)
+        gate.require(bool(requests), "no reserved completion for a closed owner")
+        return self.apply(**requests[0])
+
     def apply(self, request_id, expected_checkpoint, operation, payload):
         """Exact request retries recover the original result, even after later commits.
 
@@ -200,29 +341,16 @@ class TrialOwner:
         actual = None if checkpoint is None else checkpoint.head
         if actual != expected_checkpoint:
             raise CompareFailed("stale owner checkpoint")
-        if state is None:
-            gate.require(operation == "initialize" and request["payload"] == {}, "uninitialized owner")
-            state = dict(schema=SCHEMA, policy=asdict(self.policy), generation=0,
-                         allocated_alpha_ppm=0, study_count=0, closed_studies=[], exposure_roots=[],
-                         current=None, requests={}, last_event=None)
-            result = dict(decision="OwnerInitialized", **PERMISSIONS)
-            generation = 0
-        else:
-            gate.require(operation != "initialize", "owner already initialized")
-            gate.require(len(state["requests"]) < self.policy.maximum_operations, "operation capacity exhausted")
-            state = deepcopy(state)
-            result = self._transition(state, operation, request["payload"])
-            generation = checkpoint.generation + 1
-        event = dict(schema=EVENT_SCHEMA, generation=generation, before_checkpoint=actual,
-                     before_state=None if checkpoint is None else checkpoint.state_root,
-                     request=request, request_digest=identity(request), result=result)
-        event_root = self.objects.put(event)
-        state.update(generation=generation, last_event=event_root)
-        state["requests"][request_id] = event_root
-        state_root = self.objects.put(state)
-        target = checkpoint_bytes(self.policy.owner_scope, self.policy.root, generation,
-                                  ZERO if checkpoint is None else checkpoint.raw[640:], state_root, event_root)
-        self._check_state(state, decode_checkpoint(target, self.policy.owner_scope, self.policy.root))
+        planned = self._plan(checkpoint, state, request)
+        future_checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
+        future_state = decode(planned.state_bytes)
+        completions = self._completion_plans(future_checkpoint, future_state)
+        # Every immutable object for the chosen termination path is durable
+        # before the primary native CAS can make this head current.
+        self._materialize_plan(planned)
+        for completion in completions:
+            self._materialize_plan(completion)
+        target = planned.target_bytes
         self.objects.revalidate()
         failure = None
         try:
@@ -271,7 +399,7 @@ class TrialOwner:
             closed(payload, "plan_digest reason_evidence_root", "close study fields")
             gate.root(payload["reason_evidence_root"])
             gate.require(before["pending"] is None, "pending trial must finish or abort")
-            terminal = self.objects.put(state["current"])
+            terminal = identity(state["current"])
             state["closed_studies"].append(dict(scope=plan.owner_study_scope, plan_digest=gate.digest(plan),
                                                 terminal_object=terminal, alpha_ppm=plan.total_alpha_ppm))
             state["current"] = None
