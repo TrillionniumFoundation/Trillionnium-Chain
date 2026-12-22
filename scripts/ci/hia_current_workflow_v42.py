@@ -14,7 +14,7 @@ import re
 import sys
 import traceback
 
-import hia_current_profile_v42 as source
+import hia_current_profile_v49 as source
 import hia_workflow_source_scope_v42 as historical
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -22,8 +22,8 @@ HELPER = "scripts/ci/hia_current_workflow_v42.py"
 WORKFLOW = ".github/workflows/hia-current-profiles-v42.yml"
 CONSUMER_WORKFLOW = ".github/workflows/generation-current-consumers-v42.yml"
 DIGEST_WORKFLOW = ".github/workflows/generation-recovery-digests-v47.yml"
-ROUTING_HISTORY_HEAD = "5be21c02d969765a145caaab166ee73652d455fa"
-ROUTING_HISTORY_ROOT = ".github/workflow-history/current-routing-v48/"
+ROUTING_HISTORY_HEAD = "d077af73296b4e61f07aff93afbcd64073fa36ed"
+ROUTING_HISTORY_ROOT = ".github/workflow-history/current-routing-v49/"
 CONSUMER_ARCHIVE = historical.ARCHIVE_ROOT + "generation-current-consumers-v42-initial.yml"
 CHECKOUT = historical.CHECKOUT
 SOURCE_JOB = "source-and-archive-current-v42"
@@ -31,18 +31,18 @@ SOURCE_CHECK = "python3 -B " + HELPER
 SCHEMA = "trnm.hia-current-workflow-source-coverage.v42"
 CONTROL_FILES = (
     "test_hia_workflow_source_scope_v42.py",
-    "test_hia_current_profiles_v42.py",
-    "test_hia_current_execution_scope_v48.py",
-    "test_hia_generation_current_consumers_v48.py",
-    "test_hia_generation_current_join_v48.py",
-    "test_hia_generation_current_observation_v48.py",
-    "test_hia_current_profile_common_v48.py",
-    "test_generation_witness_owned_transport_current_v3.py",
-    "test_hia_worker_current_graph_v42.py",
-    "test_worker_current_graph_v12.py",
-    "test_hia_release_unsigned_current_v6.py",
-    "test_hia_original_observer_inputs_current_v42.py",
-    "test_generation_witness_optimized_native_stack_current_v42.py",
+    "test_hia_current_profiles_v49.py",
+    "test_hia_current_execution_scope_v49.py",
+    "test_hia_generation_current_consumers_v49.py",
+    "test_hia_generation_current_join_v49.py",
+    "test_hia_generation_current_observation_v49.py",
+    "test_hia_current_profile_common_v49.py",
+    "test_generation_witness_owned_transport_current_v4.py",
+    "test_hia_worker_current_graph_v49.py",
+    "test_worker_current_graph_v13.py",
+    "test_hia_release_unsigned_current_v7.py",
+    "test_hia_original_observer_inputs_current_v49.py",
+    "test_generation_witness_optimized_native_stack_current_v49.py",
 )
 # Filled from the reviewed immutable archive blobs, not inferred from whichever
 # jobs happen to remain in the active workflow.
@@ -247,7 +247,13 @@ OBLIGATIONS = (*OBLIGATIONS,
 
 
 def reviewed_catalog(root=ROOT):
-    observed = historical.catalog(root)
+    retained_catalog = historical.catalog(root)
+    observed = json.loads(source.regular(root, source.CATALOG)[0])
+    require(observed.get("schema") == "trnm.hia-current-profile-source-routing.v49"
+            and observed.get("historical_execution_qualifies_current") is False
+            and observed.get("current_qualification_claimed") is False
+            and observed["workflows"] == retained_catalog["workflows"],
+            "The V49 route must preserve all original historical obligations")
     expected_paths = list(REVIEWED_SCOPES)
     require([row["path"] for row in observed["workflows"]] == expected_paths,
             "The complete reviewed historical workflow roster or order changed")
@@ -263,10 +269,10 @@ def reviewed_catalog(root=ROOT):
             and set(observed["profiles"]) == {profile for _, _, profile in OBLIGATIONS},
             "Every retained profile needs an explicit current replacement")
     require(observed["profiles"]["current-consumers-v42"] == {
-        "current_driver": "scripts/ci/run_generation_current_consumers_v48.py",
+        "current_driver": "scripts/ci/run_generation_current_consumers_v49.py",
         "current_workflow": CONSUMER_WORKFLOW,
-        "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-checkpoint-g47-recovery-digests-v48",
-        "execution_scope": "scripts/ci/hia_current_execution_scope_v48.json",
+        "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-checkpoint-g47-recovery-digests-v49",
+        "execution_scope": "scripts/ci/hia_current_execution_scope_v49.json",
         "additional_current_workflow": DIGEST_WORKFLOW},
         "A scoped or older consumer route cannot replace complete current coverage")
     for name, profile in observed["profiles"].items():
@@ -306,14 +312,14 @@ def current_job(root, catalog, row, name, body):
             "Retained native job dependencies changed")
     body = replace_once(body, "    runs-on: ", "    needs: " + SOURCE_JOB + "\n    runs-on: ",
                         "A retained native job needs its original host")
-    # The inputs.v8 reader validates the actual current source and graph. No old
+    # The inputs.v9 reader validates the actual current source and graph. No old
     # metadata, receipt, source snapshot or reader globals are projected.
     input_pattern = (r"scripts/ci/hia_exact_ci_inputs(?:_v41)?\.py" if row["path"] == RELEASE_V5_WORKFLOW
                      else r"scripts/ci/hia_exact_ci_inputs_v41\.py" if profile in (WITNESS_V3_PROFILE, WORKER_V12_PROFILE)
                      else r"scripts/ci/hia_exact_ci_inputs(?:_v32)?\.py")
     body, changes = re.subn(
         input_pattern,
-        "scripts/ci/hia_exact_ci_inputs_v42.py", body)
+        "scripts/ci/hia_exact_ci_inputs_v49.py", body)
     require(changes >= 2, "The original input preparation and failure archive are required")
     retained = ("scripts/ci/hia_release_unsigned_full_v5.py" if row["path"] == RELEASE_V5_WORKFLOW
                 else spec["retained_driver"])
@@ -325,34 +331,34 @@ def current_job(root, catalog, row, name, body):
                         "The original native profile invocation changed")
     replacements = {
         "scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents":
-            "scripts/ci/test_hia_exact_ci_graph_v42.py",
+            "scripts/ci/test_hia_exact_ci_graph_v49.py",
         "scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py":
-            "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+            "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py",
         "scripts/ci/test_hia_release_unsigned_full_v4.py":
-            "scripts/ci/test_hia_release_unsigned_current_v6.py",
+            "scripts/ci/test_hia_release_unsigned_current_v7.py",
     }
     for old, new in replacements.items():
         if old in body and row["path"] != RELEASE_V5_WORKFLOW:
             body = replace_once(body, old, new, "An original source-control entry is ambiguous")
     if row["path"] == RELEASE_V5_WORKFLOW:
-        for old, new in (("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
-                         ("scripts/ci/test_hia_release_unsigned_full_v5.py", "scripts/ci/test_hia_release_unsigned_current_v6.py")):
+        for old, new in (("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py"),
+                         ("scripts/ci/test_hia_release_unsigned_full_v5.py", "scripts/ci/test_hia_release_unsigned_current_v7.py")):
             body = replace_once(body, old, new, "The public V5 Release current admission changed")
     if profile == WITNESS_V3_PROFILE:
         for old, new in (
-                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
+                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py"),
                 ("scripts/ci/test_generation_witness_owned_transport_current_v2.py",
-                 "scripts/ci/test_generation_witness_owned_transport_current_v3.py"),
-                ("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V42_GRAPH_TEST_BASELINE"),
+                 "scripts/ci/test_generation_witness_owned_transport_current_v4.py"),
+                ("TRNM_V41_GRAPH_TEST_BASELINE", "TRNM_V49_GRAPH_TEST_BASELINE"),
                 ("Verify exact V41 graph and unchanged original Witness admission controls",
-                 "Verify exact V42 graph and unchanged original Witness admission controls")):
+                 "Verify exact V49 graph and unchanged original Witness admission controls")):
             body = replace_once(body, old, new, "The separate Witness current source admission changed")
     if profile == WORKER_V12_PROFILE:
         for old, new in (
-                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v42.py"),
-                ("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v12.py"),
+                ("scripts/ci/test_hia_exact_ci_graph_v41.py", "scripts/ci/test_hia_exact_ci_graph_v49.py"),
+                ("scripts/ci/test_worker_current_graph_v11.py", "scripts/ci/test_worker_current_graph_v13.py"),
                 ("Check the V41 documents and new Worker source relation",
-                 "Check the V42 documents and V12 Worker source relation"),
+                 "Check the V49 documents and V13 Worker source relation"),
                 ("Prepare original Rust registry and Hepta fixed point under exact V41 inputs",
                  "Prepare original Rust registry and Hepta fixed point under exact V42 inputs")):
             body = replace_once(body, old, new, "The separate V12 Worker current source admission changed")
@@ -373,7 +379,7 @@ def current_job(root, catalog, row, name, body):
     body = body[:begin] + checkout + body[end:]
     # The source-scope receipt is distinct from the native receipt; a PASS here
     # always says native execution was not performed by this source checker.
-    entry = re.search(r"(?m)^      - name: (?:Prepare|Validate complete|Verify complete|Check the V42 documents).+\n", body)
+    entry = re.search(r"(?m)^      - name: (?:Prepare|Validate complete|Verify complete|Check the V49 documents).+\n", body)
     require(entry is not None, "Retained native input entry is missing")
     body = body[:entry.start()] + current_source_step(phase="before") + body[entry.start():]
     packaging = re.search(r"(?m)^      - name: (?:Package|Archive|Retain|Upload).+\n", body)
@@ -388,6 +394,7 @@ def source_job():
         "          python3 -B scripts/ci/" + name + " -v > \"$EVIDENCE/" + name[:-3]
         + ".stdout.raw\" 2> \"$EVIDENCE/" + name[:-3] + ".stderr.raw\"\n"
         for name in CONTROL_FILES)
+    controls += '          python3 -B -m unittest -v hia.tests.test_worker_complete_clock_composition_v3 > "$EVIDENCE/worker-complete-clock-source-controls.stdout.raw" 2> "$EVIDENCE/worker-complete-clock-source-controls.stderr.raw"\n'
     return (
         "  " + SOURCE_JOB + ":\n"
         "    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'\n"
@@ -422,7 +429,7 @@ def source_job():
         "      - name: Refuse incomplete coverage and source-domain projection\n"
         "        run: |\n"
         "          set -euo pipefail\n" + controls
-        + "          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v --result \"$EVIDENCE/current-graph-documents.json\" > \"$EVIDENCE/current-graph-documents.stdout.raw\" 2> \"$EVIDENCE/current-graph-documents.stderr.raw\"\n"
+        + "          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v --result \"$EVIDENCE/current-graph-documents.json\" > \"$EVIDENCE/current-graph-documents.stdout.raw\" 2> \"$EVIDENCE/current-graph-documents.stderr.raw\"\n"
         "      - name: Check the original complete repository gate on this current checkout\n"
         "        run: |\n"
         "          set -euo pipefail\n"
@@ -451,9 +458,9 @@ def current_workflow(root=ROOT):
     require(tuple(coverage) == OBLIGATIONS and len(bodies) == 27,
             "Every one of the 31 original jobs must retain its explicit current coverage")
     header = (
-        "name: Current V48 complete retained native profiles with G47 digests\n"
+        "name: Current V49 complete retained native profiles with G47 digests\n"
         "# Historical workflow bytes and execution stay in their fixed source domains.\n"
-        "# This route preserves every native obligation; both current V48 consumer routes run all 31 contexts.\n"
+        "# This route preserves every native obligation; both current V49 consumer routes run all 31 contexts.\n"
         "on:\n"
         "  workflow_dispatch:\n"
         "  push:\n"
@@ -475,21 +482,22 @@ def current_consumers(root=ROOT):
     require(source.identity(raw) == CONSUMER_ARCHIVE_IDENTITY,
             "The original complete V42 consumer workflow source changed")
     text = raw.decode()
-    # The current V48 reader admits the unchanged four axes plus G47 digests.
+    # The current V49 reader admits the unchanged four axes plus G47 digests.
     # Original commands, profiles and deadlines retain their exact arguments;
     # evidence names move together to the distinct current execution domain.
     for old, new in (("scripts/ci/run_generation_current_consumers_v42.py",
-                      "scripts/ci/run_generation_current_consumers_v48.py"),
+                      "scripts/ci/run_generation_current_consumers_v49.py"),
                      ("scripts/ci/join_generation_current_consumers_v42.py",
-                      "scripts/ci/join_generation_current_consumers_v48.py")):
+                      "scripts/ci/join_generation_current_consumers_v49.py")):
         text = replace_once(text, "python3 -B " + old, "python3 -B " + new,
                             "The complete consumer execution entry changed")
-    text = text.replace("gc42-", "gc48-")
-    text = text.replace("generation-current-consumers-v42-", "generation-current-consumers-v48-")
+    text = text.replace("scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_inputs_v49.py")
+    text = text.replace("gc42-", "gc49-")
+    text = text.replace("generation-current-consumers-v42-", "generation-current-consumers-v49-")
     text = replace_once(text, "name: HIA V42 complete verify dispatch payment settlement combinations\n",
-                        "name: HIA current V48 complete combinations with G47 recovery digests\n",
+                        "name: HIA current V49 complete combinations with G47 recovery digests\n",
                         "The complete consumer workflow display name changed")
-    text = replace_once(text, "no V42 native qualification", "no V48 native qualification",
+    text = replace_once(text, "no V42 native qualification", "no V49 native qualification",
                         "Checkout failure evidence lost its current namespace")
     # Run the complete route on every current-branch push, including all of the
     # paths that formerly triggered the 29 separate workflows.
@@ -518,7 +526,7 @@ def routing_history(root=ROOT, *, actual_git=False):
     require(source.identity(raw)["sha256"] == source.ROUTING_HISTORY_SHA256,
             "The reviewed current-routing history manifest changed")
     manifest = json.loads(raw)
-    require(manifest.get("schema") == "trnm.hia-current-routing-history.v48"
+    require(manifest.get("schema") == "trnm.hia-current-routing-history.v49"
             and manifest.get("historical_head") == ROUTING_HISTORY_HEAD
             and manifest.get("historical_execution_qualifies_current") is False
             and type(manifest.get("files")) is dict and len(manifest["files"]) == 10,
@@ -539,37 +547,25 @@ def routing_history(root=ROOT, *, actual_git=False):
 
 
 def current_digests(root=ROOT):
-    """Render the third current entry without changing its G47 production ABI."""
+    """Preserve the complete published V48 jobs, groups, commands and deadlines."""
     manifest = routing_history(root)
     original = source.regular(root, manifest["files"][DIGEST_WORKFLOW]["archive"])[0]
     text = original.decode()
-    replacements = (
-        ("name: HIA V47 recovery digests and complete current consumers\n",
-         "name: HIA current V48 complete consumers with G47 recovery digests\n", 1),
-        ("scripts/ci/run_generation_current_consumers_v47.py", "scripts/ci/run_generation_current_consumers_v48.py", 1),
-        ("scripts/ci/join_generation_current_consumers_v47.py", "scripts/ci/join_generation_current_consumers_v48.py", 1),
-        ("scripts/ci/test_hia_current_execution_scope_v47.py", "scripts/ci/test_hia_current_execution_scope_v48.py", 2),
-        ("the frozen V47 source and test roster", "the current V48 source and G47 test roster", 2),
-        ("v47-source-controls", "v48-source-controls", 4),
-        ("no V47 native qualification", "no V48 native qualification", 1),
-        ("gc47-", "gc48-", 10),
-        ("generation-recovery-digests-v47-", "generation-recovery-digests-current-v48-", 5),
-    )
+    replacements = (('v48', 'v49', 13), ('V48', 'V49', 4), ('gc48', 'gc49', 10))
     for old, new, count in replacements:
-        require(text.count(old) == count, "The reviewed third current workflow relation changed: " + old)
+        require(text.count(old) == count, "The reviewed V49 workflow relation changed: " + old)
         text = text.replace(old, new)
+    require(text.count("scripts/ci/hia_exact_ci_inputs_v42.py") == 3, "Original G47 input commands changed")
+    text = text.replace("scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_inputs_v49.py")
     header, bodies = historical.jobs(text.encode())
     require(set(bodies) == {"current-recovery-digests-v47", "current-recovery-digests-v47-join"},
             "The original G47 workflow group and join job obligations changed")
     group = bodies["current-recovery-digests-v47"]
-    point = re.search(r"(?m)^      - name: Prepare .+\n", group)
-    require(point is not None, "G47 current groups lost their actual V42 input preparation")
-    group = group[:point.start()] + current_source_step(phase="before") + group[point.start():]
-    point = re.search(r"(?m)^      - name: Package .+\n", group)
-    require(point is not None, "G47 current groups lost retained failure evidence")
-    group = group[:point.start()] + current_source_step(phase="after") + group[point.start():]
-    bodies["current-recovery-digests-v47"] = group
-    return (header + "jobs:\n" + "".join(bodies.values())).encode()
+    for phase in ("before", "after"):
+        require(group.count(current_source_step(phase=phase)) == 1,
+                "The original current source interval check was omitted or duplicated")
+    historical.validate_job_env_contexts(text.encode())
+    return text.encode()
 
 
 def validate(root=ROOT, *, actual_git=False):
@@ -583,7 +579,7 @@ def validate(root=ROOT, *, actual_git=False):
     require(source.regular(root, CONSUMER_WORKFLOW)[0] == current_consumers(root),
             "Current source migration changed the full 31-context native route")
     require(source.regular(root, DIGEST_WORKFLOW)[0] == current_digests(root),
-            "Current G47 digest route differs from its complete V48 execution relation")
+            "Current G47 digest route differs from its complete V49 execution relation")
     scopes = []
     for row in catalog["workflows"]:
         raw = historical.archive(root, row)
@@ -604,7 +600,7 @@ def validate(root=ROOT, *, actual_git=False):
             "current_native_jobs": 27, "current_native_profiles": 25,
             "separate_current_consumer_contexts": 31,
             "active_current_workflows": [WORKFLOW, CONSUMER_WORKFLOW, DIGEST_WORKFLOW],
-            "current_execution_namespace": "v48", "production_recovery_digest_namespace": "v47",
+            "current_execution_namespace": "v49", "production_recovery_digest_namespace": "v47",
             "actual_historical_git_bytes_checked": actual_git,
             "original_job_scopes": scopes}
 
@@ -615,6 +611,8 @@ def source_names(root=ROOT):
              WORKFLOW, CONSUMER_WORKFLOW, DIGEST_WORKFLOW, CONSUMER_ARCHIVE,
              source.ROUTING_HISTORY, *source.ROUTING_HISTORY_FILES,
              "scripts/ci/README-hia-current-source-routing-v42.md",
+             "hia/platform/worker_decisions/qualify_clock_composition_v3.py",
+             "hia/tests/test_worker_complete_clock_composition_v3.py",
              *("scripts/ci/" + name for name in CONTROL_FILES)]
     for profile, spec in catalog["profiles"].items():
         if "retained_driver" in spec:

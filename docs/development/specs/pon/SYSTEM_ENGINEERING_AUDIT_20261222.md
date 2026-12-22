@@ -1,0 +1,130 @@
+# Current system engineering audit — 2026-12-22
+
+This record belongs to the [sole development plan](../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md). It covers source provenance, functional integration, ordinary resource accounting, storage and performance evidence. It does not qualify a work primitive, assess cryptographic hardness or create an activation route.
+
+## Fixed sources
+
+| Surface | Source | Meaning |
+| --- | --- | --- |
+| Chain default main | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` | Last observed commit dated 2026-11-15 |
+| Initial HIA candidate | `c665401745ec19099320f9181a305e8576b76edf` | Source of the reproduced V48 CI failure |
+| Engineering continuation | `d077af73296b4e61f07aff93afbcd64073fa36ed` | Subsequent Worker qualification; reviewed storage sources and registry are unchanged from c665 |
+| Hepta main | `326c3296e9e77ead4b75a3ec6f214370e65bc1df` | Integration source; 379 reviewed subtree blobs match actual local bytes |
+| Subsequent Hepta observation | `781e41f8f1dcfaf425004649ea9c114b1a8fdeca` | One later commit adds four research records; reviewed runtime subtrees are unchanged |
+| Parallel storage branch | `22221d7b09148d8a1a145f853d28135c086acbc7` | Separate implementation and evidence, not integrated into d077 |
+
+The GitHub inventory contained 233 branches. GitHub compare reports d077 ahead of main by 1,266 commits. The storage branch and d077 diverge at main: storage has 146 commits absent from d077, and d077 has 1,266 absent from storage. These are history counts, not completion percentages. Separate branch successes do not qualify their unexecuted combination.
+
+The d077 tree contains 53,294 paths, including 35,236 under `evidence/`. Its workspace has 29 Cargo packages and retains all 26 original packages. There are eighteen M00–M17 technical specifications. The authoritative maturity registry has eighteen documented modules, eighteen native components and eighteen executable contracts, but zero accepted native product integrations, zero independent acceptances, and no ordinary product entry point among its 39 responsibilities. Native components exist; complete product acceptance remains open.
+
+All nine whole-chain gates remain OPEN. `whole_chain_native`, `old_stack_can_be_removed`, `production_activation`, public-testnet readiness and release readiness remain false. Registration does not replace execution, network acceptance or a complete model product loop.
+
+## Findings and concrete continuation
+
+### V48 source admission blocks current native CI
+
+At c665, GitHub run `51035314818`, job `157569506929`, fails in the source/refusal step. Its retained log has 28 V48 controls with one error: `hia/components.json` differs from the frozen V48 authority. The following 27 native profile jobs are skipped, not executed native failures or passes.
+
+The initial V49 registry continuation preserves V48's authority and rejection. Across the 118 earlier pinned rows, only the registry changed: eight Cargo authority files, 41 retained authority files and the other 68 production sources keep their identities. The old registry's 742 entries remain equivalent as JSON values, with six explicit Worker entries added. This statement concerns those authority files; it does not say that the actual current workspace manifests are unchanged.
+
+Complete validation then exposed a second independent blocker. The current Worker and task-state-boundary manifests add inactive candidate feature declarations outside the frozen V42 graph. The earlier graph correctly refuses the actual current manifests. Worker producer sources have also advanced beyond their retained donor. A current graph/input namespace and exact dependent Worker, Release and Witness source continuations are required; changing only the registry cannot close the complete route. Historical authorities retain their bytes and refusal behavior. Original feature axes, 31 contexts, 27 native jobs, commands, profiles, deadlines and refusal obligations remain required. Source admission remains distinct from actual native execution.
+
+The engineering continuation supplies the V49 graph and inputs.v9 reader,
+complete current profile routes, Worker V13, Release V7 and Witness V4. The
+actual 31-document manifest/lock graph retains 29 workspace members and 162
+registry packages. The two added Worker candidate declarations remain inactive
+in default metadata; a false receipt cannot substitute for actual resolved
+feature checks. Dynamic graph controls and the final join now select the actual
+graph namespace rather than a retained V42 label.
+
+Worker V13 uses an explicit reversible source migration and complete named
+rosters of 407 default and 475 selected tests, preserving the historical
+390/458 rosters and the existing native commands. The original donor source
+getter executed with the exact f33d8da316de8fdf27b504371f1a5310997ff548 HIA
+toolchain: 756 native-source inputs, 250 transform inputs and 838 distinct
+retained inputs including the original manifest. This is a real source-getter
+observation, not a native build or test execution. The old graph, Worker and
+Release authorities retain their original acceptance boundaries.
+
+The initial thirteen central/graph/Release/clock suites passed 363 source
+controls; the two Worker suites passed 46 and 40 controls. Preparing actual
+Cargo execution then exposed seven Worker document controls in the wrong test
+class: the ordinary 77-test graph run omitted them, while metadata mode would
+fail because that class lacked the required setup. Publication was held. The
+seven unchanged test methods now belong to Documents; the corrected graph
+suite actually passes all 84 controls and the scope suite passes 33. These are
+targeted reruns, not a newly executed thirteen-suite batch. The twelve actual
+metadata methods and all sixteen Cargo commands retain their original AST and
+deadlines. Complete real metadata execution remains required.
+
+Independent review rechecked all 25 adapter source relations, 464 unchanged
+source files during that interval, the exact 31-document Worker pair and its
+missing-file and inconsistent-lock refusals, and the unchanged workflow event
+definitions. The separate Worker decision/clock native qualifier remains an
+additional execution obligation. None of these source results qualifies native
+execution or promotes a historical result to current product acceptance.
+
+See the [current source contract](../../../../scripts/ci/README-hia-current-execution-v49.md)
+and the [Worker migration](../../../../hia/platform/worker_ingress_current_graph_v13/README.md).
+
+### Ordinary Hepta integration remains incomplete
+
+Current Agentd has an optional real terminal-cell freeze/train/publish/load/predict owner. `CellUpdatePortV1` produces immutable candidates. `LearningIterationCoordinatorV1` records seven stages without independently executing training or granting publication authority. These are implemented components.
+
+PN3 still requires three cycles from an actually installed predecessor through authorized training, strong controls and evaluation, original TaskFlow and chain observation, complete release retrieval, loader/resource/FinalUse, a new CURRENT generation and the next ordinary task. A legitimate NoUpdate qualifies its mechanical behavior, not a beneficial upgrade.
+
+`NEXT_HEPTA_OWNER_BINDINGS_V1.md` separates current native observation v3 from a future schema-4 paired contract. A version-label edit or unconditional interpretation of optional accepted-task data cannot close that boundary. Current joins correctly retain HOLD/false for training, installation, settlement, FinalUse and activation. Local use, withdrawal and external effects must retain their independent history through a chain reorganization.
+
+### Complete version storage exists; open-network service is not accepted
+
+TCV1, the TMR1/TCD1/TCM1 closure, full CAS readback, BEP52 release sessions, parallel fetching, typed tensors, resident version selection and TCA3 reference-protected retention exist. The BEP5 lookup is a bounded IPv4 client, without a persistent routing/announce service. The declared closure cannot discover a dependency omitted from both the manifest and the expected view.
+
+Providers may jointly hold one fixed version. Loading it additionally requires compatible encoder/router, tensor layout, dtype/quantization, tokenizer, runtime and dependencies, followed by the original use authorization. The generic 64 GiB Cell format, 16 GiB complete-release profile and at most 32 MiB local per-peer staging describe different limits; they do not demonstrate model residency of those sizes.
+
+Original storage acceptance still requires at least three independently administered failure domains and at least 72 hours. Several owned machines or processes do not satisfy that independence condition. The original service deadline and separate pressure profile remain distinct.
+
+### Throughput has several different denominators
+
+M17 is an executor microbenchmark. Confirmed transactions, useful adopted updates, verified weight goodput, required-closure latency, next-task latency and cost per useful improvement need separate reporting.
+
+The historical 2026-12-18 complete-release observer contains six cases and twelve phases on loopback, with synthetic affine F32 computation. `complete_readback_ns` includes acquisition, and `admission_and_compute_ns` includes admission. Adding all four values double-counts time. The new independent reader preserves source identity, the full roster, bytes, original shared deadlines, failures and wire counters, and derives exclusive intervals. It reads historical normalized observations; it creates no new native, WAN or TPS qualification. See [reader evidence](../../../../evidence/cell-exclusive-timing-readback-20261222-c48d/README.md).
+
+The last 16 MiB case has cold wall time 48.001017336 seconds and warm wall time 68.218408418 seconds. Warm zero-network reuse still performs readback, admission and computation. Exclusive warm intervals are 17.837549633 seconds acquisition, 11.791678336 subsequent readback, 9.765955028 admission, 28.821821580 subsequent computation and 0.001403841 other observer work.
+
+The separate storage branch records twelve groups with lower candidate median wall-goodput despite lower source CPU. This audit retrieved the exact 182,460-byte, 197-member archive and independently reconstructed all 36+36 observations. All twelve groups and 48 min/max endpoints match the retained readout. Median goodput declines 20.386854% to 74.573623%; source CPU declines 12.145085% to 22.120188%. Its 32 MiB parallel-two off arm is 47.251229 to 20.998268 MiB/s; its on arm is 47.173412 to 19.979102 MiB/s. Both peers share one physical host and executions are sequential. Raw proxy direction counters were not separately retained; only the recorded native assertion covers that third side. These observations do not establish portable acceleration or the cause of the slowdown. See the [independent archive readback](../../../../evidence/cell-matched-io-readback-20261222-c48d/README.md). Historical arithmetic and a fresh native experiment remain separate evidence kinds.
+
+### M08 specification now matches its native planner
+
+The specification is corrected to match SQLite `steps` in `store.rs`: the implementation walks parents and persists detach/attach steps inside the transaction. The old in-memory-list description is stale. One complete State copy still exists, so full-State and long-run recovery cost remain open. This correction changes no recovery or consensus code.
+
+### Cryptographic implementation inventory
+
+The candidate has canonical in-process FIPS 204 pure ML-DSA-65 verification, RustCrypto `ml-dsa` 0.1.1, optional OpenSSL 0.10.81 bindings and SHA-2 components. Its explicit PQ TLS profile configures TLS 1.3, `X25519MLKEM768`, `mldsa65` and `TLS_AES_256_GCM_SHA384`, refusing unsupported group names. Configuration and its single-configured-group inference do not replace actual provider/runtime interoperability evidence. Classical Ed25519 remains in actual legacy and Hepta authorization paths, including FinalUse, selection and registry owners. Standard algorithm selection alone does not establish full-system migration or deployment. Follow-up engineering needs exact active-authority inventory, standardized functional/interoperability checks and explicit migration namespaces while preserving one-use and revocation behavior. No mathematical attack or hardness assessment is performed here.
+
+## Next executable milestones
+
+The architectural priority is to join existing authorities and separate large
+immutable data propagation from compact ordering records, model evaluation and
+ordinary next-task use. A downloaded version, accepted task observation and
+locally installed generation are different facts. Real NoUpdate is a valid
+outcome; it must not be counted as an adopted beneficial update. Public operation
+also requires independently administered parties, not merely distinct process
+or actor identifiers. Incentive evaluation needs actual training, evaluation,
+bandwidth, retention and repair costs tied to adopted task outcomes.
+
+The current-source breakages also expose an engineering-maintenance cost:
+registry, graph, input and profile sources evolve independently but their
+manually duplicated bindings form one admission dependency graph. A subsequent
+consolidation should generate the current manifests and route catalog from one
+explicit reviewed source contract while keeping historical readers and receipts
+immutable. This is a maintainability recommendation, not permission to weaken
+exact source checks or to relabel historical native observations.
+
+1. Admit the exact current source and execute the retained native obligations on that candidate; preserve V48 failure and every skipped result.
+2. Review and integrate the independent noncryptographic storage/HIA changes by dependency closure, then qualify their actual combination on the existing integration candidate.
+3. Freeze one real Chain/Hepta source pair and connect the existing owners. Execute the three PN3 cycles, retaining NoUpdate and negative quality outcomes.
+4. Split client-fetch elapsed time into source preparation, socket/proxy waiting, polling, receiver SQLite/durability and scheduling. Compare fixed-total and fixed-per-peer budgets separately.
+5. Keep immutable weights in the P2P data path and compact version/task/adoption records in the ordering path. Evaluation and next-task use retain separate acceptance. This is an architectural recommendation, not measured acceleration.
+6. Complete ordinary version loading and independently administered long-lived retrieval/repair under original service contracts.
+
+Public consensus, sustained useful model improvement, global data availability, all native targets and retirement retain their original open acceptance gates.

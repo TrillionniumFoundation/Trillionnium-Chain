@@ -1,6 +1,6 @@
-name: Current V48 complete retained native profiles with G47 digests
+name: Current V49 complete retained native profiles with G47 digests
 # Historical workflow bytes and execution stay in their fixed source domains.
-# This route preserves every native obligation; both current V48 consumer routes run all 31 contexts.
+# This route preserves every native obligation; both current V49 consumer routes run all 31 contexts.
 on:
   workflow_dispatch:
   push:
@@ -45,19 +45,20 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B scripts/ci/test_hia_workflow_source_scope_v42.py -v > "$EVIDENCE/test_hia_workflow_source_scope_v42.stdout.raw" 2> "$EVIDENCE/test_hia_workflow_source_scope_v42.stderr.raw"
-          python3 -B scripts/ci/test_hia_current_profiles_v42.py -v > "$EVIDENCE/test_hia_current_profiles_v42.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v42.stderr.raw"
-          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/test_hia_current_execution_scope_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_generation_current_consumers_v48.py -v > "$EVIDENCE/test_hia_generation_current_consumers_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_consumers_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_generation_current_join_v48.py -v > "$EVIDENCE/test_hia_generation_current_join_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_join_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_generation_current_observation_v48.py -v > "$EVIDENCE/test_hia_generation_current_observation_v48.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_observation_v48.stderr.raw"
-          python3 -B scripts/ci/test_hia_current_profile_common_v48.py -v > "$EVIDENCE/test_hia_current_profile_common_v48.stdout.raw" 2> "$EVIDENCE/test_hia_current_profile_common_v48.stderr.raw"
-          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v3.stderr.raw"
-          python3 -B scripts/ci/test_hia_worker_current_graph_v42.py -v > "$EVIDENCE/test_hia_worker_current_graph_v42.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v42.stderr.raw"
-          python3 -B scripts/ci/test_worker_current_graph_v12.py -v > "$EVIDENCE/test_worker_current_graph_v12.stdout.raw" 2> "$EVIDENCE/test_worker_current_graph_v12.stderr.raw"
-          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v6.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v6.stderr.raw"
-          python3 -B scripts/ci/test_hia_original_observer_inputs_current_v42.py -v > "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stdout.raw" 2> "$EVIDENCE/test_hia_original_observer_inputs_current_v42.stderr.raw"
-          python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py -v > "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v42.stdout.raw" 2> "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v42.stderr.raw"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v --result "$EVIDENCE/current-graph-documents.json" > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_profiles_v49.py -v > "$EVIDENCE/test_hia_current_profiles_v49.stdout.raw" 2> "$EVIDENCE/test_hia_current_profiles_v49.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v49.py -v > "$EVIDENCE/test_hia_current_execution_scope_v49.stdout.raw" 2> "$EVIDENCE/test_hia_current_execution_scope_v49.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_consumers_v49.py -v > "$EVIDENCE/test_hia_generation_current_consumers_v49.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_consumers_v49.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_join_v49.py -v > "$EVIDENCE/test_hia_generation_current_join_v49.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_join_v49.stderr.raw"
+          python3 -B scripts/ci/test_hia_generation_current_observation_v49.py -v > "$EVIDENCE/test_hia_generation_current_observation_v49.stdout.raw" 2> "$EVIDENCE/test_hia_generation_current_observation_v49.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_profile_common_v49.py -v > "$EVIDENCE/test_hia_current_profile_common_v49.stdout.raw" 2> "$EVIDENCE/test_hia_current_profile_common_v49.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v4.py -v > "$EVIDENCE/test_generation_witness_owned_transport_current_v4.stdout.raw" 2> "$EVIDENCE/test_generation_witness_owned_transport_current_v4.stderr.raw"
+          python3 -B scripts/ci/test_hia_worker_current_graph_v49.py -v > "$EVIDENCE/test_hia_worker_current_graph_v49.stdout.raw" 2> "$EVIDENCE/test_hia_worker_current_graph_v49.stderr.raw"
+          python3 -B scripts/ci/test_worker_current_graph_v13.py -v > "$EVIDENCE/test_worker_current_graph_v13.stdout.raw" 2> "$EVIDENCE/test_worker_current_graph_v13.stderr.raw"
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v7.py -v > "$EVIDENCE/test_hia_release_unsigned_current_v7.stdout.raw" 2> "$EVIDENCE/test_hia_release_unsigned_current_v7.stderr.raw"
+          python3 -B scripts/ci/test_hia_original_observer_inputs_current_v49.py -v > "$EVIDENCE/test_hia_original_observer_inputs_current_v49.stdout.raw" 2> "$EVIDENCE/test_hia_original_observer_inputs_current_v49.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py -v > "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v49.stdout.raw" 2> "$EVIDENCE/test_generation_witness_optimized_native_stack_current_v49.stderr.raw"
+          python3 -B -m unittest -v hia.tests.test_worker_complete_clock_composition_v3 > "$EVIDENCE/worker-complete-clock-source-controls.stdout.raw" 2> "$EVIDENCE/worker-complete-clock-source-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v --result "$EVIDENCE/current-graph-documents.json" > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
       - name: Check the original complete repository gate on this current checkout
         run: |
           set -euo pipefail
@@ -174,7 +175,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -202,7 +203,7 @@ jobs:
       - name: Execute original and current defaults and both checked-fold native backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
@@ -218,8 +219,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -337,14 +338,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh native physical reads and independent original checkpoints
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_checkpoint_v22.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/checkpoint"
@@ -358,7 +359,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -430,14 +431,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute both native backends and the unchanged original public oracle
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_native_current_v14.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_native_current_v14.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/composition"
       - name: Recheck explicit current and historical source coverage
@@ -450,7 +451,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -555,7 +556,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -566,7 +567,7 @@ jobs:
       - name: Execute both fresh native mutations, ownership controls and separate original V3
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_native_mutation_v29.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/native-mutation"
@@ -580,7 +581,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -688,7 +689,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -705,7 +706,7 @@ jobs:
       - name: Execute both fresh optimized mutations, ownership controls and separate original V3
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_optimized_native_mutation_v31.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/native-mutation"
@@ -720,8 +721,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -806,14 +807,14 @@ jobs:
       - name: Prepare pinned toolchain and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute both fresh native backends and every typed decision
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_physical_result_v23.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_physical_result_v23.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/physical-result"
       - name: Recheck explicit current and historical source coverage
@@ -826,7 +827,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -898,14 +899,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute two native core backends and four real physical fence profiles
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_sqlite_fenced_prepare_v21.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/physical-fence"
       - name: Recheck explicit current and historical source coverage
@@ -918,7 +919,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source physical fence evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -1023,14 +1024,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh owned readback and unchanged original oracle
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_sqlite_readback_owned_witness_v18.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/normal"
@@ -1044,7 +1045,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -1116,14 +1117,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute both native ownership backends and isolated close injection
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_sqlite_readback_recoverable_owner_v20.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/ownership"
       - name: Recheck explicit current and historical source coverage
@@ -1136,7 +1137,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source ownership evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -1211,7 +1212,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -1222,7 +1223,7 @@ jobs:
       - name: Execute complete original and checked-copy static fold contexts
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_streaming_bulk_fold_v34.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/native-bulk-fold"
       - name: Recheck explicit current and historical source coverage
@@ -1236,8 +1237,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -1360,7 +1361,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -1389,7 +1390,7 @@ jobs:
       - name: Execute fresh original default and both native feature configurations
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_streaming_local_mutation_v33.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
@@ -1405,8 +1406,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -1529,7 +1530,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -1551,7 +1552,7 @@ jobs:
       - name: Execute fresh reference default current default Direct and Selfhost registries
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_streaming_prepare_v32.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
@@ -1567,8 +1568,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -1691,7 +1692,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -1719,7 +1720,7 @@ jobs:
       - name: Execute original and current defaults and both native verify backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --reference-root "$GITHUB_WORKSPACE/prepare-reference" \
             --pq-provider "$EVIDENCE/pq-provider/provider.json" \
@@ -1735,8 +1736,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -1821,14 +1822,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh native backends and original public constructors
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_binding_v15.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/semantic"
       - name: Recheck explicit current and historical source coverage
@@ -1841,7 +1842,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -1946,14 +1947,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh native owners and original Current plus advance
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_constructor_v17.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/normal"
@@ -1967,7 +1968,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2069,14 +2070,14 @@ jobs:
       - name: Prepare pinned toolchain and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute both fresh native backends, all physical cases and reader controls
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_linux_io_v26.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/linux-io"
       - name: Recheck explicit current and historical source coverage
@@ -2089,7 +2090,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2202,14 +2203,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh cached signing and native Linux I/O with independent original Witness
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_native_stack_v27.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/native-signing-and-linux-io"
@@ -2224,8 +2225,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -2351,12 +2352,12 @@ jobs:
         run: |
           set -euo pipefail
           test -z "${TRNM_V33_GRAPH_TEST_BASELINE-}"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
-          python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py -v > "$EVIDENCE/current-adapter-source.stdout.raw" 2> "$EVIDENCE/current-adapter-source.stderr.raw"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py -v > "$EVIDENCE/current-adapter-source.stdout.raw" 2> "$EVIDENCE/current-adapter-source.stderr.raw"
       - name: Prepare exact current graph Rust registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -2369,7 +2370,7 @@ jobs:
       - name: Execute fresh optimized signing and native Linux I/O with independent original Witness
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_optimized_native_stack_v30.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/native-signing-and-linux-io"
@@ -2384,8 +2385,8 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
@@ -2459,7 +2460,7 @@ jobs:
           set -euo pipefail
           mkdir -m 700 "$EVIDENCE"
           test -z "${TRNM_V33_GRAPH_TEST_BASELINE-}"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
       - name: Checkout separate genuine original Node source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -2509,14 +2510,14 @@ jobs:
       - name: Prepare exact current graph, official registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh ordinary and fourteen-error Unix owners with independent original Witness
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_owned_transport_v25.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/owned-typed-unix"
@@ -2530,7 +2531,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2610,14 +2611,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute both native request backends and the separate safe original oracle
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_generation_witness_request_v16.py \
+          python3 -B scripts/ci/run_current_profile_v49_generation_witness_request_v16.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/request"
       - name: Recheck explicit current and historical source coverage
@@ -2630,7 +2631,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2735,7 +2736,7 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -2746,7 +2747,7 @@ jobs:
       - name: Execute fresh owned signing and independent original Rust
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py \
+          python3 -B scripts/ci/run_current_profile_v49_pq_sign_matrix_cache_v24.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/crypto-original" \
             --output "$EVIDENCE/owned-signing"
@@ -2760,7 +2761,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2850,23 +2851,23 @@ jobs:
           python3 -B scripts/ci/test_hia_exact_ci_python.py -v \
             > "$EVIDENCE/current-graph-source-controls/canonical-python.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/canonical-python.stderr"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v \
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v \
             > "$EVIDENCE/current-graph-source-controls/selected-current-documents.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/selected-current-documents.stderr"
-          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v \
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v7.py -v \
             > "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/release-v4-source-controls.stderr"
       - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Compare actual current release, complete original release and both current HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
+          python3 -B scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -2880,7 +2881,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -2972,14 +2973,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute complete original and selected Worker gates with current graph
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_worker_current_v12.py \
+          python3 -B scripts/ci/run_current_profile_v49_worker_current_v13.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/worker-hia-donor" \
             --output "$EVIDENCE/worker" --target-dir "$CARGO_TARGET"
@@ -2993,7 +2994,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -3078,14 +3079,14 @@ jobs:
       - name: Prepare exact Rust, original registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Compare complete original release crate with both actual HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
+          python3 -B scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -3099,7 +3100,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -3150,13 +3151,13 @@ jobs:
           test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
           test -z "$(git status --porcelain)"
           bash scripts/project-preflight.sh --dev
-      - name: Verify exact V42 graph and unchanged original Witness admission controls
+      - name: Verify exact V49 graph and unchanged original Witness admission controls
         run: |
           set -euo pipefail
           mkdir -m 700 "$EVIDENCE"
-          test -z "${TRNM_V42_GRAPH_TEST_BASELINE-}"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
-          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v3.py -v > "$EVIDENCE/current-witness-controls.stdout.raw" 2> "$EVIDENCE/current-witness-controls.stderr.raw"
+          test -z "${TRNM_V49_GRAPH_TEST_BASELINE-}"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_owned_transport_current_v4.py -v > "$EVIDENCE/current-witness-controls.stdout.raw" 2> "$EVIDENCE/current-witness-controls.stderr.raw"
       - name: Checkout separate genuine original Node source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -3211,14 +3212,14 @@ jobs:
       - name: Prepare exact current graph, official registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute fresh ordinary and fourteen-error Unix owners with independent original Witness
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_generation_witness_owned_transport_current_v3.py \
+          python3 -B scripts/ci/run_generation_witness_owned_transport_current_v4.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --original-root "$GITHUB_WORKSPACE/witness-original" \
             --output "$EVIDENCE/owned-typed-unix"
@@ -3232,7 +3233,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -3330,22 +3331,22 @@ jobs:
           set -euo pipefail
           python3 -B scripts/ci/hia_current_workflow_v42.py --expected-head "$EXPECTED_HEAD" \
             --phase before --output "$EVIDENCE/source-scope-before.json"
-      - name: Check the V42 documents and V12 Worker source relation
+      - name: Check the V49 documents and V13 Worker source relation
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v > "$EVIDENCE/v41-documents.stdout" 2> "$EVIDENCE/v41-documents.stderr"
-          python3 -B scripts/ci/test_worker_current_graph_v12.py -v > "$EVIDENCE/v11-controls.stdout" 2> "$EVIDENCE/v11-controls.stderr"
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v > "$EVIDENCE/v41-documents.stdout" 2> "$EVIDENCE/v41-documents.stderr"
+          python3 -B scripts/ci/test_worker_current_graph_v13.py -v > "$EVIDENCE/v11-controls.stdout" 2> "$EVIDENCE/v11-controls.stderr"
       - name: Prepare original Rust registry and Hepta fixed point under exact V42 inputs
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Execute original donor controls and both complete current Worker phases
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_worker_current_graph_v12.py \
+          python3 -B scripts/ci/run_worker_current_graph_v13.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/worker-hia-donor" \
             --output "$EVIDENCE/w" --target-dir "$CARGO_TARGET"
@@ -3359,7 +3360,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain original suites and actual current source intervals
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -3487,23 +3488,23 @@ jobs:
           python3 -B scripts/ci/test_hia_exact_ci_python.py -v \
             > "$EVIDENCE/current-graph-source-controls/canonical-python.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/canonical-python.stderr"
-          python3 -B scripts/ci/test_hia_exact_ci_graph_v42.py -v \
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py -v \
             > "$EVIDENCE/current-graph-source-controls/selected-current-documents.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/selected-current-documents.stderr"
-          python3 -B scripts/ci/test_hia_release_unsigned_current_v6.py -v \
+          python3 -B scripts/ci/test_hia_release_unsigned_current_v7.py -v \
             > "$EVIDENCE/current-graph-source-controls/release-v5-source-controls.stdout" \
             2> "$EVIDENCE/current-graph-source-controls/release-v5-source-controls.stderr"
       - name: Prepare exact Rust, complete current registry and ordinary compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
       - name: Compare actual current release, complete original release and both current HIA backends
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py \
+          python3 -B scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py \
             --root "$PWD" --expected-head "$EXPECTED_HEAD" \
             --donor "$GITHUB_WORKSPACE/unsigned-hia-donor" \
             --inputs-json "$EVIDENCE/inputs/inputs.json" --output "$EVIDENCE/release"
@@ -3517,7 +3518,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
       - name: Retain complete exact-source qualification evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

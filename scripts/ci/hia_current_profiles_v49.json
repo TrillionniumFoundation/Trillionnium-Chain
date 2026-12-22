@@ -1,0 +1,970 @@
+{
+  "current_qualification_claimed": false,
+  "historical_execution_qualifies_current": false,
+  "profiles": {
+    "current-consumers-v42": {
+      "additional_current_workflow": ".github/workflows/generation-recovery-digests-v47.yml",
+      "current_driver": "scripts/ci/run_generation_current_consumers_v49.py",
+      "current_workflow": ".github/workflows/generation-current-consumers-v42.yml",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v49.json",
+      "scope": "31-current-complete-original-profile-library-contexts-five-selected-coordinators-and-common-readback-checkpoint-g47-recovery-digests-v49"
+    },
+    "generation-checked-bulk-consumer-v37": {
+      "current_control_scripts": [
+        "scripts/ci/test_hia_original_observer_inputs_current_v49.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py",
+      "current_schema": "trnm.hia-current-profile.generation-checked-bulk-consumer-v37.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v49.json",
+      "extra_source_files": [
+        "scripts/ci/hia_current_execution_scope_v44.py",
+        "scripts/ci/hia_current_execution_scope_v44.json",
+        "scripts/ci/test_hia_current_execution_scope_v44.py",
+        "scripts/ci/run_generation_current_consumers_v42.py",
+        "scripts/ci/join_generation_current_consumers_v42.py",
+        "scripts/ci/hia_current_execution_scope_v45.json",
+        "scripts/ci/hia_current_execution_scope_v45.py",
+        "scripts/ci/test_hia_current_execution_scope_v45.py",
+        "scripts/ci/run_generation_current_consumers_v45.py",
+        "scripts/ci/join_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_join_v45.py",
+        "scripts/ci/test_hia_generation_current_observation_v45.py",
+        "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/README-hia-current-execution-v45.md",
+        "scripts/ci/run_current_profile_v45_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/hia_current_execution_scope_v48.json",
+        "scripts/ci/hia_current_execution_scope_v48.py",
+        "scripts/ci/test_hia_current_execution_scope_v48.py",
+        "scripts/ci/run_generation_current_consumers_v48.py",
+        "scripts/ci/join_generation_current_consumers_v48.py",
+        "scripts/ci/test_hia_generation_current_consumers_v48.py",
+        "scripts/ci/test_hia_generation_current_join_v48.py",
+        "scripts/ci/test_hia_generation_current_observation_v48.py",
+        "scripts/ci/hia_current_profile_common_v48.py",
+        "scripts/ci/test_hia_current_profile_common_v48.py",
+        "scripts/ci/README-hia-current-execution-v48.md",
+        "scripts/ci/README-hia-current-execution-v49.md",
+        "scripts/ci/hia_current_execution_scope_v49.py",
+        "scripts/ci/test_hia_current_execution_scope_v49.py",
+        "scripts/ci/run_generation_current_consumers_v49.py",
+        "scripts/ci/join_generation_current_consumers_v49.py",
+        "scripts/ci/test_hia_generation_current_consumers_v49.py",
+        "scripts/ci/test_hia_generation_current_join_v49.py",
+        "scripts/ci/test_hia_generation_current_observation_v49.py",
+        "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
+        "scripts/ci/hia_current_profile_common_v49.py",
+        "scripts/ci/test_hia_current_profile_common_v49.py",
+        "scripts/ci/hia_current_execution_scope_v49.json",
+        "scripts/ci/run_current_profile_v48_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_checked_bulk_consumer_v37.py"
+    },
+    "generation-checkpoint-v22": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_checkpoint_v22.py",
+      "current_schema": "trnm.hia-current-profile.generation-checkpoint-v22.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_checkpoint_v22.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_checkpoint_v22.py"
+    },
+    "generation-native-current-v14": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_native_current_v14.py",
+      "current_schema": "trnm.hia-current-profile.generation-native-current-v14.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_native_current_v14.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_native_current_v14.py"
+    },
+    "generation-native-mutation-v29": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_native_mutation_v29.py",
+      "current_schema": "trnm.hia-current-profile.generation-native-mutation-v29.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_native_mutation_v29.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_native_mutation_v29.py"
+    },
+    "generation-optimized-native-mutation-v31": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_optimized_native_mutation_v31.py",
+      "current_schema": "trnm.hia-current-profile.generation-optimized-native-mutation-v31.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_optimized_native_mutation_v31.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_optimized_native_mutation_v31.py"
+    },
+    "generation-physical-result-v23": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_physical_result_v23.py",
+      "current_schema": "trnm.hia-current-profile.generation-physical-result-v23.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_physical_result_v23.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_physical_result_v23.py"
+    },
+    "generation-sqlite-fenced-prepare-v21": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_fenced_prepare_v21.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-fenced-prepare-v21.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_sqlite_fenced_prepare_v21.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_sqlite_fenced_prepare_v21.py"
+    },
+    "generation-sqlite-readback-owned-witness-v18": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_owned_witness_v18.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-owned-witness-v18.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_sqlite_readback_owned_witness_v18.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_sqlite_readback_owned_witness_v18.py"
+    },
+    "generation-sqlite-readback-recoverable-owner-v20": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_sqlite_readback_recoverable_owner_v20.py",
+      "current_schema": "trnm.hia-current-profile.generation-sqlite-readback-recoverable-owner-v20.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_sqlite_readback_recoverable_owner_v20.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_sqlite_readback_recoverable_owner_v20.py"
+    },
+    "generation-streaming-bulk-fold-v34": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_bulk_fold_v34.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-bulk-fold-v34.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_streaming_bulk_fold_v34.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_streaming_bulk_fold_v34.py"
+    },
+    "generation-streaming-local-mutation-v33": {
+      "current_control_scripts": [
+        "scripts/ci/test_hia_original_observer_inputs_current_v49.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_local_mutation_v33.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-local-mutation-v33.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_streaming_local_mutation_v33.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_streaming_local_mutation_v33.py"
+    },
+    "generation-streaming-prepare-v32": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_streaming_prepare_v32.py",
+      "current_schema": "trnm.hia-current-profile.generation-streaming-prepare-v32.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_streaming_prepare_v32.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_streaming_prepare_v32.py"
+    },
+    "generation-verify-consumer-v39": {
+      "current_control_scripts": [
+        "scripts/ci/test_hia_original_observer_inputs_current_v49.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
+      "current_schema": "trnm.hia-current-profile.generation-verify-consumer-v39.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "execution_scope": "scripts/ci/hia_current_execution_scope_v49.json",
+      "extra_source_files": [
+        "scripts/ci/hia_current_execution_scope_v44.py",
+        "scripts/ci/hia_current_execution_scope_v44.json",
+        "scripts/ci/test_hia_current_execution_scope_v44.py",
+        "scripts/ci/run_generation_current_consumers_v42.py",
+        "scripts/ci/join_generation_current_consumers_v42.py",
+        "scripts/ci/hia_current_execution_scope_v45.json",
+        "scripts/ci/hia_current_execution_scope_v45.py",
+        "scripts/ci/test_hia_current_execution_scope_v45.py",
+        "scripts/ci/run_generation_current_consumers_v45.py",
+        "scripts/ci/join_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_consumers_v45.py",
+        "scripts/ci/test_hia_generation_current_join_v45.py",
+        "scripts/ci/test_hia_generation_current_observation_v45.py",
+        "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "scripts/ci/README-hia-current-execution-v45.md",
+        "scripts/ci/run_current_profile_v45_generation_verify_consumer_v39.py",
+        "scripts/ci/hia_current_execution_scope_v48.json",
+        "scripts/ci/hia_current_execution_scope_v48.py",
+        "scripts/ci/test_hia_current_execution_scope_v48.py",
+        "scripts/ci/run_generation_current_consumers_v48.py",
+        "scripts/ci/join_generation_current_consumers_v48.py",
+        "scripts/ci/test_hia_generation_current_consumers_v48.py",
+        "scripts/ci/test_hia_generation_current_join_v48.py",
+        "scripts/ci/test_hia_generation_current_observation_v48.py",
+        "scripts/ci/hia_current_profile_common_v48.py",
+        "scripts/ci/test_hia_current_profile_common_v48.py",
+        "scripts/ci/README-hia-current-execution-v48.md",
+        "scripts/ci/README-hia-current-execution-v49.md",
+        "scripts/ci/hia_current_execution_scope_v49.py",
+        "scripts/ci/test_hia_current_execution_scope_v49.py",
+        "scripts/ci/run_generation_current_consumers_v49.py",
+        "scripts/ci/join_generation_current_consumers_v49.py",
+        "scripts/ci/test_hia_generation_current_consumers_v49.py",
+        "scripts/ci/test_hia_generation_current_join_v49.py",
+        "scripts/ci/test_hia_generation_current_observation_v49.py",
+        "scripts/ci/run_current_profile_v49_generation_checked_bulk_consumer_v37.py",
+        "scripts/ci/run_current_profile_v49_generation_verify_consumer_v39.py",
+        "scripts/ci/hia_current_profile_common_v49.py",
+        "scripts/ci/test_hia_current_profile_common_v49.py",
+        "scripts/ci/hia_current_execution_scope_v49.json",
+        "scripts/ci/run_current_profile_v48_generation_verify_consumer_v39.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_verify_consumer_v39.py"
+    },
+    "generation-witness-binding-v15": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_binding_v15.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-binding-v15.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_binding_v15.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_binding_v15.py"
+    },
+    "generation-witness-constructor-v17": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_constructor_v17.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-constructor-v17.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_constructor_v17.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_constructor_v17.py"
+    },
+    "generation-witness-linux-io-v26": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_linux_io_v26.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-linux-io-v26.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_linux_io_v26.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_linux_io_v26.py"
+    },
+    "generation-witness-native-stack-v27": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_native_stack_v27.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-native-stack-v27.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_native_stack_v27.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_native_stack_v27.py"
+    },
+    "generation-witness-optimized-native-stack-v30": {
+      "current_control_scripts": [
+        "scripts/ci/test_generation_witness_optimized_native_stack_current_v49.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_optimized_native_stack_v30.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-optimized-native-stack-v30.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_optimized_native_stack_v30.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_optimized_native_stack_current_v1.py"
+    },
+    "generation-witness-owned-transport-current-v3": {
+      "current_control_scripts": [
+        "scripts/ci/test_generation_witness_owned_transport_current_v4.py"
+      ],
+      "current_driver": "scripts/ci/run_generation_witness_owned_transport_current_v4.py",
+      "current_schema": "trnm.generation-witness-owned-transport-current-public-ci.v4",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/hia_exact_ci_inputs_v41.py",
+        "scripts/ci/hia_current_graph_compat_v41.py",
+        "scripts/ci/hia_exact_ci_graph_v41.py",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v42.py",
+        "scripts/ci/run_generation_witness_owned_transport_current_v3.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v2.py"
+    },
+    "generation-witness-owned-transport-v25": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_owned_transport_v25.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-owned-transport-v25.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_owned_transport_v25.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_owned_transport_current_v1.py"
+    },
+    "generation-witness-request-v16": {
+      "current_driver": "scripts/ci/run_current_profile_v49_generation_witness_request_v16.py",
+      "current_schema": "trnm.hia-current-profile.generation-witness-request-v16.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_generation_witness_request_v16.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_generation_witness_request_v16.py"
+    },
+    "pq-sign-matrix-cache-v24": {
+      "current_driver": "scripts/ci/run_current_profile_v49_pq_sign_matrix_cache_v24.py",
+      "current_schema": "trnm.hia-current-profile.pq-sign-matrix-cache-v24.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "scripts/ci/run_current_profile_v42_pq_sign_matrix_cache_v24.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_pq_sign_matrix_cache_v24.py"
+    },
+    "release-unsigned-current-v6": {
+      "component_relations": [
+        "hia/platform/release_unsigned_current_graph_v6/contract.py",
+        "hia/platform/release_unsigned_current_graph_v6/current.py",
+        "hia/platform/release_unsigned_current_graph_v7/contract.py",
+        "hia/platform/release_unsigned_current_graph_v7/current.py"
+      ],
+      "current_driver": "scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py",
+      "current_schema": "trnm.hia-current-profile.release-unsigned-current-v6.v49",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "hia/platform/release_unsigned_current_graph_v6/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v6/README.md",
+        "scripts/ci/test_hia_release_unsigned_current_v6.py",
+        "hia/platform/release_unsigned_current_graph_v5/README.md",
+        "hia/platform/release_unsigned_current_graph_v5/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v5/contract.py",
+        "hia/platform/release_unsigned_current_graph_v5/current.py",
+        "scripts/ci/hia_release_unsigned_full_v5.py",
+        "scripts/ci/test_hia_release_unsigned_full_v5.py",
+        ".github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml",
+        "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py",
+        "scripts/ci/test_hia_release_unsigned_current_v5.py",
+        "scripts/ci/run_current_profile_v42_release_unsigned_current_v6.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py",
+        "hia/platform/release_unsigned_current_graph_v7/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v7/contract.py",
+        "hia/platform/release_unsigned_current_graph_v7/current.py",
+        "hia/platform/release_unsigned_current_graph_v7/README.md",
+        "scripts/ci/hia_release_unsigned_full_v4.py",
+        "scripts/ci/test_hia_release_unsigned_full_v4.py",
+        ".github/workflows/release-unsigned-source-pair-v3.yml",
+        "scripts/ci/hia_exact_ci_python.py",
+        "scripts/ci/test_hia_exact_ci_python.py",
+        "scripts/ci/hia_exact_ci_graph_v32.py",
+        "scripts/ci/hia_exact_ci_graph_v33.py",
+        "scripts/ci/test_hia_exact_ci_graph_v33.py",
+        "scripts/ci/hia_current_graph_compat_v37.py",
+        "scripts/ci/test_hia_current_graph_compat_v37.py",
+        "scripts/ci/hia_exact_ci_graph_v37.py",
+        "scripts/ci/test_hia_exact_ci_graph_v37.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v37.py",
+        "hia/platform/release_unsigned_current_graph_v4/__init__.py",
+        "hia/platform/release_unsigned_current_graph_v4/contract.py",
+        "hia/platform/release_unsigned_current_graph_v4/current.py",
+        "hia/platform/release_unsigned_current_graph_v4/README.md",
+        "scripts/ci/hia_current_graph_compat_v42.py",
+        "scripts/ci/hia_exact_ci_graph_v42.py",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        ".github/workflows/hia-current-profiles-v42.yml",
+        "hia/platform/release_unsigned_current_graph_v6/contract.py",
+        "hia/platform/release_unsigned_current_graph_v6/current.py",
+        "scripts/ci/hia_exact_ci_inputs_v42.py",
+        "scripts/ci/hia_current_profile_v49.py",
+        "scripts/ci/hia_current_profiles_v49.json",
+        "scripts/ci/hia_current_profile_adapters_v49.json",
+        "scripts/ci/test_hia_exact_ci_graph_v49.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v49.py",
+        "scripts/ci/test_hia_release_unsigned_current_v7.py",
+        "scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/hia_release_unsigned_full_v4.py"
+    },
+    "worker-current-v12": {
+      "current_driver": "scripts/ci/run_worker_current_graph_v13.py",
+      "current_schema": "trnm.worker-current-v49-public-ci.v13",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "hia/platform/worker_ingress_current_graph_v12/contract.py",
+        "hia/platform/worker_ingress_current_graph_v12/package.py",
+        "hia/platform/worker_ingress_current_graph_v12/worker.py",
+        "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v12/graph.py",
+        "hia/platform/worker_ingress_current_graph_v12/README.md",
+        "scripts/ci/run_worker_current_graph_v12.py",
+        "scripts/ci/test_worker_current_graph_v12.py",
+        "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        ".github/workflows/hia-current-profiles-v42.yml",
+        ".github/workflows/worker-current-graph-v11.yml",
+        ".github/workflow-history/exact-source-v1/worker-current-graph-v11.yml",
+        "scripts/ci/hia_current_graph_compat_v42.py",
+        "scripts/ci/hia_exact_ci_inputs_v42.py",
+        "scripts/ci/hia_exact_ci_graph_v42.py",
+        "scripts/ci/hia_exact_ci_graph_v41.py",
+        "scripts/ci/hia_exact_ci_graph_v40.py",
+        "scripts/ci/hia_exact_ci_graph_v39.py",
+        "scripts/ci/hia_exact_ci_graph_v37.py",
+        "scripts/ci/hia_exact_ci_graph_v33.py",
+        "scripts/ci/hia_exact_ci_graph_v32.py",
+        "scripts/ci/hia_exact_ci_python.py",
+        "hia/platform/worker_ingress_graph_v11/README.md",
+        "hia/platform/worker_ingress_graph_v11/contract.py",
+        "hia/platform/worker_ingress_graph_v11/package.py",
+        "hia/platform/worker_ingress_graph_v11/qualify.py",
+        "hia/platform/worker_ingress_graph_v11/worker.py",
+        "hia/platform/worker_ingress_current_graph_v42/README.md",
+        "hia/platform/worker_ingress_current_graph_v42/__init__.py",
+        "hia/platform/worker_ingress_current_graph_v42/contract.py",
+        "hia/platform/worker_ingress_current_graph_v42/graph.py",
+        "hia/platform/worker_ingress_current_graph_v42/package.py",
+        "hia/platform/worker_ingress_current_graph_v42/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v42/relations.py",
+        "hia/platform/worker_ingress_current_graph_v42/worker.py",
+        "scripts/ci/run_worker_current_graph_v11.py",
+        "scripts/ci/test_worker_current_graph_v11.py",
+        "scripts/ci/run_current_profile_v42_worker_current_v42.py",
+        "scripts/ci/test_hia_worker_current_graph_v42.py",
+        "hia/platform/worker_ingress_graph_v10/contract.py",
+        "hia/platform/worker_ingress_graph_v10/worker.py",
+        "hia/platform/worker_ingress_graph_v10/package.py",
+        "hia/platform/worker_ingress_graph_v10/qualify.py",
+        "scripts/ci/hia_current_graph_compat_v41.py",
+        "scripts/ci/hia_exact_ci_inputs_v41.py",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v42.py",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py",
+        "hia/platform/worker_ingress_current_graph_v13/contract.py",
+        "hia/platform/worker_ingress_current_graph_v13/package.py",
+        "hia/platform/worker_ingress_current_graph_v13/worker.py",
+        "hia/platform/worker_ingress_current_graph_v13/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v13/graph.py",
+        "hia/platform/worker_ingress_current_graph_v13/source_bridge.py",
+        "hia/platform/worker_ingress_current_graph_v13/source_migration.json",
+        "hia/platform/worker_ingress_current_graph_v13/test_names.json",
+        "hia/platform/worker_ingress_current_graph_v13/legacy_payload.json.xz",
+        "hia/platform/worker_ingress_current_graph_v13/README.md",
+        "scripts/ci/run_worker_current_graph_v13.py",
+        "scripts/ci/test_worker_current_graph_v13.py",
+        "scripts/ci/test_hia_worker_current_graph_v49.py",
+        "scripts/ci/run_current_profile_v49_worker_current_v13.py",
+        "scripts/ci/hia_current_profile_v49.py",
+        "scripts/ci/hia_current_profiles_v49.json",
+        "scripts/ci/hia_current_profile_adapters_v49.json",
+        "hia/platform/worker_ingress_consumer_v9/contract.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_worker_current_graph_v11.py"
+    },
+    "worker-current-v42": {
+      "current_driver": "scripts/ci/run_current_profile_v49_worker_current_v13.py",
+      "current_schema": "trnm.hia-current-profile.worker-current-v42.v13",
+      "current_workflow": ".github/workflows/hia-current-profiles-v42.yml",
+      "extra_source_files": [
+        "hia/platform/worker_ingress_current_graph_v42/README.md",
+        "hia/platform/worker_ingress_current_graph_v42/__init__.py",
+        "hia/platform/worker_ingress_current_graph_v42/contract.py",
+        "hia/platform/worker_ingress_current_graph_v42/graph.py",
+        "hia/platform/worker_ingress_current_graph_v42/package.py",
+        "hia/platform/worker_ingress_current_graph_v42/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v42/relations.py",
+        "hia/platform/worker_ingress_current_graph_v42/worker.py",
+        "scripts/ci/test_hia_worker_current_graph_v42.py",
+        "hia/platform/worker_ingress_current_graph_v12/contract.py",
+        "hia/platform/worker_ingress_current_graph_v12/package.py",
+        "hia/platform/worker_ingress_current_graph_v12/worker.py",
+        "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v12/graph.py",
+        "hia/platform/worker_ingress_current_graph_v12/README.md",
+        "scripts/ci/run_worker_current_graph_v12.py",
+        "scripts/ci/test_worker_current_graph_v12.py",
+        "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+        "scripts/ci/hia_current_profile_v42.py",
+        "scripts/ci/hia_current_profiles_v42.json",
+        "scripts/ci/hia_current_profile_adapters_v42.json",
+        ".github/workflows/hia-current-profiles-v42.yml",
+        ".github/workflows/worker-current-graph-v11.yml",
+        ".github/workflow-history/exact-source-v1/worker-current-graph-v11.yml",
+        "scripts/ci/hia_current_graph_compat_v42.py",
+        "scripts/ci/hia_exact_ci_inputs_v42.py",
+        "scripts/ci/hia_exact_ci_graph_v42.py",
+        "scripts/ci/hia_exact_ci_graph_v41.py",
+        "scripts/ci/hia_exact_ci_graph_v40.py",
+        "scripts/ci/hia_exact_ci_graph_v39.py",
+        "scripts/ci/hia_exact_ci_graph_v37.py",
+        "scripts/ci/hia_exact_ci_graph_v33.py",
+        "scripts/ci/hia_exact_ci_graph_v32.py",
+        "scripts/ci/hia_exact_ci_python.py",
+        "hia/platform/worker_ingress_graph_v11/README.md",
+        "hia/platform/worker_ingress_graph_v11/contract.py",
+        "hia/platform/worker_ingress_graph_v11/package.py",
+        "hia/platform/worker_ingress_graph_v11/qualify.py",
+        "hia/platform/worker_ingress_graph_v11/worker.py",
+        "scripts/ci/run_worker_current_graph_v11.py",
+        "scripts/ci/test_worker_current_graph_v11.py",
+        "scripts/ci/run_current_profile_v42_worker_current_v42.py",
+        "hia/platform/worker_ingress_graph_v10/contract.py",
+        "hia/platform/worker_ingress_graph_v10/worker.py",
+        "hia/platform/worker_ingress_graph_v10/package.py",
+        "hia/platform/worker_ingress_graph_v10/qualify.py",
+        "scripts/ci/hia_current_graph_compat_v41.py",
+        "scripts/ci/hia_exact_ci_inputs_v41.py",
+        "scripts/ci/test_hia_exact_ci_graph_v42.py",
+        "scripts/ci/test_hia_exact_ci_inputs_v42.py",
+        "scripts/ci/hia_exact_ci_inputs_v49.py",
+        "scripts/ci/hia_exact_ci_graph_v49.py",
+        "scripts/ci/hia_current_graph_compat_v49.py",
+        "hia/platform/worker_ingress_current_graph_v13/contract.py",
+        "hia/platform/worker_ingress_current_graph_v13/package.py",
+        "hia/platform/worker_ingress_current_graph_v13/worker.py",
+        "hia/platform/worker_ingress_current_graph_v13/qualify.py",
+        "hia/platform/worker_ingress_current_graph_v13/graph.py",
+        "hia/platform/worker_ingress_current_graph_v13/source_bridge.py",
+        "hia/platform/worker_ingress_current_graph_v13/source_migration.json",
+        "hia/platform/worker_ingress_current_graph_v13/test_names.json",
+        "hia/platform/worker_ingress_current_graph_v13/legacy_payload.json.xz",
+        "hia/platform/worker_ingress_current_graph_v13/README.md",
+        "scripts/ci/run_worker_current_graph_v13.py",
+        "scripts/ci/test_worker_current_graph_v13.py",
+        "scripts/ci/test_hia_worker_current_graph_v49.py",
+        "scripts/ci/run_current_profile_v49_worker_current_v13.py",
+        "scripts/ci/hia_current_profile_v49.py",
+        "scripts/ci/hia_current_profiles_v49.json",
+        "scripts/ci/hia_current_profile_adapters_v49.json",
+        "hia/platform/worker_ingress_consumer_v9/contract.py"
+      ],
+      "require_original_native_profile_and_commands": true,
+      "retained_driver": "scripts/ci/run_worker_current_graph_v10.py"
+    }
+  },
+  "schema": "trnm.hia-current-profile-source-routing.v49",
+  "workflow_scope_version": "exact-source-v1",
+  "workflows": [
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-checked-bulk-consumer-v37.yml",
+      "current_profiles": [
+        "generation-checked-bulk-consumer-v37"
+      ],
+      "historical_blob": "9437836036ded4354db225e411d3e274493d84d0",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-checked-bulk-consumer-v37.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-checkpoint-v22.yml",
+      "current_profiles": [
+        "generation-checkpoint-v22"
+      ],
+      "historical_blob": "cbe8aaf2712dee7ff02651d4aca88bac9434bf69",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-checkpoint-v22.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-current-consumers-v40.yml",
+      "current_profiles": [
+        "current-consumers-v42"
+      ],
+      "historical_blob": "00911dbd90538672966dc9943be5e2aace3224bd",
+      "historical_head": "f8b26a32b3767600c15be1167bf76b5dc7eb4a04",
+      "path": ".github/workflows/generation-current-consumers-v40.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-dispatch-consumer-v40.yml",
+      "current_profiles": [
+        "current-consumers-v42"
+      ],
+      "historical_blob": "fbee077f9ea1c6c69a599b83ec84d4f83a07b1fc",
+      "historical_head": "f8b26a32b3767600c15be1167bf76b5dc7eb4a04",
+      "path": ".github/workflows/generation-dispatch-consumer-v40.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-native-current-v14.yml",
+      "current_profiles": [
+        "generation-native-current-v14"
+      ],
+      "historical_blob": "437f7310a17d615860f85c316735cf431d33d202",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-native-current-v14.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-native-mutation-v29.yml",
+      "current_profiles": [
+        "generation-native-mutation-v29"
+      ],
+      "historical_blob": "f3e3b26ac5588906a84932d7ac718176115b19f9",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-native-mutation-v29.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-optimized-native-mutation-v31.yml",
+      "current_profiles": [
+        "generation-optimized-native-mutation-v31"
+      ],
+      "historical_blob": "d8f87338045e461078b325263c4a1e484d186e7d",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-optimized-native-mutation-v31.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-physical-result-v23.yml",
+      "current_profiles": [
+        "generation-physical-result-v23"
+      ],
+      "historical_blob": "09345613abb4828ce345b77e58b49b79ad8fc36c",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-physical-result-v23.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-fenced-prepare-v21.yml",
+      "current_profiles": [
+        "generation-sqlite-fenced-prepare-v21"
+      ],
+      "historical_blob": "3485652b52950ed711a51ba93cfa45254d84b713",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-sqlite-fenced-prepare-v21.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-readback-owned-witness-v18.yml",
+      "current_profiles": [
+        "generation-sqlite-readback-owned-witness-v18"
+      ],
+      "historical_blob": "0ac54b259215a6b737b63824e41b28aedaf331e7",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-readback-recoverable-owner-v20.yml",
+      "current_profiles": [
+        "generation-sqlite-readback-recoverable-owner-v20"
+      ],
+      "historical_blob": "dc39007e011514b7dc28b9e0bab2e02e14679949",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-streaming-bulk-fold-v34.yml",
+      "current_profiles": [
+        "generation-streaming-bulk-fold-v34"
+      ],
+      "historical_blob": "0b23b779ba7483270964eebc19ce6e4caec85921",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-streaming-bulk-fold-v34.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-streaming-local-mutation-v33.yml",
+      "current_profiles": [
+        "generation-streaming-local-mutation-v33"
+      ],
+      "historical_blob": "38006d3013badfcd3bd78b55487f1eabfe77c4b8",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-streaming-local-mutation-v33.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-streaming-prepare-v32.yml",
+      "current_profiles": [
+        "generation-streaming-prepare-v32"
+      ],
+      "historical_blob": "ca74ea51e330e1af465618b8f8ff6d430a775614",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-streaming-prepare-v32.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-verify-consumer-v39.yml",
+      "current_profiles": [
+        "generation-verify-consumer-v39"
+      ],
+      "historical_blob": "0022bee1e47ba54e9d2fb99ef164de3128363311",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-verify-consumer-v39.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-binding-v15.yml",
+      "current_profiles": [
+        "generation-witness-binding-v15"
+      ],
+      "historical_blob": "14d94cbc03d66b707d2c709caa32762456cef667",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-witness-binding-v15.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-constructor-v17.yml",
+      "current_profiles": [
+        "generation-witness-constructor-v17"
+      ],
+      "historical_blob": "88f4395e97942623e8c9d76973d7ff585968e5c3",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-witness-constructor-v17.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-linux-io-v26.yml",
+      "current_profiles": [
+        "generation-witness-linux-io-v26"
+      ],
+      "historical_blob": "16043e4e9b9c538844a2b1b3d092c2fa0f6d88e3",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-witness-linux-io-v26.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-native-stack-v27.yml",
+      "current_profiles": [
+        "generation-witness-native-stack-v27"
+      ],
+      "historical_blob": "ec03d5693c4033fb194088c5312a64458290a883",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-witness-native-stack-v27.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-optimized-native-stack-v30.yml",
+      "current_profiles": [
+        "generation-witness-optimized-native-stack-v30"
+      ],
+      "historical_blob": "793cf507272b4334ab7c7878509ace1f2f2ce6ac",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-witness-optimized-native-stack-v30.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-owned-transport-v25.yml",
+      "current_profiles": [
+        "generation-witness-owned-transport-v25"
+      ],
+      "historical_blob": "0063dadaafe00cc8701c062a3b203e83f4b40332",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/generation-witness-owned-transport-v25.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-request-v16.yml",
+      "current_profiles": [
+        "generation-witness-request-v16"
+      ],
+      "historical_blob": "8983b47b551767bd6905b4f0e38d36965748214b",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/generation-witness-request-v16.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/pq-sign-matrix-cache-v24.yml",
+      "current_profiles": [
+        "pq-sign-matrix-cache-v24"
+      ],
+      "historical_blob": "a060f9a073428fcd0a420042a0240d8cae382939",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "path": ".github/workflows/pq-sign-matrix-cache-v24.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/release-unsigned-source-pair-v3.yml",
+      "current_profiles": [
+        "release-unsigned-current-v6"
+      ],
+      "historical_blob": "837e1486b1b524d6c8ada5b84f6746dcf4446caa",
+      "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": ".github/workflows/release-unsigned-source-pair-v3.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/worker-persisted-v9-qualification.yml",
+      "current_profiles": [
+        "worker-current-v42",
+        "release-unsigned-current-v6"
+      ],
+      "historical_blob": "e710fe2e4841ae16dd06823483d7dccd19100c53",
+      "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+      "historical_job_scopes": {
+        "complete-release-unsigned-v2": {
+          "archive": ".github/workflow-history/exact-source-v1/worker-persisted-v9-release-v2-c7e2.yml",
+          "historical_blob": "aab6a3bd6b4383ff955a40d8f4fd9e42eadf3c31",
+          "historical_head": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+          "historical_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+        }
+      },
+      "path": ".github/workflows/worker-persisted-v9-qualification.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-current-consumers-v41.yml",
+      "current_profiles": [
+        "current-consumers-v42"
+      ],
+      "historical_blob": "ff42e97605a71f2029fafebc1c3dd277a6e65fbc",
+      "historical_head": "c8f1837dd06584ad3b6d4924588386e6e50cc87a",
+      "path": ".github/workflows/generation-current-consumers-v41.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/generation-witness-owned-transport-current-v2.yml",
+      "current_profiles": [
+        "generation-witness-owned-transport-current-v3"
+      ],
+      "historical_blob": "9d160bae552a27388fe30b8fb1f27f96b1a58ed8",
+      "historical_head": "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+      "path": ".github/workflows/generation-witness-owned-transport-current-v2.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/worker-current-graph-v11.yml",
+      "current_profiles": [
+        "worker-current-v12"
+      ],
+      "historical_blob": "50dcfea9ebc40391a8757ac47bd0d4c1da08055e",
+      "historical_head": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+      "path": ".github/workflows/worker-current-graph-v11.yml"
+    },
+    {
+      "archive": ".github/workflow-history/exact-source-v1/release-unsigned-current-graph-v5.yml",
+      "current_profiles": [
+        "release-unsigned-current-v6"
+      ],
+      "historical_blob": "94f1aad08ef7cdab34f9cf9477d1e937bc84f195",
+      "historical_head": "dca41bf0a11451e7e19f01f49708eae26124713a",
+      "path": ".github/workflows/release-unsigned-current-graph-v5.yml"
+    }
+  ]
+}

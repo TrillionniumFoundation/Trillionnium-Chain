@@ -1,3 +1,58 @@
+## 2026-12-22 — Current source admission and complete-release timing audit
+
+The [fixed-source system review](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md)
+separates default main, the d077 HIA candidate, the current Hepta source pair
+and the independently developed storage branch. The eighteen module contracts
+and existing native owners remain useful implementations; product integration,
+independent acceptance and all nine whole-chain gates remain open.
+
+The reproduced c665 V48 source gate rejects the changed component registry and
+skips its 27 native jobs. The initial V49 registry continuation retains all 742
+prior entries and six explicit added Worker entries. Subsequent complete source
+validation exposed a second independent boundary: the actual current Worker
+and task-state Cargo manifests have new inactive feature declarations that the
+frozen V42 graph correctly refuses. The 118 earlier authority/source pins are
+not a claim that every actual current workspace manifest is unchanged.
+
+The [current V49 contract](../../scripts/ci/README-hia-current-execution-v49.md)
+now provides an explicit current graph, inputs.v9, all current profile routes,
+Worker V13, Release V7 and Witness V4. The initial thirteen central suites pass
+363 controls, and the two Worker suites pass 46 and 40. A subsequent independent
+review found seven document tests omitted by the ordinary graph run because
+of their incorrect class placement. After moving those unchanged methods to
+Documents, the actual graph suite passes 84 tests and the scope suite passes
+33; these are targeted reruns, not a new complete batch. The original twelve
+metadata methods and sixteen actual Cargo commands retain their behavior and
+deadlines. Independent review rechecks all 25 adapter source relations, 464
+source files and the real 31-document manifest/lock pair. The original donor
+source getter also executes with its exact HIA
+toolchain and reads 838 distinct retained inputs. Original authorities,
+routing predecessors, native commands, profiles, budgets, 31 contexts and 27
+original native jobs retain their obligations. Current source checks and the
+source getter do not substitute for the required native executions. The
+separate Worker decisions/clock native qualifier remains required.
+
+The [independent timing reader and retained observations](../../evidence/cell-exclusive-timing-readback-20261222-c48d/README.md)
+interpret the original six-case/twelve-phase complete-release summary without
+double-counting cumulative acquisition/readback or admission/compute timers.
+Twenty-four functional/refusal controls and the original-summary readback pass;
+independent review preserves the same source bytes. Earlier failed controls are
+retained. The historical observer, payload checks, network counters, original
+shared deadlines and production sources are unchanged. This creates no new
+native benchmark, public-network throughput, learning gain or activation.
+
+The [matched storage archive readback](../../evidence/cell-matched-io-readback-20261222-c48d/README.md)
+independently reconstructs all 36+36 historical observations and twelve groups
+from the exact retained archive. All group results agree with the original
+readout: candidate median wall-goodput declines 20.386854% to 74.573623%, while
+source CPU declines 12.145085% to 22.120188%. These are historical arithmetic
+checks, not new native benchmarks or a causal explanation of the slowdown.
+Raw proxy direction counters were not retained and are not invented here.
+
+M08 now describes its actual SQLite-backed streamed reorganization steps while
+retaining the full-State staging limitation. The public and model-product gates
+remain attached to their original acceptance obligations.
+
 ## 2026-12-18 — Current G47 execution routing V48
 
 The three active workflow entrances now use one V48 current-source contract.

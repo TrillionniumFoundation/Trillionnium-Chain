@@ -23,7 +23,7 @@ The claims below apply to their named component and tests, not to an independent
 
 **Errors:** UNKNOWN_PARENT; UNDO_ROOT or ROOT on direct append; existing-intent GENERATION/SCHEMA failures; propagated SQLite/OSError. Resource exhaustion is a local failure, not consensus-invalid history.
 
-**Retry and resource boundary:** One owner and one pending intent. Actual planning currently holds detach/attach lists and a full staging copy; bounded native planning is not implemented. No fixed depth becomes finality.
+**Retry and resource boundary:** One owner and one pending intent. The reference `Ledger` planning path holds detach/attach lists and a full staging copy. The native `Node::activate_with_fault_and_progress` walks the two parent chains and writes ordered detach/attach rows directly into its SQLite `steps` table inside the staging transaction; it does not first collect the complete plan in an in-memory list. Native planning still copies the complete active State into one staging slot and pays the actual ancestry, SQL, State verification and recovery costs. Neither path turns a fixed depth into finality.
 
 ### M08.RecoverAndPublish
 

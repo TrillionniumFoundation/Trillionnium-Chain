@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "commit": "120028cc1ec2212e714c9db599973da88e0c73ef",
+    "git_tree": "e86e822e46a6632c69b5c9bd355f2cde00ce1248",
+    "files": {
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs": {
+        "bytes": 22253,
+        "sha256": "5f88ea52fe523b43f9b102f75595036e336799f93c9fc30c8843fbdfe67ed151",
+        "matches_raw_registration": true
+      },
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs": {
+        "bytes": 7102,
+        "sha256": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6",
+        "matches_raw_registration": true
+      },
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs": {
+        "bytes": 11348,
+        "sha256": "608eb706cfab0202427a5e78f871dcbffc3103a581b06339dc22e2bb463c523f",
+        "matches_raw_registration": true
+      }
+    }
+  },
+  "candidate": {
+    "commit": "50ac96cddeb58521d411517573a1e55423b12999",
+    "git_tree": "9507b6bc26d9e5f58720d59bf7f1cbaaf8a3f192",
+    "files": {
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs": {
+        "bytes": 22253,
+        "sha256": "5f88ea52fe523b43f9b102f75595036e336799f93c9fc30c8843fbdfe67ed151",
+        "matches_raw_registration": true
+      },
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/fixture.rs": {
+        "bytes": 7102,
+        "sha256": "9c235f2a6d47f078a2aa3e5851948db551a050fb7362962193b7a9b7265976a6",
+        "matches_raw_registration": true
+      },
+      "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/sources.rs": {
+        "bytes": 11348,
+        "sha256": "608eb706cfab0202427a5e78f871dcbffc3103a581b06339dc22e2bb463c523f",
+        "matches_raw_registration": true
+      }
+    }
+  }
+}

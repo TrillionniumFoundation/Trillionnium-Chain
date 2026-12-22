@@ -1,0 +1,329 @@
+{
+  "schema": "trnm-cell-partial-release-exclusive-timing-readback-v1",
+  "input_sha256": "6a1873ca30450a9a844f164eeddaa8c9e4dfdd3a0f8e53817a952b903a2b4686",
+  "observer_source_sha256": "e0193018f3db7c2af875d6f7b4197b36b907c7819c6fe1410b55a433fe83f031",
+  "evidence_kind": "historical_normalized_summary_reanalysis_not_native_execution",
+  "qualification": false,
+  "reported_completed_all_pass": true,
+  "retained_cases": 6,
+  "retained_phases": 12,
+  "observed_all_warm_network_deltas_zero": true,
+  "metric": "complete declared release bytes per full synthetic phase wall interval",
+  "timing_semantics": {
+    "acquisition_ns": "cumulative from phase start",
+    "complete_readback_ns": "cumulative from same phase start; includes acquisition",
+    "admission_ns": "cumulative from separate compute start",
+    "admission_and_compute_ns": "enclosing interval from separate compute start"
+  },
+  "limits": [
+    "No current-source native rerun, independent operator, WAN or durable DA qualification.",
+    "Logical verified bytes and protocol counters are not physical disk/TCP-IP bytes.",
+    "Cold consumer CAS does not establish cold source disks or cold OS pages.",
+    "Warm zero-network is an observation, not a universal cache or repair requirement.",
+    "No blockchain TPS, useful learning throughput, model quality, CURRENT or FinalUse result.",
+    "The normalized summary cannot authenticate native origin or prove unrecorded intervals.",
+    "Setup not_completed records without measured wall intervals are outside this reader's input profile."
+  ],
+  "cases": [
+    {
+      "cohort": 0,
+      "tensor_payload_bytes": 8388860,
+      "complete_release_payload_bytes": 8388980,
+      "complete_release_chunk_references": 6,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 13135745978,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 7286039735,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 8397343,
+            "sent_bytes": 9442,
+            "received_messages": 537,
+            "sent_messages": 531
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 2900651898,
+            "complete_readback_after_acquisition": 1328019220,
+            "typed_admission": 1000944452,
+            "typed_compute_after_admission": 2056344952,
+            "other_observer_work": 79213
+          },
+          "complete_release_goodput_MiB_per_second": "1.098038860317264400013596686"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 5849706243,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 1786907676,
+            "complete_readback_after_acquisition": 1104772420,
+            "typed_admission": 985709063,
+            "typed_compute_after_admission": 1971982503,
+            "other_observer_work": 334581
+          },
+          "complete_release_goodput_MiB_per_second": "1.367650687830565498876795479"
+        }
+      ]
+    },
+    {
+      "cohort": 0,
+      "tensor_payload_bytes": 16777468,
+      "complete_release_payload_bytes": 16777588,
+      "complete_release_chunk_references": 8,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 24710410776,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 12313075636,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 16792609,
+            "sent_bytes": 18146,
+            "received_messages": 1049,
+            "sent_messages": 1043
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 5089586418,
+            "complete_readback_after_acquisition": 2006918767,
+            "typed_admission": 1723204837,
+            "typed_compute_after_admission": 3493225013,
+            "other_observer_work": 140601
+          },
+          "complete_release_goodput_MiB_per_second": "1.299460446751835669873895348"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 12397335140,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 3996242287,
+            "complete_readback_after_acquisition": 2379666549,
+            "typed_admission": 1734716393,
+            "typed_compute_after_admission": 4286605069,
+            "other_observer_work": 104842
+          },
+          "complete_release_goodput_MiB_per_second": "1.290628557359924943111604870"
+        }
+      ]
+    },
+    {
+      "cohort": 1,
+      "tensor_payload_bytes": 16777468,
+      "complete_release_payload_bytes": 16777588,
+      "complete_release_chunk_references": 8,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 24423231964,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 10144498005,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 16792609,
+            "sent_bytes": 18146,
+            "received_messages": 1049,
+            "sent_messages": 1043
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 4327277416,
+            "complete_readback_after_acquisition": 1680004724,
+            "typed_admission": 1442044201,
+            "typed_compute_after_admission": 2694167254,
+            "other_observer_work": 1004410
+          },
+          "complete_release_goodput_MiB_per_second": "1.577244606776942544728707845"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 14278733959,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 5455136814,
+            "complete_readback_after_acquisition": 2968480880,
+            "typed_admission": 1669069028,
+            "typed_compute_after_admission": 4185844176,
+            "other_observer_work": 203061
+          },
+          "complete_release_goodput_MiB_per_second": "1.120572370967143889272879477"
+        }
+      ]
+    },
+    {
+      "cohort": 1,
+      "tensor_payload_bytes": 8388860,
+      "complete_release_payload_bytes": 8388980,
+      "complete_release_chunk_references": 6,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 15699898612,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 8526683166,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 8397343,
+            "sent_bytes": 9442,
+            "received_messages": 537,
+            "sent_messages": 531
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 4000049929,
+            "complete_readback_after_acquisition": 1193563759,
+            "typed_admission": 875306553,
+            "typed_compute_after_admission": 2457523807,
+            "other_observer_work": 239118
+          },
+          "complete_release_goodput_MiB_per_second": "0.9382727856884583020989430300"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 7173215446,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 2228999503,
+            "complete_readback_after_acquisition": 1253830019,
+            "typed_admission": 1007942910,
+            "typed_compute_after_admission": 2682080026,
+            "other_observer_work": 362988
+          },
+          "complete_release_goodput_MiB_per_second": "1.115309421147658517574658108"
+        }
+      ]
+    },
+    {
+      "cohort": 2,
+      "tensor_payload_bytes": 8388860,
+      "complete_release_payload_bytes": 8388980,
+      "complete_release_chunk_references": 6,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 14515975465,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 8641741088,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 8397343,
+            "sent_bytes": 9442,
+            "received_messages": 537,
+            "sent_messages": 531
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 4000304869,
+            "complete_readback_after_acquisition": 1222538032,
+            "typed_admission": 985361999,
+            "typed_compute_after_admission": 2433072748,
+            "other_observer_work": 463440
+          },
+          "complete_release_goodput_MiB_per_second": "0.9257804284318432388795029819"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 5874234377,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 2104287843,
+            "complete_readback_after_acquisition": 1015959474,
+            "typed_admission": 798719285,
+            "typed_compute_after_admission": 1955185130,
+            "other_observer_work": 82645
+          },
+          "complete_release_goodput_MiB_per_second": "1.361939999903702025030725123"
+        }
+      ]
+    },
+    {
+      "cohort": 2,
+      "tensor_payload_bytes": 16777468,
+      "complete_release_payload_bytes": 16777588,
+      "complete_release_chunk_references": 8,
+      "deadline_seconds": 120,
+      "phase_wall_sum_ns": 116219425754,
+      "phases": [
+        {
+          "phase": "empty_consumer_cas",
+          "status": "pass",
+          "wall_ns": 48001017336,
+          "wire_delta": {
+            "connections": 5,
+            "received_bytes": 16792609,
+            "sent_bytes": 18146,
+            "received_messages": 1049,
+            "sent_messages": 1043
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 17764812035,
+            "complete_readback_after_acquisition": 10258741755,
+            "typed_admission": 5652253500,
+            "typed_compute_after_admission": 14316781797,
+            "other_observer_work": 8428249
+          },
+          "complete_release_goodput_MiB_per_second": "0.3333336594690398652054102373"
+        },
+        {
+          "phase": "warm_consumer_cas",
+          "status": "pass",
+          "wall_ns": 68218408418,
+          "wire_delta": {
+            "connections": 0,
+            "received_bytes": 0,
+            "sent_bytes": 0,
+            "received_messages": 0,
+            "sent_messages": 0
+          },
+          "exclusive_stage_ns": {
+            "acquisition": 17837549633,
+            "complete_readback_after_acquisition": 11791678336,
+            "typed_admission": 9765955028,
+            "typed_compute_after_admission": 28821821580,
+            "other_observer_work": 1403841
+          },
+          "complete_release_goodput_MiB_per_second": "0.2345459992089741445688502078"
+        }
+      ]
+    }
+  ]
+}

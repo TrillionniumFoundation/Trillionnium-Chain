@@ -1,4 +1,4 @@
-name: HIA current V48 complete consumers with G47 recovery digests
+name: HIA current V49 complete consumers with G47 recovery digests
 on:
   workflow_dispatch:
   push:
@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: generation-recovery-digests-current-v48-${{ github.sha }}
+  group: generation-recovery-digests-current-v49-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   current-recovery-digests-v47:
@@ -42,10 +42,10 @@ jobs:
         run: |
           set -euo pipefail
           {
-            printf 'EVIDENCE=/tmp/gc48-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
-            printf 'INPUT_RUNTIME=%s/generation-recovery-digests-current-v48-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'EVIDENCE=/tmp/gc49-%s-%s-%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GROUP_SHORT"
+            printf 'INPUT_RUNTIME=%s/generation-recovery-digests-current-v49-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
           } >> "$GITHUB_ENV"
-          evidence="/tmp/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
+          evidence="/tmp/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GROUP_SHORT"
           mkdir -m 700 "$evidence"
           printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" "group=$CONTEXT_GROUP" > "$evidence/trigger.txt"
       - name: Checkout exact current native producer source scope
@@ -99,10 +99,10 @@ jobs:
             tools
             examples/hia_bootstrap
             docs
-      - name: Admit the current V48 source and G47 test roster
+      - name: Admit the current V49 source and G47 test roster
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/v48-source-controls.stdout.raw" 2> "$EVIDENCE/v48-source-controls.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v49.py -v > "$EVIDENCE/v49-source-controls.stdout.raw" 2> "$EVIDENCE/v49-source-controls.stderr.raw"
       - name: Admit explicit current and historical source coverage
         run: |
           set -euo pipefail
@@ -111,7 +111,7 @@ jobs:
       - name: Prepare explicit V42 inputs and exact compiler fixed point
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/hia_exact_ci_inputs_v42.py prepare \
+          python3 -B scripts/ci/hia_exact_ci_inputs_v49.py prepare \
             --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
             --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
             --inputs "$INPUT_RUNTIME"
@@ -122,14 +122,14 @@ jobs:
       - name: Execute the exact complete library group with every selected object
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/run_generation_current_consumers_v48.py \
+          python3 -B scripts/ci/run_generation_current_consumers_v49.py \
             --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
             --output "$EVIDENCE/current" --group "$CONTEXT_GROUP"
-      - name: Recheck the current V48 source and G47 test roster
+      - name: Recheck the current V49 source and G47 test roster
         if: always()
         run: |
           set -euo pipefail
-          python3 -B scripts/ci/test_hia_current_execution_scope_v48.py -v > "$EVIDENCE/v48-source-controls-after.stdout.raw" 2> "$EVIDENCE/v48-source-controls-after.stderr.raw"
+          python3 -B scripts/ci/test_hia_current_execution_scope_v49.py -v > "$EVIDENCE/v49-source-controls-after.stdout.raw" 2> "$EVIDENCE/v49-source-controls-after.stderr.raw"
       - name: Recheck explicit current and historical source coverage
         if: always()
         run: |
@@ -141,14 +141,14 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          if test -f chain/scripts/ci/hia_exact_ci_inputs_v42.py; then
-            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v42.py archive --output "$EVIDENCE"
+          if test -f chain/scripts/ci/hia_exact_ci_inputs_v49.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs_v49.py archive --output "$EVIDENCE"
           else
             python3 -B - <<'PY'
           import hashlib, os, pathlib, tarfile
           root = pathlib.Path(os.environ['EVIDENCE'])
           root.mkdir(parents=True, exist_ok=True)
-          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V48 native qualification was performed.\n')
+          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no V49 native qualification was performed.\n')
           archive = pathlib.Path(str(root) + '.tar.gz')
           with tarfile.open(archive, 'w:gz') as output:
               output.add(root, arcname=root.name)
@@ -160,7 +160,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-recovery-digests-current-v48-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          name: generation-recovery-digests-current-v49-${{ matrix.group }}-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ env.EVIDENCE }}.tar.gz
             ${{ env.EVIDENCE }}.tar.gz.sha256
@@ -222,34 +222,34 @@ jobs:
       - name: Download all five execution groups from this workflow attempt
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          pattern: generation-recovery-digests-current-v48-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          pattern: generation-recovery-digests-current-v49-*-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: current-groups
           merge-multiple: true
       - name: Require raw names exact source union and retained archive ELF readbacks
         run: |
           set -euo pipefail
           test "$EXECUTION_GROUPS_RESULT" = success
-          python3 -B scripts/ci/join_generation_current_consumers_v48.py \
-            --part-a "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
-            --part-b "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
-            --part-c "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
-            --part-d "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
-            --part-e "$GITHUB_WORKSPACE/current-groups/gc48-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
+          python3 -B scripts/ci/join_generation_current_consumers_v49.py \
+            --part-a "$GITHUB_WORKSPACE/current-groups/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-a.tar.gz" \
+            --part-b "$GITHUB_WORKSPACE/current-groups/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-b.tar.gz" \
+            --part-c "$GITHUB_WORKSPACE/current-groups/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-c.tar.gz" \
+            --part-d "$GITHUB_WORKSPACE/current-groups/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-d.tar.gz" \
+            --part-e "$GITHUB_WORKSPACE/current-groups/gc49-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-e.tar.gz" \
             --expected-head "$EXPECTED_HEAD" --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
-            --output "$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+            --output "$RUNNER_TEMP/gc49-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
       - name: Preserve the join failure when an execution group is incomplete
         if: always()
         working-directory: ${{ github.workspace }}
         run: |
           set -euo pipefail
-          output="$RUNNER_TEMP/gc48-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          output="$RUNNER_TEMP/gc49-joined-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           mkdir -p "$output"
           printf '%s\n' "exact_head=$EXPECTED_HEAD" "groups_result=$EXECUTION_GROUPS_RESULT" > "$output/workflow-groups-status.txt"
       - name: Retain final current coverage readback and any join refusal
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: generation-recovery-digests-current-v48-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/gc48-joined-${{ github.run_id }}-${{ github.run_attempt }}
+          name: generation-recovery-digests-current-v49-joined-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/gc49-joined-${{ github.run_id }}-${{ github.run_attempt }}
           if-no-files-found: error
           retention-days: 14

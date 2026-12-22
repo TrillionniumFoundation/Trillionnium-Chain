@@ -1,0 +1,79 @@
+{
+  "schema": "trnm-historical-timing-reader-validation-v1",
+  "worktree_head": "d077af73296b4e61f07aff93afbcd64073fa36ed",
+  "reader_uncommitted": true,
+  "native_rerun": false,
+  "qualification": false,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "commands": [
+    {
+      "name": "tests",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts",
+        "-p",
+        "test_read_cell_partial_release_timing_v1.py",
+        "-v"
+      ],
+      "exit_code": 1,
+      "started_unix_ns": 1797939166053774924,
+      "finished_unix_ns": 1797939166525491885,
+      "stdout": "tests.stdout",
+      "stderr": "tests.stderr"
+    },
+    {
+      "name": "readback",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "scripts/read_cell_partial_release_timing_v1.py",
+        "--summary",
+        "evidence/cell-loader-cache-20261218-3cf44/normal-observer-summary.json",
+        "--observer-source",
+        "trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs"
+      ],
+      "exit_code": 0,
+      "started_unix_ns": 1797939166525495343,
+      "finished_unix_ns": 1797939166730100587,
+      "stdout": "readback.json",
+      "stderr": "readback.stderr"
+    }
+  ],
+  "files": {
+    "scripts/read_cell_partial_release_timing_v1.py": {
+      "sha256": "206a4e43a89dac0eae48b4dc155a546d0d948258fa8b7db05f5d2af533df10bf",
+      "bytes": 15811
+    },
+    "scripts/test_read_cell_partial_release_timing_v1.py": {
+      "sha256": "e45afa3d6bd6b5171fe5b72711dab27934fb19c90c2aa9a1188f07468449b583",
+      "bytes": 8306
+    },
+    "evidence/cell-loader-cache-20261218-3cf44/normal-observer-summary.json": {
+      "sha256": "6a1873ca30450a9a844f164eeddaa8c9e4dfdd3a0f8e53817a952b903a2b4686",
+      "bytes": 26909
+    },
+    "trillionnium/crates/trnm-data-availability/examples/partial_release_observer.rs": {
+      "sha256": "e0193018f3db7c2af875d6f7b4197b36b907c7819c6fe1410b55a433fe83f031",
+      "bytes": 18195
+    },
+    "evidence/cell-exclusive-timing-readback-20261222-c48d/tests.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "evidence/cell-exclusive-timing-readback-20261222-c48d/tests.stderr": {
+      "sha256": "cc51c9bfe78d828f1fd523559f17342edcc5b107cb6c47610b70a37511417761",
+      "bytes": 5104
+    },
+    "evidence/cell-exclusive-timing-readback-20261222-c48d/readback.json": {
+      "sha256": "3e5a0bf3890769f72d840bc8f1ee9ea125b111567e7288f9bc3824a1a6ddb1d0",
+      "bytes": 11624
+    },
+    "evidence/cell-exclusive-timing-readback-20261222-c48d/readback.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  }
+}

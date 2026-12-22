@@ -1,0 +1,46 @@
+{
+  "schema": "trnm-public-historical-storage-readback-validation-v1",
+  "native_benchmarks_executed": 0,
+  "archived_scripts_executed": 0,
+  "controls_passed": 8,
+  "all_recorded_checks_pass": true,
+  "archive_bytes": 182460,
+  "archive_members": 197,
+  "archive_sha256": "02f7d1e40ae5f52e408b55f0eda61da3c0920444f708cb59dcb2605d9c2da92a",
+  "raw_sha256": {
+    "baseline": "97a55742a75678d42a9ca5ce1f63a6bd23569963e797ef91c4fbd3f4d306175e",
+    "candidate": "1a413ac32fe870e70f17b3a7374c20f4a84b76609e58632bf4ab666935491be1"
+  },
+  "private_validation_receipt_sha256": "78c420ef3f936e1dbfbb87fd7d8d5c295ca47da98f809d4d34dd324edce958c0",
+  "commands": [
+    {
+      "role": "arithmetic",
+      "exit_code": 0
+    },
+    {
+      "role": "controls",
+      "exit_code": 0
+    }
+  ],
+  "artifacts": {
+    "README.md": {
+      "bytes": 7207,
+      "sha256": "431a5f9e6819120869e0212c259f60279a614e95dba30d9f0fb87028945c2159"
+    },
+    "read_matched_archive.py": {
+      "bytes": 19227,
+      "sha256": "0765098c0ee1a1790779fe598cf18c1ecd36514dd64473d274560c2616154f90"
+    },
+    "independent_readback.json": {
+      "bytes": 59127,
+      "sha256": "aabbde3bdb7176615d61716294a8a9f406741ed461f697b53ebb429fbd7c7d87"
+    },
+    "source_binding.json": {
+      "bytes": 1882,
+      "sha256": "8ba60fb1c09a048b5539727830b33c8bee1d9043e5f12375812359321afa2572"
+    }
+  },
+  "reproduction_requires_private_archive": true,
+  "privacy_scan_pass": true,
+  "qualification": "HOLD_NO_GO"
+}
