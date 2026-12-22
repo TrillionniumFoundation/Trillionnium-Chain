@@ -531,3 +531,19 @@ claim to include the raw streams. Original failures and external packaging
 state changes remain preserved separately. Whole Worker, whole chain,
 production activation and retirement remain unaccepted; all nine global
 gates remain open.
+
+
+## Audit-index validation through HIA - 2026-12-22
+
+The selected ordinary Worker preserves the original audit-index validation
+contract through HIA. Desktop v12 qualification passed 875 Rust executions,
+both strict Clippy profiles and workspace formatting, 62 ELF refusals,
+16 retained audit CLI calls and 104 clock observations. Additional actual CLI
+passed 126 successes and 82 exact refusals; ten build profiles include eight
+configuration refusals. All 672 reviewed source inputs bind exact Git blobs.
+
+The [fixed reports](../../qualification/worker-audit-index-validation-consumer-20261222/README.md)
+preserve actual desktop execution, two original failed runs, cache and
+sparse-file formatting recovery, and final source/CLI/profile bindings.
+Complete raw evidence is published separately. Whole Worker/chain completion,
+production activation and retirement remain unaccepted; nine gates stay OPEN.

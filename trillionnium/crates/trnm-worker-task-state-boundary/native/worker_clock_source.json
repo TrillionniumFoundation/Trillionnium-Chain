@@ -68,8 +68,8 @@
     }
   ],
   "owner_build": {
-    "bytes": 23494,
-    "sha256": "c28e174be907c0cf43f0cda2fe41aef902dbc7c5626500d357222959a40f0894"
+    "bytes": 23538,
+    "sha256": "bdfe36dbdde3a7a70629121b21f5a77ba551b7c079258a6fb7e8b6daaa0ce6e1"
   },
   "schema": "trnm.worker-clock-static.v1",
   "self_hosted": true,
@@ -87,8 +87,8 @@
       "sha256": "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"
     },
     "hia/components.json": {
-      "bytes": 1098338,
-      "sha256": "1d3111574a137667e45c477e92f43a6e8d0a96e57d3654a782b2aaafebcea751"
+      "bytes": 1098738,
+      "sha256": "c5dd341b7b6670dcee8a744276bc6a8bb2e1de4f154065494e22946e6f8ccc29"
     },
     "hia/platform/build.py": {
       "bytes": 11808,
@@ -447,8 +447,8 @@
       "sha256": "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
-      "bytes": 5338,
-      "sha256": "3e6f3a027bc915d0e9127bb0f93393e862f80459e6b46adfbcecfc53a9cbeabe"
+      "bytes": 5400,
+      "sha256": "2d91d6082775732ca5a11f40ad41b941c766117d12994c6d97d0fb4c6307642c"
     }
   },
   "target": "x86_64-unknown-linux-gnu",

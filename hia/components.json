@@ -45730,6 +45730,23 @@
           "wqf_fingerprint"
         ]
       }
+    ],
+    "src/worker_agent/audit_index_validation.hepta": [
+      {
+        "source": "src/codec/json_primitives.hepta",
+        "functions": [
+          "value_utf8",
+          "value_integer_size",
+          "value_integer_write"
+        ]
+      },
+      {
+        "source": "src/worker_agent/audit_report.hepta",
+        "functions": [
+          "wa_read",
+          "wa_word"
+        ]
+      }
     ]
   },
   "schema": "trnm.hia.component-includes.v1"

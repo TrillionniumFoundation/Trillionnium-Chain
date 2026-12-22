@@ -1,0 +1,245 @@
+{
+  "actual_cli_refusal_invocations": 82,
+  "actual_cli_success_invocations": 126,
+  "actual_rust_tests": 875,
+  "captured_source_count": 672,
+  "clock_objects_and_archive_unchanged": true,
+  "clock_observations": 104,
+  "entry_role_refusals": 62,
+  "evidence_mirror_host": "ai395",
+  "exact_build_profiles": 10,
+  "execution_host": "desktop",
+  "formal_source_count": 670,
+  "formatting_passed": true,
+  "integration_parent": "ba097ddc9a1eb1efeb36c28e352ea5a11b04c4a0",
+  "mirror_operation_executed_tests": false,
+  "native_and_cli_oracle_tests": 40,
+  "native_decision_objects": 27,
+  "open_global_gates": 9,
+  "ordinary_objects": 26,
+  "original_desktop_paths_preserved": true,
+  "original_report_sources": {
+    "cli-formal-binding.json": {
+      "identity": {
+        "bytes": 14129,
+        "sha256": "56f5338480f4ebb806624a4b75d0f00d243a6e34164f8441de7e43f0b0afa441"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-cli-r1/formal-binding.json"
+    },
+    "cli.json": {
+      "identity": {
+        "bytes": 1147793,
+        "sha256": "985a810ab238bac1912e849555de5c0fecbb5ca599df2f1d837698f01a2b8d73"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-cli-r1/result.json"
+    },
+    "desktop-cache-metadata.json": {
+      "identity": {
+        "bytes": 138415,
+        "sha256": "637a114d32e77235081b0be71fdb9b065f718b28d3643918e15d8b2e2465b09c"
+      },
+      "path": "/home/qq/chain-hia-913b-eleventh-cache-evidence-support-r1/desktop-cache-metadata.json"
+    },
+    "desktop-cache-recovery.json": {
+      "identity": {
+        "bytes": 1240,
+        "sha256": "f9b064857e7ed2b5376922e7ad0b47884f065c68629bd0182fdd615096253a0c"
+      },
+      "path": "/home/qq/chain-hia-913b-eleventh-cache-evidence-support-r1/desktop-cache-recovery.json"
+    },
+    "desktop-format-recovery.json": {
+      "identity": {
+        "bytes": 7821,
+        "sha256": "1c45d2a9055893a76491dcdcf5e85aae0b77959c13364cd557d403a36160113c"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-format-recovery-r1/result.json"
+    },
+    "desktop-installation.json": {
+      "identity": {
+        "bytes": 136549,
+        "sha256": "a4e41ed4c4ad580eb029b5d6c496958757fd316f444cfe8890e471b12f3f2e6e"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-desktop-installation-r1/result.json"
+    },
+    "desktop-mirror-receipt.json": {
+      "identity": {
+        "bytes": 2717,
+        "sha256": "8dc199b10a43ff337187737aaa1517bf8ce874cd54bfb11f5eefa6d3c26439c6"
+      },
+      "path": "/home/qq/chain-hia-913b-eleventh-evidence-transfer-r1/mirror-receipt.json"
+    },
+    "migration.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "977b7fc4e0d9a4ac7b466ffe1a9aa8e152350e208dfb6d394bc40be98bb38937"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-validation-r1/migration.json"
+    },
+    "native-installation.json": {
+      "identity": {
+        "bytes": 143209,
+        "sha256": "a3511c79f2149eaef7823e5dff55471fe759e2b92655398372b31fda7509e601"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-installation-r1/installation-and-staging.json"
+    },
+    "prevalidation.json": {
+      "identity": {
+        "bytes": 287686,
+        "sha256": "763396faf5e87afc7b033258531025ee415043b672163378d80af474a9d939a5"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-validation-r1/result.json"
+    },
+    "profiles-formal-binding.json": {
+      "identity": {
+        "bytes": 607,
+        "sha256": "3bff4e38d552c110979812a979f93fe7b31e25cba7d22652a0a449eb5d8650b2"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-profiles-r1/formal-binding.json"
+    },
+    "profiles.json": {
+      "identity": {
+        "bytes": 457040,
+        "sha256": "2497d0a86df3ce6a28c500236658ea0f4215d629880886112bf45392a4c59991"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-profiles-r1/result.json"
+    },
+    "qualification-first-failed.json": {
+      "identity": {
+        "bytes": 29396,
+        "sha256": "d40018914ab3cb46c5c8537e82b9d7e6c2c2719c79f76f5790d68c3f28979372"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-qualification-r1/result.json"
+    },
+    "qualification-recovery-binding.json": {
+      "identity": {
+        "bytes": 4150,
+        "sha256": "d1eb409efad7715d404bf45fae5d28d4b59ea0987720627a2acbc6afee8a2e69"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-qualified-source-r1/qualification-recovery-binding.json"
+    },
+    "qualification-second-failed.json": {
+      "identity": {
+        "bytes": 542641,
+        "sha256": "c25d0c7cbea0b778634c04dc014d4b6aa0339afc5681116370b36da2c8cdbb9a"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-qualification-r2/result.json"
+    },
+    "qualification.json": {
+      "identity": {
+        "bytes": 549348,
+        "sha256": "2e5e0a7463cfbd9c25e9e7368a56115b3979f81fa426311d812be5f66d5945e9"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-qualification-r3/result.json"
+    },
+    "source-index-binding.json": {
+      "identity": {
+        "bytes": 134049,
+        "sha256": "43fae879ca3c4e7e2a76291e4a64d04937a03911262a7a5a08233ad892bdbe69"
+      },
+      "path": "/home/qq/chain-hia-913b-index-validation-qualified-source-r1/source-index-binding.json"
+    }
+  },
+  "original_reports": {
+    "cli-formal-binding.json": {
+      "bytes": 14129,
+      "sha256": "56f5338480f4ebb806624a4b75d0f00d243a6e34164f8441de7e43f0b0afa441"
+    },
+    "cli.json": {
+      "bytes": 1147793,
+      "sha256": "985a810ab238bac1912e849555de5c0fecbb5ca599df2f1d837698f01a2b8d73"
+    },
+    "desktop-cache-metadata.json": {
+      "bytes": 138415,
+      "sha256": "637a114d32e77235081b0be71fdb9b065f718b28d3643918e15d8b2e2465b09c"
+    },
+    "desktop-cache-recovery.json": {
+      "bytes": 1240,
+      "sha256": "f9b064857e7ed2b5376922e7ad0b47884f065c68629bd0182fdd615096253a0c"
+    },
+    "desktop-format-recovery.json": {
+      "bytes": 7821,
+      "sha256": "1c45d2a9055893a76491dcdcf5e85aae0b77959c13364cd557d403a36160113c"
+    },
+    "desktop-installation.json": {
+      "bytes": 136549,
+      "sha256": "a4e41ed4c4ad580eb029b5d6c496958757fd316f444cfe8890e471b12f3f2e6e"
+    },
+    "desktop-mirror-receipt.json": {
+      "bytes": 2717,
+      "sha256": "8dc199b10a43ff337187737aaa1517bf8ce874cd54bfb11f5eefa6d3c26439c6"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "977b7fc4e0d9a4ac7b466ffe1a9aa8e152350e208dfb6d394bc40be98bb38937"
+    },
+    "native-installation.json": {
+      "bytes": 143209,
+      "sha256": "a3511c79f2149eaef7823e5dff55471fe759e2b92655398372b31fda7509e601"
+    },
+    "prevalidation.json": {
+      "bytes": 287686,
+      "sha256": "763396faf5e87afc7b033258531025ee415043b672163378d80af474a9d939a5"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 607,
+      "sha256": "3bff4e38d552c110979812a979f93fe7b31e25cba7d22652a0a449eb5d8650b2"
+    },
+    "profiles.json": {
+      "bytes": 457040,
+      "sha256": "2497d0a86df3ce6a28c500236658ea0f4215d629880886112bf45392a4c59991"
+    },
+    "qualification-first-failed.json": {
+      "bytes": 29396,
+      "sha256": "d40018914ab3cb46c5c8537e82b9d7e6c2c2719c79f76f5790d68c3f28979372"
+    },
+    "qualification-recovery-binding.json": {
+      "bytes": 4150,
+      "sha256": "d1eb409efad7715d404bf45fae5d28d4b59ea0987720627a2acbc6afee8a2e69"
+    },
+    "qualification-second-failed.json": {
+      "bytes": 542641,
+      "sha256": "c25d0c7cbea0b778634c04dc014d4b6aa0339afc5681116370b36da2c8cdbb9a"
+    },
+    "qualification.json": {
+      "bytes": 549348,
+      "sha256": "2e5e0a7463cfbd9c25e9e7368a56115b3979f81fa426311d812be5f66d5945e9"
+    },
+    "source-index-binding.json": {
+      "bytes": 134049,
+      "sha256": "43fae879ca3c4e7e2a76291e4a64d04937a03911262a7a5a08233ad892bdbe69"
+    }
+  },
+  "package_retirement_accepted": false,
+  "prior_26_objects_unchanged": true,
+  "production_activation": false,
+  "qualification_tests_reexecuted": false,
+  "raw_archive_committed": false,
+  "raw_archive_readback_claimed": false,
+  "raw_archive_status": "PENDING_SEPARATE_EVIDENCE_COMMIT",
+  "raw_runtime_streams_committed": false,
+  "retained_audit_cli": 16,
+  "retained_failures": {
+    "qualification-first-failed.json": {
+      "identity": {
+        "bytes": 29396,
+        "sha256": "d40018914ab3cb46c5c8537e82b9d7e6c2c2719c79f76f5790d68c3f28979372"
+      },
+      "status": "FAIL"
+    },
+    "qualification-second-failed.json": {
+      "identity": {
+        "bytes": 542641,
+        "sha256": "c25d0c7cbea0b778634c04dc014d4b6aa0339afc5681116370b36da2c8cdbb9a"
+      },
+      "status": "FAIL"
+    }
+  },
+  "retired_packages": 0,
+  "schema": "trnm.worker-audit-index-validation-publication.v2",
+  "source_guards": 117,
+  "status": "QUALIFIED_SOURCE_AND_FIXED_REPORTS",
+  "strict_clippy_both_profiles_passed": true,
+  "unit_objects": 27,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

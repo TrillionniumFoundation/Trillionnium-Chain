@@ -263,6 +263,54 @@ pub(crate) fn validate_audit_export_index(
     index: &AuditExportIndex,
     exports_len: usize,
 ) -> Result<()> {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        validate_audit_export_index_original(index, exports_len)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        validate_audit_export_index_selected(index, exports_len)
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static AUDIT_INDEX_VALIDATION_NATIVE_CALLS: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(worker_decisions_hia)]
+fn validate_audit_export_index_selected(
+    index: &AuditExportIndex,
+    exports_len: usize,
+) -> Result<()> {
+    #[cfg(test)]
+    AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|calls| calls.set(calls.get() + 1));
+    let error = trnm_worker_task_state_boundary::audit_index_validation::validate(
+        index.version,
+        index.total_records,
+        exports_len,
+        [
+            &index.by_task_id,
+            &index.by_status,
+            &index.by_status_phase,
+            &index.by_provider,
+            &index.by_model,
+            &index.by_agent_protocol,
+            &index.by_compliance_profile,
+            &index.by_provenance_fingerprint,
+        ],
+    )?;
+    match error {
+        None => Ok(()),
+        Some(message) => Err(anyhow::anyhow!(message)),
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn validate_audit_export_index_original(
+    index: &AuditExportIndex,
+    exports_len: usize,
+) -> Result<()> {
     if index.version != 1 {
         anyhow::bail!(
             "unsupported audit index version={} (expected=1)",
@@ -3048,6 +3096,274 @@ mod native_audit_query_output_tests {
         assert_eq!(
             AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
             calls + 2
+        );
+        assert_eq!(std::fs::read(&artifact).unwrap(), original_artifact);
+        assert_eq!(std::fs::read(&index_path).unwrap(), original_index);
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_index_validation_tests {
+    use super::*;
+    const LABELS: [&str; 8] = [
+        "by_task_id",
+        "by_status",
+        "by_status_phase",
+        "by_provider",
+        "by_model",
+        "by_agent_protocol",
+        "by_compliance_profile",
+        "by_provenance_fingerprint",
+    ];
+    fn index(total_records: usize) -> AuditExportIndex {
+        AuditExportIndex {
+            version: 1,
+            total_records,
+            by_task_id: BTreeMap::new(),
+            by_status: BTreeMap::new(),
+            by_status_phase: BTreeMap::new(),
+            by_provider: BTreeMap::new(),
+            by_model: BTreeMap::new(),
+            by_agent_protocol: BTreeMap::new(),
+            by_compliance_profile: BTreeMap::new(),
+            by_provenance_fingerprint: BTreeMap::new(),
+        }
+    }
+    fn map(index: &mut AuditExportIndex, which: usize) -> &mut BTreeMap<String, Vec<usize>> {
+        match which {
+            0 => &mut index.by_task_id,
+            1 => &mut index.by_status,
+            2 => &mut index.by_status_phase,
+            3 => &mut index.by_provider,
+            4 => &mut index.by_model,
+            5 => &mut index.by_agent_protocol,
+            6 => &mut index.by_compliance_profile,
+            7 => &mut index.by_provenance_fingerprint,
+            _ => panic!("invalid fixture map"),
+        }
+    }
+    fn compare(index: &AuditExportIndex, exports: usize) -> Option<String> {
+        let original = validate_audit_export_index_original(index, exports)
+            .err()
+            .map(|error| error.to_string());
+        let selected = validate_audit_export_index(index, exports)
+            .err()
+            .map(|error| error.to_string());
+        assert_eq!(
+            selected, original,
+            "native validator must match the whole original result"
+        );
+        selected
+    }
+    #[test]
+    fn selected_audit_index_validation_preserves_priority_and_full_usize() {
+        for version in [0, 1, 2, u8::MAX] {
+            for total in [0, 1, usize::MAX] {
+                for exports in [0, 1, usize::MAX] {
+                    let mut value = index(total);
+                    value.version = version;
+                    value.by_status.insert("arbitrary".into(), vec![usize::MAX]);
+                    compare(&value, exports);
+                }
+            }
+        }
+        let mut value = index(usize::MAX);
+        value.by_task_id.insert(
+            "not-a-number".into(),
+            vec![usize::MAX - 1, 0, usize::MAX - 1],
+        );
+        assert_eq!(compare(&value, usize::MAX), None);
+        value
+            .by_task_id
+            .get_mut("not-a-number")
+            .unwrap()
+            .push(usize::MAX);
+        assert_eq!(compare(&value, usize::MAX).unwrap(),
+            format!("audit index offset out of bounds: map=by_task_id key=not-a-number idx={} total_records={}", usize::MAX, usize::MAX));
+    }
+
+    #[test]
+    fn selected_audit_index_validation_preserves_all_map_and_raw_key_error_order() {
+        let mut empty = index(0);
+        for which in 0..8 {
+            for key in [
+                "",
+                "\0\n雪",
+                "not-a-task",
+                "Unicode🧾",
+                "***",
+                "{index_path}",
+            ] {
+                map(&mut empty, which).insert(key.into(), vec![]);
+            }
+        }
+        assert_eq!(compare(&empty, 0), None);
+        for (which, label) in LABELS.iter().enumerate() {
+            let mut value = index(2);
+            for slot in 0..8 {
+                map(&mut value, slot).insert(String::new(), vec![1, 0, 1]);
+                map(&mut value, slot).insert("uncovered arbitrary 🧾".into(), vec![]);
+            }
+            let key = "a\0雪\n{index_path}";
+            map(&mut value, which).insert(key.into(), vec![1, 0, usize::MAX, 2]);
+            if which + 1 < 8 {
+                map(&mut value, which + 1).insert(String::new(), vec![2]);
+            }
+            assert_eq!(compare(&value, 2).unwrap(),
+                format!("audit index offset out of bounds: map={label} key={key} idx={} total_records=2", usize::MAX));
+            map(&mut value, which).insert(String::new(), vec![2]);
+            assert_eq!(
+                compare(&value, 2).unwrap(),
+                format!("audit index offset out of bounds: map={label} key= idx=2 total_records=2")
+            );
+        }
+    }
+    #[test]
+    fn selected_audit_index_validation_covers_100001_rows_and_late_generic_map_errors() {
+        let count = 100_001;
+        let mut value = index(count);
+        let mut hits: Vec<_> = (0..count).rev().collect();
+        hits.extend([0, count - 1, 0]);
+        value.by_task_id.insert("arbitrary".into(), hits);
+        for ordinal in 0..count + 1 {
+            value
+                .by_provider
+                .insert(format!("unrelated-{ordinal:06}"), vec![]);
+        }
+        assert!(value.by_provider.len() > value.total_records);
+        assert!(value.by_task_id["arbitrary"].len() > value.total_records);
+        assert_eq!(compare(&value, count), None);
+        let late = "雪\0\n".repeat(20_000);
+        value
+            .by_provenance_fingerprint
+            .insert(late.clone(), vec![count - 1, count]);
+        assert_eq!(compare(&value, count).unwrap(),
+            format!("audit index offset out of bounds: map=by_provenance_fingerprint key={late} idx={count} total_records={count}"));
+    }
+
+    fn record() -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: "generic-index-validation".into(),
+            task_id: 99,
+            status: "arbitrary".into(),
+            provider_request_id: None,
+            provenance_schema_version: None,
+            provenance_fingerprint: None,
+            provider: None,
+            model: None,
+            adapter: None,
+            agent_protocol: None,
+            compliance_profile: None,
+            reputation_label: None,
+            reputation_delta: None,
+            reputation_tier: None,
+            reputation_weight_bps: None,
+            reputation_score_bps: None,
+            reputation_rank_ordinal: None,
+            reputation_gap_bps_from_best: None,
+        }
+    }
+    #[test]
+    fn selected_audit_index_validation_actual_query_keeps_parse_and_filter_error_order() {
+        let directory = tempfile::tempdir().unwrap();
+        let artifact = directory.path().join("generic.jsonl");
+        let index_path = audit_export_index_path(&artifact);
+        let baseline = AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|counter| counter.get());
+        let output_baseline = AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get());
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, None)
+                .unwrap_err()
+                .to_string(),
+            "query-audit requires exactly one filter: --task-id or --provenance-fingerprint"
+        );
+        assert_eq!(
+            handle_query_audit(artifact.clone(), Some(7), None)
+                .unwrap_err()
+                .to_string(),
+            format!("query-audit missing index file: {}", index_path.display())
+        );
+        std::fs::write(&index_path, b"{").unwrap();
+        std::fs::write(&artifact, b"{\n").unwrap();
+        let export_error = serde_json::from_str::<EnterpriseAuditExportRecord>("{").unwrap_err();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            export_error.to_string()
+        );
+        let mut original_artifact = serde_json::to_vec(&record()).unwrap();
+        original_artifact.push(b'\n');
+        std::fs::write(&artifact, &original_artifact).unwrap();
+        let index_error = serde_json::from_str::<AuditExportIndex>("{").unwrap_err();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            index_error.to_string()
+        );
+        assert_eq!(
+            AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|counter| counter.get()),
+            baseline
+        );
+
+        let mut expected_calls = baseline;
+        for (version, total) in [(2, 2), (1, 2), (1, 1)] {
+            let mut bad = index(total);
+            bad.version = version;
+            bad.by_model
+                .insert("{index_path}\0雪\n".into(), vec![usize::MAX, 1]);
+            let expected = validate_audit_export_index_original(&bad, 1)
+                .unwrap_err()
+                .to_string();
+            std::fs::write(&index_path, serde_json::to_vec_pretty(&bad).unwrap()).unwrap();
+            assert_eq!(
+                handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+            expected_calls += 1;
+            assert_eq!(
+                AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|counter| counter.get()),
+                expected_calls
+            );
+            assert_eq!(
+                AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+                output_baseline
+            );
+        }
+
+        let mut good = index(1);
+        good.by_task_id.insert("7".into(), vec![0, 0]);
+        good.by_provenance_fingerprint
+            .insert("***".into(), vec![0, 0]);
+        good.by_status.insert("\0\n雪".into(), vec![]);
+        let original_index = serde_json::to_vec_pretty(&good).unwrap();
+        std::fs::write(&index_path, &original_index).unwrap();
+        assert_eq!(
+            handle_query_audit(artifact.clone(), None, Some("非ASCII".into()))
+                .unwrap_err()
+                .to_string(),
+            "invalid provenance fingerprint filter"
+        );
+        expected_calls += 1;
+        assert_eq!(
+            AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|counter| counter.get()),
+            expected_calls
+        );
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            output_baseline
+        );
+        handle_query_audit(artifact.clone(), Some(7), None).unwrap();
+        handle_query_audit(artifact.clone(), None, Some("***".into())).unwrap();
+        assert_eq!(
+            AUDIT_INDEX_VALIDATION_NATIVE_CALLS.with(|counter| counter.get()),
+            expected_calls + 2
+        );
+        assert_eq!(
+            AUDIT_QUERY_NATIVE_CALLS.with(|counter| counter.get()),
+            output_baseline + 2
         );
         assert_eq!(std::fs::read(&artifact).unwrap(), original_artifact);
         assert_eq!(std::fs::read(&index_path).unwrap(), original_index);

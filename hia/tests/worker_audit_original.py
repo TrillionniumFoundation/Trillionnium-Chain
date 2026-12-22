@@ -1,5 +1,6 @@
 """Recover the exact active audit oracle through its declared native selection.
 
+The index validation inverse first recovers the exact final tenth parent.
 The query inverse first recovers the exact final ninth parent.
 The provenance inverse then recovers the exact final eighth parent.
 The JSONL inverse then recovers the exact final seventh parent.
@@ -253,6 +254,40 @@ QUERY_NATIVE_SOURCES = (
 )
 
 
+INDEX_VALIDATION_ACTIVE_BYTES = 132606
+INDEX_VALIDATION_ACTIVE_SHA256 = "3367fd51f7bd2e1ee9e401e38ec09bd06d3e0e76976b70b7435ece143d03b4c6"
+INDEX_VALIDATION_PARENT_BYTES = 120491
+INDEX_VALIDATION_PARENT_SHA256 = "70a4623bd2be4c6b80f92d6da84a902addc544a4625ed34eda5ff84fdb7dfb99"
+INDEX_VALIDATION_REGION_START = b"pub(crate) fn validate_audit_export_index("
+INDEX_VALIDATION_REGION_END = b"pub(crate) fn build_provenance_fingerprint("
+INDEX_VALIDATION_SELECTED_DECLARATION = b"fn validate_audit_export_index_selected("
+INDEX_VALIDATION_RETAINED_DECLARATION = b"fn validate_audit_export_index_original("
+INDEX_VALIDATION_REGION_BYTES = 2818
+INDEX_VALIDATION_REGION_SHA256 = "1e5c1a0394fc2ee5cab27bd204106b913be5b903ceb44e79f1a937c9cd2428f2"
+INDEX_VALIDATION_ORIGINAL_REGION_BYTES = 1443
+INDEX_VALIDATION_ORIGINAL_REGION_SHA256 = "ba08cfd0cd8fc23e33cd6e1bad8dd179fb4d2c40ff5ba625a686f15f5c1da7c6"
+INDEX_VALIDATION_RETAINED_BYTES = 1440
+INDEX_VALIDATION_RETAINED_SHA256 = "f371de0339ddb9fe0e3f62acc64aa98b9b5874706ffb89a6a5567c411709c6cd"
+INDEX_VALIDATION_ORIGINAL_BYTES = 1442
+INDEX_VALIDATION_ORIGINAL_SHA256 = "87f4c67ba745d9a13509ecd42982da1a43aaf05c65a07af878f5e6aefb54a8c3"
+INDEX_VALIDATION_TESTS_START = b"\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_index_validation_tests {\n"
+INDEX_VALIDATION_TESTS_BYTES = 10740
+INDEX_VALIDATION_TESTS_SHA256 = "8629e691c23cf064b0d2a76a209175ad87f22c3697e8491a0b4d1148f28df489"
+INDEX_VALIDATION_LIB_ADDITION = b"#[cfg(worker_decisions_hia)]\npub mod audit_index_validation;\n\n"
+INDEX_VALIDATION_LIB_ACTIVE_BYTES = 5400
+INDEX_VALIDATION_LIB_ACTIVE_SHA256 = "2d91d6082775732ca5a11f40ad41b941c766117d12994c6d97d0fb4c6307642c"
+INDEX_VALIDATION_LIB_PARENT_BYTES = 5338
+INDEX_VALIDATION_LIB_PARENT_SHA256 = "3e6f3a027bc915d0e9127bb0f93393e862f80459e6b46adfbcecfc53a9cbeabe"
+INDEX_VALIDATION_BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_index_validation.rs"
+INDEX_VALIDATION_BOUNDARY_BYTES = 9418
+INDEX_VALIDATION_BOUNDARY_SHA256 = "363f871659d6be61494789b265f2493b1ddb766a73fb0947b0c470b8ee05ac88"
+INDEX_VALIDATION_NATIVE = "hia/src/worker_agent/audit_index_validation.hepta"
+INDEX_VALIDATION_NATIVE_BYTES = 30017
+INDEX_VALIDATION_NATIVE_SHA256 = "572a7a94afd3d0bb2680d49ac6ebdac3a5c76feb77478e12add5a9259d2dc192"
+INDEX_VALIDATION_HISTORICAL_FILES = ((QUERY_ACTIVE_BYTES, QUERY_ACTIVE_SHA256),
+                                   *QUERY_HISTORICAL_FILES)
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -402,6 +437,81 @@ def jsonl_tests_region(raw):
     require(exact(raw[start:], JSONL_TESTS_BYTES, JSONL_TESTS_SHA256),
             "Selected audit JSONL tests bytes differ")
     return start, len(raw)
+
+
+def index_validation_selected_region(raw):
+    require(raw.count(INDEX_VALIDATION_REGION_START)
+            == raw.count(INDEX_VALIDATION_REGION_END)
+            == raw.count(INDEX_VALIDATION_SELECTED_DECLARATION)
+            == raw.count(INDEX_VALIDATION_RETAINED_DECLARATION) == 1,
+            "Selected audit index validation region boundary differs")
+    start, end = raw.index(INDEX_VALIDATION_REGION_START), raw.index(INDEX_VALIDATION_REGION_END)
+    require(start < end and exact(raw[start:end], INDEX_VALIDATION_REGION_BYTES,
+                                 INDEX_VALIDATION_REGION_SHA256),
+            "Selected audit index validation region bytes differ")
+    return start, end
+
+
+def index_validation_tests_region(raw):
+    require(raw.count(INDEX_VALIDATION_TESTS_START) == 1,
+            "Selected audit index validation tests boundary differs")
+    start = raw.index(INDEX_VALIDATION_TESTS_START)
+    require(exact(raw[start:], INDEX_VALIDATION_TESTS_BYTES, INDEX_VALIDATION_TESTS_SHA256),
+            "Selected audit index validation tests bytes differ")
+    return start, len(raw)
+
+
+def recover_index_validation_parent(raw):
+    # This layer accepts only actual active eleven. Complete historical parents
+    # remain pure inverse inputs; no current file reader binds them as eleven.
+    start, end = index_validation_selected_region(raw)
+    tests_start, tests_end = index_validation_tests_region(raw)
+    handler_start, handler_end = query_handler_region(raw)
+    require(start < end <= handler_start < handler_end <= tests_start < tests_end,
+            "Selected audit index validation region order differs")
+    region = raw[start:end]
+    require(region.count(CFG + INDEX_VALIDATION_RETAINED_DECLARATION) == 1,
+            "Retained original audit index validator cfg changed")
+    retained = converter_block(region, INDEX_VALIDATION_RETAINED_DECLARATION)
+    require(exact(retained, INDEX_VALIDATION_RETAINED_BYTES, INDEX_VALIDATION_RETAINED_SHA256),
+            "Retained original audit index validator changed")
+    original = retained.replace(INDEX_VALIDATION_RETAINED_DECLARATION,
+                                INDEX_VALIDATION_REGION_START, 1)
+    require(exact(original, INDEX_VALIDATION_ORIGINAL_BYTES, INDEX_VALIDATION_ORIGINAL_SHA256),
+            "Original audit index validator identity differs")
+    original_region = original + b"\n"
+    require(exact(original_region, INDEX_VALIDATION_ORIGINAL_REGION_BYTES,
+                  INDEX_VALIDATION_ORIGINAL_REGION_SHA256),
+            "Original audit index validation region identity differs")
+    parent = raw[:start] + original_region + raw[end:tests_start]
+    require(exact(parent, INDEX_VALIDATION_PARENT_BYTES, INDEX_VALIDATION_PARENT_SHA256),
+            "Retained tenth-selected audit parent changed")
+    require(exact(raw, INDEX_VALIDATION_ACTIVE_BYTES, INDEX_VALIDATION_ACTIVE_SHA256),
+            "Selected audit index validation module changed")
+    return parent
+
+
+def recover_index_validation_lib_parent(raw):
+    require(exact(raw, INDEX_VALIDATION_LIB_ACTIVE_BYTES, INDEX_VALIDATION_LIB_ACTIVE_SHA256),
+            "Selected audit index validation lib identity differs")
+    require(raw.count(INDEX_VALIDATION_LIB_ADDITION) == 1,
+            "Selected audit index validation module declaration differs")
+    parent = raw.replace(INDEX_VALIDATION_LIB_ADDITION, b"", 1)
+    require(exact(parent, INDEX_VALIDATION_LIB_PARENT_BYTES, INDEX_VALIDATION_LIB_PARENT_SHA256),
+            "Retained tenth lib changed")
+    return parent
+
+
+def read_index_validation_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit index validation " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit index validation " + label + " source identity differs")
+    return raw
+
 
 
 def query_bridge_region(raw):
@@ -726,6 +836,9 @@ def recover_markdown_parent(raw):
 
 
 def recover_original_audit(raw):
+    if not any(exact(raw, length, identity)
+               for length, identity in INDEX_VALIDATION_HISTORICAL_FILES):
+        raw = recover_index_validation_parent(raw)
     if not any(exact(raw, length, identity) for length, identity in QUERY_HISTORICAL_FILES):
         raw = recover_query_parent(raw)
     if not any(exact(raw, length, identity)
@@ -774,26 +887,32 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active ten. Earlier
+    # A file presented by a current extractor must be active eleven. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_query_parent(path.read_bytes()))
+    return recover_original_audit(recover_index_validation_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    query_parent = recover_query_parent(active)
+    index_validation_parent = recover_index_validation_parent(active)
+    query_parent = recover_query_parent(index_validation_parent)
     provenance_parent = recover_provenance_parent(query_parent)
     jsonl_parent = recover_jsonl_parent(provenance_parent)
     lib_path = Path(root) / JSONL_LIB
     require(lib_path.is_file() and lib_path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
-            "Selected audit query lib source is missing or aliased")
+            "Selected audit index validation lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    provenance_active_lib = recover_query_lib_parent(active_lib)
+    query_active_lib = recover_index_validation_lib_parent(active_lib)
+    provenance_active_lib = recover_query_lib_parent(query_active_lib)
     jsonl_active_lib = recover_provenance_lib_parent(provenance_active_lib)
     recover_jsonl_lib_parent(jsonl_active_lib)
+    read_index_validation_source(root, INDEX_VALIDATION_BOUNDARY, INDEX_VALIDATION_BOUNDARY_BYTES,
+                                 INDEX_VALIDATION_BOUNDARY_SHA256, "boundary")
+    read_index_validation_source(root, INDEX_VALIDATION_NATIVE, INDEX_VALIDATION_NATIVE_BYTES,
+                                 INDEX_VALIDATION_NATIVE_SHA256, "native")
     read_provenance_source(root, PROVENANCE_BOUNDARY, PROVENANCE_BOUNDARY_BYTES,
                            PROVENANCE_BOUNDARY_SHA256, "boundary")
     read_provenance_source(root, PROVENANCE_NATIVE, PROVENANCE_NATIVE_BYTES,
@@ -805,7 +924,8 @@ def original_audit_binding(root=ROOT):
     index_parent = recover_index_parent(jsonl_parent)
     # JSONL helper/seam/tests belong to the exact verified eighth parent.
     # Provenance imports/converter/tests and lib bind the verified ninth parent.
-    # Query helper/handler/tests and its lib declaration bind active ten.
+    # Query helper/handler/tests bind the verified tenth parent.
+    # Index validation region/tests and its lib declaration bind active eleven.
     # Index handler/helper/tests
     # are verified in the exact recovered seventh parent. Selection and display
     # test extents are verified in the exact recovered sixth parent.
@@ -932,9 +1052,9 @@ def original_audit_binding(root=ROOT):
         "query_original_handler_sha256": QUERY_ORIGINAL_HANDLER_SHA256,
         "query_selected_tests_bytes": QUERY_TESTS_BYTES,
         "query_selected_tests_sha256": QUERY_TESTS_SHA256,
-        "query_selected_source": "active_file",
-        "query_lib_file_bytes": len(active_lib),
-        "query_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "query_selected_source": "verified_index_validation_parent",
+        "query_lib_file_bytes": len(query_active_lib),
+        "query_lib_file_sha256": sha256(query_active_lib).hexdigest(),
         "query_parent_lib_bytes": len(provenance_active_lib),
         "query_parent_lib_sha256": sha256(provenance_active_lib).hexdigest(),
         "query_module_declaration_bytes": len(QUERY_LIB_ADDITION),
@@ -946,5 +1066,29 @@ def original_audit_binding(root=ROOT):
             {"path": relative, "bytes": length, "sha256": identity}
             for relative, length, identity in QUERY_NATIVE_SOURCES
         ],
+        "index_validation_projection_applied": True,
+        "index_validation_parent_file_bytes": len(index_validation_parent),
+        "index_validation_parent_file_sha256": sha256(index_validation_parent).hexdigest(),
+        "index_validation_selected_region_bytes": INDEX_VALIDATION_REGION_BYTES,
+        "index_validation_selected_region_sha256": INDEX_VALIDATION_REGION_SHA256,
+        "index_validation_original_region_bytes": INDEX_VALIDATION_ORIGINAL_REGION_BYTES,
+        "index_validation_original_region_sha256": INDEX_VALIDATION_ORIGINAL_REGION_SHA256,
+        "index_validation_original_validator_bytes": INDEX_VALIDATION_ORIGINAL_BYTES,
+        "index_validation_original_validator_sha256": INDEX_VALIDATION_ORIGINAL_SHA256,
+        "index_validation_selected_tests_bytes": INDEX_VALIDATION_TESTS_BYTES,
+        "index_validation_selected_tests_sha256": INDEX_VALIDATION_TESTS_SHA256,
+        "index_validation_selected_source": "active_file",
+        "index_validation_lib_file_bytes": len(active_lib),
+        "index_validation_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "index_validation_parent_lib_bytes": len(query_active_lib),
+        "index_validation_parent_lib_sha256": sha256(query_active_lib).hexdigest(),
+        "index_validation_module_declaration_bytes": len(INDEX_VALIDATION_LIB_ADDITION),
+        "index_validation_module_declaration_sha256": sha256(INDEX_VALIDATION_LIB_ADDITION).hexdigest(),
+        "index_validation_boundary_file": INDEX_VALIDATION_BOUNDARY,
+        "index_validation_boundary_bytes": INDEX_VALIDATION_BOUNDARY_BYTES,
+        "index_validation_boundary_sha256": INDEX_VALIDATION_BOUNDARY_SHA256,
+        "index_validation_native_file": INDEX_VALIDATION_NATIVE,
+        "index_validation_native_bytes": INDEX_VALIDATION_NATIVE_BYTES,
+        "index_validation_native_sha256": INDEX_VALIDATION_NATIVE_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

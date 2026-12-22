@@ -1,0 +1,240 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "000-project-preflight",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "project-preflight",
+      "seconds": 0.11557814897969365,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 193,
+        "sha256": "9d1edc818487f31269762a56fdf2cd5118133c3eab49290902181f88624498bd"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180,
+      "tool_after": {
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+      },
+      "tool_before": {
+        "bytes": 1446024,
+        "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/scp",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "-o",
+        "ConnectTimeout=10",
+        "qq@10.77.0.2:/home/qq/chain-hia-913b-20261222/tests/fuzz/fuzz_targets/support/work_certificate.rs",
+        "/home/qian-qi/chain-hia-913b-index-validation-format-recovery-r1/parent-work-certificate.rs"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-format-recovery-r1",
+      "directory": "001-copy-exact-existing-fmt-module",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "copy-exact-existing-fmt-module",
+      "seconds": 0.41613726364448667,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180,
+      "tool_after": {
+        "bytes": 137816,
+        "sha256": "db6ec05b03d10c1bdd986c38c2dad138b43184a6d42e678d0cef27e1fb5adcca"
+      },
+      "tool_before": {
+        "bytes": 137816,
+        "sha256": "db6ec05b03d10c1bdd986c38c2dad138b43184a6d42e678d0cef27e1fb5adcca"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "002-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.016835405956953764,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "003-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.03339187987148762,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 65,
+        "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "004-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.008715059142559767,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "fmt",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium",
+      "directory": "005-original-workspace-rustfmt",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "original-workspace-rustfmt",
+      "seconds": 24.686627745162696,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    }
+  ],
+  "format_command_identical_to_original": true,
+  "format_gate": {
+    "command_directory": "005-original-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "git_index_after": {
+    "bytes": 8823527,
+    "sha256": "860e06a1093f1571a76a02bfb365a70659b6d476c9d2e602cb6666b73459dc1c"
+  },
+  "git_index_before": {
+    "bytes": 8823527,
+    "sha256": "860e06a1093f1571a76a02bfb365a70659b6d476c9d2e602cb6666b73459dc1c"
+  },
+  "new_worker_tests_executed": false,
+  "original_failed_qualification": {
+    "bytes": 542641,
+    "sha256": "c25d0c7cbea0b778634c04dc014d4b6aa0339afc5681116370b36da2c8cdbb9a"
+  },
+  "original_failed_qualification_preserved": true,
+  "recorded_build_environment_identical": true,
+  "restored_tracked_files": {
+    "tests/fuzz/fuzz_targets/support/work_certificate.rs": {
+      "bytes": 5559,
+      "git_blob": "a6f8add4f4cf1a45874dcb061b96475709934fb1",
+      "git_mode": "100644",
+      "sha256": "2aa0c14985dbadcfd341da9d6a9a1658fad6bad48d6334ee8a49db0c22a85a60"
+    }
+  },
+  "schema": "trnm.worker-audit-index-validation-sparse-fmt-recovery.v1",
+  "source_count": 670,
+  "source_unchanged": true,
+  "staged_source_count": 28,
+  "status": "PASS",
+  "whole_formal_qualification_pass_claimed": false
+}

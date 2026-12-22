@@ -2343,6 +2343,42 @@
         "hia/tests/worker_audit_ninth_parent_original.py",
         "hia/tests/worker_audit_verified_ninth_parent.py"
       ]
+    },
+    {
+      "id": "worker-agent/audit-index-validation",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Full generic AuditExportIndex validation after the original complete Serde parse, with u8 version, full usize total-record and offset values, and all eight BTreeMap<String, Vec<usize>> maps. WIV1 preserves arbitrary UTF-8 keys including empty, control and newline bytes, empty vectors, duplicate and unsorted offsets, and maps that do not cover or correspond to record fields. HIA validates the complete physical frame before applying the original version, total-count, fixed map, String-key and Vec-offset first-error order, emitting the exact original raw Display diagnostic through a u64 byte-length prefix. Rust only frames complete borrowed values and checks ABI extents, immutable inputs, scratch, guards and atomic output; it retains no semantic validation fallback in the selected profile. The actual query handler preserves its original artifact-read and Serde failures before validation, and fingerprint-filter normalization and lookup after validation. No old canonical WIX/WTQ2 admission rules, 64-row or 100000-row budget, u32 transport cap, or artifact-size cap is imposed on this typed boundary. The original Rust validator body, generic API and all historical tests remain retained. Standalone native ABI and original-function oracle executions are separate from required complete Worker and CLI qualification. Whole-node integration, original package retirement, production activation, cross-target activation and service-budget gates remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_index_validation.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_index_validation.md",
+        "hia/tests/test_worker_audit_index_validation.py",
+        "hia/tests/rust_worker_audit_index_validation_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_index_validation_cli.py",
+        "hia/tests/test_worker_audit_index_validation_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/test_worker_audit_jsonl_original.py",
+        "hia/tests/test_worker_audit_provenance_original.py",
+        "hia/tests/test_worker_audit_query_original.py",
+        "hia/tests/test_worker_audit_index_validation_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/worker_audit_eighth_parent_original.py",
+        "hia/tests/worker_audit_verified_eighth_parent.py",
+        "hia/tests/worker_audit_ninth_parent_original.py",
+        "hia/tests/worker_audit_verified_ninth_parent.py",
+        "hia/tests/worker_audit_tenth_parent_original.py",
+        "hia/tests/worker_audit_verified_tenth_parent.py"
+      ]
     }
   ],
   "production_activation": false,

@@ -1,0 +1,130 @@
+{
+  "all_source_native_clock_inputs_identical": {
+    "r1": {
+      "clock": {
+        "all_four_snapshots_equal": true,
+        "input_count": 7
+      },
+      "native": {
+        "all_four_snapshots_equal": true,
+        "input_count": 31
+      },
+      "source": {
+        "all_four_snapshots_equal": true,
+        "input_count": 670
+      }
+    },
+    "r2": {
+      "clock": {
+        "all_four_snapshots_equal": true,
+        "input_count": 7
+      },
+      "native": {
+        "all_four_snapshots_equal": true,
+        "input_count": 31
+      },
+      "source": {
+        "all_four_snapshots_equal": true,
+        "input_count": 670
+      }
+    }
+  },
+  "desktop_evidence_mirror_receipt": {
+    "bytes": 2717,
+    "sha256": "8dc199b10a43ff337187737aaa1517bf8ce874cd54bfb11f5eefa6d3c26439c6"
+  },
+  "desktop_installation": {
+    "bytes": 136549,
+    "sha256": "a4e41ed4c4ad580eb029b5d6c496958757fd316f444cfe8890e471b12f3f2e6e"
+  },
+  "execution_host": "desktop",
+  "final_qualification": {
+    "bytes": 549348,
+    "sha256": "2e5e0a7463cfbd9c25e9e7368a56115b3979f81fa426311d812be5f66d5945e9"
+  },
+  "format_missing_parent_file_restored_to_original_git_bytes": {
+    "tests/fuzz/fuzz_targets/support/work_certificate.rs": {
+      "bytes": 5559,
+      "sha256": "2aa0c14985dbadcfd341da9d6a9a1658fad6bad48d6334ee8a49db0c22a85a60"
+    }
+  },
+  "format_recovery_receipt": {
+    "bytes": 7821,
+    "sha256": "1c45d2a9055893a76491dcdcf5e85aae0b77959c13364cd557d403a36160113c"
+  },
+  "offline_cache_metadata_recovery_receipt": {
+    "bytes": 138415,
+    "sha256": "637a114d32e77235081b0be71fdb9b065f718b28d3643918e15d8b2e2465b09c"
+  },
+  "original_failures_preserved": true,
+  "prior_failed_qualifications": {
+    "r1": {
+      "failure": {
+        "bytes": 1153,
+        "sha256": "0116bfb24e4a31eebdcfc18cf841b1500507be846e1161a81636e50c812ede06"
+      },
+      "report": {
+        "bytes": 29396,
+        "sha256": "d40018914ab3cb46c5c8537e82b9d7e6c2c2719c79f76f5790d68c3f28979372"
+      },
+      "status": "FAIL"
+    },
+    "r2": {
+      "failure": {
+        "bytes": 529,
+        "sha256": "b6ca1a18313f6956f04f0870dc7a4ed984e753465e4951527b54a51d556ae579"
+      },
+      "report": {
+        "bytes": 542641,
+        "sha256": "c25d0c7cbea0b778634c04dc014d4b6aa0339afc5681116370b36da2c8cdbb9a"
+      },
+      "status": "FAIL"
+    }
+  },
+  "quota_limits_changed": false,
+  "r2_and_r3_all_ten_actual_worker_and_test_images_byte_identical": {
+    "default/artifacts/flush_bounded_runtime": {
+      "bytes": 1318552,
+      "sha256": "ca144b3737c4cf33e6a770405670121d7a009072d573ec6ad4fe8daec3a3fcd8"
+    },
+    "default/artifacts/private_submit_stdio": {
+      "bytes": 1636440,
+      "sha256": "eabee628fef40bf1ccaae9f40fe746d8a442c0efc1cbe756a87f246899061c61"
+    },
+    "default/artifacts/trnm-worker-agent": {
+      "bytes": 6252664,
+      "sha256": "aae11c0a6ed8d44be4c732b5bf0ca34a8ae946465d0276430fd5c3ad76e58d06"
+    },
+    "default/artifacts/worker-dev": {
+      "bytes": 5329840,
+      "sha256": "557e7e0e434da9d064c2a77062108719a63202a397f20b485edb94ff8892564f"
+    },
+    "default/artifacts/worker-test-profile": {
+      "bytes": 5283840,
+      "sha256": "acaac979a4517d842160357f19c8fce0288d2b792749e0964fa057c86f507da8"
+    },
+    "selfhost/artifacts/flush_bounded_runtime": {
+      "bytes": 1318552,
+      "sha256": "398d1e654ad0e5fd3077dd3e5113ea5df5c1ed025f800b6270b9d6d343e3cde1"
+    },
+    "selfhost/artifacts/private_submit_stdio": {
+      "bytes": 1636328,
+      "sha256": "9eeed887b0d785ed41096d74efc9dd6f5d976a2b6f9ab191b4727c31cb3501f9"
+    },
+    "selfhost/artifacts/trnm-worker-agent": {
+      "bytes": 8663000,
+      "sha256": "abca7dd0581cb0f0805b6f14c517fdd52d868055e5ae60fc7cfe555d21bc5fa8"
+    },
+    "selfhost/artifacts/worker-dev": {
+      "bytes": 6667264,
+      "sha256": "58c708afa2dde50119e49235038655979456001fec78ce3549fb4f615764f56c"
+    },
+    "selfhost/artifacts/worker-test-profile": {
+      "bytes": 6620808,
+      "sha256": "2b8d684932e7a8d87026a1d42c2db14b0f7c241851f68ef0716004662da7b94a"
+    }
+  },
+  "status": "PASS",
+  "tests_or_input_source_modified_for_rerun": false,
+  "whole_chain_native": false
+}

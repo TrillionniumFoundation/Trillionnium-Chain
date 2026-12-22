@@ -438,5 +438,12 @@ class AuditQueryRecovery(unittest.TestCase):
         self.assertIs(reference.original_audit_binding()["query_projection_applied"], True)
 
 
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact 9 query guards through the verified tenth parent."""
+    from hia.tests.worker_audit_verified_tenth_parent import verified_tenth_suite
+    return verified_tenth_suite(loader, Path(__file__), kind="query")
+
+
+
 if __name__ == "__main__":
     unittest.main()
