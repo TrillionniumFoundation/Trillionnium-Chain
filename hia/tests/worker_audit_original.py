@@ -1,7 +1,8 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The whole old file and converter keep their independent identities. Only the
-exact selected conversion region and its cfg import are reversed; changed
+The Markdown outer inverse first recovers the exact reputation-selected parent.
+The existing conversion inverse then recovers the whole original file. Each
+selected region and retained body has an independent fixed identity; changed
 callers, helpers, retained tests or extra bytes are rejected as well.
 """
 from hashlib import sha256
@@ -40,6 +41,28 @@ SELECTED_IMPORTS = b"""use crate::{
 use crate::{reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface};
 """
 
+MARKDOWN_PARENT_BYTES = 26941
+MARKDOWN_PARENT_SHA256 = "cf060e64a060c087d9822bba5e9ac58e265e07477bdef3bfc33a990a8a059429"
+MARKDOWN_ORIGINAL_BYTES = 2352
+MARKDOWN_ORIGINAL_SHA256 = "8dd270cc49f38f80aff474c0ba0af93cac8b2f1e5f92f77de3c98558741e39eb"
+MARKDOWN_ESCAPE_BYTES = 164
+MARKDOWN_ESCAPE_SHA256 = "f23d3682848c8275885ac57732529d958a1a8b4af0f590ac5f672e4cc3b964e7"
+MARKDOWN_RENDERER_BYTES = 2186
+MARKDOWN_RENDERER_SHA256 = "e6ec7ecd2aab6ffd26473be291c3cb37cb646da2047456be796293783ec4b33a"
+MARKDOWN_SELECTED_BYTES = 11343
+MARKDOWN_SELECTED_SHA256 = "cfb6ac6be322ffbd807cd017ac7401148e9e89fba1f6bc271f3502f0838e9919"
+MARKDOWN_ESCAPE_DECLARATION = b"pub(crate) fn markdown_escape("
+MARKDOWN_REGION_START = CFG + MARKDOWN_ESCAPE_DECLARATION
+MARKDOWN_REGION_END = b"pub(crate) fn handle_export_audit("
+MARKDOWN_DECLARATION = b"pub(crate) fn render_enterprise_audit_markdown("
+MARKDOWN_SELECTED_DECLARATION = b"#[cfg(worker_decisions_hia)]\n" + MARKDOWN_DECLARATION
+MARKDOWN_RETAINED_DECLARATION = b"pub(crate) fn render_enterprise_audit_markdown_original("
+MARKDOWN_ORIGINAL_SIGNATURE = (MARKDOWN_DECLARATION
+                               + b"exports: &[EnterpriseAuditExportRecord]) -> String {\n")
+MARKDOWN_RETAINED_SIGNATURE = (MARKDOWN_RETAINED_DECLARATION
+                               + b"\n    exports: &[EnterpriseAuditExportRecord],\n"
+                                 b") -> String {\n")
+
 
 def require(value, message):
     if not value:
@@ -68,8 +91,45 @@ def selected_region(raw):
     return start, end
 
 
+def markdown_selected_region(raw):
+    require(raw.count(MARKDOWN_REGION_START) == raw.count(MARKDOWN_REGION_END) == 1,
+            "Selected audit Markdown region boundary differs")
+    start = raw.index(MARKDOWN_REGION_START)
+    end = raw.index(MARKDOWN_REGION_END)
+    require(end > start and exact(raw[start:end], MARKDOWN_SELECTED_BYTES,
+                                 MARKDOWN_SELECTED_SHA256),
+            "Selected audit Markdown region bytes differ")
+    return start, end
+
+
+def recover_markdown_parent(raw):
+    if exact(raw, MARKDOWN_PARENT_BYTES, MARKDOWN_PARENT_SHA256):
+        return raw
+    start, end = markdown_selected_region(raw)
+    region = raw[start:end]
+    escape = converter_block(region, MARKDOWN_ESCAPE_DECLARATION)
+    require(exact(escape, MARKDOWN_ESCAPE_BYTES, MARKDOWN_ESCAPE_SHA256),
+            "Retained original Markdown escape changed")
+    retained = converter_block(region, MARKDOWN_RETAINED_DECLARATION)
+    # Reverse only rustfmt's exact three-line spelling of the renamed function.
+    # The renderer body, escape body and their original separator bytes stay exact.
+    require(retained.startswith(MARKDOWN_RETAINED_SIGNATURE),
+            "Retained original Markdown renderer signature changed")
+    renderer = retained.replace(MARKDOWN_RETAINED_SIGNATURE, MARKDOWN_ORIGINAL_SIGNATURE, 1)
+    require(exact(renderer, MARKDOWN_RENDERER_BYTES, MARKDOWN_RENDERER_SHA256),
+            "Retained original Markdown renderer changed")
+    original = escape + b"\n" + renderer + b"\n"
+    require(exact(original, MARKDOWN_ORIGINAL_BYTES, MARKDOWN_ORIGINAL_SHA256),
+            "Retained original Markdown region changed")
+    parent = raw[:start] + original + raw[end:]
+    require(exact(parent, MARKDOWN_PARENT_BYTES, MARKDOWN_PARENT_SHA256),
+            "Retained reputation-selected audit parent changed")
+    return parent
+
+
 def recover_original_audit(raw):
     if not exact(raw, ORIGINAL_BYTES, ORIGINAL_SHA256):
+        raw = recover_markdown_parent(raw)
         start, end = selected_region(raw)
         retained = converter_block(raw[start:end], RETAINED_DECLARATION)
         # rustfmt folds the renamed private signature, while the original
@@ -104,6 +164,7 @@ def original_audit_binding(root=ROOT):
     read_original_audit(path)
     active = path.read_bytes()
     selected_region(active)
+    markdown_selected_region(active)
     return {
         "retained_file_bytes": ORIGINAL_BYTES,
         "retained_file_sha256": ORIGINAL_SHA256,
@@ -113,5 +174,15 @@ def original_audit_binding(root=ROOT):
         "active_file_sha256": sha256(active).hexdigest(),
         "selected_region_bytes": SELECTED_BYTES,
         "selected_region_sha256": SELECTED_SHA256,
+        "markdown_parent_file_bytes": MARKDOWN_PARENT_BYTES,
+        "markdown_parent_file_sha256": MARKDOWN_PARENT_SHA256,
+        "original_markdown_region_bytes": MARKDOWN_ORIGINAL_BYTES,
+        "original_markdown_region_sha256": MARKDOWN_ORIGINAL_SHA256,
+        "original_markdown_escape_bytes": MARKDOWN_ESCAPE_BYTES,
+        "original_markdown_escape_sha256": MARKDOWN_ESCAPE_SHA256,
+        "original_markdown_renderer_bytes": MARKDOWN_RENDERER_BYTES,
+        "original_markdown_renderer_sha256": MARKDOWN_RENDERER_SHA256,
+        "markdown_selected_region_bytes": MARKDOWN_SELECTED_BYTES,
+        "markdown_selected_region_sha256": MARKDOWN_SELECTED_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

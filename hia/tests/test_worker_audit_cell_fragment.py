@@ -7,6 +7,7 @@ import tomllib
 import unittest
 
 from hia.tests.native_support import NativeModule
+from hia.tests.worker_audit_original import read_original_audit
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "hia/src/worker_agent/audit_cell_fragment.hepta"
@@ -19,12 +20,12 @@ SENTINEL = b"\xcc"
 
 
 def original_reference(directory):
+    original = read_original_audit(ACTIVE_RUST)
     pin = tomllib.loads((ROOT / "rust-toolchain.toml").read_text())["toolchain"]["channel"]
     version = subprocess.run(["rustc", "--version"], check=True, capture_output=True,
                              text=True, timeout=10).stdout.split()
     if version[:2] != ["rustc", pin]:
         raise ValueError("Original Worker oracle requires pinned rustc")
-    original = ACTIVE_RUST.read_bytes()
     bodies = re.findall(rb"(?ms)^pub\(crate\) fn markdown_escape\(.*?^}\n", original)
     if len(bodies) != 1:
         raise ValueError("Cannot identify the active original Worker cell helper")

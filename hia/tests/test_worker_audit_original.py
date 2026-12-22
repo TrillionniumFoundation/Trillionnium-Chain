@@ -168,6 +168,153 @@ class AuditOriginalRecovery(unittest.TestCase):
                         preselection.observe_original(binary, build, directory)
                     native.assert_not_called()
 
+    def markdown_mutation(self, before, after):
+        start, end = reference.markdown_selected_region(self.active)
+        region = self.active[start:end]
+        self.assertIn(before, region)
+        changed = region.replace(before, after, 1)
+        self.assertNotEqual(changed, region)
+        return self.active[:start] + changed + self.active[end:]
+
+    def test_markdown_outer_inverse_restores_exact_parent_before_original(self):
+        parent = reference.recover_markdown_parent(self.active)
+        self.assertEqual(len(parent), 26941)
+        self.assertEqual(sha256(parent).hexdigest(),
+                         "cf060e64a060c087d9822bba5e9ac58e265e07477bdef3bfc33a990a8a059429")
+        self.assertEqual(reference.recover_markdown_parent(parent), parent)
+        self.assertEqual(reference.recover_original_audit(parent), self.original)
+        escape = reference.converter_block(parent, reference.MARKDOWN_ESCAPE_DECLARATION)
+        renderer = reference.converter_block(parent, reference.MARKDOWN_DECLARATION)
+        self.assertEqual(len(escape), 164)
+        self.assertEqual(sha256(escape).hexdigest(),
+                         "f23d3682848c8275885ac57732529d958a1a8b4af0f590ac5f672e4cc3b964e7")
+        self.assertEqual(len(renderer), 2186)
+        self.assertEqual(sha256(renderer).hexdigest(),
+                         "e6ec7ecd2aab6ffd26473be291c3cb37cb646da2047456be796293783ec4b33a")
+        self.assertEqual(escape, reference.converter_block(
+            self.original, reference.MARKDOWN_ESCAPE_DECLARATION))
+        self.assertEqual(renderer, reference.converter_block(
+            self.original, reference.MARKDOWN_DECLARATION))
+        self.assertNotIn(b"native::", renderer)
+
+    def test_current_cli_materializes_selected_native_markdown_before_single_write(self):
+        selected = reference.converter_block(self.active, reference.MARKDOWN_SELECTED_DECLARATION)
+        for required in (
+            b"use trnm_worker_task_state_boundary::audit_markdown::{",
+            b"native::table_token(TableToken::Header)",
+            b"native::table_token(TableToken::TaskId(rec.task_id))",
+            b"native::append_cell(&mut output, Some(rec.request_id.as_str()))",
+            b"native::append_cell(&mut output, text)",
+            b"native::reputation_tail(ReputationFields {",
+            b"rank_ordinal: rec.reputation_rank_ordinal,",
+            b"gap_bps_from_best: rec.reputation_gap_bps_from_best,",
+            b"String::from_utf8(output)",
+        ):
+            self.assertEqual(selected.count(required), 1)
+        for forbidden in (b"render_enterprise_audit_markdown_original(", b"markdown_escape(",
+                          b"format!(", b"write_all(", b"fs::"):
+            self.assertNotIn(forbidden, selected)
+        default = reference.converter_block(
+            self.active, b"#[cfg(not(worker_decisions_hia))]\n" + reference.MARKDOWN_DECLARATION)
+        self.assertIn(b"render_enterprise_audit_markdown_original(exports)", default)
+        handler = reference.converter_block(self.active, reference.MARKDOWN_REGION_END)
+        create = b"let mut file = fs::File::create(&output_file)?;"
+        write = b"file.write_all(render_enterprise_audit_markdown(&exports).as_bytes())?;"
+        index = b"let index = build_audit_export_index(&exports);"
+        self.assertEqual(handler.count(write), 1)
+        self.assertLess(handler.index(create), handler.index(write))
+        self.assertLess(handler.index(write), handler.index(index))
+        binding = reference.original_audit_binding()
+        self.assertEqual(binding["markdown_parent_file_sha256"], reference.MARKDOWN_PARENT_SHA256)
+        self.assertEqual(binding["markdown_selected_region_bytes"], 11343)
+        self.assertEqual(binding["markdown_selected_region_sha256"],
+                         reference.MARKDOWN_SELECTED_SHA256)
+
+    def test_markdown_selected_tokens_cells_numbers_and_tests_mutations_refuse(self):
+        for before, after in (
+            (b"native::table_token(TableToken::Header)",
+             b"native::table_token(TableToken::RowEnd)"),
+            (b"native::table_token(TableToken::TaskId(rec.task_id))",
+             b"native::table_token(TableToken::TaskId(0))"),
+            (b"native::append_cell(&mut output, text)",
+             b"native::append_cell(&mut output, None)"),
+            (b"rank_ordinal: rec.reputation_rank_ordinal,",
+             b"rank_ordinal: rec.reputation_tier,"),
+            (b"gap_bps_from_best: rec.reputation_gap_bps_from_best,",
+             b"gap_bps_from_best: rec.reputation_delta,"),
+            (b"output.extend_from_slice(&row_end);", b"output.clear();"),
+            (b"assert_eq!(selected, render_enterprise_audit_markdown_original(records));",
+             b"assert_eq!(selected, selected);"),
+        ):
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                reference.recover_original_audit(self.markdown_mutation(before, after))
+
+    def test_markdown_retained_renderer_escape_and_cfg_mutations_refuse(self):
+        for before, after in (
+            (b'.unwrap_or("-")', b'.unwrap_or("?")'),
+            (b"        out.push_str(&row);", b'        out.push_str("");'),
+            (reference.MARKDOWN_RETAINED_SIGNATURE,
+             reference.MARKDOWN_RETAINED_SIGNATURE.replace(b"exports:", b"changed:")),
+            (reference.MARKDOWN_REGION_START, reference.MARKDOWN_ESCAPE_DECLARATION),
+            (reference.MARKDOWN_SELECTED_DECLARATION,
+             b"#[cfg(not(worker_decisions_hia))]\n" + reference.MARKDOWN_DECLARATION),
+        ):
+            with self.subTest(before=before), self.assertRaises(ValueError):
+                reference.recover_original_audit(self.markdown_mutation(before, after))
+
+    def test_markdown_selected_region_missing_duplicate_and_suffix_refuse(self):
+        start, end = reference.markdown_selected_region(self.active)
+        region = self.active[start:end]
+        for replacement in (b"", region + region, region + b"// unreviewed Markdown bytes\n",
+                            region[:-1]):
+            changed = self.active[:start] + replacement + self.active[end:]
+            self.assertNotEqual(changed, self.active)
+            with self.subTest(identity=sha256(changed).hexdigest()), self.assertRaises(ValueError):
+                reference.recover_original_audit(changed)
+
+    def test_markdown_binding_refuses_parent_rollback(self):
+        parent = reference.recover_markdown_parent(self.active)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            audit = root / reference.AUDIT
+            audit.parent.mkdir(parents=True)
+            audit.write_bytes(self.active)
+            self.assertEqual(reference.original_audit_binding(root)["active_file_sha256"],
+                             sha256(self.active).hexdigest())
+            # The parent remains a valid old oracle, but cannot certify this
+            # batch's actual selected Markdown consumer as present.
+            audit.write_bytes(parent)
+            self.assertEqual(reference.read_original_audit(audit), self.original)
+            with self.assertRaisesRegex(ValueError, "Markdown region boundary differs"):
+                reference.original_audit_binding(root)
+
+    def test_markdown_extractors_recover_original_before_selected_mutation_or_tools(self):
+        from hia.tests import test_worker_audit_active_scope as scope
+        from hia.tests import test_worker_audit_cell_fragment as cells
+
+        fixture = scope.active_fixture()
+        for declaration in (reference.MARKDOWN_ESCAPE_DECLARATION, reference.MARKDOWN_DECLARATION):
+            self.assertEqual(reference.converter_block(fixture, declaration),
+                             reference.converter_block(self.original, declaration))
+        self.assertNotIn(b"trnm_worker_task_state_boundary", fixture)
+        changed = self.markdown_mutation(b"native::append_cell(&mut output, text)",
+                                        b"native::append_cell(&mut output, None)")
+        with tempfile.TemporaryDirectory() as directory:
+            directory = Path(directory)
+            worker = (reference.ROOT / reference.AUDIT).parent
+            for name in ("main.rs", "dispatch.rs"):
+                (directory / name).write_bytes((worker / name).read_bytes())
+            audit = directory / "audit.rs"
+            audit.write_bytes(changed)
+            with patch.object(scope, "WORKER", directory):
+                with self.assertRaisesRegex(ValueError, "Markdown region bytes differ"):
+                    scope.active_fixture()
+            with patch.object(cells, "ACTIVE_RUST", audit), \
+                    patch.object(cells.subprocess, "run") as compiler:
+                with self.assertRaisesRegex(ValueError, "Markdown region bytes differ"):
+                    cells.original_reference(directory)
+                compiler.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

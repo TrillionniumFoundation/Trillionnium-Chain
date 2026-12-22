@@ -37,7 +37,7 @@ from hia.platform.worker_clock import ordinary_qualify as clock_observer
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-complete-retry-audit-consumer-qualification.v4"
+SCHEMA = "trnm.worker-decisions-complete-retry-markdown-audit-consumer-qualification.v5"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -55,6 +55,8 @@ ADDED_TESTS = frozenset({
     "flush_submission::native_ack_verdict_tests::selected_ack_verdict_keeps_original_journal_error_before_native",
     "audit::native_audit_reputation_tests::selected_audit_reputation_matches_original_optional_signed_domain",
     "audit::native_audit_reputation_tests::selected_audit_reputation_preserves_complete_provenance_and_export_bytes",
+    "audit::native_audit_markdown_tests::selected_markdown_matches_original_typed_rows_and_single_header",
+    "audit::native_audit_markdown_tests::selected_markdown_preserves_large_cells_and_utf8_fragment_seams",
 })
 RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
@@ -355,6 +357,12 @@ def entry_role_controls(output, native_directory, clock_directory):
     changed, change = corrupt_complete_text(images["ordinary"], llm_symbol, baselines["ordinary"])
     refuse("ordinary-complete-llm-text-drift", "ordinary", changed, change, True, "ordinary",
            "Worker consumer changed the complete native decision text")
+    for symbol in ("trnm_worker_audit_table_tokens_hia_v1",
+                   "trnm_worker_audit_cell_fragment_hia_v1",
+                   "trnm_worker_audit_reputation_fragment_hia_v1"):
+        changed, change = corrupt_complete_text(images["ordinary"], symbol, baselines["ordinary"])
+        refuse("ordinary-complete-markdown-text-drift-" + symbol, "ordinary", changed,
+               change, True, "ordinary", "Worker consumer changed the complete native decision text")
     changed, change = corrupt_complete_text(images["unit-test"], native.TEST_ONLY_POLICY, retained)
     refuse("optional-retained-policy-text-drift", "unit-test", changed, change, True, "ordinary",
            "Worker consumer changed the complete native decision text")
@@ -386,11 +394,11 @@ def entry_role_controls(output, native_directory, clock_directory):
                "Default Worker contains a selected decision or clock owner")
     refuse("unknown-artifact-role", "ordinary", images["ordinary"], None, True, "unknown",
            "Unknown Worker artifact role")
-    require(len(observations) == len(native.required_symbols("ordinary")) + 7,
+    require(len(observations) == len(native.required_symbols("ordinary")) + 10,
             "Entry-role refusal roster differs")
     after = {name: file_identity(path) for name, path in paths.items()}
     require(before == after, "Actual Worker artifacts changed during entry-role controls")
-    result = {"schema": "trnm.worker-decisions-entry-roles.v1", "status": "PASS",
+    result = {"schema": "trnm.worker-decisions-entry-roles.v2", "status": "PASS",
               "baselines": baselines, "refusals": observations, "inputs_unchanged": True,
               "mutated_images_executed": False}
     save(output / "entry-role-controls.json", result)

@@ -1,0 +1,215 @@
+{
+  "base_commit": "052b6d59c5d04be0e1e4ef9f85fed41b543337b6",
+  "corpus_after": {
+    "bytes": 769569,
+    "sha256": "a6828997270e5c9fcd8104457a6a125089e9afb95d65317ec1b1e69877364c73"
+  },
+  "corpus_before": {
+    "bytes": 769569,
+    "sha256": "3f4482debcde09b727bc70cb30fbe71d6643524e1aae41c0a20eb6cf7fba6c79"
+  },
+  "other_corpus_fields_unchanged": true,
+  "parallel_new_composition_files_not_staged": true,
+  "publications": [
+    {
+      "after": {
+        "bytes": 20424,
+        "sha256": "74b16b1e74de3729692ffc83c2cf7a683611bf322afbbf70089574630d387c00"
+      },
+      "before": {
+        "bytes": 16872,
+        "sha256": "f194f3264acc070682996002ce6b2c2f654bc93d38cde574e0fc354c6ef0a24e"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json"
+    },
+    {
+      "after": {
+        "bytes": 9007,
+        "sha256": "b06a64d10fe9d58389cffd62c7aa96f48eecdedcdb7fd7c229008fca8f66c7c1"
+      },
+      "before": {
+        "bytes": 7790,
+        "sha256": "ea3bcb80657a2f70ee54f5c487b88258530177168457ecf7afb202e4fba90614"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs"
+    },
+    {
+      "after": {
+        "bytes": 425911,
+        "sha256": "37a5babe4a9850347e57e6f8ce4c25bcf24b5b8c415c3c78a4bcb2b59e94108f"
+      },
+      "before": {
+        "bytes": 363322,
+        "sha256": "156520f13220c8b2002367ee94f715218e80342deaa22a93c7a277f3793b2f83"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex"
+    },
+    {
+      "after": {
+        "bytes": 17658,
+        "sha256": "0972e3623437e3a0c1119805d3babdc9cd2bc2584ec80d09f1800b13a17d09c1"
+      },
+      "before": {
+        "bytes": 17658,
+        "sha256": "03f7ede7189c811718c8dfde4580657732021ba8914160f7e3d81c0982f6a0d1"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json"
+    },
+    {
+      "after": {
+        "bytes": 12799,
+        "sha256": "c0938861e82a342bb46cd6e1c4030a7e7a3bc347c4f21873094ba173d1dd1a09"
+      },
+      "before": {
+        "bytes": 12799,
+        "sha256": "128ec7190bf0c0ff09482cfc0aef09c019bc003f4b35c60ff4a697ff2a6b2967"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs"
+    },
+    {
+      "after": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "before": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "changed": false,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex"
+    }
+  ],
+  "removed_empty_rust_editor_locks": [
+    "trillionnium/crates/trnm-worker-agent/src/.hepta-lock-22dd49be1d553058e3e2fe81",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/.hepta-lock-0544fc952eefa8d170bbd200",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/.hepta-lock-f35db921e9be9ba4078aa802"
+  ],
+  "retained_native_code": [
+    {
+      "code": {
+        "bytes": 15678,
+        "sha256": "f82d2db068ecea273b33e53562fe273ebc32fa7723602622496eaa15392241d3"
+      },
+      "role": "model_output",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 35601,
+        "sha256": "2ad4b0dffea6c8fba0f301ef6265eb6cf3bc6ab4b1a501fba106b35a50d4465b"
+      },
+      "role": "assigned_eligibility",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 4051,
+        "sha256": "9f831b6427a91fb3330bc00f768d33feeef4dfd4c061066bddf77569b652d9db"
+      },
+      "role": "adapter_retry_policy",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 28283,
+        "sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+      },
+      "role": "workflow_templates",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 18632,
+        "sha256": "339cdb318bf734e5ff0438ab340eaeda868d3984c023035aa1a7c9a795e0baa5"
+      },
+      "role": "adapter_error_truncate_v2",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 2142,
+        "sha256": "9e5ada532e07fbe4ed62c49c4a173d8d57d99cb8328254e74561aa48b0a8bb00"
+      },
+      "role": "ack_flush_verdict",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 20048,
+        "sha256": "1177db2c4945c0f70a494c50d8572d2148f8ceb51348de31156a1847074c32dc"
+      },
+      "role": "adapter_terminal_strip",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 25111,
+        "sha256": "be9094018c733b8cfdc753a75bd6db6efbdb41c569c5ae405714eec4ebec858a"
+      },
+      "role": "adapter_retry_config_v2",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 6285,
+        "sha256": "910fbf2fe9302db8a11cc87223e93134ae4aff27611078c0a20ceb54b6e355f2"
+      },
+      "role": "adapter_attempt_transition",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 10451,
+        "sha256": "726813eb8b77939d32030e8d4e7d622bad1807d27410e89647835ab2445e6833"
+      },
+      "role": "audit_reputation_projection",
+      "whole_object_identical": true
+    },
+    {
+      "code": {
+        "bytes": 5195,
+        "sha256": "791894032e96b85765ce8721606d09732404d45762239e5b2f8802fdc9dbca30"
+      },
+      "role": "llm_attempt_transition",
+      "whole_object_identical": true
+    }
+  ],
+  "source_pin_changes": [
+    {
+      "after": "52ea1b56ced7dd743bbfecaf714d07f963f58fd3",
+      "before": "9d541dc2f3ac9b02c66dc3396b4284f4697973f1",
+      "path": "config/hia-migration-additions-v2.json"
+    },
+    {
+      "after": "dc358b3aa85c31e95bd5c1a486520911e8e129b3",
+      "before": "8ad37b7691c7084a600848f1ab428847c24bc5ab",
+      "path": "trillionnium/crates/trnm-worker-agent/src/audit.rs"
+    }
+  ],
+  "staged_paths": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "hia/platform/worker_decisions/README.md",
+    "hia/platform/worker_decisions/audit_cli.py",
+    "hia/platform/worker_decisions/qualify.py",
+    "hia/platform/worker_decisions/static_build.py",
+    "hia/tests/test_worker_audit_active_scope.py",
+    "hia/tests/test_worker_audit_cell_fragment.py",
+    "hia/tests/test_worker_audit_original.py",
+    "hia/tests/worker_audit_original.py",
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs"
+  ],
+  "status": "PASS"
+}

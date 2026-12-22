@@ -289,6 +289,27 @@
       "hia/platform/worker_decisions/README.md",
       "hia/tests/worker_audit_original.py",
       "hia/tests/test_worker_audit_original.py"
+    ],
+    "worker-agent/audit-active-table-tokens": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_active_composition.py"
+    ],
+    "worker-agent/audit-cell-fragment": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_active_composition.py"
+    ],
+    "worker-agent/audit-reputation-fragment": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_active_composition.py"
     ]
   },
   "native_foundations": [

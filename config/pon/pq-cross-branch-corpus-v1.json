@@ -236,7 +236,7 @@
     ".github/workflows/worker-current-graph-v11.yml": "6a8a0bb8afafdbb2c259b9bdc55ce268687a84b7",
     ".github/workflows/worker-persisted-v9-qualification.yml": "ac2437befedc72a886e27971afb4e2934a8539bc",
     "config/consensus-mainline.json": "b193c404177350c5e1443104f02bb0ac114f6aeb",
-    "config/hia-migration-additions-v2.json": "9d541dc2f3ac9b02c66dc3396b4284f4697973f1",
+    "config/hia-migration-additions-v2.json": "52ea1b56ced7dd743bbfecaf714d07f963f58fd3",
     "config/pon/applicability-v1.json": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
     "config/pon/binary-diverse60-training-v3.json": "4bad08228c9e85570a67a30f5a546b9cf418bd01",
     "config/pon/cpq1-content-commitments-v1.json": "d4a13b2a15338b3e7ab47bfa2565479c1a3bb969",
@@ -3893,7 +3893,7 @@
     "trillionnium/crates/trnm-types/src/relay.rs": "e090f7807a8f039fecc05fa98446a20263b830ab",
     "trillionnium/crates/trnm-types/tests/identity_registry_serde_bounds.rs": "3bda94ccea34b9ea59a273f08a16823f3b89718d",
     "trillionnium/crates/trnm-types/tests/relay_auth_serde_bounds.rs": "07f0aaea47f8e461e53377832d744a911fedb884",
-    "trillionnium/crates/trnm-worker-agent/src/audit.rs": "8ad37b7691c7084a600848f1ab428847c24bc5ab",
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs": "dc358b3aa85c31e95bd5c1a486520911e8e129b3",
     "trillionnium/crates/trnm-worker-agent/src/audit/artifact.rs": "f021a33e2969305241099998f703172d29b15251",
     "trillionnium/crates/trnm-worker-agent/src/tests.rs": "b912f8e501aa28d70e661b63322c2d0ec46d0ba3"
   },

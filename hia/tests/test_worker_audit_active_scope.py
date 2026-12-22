@@ -8,6 +8,7 @@ from pathlib import Path
 
 from hia.tests.test_worker_audit_report import HEADER, expected_report
 from hia.tests.test_worker_audit_text import ROOT
+from hia.tests.worker_audit_original import read_original_audit
 
 WORKER = ROOT / "trillionnium/crates/trnm-worker-agent/src"
 ACTIVE_COLUMNS = (
@@ -28,10 +29,16 @@ def active_block(source, signature):
 
 def active_fixture():
     main = (WORKER / "main.rs").read_bytes()
-    source = (WORKER / "audit.rs").read_bytes()
+    dispatch = (WORKER / "dispatch.rs").read_bytes()
+    active = (WORKER / "audit.rs").read_bytes()
     if (b"\nmod audit;\n" not in main
-            or b"file.write_all(render_enterprise_audit_markdown(&exports).as_bytes())?" not in source):
+            or b"use audit::{handle_export_audit, handle_query_audit};" not in main
+            or b"Command::ExportAudit {\n            ingress_file,\n"
+               b"            output_file,\n"
+               b"        } => handle_export_audit(ingress_file, output_file)?," not in dispatch
+            or b"file.write_all(render_enterprise_audit_markdown(&exports).as_bytes())?" not in active):
         raise ValueError("Active Worker export ownership changed")
+    source = read_original_audit(WORKER / "audit.rs")
     record = active_block(source, b"pub(crate) struct EnterpriseAuditExportRecord {\n")
     # The type body stays unchanged except for field attributes that require Serde.
     record = record.replace(b"    #[serde(default)]\n", b"")

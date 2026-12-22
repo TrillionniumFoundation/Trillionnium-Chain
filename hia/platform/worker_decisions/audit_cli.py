@@ -7,12 +7,13 @@ from pathlib import Path
 from . import static_build as native
 
 require, identity, save = native.require, native.identity, native.save
-SCHEMA = "trnm.worker-decisions-audit-cli.v1"
+SCHEMA = "trnm.worker-decisions-audit-cli.v2"
 INCLUDED = ("reveal_submitted", "rejected", "failed_submission", "failed_adapter")
 EXCLUDED = ("pending", "Rejected", "rejected ", " rejected", "failed_adapter ",
             "", "REVEAL_SUBMITTED", "reveal_submitted\r", "未完成")
 ARTIFACTS = ("export.jsonl", "export.jsonl.index.json", "export.md", "export.md.index.json")
-SCENARIOS = ("mixed", "all-excluded", "empty")
+SCENARIOS = ("mixed", "all-excluded", "empty", "oversized")
+INVOCATIONS_PER_MODE = 2 * len(SCENARIOS)
 
 
 def record(index, delta, status):
@@ -54,10 +55,23 @@ def fixtures():
             row = record(index * len(INCLUDED) + offset, delta, status)
             mixed.append(row)
             selected.append((row["request_id"], row["task_id"], status))
+    # 524,288-byte fragment boundaries split this three-byte UTF-8 scalar.
+    # Keep an excluded large row between selected rows to exercise the actual
+    # filter-before-conversion route without admitting a whole-report wire cap.
+    large_id = "界" * 400_001 + "|tail\r\n\0🧾"
+    oversized = [record(4001, -2, "reveal_submitted"),
+                 record(4002, None, "failed_adapter"),
+                 record(4003, 1, "Rejected"),
+                 record(4004, -1, "failed_submission")]
+    for index, suffix in ((0, "first"), (2, "excluded"), (3, "last")):
+        oversized[index]["request_id"] = large_id + suffix
+    oversized_selected = [(row["request_id"], row["task_id"], row["status"])
+                          for row in oversized if row["status"] in INCLUDED]
     return {
         "mixed": (mixed, selected),
         "all-excluded": ([record(2000 + i, -1, status) for i, status in enumerate(EXCLUDED)], []),
         "empty": ([], []),
+        "oversized": (oversized, oversized_selected),
     }
 
 
@@ -113,10 +127,20 @@ def observe(commands, directory, worker, runtime, mode):
         require(json_index == read_artifact(private / "export.md.index.json")
                 and json.loads(json_index)["total_records"] == len(expected),
                 "Actual audit CLI formats disagree on their record index")
-        require(read_artifact(private / "export.md"), "Actual audit CLI omitted its Markdown header")
+        markdown = read_artifact(private / "export.md")
+        require(markdown, "Actual audit CLI omitted its Markdown header")
+        if scenario == "oversized":
+            maximum_cell = max(len(row[0].encode("utf-8")) for row in expected)
+            first_line = markdown.split(b"\n", 1)[0] + b"\n"
+            require(maximum_cell > 1 << 20 and len(markdown) > 2 << 20
+                    and markdown.count(first_line) == 1,
+                    "Actual audit CLI did not preserve one complete oversized multirow report")
+            observation["oversized"] = {"maximum_selected_text_cell_bytes": maximum_cell,
+                                        "markdown_bytes": len(markdown), "header_occurrences": 1}
+            save(private / "observation.json", observation)
     result["worker_after"] = identity(worker.read_bytes())
     require(result["worker_after"] == binary_before, "Actual audit CLI Worker executable changed")
-    require(result["invocations"] == 6, "Actual audit CLI invocation roster differs")
+    require(result["invocations"] == INVOCATIONS_PER_MODE, "Actual audit CLI invocation roster differs")
     save(directory / "result.json", result)
     return result
 
@@ -124,7 +148,8 @@ def observe(commands, directory, worker, runtime, mode):
 def compare(modes):
     observations = {mode: modes[mode]["audit_cli_observations"] for mode in ("default", "selfhost")}
     for mode, row in observations.items():
-        require(row["schema"] == SCHEMA and row["mode"] == mode and row["invocations"] == 6
+        require(row["schema"] == SCHEMA and row["mode"] == mode
+                and row["invocations"] == INVOCATIONS_PER_MODE
                 and set(row["scenarios"]) == set(SCENARIOS)
                 and row["worker_before"] == row["worker_after"],
                 "Audit CLI observation roster or executable identity differs")
@@ -148,10 +173,17 @@ def compare(modes):
         require((default["input_records"], default["selected_records"]) ==
                 (selected["input_records"], selected["selected_records"]),
                 "Default/selected audit CLI attendance evidence differs")
+        if scenario == "oversized":
+            require(default["oversized"] == selected["oversized"]
+                    and default["oversized"]["markdown_bytes"] == len(checked["default"]["export.md"])
+                    and default["oversized"]["header_occurrences"] == 1,
+                    "Default/selected oversized audit CLI evidence differs")
         comparisons[scenario] = {
             "input_records": default["input_records"], "selected_records": default["selected_records"],
             "files": {name: identity(raw) for name, raw in checked["default"].items()},
             "full_input_and_output_bytes_equal": True,
         }
-    return {"schema": SCHEMA, "invocations_per_mode": 6, "scenarios": comparisons,
+        if scenario == "oversized":
+            comparisons[scenario]["oversized"] = dict(default["oversized"])
+    return {"schema": SCHEMA, "invocations_per_mode": INVOCATIONS_PER_MODE, "scenarios": comparisons,
             "all_actual_export_artifacts_equal": True}

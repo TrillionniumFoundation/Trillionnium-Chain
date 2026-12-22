@@ -576,6 +576,7 @@ pub(crate) fn detect_audit_export_format(path: &Path) -> AuditExportFormat {
     }
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn markdown_escape(value: Option<&str>) -> String {
     value
         .unwrap_or("-")
@@ -583,7 +584,64 @@ pub(crate) fn markdown_escape(value: Option<&str>) -> String {
         .replace('|', "\\|")
 }
 
+#[cfg(not(worker_decisions_hia))]
 pub(crate) fn render_enterprise_audit_markdown(exports: &[EnterpriseAuditExportRecord]) -> String {
+    render_enterprise_audit_markdown_original(exports)
+}
+
+#[cfg(worker_decisions_hia)]
+pub(crate) fn render_enterprise_audit_markdown(exports: &[EnterpriseAuditExportRecord]) -> String {
+    use trnm_worker_task_state_boundary::audit_markdown::{
+        self as native, ReputationFields, TableToken,
+    };
+
+    const CONTRACT: &str = "selected native Worker audit Markdown contract failed";
+    let mut output = native::table_token(TableToken::Header).expect(CONTRACT);
+    let row_start = native::table_token(TableToken::RowStart).expect(CONTRACT);
+    let separator = native::table_token(TableToken::Separator).expect(CONTRACT);
+    let row_end = native::table_token(TableToken::RowEnd).expect(CONTRACT);
+    for rec in exports {
+        output.extend_from_slice(&row_start);
+        native::append_cell(&mut output, Some(rec.request_id.as_str())).expect(CONTRACT);
+        output.extend_from_slice(&separator);
+        output.extend_from_slice(
+            &native::table_token(TableToken::TaskId(rec.task_id)).expect(CONTRACT),
+        );
+        for text in [
+            Some(rec.status.as_str()),
+            rec.provider_request_id.as_deref(),
+            rec.provenance_schema_version.as_deref(),
+            rec.provenance_fingerprint.as_deref(),
+            rec.provider.as_deref(),
+            rec.model.as_deref(),
+            rec.adapter.as_deref(),
+            rec.agent_protocol.as_deref(),
+            rec.compliance_profile.as_deref(),
+            rec.reputation_label.as_deref(),
+        ] {
+            output.extend_from_slice(&separator);
+            native::append_cell(&mut output, text).expect(CONTRACT);
+        }
+        output.extend_from_slice(
+            &native::reputation_tail(ReputationFields {
+                delta: rec.reputation_delta,
+                tier: rec.reputation_tier,
+                weight_bps: rec.reputation_weight_bps,
+                score_bps: rec.reputation_score_bps,
+                rank_ordinal: rec.reputation_rank_ordinal,
+                gap_bps_from_best: rec.reputation_gap_bps_from_best,
+            })
+            .expect(CONTRACT),
+        );
+        output.extend_from_slice(&row_end);
+    }
+    String::from_utf8(output).expect("selected native Worker audit Markdown is not UTF-8")
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+pub(crate) fn render_enterprise_audit_markdown_original(
+    exports: &[EnterpriseAuditExportRecord],
+) -> String {
     let mut out = String::from(
         "| request_id | task_id | status | provider_request_id | provenance_schema_version | provenance_fingerprint | provider | model | adapter | agent_protocol | compliance_profile | reputation_label | reputation_delta | reputation_tier | reputation_weight_bps | reputation_score_bps | reputation_rank_ordinal | reputation_gap_bps_from_best |\n",
     );
@@ -619,6 +677,173 @@ pub(crate) fn render_enterprise_audit_markdown(exports: &[EnterpriseAuditExportR
     }
 
     out
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_markdown_tests {
+    use super::*;
+
+    fn record() -> EnterpriseAuditExportRecord {
+        EnterpriseAuditExportRecord {
+            request_id: "request|链\r\n😀\0".to_string(),
+            task_id: 0,
+            status: "status|é\r\n\0".to_string(),
+            provider_request_id: None,
+            provenance_schema_version: None,
+            provenance_fingerprint: None,
+            provider: None,
+            model: None,
+            adapter: None,
+            agent_protocol: None,
+            compliance_profile: None,
+            reputation_label: None,
+            reputation_delta: None,
+            reputation_tier: None,
+            reputation_weight_bps: None,
+            reputation_score_bps: None,
+            reputation_rank_ordinal: None,
+            reputation_gap_bps_from_best: None,
+        }
+    }
+
+    fn compare(records: &[EnterpriseAuditExportRecord]) -> String {
+        let selected = render_enterprise_audit_markdown(records);
+        assert_eq!(selected, render_enterprise_audit_markdown_original(records));
+        selected
+    }
+
+    #[test]
+    fn selected_markdown_matches_original_typed_rows_and_single_header() {
+        let header = compare(&[]);
+        let absent = record();
+        let mut empty = absent.clone();
+        let mut escaped = absent.clone();
+        for (row, value) in [(&mut empty, ""), (&mut escaped, "|\r\n链😀\0\\|é")] {
+            for (index, field) in [
+                &mut row.provider_request_id,
+                &mut row.provenance_schema_version,
+                &mut row.provenance_fingerprint,
+                &mut row.provider,
+                &mut row.model,
+                &mut row.adapter,
+                &mut row.agent_protocol,
+                &mut row.compliance_profile,
+                &mut row.reputation_label,
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                *field = Some(if value.is_empty() {
+                    String::new()
+                } else {
+                    format!("field-{index}:{value}")
+                });
+            }
+        }
+        assert_ne!(
+            compare(std::slice::from_ref(&absent)),
+            compare(std::slice::from_ref(&empty))
+        );
+        let mut records = vec![absent, empty, escaped];
+        for mask in 0u8..64 {
+            for (delta, tier, weight, score, rank, gap) in [
+                (i32::MIN, 0, 0, i32::MIN, 0, i32::MIN),
+                (0, u8::MAX, u16::MAX, 0, u8::MAX, 0),
+                (i32::MAX, 1, 1, i32::MAX, 1, i32::MAX),
+            ] {
+                let mut row = record();
+                row.task_id = u64::from(mask).wrapping_mul(0x0101_0101_0101_0101);
+                row.reputation_delta = (mask & 1 != 0).then_some(delta);
+                row.reputation_tier = (mask & 2 != 0).then_some(tier);
+                row.reputation_weight_bps = (mask & 4 != 0).then_some(weight);
+                row.reputation_score_bps = (mask & 8 != 0).then_some(score);
+                row.reputation_rank_ordinal = (mask & 16 != 0).then_some(rank);
+                row.reputation_gap_bps_from_best = (mask & 32 != 0).then_some(gap);
+                records.push(row);
+            }
+        }
+        for byte in u8::MIN..=u8::MAX {
+            let mut row = record();
+            row.reputation_tier = Some(byte);
+            row.reputation_rank_ordinal = Some(byte ^ 0xad);
+            records.push(row);
+        }
+        for value in [i32::MIN, i32::MIN + 1, -1, 0, 1, i32::MAX - 1, i32::MAX] {
+            let mut row = record();
+            row.reputation_delta = Some(value);
+            row.reputation_score_bps = Some(!value);
+            row.reputation_gap_bps_from_best = Some(value);
+            records.push(row);
+        }
+        for task in [
+            0,
+            1,
+            9,
+            10,
+            99,
+            100,
+            u64::from(u32::MAX),
+            u64::from(u32::MAX) + 1,
+            1 << 63,
+            u64::MAX - 1,
+            u64::MAX,
+        ] {
+            let mut row = record();
+            row.task_id = task;
+            records.push(row);
+        }
+        let mut seed = 0x71ab_52d0_9846_3fceu64;
+        for _ in 0..128 {
+            seed = seed
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
+            let mut row = record();
+            row.task_id = seed;
+            row.reputation_delta = Some((seed >> 32) as i32);
+            row.reputation_tier = Some(seed as u8);
+            row.reputation_weight_bps = Some((seed >> 16) as u16);
+            row.reputation_score_bps = Some(seed as i32);
+            row.reputation_rank_ordinal = Some((seed >> 40) as u8);
+            row.reputation_gap_bps_from_best = Some((seed.rotate_left(17) >> 32) as i32);
+            records.push(row);
+        }
+        assert_eq!(records.len(), 597);
+        let selected = compare(&records);
+        assert_eq!(selected.matches(header.as_str()).count(), 1);
+        assert_eq!(selected.lines().count(), records.len() + 2);
+    }
+
+    #[test]
+    fn selected_markdown_preserves_large_cells_and_utf8_fragment_seams() {
+        use trnm_worker_task_state_boundary::audit_markdown::CELL_PAYLOAD_BYTES;
+
+        let boundary = CELL_PAYLOAD_BYTES;
+        let mut text = "|".repeat(boundary - 1);
+        text.push('é');
+        text.push_str(&"|".repeat(2 * boundary - 1 - text.len()));
+        text.push_str("\r\n链😀|\0");
+        assert_eq!(&text.as_bytes()[boundary - 1..boundary + 1], "é".as_bytes());
+        assert_eq!(
+            &text.as_bytes()[2 * boundary - 1..2 * boundary + 1],
+            b"\r\n"
+        );
+        assert!(text.len() > 1 << 20);
+        let mut large = record();
+        large.request_id = text;
+        large.task_id = u64::MAX;
+        large.model = Some(String::new());
+        large.reputation_delta = Some(i32::MIN);
+        large.reputation_tier = Some(u8::MAX);
+        large.reputation_weight_bps = Some(u16::MAX);
+        large.reputation_score_bps = Some(i32::MAX);
+        large.reputation_rank_ordinal = Some(u8::MAX);
+        large.reputation_gap_bps_from_best = Some(i32::MIN);
+        let selected = compare(&[large, record()]);
+        assert!(selected.len() > 2 << 20);
+        let header = render_enterprise_audit_markdown_original(&[]);
+        assert_eq!(selected.matches(header.as_str()).count(), 1);
+        assert_eq!(selected.lines().count(), 4);
+    }
 }
 
 pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -> Result<()> {

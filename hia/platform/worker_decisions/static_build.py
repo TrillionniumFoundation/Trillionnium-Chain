@@ -38,6 +38,12 @@ ENTRIES = (
      "trnm_worker_audit_reputation_hia_v1"),
     ("llm_attempt_transition", "hia/src/worker_agent/llm_attempt_transition.hepta",
      "trnm_worker_llm_attempt_transition_hia_v1"),
+    ("audit_active_table_tokens", "hia/src/worker_agent/audit_active_table_tokens.hepta",
+     "trnm_worker_audit_table_tokens_hia_v1"),
+    ("audit_cell_fragment", "hia/src/worker_agent/audit_cell_fragment.hepta",
+     "trnm_worker_audit_cell_fragment_hia_v1"),
+    ("audit_reputation_fragment", "hia/src/worker_agent/audit_reputation_fragment.hepta",
+     "trnm_worker_audit_reputation_fragment_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -68,6 +74,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs",
 )
 
 
@@ -98,6 +105,11 @@ def source_map():
     paths.update((Path(audit_reference.__file__),
                   ROOT / "hia/tests/test_worker_audit_original.py",
                   ROOT / "hia/tests/test_worker_audit_export_preselection.py",
+                  ROOT / "hia/tests/test_worker_audit_active_scope.py",
+                  ROOT / "hia/tests/test_worker_audit_active_composition.py",
+                  ROOT / "hia/tests/test_worker_audit_active_table_tokens.py",
+                  ROOT / "hia/tests/test_worker_audit_cell_fragment.py",
+                  ROOT / "hia/tests/test_worker_audit_reputation_fragment.py",
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))

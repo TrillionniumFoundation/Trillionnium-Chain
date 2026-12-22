@@ -1,8 +1,8 @@
 # Ordinary Worker HIA decisions
 
-This component publishes eleven HIA value entries in an explicitly selected
+This component publishes fourteen HIA value entries in an explicitly selected
 Selfhost archive for the ordinary `trnm-worker-agent`. The ordinary product
-requires ten entries; the retained scalar retry policy remains required by the
+requires thirteen entries; the retained scalar retry policy remains required by the
 unit-test ELF.
 The actual `StandardProofAdapter::verify`, `assigned_skip_reason`, transaction
 transition, audit export, and LLM retry callers select the native functions.
@@ -24,6 +24,9 @@ output classifier.
 | Transaction transition | `trnm_worker_adapter_attempt_transition_hia_v1` | Success before deterministic rejection, retry exhaustion, current/prior receipt priority, exact sleep |
 | Audit reputation | `trnm_worker_audit_reputation_hia_v1` | All seven fields for the full optional signed delta domain; unknown deltas produce absent fields |
 | LLM attempt transition | `trnm_worker_llm_attempt_transition_hia_v1` | Success, nonretriable failure, exhaustion and continuation; complete original response/error values and exact sleep ordering |
+| Audit table tokens | `trnm_worker_audit_table_tokens_hia_v1` | Complete 18-column header, separators, row framing and full-width task ID |
+| Audit text cell fragments | `trnm_worker_audit_cell_fragment_hia_v1` | None, empty text and byte-exact CR/LF/pipe escaping over arbitrarily many fragments |
+| Audit numeric fragments | `trnm_worker_audit_reputation_fragment_hia_v1` | Six optional signed/unsigned fields, all presence masks and full numeric domains |
 
 The output classifier borrows the existing UTF-8 string without copying it.
 The eligibility boundary constructs one checked frame containing the three
@@ -52,7 +55,7 @@ reject unknown profiles, missing feature selection, a different target, missing
 verified dependency metadata, changed bound sources or changed archive bytes.
 A malformed native result is an explicit contract error in the selected caller.
 
-The archive contains eleven independently emitted objects from the repository's
+The archive contains fourteen independently emitted objects from the repository's
 pinned Selfhost compiler. Only their public `f0` symbols are renamed; the build
 compares the complete original and renamed `.text` sections byte for byte.
 The source manifest binds each actual composition dependency, the component
@@ -89,11 +92,13 @@ emits `worker_decisions_source.json`, `worker_decisions_binding.rs`, and
 those files.
 
 The ordinary consumer qualification runs complete default and selected Worker
-tests, compares their exact test rosters, checks all eleven additional native
+tests, compares their exact test rosters, checks all thirteen additional native
 paired tests and the four retry comparisons present in both profiles, and
-inspects both the executable and unit-test ELF. It also runs six actual audit
+inspects both the executable and unit-test ELF. It also runs eight actual audit
 CLI exports per profile, comparing complete JSONL, Markdown and both index
-files for mixed, excluded and empty journals. It verifies
+files for mixed, excluded, empty and oversized journals. The oversized report
+contains selected cells above one MiB, output above two MiB and an excluded
+large row between selected rows. It verifies
 the complete emitted HIA text, including internal helpers, rather than only a
 symbol name. Raw command output and exit codes remain in the qualification
 directory together with source snapshots and structured results.
@@ -113,6 +118,22 @@ stream and the selected target directory. It executes that actual compiled
 boundary build script in ten separate source copies, covering successful
 selection, feature-only behavior, and eight configuration/source/archive
 refusals before native staging.
+
+## Complete Markdown consumer
+
+The selected `render_enterprise_audit_markdown` composes the existing table-token,
+text-cell and numeric-fragment entries. Every output byte, including header,
+punctuation, escapes and decimal numbers, comes from those HIA entries. Rust
+supplies the typed field order, ABI frames and complete byte accumulation.
+
+A text fragment has at most 524,288 payload bytes and at most one MiB of returned
+output. The full cell and full report have no additional wire-length or row-count
+ceiling. `Some("")` is a successful zero-byte fragment; `None` emits its native
+placeholder. UTF-8 scalars may straddle fragments, so only the complete accumulated
+report is converted to a String. The selected caller preserves the original
+`File::create` before full materialization, followed by one `write_all`; it does
+not stream fragments into the destination file. Index generation remains after
+the report write in the original active CLI route.
 
 ## Original behavior and tests
 
@@ -240,9 +261,9 @@ transaction and LLM transitions. Inspection uses two fixed artifact roles:
 
 | Artifact | Exact required native decision roster |
 | --- | --- |
-| Selected ordinary Worker, including the ordinary binary emitted during test builds | Ten production entries, excluding the retained scalar policy |
-| Selected unit-test executable | All eleven entries, including the retained scalar policy |
-| Default profile | All eleven selected entries and both clock symbols must be absent |
+| Selected ordinary Worker, including the ordinary binary emitted during test builds | Thirteen production entries, excluding the retained scalar policy |
+| Selected unit-test executable | All fourteen entries, including the retained scalar policy |
+| Default profile | All fourteen selected entries and both clock symbols must be absent |
 
 If an ordinary image retains the scalar policy, its complete code and executable
 segment are still verified and reported separately from required consumption.
@@ -251,16 +272,16 @@ artifact kind to choose the fixed role and checks every archive object even
 when the linker discards its unused entry from the ordinary executable.
 
 The qualifier checks the full section text and the bytes actually mapped by
-each executable PT_LOAD segment. Seventeen exact refusals cover each missing
-production entry, missing retained policy in the test executable, complete LLM
-or optional-policy text drift, aligned executable-mapping drift, selected
-symbols in a default image, and an unknown artifact role. Sixteen cases modify
+each executable PT_LOAD segment. Twenty-three exact refusals cover each missing
+production entry, missing retained policy in the test executable, complete LLM,
+Markdown-fragment or optional-policy text drift, aligned executable-mapping drift, selected
+symbols in a default image, and an unknown artifact role. Twenty-two cases modify
 exact bytes of retained real ELF images; the remaining case passes an unknown
 role. Each edit, original identity and exact diagnostic is retained. Original
 binaries remain unchanged, and modified images are never executed.
 
 The earlier composition qualifiers retain their frozen source and object
-rosters. They describe those historical revisions; this eleven-object
+rosters. They describe those historical revisions; this fourteen-object
 qualification uses the current single-profile observer above.
 
 
@@ -272,3 +293,20 @@ twelve actual audit CLI calls, ten actual build-profile cases and seventeen
 exact ELF refusals. The original-source guards passed 53 tests; all five native
 kernel tests executed Direct and pinned Selfhost. See
 [the complete qualification](../../qualification/worker-llm-transition-consumer-20261222/README.md).
+
+## Complete Markdown consumer qualification — 2026-12-22
+
+The actual 18-column audit export now obtains table tokens, escaped cell fragments
+and numeric reputation fragments from the three existing HIA kernels. The caller
+retains complete in-memory materialization, a single file write and subsequent
+index creation. Fragment sizing adds no new cell or complete-report size limit.
+
+The fourteen-object integration passed 407 default and 420 selected unit tests,
+ten integration tests per profile, both strict Clippy checks, workspace format,
+sixteen actual audit CLI calls and ten actual build-profile cases. All 23 exact
+ELF refusals passed. Sixty original-source guards and twelve native/original
+oracle tests passed; table and composition suites exercised both Direct and
+Selfhost, while cell and numeric ABI suites used pinned Selfhost. Large CLI
+fixtures cross both UTF-8 fragment boundaries and the one-MiB cell threshold.
+All 587 complete qualification inputs match their staged Git blobs. See
+[the complete Markdown qualification](../../qualification/worker-markdown-consumer-20261222/README.md).
