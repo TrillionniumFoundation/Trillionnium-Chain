@@ -42,6 +42,11 @@ pub use parallel::{
     CellBep52StorageServiceReportV1, CellBep52StorageServiceScheduleV1,
     CELL_BEP52_READY_LATENCY_BOUNDS_NS_V1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
+#[cfg(unix)]
+pub use parallel::{
+    fetch_cell_bep52_storage_parallel_ready_wait_v1, CellBep52StorageWaitKindV1,
+    CellBep52StorageWaitReportV1, CellBep52StorageWaitV1, CELL_BEP52_IDLE_WAIT_COUNT_NAMES_V1,
+};
 
 mod window;
 pub use window::{CellBep52StorageRequestWindowV1, MAX_CELL_BEP52_REQUEST_WINDOW_V1};

@@ -17,7 +17,14 @@ pub use round_robin::{
     CELL_BEP52_READY_LATENCY_BOUNDS_NS_V1,
 };
 #[cfg(unix)]
+mod idle_wait;
+#[cfg(unix)]
 mod setup;
+#[cfg(unix)]
+pub use idle_wait::{
+    CellBep52StorageWaitKindV1, CellBep52StorageWaitReportV1, CellBep52StorageWaitV1,
+    CELL_BEP52_IDLE_WAIT_COUNT_NAMES_V1,
+};
 
 pub const MAX_CELL_BEP52_PARALLEL_PEERS_V1: usize = 8;
 
@@ -231,13 +238,15 @@ pub fn fetch_cell_bep52_storage_parallel_v1(
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageParallelFetchReportV1> {
-    fetch_parallel::<false, 1, false, false, false>(
+    fetch_parallel::<false, 1, false, false, false, false>(
         store,
         binding,
         peers,
         local_peer_id,
         policy,
         session,
+        #[cfg(unix)]
+        None,
     )
     .map(|report| report.ready_quantum.ready_batch.parallel)
 }
@@ -266,13 +275,15 @@ pub fn fetch_cell_bep52_storage_parallel_ready_batch_v1(
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
 ) -> CellResultV1<CellBep52StorageReadyBatchFetchReportV1> {
-    fetch_parallel::<true, 1, false, false, false>(
+    fetch_parallel::<true, 1, false, false, false, false>(
         store,
         binding,
         peers,
         local_peer_id,
         policy,
         session,
+        #[cfg(unix)]
+        None,
     )
     .map(|report| report.ready_quantum.ready_batch)
 }
@@ -299,24 +310,28 @@ pub fn fetch_cell_bep52_storage_parallel_ready_quantum_v1(
 ) -> CellResultV1<CellBep52StorageReadyQuantumFetchReportV1> {
     match quantum {
         CellBep52StorageServiceQuantumV1::SingleStep => {
-            fetch_parallel::<true, 1, true, false, false>(
+            fetch_parallel::<true, 1, true, false, false, false>(
                 store,
                 binding,
                 peers,
                 local_peer_id,
                 policy,
                 session,
+                #[cfg(unix)]
+                None,
             )
             .map(|report| report.ready_quantum)
         }
         CellBep52StorageServiceQuantumV1::UpTo64Steps => {
-            fetch_parallel::<true, 64, true, false, false>(
+            fetch_parallel::<true, 64, true, false, false, false>(
                 store,
                 binding,
                 peers,
                 local_peer_id,
                 policy,
                 session,
+                #[cfg(unix)]
+                None,
             )
             .map(|report| report.ready_quantum)
         }
@@ -342,37 +357,101 @@ pub fn fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
     use CellBep52StorageServiceQuantumV1::{SingleStep, UpTo64Steps};
     use CellBep52StorageServiceScheduleV1::{PerPeerBurst, RoundRobin};
     match schedule {
-        PerPeerBurst(SingleStep) => fetch_parallel::<true, 1, true, false, true>(
+        PerPeerBurst(SingleStep) => fetch_parallel::<true, 1, true, false, true, false>(
             store,
             binding,
             peers,
             local_peer_id,
             policy,
             session,
+            #[cfg(unix)]
+            None,
         ),
-        PerPeerBurst(UpTo64Steps) => fetch_parallel::<true, 64, true, false, true>(
+        PerPeerBurst(UpTo64Steps) => fetch_parallel::<true, 64, true, false, true, false>(
             store,
             binding,
             peers,
             local_peer_id,
             policy,
             session,
+            #[cfg(unix)]
+            None,
         ),
-        RoundRobin(SingleStep) => fetch_parallel::<true, 1, true, true, true>(
+        RoundRobin(SingleStep) => fetch_parallel::<true, 1, true, true, true, false>(
             store,
             binding,
             peers,
             local_peer_id,
             policy,
             session,
+            #[cfg(unix)]
+            None,
         ),
-        RoundRobin(UpTo64Steps) => fetch_parallel::<true, 64, true, true, true>(
+        RoundRobin(UpTo64Steps) => fetch_parallel::<true, 64, true, true, true, false>(
             store,
             binding,
             peers,
             local_peer_id,
             policy,
             session,
+            #[cfg(unix)]
+            None,
+        ),
+    }
+}
+
+/// Explicit Unix idle-wait experiment over the original scheduled transfer.
+/// The caller retains `wait.report()` on both success and error. Readiness is
+/// only a wake hint; it grants no bytes, validation or publication completion.
+/// All older APIs retain their original sleep and take no new timestamps.
+#[cfg(unix)]
+pub fn fetch_cell_bep52_storage_parallel_ready_wait_v1(
+    store: &CellStoreV1,
+    binding: &CellBep52StorageBindingV2,
+    peers: &[SocketAddr],
+    local_peer_id: [u8; 20],
+    policy: CellBep52StorageParallelismV1,
+    wait: &mut CellBep52StorageWaitV1,
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52StorageReadyScheduledFetchReportV1> {
+    use CellBep52StorageServiceQuantumV1::{SingleStep, UpTo64Steps};
+    use CellBep52StorageServiceScheduleV1::{PerPeerBurst, RoundRobin};
+    match wait.schedule() {
+        PerPeerBurst(SingleStep) => fetch_parallel::<true, 1, true, false, true, true>(
+            store,
+            binding,
+            peers,
+            local_peer_id,
+            policy,
+            session,
+            Some(wait),
+        ),
+        PerPeerBurst(UpTo64Steps) => fetch_parallel::<true, 64, true, false, true, true>(
+            store,
+            binding,
+            peers,
+            local_peer_id,
+            policy,
+            session,
+            Some(wait),
+        ),
+        RoundRobin(SingleStep) => fetch_parallel::<true, 1, true, true, true, true>(
+            store,
+            binding,
+            peers,
+            local_peer_id,
+            policy,
+            session,
+            Some(wait),
+        ),
+        RoundRobin(UpTo64Steps) => fetch_parallel::<true, 64, true, true, true, true>(
+            store,
+            binding,
+            peers,
+            local_peer_id,
+            policy,
+            session,
+            Some(wait),
         ),
     }
 }
@@ -383,6 +462,7 @@ fn fetch_parallel<
     const COUNT_SERVICE: bool,
     const ROUND_ROBIN: bool,
     const COUNT_SCHEDULE: bool,
+    const OBSERVE_WAIT: bool,
 >(
     store: &CellStoreV1,
     binding: &CellBep52StorageBindingV2,
@@ -390,6 +470,7 @@ fn fetch_parallel<
     local_peer_id: [u8; 20],
     policy: CellBep52StorageParallelismV1,
     session: &mut CellBep52PeerSessionV1,
+    #[cfg(unix)] mut wait: Option<&mut CellBep52StorageWaitV1>,
 ) -> CellResultV1<CellBep52StorageReadyScheduledFetchReportV1> {
     require(
         peers.len() <= policy.maximum_peers,
@@ -650,6 +731,20 @@ fn fetch_parallel<
             && !any_eligible
         {
             break;
+        }
+        #[cfg(unix)]
+        if OBSERVE_WAIT {
+            let wait = wait.as_deref_mut().ok_or(CellErrorV1::Invalid(
+                "BEP52 explicit idle wait observation absent",
+            ))?;
+            if progress {
+                wait.original_progress();
+            } else {
+                // The notification changes no peer state or progress flag.
+                // Original setup/data steps retain all admission and I/O.
+                wait.wait(&active, &pending, session)?;
+            }
+            continue;
         }
         if !progress {
             // Fixed, short local polling granularity; remote control frames do

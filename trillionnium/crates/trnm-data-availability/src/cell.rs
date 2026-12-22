@@ -94,6 +94,11 @@ pub use bep52_storage::{
     CellBep52StorageServiceReportV1, CellBep52StorageServiceScheduleV1,
     CELL_BEP52_READY_LATENCY_BOUNDS_NS_V1, MAX_CELL_BEP52_PARALLEL_PEERS_V1,
 };
+#[cfg(unix)]
+pub use bep52_storage::{
+    fetch_cell_bep52_storage_parallel_ready_wait_v1, CellBep52StorageWaitKindV1,
+    CellBep52StorageWaitReportV1, CellBep52StorageWaitV1, CELL_BEP52_IDLE_WAIT_COUNT_NAMES_V1,
+};
 pub use bep52_storage::{
     fetch_cell_bep52_storage_v2, fetch_cell_bep52_storage_windowed_v2, CellBep52LeafLocationV2,
     CellBep52LeafProofV2, CellBep52StorageAssemblerV2, CellBep52StorageBindingV2,

@@ -1,0 +1,36 @@
+{
+  "schema": "chain-storage-r9-functional-preparation-v1",
+  "parent": "1ab63b0a50e50c9690b5dd2e92a51447332e99db",
+  "new_wait_tests": {
+    "default": 11,
+    "normal-phase-observer": 11
+  },
+  "retained_ordinary_tests": {
+    "default": 13,
+    "normal-phase-observer": 15
+  },
+  "strict_scoped_clippy": {
+    "default": "PASS",
+    "normal-phase-observer": "PASS"
+  },
+  "source_integrity_negative_tests": 43,
+  "source_checkout": "isolated sparse Git clone; complete 1790-blob Cargo subtree verified before overlay; excluded historical evidence warning retained",
+  "native_input_manifest": "logs/formatted-source-v1.json",
+  "native_rust_files_unchanged_after_tests": 10,
+  "native_jobs": [
+    "1a29bdc4fe4-d253-79c2",
+    "1a29be065f9-d253-7a08"
+  ],
+  "source_integrity_job": "1a29be68c93-d253-7a68",
+  "native_job_terminal": "succeeded/exit0; complete durable output; no cancel or timeout",
+  "performance_executions": 0,
+  "performance_qualification": false,
+  "production_qualification": false,
+  "r8_modified": false,
+  "archive": {
+    "file": "preparation.tar.gz",
+    "bytes": 10052,
+    "sha256": "eb1a7101f5865a8b60742c554f8faada3aa906a38e13771632b60ff2e7520740"
+  },
+  "artifact_count": 22
+}

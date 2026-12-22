@@ -18779,3 +18779,29 @@ observed burst Q1/Q64 and round robin Q64, three mirrored process blocks and a
 collector-sensitivity block. No R8 performance invocation has executed at this
 preparation commit. Frozen source/binary, raw invocations and result evidence
 follow separately; no performance or production gate is closed by compilation.
+
+
+## 2026-12-21: R9 explicit bounded readiness wait candidate
+
+The local candidate starts from fixed R8 1ab63b0a50e50c9690b5dd2e92a51447332e99db.
+Its [bounded readiness contract](STORAGE_R9_BOUNDED_READINESS_WAIT_V1.md) keeps
+original session/request/choke deadlines, cancellation, cumulative budgets and
+payload/publication semantics. It reuses the already locked safe rustix poll
+wrapper, keeps forbid(unsafe_code), and requires an explicit Unix API. All older
+wrappers retain OBSERVE_WAIT=false and their original no-progress sleep.
+
+The caller retains separately named wait-kind/CPU/wall/counter observations on
+success and failure; readiness never means received bytes or a validated chunk.
+Peer-local expiry returns to original refusal instead of expiring the global
+owner. A finite guard uses only the remainder of the original one-millisecond
+slice after an unproductive notification. The new bounded-sleep arm is a fresh
+control, not an old R8 result relabelled under a new schema.
+
+Six helper tests and five ordinary TCP/SQLite tests passed in both default and
+normal-phase-observer configurations. Existing positive scheduling, quantum,
+composition and timing regressions passed as well: 50 native test executions
+in total, plus 43 independent source-integrity negative tests. Strict scoped
+Clippy passed in both configurations. The contract links the retained raw
+preparation evidence and describes the isolated sparse checkout's exact scope.
+No R9 benchmark has started, no performance improvement is claimed, and frozen
+R8 source/runner/results/defaults are untouched.

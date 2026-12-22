@@ -2,6 +2,8 @@
 use super::*;
 
 mod composition_positive;
+#[cfg(unix)]
+mod idle_wait_positive;
 mod parallel_controls;
 #[cfg(unix)]
 mod parallel_setup_controls;
