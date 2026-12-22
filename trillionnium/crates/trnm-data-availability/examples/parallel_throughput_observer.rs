@@ -25,6 +25,8 @@ mod fixture;
 #[cfg(feature = "normal-phase-observer")]
 #[path = "parallel_throughput_observer/phase.rs"]
 mod phase;
+#[path = "parallel_throughput_observer/scheduling.rs"]
+mod scheduling;
 #[path = "parallel_throughput_observer/selection.rs"]
 mod selection;
 #[path = "parallel_throughput_observer/sources.rs"]
@@ -326,12 +328,22 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (experiment_start, normal_phase, publication_trace, ready_batch, service_quantum): (
+    (
+        experiment_start,
+        normal_phase,
+        publication_trace,
+        ready_batch,
+        service_quantum,
+        normal_batch_phase,
+        service_schedule,
+    ): (
         Instant,
         bool,
         bool,
         bool,
         Option<CellBep52StorageServiceQuantumV1>,
+        bool,
+        Option<CellBep52StorageServiceScheduleV1>,
     ),
 ) -> Value {
     #[cfg(not(feature = "normal-phase-observer"))]
@@ -350,6 +362,14 @@ fn observe(
     if service_quantum.is_some() {
         row["service_quantum_applicable"] = json!(mode.starts_with("parallel_"));
         row["service_quantum"] = Value::Null;
+    }
+    if service_schedule.is_some() {
+        row["service_schedule_applicable"] = json!(mode.starts_with("parallel_"));
+        row["service_schedule"] = Value::Null;
+    }
+    if normal_batch_phase {
+        row["normal_batch_phase_applicable"] = json!(mode.starts_with("parallel_"));
+        row["normal_batch_phase"] = Value::Null;
     }
     let result = (|| -> Result<(), Box<dyn Error>> {
         let directory = tempfile::tempdir()?;
@@ -380,11 +400,18 @@ fn observe(
         } else {
             None
         };
+        #[cfg(feature = "normal-phase-observer")]
+        let batch_diagnostics = if normal_batch_phase && mode.starts_with("parallel_") {
+            Some(phase::BatchFetchDiagnostics::begin()?)
+        } else {
+            None
+        };
         let start_cpu = cpu_ns(false);
         let start_thread = cpu_ns(true);
         let start = Instant::now();
         let mut batch_publication = None;
         let mut service_observation = None;
+        let mut scheduling_observation = None;
         let result = match mode {
             "legacy_w1" => fetch_cell_bep52_storage_v2(
                 &destination,
@@ -412,7 +439,25 @@ fn observe(
                     count,
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
-                let fetched = if let Some(quantum) = service_quantum {
+                let fetched = if let Some(schedule) = service_schedule {
+                    fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+                        &destination,
+                        binding,
+                        &endpoints,
+                        *b"-CV2001-read-peer001",
+                        policy,
+                        schedule,
+                        &mut session,
+                    )
+                    .map(|report| {
+                        scheduling_observation = Some(scheduling::observation(&report.scheduling));
+                        service_observation =
+                            Some(scheduling::service(&report.ready_quantum.service));
+                        batch_publication =
+                            Some(batch_observation(&report.ready_quantum.ready_batch));
+                        report.ready_quantum.ready_batch.parallel
+                    })
+                } else if let Some(quantum) = service_quantum {
                     fetch_cell_bep52_storage_parallel_ready_quantum_v1(
                         &destination, binding, &endpoints, *b"-CV2001-read-peer001",
                         policy, quantum, &mut session,
@@ -476,6 +521,9 @@ fn observe(
         if let Some(service) = service_observation {
             row["service_quantum"] = service;
         }
+        if let Some(scheduling) = scheduling_observation {
+            row["service_schedule"] = scheduling;
+        }
         let proxy_results: Vec<_> = proxies.into_iter().map(join).collect();
         let source_results: Vec<_> = receivers
             .into_iter()
@@ -503,6 +551,16 @@ fn observe(
                 &proxy_results,
             );
         }
+        #[cfg(feature = "normal-phase-observer")]
+        if let Some(diagnostics) = batch_diagnostics {
+            row["normal_batch_phase"] = diagnostics.finish(
+                binding.manifest().chunks().len(),
+                &row["ready_batch_publication"],
+                result.is_ok(),
+                session.usage().received_bytes,
+                session.usage().sent_bytes,
+            );
+        }
         row["sources"] = json!(source_results
             .iter()
             .filter_map(|value| value.as_ref().ok())
@@ -518,6 +576,15 @@ fn observe(
             .filter_map(|value| value.as_ref().err())
             .collect::<Vec<_>>());
         let (report, active, staging) = result?;
+        if service_schedule.is_some()
+            && mode.starts_with("parallel_")
+            && row["service_schedule"]["complete"] != true
+        {
+            return Err(
+                "incomplete scheduling counters; successful fetch is not diagnostic completeness"
+                    .into(),
+            );
+        }
         if service_quantum.is_some()
             && mode.starts_with("parallel_")
             && row["service_quantum"]["complete"] != true
@@ -674,9 +741,24 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "original_owner_lifetimes_unchanged":true
             });
         }
+        if let Some(schedule) = invocation.service_schedule {
+            preregistration["service_schedule"] = scheduling::preregistration(schedule);
+            if matches!(schedule, CellBep52StorageServiceScheduleV1::RoundRobin(_)) {
+                preregistration["service_quantum"]["stops_on"] = json!([
+                    "complete sweep without network progress",
+                    "complete original chunk",
+                    "original error",
+                    "per-peer quantum"
+                ]);
+            }
+        }
         #[cfg(feature = "normal-phase-observer")]
         if normal_phase {
             preregistration["normal_phase"] = phase::preregistration(publication_trace);
+        }
+        #[cfg(feature = "normal-phase-observer")]
+        if invocation.normal_batch_phase {
+            preregistration["normal_batch_phase"] = phase::batch_preregistration();
         }
         emit(preregistration)?;
         let mut peers = Vec::new();
@@ -700,11 +782,17 @@ fn main() -> Result<(), Box<dyn Error>> {
                     publication_trace,
                     invocation.ready_batch,
                     invocation.service_quantum,
+                    invocation.normal_batch_phase,
+                    invocation.service_schedule,
                 ),
             );
             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
             #[cfg(feature = "normal-phase-observer")]
-            if normal_phase && row["normal_phase"]["complete_declared_scope"] != true {
+            if (normal_phase && row["normal_phase"]["complete_declared_scope"] != true)
+                || (invocation.normal_batch_phase
+                    && row["normal_batch_phase_applicable"] == true
+                    && row["normal_batch_phase"]["complete_declared_scope"] != true)
+            {
                 diagnostic_failed += 1;
             }
             emit(json!({

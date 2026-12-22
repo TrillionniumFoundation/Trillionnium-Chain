@@ -1,0 +1,107 @@
+{
+  "schema": "trnm-storage-r8-bounded-scheduling-preregistration-v1",
+  "status": "DRAFT_NOT_EXECUTED_NOT_FROZEN",
+  "identity": "storage-r8-round-robin-20261221-518996",
+  "scope": "ordinary valid loopback P2P storage and unchanged SQLite durability",
+  "previous_evidence": {
+    "base_commit": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+    "r7_overlay_files": 10,
+    "base_commit_alone_contains_r7": false,
+    "r7_primary_q64_over_q1_geometric_mean_goodput_ratio": 0.763792959,
+    "old_r7_execution_identity_reused": false,
+    "old_r7_negative_evidence_superseded": false
+  },
+  "arms": {
+    "A": { "schedule": "burst", "quantum": "1", "meaning": "Q1 through new scheduled API with matching bounded observations" },
+    "B": { "schedule": "burst", "quantum": "64", "meaning": "original burst ordering through new scheduled API with matching bounded observations" },
+    "C": { "schedule": "round-robin", "quantum": "64", "meaning": "explicit candidate; bounded sweeps and original publication" }
+  },
+  "primary_condition": { "payload_bytes": 33554432, "mode": "parallel_2_w64", "source_budget_on": true },
+  "full_matrix": {
+    "payload_bytes": [8388608, 33554432],
+    "modes": ["window_w64", "parallel_1_w64", "parallel_2_w64"],
+    "source_budget_on": [false, true],
+    "repetitions_per_condition_per_invocation": 3,
+    "observations_per_invocation": 36,
+    "window_control_is_affected_by_scheduler": false,
+    "default_payload_sizes_and_resource_reservations_changed": false
+  },
+  "main_phase": {
+    "normal_batch_phase_observer": true,
+    "blocks": [
+      { "id": "M1", "order": ["A", "B", "C", "C", "B", "A"] },
+      { "id": "M2", "order": ["B", "C", "A", "A", "C", "B"] },
+      { "id": "M3", "order": ["C", "A", "B", "B", "A", "C"] }
+    ],
+    "independent_invocations_per_arm": 6,
+    "explanation": "Every mirrored six-run block induces ABBA ordering for each pair of arms. Three rotations balance positions. Shared-owner repeats within an invocation are not independent samples."
+  },
+  "observer_sensitivity_phase": {
+    "normal_batch_phase_observer": false,
+    "same_feature_binary": true,
+    "bounded_scheduling_observations_remain_identical_across_arms": true,
+    "blocks": [{ "id": "S1", "order": ["A", "B", "C", "C", "B", "A"] }],
+    "independent_invocations_per_arm": 2,
+    "scope": "descriptive direction check for phase collector overhead; not an independent efficacy qualification"
+  },
+  "execution": {
+    "host": "ai395",
+    "working_root": "/home/qq/chain-storage-r8-round-robin-20261221-518996",
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "same_host_and_filesystem_for_all_arms": true,
+    "separate_tmpdir_per_invocation_under_same_filesystem": true,
+    "filesystem_type_and_device_must_be_recorded": true,
+    "per_invocation_timeout_seconds": 240,
+    "native_deadlines_and_budgets_changed": false,
+    "cloud_priority": "Colab private profile cannot hold required original SQLite files; public-only profile excludes private source. Kaggle qiqian/sunfo/tomas refresh HTTP 401, no notebook allocated. Native fallback explicitly authorized."
+  },
+  "identity_and_retention": {
+    "freeze_before_first_performance_invocation": ["preregistration", "ordered_run_manifest", "source_manifest", "Cargo.lock", "rust_toolchain", "feature_binary", "runner"],
+    "verify_source_and_binary_before_and_after_each_invocation": true,
+    "raw_stdout_name": "native.stdout.jsonl",
+    "raw_stderr_name": "native.stderr.txt",
+    "native_exit_and_rusage_required": true,
+    "actual_sqlite_open_path_metadata_required": true,
+    "failures_and_parse_errors_retained": true,
+    "replace_failed_run_with_rerun": false,
+    "performance_driven_source_edits_keep_same_identity": false
+  },
+  "analysis": {
+    "unit": "independent native process invocation",
+    "goodput": "verified successful payload bytes divided by recorded complete_transfer_wall_ns; within-invocation repeats aggregate bytes over summed wall time",
+    "primary_comparisons": ["C/A", "C/B"],
+    "pairing": "Within each six-run block, compare geometric means of each arm's two invocation aggregates for each condition; combine three block ratios geometrically.",
+    "cpu": "sum complete_transfer_process_cpu_ns divided by sum verified payload bytes within an invocation",
+    "latencies": "both ready-to-store-start and ready-to-store-return fixed histogram interval counts, sum and exact maximum",
+    "exact_p95_or_p99_claim_allowed": false,
+    "publication_wrapper_is_exclusive_fsync": false,
+    "parent_and_subphase_times_added": false,
+    "wall_and_cpu_times_added": false,
+    "source_final_and_service_budget_consistency_required": true
+  },
+  "candidate_advance_gates": {
+    "all_processes_exit_successfully": true,
+    "all_expected_rows_present_and_successful": true,
+    "all_declared_measurements_complete": true,
+    "primary_goodput_C_over_A_at_least": 1.10,
+    "primary_goodput_C_over_B_at_least": 1.05,
+    "each_parallel_condition_goodput_C_over_A_at_least": 0.95,
+    "primary_cpu_per_verified_byte_C_over_A_at_most": 1.15,
+    "primary_cpu_per_verified_byte_C_over_B_at_most": 1.15,
+    "each_parallel_condition_ready_start_maximum": "C <= 1.25 * max(A,B) + 1000000 ns, using all main-phase samples",
+    "each_parallel_condition_ready_return_maximum": "C <= 1.25 * max(A,B) + 1000000 ns, using all main-phase samples",
+    "staging_within_original_policy": true,
+    "largest_round_calls_at_most_peers_times_quantum": true,
+    "no_progress_round_calls_at_most_peers": true,
+    "observer_sensitivity_primary_direction_agrees": true,
+    "all_gates_required": true,
+    "on_failure": "retain explicit experimental candidate and original Q1 default; report failing condition and unresolved performance limitation; no postselected promotion"
+  },
+  "qualification_limits": [
+    "No default change even if candidate advance gates pass.",
+    "Single-host bounded loopback synthetic model data; no WAN, distributed model or whole-chain throughput qualification.",
+    "Reopen correctness does not demonstrate power-loss durability.",
+    "No cryptographic weakness, work primitive, QROM or attack-cost research is executed."
+  ]
+}

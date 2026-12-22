@@ -1,0 +1,16 @@
+{
+  "base": "1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc",
+  "overlay_origin": "/home/qq/chain-storage-r7-batch-phase-4dcd2e25/repo",
+  "files": {
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs": "75e9290c8e453a5bf229fe97b6de0d7109a97ea41ad352cfe1e064d59020ad28",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/phase.rs": "61c0722c6566969fe6130ebf9bf040c60cc6a3c2a2dd115fac53467b5fe3358e",
+    "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs": "b8cbbe305d65b154ce5cc40929f68ce71a51449e0f05aef9e42f626f2072374a",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs": "f4954c139aa49cf2ac32456199b2c13ad80da97b6d7e6d24a876ca1d2576bf4c",
+    "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/tests/window/service_quantum_positive.rs": "8defa8a104f2d6785dee634b64362693e42c4ddca966faf481c42d7953f444af",
+    "trillionnium/crates/trnm-data-availability/src/cell/store.rs": "3e70b4ac72e20fed7e7c0aec6dc7ba4ef8db811ba88a341148b56beb27f29279",
+    "trillionnium/crates/trnm-data-availability/src/lib.rs": "f1aee3a93362068c59430fdc6f5d3220a2f59df9dd58fd5bbaa98817779d9d4e",
+    "trillionnium/crates/trnm-data-availability/src/normal_phase_observer.rs": "45e86a0ea5f2a70baeaa6cd77c10cbcd2b0657856454c9e301fb09e451b7e4fd",
+    "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/batch_publication.rs": "3f5a61108cbbc7c5436e525c3887fc7c82f548523d79cccb62fb4697c3cf9a2f",
+    "trillionnium/crates/trnm-data-availability/src/normal_phase_observer/publication_subphases.rs": "e16b6897aafe6ccd7b30d467a2e065096607fc921ac14b6c604f345b902ab24c"
+  }
+}

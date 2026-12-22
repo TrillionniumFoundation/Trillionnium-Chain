@@ -254,8 +254,17 @@ impl Bank {
 
 /// A token belongs to the current thread, collector generation and parent call.
 pub(crate) struct Span {
-    state: Option<(Part, u64, u64, Instant, Option<u64>)>,
+    state: Option<SpanState>,
     _thread: PhantomData<Rc<()>>,
+}
+
+struct SpanState {
+    part: Part,
+    generation: u64,
+    parent: u64,
+    batch: bool,
+    start: Instant,
+    start_cpu: Option<u64>,
 }
 
 impl Span {
@@ -266,15 +275,26 @@ impl Span {
                 return None;
             }
             let generation = state.generation;
-            state
-                .publication_subphases
-                .as_mut()
-                .and_then(|bank| bank.begin_part(part))
-                .map(|parent| (generation, parent))
+            if let Some(bank) = state.batch_publication.as_mut() {
+                bank.begin_part(part)
+                    .map(|parent| (generation, parent, true))
+            } else {
+                state
+                    .publication_subphases
+                    .as_mut()
+                    .and_then(|bank| bank.begin_part(part))
+                    .map(|parent| (generation, parent, false))
+            }
         });
         Self {
-            state: owner
-                .map(|(generation, parent)| (part, generation, parent, Instant::now(), cpu_ns())),
+            state: owner.map(|(generation, parent, batch)| SpanState {
+                part,
+                generation,
+                parent,
+                batch,
+                start: Instant::now(),
+                start_cpu: cpu_ns(),
+            }),
             _thread: PhantomData,
         }
     }
@@ -282,7 +302,15 @@ impl Span {
 
 impl Drop for Span {
     fn drop(&mut self) {
-        let Some((part, generation, parent, start, start_cpu)) = self.state else {
+        let Some(SpanState {
+            part,
+            generation,
+            parent,
+            batch,
+            start,
+            start_cpu,
+        }) = self.state.take()
+        else {
             return;
         };
         let end_cpu = cpu_ns();
@@ -296,7 +324,11 @@ impl Drop for Span {
             if !state.active || state.generation != generation {
                 return;
             }
-            if let Some(bank) = state.publication_subphases.as_mut() {
+            if batch {
+                if let Some(bank) = state.batch_publication.as_mut() {
+                    bank.end_part(parent, part, wall, cpu);
+                }
+            } else if let Some(bank) = state.publication_subphases.as_mut() {
                 bank.end_part(parent, part, wall, cpu);
             }
         });

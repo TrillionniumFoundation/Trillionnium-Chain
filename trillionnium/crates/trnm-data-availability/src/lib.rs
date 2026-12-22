@@ -106,6 +106,24 @@ macro_rules! normal_publication_measure {
     }};
 }
 
+// A separate opt-in parent for one original batch store call. The result is
+// evaluated once and returned unchanged; early return/unwind drops the token.
+macro_rules! normal_batch_publication_measure {
+    ($members:expr, $operation:expr $(,)?) => {{
+        #[cfg(feature = "normal-phase-observer")]
+        {
+            let span = crate::normal_phase_observer::batch_publication::ParentSpan::new($members);
+            let result = $operation;
+            span.finish(result.is_ok());
+            result
+        }
+        #[cfg(not(feature = "normal-phase-observer"))]
+        {
+            $operation
+        }
+    }};
+}
+
 #[cfg(feature = "normal-phase-observer")]
 #[doc(hidden)]
 pub mod normal_phase_observer;

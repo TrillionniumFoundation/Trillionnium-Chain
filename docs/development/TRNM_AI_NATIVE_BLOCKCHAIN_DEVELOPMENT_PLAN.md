@@ -18754,3 +18754,28 @@ remains false.
 失败保留：v1原native兼容3/3、exit0，但父3s启动探针未看到5.912s fixture之后出现的destination，父门exit1、完整ABBA零次；状态保留FAILED_NATIVE_COHORT_PRESERVED，无已观察路径错误。v2经root预审，仅把只读父探针改为首条既有stdout控制行触发，前缀读≤64KiB/次、≤8次/524288B，原1100s从native启动计且不重置；后续fd窗仍≤31扫描/128fd/3s，双角色完整门保留。五个v2进程真实source/destination落在自有ext4 TMPDIR、device259:2/st_dev66306，全部通过。位置证据不等于断电耐久性，旧失败不计入新通过。
 
 冻结archive `storage-r6-ready-quantum-evidence-20261221.tar.xz`，841240B，SHA `24dbf7bdca46759d8c918f81622c1a84692eff4574d673e56fdeab9aba54ae32`；245实体、9,689,181B（不含manifest），manifest SHA `f7cfb46d08a82aa8315a281a0b23a855a6c229c749dfabb5d5295a189bf51fc7`，取回 exact set/hash 全通过。完整报告 `STORAGE_R6_RESULTS.md`、全144点 `all-observations.csv`、`compact-public-results.json` 保留全部12条件、原source/binary/gates/失败/时窗/读回证据。后续只在新的明确实验问题下研究 batch 实际提交成本与跨主机真实Cell负载，不重复本矩阵追成绩；全模型/跨主机/故障恢复/共识吞吐/生产资格仍未由本组件闭合。
+
+## 2026-12-21: R8 explicit bounded round-robin ordinary storage candidate
+
+This candidate starts from 1063f4d8a3a7fb0f45c2d086225c8dbdeafbecdc and explicitly
+includes the ten retained R7 ordinary storage overlays; the base alone does not
+contain R7. Original source identities and complete scoped preparation commands
+are retained in evidence/chain-storage-r8-round-robin-20261221-518996/.
+
+The [bounded scheduling contract](STORAGE_R8_BOUNDED_SCHEDULING_V1.md) describes
+the opt-in API, fixed peer slots, finite step bound, same-owner deadlines and
+unchanged staging, FULL/checkpoint, validation and publication-error semantics.
+Both scheduled choices share bounded ready latency observation. Default Q1 and
+old burst APIs remain. R7's negative primary Q64/Q1 result is not superseded.
+
+Six ordinary TCP/SQLite scheduling integration tests pass in both configurations,
+including valid reordering/choke, normal closure, partial/all-local cache, reopen,
+capacity error, request timeout and same-owner remaining work. Existing positive
+quantum/batch tests, eight selection tests in both configurations, strict Clippy
+and the feature observer build pass. These scoped gates do not qualify broad CI.
+
+The separate preregistration fixes the original full 36-observation matrix,
+observed burst Q1/Q64 and round robin Q64, three mirrored process blocks and a
+collector-sensitivity block. No R8 performance invocation has executed at this
+preparation commit. Frozen source/binary, raw invocations and result evidence
+follow separately; no performance or production gate is closed by compilation.

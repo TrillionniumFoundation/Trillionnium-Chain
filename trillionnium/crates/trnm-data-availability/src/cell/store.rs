@@ -300,9 +300,11 @@ impl CellStoreV1 {
         )?;
         // Reject a malformed member before changing even the first cache row.
         // Per-chunk lengths also bound this batch by 8 * MAX_CHUNK_BYTES.
-        for (expected, bytes) in chunks {
-            verify_chunk_with_deadline(expected, bytes, deadline)?;
-        }
+        normal_publication_measure!(InputFullValidation, {
+            for (expected, bytes) in chunks {
+                verify_chunk_with_deadline(expected, bytes, deadline)?;
+            }
+        });
         self.write_with_deadline(deadline, |transaction| {
             {
                 let mut statement = transaction.prepare_cached(

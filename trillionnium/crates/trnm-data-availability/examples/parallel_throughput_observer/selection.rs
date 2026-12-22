@@ -1,9 +1,11 @@
 //! Explicit scheduling for a bounded subset of the existing normal observer.
 //! Selection occurs before fixture creation or network effects. Resource policy
 //! remains the original matrix policy; a subset never qualifies that full matrix.
-use super::{CellBep52StorageServiceQuantumV1, Matrix, PAYLOAD_SIZES};
+use super::{
+    CellBep52StorageServiceQuantumV1, CellBep52StorageServiceScheduleV1, Matrix, PAYLOAD_SIZES,
+};
 
-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
+pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> [--normal-batch-phase-v1] | --ready-schedule-v1 <burst|round-robin> <1|64> [--normal-batch-phase-v1] | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) struct Condition {
@@ -22,9 +24,11 @@ pub(super) struct Case {
 pub(super) struct Invocation {
     pub(super) matrix: Matrix,
     pub(super) normal_phase: bool,
+    pub(super) normal_batch_phase: bool,
     pub(super) publication_trace: bool,
     pub(super) ready_batch: bool,
     pub(super) service_quantum: Option<CellBep52StorageServiceQuantumV1>,
+    pub(super) service_schedule: Option<CellBep52StorageServiceScheduleV1>,
     pub(super) condition: Option<Condition>,
 }
 
@@ -34,9 +38,11 @@ impl Invocation {
             return Ok(Self {
                 matrix: Matrix::Original,
                 normal_phase: false,
+                normal_batch_phase: false,
                 publication_trace: false,
                 ready_batch: false,
                 service_quantum: None,
+                service_schedule: None,
                 condition: None,
             });
         }
@@ -46,9 +52,11 @@ impl Invocation {
         let mut result = Self {
             matrix: Matrix::MatchedIo,
             normal_phase: false,
+            normal_batch_phase: false,
             publication_trace: false,
             ready_batch: false,
             service_quantum: None,
+            service_schedule: None,
             condition: None,
         };
         let mut next = 1;
@@ -70,6 +78,37 @@ impl Invocation {
             });
             result.ready_batch = true;
             next += 2;
+        }
+        if arguments
+            .get(next)
+            .is_some_and(|v| v == "--ready-schedule-v1")
+        {
+            if result.ready_batch {
+                return Err(USAGE);
+            }
+            let quantum = match arguments.get(next + 2).map(String::as_str) {
+                Some("1") => CellBep52StorageServiceQuantumV1::SingleStep,
+                Some("64") => CellBep52StorageServiceQuantumV1::UpTo64Steps,
+                _ => return Err(USAGE),
+            };
+            result.service_schedule = Some(match arguments.get(next + 1).map(String::as_str) {
+                Some("burst") => CellBep52StorageServiceScheduleV1::PerPeerBurst(quantum),
+                Some("round-robin") => CellBep52StorageServiceScheduleV1::RoundRobin(quantum),
+                _ => return Err(USAGE),
+            });
+            result.service_quantum = Some(quantum);
+            result.ready_batch = true;
+            next += 3;
+        }
+        if arguments
+            .get(next)
+            .is_some_and(|v| v == "--normal-batch-phase-v1")
+        {
+            if result.service_quantum.is_none() || !cfg!(feature = "normal-phase-observer") {
+                return Err(USAGE);
+            }
+            result.normal_batch_phase = true;
+            next += 1;
         }
         if arguments
             .get(next)
@@ -127,7 +166,21 @@ impl Invocation {
     }
 
     pub(super) fn schema(&self) -> &'static str {
-        if self.service_quantum.is_some() && self.condition.is_some() {
+        if self.service_schedule.is_some() {
+            return match (self.normal_batch_phase, self.condition.is_some()) {
+                (true, true) => {
+                    "trnm-bep52-ready-scheduled-batch-phase-selected-throughput-owned-v1"
+                }
+                (true, false) => "trnm-bep52-ready-scheduled-batch-phase-throughput-owned-v1",
+                (false, true) => "trnm-bep52-ready-scheduled-selected-throughput-owned-v1",
+                (false, false) => "trnm-bep52-ready-scheduled-throughput-owned-v1",
+            };
+        }
+        if self.normal_batch_phase && self.condition.is_some() {
+            "trnm-bep52-ready-quantum-batch-phase-selected-throughput-owned-v1"
+        } else if self.normal_batch_phase {
+            "trnm-bep52-ready-quantum-batch-phase-throughput-owned-v1"
+        } else if self.service_quantum.is_some() && self.condition.is_some() {
             "trnm-bep52-ready-quantum-selected-throughput-owned-v1"
         } else if self.service_quantum.is_some() {
             "trnm-bep52-ready-quantum-throughput-owned-v1"
@@ -182,6 +235,73 @@ impl Invocation {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn scheduled_choices_are_explicit_and_keep_the_original_case_matrix() {
+        let original = parse(&["--matched-io-v2", "--ready-quantum-v1", "1"]).unwrap();
+        assert!(original.service_schedule.is_none());
+        for name in ["burst", "round-robin"] {
+            for quantum in ["1", "64"] {
+                let candidate =
+                    parse(&["--matched-io-v2", "--ready-schedule-v1", name, quantum]).unwrap();
+                assert_eq!(
+                    candidate
+                        .service_schedule
+                        .unwrap()
+                        .quantum()
+                        .maximum()
+                        .to_string(),
+                    quantum
+                );
+                assert_eq!(candidate.cases(), original.cases());
+                assert_eq!(candidate.payload_sizes(), original.payload_sizes());
+                assert_ne!(candidate.schema(), original.schema());
+                assert!(candidate.ready_batch);
+                let mut arguments = vec!["--matched-io-v2", "--ready-schedule-v1", name, quantum];
+                arguments.extend(["--normal-batch-phase-v1"]);
+                assert_eq!(
+                    parse(&arguments).is_ok(),
+                    cfg!(feature = "normal-phase-observer")
+                );
+                arguments.extend(["--single-condition-v1", "33554432", "parallel_2_w64", "on"]);
+                assert_eq!(
+                    parse(&arguments).is_ok(),
+                    cfg!(feature = "normal-phase-observer")
+                );
+            }
+        }
+        for arguments in [
+            vec!["--ready-schedule-v1", "round-robin", "64"],
+            vec!["--matched-io-v2", "--ready-schedule-v1", "round-robin"],
+            vec!["--matched-io-v2", "--ready-schedule-v1", "other", "64"],
+            vec!["--matched-io-v2", "--ready-schedule-v1", "round-robin", "2"],
+            vec![
+                "--matched-io-v2",
+                "--ready-quantum-v1",
+                "1",
+                "--ready-schedule-v1",
+                "burst",
+                "64",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-schedule-v1",
+                "burst",
+                "64",
+                "--ready-quantum-v1",
+                "1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-schedule-v1",
+                "burst",
+                "64",
+                "--normal-phase-v1",
+            ],
+        ] {
+            assert!(parse(&arguments).is_err(), "{arguments:?}");
+        }
+    }
 
     fn parse(values: &[&str]) -> Result<Invocation, &'static str> {
         Invocation::parse(
@@ -436,6 +556,78 @@ mod tests {
                 "--publication-trace-v1",
             ],
             vec!["--matched-io-v2", "--normal-phase-v1", "--ready-batch-v1"],
+        ] {
+            assert!(parse(&args).is_err());
+        }
+    }
+
+    #[test]
+    fn batch_phase_requires_explicit_quantum_and_feature_with_original_schedule() {
+        for quantum in ["1", "64"] {
+            let original = parse(&["--matched-io-v2", "--ready-quantum-v1", quantum]).unwrap();
+            let args = [
+                "--matched-io-v2",
+                "--ready-quantum-v1",
+                quantum,
+                "--normal-batch-phase-v1",
+            ];
+            let result = parse(&args);
+            if cfg!(feature = "normal-phase-observer") {
+                let observed = result.unwrap();
+                assert!(
+                    observed.normal_batch_phase
+                        && !observed.normal_phase
+                        && !observed.publication_trace
+                );
+                assert_eq!(observed.service_quantum, original.service_quantum);
+                assert_eq!(observed.cases(), original.cases());
+                assert_eq!(observed.payload_sizes(), original.payload_sizes());
+                assert_ne!(observed.schema(), original.schema());
+                for peer in 0..2 {
+                    for metered in [false, true] {
+                        assert_eq!(
+                            observed.expected_connections(peer, metered),
+                            original.expected_connections(peer, metered)
+                        );
+                    }
+                }
+                let mut selected = args.to_vec();
+                selected.extend(["--single-condition-v1", "33554432", "parallel_2_w64", "on"]);
+                let selected = parse(&selected).unwrap();
+                assert_eq!(selected.cases().len(), 3);
+                assert_ne!(selected.schema(), observed.schema());
+            } else {
+                assert!(result.is_err());
+            }
+        }
+        for args in [
+            vec!["--matched-io-v2", "--normal-batch-phase-v1"],
+            vec![
+                "--matched-io-v2",
+                "--ready-batch-v1",
+                "--normal-batch-phase-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-quantum-v1",
+                "64",
+                "--normal-batch-phase-v1",
+                "--normal-phase-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-quantum-v1",
+                "64",
+                "--normal-batch-phase-v1",
+                "--publication-trace-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-quantum-v1",
+                "64",
+                "--normal-batch-phase-v1",
+                "--normal-batch-phase-v1",
+            ],
         ] {
             assert!(parse(&args).is_err());
         }

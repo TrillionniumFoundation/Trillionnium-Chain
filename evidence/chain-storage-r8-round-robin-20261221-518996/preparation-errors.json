@@ -1,0 +1,33 @@
+[
+  {
+    "kind": "invalid_executable_argument",
+    "detail": "Initial process_start used relative python3 and was rejected before a job existed; corrected to /usr/bin/python3."
+  },
+  {
+    "job": "1a29b88804d-d253-73ab",
+    "kind": "preflight_source_identity_assertion",
+    "exit_code": 1,
+    "detail": "Local scratch copy had one extra trailing newline. Actual remote source matches fixed GitHub object sha256 5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47. Original preflight was not edited and later passed."
+  },
+  {
+    "job": "1a29b97208f-d253-7515",
+    "kind": "read_only_transport_timeout",
+    "detail": "A status/read request returned direct SSH original deadline expired; the original job was not restarted and later reconciled to succeeded exit 0."
+  },
+  {
+    "kind": "local_bytecode_cache_capacity",
+    "detail": "Local py_compile failed with ENOSPC; AST compile without writing bytecode passed. Native source/build evidence on AI395 was retained."
+  },
+  {
+    "job": "1a29b9cd52a-d253-7582",
+    "kind": "artifact_packaging",
+    "exit_code": 1,
+    "detail": "Preflight passed, copying target/release/examples/parallel_throughput_observer failed with FileNotFoundError before documentation or freeze. Directory read confirmed only .d/.rmeta; removal cause unproven. New exact Cargo artifact build job 1a29ba1b663-d253-75d0 exit 0 verified ELF and copied it within the same job; this does not rewrite the original failure."
+  },
+  {
+    "job": "1a29ba428b9-d253-75fc",
+    "kind": "evidence_directory_creation",
+    "exit_code": 1,
+    "detail": "Retained binary hash recheck succeeded and documentation/runner were written. Creating the new evidence child failed because the sparse checkout did not materialize its parent. Continued from actual partial state with parents=True; source was not replayed or overwritten."
+  }
+]

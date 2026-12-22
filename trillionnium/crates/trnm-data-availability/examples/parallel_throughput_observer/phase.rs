@@ -4,7 +4,9 @@ use super::ProxyReport;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{error::Error, io, time::Instant};
-use trnm_data_availability::normal_phase_observer::{Collector, PUBLICATION_SUBPHASE_NAMES};
+use trnm_data_availability::normal_phase_observer::{
+    Collector, BATCH_PUBLICATION_SUBPHASE_NAMES, PUBLICATION_SUBPHASE_NAMES,
+};
 
 #[path = "phase/resources.rs"]
 mod resources;
@@ -267,4 +269,120 @@ pub(super) fn preregistration(publication_trace: bool) -> Value {
         });
     }
     value
+}
+
+/// The batch flag adds only a consumer-thread collector. It does not enable
+/// the legacy proxy histograms, trace, or /proc resource bookends.
+pub(super) struct BatchFetchDiagnostics {
+    collector: Collector,
+}
+
+impl BatchFetchDiagnostics {
+    pub(super) fn begin() -> Result<Self, Box<dyn Error>> {
+        Ok(Self {
+            collector: Collector::begin_with_batch_publication_subphases()
+                .map_err(io::Error::other)?,
+        })
+    }
+
+    pub(super) fn finish(
+        self,
+        expected_chunks: usize,
+        batch_report: &Value,
+        fetch_returned_ok: bool,
+        received: u64,
+        sent: u64,
+    ) -> Value {
+        let snapshot = self.collector.finish();
+        let counters = snapshot.json();
+        let expected_calls = json!({
+            "receiver_startup_inventory":1,
+            "receiver_chunk_validation":expected_chunks,
+            "receiver_chunk_publish":0,
+            "receiver_complete_readback":1
+        });
+        let fresh_counts_agree = counters["peak_open_spans"] == 1
+            && [
+                "receiver_startup_inventory",
+                "receiver_chunk_validation",
+                "receiver_chunk_publish",
+                "receiver_complete_readback",
+            ]
+            .iter()
+            .all(|name| counters["phases"][*name]["calls"] == expected_calls[*name]);
+        let bank = &counters["batch_publication_subphases"];
+        let all_parents_returned_ok = bank["returned_err"] == 0
+            && bank["abandoned"] == 0
+            && bank["returned_ok"] == bank["parents_started"];
+        let counts_agree = batch_report["successful_batches"]
+            .as_u64()
+            .zip(batch_report["published_chunks"].as_u64())
+            .is_some_and(|(batches, chunks)| {
+                chunks == expected_chunks as u64
+                    && batches > 0
+                    && batches <= chunks
+                    && bank["measurement_complete"] == true
+                    && bank["parents_started"] == batches
+                    && bank["parents_finished"] == batches
+                    && bank["returned_ok"] == batches
+                    && bank["members_started"] == chunks
+                    && bank["members_returned_ok"] == chunks
+                    && bank["largest_batch_members"] == batch_report["largest_batch"]
+                    && BATCH_PUBLICATION_SUBPHASE_NAMES
+                        .iter()
+                        .all(|name| bank["parts"][*name]["calls"] == batches)
+            });
+        let wire_agrees = counters["phases"]["socket_read_call"]["bytes"] == received
+            && counters["phases"]["socket_write_call"]["bytes"] == sent;
+        json!({
+            "schema":"trnm-normal-batch-fetch-phases-v1",
+            "complete_declared_scope":fetch_returned_ok && snapshot.complete()
+                && fresh_counts_agree && all_parents_returned_ok && counts_agree && wire_agrees,
+            "fetch_returned_ok":fetch_returned_ok,
+            "all_batch_parents_returned_ok":all_parents_returned_ok,
+            "batch_and_member_counts_match_original_report":counts_agree,
+            "fresh_phase_counts_match":fresh_counts_agree,"wire_byte_counters_match":wire_agrees,
+            "expected_fresh_phase_calls":expected_calls,"client":counters,
+            "resources_or_proxy_lateness_added":false,"serialization_after_transfer":true,
+            "source_owner_limits_changed":false,"measurement_overhead_subtracted":false,
+            "phase_values_are_not_a_causal_explanation_of_prior_runs":true
+        })
+    }
+}
+
+pub(super) fn batch_preregistration() -> Value {
+    json!({
+        "schema":"trnm-normal-batch-fetch-phases-v1",
+        "explicit_feature_and_flag":true,"flag":"--normal-batch-phase-v1",
+        "requires":"--ready-quantum-v1 1 or --ready-quantum-v1 64",
+        "applies_to_modes":["parallel_1_w64","parallel_2_w64"],
+        "window_w64":"original path without a collector; batch diagnostics are not applicable",
+        "source_sha256":{
+            "macros":hex::encode(Sha256::digest(include_bytes!("../../src/lib.rs"))),
+            "collector":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer.rs"))),
+            "shared_parts":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer/publication_subphases.rs"))),
+            "batch_bank":hex::encode(Sha256::digest(include_bytes!("../../src/normal_phase_observer/batch_publication.rs"))),
+            "store":hex::encode(Sha256::digest(include_bytes!("../../src/cell/store.rs"))),
+            "parallel":hex::encode(Sha256::digest(include_bytes!("../../src/cell/bep52_storage/peer/parallel.rs"))),
+            "phase":hex::encode(Sha256::digest(include_bytes!("phase.rs")))
+        },
+        "parent":"exact original ready-batch store call; separate from per-chunk publication",
+        "parts":BATCH_PUBLICATION_SUBPHASE_NAMES,"part_count":9,
+        "successful_fresh_counts":"K parents and K calls per part; N separately counted members; K is the actual successful batch report",
+        "error_counts":"actual ordered prefix only; attempted part is not successful subcall; Err can follow commit",
+        "abandoned_parent":"no returned Result captured; always diagnostically incomplete",
+        "storage":"fixed nine-part bank and one parent; no payload buffer or per-call trace",
+        "parent_and_parts_must_not_be_added":true,"wall_and_cpu_must_not_be_added":true,
+        "batch_clock_failure_is_not_valid_zero":true,"counter_overflow_is_null_and_incomplete":true,
+        "returned_error_may_have_complete_measurement":true,
+        "normal_observation_requires_all_parents_ok_and_original_counts":true,
+        "only_current_thread_parent_and_collector_generation":true,
+        "original_operations_values_and_lifetimes_retained":true,
+        "validation_durability_owner_and_deadline_unchanged":true,
+        "no_new_wait_or_buffer_or_worker":true,"resources_or_proxy_lateness_added":false,
+        "serialization_after_transfer":true,"measurement_overhead_subtracted":false,
+        "observation_overhead_may_change_original_deadline_outcome":true,
+        "no_causal_or_direct_uninstrumented_goodput_equivalence":true,
+        "exclusive_fsync_latency_measured":false
+    })
 }

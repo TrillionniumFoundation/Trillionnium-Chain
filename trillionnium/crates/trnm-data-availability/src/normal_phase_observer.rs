@@ -4,11 +4,15 @@
 use serde_json::{json, Value};
 use std::{cell::RefCell, io, marker::PhantomData, rc::Rc, time::Instant};
 
+pub(crate) mod batch_publication;
 pub(crate) mod publication_subphases;
 mod publication_trace;
 
 /// Fixed names for the explicitly enabled publication-only diagnostic bank.
 pub const PUBLICATION_SUBPHASE_NAMES: [&str; 9] = publication_subphases::NAMES;
+
+/// The batch validation loop is one part; its member count is recorded separately.
+pub const BATCH_PUBLICATION_SUBPHASE_NAMES: [&str; 9] = batch_publication::NAMES;
 
 #[derive(Clone, Copy)]
 pub(crate) enum Phase {
@@ -79,6 +83,7 @@ struct State {
     counters: [Counter; 8],
     publication_trace: Option<Box<publication_trace::Trace>>,
     publication_subphases: Option<publication_subphases::Bank>,
+    batch_publication: Option<batch_publication::Bank>,
 }
 thread_local! {
     static STATE: RefCell<State> = RefCell::new(State::default());
@@ -97,6 +102,7 @@ pub struct Snapshot {
     peak_open_spans: u64,
     publication_trace: Option<Box<publication_trace::Trace>>,
     publication_subphases: Option<publication_subphases::Bank>,
+    batch_publication: Option<batch_publication::Bank>,
 }
 
 impl Collector {
@@ -119,6 +125,7 @@ impl Collector {
             state.counters = [Counter::default(); 8];
             state.publication_trace = None;
             state.publication_subphases = None;
+            state.batch_publication = None;
             Ok(state.generation)
         })?;
         Ok(Self {
@@ -161,6 +168,16 @@ impl Collector {
         Ok(collector)
     }
 
+    /// Separate normal-input batch diagnostics. Legacy entry points do not
+    /// enable this bank, and batches do not become per-chunk publications.
+    pub fn begin_with_batch_publication_subphases() -> Result<Self, &'static str> {
+        let collector = Self::begin()?;
+        STATE.with(|state| {
+            state.borrow_mut().batch_publication = Some(batch_publication::Bank::default());
+        });
+        Ok(collector)
+    }
+
     pub fn finish(mut self) -> Snapshot {
         let result = STATE.with(|state| {
             let mut state = state.borrow_mut();
@@ -173,6 +190,7 @@ impl Collector {
                 peak_open_spans: state.peak_open_spans,
                 publication_trace: state.publication_trace.take(),
                 publication_subphases: state.publication_subphases.take(),
+                batch_publication: state.batch_publication.take(),
             };
             if state.generation == self.generation {
                 state.active = false;
@@ -193,6 +211,7 @@ impl Drop for Collector {
                     state.active = false;
                     state.publication_trace = None;
                     state.publication_subphases = None;
+                    state.batch_publication = None;
                 }
             });
         }
@@ -214,6 +233,10 @@ impl Snapshot {
             && self.publication_subphases.as_ref().is_none_or(|bank| {
                 bank.complete_for(self.counters[Phase::ReceiverChunkPublish as usize])
             })
+            && self
+                .batch_publication
+                .as_ref()
+                .is_none_or(|bank| bank.measurement_complete())
     }
 
     pub fn json(&self) -> Value {
@@ -234,6 +257,9 @@ impl Snapshot {
         if let Some(bank) = &self.publication_subphases {
             value["publication_subphases"] =
                 bank.json(self.counters[Phase::ReceiverChunkPublish as usize]);
+        }
+        if let Some(bank) = &self.batch_publication {
+            value["batch_publication_subphases"] = bank.json();
         }
         value
     }
