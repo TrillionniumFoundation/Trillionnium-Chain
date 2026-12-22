@@ -223,7 +223,8 @@ fn selected_backoff_matches_original_full_width_policy() {
             u32::MAX,
         ] {
             use trnm_worker_task_state_boundary::adapter_retry::{
-                transaction_transition, ReceiptSource, TransactionAction,
+                llm_transition, transaction_transition, LlmAction, LlmAttemptOutcome,
+                ReceiptSource, TransactionAction,
             };
             let transition = transaction_transition(false, true, true, 1, attempt, limit, base);
             if attempt > limit {
@@ -259,6 +260,39 @@ fn selected_backoff_matches_original_full_width_policy() {
                 .expect("typed policy request");
                 assert_eq!(decision.delay_ms, expected);
                 assert_eq!(decision.should_retry, retriable && attempt < limit);
+            }
+            for outcome in [
+                LlmAttemptOutcome::Success,
+                LlmAttemptOutcome::RetriableError,
+                LlmAttemptOutcome::NonRetriableError,
+            ] {
+                let transition = llm_transition(base, attempt, limit, outcome);
+                if attempt > limit {
+                    assert!(
+                        transition.is_err(),
+                        "attempt outside the original LLM loop domain"
+                    );
+                    continue;
+                }
+                let transition = transition.expect("typed LLM transition request");
+                let action = match outcome {
+                    LlmAttemptOutcome::Success => LlmAction::Success,
+                    LlmAttemptOutcome::NonRetriableError => LlmAction::NonRetriable,
+                    LlmAttemptOutcome::RetriableError if attempt == limit => LlmAction::Exhausted,
+                    LlmAttemptOutcome::RetriableError => LlmAction::Continue,
+                };
+                assert_eq!(
+                    transition.action, action,
+                    "base={base}, attempt={attempt}, limit={limit}, outcome={outcome:?}"
+                );
+                assert_eq!(
+                    transition.sleep_ms,
+                    if action == LlmAction::Continue {
+                        expected
+                    } else {
+                        0
+                    }
+                );
             }
         }
     }

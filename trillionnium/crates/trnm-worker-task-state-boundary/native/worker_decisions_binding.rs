@@ -1,14 +1,14 @@
 // Generated from the pinned Selfhost build; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "3fd1369e115c69b489a7eaf11a38b3a490dc6999ec75be2db2f9722b82c8e229";
-pub const MANIFEST_BYTES: usize = 15537;
+pub const MANIFEST_SHA256: &str = "f194f3264acc070682996002ce6b2c2f654bc93d38cde574e0fc354c6ef0a24e";
+pub const MANIFEST_BYTES: usize = 16872;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
-pub const ARCHIVE_BYTES: usize = 173840;
-pub const ARCHIVE_HEX_BYTES: usize = 351302;
-pub const ARCHIVE_SHA256: &str = "b0a7d15134352b1544d50ee914225a80b99f3cb362b0bd150bfc2d6735814c98";
+pub const ARCHIVE_BYTES: usize = 179788;
+pub const ARCHIVE_HEX_BYTES: usize = 363322;
+pub const ARCHIVE_SHA256: &str = "e08d27d871345fc5e704c89da216c7e72608c7a3fd3724653ea1352c97f7a2f8";
 pub const SOURCES: &[(&str, usize, &str)] = &[
-    ("hia/components.json", 1087873, "9b82ffd125ebf1b680f3d328c5ed7d18e112451473203f7513d22e57cd7d2f6b"),
-    ("hia/platform/worker_decisions/static_build.py", 15264, "5a48960f4d21f81ec7a299b1637d6bb638d016004e30e779411bef656b34b25d"),
+    ("hia/components.json", 1088082, "9afe41d11be1c77aa9aaac352903ef8d11742fe8111d798802e58e212563e81a"),
+    ("hia/platform/worker_decisions/static_build.py", 16957, "b6d5187a5ef8bf5deca8dc8d69226e9afd15177b7b44a0bfd7cf953cc71f7df7"),
     ("hia/platform/worker_journal_write/contract.py", 10053, "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"),
     ("hia/src/codec/json_primitives.hepta", 8258, "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"),
     ("hia/src/control_plane/core.hepta", 109130, "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"),
@@ -25,10 +25,14 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("hia/src/worker_agent/audit_report.hepta", 26240, "04ff32f4e00ec61591ee428ddd030ba0828f42ac7c6372e162a9e116c5dbfdd1"),
     ("hia/src/worker_agent/audit_reputation_projection.hepta", 10858, "492a942a803d050b3c1d66f16519d0a5826e4c651d93470236509e9ad4116f6a"),
     ("hia/src/worker_agent/audit_text.hepta", 3980, "397e5e0388008a8398b38cd742ed99ada7522cfbb0145b288557e5a4683012d1"),
+    ("hia/src/worker_agent/llm_attempt_transition.hepta", 4684, "626bef95bcbd0189a59f20cd1c71b211b7735b1ec472afa0be6bfed9ba96aa6a"),
+    ("hia/src/worker_agent/llm_attempt_transition.md", 3376, "d431874094f22485060f190f83480f01a615899cf281a4d424b5d636ad26b95e"),
     ("hia/src/worker_agent/model_output_verify.hepta", 5533, "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c"),
     ("hia/src/worker_agent/workflow_templates.hepta", 22133, "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"),
     ("hia/tests/test_worker_audit_export_preselection.py", 13253, "f83dc81af89804343cc002ca4135e97f4e225b7cd8d214eed7794354fa36431e"),
     ("hia/tests/test_worker_audit_original.py", 9168, "f57937fb000fed4c8dfd8735f43c8d82ea0bc7e2d09d75b4392787381f8cf5f5"),
+    ("hia/tests/test_worker_llm_attempt_transition.py", 6860, "400dcc3abb49bc081c1383583ac5d4a3467316b4dfd860694f9b495b1678882b"),
+    ("hia/tests/test_worker_retry_main_original.py", 13091, "f5fcf3aacc4a179642d30cedd4db0ca39374148faf508eb1b11deb52d693f1f5"),
     ("hia/tests/worker_audit_original.py", 5313, "aa0eabdb851992f5709d934da6c1050d4ab8fedb781dc6629cf64830c46bf5a8"),
     ("hia/tests/worker_journal_original_v2.py", 5548, "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"),
     ("hia/toolchain.lock.json", 221, "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"),
@@ -38,7 +42,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-worker-agent/src/assigned.rs", 13232, "4b7732cfa315a208a88038a4a23799a4ef1a5053b36b404484c5c0ccca0a9bd2"),
     ("trillionnium/crates/trnm-worker-agent/src/audit.rs", 26941, "cf060e64a060c087d9822bba5e9ac58e265e07477bdef3bfc33a990a8a059429"),
     ("trillionnium/crates/trnm-worker-agent/src/flush_submission.rs", 35731, "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416"),
-    ("trillionnium/crates/trnm-worker-agent/src/main.rs", 78376, "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb"),
+    ("trillionnium/crates/trnm-worker-agent/src/main.rs", 78851, "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"),
     ("trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs", 64567, "43bdd773503c60fbcdc51a9cd595deea7894f214faa98457168b95424c7e65c2"),
     ("trillionnium/crates/trnm-worker-agent/src/worker_journal.rs", 17316, "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"),
     ("trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs", 10067, "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"),
@@ -47,7 +51,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8150, "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs", 5369, "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs", 2473, "64b5754e0f408194a199f57364afc2cfaf0f4542530a2bb106cb75c0119ebae5"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs", 5687, "f8efcdaedcf91f55175c734ef388e15c717ecf40e8457536ff1cf872681038b2"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs", 8652, "bf5d6ef9cb99ebd18637f066a8be701f5f2778477f2dd32dd0b11d5a88e706af"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs", 4152, "1246e735dc493d82d1bc670f6485761f0d22816ce6f7bb219f5de792ccb7082c"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs", 4958, "632a28e6dc3ada9c802f6c10b94e0f0279ec7d40f09c5409f4d72af3576538fa"),

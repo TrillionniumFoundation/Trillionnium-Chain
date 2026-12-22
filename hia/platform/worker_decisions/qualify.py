@@ -37,7 +37,7 @@ from hia.platform.worker_clock import ordinary_qualify as clock_observer
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-transition-audit-consumer-qualification.v3"
+SCHEMA = "trnm.worker-decisions-complete-retry-audit-consumer-qualification.v4"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -212,21 +212,24 @@ def clock_inputs(directory):
     return observed
 
 
-def inspect_image(binary, native_directory, selected, clock_directory):
-    raw = Path(binary).read_bytes()
+def inspect_image_bytes(raw, native_directory, selected, clock_directory, *, artifact_role="unit-test"):
+    required = native.required_symbols(artifact_role)
     header, _, symbols, _ = elf(raw)
     require(header[1] in (2, 3), "Ordinary Worker artifact is not an executable ELF")
     expected = {row[2] for row in native.ENTRIES}
     defined = {row["name"] for row in symbols(".symtab") if row["section"]}
-    result = {"artifact": identity(raw), "selected": selected, "objects": []}
+    result = {"artifact": identity(raw), "selected": selected, "objects": [],
+              "artifact_role": artifact_role, "required_symbols": sorted(required)}
     if not selected:
         require(not (expected | set(clock_native.SYMBOLS)) & defined,
                 "Default Worker contains a selected decision or clock owner")
         return result
-    observations = native.inspect_linked_text(raw, native_directory)
-    require({row["symbol"] for row in observations} == expected
-            and len(observations) == len(native.ENTRIES),
+    observations = native.inspect_linked_text(raw, native_directory, artifact_role=artifact_role)
+    observed = {row["symbol"] for row in observations}
+    require(required <= observed <= expected and len(observed) == len(observations)
+            and observed - required <= ({native.TEST_ONLY_POLICY} if artifact_role == "ordinary" else set()),
             "Ordinary Worker does not contain every exact native decision")
+    result["retained_test_only_symbols"] = sorted(observed - required)
     phoff, phentsize, phnum = header[5], header[9], header[10]
     require(phentsize == 56 and phnum > 0 and phoff + phnum * phentsize <= len(raw),
             "Worker ELF program headers are incomplete")
@@ -241,10 +244,156 @@ def inspect_image(binary, native_directory, selected, clock_directory):
         segment = covering[0]
         require(segment[2] + segment[5] <= len(raw) and segment[5] <= segment[6],
                 "Native decision load segment is outside the ELF")
+        file_at = segment[2] + start - segment[3]
+        require(identity(raw[file_at:file_at + extent]) == row["code"],
+                "Native decision text differs from the actual executable segment mapping")
         row["load_segment"] = {"address": segment[3], "file_offset": segment[2],
                                "file_bytes": segment[5], "memory_bytes": segment[6], "flags": "R-X"}
     result["objects"] = observations
     result["clock"] = clock_native.inspect_linked_text(raw, clock_directory)
+    return result
+
+
+def inspect_image(binary, native_directory, selected, clock_directory, *, artifact_role="unit-test"):
+    return inspect_image_bytes(Path(binary).read_bytes(), native_directory, selected,
+                               clock_directory, artifact_role=artifact_role)
+
+
+def entry_role_controls(output, native_directory, clock_directory):
+    """Check fixed artifact rosters against actual ELF files and exact byte edits."""
+    paths = {
+        "default": output / "default/artifacts/worker-dev",
+        "ordinary": output / "selfhost/artifacts/worker-dev",
+        "unit-test": output / "selfhost/artifacts/trnm-worker-agent",
+    }
+    images = {name: path.read_bytes() for name, path in paths.items()}
+    before = {name: identity(raw) for name, raw in images.items()}
+    baselines = {}
+    for name, selected, role in (("default", False, "ordinary"),
+                                 ("ordinary", True, "ordinary"),
+                                 ("unit-test", True, "unit-test")):
+        baselines[name] = inspect_image_bytes(images[name], native_directory, selected,
+                                              clock_directory, artifact_role=role)
+    # A retained test-only object is permitted in an ordinary-role image only
+    # after the same complete byte and R-X checks. Use the real test ELF to
+    # exercise that case without making the production binary retain an anchor.
+    retained = inspect_image_bytes(images["unit-test"], native_directory, True,
+                                    clock_directory, artifact_role="ordinary")
+    require(retained["retained_test_only_symbols"] == [native.TEST_ONLY_POLICY],
+            "Retained policy is not classified independently from ordinary consumption")
+    baselines["retained-policy-fixture"] = retained
+    observations = []
+
+    def patch(raw, offset, replacement):
+        prior = raw[offset:offset + len(replacement)]
+        require(len(prior) == len(replacement) and prior != replacement,
+                "Entry-role control has no exact byte change")
+        changed = raw[:offset] + replacement + raw[offset + len(replacement):]
+        return changed, {"offset": offset, "before_hex": prior.hex(),
+                         "after_hex": replacement.hex()}
+
+    def hide(raw, symbol):
+        _, sections, symbols, _ = elf(raw)
+        indexes = [i for i, row in enumerate(symbols(".symtab"))
+                   if row["name"] == symbol and row["section"]]
+        require(len(indexes) == 1, "Entry-role control lacks one actual symbol")
+        return patch(raw, sections[".symtab"]["offset"] + 24 * indexes[0], bytes(4))
+
+    def corrupt_complete_text(raw, symbol, observation):
+        rows = [row for row in observation["objects"] if row["symbol"] == symbol]
+        require(len(rows) == 1, "Entry-role text control lacks a checked object")
+        row = rows[0]
+        _, sections, _, _ = elf(raw)
+        address = row["text_address"] + row["code"]["bytes"] - 1
+        owners = [section for section in sections.values()
+                  if section["flags"] == 6 and section["address"] <= address
+                  < section["address"] + section["bytes"]]
+        require(len(owners) == 1, "Entry-role text control has no unique executable section")
+        offset = owners[0]["offset"] + address - owners[0]["address"]
+        return patch(raw, offset, bytes([raw[offset] ^ 1]))
+
+    def inject_default_name(raw, symbol):
+        _, sections, symbols, _ = elf(raw)
+        table = sections[".symtab"]
+        strings = [section for section in sections.values() if section["index"] == table["link"]]
+        require(len(strings) == 1, "Entry-role default control has no symbol strings")
+        replacement = symbol.encode("ascii") + b"\0"
+        entries = symbols(".symtab")
+        require(not any(row["name"] == symbol for row in entries),
+                "Default fixture already declares the injected native entry")
+        candidates = [(i, row) for i, row in enumerate(entries)
+                      if row["section"] and len(row["name"]) >= len(symbol)]
+        require(candidates, "Default fixture has no bounded symbol-name control")
+        index, _ = candidates[0]
+        name_offset = struct.unpack_from("<I", table["data"], 24 * index)[0]
+        require(name_offset + len(replacement) <= strings[0]["bytes"],
+                "Default symbol-name control exceeds its string table")
+        return patch(raw, strings[0]["offset"] + name_offset, replacement)
+
+    def refuse(label, original_name, changed, change, selected, role, diagnostic):
+        try:
+            inspect_image_bytes(changed, native_directory, selected, clock_directory,
+                                artifact_role=role)
+        except ValueError as error:
+            message = str(error)
+            require(diagnostic in message, "Entry-role control refused for another reason: " + label)
+        else:
+            raise ValueError("Entry-role control unexpectedly accepted: " + label)
+        observations.append({"case": label, "original": original_name,
+                             "original_identity": before[original_name], "patch": change,
+                             "mutated_identity": identity(changed), "diagnostic": message,
+                             "artifact_role": role, "status": "PASS"})
+
+    for symbol in sorted(native.required_symbols("ordinary")):
+        changed, change = hide(images["ordinary"], symbol)
+        refuse("ordinary-missing-" + symbol, "ordinary", changed, change, True, "ordinary",
+               "Worker decisions entry is absent or duplicated")
+    changed, change = hide(images["unit-test"], native.TEST_ONLY_POLICY)
+    refuse("unit-test-missing-retained-policy", "unit-test", changed, change, True, "unit-test",
+           "Worker decisions entry is absent or duplicated")
+    llm_symbol = "trnm_worker_llm_attempt_transition_hia_v1"
+    changed, change = corrupt_complete_text(images["ordinary"], llm_symbol, baselines["ordinary"])
+    refuse("ordinary-complete-llm-text-drift", "ordinary", changed, change, True, "ordinary",
+           "Worker consumer changed the complete native decision text")
+    changed, change = corrupt_complete_text(images["unit-test"], native.TEST_ONLY_POLICY, retained)
+    refuse("optional-retained-policy-text-drift", "unit-test", changed, change, True, "ordinary",
+           "Worker consumer changed the complete native decision text")
+    raw = images["ordinary"]
+    header, _, _, _ = elf(raw)
+    first = baselines["ordinary"]["objects"][0]
+    start, extent = first["text_address"], first["code"]["bytes"]
+    covering = []
+    for index in range(header[10]):
+        segment = struct.unpack_from("<IIQQQQQQ", raw, header[5] + index * header[9])
+        if segment[0] == 1 and segment[3] <= start and start + extent <= segment[3] + segment[5]:
+            covering.append((index, segment))
+    require(len(covering) == 1, "Mapping control has no unique executable segment")
+    index, segment = covering[0]
+    new_offset = segment[2] + segment[7]
+    require(segment[7] > 0 and new_offset + segment[5] <= len(raw)
+            and new_offset % segment[7] == segment[3] % segment[7],
+            "Mapping control has no admitted aligned offset")
+    file_at = new_offset + start - segment[3]
+    require(identity(raw[file_at:file_at + extent]) != first["code"],
+            "Mapping control does not change actual loaded bytes")
+    changed, change = patch(raw, header[5] + index * header[9] + 8,
+                            struct.pack("<Q", new_offset))
+    refuse("ordinary-executable-mapping-drift", "ordinary", changed, change, True, "ordinary",
+           "Native decision text differs from the actual executable segment mapping")
+    for symbol in (native.TEST_ONLY_POLICY, llm_symbol):
+        changed, change = inject_default_name(images["default"], symbol)
+        refuse("default-forbids-" + symbol, "default", changed, change, False, "ordinary",
+               "Default Worker contains a selected decision or clock owner")
+    refuse("unknown-artifact-role", "ordinary", images["ordinary"], None, True, "unknown",
+           "Unknown Worker artifact role")
+    require(len(observations) == len(native.required_symbols("ordinary")) + 7,
+            "Entry-role refusal roster differs")
+    after = {name: file_identity(path) for name, path in paths.items()}
+    require(before == after, "Actual Worker artifacts changed during entry-role controls")
+    result = {"schema": "trnm.worker-decisions-entry-roles.v1", "status": "PASS",
+              "baselines": baselines, "refusals": observations, "inputs_unchanged": True,
+              "mutated_images_executed": False}
+    save(output / "entry-role-controls.json", result)
     return result
 
 
@@ -354,17 +503,20 @@ def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_di
     result["locked_workspace_members"] = len(metadata["workspace_members"])
     result["local_dependency_roster"] = local_dependency_roster(metadata)
     worker = build_artifacts(commands, cargo, target, env, mode)["trnm-worker-agent"]
-    result["worker_dev"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory)
+    result["worker_dev"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory,
+                                         artifact_role="ordinary")
     shutil.copyfile(worker, artifacts / "worker-dev")
     tests = build_artifacts(commands, cargo, target, env, mode, tests=True)
-    result["worker_test_profile"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory)
+    result["worker_test_profile"] = inspect_image(worker, native_directory, mode == "selfhost", clock_directory,
+                                                  artifact_role="ordinary")
     shutil.copyfile(worker, artifacts / "worker-test-profile")
     worker_before = file_identity(worker)
     for name in SUITES:
         binary = tests[name]
         binary_before = file_identity(binary)
         shutil.copyfile(binary, artifacts / name)
-        inspected = (inspect_image(binary, native_directory, mode == "selfhost", clock_directory)
+        inspected = (inspect_image(binary, native_directory, mode == "selfhost", clock_directory,
+                                   artifact_role="unit-test")
                      if name == "trnm-worker-agent" else
                      {"artifact": binary_before, "role": "ordinary integration harness"})
         roster = retained.test_roster(commands, mode + "-" + name, binary, runtime)
@@ -492,6 +644,7 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
         result["roster_comparison"] = compare_rosters(modes)
         result["clock_comparison"] = clock_observer.compare(modes)
         result["audit_cli_comparison"] = audit_cli.compare(modes)
+        result["entry_role_controls"] = entry_role_controls(output, native_directory, clock_directory)
         result["fmt"] = command_gate(commands, "workspace-rustfmt",
             [cargo, "fmt", "--manifest-path", WORKSPACE / "Cargo.toml", "--all", "--", "--check"], last_env, 60)
         require(all(mode["status"] == "PASS" for mode in modes.values()) and result["fmt"]["status"] == "PASS",

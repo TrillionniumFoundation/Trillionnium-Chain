@@ -1,0 +1,336 @@
+{
+  "abi": {
+    "actions": [
+      "success",
+      "nonretriable",
+      "exhausted",
+      "continue"
+    ],
+    "request_bytes": 17,
+    "result_bytes": 9
+  },
+  "actual_audit_cli": {
+    "all_actual_export_artifacts_equal": true,
+    "invocations_per_mode": 6,
+    "scenarios": {
+      "all-excluded": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "export.md": {
+            "bytes": 446,
+            "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4"
+          },
+          "export.md.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "ingress.jsonl": {
+            "bytes": 3917,
+            "sha256": "2aac9b5d98aa448e8195a6a2a8cba478e36ab95e429b3ffa48e71046c744588e"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 9,
+        "selected_records": 0
+      },
+      "empty": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "export.md": {
+            "bytes": 446,
+            "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4"
+          },
+          "export.md.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "ingress.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 0,
+        "selected_records": 0
+      },
+      "mixed": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 90878,
+            "sha256": "429e50f0729291e03828b1cd4ac439298b33570da443b16c2a339f77f2e94abb"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 9629,
+            "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f"
+          },
+          "export.md": {
+            "bytes": 28398,
+            "sha256": "1c4b9f82a5929d0302868be2bb764ba40bb9a2881e9b682ea3ebf6769efc78c2"
+          },
+          "export.md.index.json": {
+            "bytes": 9629,
+            "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f"
+          },
+          "ingress.jsonl": {
+            "bytes": 87029,
+            "sha256": "597c7dbde7e0c8e66103b9b1bb2c0843d669ba38c1164a9211b928148f271bbf"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 193,
+        "selected_records": 184
+      }
+    },
+    "schema": "trnm.worker-decisions-audit-cli.v1"
+  },
+  "actual_audit_cli_invocations": 12,
+  "audit_conversion_comparison_records": 1128,
+  "base_commit": "861e1fe7a364285a720c924772c685c5488ead3b",
+  "build_profile_cases": 10,
+  "build_profiles": {
+    "bytes": 286579,
+    "path": "profiles.json",
+    "sha256": "21b1b4ba16679cf0fd86938be8914284a44331a1fd0d6104ce97eb0ea98b24b5"
+  },
+  "cargo_target_preexisting": {
+    "/home/qq/chain-hia-913b-default-target": true,
+    "/home/qq/chain-hia-913b-selected-target": true
+  },
+  "complete_original_worker_audit": {
+    "active_file_bytes": 26941,
+    "active_file_sha256": "cf060e64a060c087d9822bba5e9ac58e265e07477bdef3bfc33a990a8a059429",
+    "original_converter_bytes": 2434,
+    "original_converter_sha256": "7800edf19858caac141c6f531296da1b8867ea65441c852808222509e3a114c8",
+    "reader_sha256": "aa0eabdb851992f5709d934da6c1050d4ab8fedb781dc6629cf64830c46bf5a8",
+    "retained_file_bytes": 21031,
+    "retained_file_sha256": "9cd6d9b7d1c6484e218398ab5b2450b5e95f8433a3532536a907eacb4075bcc9",
+    "selected_region_bytes": 8290,
+    "selected_region_sha256": "ba0416c11e2cfba46ad181a2be39cccfa6d90e9ca48ccd02fd233d87227f7a94"
+  },
+  "complete_original_worker_main": {
+    "active_file_sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c",
+    "clock_inverse": {
+      "prior_complete_main_sha256": "285748d9e78721ce93c5111d8419dd37c6d7b894fe3c1aa64eb22f637de27ea9",
+      "reader_sha256": "c6b4484263e3ad4f29af59935532e94598fec48d2e51e33b42a7141d7103f9ae",
+      "region_sha256": "ad603d230fe747bac04b1f4ece943a7c8bbdc0e923cf237a35075b95cf457631",
+      "retained_clock_sha256": "51e3cd4aa82c750f98dee2f37147a0fc847fcd5adc76c26a2f4cbfd419883805",
+      "selected_header_sha256": "5ebb4592160239fc0cbab07c71a197719291732e04a74e0784e0cc7169f4564c",
+      "test_module_sha256": "2f4bd900ca9cb1e243da9a1eb7cb94202bdc3bff998d4bb9c7444555d098bacc"
+    },
+    "declaration_guard_sha256": "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89",
+    "declarations": {
+      "backoff_delay_ms": "ed611f7d990784c9e61613fb2d2de7561e6bd757935115b565893b0a8d797ae9",
+      "exp_backoff_delay_ms": "854825ac33b32aac4e39a9efd6db189c6c417f8c483b06efcae76348b46ed5e0",
+      "run_adapter_with_retry_inner": "a9f9be72f1a05a715a20845b18dcba9ac4d336d4f3a793868b9eec29e741ecbf",
+      "run_llm_adapter_with_retry_inner": "278a982430279ac180dca6c0d104a73b347053b4a710c92701711ef4b483162c"
+    },
+    "diagnostic_inverse": {
+      "declaration_guard_sha256": "11ddfc5e5b6b9f7d69f68fffb841389db19093583cb2675f790461d73b71c193",
+      "prior_complete_main_sha256": "8e9804a49445841eb21018956eccf5a05ef6888126aaca609feb5005d3a864f0",
+      "reader_sha256": "603a599a9e9ccfebec1b2758904ace4b1706354de780d734f7d0c497521869eb",
+      "region_sha256": "1927172951083a6ceff112a688d6aed986c5870e5f5b3752a372f64e7ccfa9cf"
+    },
+    "llm_attempt_transition_inverse": {
+      "prior_complete_main_sha256": "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb",
+      "prior_region_sha256": "c5edf7720926078f314cbd6b69368596e2482f49f2c5700a04aa1ecc65765704",
+      "selected_region_sha256": "7e28ca87f80d7571ee8498b77bff7b1ed8cd39511782ce1bdf666456a9a5f902"
+    },
+    "numeric_inverse": {
+      "active_file": {
+        "bytes": 78851,
+        "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+      },
+      "actual_transaction_policy_caller": {
+        "declaration_sha256": "d12b6af6e86ec25cd34c4aa72734ed09c3162fa7051f917dc1181bad8e3f6575",
+        "only_explicit_identifier_renames": true,
+        "test_source": {
+          "bytes": 4989,
+          "sha256": "4ddcab60d5bb0d7f0a884df9343ee3b98dfb487f8373974d1449b3c5a5624c16"
+        }
+      },
+      "declarations": {
+        "is_invisible_filler": "a0be86cb3b37b4bfbbf2eafc691482b5940fd01bece9eaff09c13d08882f3642",
+        "is_receipt_quote_wrapper": "ec83bbccf50ef7b6595ad1e9e3acaa19fa3cf1ab42df6302f6a9bde6d00919a0",
+        "normalize_config_numeric_value": "f7bff52314925f7bcbc6c4386cf57dc36c51a7fd46b3239ed24f63ee92991ae8",
+        "parse_u32_with_min": "65b5acf0f26113b44051b39bd45c4738ca07c24a04f33f8bc91df3e01b73cf5c",
+        "parse_u64_with_min": "b1b919ca3374a890b234adc2350cf4cbfe94113572cbead053f8ef7cadcf3f93",
+        "resolve_u32": "9b708f4ff9ac5d6055ee9fb4cc4ec4c0baecf38c2a5db4a25d2d1c4181d6de2a",
+        "resolve_u64": "5a7e7798904f15ad15195d8475f301691aa2a1a7c8c4ab115bc05387a1300cbb",
+        "trim_config_numeric_value": "6f9769664e38d421cc67ac85bcbdc7e1b35564acd626ca0ee2f7289a8dd33cb8"
+      },
+      "guard": {
+        "bytes": 12981,
+        "sha256": "e7aa9f635fa4d339baa44f097508dfc7c0349d81e4eff5cb7b01bf60e17850eb"
+      },
+      "numeric_inverse": {
+        "original_region_sha256": "c513a3d4aefb99aaf89c1e8fce75f9792cf1c5d9fb57bd03d4434c51cc0500b3",
+        "prior_complete_main_sha256": "921e3c287ee0a18a49e3c4e3e9864b122f8931dd5a63557294d637a24a83819f",
+        "reader_sha256": "60946feebd463d6889e4ac3a604d66c13f8c063a31cb105a3f28c0642186970e",
+        "region_sha256": "47540443d14c894cfa828e7593987fbc25b95ae08b282264d09146dd2572469a",
+        "test_module_sha256": "d8a885b6a04ffeebb1f00892d46e8d002295ab62a00a10f553d1a255ee12567b"
+      },
+      "scope": "eight exact actual Worker declarations; no complete Worker execution claimed"
+    },
+    "reader_sha256": "ae78cbe709f200f4952b31b56310165ce34764f59f3e1b3419087bcbcb618e10",
+    "retained_file_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+    "transaction_transition_inverse": {
+      "prior_complete_main_sha256": "2b0de21bfac0fe11ca3b20dd63f7d7ab10422d67bbd8483a6c8bc5908db8f8b7",
+      "prior_region_sha256": "f0710e29e70832f35da9a770c2d314f49c8fe11f4303b541d35870bac2015b5e",
+      "selected_region_sha256": "e0d3697c5072b6914982ebda3202766038a64f9699c30b14954373f9f8390580"
+    }
+  },
+  "current_source_pin_rebinding": {
+    "other_corpus_fields_unchanged": true,
+    "paths": [
+      "config/hia-migration-additions-v2.json",
+      "hia/components.json"
+    ]
+  },
+  "date": "2026-12-22",
+  "earlier_observations": [
+    "A post-qualification summary helper read the absent clippy field and failed before profile or migration checks began. The original qualifier was already PASS. Reading strict_clippy allowed the unchanged ten actual profile checks and migration check to complete. Original failure and corrected streams are retained."
+  ],
+  "elf_byte_mutations": 16,
+  "elf_refusal_controls": 17,
+  "entry_roles": {
+    "bytes": 40253,
+    "path": "entry-role-controls.json",
+    "sha256": "323ba0f69eb1b6ad89aed3d67f87d0d27192e3a825b8af3719c938aa601c01c6"
+  },
+  "evidence": {
+    "bytes": 5954600,
+    "members": 1295,
+    "path": "evidence.tar.xz",
+    "sha256": "c5c69fa8251b052c075b5261b08b97816431f90fa3d38fd6430a00f40f37abc4"
+  },
+  "evidence_manifest": {
+    "bytes": 280936,
+    "path": "evidence-manifest.json",
+    "sha256": "c8d51e70c1b226e746058d218fd37401a01821f5ab2437baa4e36a2a3928b21e"
+  },
+  "full_qualification": {
+    "bytes": 409992,
+    "path": "qualification.json",
+    "sha256": "61aec037684ac7378931a52a9a4ee2432bdbc32b5dd030210cdce269f61c77be"
+  },
+  "full_suite_executions": 6,
+  "integration_tests": {
+    "default": 10,
+    "selfhost": 10
+  },
+  "legacy_packages_retired": 0,
+  "llm_emission": {
+    "code": {
+      "bytes": 5195,
+      "sha256": "791894032e96b85765ce8721606d09732404d45762239e5b2f8802fdc9dbca30"
+    },
+    "imports": [],
+    "object": {
+      "bytes": 5816,
+      "sha256": "c41ddd39d58633e9373b65bb102e57bdb636954ec79d71008eb96fc692508816"
+    },
+    "object_name": "llm_attempt_transition.o",
+    "original_object": {
+      "bytes": 5776,
+      "sha256": "fdbb86a6d91206a5a94d38900c6cc698be4819b25bb6fdae8f0f99ac108047df"
+    },
+    "role": "llm_attempt_transition",
+    "source": "hia/src/worker_agent/llm_attempt_transition.hepta",
+    "symbol": "trnm_worker_llm_attempt_transition_hia_v1"
+  },
+  "migration": {
+    "all_hia_source_files": 1100,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 242,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "mutated_images_executed": false,
+  "native_decision_objects": 11,
+  "native_inputs_unchanged_during_qualification": true,
+  "native_kernel_backends": [
+    "direct",
+    "selfhost"
+  ],
+  "native_kernel_tests": 5,
+  "old_stack_can_be_removed": false,
+  "ordinary_consumers": [
+    "complete LLM attempt transition"
+  ],
+  "ordinary_required_decision_objects": 10,
+  "parent_publication": "GitHub independently confirmed parent 861e1fe7. Prior transport timeout and effect_unknown observations are preserved and are not relabelled as successful process exits.",
+  "production_activation": false,
+  "qualified_target": "x86_64-unknown-linux-gnu",
+  "retained_llm_cases": 1380,
+  "retained_tests_removed": 0,
+  "retained_transaction_cases": 2049,
+  "schema": "trnm.worker-llm-transition-delivery.v1",
+  "separate_clock_symbols": 2,
+  "source_recovery_and_mutation_tests": 53,
+  "source_unchanged_during_qualification": true,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "072-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "140-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "total_passed_test_executions": 845,
+  "transaction_receipt_comparison_cases": 2112,
+  "unit_test_required_decision_objects": 11,
+  "unit_tests": {
+    "default": 407,
+    "selfhost": 418
+  },
+  "whole_chain_native": false,
+  "whole_worker_native": false,
+  "workspace_fmt": {
+    "command_directory": "141-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  }
+}

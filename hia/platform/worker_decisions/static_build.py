@@ -36,7 +36,11 @@ ENTRIES = (
      "trnm_worker_adapter_attempt_transition_hia_v1"),
     ("audit_reputation_projection", "hia/src/worker_agent/audit_reputation_projection.hepta",
      "trnm_worker_audit_reputation_hia_v1"),
+    ("llm_attempt_transition", "hia/src/worker_agent/llm_attempt_transition.hepta",
+     "trnm_worker_llm_attempt_transition_hia_v1"),
 )
+TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
+ARTIFACT_ROLES = ("ordinary", "unit-test")
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
     "worker_decisions_selfhost.hex",
@@ -93,7 +97,10 @@ def source_map():
     paths = {ROOT / name for name in CALLERS}
     paths.update((Path(audit_reference.__file__),
                   ROOT / "hia/tests/test_worker_audit_original.py",
-                  ROOT / "hia/tests/test_worker_audit_export_preselection.py"))
+                  ROOT / "hia/tests/test_worker_audit_export_preselection.py",
+                  ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
+                  ROOT / "hia/tests/test_worker_retry_main_original.py",
+                  ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))
     paths.update((ROOT / journal_reference.JOURNAL_PATH, ROOT / journal_reference.READER_PATH))
     paths.update((Path(__file__), ROOT / "hia/toolchain.lock.json",
                   ROOT / "hia/tools/toolchain.py",
@@ -203,10 +210,18 @@ def build(output):
     return output
 
 
-def inspect_linked_text(raw, native_directory):
+def required_symbols(artifact_role):
+    require(artifact_role in ARTIFACT_ROLES, "Unknown Worker artifact role")
+    symbols = frozenset(row[2] for row in ENTRIES)
+    require(TEST_ONLY_POLICY in symbols, "Retained policy archive entry is missing")
+    return symbols - {TEST_ONLY_POLICY} if artifact_role == "ordinary" else symbols
+
+
+def inspect_linked_text(raw, native_directory, *, artifact_role="unit-test"):
     """Compare complete emitted .text, including helpers, with the actual ELF."""
     from hia.platform.worker_journal_write.contract import elf
 
+    required = required_symbols(artifact_role)
     native = Path(native_directory)
     manifest = json.loads((native / PUBLICATION[0]).read_bytes())
     require(manifest["schema"] == "trnm.worker-decisions-static.v1"
@@ -240,6 +255,17 @@ def inspect_linked_text(raw, native_directory):
         require(text["flags"] == 6 and exported[0]["section"] == text["index"]
                 and identity(text["data"]) == row["code"], "Worker decisions object text differs")
         entries = [entry for entry in linked if entry["name"] == row["symbol"] and entry["section"]]
+        if not entries and row["symbol"] not in required:
+            # The complete LLM and transaction transitions replace the scalar
+            # policy in ordinary execution. Its archive object is still checked
+            # above, and its original tests must retain it in the unit-test ELF.
+            require(row["symbol"] == TEST_ONLY_POLICY and artifact_role == "ordinary",
+                    "Unexpected optional Worker native entry")
+            if ".dynsym" in linked_sections:
+                require(not any(entry["name"] == row["symbol"]
+                                for entry in linked_symbols(".dynsym")),
+                        "Absent Worker decision entry is dynamically referenced")
+            continue
         require(len(entries) == 1, "Worker decisions entry is absent or duplicated")
         entry = entries[0]
         candidates = [section for section in linked_sections.values()
@@ -258,7 +284,8 @@ def inspect_linked_text(raw, native_directory):
                             for entry in linked_symbols(".dynsym")),
                     "Worker decision entry is dynamically exported")
         observations.append({"symbol": row["symbol"], "code": row["code"],
-                             "text_address": base, "complete_native_object": True})
+                             "text_address": base, "complete_native_object": True,
+                             "required_for_artifact_role": row["symbol"] in required})
     return observations
 
 

@@ -13,6 +13,10 @@ from hia.tests.worker_retry_main_original import (
     MAIN, ORIGINAL_SHA256, REGIONS, TEST_MODULE, recover_original_worker_main,
     read_original_main, recover_transition_worker_main, TRANSITION_PREFIX,
     TRANSITION_PRIOR_MAIN_SHA256, TRANSITION_REGION_SHA256, TRANSITION_GATES,
+    recover_llm_transition_worker_main, LLM_TRANSITION_PRIOR_MAIN_BYTES,
+    LLM_TRANSITION_PRIOR_MAIN_SHA256, LLM_TRANSITION_PREFIX, LLM_TRANSITION_CALL,
+    LLM_TRANSITION_REGION_BYTES, LLM_TRANSITION_REGION_SHA256,
+    LLM_TRANSITION_PREVIOUS_BYTES, LLM_TRANSITION_PREVIOUS_SHA256,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -21,8 +25,102 @@ ROOT = Path(__file__).resolve().parents[2]
 class WorkerRetryMainOriginalTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.active = (ROOT / MAIN).read_bytes()
+        cls.current = (ROOT / MAIN).read_bytes()
+        cls.active = recover_llm_transition_worker_main(cls.current)
         cls.original = recover_original_worker_main(cls.active)
+
+    def test_llm_inverse_recovers_the_exact_complete_transaction_predecessor(self):
+        self.assertNotEqual(self.current, self.active)
+        self.assertEqual((len(self.active), sha256(self.active).hexdigest()),
+                         (LLM_TRANSITION_PRIOR_MAIN_BYTES, LLM_TRANSITION_PRIOR_MAIN_SHA256))
+        self.assertEqual(recover_llm_transition_worker_main(self.active), self.active)
+        self.assertEqual(recover_llm_transition_worker_main(self.original), self.original)
+        self.assertEqual(recover_original_worker_main(self.current), self.original)
+        self.assertEqual(read_original_main(), self.original)
+        for raw, length, digest in (
+            (self.current, LLM_TRANSITION_REGION_BYTES, LLM_TRANSITION_REGION_SHA256),
+            (self.active, LLM_TRANSITION_PREVIOUS_BYTES, LLM_TRANSITION_PREVIOUS_SHA256),
+        ):
+            start = raw.index(LLM_TRANSITION_PREFIX)
+            end = raw.index(b"\n}", start) + 2
+            self.assertEqual((end - start, sha256(raw[start:end]).hexdigest()), (length, digest))
+
+    def test_complete_selected_llm_semantics_cannot_change(self):
+        start = self.current.index(LLM_TRANSITION_PREFIX)
+        end = self.current.index(b"\n}", start) + 2
+        region = self.current[start:end]
+        for before, after in (
+            (LLM_TRANSITION_CALL, b"trnm_worker_task_state_boundary::adapter_retry::policy("),
+            (b"for attempt in 0..=max_retries", b"for attempt in 0..max_retries"),
+            (b"Ok(_) => LlmAttemptOutcome::Success", b"Ok(_) => LlmAttemptOutcome::RetriableError"),
+            (b"error.kind == AdapterErrorKind::Retriable", b"error.kind != AdapterErrorKind::Retriable"),
+            (b"Err(_) => LlmAttemptOutcome::NonRetriableError", b"Err(_) => LlmAttemptOutcome::RetriableError"),
+            (b"match (transition.action, result)", b"match (LlmAction::Success, result)"),
+            (b"(LlmAction::Success, Ok(resp))", b"(LlmAction::Continue, Ok(resp))"),
+            (b"(LlmAction::Continue, Err(err))", b"(LlmAction::Exhausted, Err(err))"),
+            (b"last_error = Some(err);", b"last_error = None;"),
+            (b"transition.sleep_ms > 0", b"transition.sleep_ms >= 0"),
+            (b"Duration::from_millis", b"Duration::from_secs"),
+            (b"selected native Worker LLM transition refused its typed request", b"changed refusal"),
+        ):
+            with self.subTest(change=before):
+                self.assertIn(before, region)
+                changed = self.current[:start] + region.replace(before, after, 1) + self.current[end:]
+                with self.assertRaisesRegex(ValueError, "Worker LLM transition selection region differs"):
+                    recover_original_worker_main(changed)
+
+    def test_llm_selected_boundary_cannot_be_missing_duplicated_or_escaped(self):
+        changed_sources = (
+            self.current + LLM_TRANSITION_PREFIX,
+            self.current.replace(LLM_TRANSITION_PREFIX,
+                                 LLM_TRANSITION_PREFIX.replace(b"worker_decisions_hia", b"test"), 1),
+            self.active + LLM_TRANSITION_CALL,
+            self.original + LLM_TRANSITION_CALL,
+        )
+        for changed in changed_sources:
+            with self.subTest(length=len(changed)):
+                with self.assertRaisesRegex(ValueError, "Worker LLM transition selection region differs"):
+                    recover_original_worker_main(changed)
+
+    def test_llm_inverse_preserves_retained_declarations_and_neighboring_main(self):
+        for before, after in (
+            (b"saturating_mul", b"wrapping_mul"),
+            (b"let should_retry = err.kind == AdapterErrorKind::Retriable && attempt < max_retries;",
+             b"let should_retry = err.kind == AdapterErrorKind::Retriable && attempt <= max_retries;"),
+        ):
+            self.assertIn(before, self.current)
+            with self.assertRaisesRegex(ValueError, "Retained Worker retry declarations differ"):
+                recover_original_worker_main(self.current.replace(before, after, 1))
+        for changed in (self.current + b"\n",
+                        self.current.replace(b"use ", b"// changed\nuse ", 1),
+                        self.current.replace(TEST_MODULE, b"", 1),
+                        self.current + TEST_MODULE):
+            with self.assertRaisesRegex(ValueError, "Recovered complete prior Worker main differs: LLM transition"):
+                recover_original_worker_main(changed)
+
+    def test_current_llm_composition_refuses_all_retained_transaction_mutations(self):
+        start = self.current.index(TRANSITION_PREFIX)
+        end = self.current.index(b"\n}", start) + 2
+        region = self.current[start:end]
+        changed_sources = []
+        for before, after in (
+            (b"unwrap_or(1)", b"unwrap_or(0)"),
+            (b"parse_tx_hash(&stderr)", b"parse_tx_hash(&stdout)"),
+            (b"ReceiptSource::Current => tx_hash", b"ReceiptSource::Current => last_tx_hash"),
+            (b"TransactionAction::Success =>", b"TransactionAction::Continue =>"),
+            (b"transition.sleep_ms > 0", b"transition.sleep_ms >= 0"),
+            (b".map_err(|_| anyhow!", b".map_err(|error| anyhow!"),
+        ):
+            self.assertEqual(region.count(before), 1)
+            changed_sources.append(self.current[:start] + region.replace(before, after, 1)
+                                   + self.current[end:])
+        for _, selected in TRANSITION_GATES:
+            self.assertEqual(self.current.count(selected), 1)
+            changed_sources.append(self.current.replace(selected, b"// changed gate\n" + selected, 1))
+        self.assertEqual(len(changed_sources), 11)
+        for changed in changed_sources:
+            with self.assertRaisesRegex(ValueError, "Recovered complete prior Worker main differs: LLM transition"):
+                recover_original_worker_main(changed)
 
     def test_recovery_matches_the_unchanged_complete_historical_pin(self):
         self.assertEqual(sha256(self.original).hexdigest(), ORIGINAL_SHA256)

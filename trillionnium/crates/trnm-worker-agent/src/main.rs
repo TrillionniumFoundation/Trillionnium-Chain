@@ -1374,29 +1374,39 @@ where
     F: FnMut() -> std::result::Result<LlmAdapterResponse, AdapterError>,
     S: FnMut(Duration),
 {
+    use trnm_worker_task_state_boundary::adapter_retry::{LlmAction, LlmAttemptOutcome};
+
     let mut last_error: Option<AdapterError> = None;
     for attempt in 0..=max_retries {
-        match op() {
-            Ok(resp) => return Ok(resp),
-            Err(err) => {
-                let policy = trnm_worker_task_state_boundary::adapter_retry::policy(
-                    backoff_ms,
-                    attempt,
-                    max_retries,
-                    err.kind == AdapterErrorKind::Retriable,
-                )
-                .expect("selected native Worker retry policy refused its typed request");
-                let should_retry = policy.should_retry;
+        let result = op();
+        let outcome = match &result {
+            Ok(_) => LlmAttemptOutcome::Success,
+            Err(error) if error.kind == AdapterErrorKind::Retriable => {
+                LlmAttemptOutcome::RetriableError
+            }
+            Err(_) => LlmAttemptOutcome::NonRetriableError,
+        };
+        let transition = trnm_worker_task_state_boundary::adapter_retry::llm_transition(
+            backoff_ms,
+            attempt,
+            max_retries,
+            outcome,
+        )
+        .expect("selected native Worker LLM transition refused its typed request");
+        match (transition.action, result) {
+            (LlmAction::Success, Ok(resp)) => return Ok(resp),
+            (LlmAction::Continue, Err(err)) => {
                 last_error = Some(err);
-                if should_retry {
-                    let delay_ms = policy.delay_ms;
-                    if delay_ms > 0 {
-                        sleeper(Duration::from_millis(delay_ms));
-                    }
-                    continue;
+                if transition.sleep_ms > 0 {
+                    sleeper(Duration::from_millis(transition.sleep_ms));
                 }
+                continue;
+            }
+            (LlmAction::NonRetriable | LlmAction::Exhausted, Err(err)) => {
+                last_error = Some(err);
                 break;
             }
+            _ => panic!("selected native Worker LLM action differs from its attempt result"),
         }
     }
 

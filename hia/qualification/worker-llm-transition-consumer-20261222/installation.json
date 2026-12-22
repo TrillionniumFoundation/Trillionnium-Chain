@@ -1,0 +1,78 @@
+{
+  "parent": "861e1fe7a364285a720c924772c685c5488ead3b",
+  "publications": [
+    {
+      "after": {
+        "bytes": 16872,
+        "sha256": "f194f3264acc070682996002ce6b2c2f654bc93d38cde574e0fc354c6ef0a24e"
+      },
+      "before": {
+        "bytes": 15537,
+        "sha256": "3fd1369e115c69b489a7eaf11a38b3a490dc6999ec75be2db2f9722b82c8e229"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json"
+    },
+    {
+      "after": {
+        "bytes": 7790,
+        "sha256": "ea3bcb80657a2f70ee54f5c487b88258530177168457ecf7afb202e4fba90614"
+      },
+      "before": {
+        "bytes": 7267,
+        "sha256": "bb7f21aa0879308ace6fb19fa690826949800fb952ffcfbe7fce09cc6186d2bb"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs"
+    },
+    {
+      "after": {
+        "bytes": 363322,
+        "sha256": "156520f13220c8b2002367ee94f715218e80342deaa22a93c7a277f3793b2f83"
+      },
+      "before": {
+        "bytes": 351302,
+        "sha256": "b0310c9bd6c973dd797a18d77d185c273031bdecc975e499e6d29eb23431dcf8"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex"
+    },
+    {
+      "after": {
+        "bytes": 17658,
+        "sha256": "03f7ede7189c811718c8dfde4580657732021ba8914160f7e3d81c0982f6a0d1"
+      },
+      "before": {
+        "bytes": 17657,
+        "sha256": "6feb0ab733f3d191f4584ccdcf72a7d9f0cfe2072117cd4b4cf65eafb826fd26"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json"
+    },
+    {
+      "after": {
+        "bytes": 12799,
+        "sha256": "128ec7190bf0c0ff09482cfc0aef09c019bc003f4b35c60ff4a697ff2a6b2967"
+      },
+      "before": {
+        "bytes": 12798,
+        "sha256": "aa4c43a09296830e8097a0f683b210174f2d02cbdc5c01a84a585c20d6aea210"
+      },
+      "changed": true,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs"
+    },
+    {
+      "after": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "before": {
+        "bytes": 18172,
+        "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+      },
+      "changed": false,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex"
+    }
+  ],
+  "status": "PASS"
+}

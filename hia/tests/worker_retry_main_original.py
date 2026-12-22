@@ -40,11 +40,76 @@ TRANSITION_GATES = (
     (b"#[cfg(any(worker_decisions_hia, test))]\nfn backoff_delay_ms(",
      b"#[cfg(test)]\nfn backoff_delay_ms("),
 )
+LLM_TRANSITION_PRIOR_MAIN_BYTES = 78376
+LLM_TRANSITION_PRIOR_MAIN_SHA256 = "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb"
+LLM_TRANSITION_PREFIX = b"#[cfg(worker_decisions_hia)]\nfn run_llm_adapter_with_retry_inner<F, S>("
+LLM_TRANSITION_CALL = b"trnm_worker_task_state_boundary::adapter_retry::llm_transition("
+LLM_TRANSITION_REGION_BYTES = 1887
+LLM_TRANSITION_REGION_SHA256 = "7e28ca87f80d7571ee8498b77bff7b1ed8cd39511782ce1bdf666456a9a5f902"
+LLM_TRANSITION_PREVIOUS_BYTES = 1412
+LLM_TRANSITION_PREVIOUS_SHA256 = "c5edf7720926078f314cbd6b69368596e2482f49f2c5700a04aa1ecc65765704"
 
 
 def require(value, message):
     if not value:
         raise ValueError(message)
+
+
+def recover_llm_transition_worker_main(raw):
+    """Undo only the complete LLM transition and recover the frozen prior main.
+
+    Reconstruct the preceding selected policy consumer from its independently
+    frozen original, then verify both the old region and complete predecessor.
+    All older readers and their historical source identities remain unchanged.
+    """
+    if LLM_TRANSITION_PREFIX not in raw:
+        require(LLM_TRANSITION_CALL not in raw,
+                "Worker LLM transition selection region differs")
+        return raw
+    require(raw.count(LLM_TRANSITION_PREFIX) == 1,
+            "Worker LLM transition selection region differs")
+    start = raw.index(LLM_TRANSITION_PREFIX)
+    end = raw.index(b"\n}", start) + 2
+    selected = raw[start:end]
+    if (len(selected) == LLM_TRANSITION_PREVIOUS_BYTES
+            and sha256(selected).hexdigest() == LLM_TRANSITION_PREVIOUS_SHA256):
+        require(LLM_TRANSITION_CALL not in raw,
+                "Worker LLM transition selection region differs")
+        return raw
+    require(len(selected) == LLM_TRANSITION_REGION_BYTES
+            and sha256(selected).hexdigest() == LLM_TRANSITION_REGION_SHA256,
+            "Worker LLM transition selection region differs")
+    try:
+        previous = active_functions(raw)["run_llm_adapter_with_retry_inner"]
+    except AssertionError as error:
+        raise ValueError("Retained Worker retry declarations differ") from error
+    previous = b"#[cfg(worker_decisions_hia)]\n" + previous.replace(
+        b"run_llm_adapter_with_retry_inner_original<", b"run_llm_adapter_with_retry_inner<", 1
+    )
+    original_decision = (
+        b"let should_retry = err.kind == AdapterErrorKind::Retriable && attempt < max_retries;"
+    )
+    selected_decision = b"""let policy = trnm_worker_task_state_boundary::adapter_retry::policy(
+                    backoff_ms,
+                    attempt,
+                    max_retries,
+                    err.kind == AdapterErrorKind::Retriable,
+                )
+                .expect("selected native Worker retry policy refused its typed request");
+                let should_retry = policy.should_retry;"""
+    original_delay = b"let delay_ms = exp_backoff_delay_ms_original(backoff_ms, attempt);"
+    require(previous.count(original_decision) == previous.count(original_delay) == 1,
+            "Recovered prior Worker LLM policy declaration differs")
+    previous = previous.replace(original_decision, selected_decision, 1).replace(
+        original_delay, b"let delay_ms = policy.delay_ms;", 1)
+    require(len(previous) == LLM_TRANSITION_PREVIOUS_BYTES
+            and sha256(previous).hexdigest() == LLM_TRANSITION_PREVIOUS_SHA256,
+            "Recovered prior Worker LLM policy declaration differs")
+    raw = raw[:start] + previous + raw[end:]
+    require(len(raw) == LLM_TRANSITION_PRIOR_MAIN_BYTES
+            and sha256(raw).hexdigest() == LLM_TRANSITION_PRIOR_MAIN_SHA256,
+            "Recovered complete prior Worker main differs: LLM transition")
+    return raw
 
 
 def recover_transition_worker_main(raw):
@@ -55,6 +120,7 @@ def recover_transition_worker_main(raw):
     native-delay consumer. Both regions and the complete numeric predecessor
     remain fixed; no historical declaration or whole-file pin is replaced.
     """
+    raw = recover_llm_transition_worker_main(raw)
     if TRANSITION_PREFIX not in raw:
         require(TRANSITION_CALL not in raw,
                 "Worker retry selection region differs: transaction_transition")
@@ -154,6 +220,12 @@ def original_main_binding(root=ROOT):
             "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
             "declaration_guard_sha256": sha256(guard.read_bytes()).hexdigest(),
             "declarations": dict(FROZEN_FUNCTIONS)}
+    if LLM_TRANSITION_CALL in path.read_bytes():
+        binding["llm_attempt_transition_inverse"] = {
+            "prior_complete_main_sha256": LLM_TRANSITION_PRIOR_MAIN_SHA256,
+            "selected_region_sha256": LLM_TRANSITION_REGION_SHA256,
+            "prior_region_sha256": LLM_TRANSITION_PREVIOUS_SHA256,
+        }
     if TRANSITION_CALL in path.read_bytes():
         binding["transaction_transition_inverse"] = {
             "prior_complete_main_sha256": TRANSITION_PRIOR_MAIN_SHA256,

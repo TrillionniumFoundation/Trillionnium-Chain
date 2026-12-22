@@ -37,6 +37,30 @@ pub struct TransactionTransition {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct InvalidTransactionTransition;
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LlmAttemptOutcome {
+    Success,
+    RetriableError,
+    NonRetriableError,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum LlmAction {
+    Success,
+    NonRetriable,
+    Exhausted,
+    Continue,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LlmTransition {
+    pub action: LlmAction,
+    pub sleep_ms: u64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct InvalidLlmTransition;
+
 unsafe extern "C" {
     fn trnm_worker_adapter_retry_policy_hia_v1(
         input: *const u8,
@@ -55,6 +79,71 @@ unsafe extern "C" {
         scratch: *mut u8,
         scratch_len: usize,
     ) -> u32;
+
+    fn trnm_worker_llm_attempt_transition_hia_v1(
+        input: *const u8,
+        input_len: usize,
+        output: *mut u8,
+        output_len: usize,
+        scratch: *mut u8,
+        scratch_len: usize,
+    ) -> u32;
+}
+
+/// Decide the complete post-attempt LLM transition without borrowing payloads.
+///
+/// The caller retains the original response or error. Only its discriminant
+/// crosses this boundary; returned actions must agree with that result kind.
+pub fn llm_transition(
+    base_ms: u64,
+    attempt: u32,
+    max_retries: u32,
+    outcome: LlmAttemptOutcome,
+) -> Result<LlmTransition, InvalidLlmTransition> {
+    let mut input = [0u8; 17];
+    input[..8].copy_from_slice(&base_ms.to_le_bytes());
+    input[8..12].copy_from_slice(&attempt.to_le_bytes());
+    input[12..16].copy_from_slice(&max_retries.to_le_bytes());
+    input[16] = match outcome {
+        LlmAttemptOutcome::Success => 0,
+        LlmAttemptOutcome::RetriableError => 1,
+        LlmAttemptOutcome::NonRetriableError => 2,
+    };
+    let expected_input = input;
+    let mut output = [0xa5u8; 25];
+    let mut scratch = [0x9cu8; 17];
+    // SAFETY: the source-bound import-free Selfhost entry uses the declared
+    // six-argument borrowed-buffer ABI and u32 result. These live stack arrays
+    // are disjoint, and the synchronous entry retains no pointer. The output
+    // includes its complete nine-byte result and a checked sentinel tail.
+    let status = unsafe {
+        trnm_worker_llm_attempt_transition_hia_v1(
+            input.as_ptr(),
+            input.len(),
+            output.as_mut_ptr(),
+            output.len(),
+            scratch.as_mut_ptr(),
+            scratch.len(),
+        )
+    };
+    if status != 0 || input != expected_input || output[9..] != [0xa5; 16] || scratch != [0x9c; 17]
+    {
+        return Err(InvalidLlmTransition);
+    }
+    let action = match (output[0], outcome) {
+        (0, LlmAttemptOutcome::Success) => LlmAction::Success,
+        (1, LlmAttemptOutcome::NonRetriableError) => LlmAction::NonRetriable,
+        (2, LlmAttemptOutcome::RetriableError) => LlmAction::Exhausted,
+        (3, LlmAttemptOutcome::RetriableError) => LlmAction::Continue,
+        _ => return Err(InvalidLlmTransition),
+    };
+    let mut delay = [0u8; 8];
+    delay.copy_from_slice(&output[1..9]);
+    let sleep_ms = u64::from_le_bytes(delay);
+    if action != LlmAction::Continue && sleep_ms != 0 {
+        return Err(InvalidLlmTransition);
+    }
+    Ok(LlmTransition { action, sleep_ms })
 }
 
 /// Decide the complete post-attempt transaction transition in the native owner.

@@ -45128,6 +45128,14 @@
         "source": "src/codec/json_primitives.hepta"
       }
     ],
+    "src/worker_agent/llm_attempt_transition.hepta": [
+      {
+        "functions": [
+          "worker_retry_read_le"
+        ],
+        "source": "src/worker_agent/adapter_retry_policy.hepta"
+      }
+    ],
     "src/worker_agent/model_output_verify.hepta": [
       {
         "functions": [

@@ -1,7 +1,9 @@
 # Ordinary Worker HIA decisions
 
-This component connects ten HIA value entries to the ordinary
-`trnm-worker-agent` executable through an explicitly selected Selfhost archive.
+This component publishes eleven HIA value entries in an explicitly selected
+Selfhost archive for the ordinary `trnm-worker-agent`. The ordinary product
+requires ten entries; the retained scalar retry policy remains required by the
+unit-test ELF.
 The actual `StandardProofAdapter::verify`, `assigned_skip_reason`, transaction
 transition, audit export, and LLM retry callers select the native functions.
 The separate clock archive supplies the existing native clock owner.
@@ -13,7 +15,7 @@ output classifier.
 | --- | --- | --- |
 | Model output | `trnm_worker_model_output_hia_v1` | Original Unicode trim, empty-output precedence, control/filler exclusions, scalar limit, acceptance and reason strings |
 | Assigned eligibility | `trnm_worker_assigned_eligibility_hia_v1` | Canonical RequestStatus parsing, status-first priority, absent versus empty assignment, exact worker bytes |
-| Adapter retry | `trnm_worker_adapter_retry_policy_hia_v1` | Full-width saturating backoff, retriable/attempt priority, zero-delay no-sleep, unchanged terminal results and exact sleep ordering |
+| Retained scalar retry policy | `trnm_worker_adapter_retry_policy_hia_v1` | Full-width saturating backoff, retriable/attempt priority, zero-delay no-sleep, unchanged terminal results and exact sleep ordering |
 | Workflow templates | `trnm_worker_workflow_templates_hia_v1` | Complete commit/reveal text and checked output measurement |
 | Diagnostic text | `trnm_worker_adapter_error_truncate_hia_v2` | Original Unicode scalar truncation over the complete input domain |
 | Ack verdict | `trnm_worker_ack_flush_verdict_hia_v1` | Original flush outcome priority and result fields |
@@ -21,12 +23,13 @@ output classifier.
 | Numeric configuration | `trnm_worker_adapter_retry_config_hia_v2` | CLI/environment/default precedence and full-width integer parsing |
 | Transaction transition | `trnm_worker_adapter_attempt_transition_hia_v1` | Success before deterministic rejection, retry exhaustion, current/prior receipt priority, exact sleep |
 | Audit reputation | `trnm_worker_audit_reputation_hia_v1` | All seven fields for the full optional signed delta domain; unknown deltas produce absent fields |
+| LLM attempt transition | `trnm_worker_llm_attempt_transition_hia_v1` | Success, nonretriable failure, exhaustion and continuation; complete original response/error values and exact sleep ordering |
 
 The output classifier borrows the existing UTF-8 string without copying it.
 The eligibility boundary constructs one checked frame containing the three
 strings. That frame has no policy length ceiling, but it adds an allocation
 whose performance and allocation-failure parity require separate measurement.
-The retry boundary uses a 17-byte stack request and a 9-byte result, checks the
+The retained scalar-policy boundary uses a 17-byte stack request and a 9-byte result, checks the
 unchanged output suffix and scratch, and rejects every nonzero native status or
 non-Boolean retry result. Its raw native return type is `u32`, and the six
 borrowed-buffer ABI arguments use `usize` extents on the admitted target. Every
@@ -49,7 +52,7 @@ reject unknown profiles, missing feature selection, a different target, missing
 verified dependency metadata, changed bound sources or changed archive bytes.
 A malformed native result is an explicit contract error in the selected caller.
 
-The archive contains ten independently emitted objects from the repository's
+The archive contains eleven independently emitted objects from the repository's
 pinned Selfhost compiler. Only their public `f0` symbols are renamed; the build
 compares the complete original and renamed `.text` sections byte for byte.
 The source manifest binds each actual composition dependency, the component
@@ -215,9 +218,57 @@ That failure remains in the evidence; product permission checks are unchanged.
 
 ## Transaction and audit consumer qualification — 2026-12-22
 
-The current ten-entry integration passed 407 default and 418 selected unit
+The preceding ten-entry integration passed 407 default and 418 selected unit
 tests, ten integration tests in each profile, both strict Clippy checks, the
 workspace format check, twelve actual audit CLI calls and all ten build-profile
 cases. The complete source guards passed 48 tests. The first sparse-checkout
 format failure and the subsequent full PASS are retained in
 [the qualification report](../../qualification/worker-transition-audit-consumer-20261222/README.md).
+
+## Complete LLM transition and artifact roles
+
+The LLM transition consumes a 17-byte typed request and returns an action plus
+an eight-byte sleep duration. Its outcomes distinguish successful execution,
+retriable errors and nonretriable errors. The complete transition preserves
+success-first behavior, nonretriable-before-exhaustion priority, inclusive retry
+budgets, zero-delay schedules and full-width saturating backoff. Original
+response and error objects remain owned by the caller.
+
+The native archive still retains the original scalar policy for its historical
+full-width differential tests. Ordinary execution reaches the complete
+transaction and LLM transitions. Inspection uses two fixed artifact roles:
+
+| Artifact | Exact required native decision roster |
+| --- | --- |
+| Selected ordinary Worker, including the ordinary binary emitted during test builds | Ten production entries, excluding the retained scalar policy |
+| Selected unit-test executable | All eleven entries, including the retained scalar policy |
+| Default profile | All eleven selected entries and both clock symbols must be absent |
+
+If an ordinary image retains the scalar policy, its complete code and executable
+segment are still verified and reported separately from required consumption.
+No arbitrary symbol subset is accepted. The qualifier uses the actual Cargo
+artifact kind to choose the fixed role and checks every archive object even
+when the linker discards its unused entry from the ordinary executable.
+
+The qualifier checks the full section text and the bytes actually mapped by
+each executable PT_LOAD segment. Seventeen exact refusals cover each missing
+production entry, missing retained policy in the test executable, complete LLM
+or optional-policy text drift, aligned executable-mapping drift, selected
+symbols in a default image, and an unknown artifact role. Sixteen cases modify
+exact bytes of retained real ELF images; the remaining case passes an unknown
+role. Each edit, original identity and exact diagnostic is retained. Original
+binaries remain unchanged, and modified images are never executed.
+
+The earlier composition qualifiers retain their frozen source and object
+rosters. They describe those historical revisions; this eleven-object
+qualification uses the current single-profile observer above.
+
+
+## Complete LLM consumer qualification — 2026-12-22
+
+The complete LLM transition passed 407 default and 418 selected unit tests,
+ten integration tests per profile, both strict Clippy checks, workspace format,
+twelve actual audit CLI calls, ten actual build-profile cases and seventeen
+exact ELF refusals. The original-source guards passed 53 tests; all five native
+kernel tests executed Direct and pinned Selfhost. See
+[the complete qualification](../../qualification/worker-llm-transition-consumer-20261222/README.md).

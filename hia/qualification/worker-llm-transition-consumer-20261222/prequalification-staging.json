@@ -1,0 +1,67 @@
+{
+  "all_other_fields_unchanged": true,
+  "corpus_after": "3f4482debcde09b727bc70cb30fbe71d6643524e1aae41c0a20eb6cf7fba6c79",
+  "corpus_before": "1ea86e19efee07b8b82d56c2b4d39f3ea1820cd404904b85ccd325b60998a3a2",
+  "pin_count": 3756,
+  "removed_empty_editor_locks": [
+    {
+      "bytes": 0,
+      "path": "hia/tests/.hepta-lock-6f66b79a99fa7f9a15fc3faf",
+      "unlocked_regular_editor_lock": true
+    },
+    {
+      "bytes": 0,
+      "path": "hia/tests/.hepta-lock-c3719fb982d54073cd3720c2",
+      "unlocked_regular_editor_lock": true
+    },
+    {
+      "bytes": 0,
+      "path": "trillionnium/crates/trnm-worker-agent/src/.hepta-lock-9177877afee1a3106b0dd684",
+      "unlocked_regular_editor_lock": true
+    },
+    {
+      "bytes": 0,
+      "path": "trillionnium/crates/trnm-worker-agent/src/.hepta-lock-d7ead4c0e02cc1435bdd7872",
+      "unlocked_regular_editor_lock": true
+    },
+    {
+      "bytes": 0,
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/src/.hepta-lock-ed18c516aecb28381ea4fb6a",
+      "unlocked_regular_editor_lock": true
+    }
+  ],
+  "source_pin_changes": [
+    {
+      "after": "9d541dc2f3ac9b02c66dc3396b4284f4697973f1",
+      "before": "186c10a5c1c137a52a3d6e404972d1a1b1abde58",
+      "path": "config/hia-migration-additions-v2.json"
+    },
+    {
+      "after": "fc4545fd7d98b6176ba4f0a3bbc1947d27145e15",
+      "before": "79a4cfea978f2877a9f0939de9706189f1d272b0",
+      "path": "hia/components.json"
+    }
+  ],
+  "staged_paths": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "hia/components.json",
+    "hia/platform/worker_decisions/README.md",
+    "hia/platform/worker_decisions/qualify.py",
+    "hia/platform/worker_decisions/static_build.py",
+    "hia/src/worker_agent/llm_attempt_transition.hepta",
+    "hia/src/worker_agent/llm_attempt_transition.md",
+    "hia/tests/test_worker_llm_attempt_transition.py",
+    "hia/tests/test_worker_retry_main_original.py",
+    "hia/tests/worker_retry_main_original.py",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs",
+    "trillionnium/crates/trnm-worker-agent/src/tests_adapter_retry.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs"
+  ],
+  "status": "PASS"
+}
