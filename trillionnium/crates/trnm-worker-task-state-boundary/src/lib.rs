@@ -9,6 +9,9 @@ pub mod ack_flush_verdict;
 pub mod adapter_retry;
 
 #[cfg(worker_decisions_hia)]
+pub mod audit_display;
+
+#[cfg(worker_decisions_hia)]
 pub mod audit_markdown;
 
 #[cfg(worker_decisions_hia)]

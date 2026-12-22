@@ -318,6 +318,16 @@
       "hia/tests/worker_audit_original.py",
       "hia/tests/test_worker_audit_original.py",
       "hia/tests/test_worker_audit_selection_cli.py"
+    ],
+    "worker-agent/audit-display-labels": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_display_cli.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_display_cli.py",
+      "hia/tests/rust_worker_audit_display_boundary.rs"
     ]
   },
   "native_foundations": [

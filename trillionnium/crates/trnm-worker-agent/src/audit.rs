@@ -336,6 +336,7 @@ pub(crate) fn build_provenance_fingerprint(
     Some(hex::encode(h.finalize()))
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn normalized_schema_version(value: Option<&str>) -> Option<String> {
     let normalized = normalized_optional_field(value)?.to_ascii_lowercase();
     let alias_key: String = normalized
@@ -417,13 +418,31 @@ fn to_enterprise_audit_export_original(rec: &MessageIngressRecord) -> Enterprise
 
 #[cfg(worker_decisions_hia)]
 fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
+    use trnm_worker_task_state_boundary::audit_display::{project, DisplayField};
+
     let provenance = rec.llm_provenance.as_ref();
-    let schema_version = normalized_schema_version(rec.provenance_schema_version.as_deref());
+    let schema_version = project(
+        DisplayField::SchemaVersion,
+        rec.provenance_schema_version.as_deref(),
+    )
+    .expect("selected native Worker audit schema projection refused its typed request");
     let is_v2 = schema_version.as_deref() == Some("llm.v2");
 
-    let provider = normalized_provenance_label(provenance.and_then(|p| p.provider.as_deref()), 64);
-    let model = normalized_provenance_label(provenance.and_then(|p| p.model.as_deref()), 128);
-    let adapter = normalized_provenance_label(provenance.and_then(|p| p.adapter.as_deref()), 64);
+    let provider = project(
+        DisplayField::Provider,
+        provenance.and_then(|p| p.provider.as_deref()),
+    )
+    .expect("selected native Worker audit provider projection refused its typed request");
+    let model = project(
+        DisplayField::Model,
+        provenance.and_then(|p| p.model.as_deref()),
+    )
+    .expect("selected native Worker audit model projection refused its typed request");
+    let adapter = project(
+        DisplayField::Adapter,
+        provenance.and_then(|p| p.adapter.as_deref()),
+    )
+    .expect("selected native Worker audit adapter projection refused its typed request");
     let agent_protocol = is_v2
         .then(|| normalized_agent_protocol(provenance.and_then(|p| p.agent_protocol.as_deref())))
         .flatten();
@@ -1246,4 +1265,260 @@ pub(crate) fn handle_query_audit(
     };
     println!("{}", serde_json::to_string_pretty(&out)?);
     Ok(())
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_display_tests {
+    use super::*;
+
+    fn record() -> MessageIngressRecord {
+        serde_json::from_value(serde_json::json!({
+            "request_id": "display|鏈\r\n\0😀",
+            "task_id": u64::MAX,
+            "channel": "fixture",
+            "user_id": "local-test",
+            "session_id": "native-audit-display",
+            "text": "complete display conversion fixture",
+            "idempotency_key": "native-audit-display",
+            "status": "reveal_submitted",
+            "created_at_unix_ms": 7,
+            "provider_request_id": "  request-鏈  ",
+            "provenance_schema_version": "LLM.v2",
+            "llm_provenance": {
+                "provider": " Provider A ",
+                "model": " Model B ",
+                "adapter": " Adapter C ",
+                "agent_protocol": "A2A",
+                "compliance_profile": "CN-PII-RESTRICTED"
+            },
+            "reputation_delta": -1
+        }))
+        .unwrap()
+    }
+
+    fn set_label(rec: &mut MessageIngressRecord, field: usize, value: Option<String>) {
+        let provenance = rec.llm_provenance.as_mut().unwrap();
+        match field {
+            0 => provenance.provider = value,
+            1 => provenance.model = value,
+            2 => provenance.adapter = value,
+            _ => panic!("invalid display fixture field"),
+        }
+    }
+
+    fn label(export: &EnterpriseAuditExportRecord, field: usize) -> Option<&str> {
+        match field {
+            0 => export.provider.as_deref(),
+            1 => export.model.as_deref(),
+            2 => export.adapter.as_deref(),
+            _ => panic!("invalid display fixture field"),
+        }
+    }
+
+    fn compare(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
+        let original = to_enterprise_audit_export_original(rec);
+        let calls = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let selected = to_enterprise_audit_export(rec);
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 1,
+            "the ordinary dispatcher must use the selected converter"
+        );
+        assert_eq!(selected, original);
+        assert_eq!(
+            serde_json::to_value(&selected)
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .len(),
+            18
+        );
+        assert_eq!(
+            serde_json::to_vec(&selected).unwrap(),
+            serde_json::to_vec(&original).unwrap()
+        );
+
+        // These are the complete records supplied to the production index and
+        // renderers, including duplicate row ordinals and derived provenance.
+        let original_rows = [original.clone(), original];
+        let selected_rows = [selected.clone(), selected.clone()];
+        assert_eq!(selected_rows, original_rows);
+        let jsonl = |rows: &[EnterpriseAuditExportRecord]| {
+            let mut output = Vec::new();
+            for row in rows {
+                output.extend_from_slice(serde_json::to_string(row).unwrap().as_bytes());
+                output.push(b'\n');
+            }
+            output
+        };
+        assert_eq!(jsonl(&selected_rows), jsonl(&original_rows));
+        assert_eq!(
+            render_enterprise_audit_markdown(&selected_rows),
+            render_enterprise_audit_markdown_original(&original_rows)
+        );
+        let selected_index = build_audit_export_index(&selected_rows);
+        let original_index = build_audit_export_index(&original_rows);
+        validate_audit_export_index(&selected_index, selected_rows.len()).unwrap();
+        assert_eq!(selected_index, original_index);
+        assert_eq!(
+            serde_json::to_string_pretty(&selected_index).unwrap(),
+            serde_json::to_string_pretty(&original_index).unwrap()
+        );
+        assert_eq!(
+            selected_index
+                .by_task_id
+                .get(&rec.task_id.to_string())
+                .map(Vec::as_slice),
+            Some([0, 1].as_slice())
+        );
+        selected
+    }
+
+    #[test]
+    fn selected_audit_display_optional_aliases_and_ascii_labels_match_complete_exports() {
+        for (schema, expected) in [
+            (None, None),
+            (Some(""), None),
+            (Some("LLM.v1"), Some("llm.v1")),
+            (Some("llm1"), Some("llm.v1")),
+            (Some(" L L_M/V.2 "), Some("llm.v2")),
+            (Some("l/🧾l_m\0v.2"), Some("llm.v2")),
+            (Some("LLMv3"), None),
+            (Some("ＬＬＭ2"), None),
+        ] {
+            for has_provenance in [false, true] {
+                let mut rec = record();
+                rec.provenance_schema_version = schema.map(str::to_string);
+                if !has_provenance {
+                    rec.llm_provenance = None;
+                }
+                let output = compare(&rec);
+                assert_eq!(output.provenance_schema_version.as_deref(), expected);
+                let v2 = has_provenance && expected == Some("llm.v2");
+                assert_eq!(output.agent_protocol.as_deref(), v2.then_some("a2a"));
+                assert_eq!(
+                    output.compliance_profile.as_deref(),
+                    v2.then_some("cn-pii-restricted")
+                );
+                assert_eq!(
+                    output.provenance_fingerprint.is_some(),
+                    has_provenance && expected.is_some()
+                );
+            }
+        }
+        for (value, expected) in [
+            (None, None),
+            (Some(""), None),
+            (Some("  \t\n"), None),
+            (Some(" Keep Case !\"\\|[]{} "), Some("Keep Case !\"\\|[]{}")),
+            (Some("a B  c!"), Some("a B  c!")),
+        ] {
+            let mut rec = record();
+            rec.reputation_delta = Some(i32::MIN);
+            for field in 0..3 {
+                set_label(&mut rec, field, value.map(str::to_string));
+            }
+            let output = compare(&rec);
+            for field in 0..3 {
+                assert_eq!(label(&output, field), expected);
+            }
+        }
+        let printable: String = (0x20u8..=0x7e).map(char::from).collect();
+        let value = format!("A{printable}Z");
+        let mut rec = record();
+        set_label(&mut rec, 1, Some(value.clone()));
+        assert_eq!(compare(&rec).model, Some(value));
+    }
+
+    #[test]
+    fn selected_audit_display_unicode_whitespace_and_invalid_characters_match_complete_exports() {
+        let whitespace = [
+            9, 10, 11, 12, 13, 32, 0x85, 0xa0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003, 0x2004,
+            0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f, 0x3000,
+        ];
+        for code in whitespace {
+            let space = char::from_u32(code).unwrap();
+            for field in 0..3 {
+                let mut rec = record();
+                set_label(&mut rec, field, Some(format!("{space}Keep Case !{space}")));
+                assert_eq!(label(&compare(&rec), field), Some("Keep Case !"));
+                set_label(&mut rec, field, Some(format!("A{space}B")));
+                assert_eq!(label(&compare(&rec), field), (code == 32).then_some("A B"));
+                set_label(&mut rec, field, Some(space.to_string()));
+                assert_eq!(label(&compare(&rec), field), None);
+            }
+        }
+        for code in [
+            0, 0x1c, 0x1d, 0x1e, 0x1f, 0x7f, 0xfeff, 0x180e, 0x200b, 0x2060,
+        ] {
+            let disallowed = char::from_u32(code).unwrap();
+            for field in 0..3 {
+                let mut rec = record();
+                for value in [
+                    format!("{disallowed}Keep{disallowed}"),
+                    format!("A{disallowed}B"),
+                ] {
+                    set_label(&mut rec, field, Some(value));
+                    assert_eq!(label(&compare(&rec), field), None);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn selected_audit_display_trimmed_length_boundaries_match_complete_exports() {
+        for (field, maximum) in [(0, 64), (1, 128), (2, 64)] {
+            for length in [0, 1, maximum - 1, maximum, maximum + 1] {
+                let value = "X".repeat(length);
+                let mut rec = record();
+                rec.reputation_delta = None;
+                set_label(&mut rec, field, Some(format!("\u{3000}{value}\u{85}")));
+                let output = compare(&rec);
+                assert_eq!(
+                    label(&output, field),
+                    (length > 0 && length <= maximum).then_some(value.as_str())
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn selected_audit_display_wide_original_values_match_complete_exports() {
+        for bytes in [(1usize << 20) + 1, (17usize << 20) + 1] {
+            let padding = "\u{3000}".repeat(bytes.div_ceil(3));
+            assert!(padding.len() >= bytes);
+            for (field, maximum) in [(0, 64), (1, 128), (2, 64)] {
+                let label_value = "K".repeat(maximum);
+                let value = format!("{padding}{label_value}{padding}");
+                assert!(value.len() > bytes);
+                let mut rec = record();
+                set_label(&mut rec, field, Some(value));
+                assert_eq!(label(&compare(&rec), field), Some(label_value.as_str()));
+            }
+
+            let mut schema = "!🧾\0-_".repeat(bytes / 8 + 1);
+            assert!(schema.len() > bytes);
+            schema.push_str("L-L_M/v.2");
+            let mut rec = record();
+            rec.provenance_schema_version = Some(schema);
+            let output = compare(&rec);
+            assert_eq!(output.provenance_schema_version.as_deref(), Some("llm.v2"));
+            assert_eq!(output.agent_protocol.as_deref(), Some("a2a"));
+            assert_eq!(
+                output.compliance_profile.as_deref(),
+                Some("cn-pii-restricted")
+            );
+            assert!(output.provenance_fingerprint.is_some());
+            rec.provenance_schema_version.as_mut().unwrap().push('X');
+            let output = compare(&rec);
+            assert_eq!(output.provenance_schema_version, None);
+            assert_eq!(output.agent_protocol, None);
+            assert_eq!(output.compliance_profile, None);
+            assert_eq!(output.provenance_fingerprint, None);
+
+            let mut rec = record();
+            set_label(&mut rec, 1, Some("m".repeat(bytes)));
+            assert_eq!(compare(&rec).model, None);
+        }
+    }
 }

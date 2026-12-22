@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The selection inverse first recovers the exact Markdown-selected parent.
+The display inverse first recovers the exact selection-selected parent.
+The selection inverse then recovers the exact Markdown-selected parent.
 The Markdown inverse then recovers the exact reputation-selected parent.
 The existing conversion inverse then recovers the whole original file. Each
 selected region and retained body has an independent fixed identity; changed
@@ -82,6 +83,33 @@ SELECTION_RETAINED_END = b"    exports\n}\n"
 SELECTION_CALL = b"    let exports = collect_audit_exports(records)?;\n\n"
 
 
+DISPLAY_ACTIVE_BYTES = 57890
+DISPLAY_ACTIVE_SHA256 = "906f3dfa5508861680739f62cd79825150c622037c0216461d7606064f49c6a3"
+DISPLAY_PARENT_BYTES = 46830
+DISPLAY_PARENT_SHA256 = "d2c368c98b4d7ce4bf942bc1ab13272d6a86d4bbf7536e789f16140bf47c6c15"
+DISPLAY_ORIGINAL_SELECTED_BYTES = 2473
+DISPLAY_ORIGINAL_SELECTED_SHA256 = "e8cd37291f832cac241bbb68a0b67bbb54e5d5870d1d99ebbde838b4cd64e9ed"
+DISPLAY_SELECTED_BYTES = 3007
+DISPLAY_SELECTED_SHA256 = "992465b35d54b240905fca24effdb14e0a5053c998642fb95f25e5f516d67653"
+DISPLAY_SCHEMA_BYTES = 452
+DISPLAY_SCHEMA_SHA256 = "bf613b023287bf510d5ed2c83da9e1447a44877938c1f99e767857a75e8aa024"
+DISPLAY_SCHEMA_CFG_BYTES = 45
+DISPLAY_SCHEMA_CFG_SHA256 = "bfc94cbab7a651e0dab82727e0d01a66c56db561cc1eeb577435e43e4ccd3e63"
+DISPLAY_TESTS_BYTES = 10481
+DISPLAY_TESTS_SHA256 = "044acd6a37bee5381077d1f214a787d5608960397b726cde917293d89ae28687"
+DISPLAY_SELECTED_DECLARATION = (
+    b"#[cfg(worker_decisions_hia)]\nfn to_enterprise_audit_export_selected(")
+DISPLAY_SELECTED_SIGNATURE = (DISPLAY_SELECTED_DECLARATION
+                              + b"rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {\n")
+DISPLAY_REGION_END = (b"#[cfg(all(test, worker_decisions_hia))]\nthread_local! {\n"
+                      b"    static AUDIT_REPUTATION_NATIVE_CALLS:")
+DISPLAY_SHARED_SUFFIX = b"    let agent_protocol = is_v2\n"
+DISPLAY_SCHEMA_DECLARATION = b"pub(crate) fn normalized_schema_version("
+DISPLAY_SCHEMA_REGION_START = CFG + DISPLAY_SCHEMA_DECLARATION
+DISPLAY_TESTS_START = (b"\n#[cfg(all(test, worker_decisions_hia))]\n"
+                       b"mod native_audit_display_tests {\n")
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -130,9 +158,82 @@ def selection_selected_region(raw):
     return start, end
 
 
+def display_selected_region(raw):
+    require(raw.count(DISPLAY_SELECTED_DECLARATION) == raw.count(DISPLAY_REGION_END) == 1,
+            "Selected audit display region boundary differs")
+    start, end = raw.index(DISPLAY_SELECTED_DECLARATION), raw.index(DISPLAY_REGION_END)
+    require(end > start and exact(raw[start:end], DISPLAY_SELECTED_BYTES,
+                                 DISPLAY_SELECTED_SHA256),
+            "Selected audit display region bytes differ")
+    return start, end
+
+
+def display_schema_region(raw):
+    require(raw.count(DISPLAY_SCHEMA_DECLARATION)
+            == raw.count(DISPLAY_SCHEMA_REGION_START)
+            == raw.count(ORIGINAL_DECLARATION) == 1,
+            "Selected audit display schema boundary differs")
+    start, end = raw.index(DISPLAY_SCHEMA_REGION_START), raw.index(ORIGINAL_DECLARATION)
+    require(end > start
+            and exact(raw[start:start + len(CFG)], DISPLAY_SCHEMA_CFG_BYTES,
+                      DISPLAY_SCHEMA_CFG_SHA256)
+            and exact(raw[start + len(CFG):end], DISPLAY_SCHEMA_BYTES, DISPLAY_SCHEMA_SHA256),
+            "Retained original audit schema helper changed")
+    return start, end
+
+
+def display_tests_region(raw):
+    require(raw.count(DISPLAY_TESTS_START) == 1,
+            "Selected audit display tests boundary differs")
+    start = raw.index(DISPLAY_TESTS_START)
+    require(exact(raw[start:], DISPLAY_TESTS_BYTES, DISPLAY_TESTS_SHA256),
+            "Selected audit display tests bytes differ")
+    return start, len(raw)
+
+
+def recover_display_parent(raw):
+    if exact(raw, DISPLAY_PARENT_BYTES, DISPLAY_PARENT_SHA256):
+        return raw
+    start, end = display_selected_region(raw)
+    schema_start, schema_end = display_schema_region(raw)
+    tests_start, tests_end = display_tests_region(raw)
+    require(schema_start < schema_end <= start < end <= tests_start < tests_end,
+            "Selected audit display region order differs")
+    region = raw[start:end]
+    retained = converter_block(raw, RETAINED_DECLARATION)
+    require(retained.startswith(RETAINED_SIGNATURE),
+            "Retained original audit signature changed")
+    original = retained.replace(RETAINED_SIGNATURE, ORIGINAL_SIGNATURE, 1)
+    require(exact(original, CONVERTER_BYTES, CONVERTER_SHA256),
+            "Retained original audit converter changed")
+    require(region.startswith(DISPLAY_SELECTED_SIGNATURE)
+            and retained.count(DISPLAY_SHARED_SUFFIX) == region.count(DISPLAY_SHARED_SUFFIX) == 1,
+            "Retained original audit display normalization differs")
+    # Recover only the changed normalization prefix from the strictly retained
+    # original converter. Preserve the selected converter's entire shared suffix,
+    # including derived provenance and the existing native reputation consumer.
+    prefix = retained[len(RETAINED_SIGNATURE):retained.index(DISPLAY_SHARED_SUFFIX)]
+    prior_selected = (DISPLAY_SELECTED_SIGNATURE + prefix
+                      + region[region.index(DISPLAY_SHARED_SUFFIX):])
+    require(exact(prior_selected, DISPLAY_ORIGINAL_SELECTED_BYTES,
+                  DISPLAY_ORIGINAL_SELECTED_SHA256),
+            "Retained reputation-selected audit converter changed")
+    parent = raw[:tests_start]
+    parent = parent[:start] + prior_selected + parent[end:]
+    parent = parent[:schema_start] + parent[schema_start + len(CFG):]
+    require(exact(parent, DISPLAY_PARENT_BYTES, DISPLAY_PARENT_SHA256),
+            "Retained selection-selected audit parent changed")
+    require(exact(raw, DISPLAY_ACTIVE_BYTES, DISPLAY_ACTIVE_SHA256),
+            "Selected audit display module changed")
+    return parent
+
+
 def recover_selection_parent(raw):
     if exact(raw, SELECTION_PARENT_BYTES, SELECTION_PARENT_SHA256):
         return raw
+    # Keep the historical selection rejection diagnostic before undoing display.
+    selection_selected_region(raw)
+    raw = recover_display_parent(raw)
     start, end = selection_selected_region(raw)
     region = raw[start:end]
     retained = converter_block(region, SELECTION_RETAINED_DECLARATION)
@@ -218,9 +319,16 @@ def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    selected_region(active)
+    # Preserve the older Markdown/selection rollback diagnostics. Their active
+    # regions are unchanged; the reputation region is verified in the exact
+    # display parent because its selected converter prefix has now migrated.
     markdown_selected_region(active)
     selection_selected_region(active)
+    display_parent = recover_display_parent(active)
+    selected_region(display_parent)
+    display_selected_region(active)
+    display_schema_region(active)
+    display_tests_region(active)
     return {
         "retained_file_bytes": ORIGINAL_BYTES,
         "retained_file_sha256": ORIGINAL_SHA256,
@@ -248,5 +356,18 @@ def original_audit_binding(root=ROOT):
         "original_selection_filter_sha256": SELECTION_FILTER_SHA256,
         "selection_selected_region_bytes": SELECTION_SELECTED_BYTES,
         "selection_selected_region_sha256": SELECTION_SELECTED_SHA256,
+        "selected_region_source": "verified_display_parent",
+        "display_parent_file_bytes": DISPLAY_PARENT_BYTES,
+        "display_parent_file_sha256": DISPLAY_PARENT_SHA256,
+        "display_original_selected_region_bytes": DISPLAY_ORIGINAL_SELECTED_BYTES,
+        "display_original_selected_region_sha256": DISPLAY_ORIGINAL_SELECTED_SHA256,
+        "display_selected_region_bytes": DISPLAY_SELECTED_BYTES,
+        "display_selected_region_sha256": DISPLAY_SELECTED_SHA256,
+        "display_original_schema_bytes": DISPLAY_SCHEMA_BYTES,
+        "display_original_schema_sha256": DISPLAY_SCHEMA_SHA256,
+        "display_schema_cfg_bytes": DISPLAY_SCHEMA_CFG_BYTES,
+        "display_schema_cfg_sha256": DISPLAY_SCHEMA_CFG_SHA256,
+        "display_selected_tests_bytes": DISPLAY_TESTS_BYTES,
+        "display_selected_tests_sha256": DISPLAY_TESTS_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

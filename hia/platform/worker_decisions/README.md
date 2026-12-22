@@ -360,3 +360,44 @@ match the qualified snapshots and staged Git blobs. See
 Whole-Worker and whole-chain native completion, production activation and
 package retirement remain false. The original eight-worker concurrency and
 500 ms journal deadline remain unchanged.
+
+
+## Complete audit display consumer — 2026-12-22
+
+The selected audit converter delegates the original optional schema, provider,
+model and adapter normalization to the existing HIA display-label entry. It
+passes complete optional UTF-8 values through the borrowed-buffer boundary.
+The canonical schema is used at the original shared normalization point, so
+the existing v2 metadata and fingerprint calculation consume the same result
+as the four displayed fields. The caller preserves the remaining eighteen-field
+export, journal ownership, output rendering and index creation.
+
+The boundary preserves None separately from native refusal, validates response
+tags and ASCII payloads, and introduces no one-MiB or seventeen-MiB raw input
+limit. Rust Unicode trimming, printable ASCII labels, provider/adapter length
+64 and model length 128 retain their original semantics. There is no Rust
+normalizer fallback after native refusal.
+
+The sixteen-object decision archive preserves all fifteen previous objects.
+Ordinary selected Worker artifacts require fifteen entries; unit-test artifacts
+require sixteen. The two separately bound clock objects and their archive
+remain unchanged.
+
+Formal qualification passed 407 default and 428 selected unit tests plus ten
+integration tests per profile: 855 actual Rust test executions. Both strict
+Clippy modes, workspace formatting, sixteen retained audit CLI invocations,
+104 clock observations, twenty-nine exact ELF controls and ten actual build
+profiles passed. The retained prevalidation contains 73 source guards and
+22 native/display CLI oracle tests. Eight independent Rust ABI tests also
+passed under their separately recorded earlier boundary scope.
+
+The additional real display CLI qualification contains 32 successful processes
+across eight fixtures, both profiles and JSONL/Markdown output. It checks all
+eighteen exported fields and index bytes, Unicode/length boundaries, optional
+aliases, duplicates, fields of 17,829,889 bytes and a complete near-64-MiB
+journal. All 600 union sources match the retained snapshot and staged Git
+blobs. See [the complete audit display qualification](../../qualification/worker-audit-display-consumer-20261222/README.md).
+
+Whole-Worker and whole-chain native completion, production activation and
+package retirement remain false. The original eight-worker concurrency and
+500 ms journal deadline remain unchanged.
