@@ -32,6 +32,10 @@ ENTRIES = (
      "trnm_worker_adapter_terminal_strip_hia_v1"),
     ("adapter_retry_config_v2", "hia/src/worker_agent/adapter_retry_config_v2.hepta",
      "trnm_worker_adapter_retry_config_hia_v2"),
+    ("adapter_attempt_transition", "hia/src/worker_agent/adapter_attempt_transition.hepta",
+     "trnm_worker_adapter_attempt_transition_hia_v1"),
+    ("audit_reputation_projection", "hia/src/worker_agent/audit_reputation_projection.hepta",
+     "trnm_worker_audit_reputation_hia_v1"),
 )
 PUBLICATION = (
     "worker_decisions_source.json", "worker_decisions_binding.rs",
@@ -45,6 +49,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-agent/src/main.rs",
     "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs",
     "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs",
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
     "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs",
@@ -58,6 +63,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs",
 )
 
 
@@ -75,6 +81,8 @@ def save(path, value):
 
 
 def source_map():
+    from hia.tests import worker_audit_original as audit_reference
+    audit_reference.original_audit_binding(ROOT)
     from hia.tests import worker_journal_original_v2 as journal_reference
     require(Path(journal_reference.__file__).resolve() == ROOT / journal_reference.READER_PATH,
             "Journal projection reader belongs to another checkout")
@@ -83,6 +91,9 @@ def source_map():
             and binding["projection_applied"] is True,
             "Current decisions publication requires the exact task identity directory sync revision")
     paths = {ROOT / name for name in CALLERS}
+    paths.update((Path(audit_reference.__file__),
+                  ROOT / "hia/tests/test_worker_audit_original.py",
+                  ROOT / "hia/tests/test_worker_audit_export_preselection.py"))
     paths.update((ROOT / journal_reference.JOURNAL_PATH, ROOT / journal_reference.READER_PATH))
     paths.update((Path(__file__), ROOT / "hia/toolchain.lock.json",
                   ROOT / "hia/tools/toolchain.py",

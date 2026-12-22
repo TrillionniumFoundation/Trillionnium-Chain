@@ -28,14 +28,16 @@ from hia.tests import worker_ack_flush_original as ack_reference
 from hia.tests import worker_terminal_control_original as terminal_reference
 from hia.tests import worker_numeric_config_original as numeric_reference
 from hia.tests import worker_journal_original_v2 as journal_reference
+from hia.tests import worker_audit_original as audit_reference
 from . import static_build as native
+from . import audit_cli
 from hia.platform.worker_clock import static_build as clock_native
 from hia.platform.worker_clock import ordinary_qualify as clock_observer
 
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-numeric-clock-consumer-qualification.v2"
+SCHEMA = "trnm.worker-decisions-transition-audit-consumer-qualification.v3"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
@@ -51,11 +53,14 @@ ADDED_TESTS = frozenset({
     "flush_submission::native_ack_verdict_tests::selected_ack_verdict_matches_all_original_fact_patterns",
     "flush_submission::native_ack_verdict_tests::selected_ack_verdict_preserves_receipts_reasons_and_full_width_codes",
     "flush_submission::native_ack_verdict_tests::selected_ack_verdict_keeps_original_journal_error_before_native",
+    "audit::native_audit_reputation_tests::selected_audit_reputation_matches_original_optional_signed_domain",
+    "audit::native_audit_reputation_tests::selected_audit_reputation_preserves_complete_provenance_and_export_bytes",
 })
 RETRY_TESTS = frozenset({
     "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
     "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
     "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order",
+    "tests_adapter_retry::selected_transaction_transition_matches_original_receipt_priority",
 })
 TRUNCATION_TESTS = frozenset({
     "tests_error_truncate::selected_diagnostic_text_matches_original_scalars_and_large_inputs",
@@ -97,7 +102,7 @@ def sources():
                 "Shared clock/decision source changed while acquiring the interval")
         result[name] = expected
     paths = {ROOT / "rust-toolchain.toml", WORKSPACE / "Cargo.toml",
-             WORKSPACE / "Cargo.lock", Path(__file__),
+             WORKSPACE / "Cargo.lock", Path(__file__), Path(audit_cli.__file__),
              ROOT / "scripts/project-preflight.sh", ROOT / "scripts/ci/project_boundary.py"}
     paths.update((WORKSPACE / "crates").glob("*/Cargo.toml"))
     for package in PACKAGES:
@@ -375,6 +380,10 @@ def run_mode(commands, output, cargo, target, base_env, runtime, mode, native_di
         save(directory / "suites.json", result["suites"])
     result["clock_observations"] = clock_observer.observe(
         commands, directory / "clock", tests["trnm-worker-agent"], runtime, mode, clock_fixture)
+    result["audit_cli_observations"] = audit_cli.observe(
+        commands, directory / "audit-cli", worker, runtime, mode)
+    require(file_identity(worker) == worker_before,
+            "Actual Worker executable changed during audit CLI observations")
     clippy = [cargo, "clippy", "--locked", "--offline", "--manifest-path", WORKSPACE / "Cargo.toml",
               "-p", "trnm-worker-agent", "--target-dir", target, "--all-targets"]
     if mode == "selfhost":
@@ -459,6 +468,7 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
             "run_llm_adapter_once": truncate_reference.CALLER,
         }
         result["complete_original_worker_main"] = main_reference.original_main_binding(ROOT)
+        result["complete_original_worker_audit"] = audit_reference.original_audit_binding(ROOT)
         result["complete_original_flush_submission"] = ack_reference.original_ack_binding(ROOT)
         result["complete_original_proof_adapter"] = terminal_reference.original_terminal_binding(ROOT)
         result["retained_numeric_configuration"] = numeric_reference.binding(ROOT)
@@ -481,6 +491,7 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
             save(output / "result.json", result)
         result["roster_comparison"] = compare_rosters(modes)
         result["clock_comparison"] = clock_observer.compare(modes)
+        result["audit_cli_comparison"] = audit_cli.compare(modes)
         result["fmt"] = command_gate(commands, "workspace-rustfmt",
             [cargo, "fmt", "--manifest-path", WORKSPACE / "Cargo.toml", "--all", "--", "--check"], last_env, 60)
         require(all(mode["status"] == "PASS" for mode in modes.values()) and result["fmt"]["status"] == "PASS",

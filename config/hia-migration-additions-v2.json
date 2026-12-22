@@ -274,6 +274,21 @@
       "hia/tests/test_worker_ack_flush_verdict.py",
       "hia/tests/worker_ack_flush_original.py",
       "hia/platform/worker_decisions/check_profiles.py"
+    ],
+    "worker-agent/adapter-attempt-transition": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/README.md"
+    ],
+    "worker-agent/audit-reputation-projection": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_cli.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/README.md",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py"
     ]
   },
   "native_foundations": [

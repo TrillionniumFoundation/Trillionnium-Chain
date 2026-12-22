@@ -21,6 +21,25 @@ REGIONS = {
     'run_adapter_with_retry_inner': (b'#[cfg(not(worker_decisions_hia))]\nfn run_adapter_with_retry_inner<F, S>(', 3749, '73e554bdb523ead7f88b959035e362dc46ac7b1fe26b08240cf1d82f5557c67a'),
     'run_llm_adapter_with_retry_inner': (b'#[cfg(not(worker_decisions_hia))]\nfn run_llm_adapter_with_retry_inner<F, S>(', 2981, 'b75333555a606c2dfe5837b14eb427d5f83cee77e2c89fa620ede6c09bab07d1'),
 }
+TRANSITION_PRIOR_MAIN_SHA256 = "2b0de21bfac0fe11ca3b20dd63f7d7ab10422d67bbd8483a6c8bc5908db8f8b7"
+TRANSITION_PREFIX = b"#[cfg(worker_decisions_hia)]\nfn run_adapter_with_retry_inner<F, S>("
+TRANSITION_CALL = b"trnm_worker_task_state_boundary::adapter_retry::transaction_transition("
+TRANSITION_REGION_BYTES = 2250
+TRANSITION_REGION_SHA256 = "e0d3697c5072b6914982ebda3202766038a64f9699c30b14954373f9f8390580"
+TRANSITION_ORIGINAL_BYTES = 1685
+TRANSITION_ORIGINAL_SHA256 = "f0710e29e70832f35da9a770c2d314f49c8fe11f4303b541d35870bac2015b5e"
+TRANSITION_GATES = (
+    (b"pub(crate) fn reputation_signal_from_delta(delta: i32) -> Option<ReputationSignal> {",
+     b"#[cfg(any(not(worker_decisions_hia), test))]\npub(crate) fn reputation_signal_from_delta(delta: i32) -> Option<ReputationSignal> {"),
+    (b"const RC_NONCE_REJECTED: i32 = 10;",
+     b"#[cfg(any(not(worker_decisions_hia), test))]\nconst RC_NONCE_REJECTED: i32 = 10;"),
+    (b"const RC_SLO_VIOLATION: i32 = 11;",
+     b"#[cfg(any(not(worker_decisions_hia), test))]\nconst RC_SLO_VIOLATION: i32 = 11;"),
+    (b"fn is_deterministic_rejection(rc: i32) -> bool {",
+     b"#[cfg(any(not(worker_decisions_hia), test))]\nfn is_deterministic_rejection(rc: i32) -> bool {"),
+    (b"#[cfg(any(worker_decisions_hia, test))]\nfn backoff_delay_ms(",
+     b"#[cfg(test)]\nfn backoff_delay_ms("),
+)
 
 
 def require(value, message):
@@ -28,7 +47,51 @@ def require(value, message):
         raise ValueError(message)
 
 
+def recover_transition_worker_main(raw):
+    """Undo only the exact complete transaction-transition consumer increment.
+
+    The predecessor loop is recovered from the independently frozen original
+    declaration using the same two identifier substitutions as its historical
+    native-delay consumer. Both regions and the complete numeric predecessor
+    remain fixed; no historical declaration or whole-file pin is replaced.
+    """
+    if TRANSITION_PREFIX not in raw:
+        require(TRANSITION_CALL not in raw,
+                "Worker retry selection region differs: transaction_transition")
+        return raw
+    require(raw.count(TRANSITION_PREFIX) == 1,
+            "Worker retry selection region differs: transaction_transition")
+    start = raw.index(TRANSITION_PREFIX)
+    end = raw.index(b"\n}", start) + 2
+    selected = raw[start:end]
+    if (len(selected) == TRANSITION_ORIGINAL_BYTES
+            and sha256(selected).hexdigest() == TRANSITION_ORIGINAL_SHA256):
+        return raw
+    require(len(selected) == TRANSITION_REGION_BYTES
+            and sha256(selected).hexdigest() == TRANSITION_REGION_SHA256,
+            "Worker retry selection region differs: transaction_transition")
+    try:
+        original = active_functions(raw)["run_adapter_with_retry_inner"]
+    except AssertionError as error:
+        raise ValueError("Retained Worker retry declarations differ") from error
+    original = b"#[cfg(worker_decisions_hia)]\n" + original.replace(
+        b"run_adapter_with_retry_inner_original<", b"run_adapter_with_retry_inner<", 1
+    ).replace(b"backoff_delay_ms_original(", b"backoff_delay_ms(", 1)
+    require(len(original) == TRANSITION_ORIGINAL_BYTES
+            and sha256(original).hexdigest() == TRANSITION_ORIGINAL_SHA256,
+            "Recovered Worker retry declaration differs")
+    raw = raw[:start] + original + raw[end:]
+    for previous, current in TRANSITION_GATES:
+        require(raw.count(current) == 1,
+                "Recovered complete prior Worker main differs: transition declaration gate")
+        raw = raw.replace(current, previous, 1)
+    require(sha256(raw).hexdigest() == TRANSITION_PRIOR_MAIN_SHA256,
+            "Recovered complete prior Worker main differs: transaction transition")
+    return raw
+
+
 def recover_original_worker_main(raw):
+    raw = recover_transition_worker_main(raw)
     if b"fn resolve_u32_original(" in raw or b"fn resolve_u64_original(" in raw:
         from hia.tests.worker_numeric_config_main_original import recover_clock_worker_main
         raw = recover_clock_worker_main(raw)
@@ -91,6 +154,12 @@ def original_main_binding(root=ROOT):
             "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
             "declaration_guard_sha256": sha256(guard.read_bytes()).hexdigest(),
             "declarations": dict(FROZEN_FUNCTIONS)}
+    if TRANSITION_CALL in path.read_bytes():
+        binding["transaction_transition_inverse"] = {
+            "prior_complete_main_sha256": TRANSITION_PRIOR_MAIN_SHA256,
+            "selected_region_sha256": TRANSITION_REGION_SHA256,
+            "prior_region_sha256": TRANSITION_ORIGINAL_SHA256,
+        }
     if b"fn truncate_for_error_original(" in path.read_bytes():
         from hia.tests import worker_error_truncate_main_original as truncate
         source_guard = Path(truncate.__file__).with_name("worker_active_error_truncate_original.py")

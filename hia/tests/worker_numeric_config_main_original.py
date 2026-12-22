@@ -27,6 +27,8 @@ def require(value, message):
 
 
 def recover_clock_worker_main(raw):
+    from hia.tests.worker_retry_main_original import recover_transition_worker_main
+    raw = recover_transition_worker_main(raw)
     functions = canonical_declarations(raw)
     if sha256(raw).hexdigest() == CLOCK_MAIN_SHA256:
         return raw

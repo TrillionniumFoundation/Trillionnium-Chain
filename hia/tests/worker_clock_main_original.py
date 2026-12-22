@@ -33,6 +33,8 @@ def declaration(raw, name):
 
 
 def recover_previous_worker_main(raw):
+    from hia.tests.worker_retry_main_original import recover_transition_worker_main
+    raw = recover_transition_worker_main(raw)
     if sha256(raw).hexdigest() == PREVIOUS_MAIN_SHA256:
         require(sha256(declaration(raw, "now_ms")).hexdigest() == NOW_MS_SHA256,
                 "Previous Worker clock declaration differs")

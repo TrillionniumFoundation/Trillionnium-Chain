@@ -1,0 +1,256 @@
+{
+  "actual_audit_cli": {
+    "all_actual_export_artifacts_equal": true,
+    "invocations_per_mode": 6,
+    "scenarios": {
+      "all-excluded": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "export.md": {
+            "bytes": 446,
+            "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4"
+          },
+          "export.md.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "ingress.jsonl": {
+            "bytes": 3917,
+            "sha256": "2aac9b5d98aa448e8195a6a2a8cba478e36ab95e429b3ffa48e71046c744588e"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 9,
+        "selected_records": 0
+      },
+      "empty": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "export.md": {
+            "bytes": 446,
+            "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4"
+          },
+          "export.md.index.json": {
+            "bytes": 236,
+            "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e"
+          },
+          "ingress.jsonl": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 0,
+        "selected_records": 0
+      },
+      "mixed": {
+        "files": {
+          "export.jsonl": {
+            "bytes": 90878,
+            "sha256": "429e50f0729291e03828b1cd4ac439298b33570da443b16c2a339f77f2e94abb"
+          },
+          "export.jsonl.index.json": {
+            "bytes": 9629,
+            "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f"
+          },
+          "export.md": {
+            "bytes": 28398,
+            "sha256": "1c4b9f82a5929d0302868be2bb764ba40bb9a2881e9b682ea3ebf6769efc78c2"
+          },
+          "export.md.index.json": {
+            "bytes": 9629,
+            "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f"
+          },
+          "ingress.jsonl": {
+            "bytes": 87029,
+            "sha256": "597c7dbde7e0c8e66103b9b1bb2c0843d669ba38c1164a9211b928148f271bbf"
+          }
+        },
+        "full_input_and_output_bytes_equal": true,
+        "input_records": 193,
+        "selected_records": 184
+      }
+    },
+    "schema": "trnm.worker-decisions-audit-cli.v1"
+  },
+  "actual_audit_cli_invocations": 12,
+  "audit_conversion_comparison_records": 1128,
+  "base_commit": "5c2631ba6723e8b65d683e365fe61103370c8771",
+  "build_profile_cases": 10,
+  "build_profiles": {
+    "bytes": 279053,
+    "path": "profiles.json",
+    "sha256": "6e3f02b67247b8a2749f64b91eb056dd7e3a587237fe33a0893913d5a5f48340"
+  },
+  "complete_original_worker_audit": {
+    "active_file_bytes": 26941,
+    "active_file_sha256": "cf060e64a060c087d9822bba5e9ac58e265e07477bdef3bfc33a990a8a059429",
+    "original_converter_bytes": 2434,
+    "original_converter_sha256": "7800edf19858caac141c6f531296da1b8867ea65441c852808222509e3a114c8",
+    "reader_sha256": "aa0eabdb851992f5709d934da6c1050d4ab8fedb781dc6629cf64830c46bf5a8",
+    "retained_file_bytes": 21031,
+    "retained_file_sha256": "9cd6d9b7d1c6484e218398ab5b2450b5e95f8433a3532536a907eacb4075bcc9",
+    "selected_region_bytes": 8290,
+    "selected_region_sha256": "ba0416c11e2cfba46ad181a2be39cccfa6d90e9ca48ccd02fd233d87227f7a94"
+  },
+  "complete_original_worker_main": {
+    "active_file_sha256": "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb",
+    "clock_inverse": {
+      "prior_complete_main_sha256": "285748d9e78721ce93c5111d8419dd37c6d7b894fe3c1aa64eb22f637de27ea9",
+      "reader_sha256": "c6b4484263e3ad4f29af59935532e94598fec48d2e51e33b42a7141d7103f9ae",
+      "region_sha256": "ad603d230fe747bac04b1f4ece943a7c8bbdc0e923cf237a35075b95cf457631",
+      "retained_clock_sha256": "51e3cd4aa82c750f98dee2f37147a0fc847fcd5adc76c26a2f4cbfd419883805",
+      "selected_header_sha256": "5ebb4592160239fc0cbab07c71a197719291732e04a74e0784e0cc7169f4564c",
+      "test_module_sha256": "2f4bd900ca9cb1e243da9a1eb7cb94202bdc3bff998d4bb9c7444555d098bacc"
+    },
+    "declaration_guard_sha256": "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89",
+    "declarations": {
+      "backoff_delay_ms": "ed611f7d990784c9e61613fb2d2de7561e6bd757935115b565893b0a8d797ae9",
+      "exp_backoff_delay_ms": "854825ac33b32aac4e39a9efd6db189c6c417f8c483b06efcae76348b46ed5e0",
+      "run_adapter_with_retry_inner": "a9f9be72f1a05a715a20845b18dcba9ac4d336d4f3a793868b9eec29e741ecbf",
+      "run_llm_adapter_with_retry_inner": "278a982430279ac180dca6c0d104a73b347053b4a710c92701711ef4b483162c"
+    },
+    "diagnostic_inverse": {
+      "declaration_guard_sha256": "11ddfc5e5b6b9f7d69f68fffb841389db19093583cb2675f790461d73b71c193",
+      "prior_complete_main_sha256": "8e9804a49445841eb21018956eccf5a05ef6888126aaca609feb5005d3a864f0",
+      "reader_sha256": "603a599a9e9ccfebec1b2758904ace4b1706354de780d734f7d0c497521869eb",
+      "region_sha256": "1927172951083a6ceff112a688d6aed986c5870e5f5b3752a372f64e7ccfa9cf"
+    },
+    "numeric_inverse": {
+      "active_file": {
+        "bytes": 78376,
+        "sha256": "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb"
+      },
+      "actual_transaction_policy_caller": {
+        "declaration_sha256": "d12b6af6e86ec25cd34c4aa72734ed09c3162fa7051f917dc1181bad8e3f6575",
+        "only_explicit_identifier_renames": true,
+        "test_source": {
+          "bytes": 4989,
+          "sha256": "4ddcab60d5bb0d7f0a884df9343ee3b98dfb487f8373974d1449b3c5a5624c16"
+        }
+      },
+      "declarations": {
+        "is_invisible_filler": "a0be86cb3b37b4bfbbf2eafc691482b5940fd01bece9eaff09c13d08882f3642",
+        "is_receipt_quote_wrapper": "ec83bbccf50ef7b6595ad1e9e3acaa19fa3cf1ab42df6302f6a9bde6d00919a0",
+        "normalize_config_numeric_value": "f7bff52314925f7bcbc6c4386cf57dc36c51a7fd46b3239ed24f63ee92991ae8",
+        "parse_u32_with_min": "65b5acf0f26113b44051b39bd45c4738ca07c24a04f33f8bc91df3e01b73cf5c",
+        "parse_u64_with_min": "b1b919ca3374a890b234adc2350cf4cbfe94113572cbead053f8ef7cadcf3f93",
+        "resolve_u32": "9b708f4ff9ac5d6055ee9fb4cc4ec4c0baecf38c2a5db4a25d2d1c4181d6de2a",
+        "resolve_u64": "5a7e7798904f15ad15195d8475f301691aa2a1a7c8c4ab115bc05387a1300cbb",
+        "trim_config_numeric_value": "6f9769664e38d421cc67ac85bcbdc7e1b35564acd626ca0ee2f7289a8dd33cb8"
+      },
+      "guard": {
+        "bytes": 12981,
+        "sha256": "e7aa9f635fa4d339baa44f097508dfc7c0349d81e4eff5cb7b01bf60e17850eb"
+      },
+      "numeric_inverse": {
+        "original_region_sha256": "c513a3d4aefb99aaf89c1e8fce75f9792cf1c5d9fb57bd03d4434c51cc0500b3",
+        "prior_complete_main_sha256": "921e3c287ee0a18a49e3c4e3e9864b122f8931dd5a63557294d637a24a83819f",
+        "reader_sha256": "60946feebd463d6889e4ac3a604d66c13f8c063a31cb105a3f28c0642186970e",
+        "region_sha256": "47540443d14c894cfa828e7593987fbc25b95ae08b282264d09146dd2572469a",
+        "test_module_sha256": "d8a885b6a04ffeebb1f00892d46e8d002295ab62a00a10f553d1a255ee12567b"
+      },
+      "scope": "eight exact actual Worker declarations; no complete Worker execution claimed"
+    },
+    "reader_sha256": "ee5527093ac2bdb727fa3402f7fb47de69d1668407cf36fa95f815b12df68175",
+    "retained_file_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+    "transaction_transition_inverse": {
+      "prior_complete_main_sha256": "2b0de21bfac0fe11ca3b20dd63f7d7ab10422d67bbd8483a6c8bc5908db8f8b7",
+      "prior_region_sha256": "f0710e29e70832f35da9a770c2d314f49c8fe11f4303b541d35870bac2015b5e",
+      "selected_region_sha256": "e0d3697c5072b6914982ebda3202766038a64f9699c30b14954373f9f8390580"
+    }
+  },
+  "current_source_pin_rebinding": {
+    "only_qualified_source_difference_from_r2": [
+      "config/pon/pq-cross-branch-corpus-v1.json"
+    ],
+    "other_corpus_fields_unchanged": true,
+    "paths": [
+      "config/hia-migration-additions-v2.json",
+      "trillionnium/crates/trnm-worker-agent/src/audit.rs"
+    ]
+  },
+  "date": "2026-12-22",
+  "earlier_observations": [
+    "New selected source-region pins initially preceded rustfmt; exact formatting inverses and new-region pins were corrected while all original pins remained unchanged.",
+    "An installation helper omitted pinned_toolchain initialization and failed before modifying native publication; corrected helper installed verified bytes.",
+    "Sparse checkout omitted historical migration fixtures; exact tracked blobs were restored before migration PASS.",
+    "qualification-r1 retained all passing suites, Clippy and CLI outputs but failed workspace rustfmt because a tracked top-level fuzz support source was absent. Exact original Rust test files were restored; qualification-r2 reran all gates and passed.",
+    "Staged publication correctly rejected two stale current-source Git object pins. Only those reviewed Worker/config pins were rebound; all historical and acceptance fields remained identical. qualification-r3 reran all gates against the final source corpus and passed; qualification-r1 FAIL and qualification-r2 PASS remain retained."
+  ],
+  "evidence": {
+    "bytes": 16021824,
+    "members": 2183,
+    "path": "evidence.tar.xz",
+    "sha256": "d29aed1a4269929d029a82c54e63e50df997eb6e76de97271aa9b52544c986b1"
+  },
+  "full_qualification": {
+    "bytes": 360630,
+    "path": "qualification.json",
+    "sha256": "ddd7b097c5eac91f09192e853234d119bb522b784b891783b38c2930c43f4e67"
+  },
+  "full_suite_executions": 6,
+  "integration_tests": {
+    "default": 10,
+    "selfhost": 10
+  },
+  "legacy_packages_retired": 0,
+  "native_decision_objects": 10,
+  "old_stack_can_be_removed": false,
+  "ordinary_consumers": [
+    "complete transaction attempt transition",
+    "seven-field audit reputation projection"
+  ],
+  "production_activation": false,
+  "qualified_target": "x86_64-unknown-linux-gnu",
+  "retained_llm_cases": 1380,
+  "retained_tests_removed": 0,
+  "retained_transaction_cases": 2049,
+  "schema": "trnm.worker-transition-audit-delivery.v1",
+  "separate_clock_symbols": 2,
+  "source_recovery_and_mutation_tests": 48,
+  "source_unchanged_during_qualification": true,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "072-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "140-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "total_passed_test_executions": 845,
+  "transaction_receipt_comparison_cases": 2112,
+  "unit_tests": {
+    "default": 407,
+    "selfhost": 418
+  },
+  "whole_chain_native": false,
+  "whole_worker_native": false,
+  "workspace_fmt": {
+    "command_directory": "141-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  }
+}

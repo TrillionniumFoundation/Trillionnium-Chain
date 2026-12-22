@@ -20,9 +20,10 @@ use std::{
 use crate::{
     load_ingress_records, normalized_agent_protocol, normalized_compliance_profile,
     normalized_optional_field, normalized_provenance_label, normalized_provider_request_id,
-    reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface,
     trim_boundary_audit_fillers, MessageIngressRecord,
 };
+#[cfg(any(not(worker_decisions_hia), test))]
+use crate::{reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub(crate) struct EnterpriseAuditExportRecord {
@@ -351,6 +352,18 @@ pub(crate) fn normalized_schema_version(value: Option<&str>) -> Option<String> {
 pub(crate) fn to_enterprise_audit_export(
     rec: &MessageIngressRecord,
 ) -> EnterpriseAuditExportRecord {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        to_enterprise_audit_export_original(rec)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        to_enterprise_audit_export_selected(rec)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn to_enterprise_audit_export_original(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
     let provenance = rec.llm_provenance.as_ref();
     let schema_version = normalized_schema_version(rec.provenance_schema_version.as_deref());
     let is_v2 = schema_version.as_deref() == Some("llm.v2");
@@ -399,6 +412,148 @@ pub(crate) fn to_enterprise_audit_export(
         reputation_score_bps: reputation_surface.map(|surface| surface.score_bps),
         reputation_rank_ordinal: reputation_surface.map(|surface| surface.rank_ordinal),
         reputation_gap_bps_from_best: reputation_gap_bps,
+    }
+}
+
+#[cfg(worker_decisions_hia)]
+fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
+    let provenance = rec.llm_provenance.as_ref();
+    let schema_version = normalized_schema_version(rec.provenance_schema_version.as_deref());
+    let is_v2 = schema_version.as_deref() == Some("llm.v2");
+
+    let provider = normalized_provenance_label(provenance.and_then(|p| p.provider.as_deref()), 64);
+    let model = normalized_provenance_label(provenance.and_then(|p| p.model.as_deref()), 128);
+    let adapter = normalized_provenance_label(provenance.and_then(|p| p.adapter.as_deref()), 64);
+    let agent_protocol = is_v2
+        .then(|| normalized_agent_protocol(provenance.and_then(|p| p.agent_protocol.as_deref())))
+        .flatten();
+    let compliance_profile = is_v2
+        .then(|| {
+            normalized_compliance_profile(provenance.and_then(|p| p.compliance_profile.as_deref()))
+        })
+        .flatten();
+
+    let provenance_fingerprint = build_provenance_fingerprint(
+        schema_version.as_deref(),
+        provider.as_deref(),
+        model.as_deref(),
+        adapter.as_deref(),
+        agent_protocol.as_deref(),
+        compliance_profile.as_deref(),
+    );
+
+    #[cfg(test)]
+    AUDIT_REPUTATION_NATIVE_CALLS.with(|calls| calls.set(calls.get() + 1));
+    let reputation =
+        trnm_worker_task_state_boundary::audit_reputation::project(rec.reputation_delta)
+            .expect("selected native Worker audit projection refused its typed request");
+
+    EnterpriseAuditExportRecord {
+        request_id: rec.request_id.clone(),
+        task_id: rec.task_id,
+        status: rec.status.clone(),
+        provider_request_id: normalized_provider_request_id(rec.provider_request_id.as_deref()),
+        provenance_schema_version: schema_version,
+        provenance_fingerprint,
+        provider,
+        model,
+        adapter,
+        agent_protocol,
+        compliance_profile,
+        reputation_label: reputation.as_ref().map(|value| value.label().to_string()),
+        reputation_delta: reputation.map(|value| value.delta),
+        reputation_tier: reputation.map(|value| value.tier),
+        reputation_weight_bps: reputation.map(|value| value.weight_bps),
+        reputation_score_bps: reputation.map(|value| value.score_bps),
+        reputation_rank_ordinal: reputation.map(|value| value.rank_ordinal),
+        reputation_gap_bps_from_best: reputation.map(|value| value.gap_bps_from_best),
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+thread_local! {
+    static AUDIT_REPUTATION_NATIVE_CALLS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_reputation_tests {
+    use super::{
+        to_enterprise_audit_export, to_enterprise_audit_export_original, MessageIngressRecord,
+        AUDIT_REPUTATION_NATIVE_CALLS,
+    };
+
+    fn record(delta: Option<i32>) -> MessageIngressRecord {
+        serde_json::from_value(serde_json::json!({
+            "request_id": "audit|鏈\r\n😀",
+            "task_id": u64::MAX,
+            "channel": "fixture",
+            "user_id": "local-test",
+            "session_id": "native-audit",
+            "text": "ordinary conversion fixture",
+            "idempotency_key": "native-audit-reputation",
+            "status": "reveal_submitted",
+            "created_at_unix_ms": 7,
+            "provider_request_id": "  provider-request-鏈  ",
+            "provenance_schema_version": "LLM.v2",
+            "llm_provenance": {
+                "provider": "  fixture-provider  ",
+                "model": "  model  ",
+                "adapter": "  local  ",
+                "agent_protocol": "a2a",
+                "compliance_profile": "cn-pii-restricted"
+            },
+            "reputation_delta": delta
+        }))
+        .unwrap()
+    }
+
+    fn compare(rec: &MessageIngressRecord) {
+        let original = to_enterprise_audit_export_original(rec);
+        let calls = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let selected = to_enterprise_audit_export(rec);
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 1
+        );
+        assert_eq!(selected, original);
+        assert_eq!(
+            serde_json::to_vec(&selected).unwrap(),
+            serde_json::to_vec(&original).unwrap()
+        );
+    }
+
+    #[test]
+    fn selected_audit_reputation_matches_original_optional_signed_domain() {
+        let mut values = vec![None, Some(i32::MIN), Some(i32::MAX)];
+        values.extend((-5..=5).map(Some));
+        for index in 0u32..1024 {
+            values.push(Some(index.wrapping_mul(0x9e37_79b9) as i32));
+        }
+        for value in values {
+            compare(&record(value));
+        }
+    }
+
+    #[test]
+    fn selected_audit_reputation_preserves_complete_provenance_and_export_bytes() {
+        for schema in [
+            None,
+            Some(""),
+            Some("llm.v1"),
+            Some("LLM V2"),
+            Some("unknown"),
+        ] {
+            for delta in [None, Some(3), Some(-1), Some(-2), Some(-3), Some(42)] {
+                let mut rec = record(delta);
+                rec.provenance_schema_version = schema.map(str::to_string);
+                compare(&rec);
+                rec.llm_provenance = None;
+                compare(&rec);
+                rec.provider_request_id = None;
+                rec.status = "failed_adapter".to_string();
+                compare(&rec);
+            }
+        }
     }
 }
 

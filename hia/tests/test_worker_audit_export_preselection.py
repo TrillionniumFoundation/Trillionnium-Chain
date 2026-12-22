@@ -17,6 +17,7 @@ from hia.tests.test_worker_audit_markdown_batch import ACTIVE_HEADER
 from hia.tests.test_worker_audit_select import (
     BACKENDS, FILL, INCLUDED, INSUFFICIENT, INVALID, ingress_rows, original_inputs,
 )
+from hia.tests.worker_audit_original import read_original_audit
 from hia.tools.toolchain import checked_source
 
 NATIVE = ROOT / "hia/src/worker_agent/audit_export_preselection.hepta"
@@ -138,7 +139,7 @@ def observe_original(binary, build, directory):
                 and sha256(binary.read_bytes()).hexdigest()==build["executable_sha256"])
     if not bound():
         raise AssertionError("Exact Worker binary/source identity differs")
-    audit=ORIGINAL_AUDIT.read_bytes()
+    audit=read_original_audit(ORIGINAL_AUDIT)
     converter=audit.split(b"fn to_enterprise_audit_export(",1)[1].split(b"\n}",1)[0]
     if converter.count(b"rec.status")!=1 or b"status: rec.status.clone()," not in converter:
         raise AssertionError("Original converter has a new dependency on status")

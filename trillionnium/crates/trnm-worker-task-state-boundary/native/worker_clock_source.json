@@ -68,8 +68,8 @@
     }
   ],
   "owner_build": {
-    "bytes": 23657,
-    "sha256": "53de1ceb6188bb80ded2da68cdb903755717a2555989ea62d130e3667f041548"
+    "bytes": 23469,
+    "sha256": "fa21612dfdfb0cee83f9c54cfe3555225bdd146a77f2d7901354ced7659e3fa0"
   },
   "schema": "trnm.worker-clock-static.v1",
   "self_hosted": true,
@@ -227,28 +227,28 @@
       "sha256": "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89"
     },
     "hia/tests/worker_clock_main_original.py": {
-      "bytes": 3634,
-      "sha256": "8e7afd89fa14497112b6254a509c7d91509252dafb35d21e208ebe6324f5a601"
+      "bytes": 3764,
+      "sha256": "c6b4484263e3ad4f29af59935532e94598fec48d2e51e33b42a7141d7103f9ae"
     },
     "hia/tests/worker_error_truncate_main_original.py": {
-      "bytes": 2712,
-      "sha256": "d2af6ff0a4a3096a85f0710015527eef6885c8487488fec7878c17210cf3b271"
+      "bytes": 2842,
+      "sha256": "603a599a9e9ccfebec1b2758904ace4b1706354de780d734f7d0c497521869eb"
     },
     "hia/tests/worker_journal_original_v2.py": {
       "bytes": 5548,
       "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
     },
     "hia/tests/worker_numeric_config_main_original.py": {
-      "bytes": 2664,
-      "sha256": "72292ef65f9cf12eced912bb9b3efa5b42270f877908da6cdce01e22866bbb97"
+      "bytes": 2794,
+      "sha256": "60946feebd463d6889e4ac3a604d66c13f8c063a31cb105a3f28c0642186970e"
     },
     "hia/tests/worker_numeric_config_original.py": {
       "bytes": 12981,
       "sha256": "e7aa9f635fa4d339baa44f097508dfc7c0349d81e4eff5cb7b01bf60e17850eb"
     },
     "hia/tests/worker_retry_main_original.py": {
-      "bytes": 5832,
-      "sha256": "ecf8cdd916b21bf63fb0f8146a55784e49d3c8d29cb0a814220bcc65ca5dc270"
+      "bytes": 9788,
+      "sha256": "ee5527093ac2bdb727fa3402f7fb47de69d1668407cf36fa95f815b12df68175"
     },
     "hia/toolchain.lock.json": {
       "bytes": 221,
@@ -411,8 +411,8 @@
       "sha256": "71989e89a77182eaee93fb0451c8d5d95811fae9289a5a47f453b6808f92baaf"
     },
     "trillionnium/crates/trnm-worker-agent/src/main.rs": {
-      "bytes": 77658,
-      "sha256": "2b0de21bfac0fe11ca3b20dd63f7d7ab10422d67bbd8483a6c8bc5908db8f8b7"
+      "bytes": 78376,
+      "sha256": "1cf2391fcb6c2d12d34b735d4724ce8eab61e71a6541f08158466e5e079e52bb"
     },
     "trillionnium/crates/trnm-worker-agent/src/tests_clock.rs": {
       "bytes": 1289,
@@ -447,8 +447,8 @@
       "sha256": "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"
     },
     "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
-      "bytes": 4911,
-      "sha256": "f2e81f29772d693bfbeb082d0cffe5cb92c71b2366d966dfcecd3413fe6f924f"
+      "bytes": 4967,
+      "sha256": "9e3a69d29f2b772ac787c8e068323a153b5e36113c2d5dba59aa182367f69c24"
     }
   },
   "target": "x86_64-unknown-linux-gnu",

@@ -69,6 +69,16 @@ fn observe_llm(original: bool, limit: u32, base: u64, events: &[i32]) -> Observa
 }
 
 fn observe_transaction(original: bool, limit: u32, base: u64, events: &[i32]) -> Observation {
+    observe_transaction_with_receipt_modes(original, limit, base, events, None)
+}
+
+fn observe_transaction_with_receipt_modes(
+    original: bool,
+    limit: u32,
+    base: u64,
+    events: &[i32],
+    receipt_modes: Option<&[u8]>,
+) -> Observation {
     let trace = RefCell::new(Vec::new());
     let calls = Cell::new(0usize);
     let operation = || {
@@ -87,11 +97,23 @@ fn observe_transaction(original: bool, limit: u32, base: u64, events: &[i32]) ->
             _ => panic!("transaction operation crossed its terminal boundary"),
         };
         let receipt = format!("{{\"tx_hash\":\"0x{:064x}\"}}", index + 1);
-        let (stdout, stderr) = match index % 4 {
-            0 => (receipt.into_bytes(), Vec::new()),
-            1 => (vec![0xff, 0, b'x'], receipt.into_bytes()),
-            2 => (Vec::new(), Vec::new()),
-            _ => (receipt.into_bytes(), b"{\"tx_hash\":\"0xffff\"}".to_vec()),
+        let (stdout, stderr) = match receipt_modes {
+            Some(modes) => {
+                let secondary = format!("{{\"tx_hash\":\"0x{:064x}\"}}", index + 101);
+                match modes[index] {
+                    0 => (Vec::new(), Vec::new()),
+                    1 => (receipt.into_bytes(), Vec::new()),
+                    2 => (Vec::new(), secondary.into_bytes()),
+                    3 => (receipt.into_bytes(), secondary.into_bytes()),
+                    _ => panic!("unknown receipt fixture"),
+                }
+            }
+            None => match index % 4 {
+                0 => (receipt.into_bytes(), Vec::new()),
+                1 => (vec![0xff, 0, b'x'], receipt.into_bytes()),
+                2 => (Vec::new(), Vec::new()),
+                _ => (receipt.into_bytes(), b"{\"tx_hash\":\"0xffff\"}".to_vec()),
+            },
         };
         Ok(Output {
             status,
@@ -200,6 +222,36 @@ fn selected_backoff_matches_original_full_width_policy() {
             attempt.saturating_add(1),
             u32::MAX,
         ] {
+            use trnm_worker_task_state_boundary::adapter_retry::{
+                transaction_transition, ReceiptSource, TransactionAction,
+            };
+            let transition = transaction_transition(false, true, true, 1, attempt, limit, base);
+            if attempt > limit {
+                assert!(
+                    transition.is_err(),
+                    "attempt outside the original loop domain"
+                );
+            } else {
+                let transition = transition.expect("typed transaction request");
+                assert_eq!(transition.receipt_source, ReceiptSource::Current);
+                assert_eq!(
+                    transition.action,
+                    if attempt < limit {
+                        TransactionAction::Continue
+                    } else {
+                        TransactionAction::Exhausted
+                    }
+                );
+                assert_eq!(
+                    transition.sleep_ms,
+                    if attempt < limit { expected } else { 0 }
+                );
+                let succeeded = transaction_transition(true, false, true, 9, attempt, limit, base)
+                    .expect("success precedes the supplied exit code");
+                assert_eq!(succeeded.action, TransactionAction::Success);
+                assert_eq!(succeeded.receipt_source, ReceiptSource::Prior);
+                assert_eq!(succeeded.sleep_ms, 0);
+            }
             for retriable in [false, true] {
                 let decision = trnm_worker_task_state_boundary::adapter_retry::policy(
                     base, attempt, limit, retriable,
@@ -289,4 +341,60 @@ fn selected_transaction_retry_matches_original_result_and_sleep_order() {
         }
     }
     assert_eq!(count, 2049);
+}
+
+#[test]
+fn selected_transaction_transition_matches_original_receipt_priority() {
+    let mut count = 0;
+    for pattern in 0..64 {
+        let modes = [pattern & 3, (pattern >> 2) & 3, (pattern >> 4) & 3];
+        for base in [0, 1, u64::MAX] {
+            for terminal in [0, 1, 9, 10, 11, 64, -15] {
+                let events = [1, 1, terminal];
+                let original =
+                    observe_transaction_with_receipt_modes(true, 2, base, &events, Some(&modes));
+                let selected =
+                    observe_transaction_with_receipt_modes(false, 2, base, &events, Some(&modes));
+                assert_eq!(
+                    selected, original,
+                    "modes={modes:?}, rc={terminal}, base={base}"
+                );
+                assert_eq!(
+                    selected
+                        .1
+                        .iter()
+                        .filter(|row| row[0] == "operation")
+                        .count(),
+                    3
+                );
+                assert!(selected
+                    .1
+                    .iter()
+                    .all(|row| row[0] != "sleep" || row[1] != 0));
+                count += 1;
+            }
+            for terminal in [0, 9, 10, 11] {
+                let events = [1, 1, terminal];
+                assert_eq!(
+                    observe_transaction_with_receipt_modes(
+                        false,
+                        u32::MAX,
+                        base,
+                        &events,
+                        Some(&modes),
+                    ),
+                    observe_transaction_with_receipt_modes(
+                        true,
+                        u32::MAX,
+                        base,
+                        &events,
+                        Some(&modes),
+                    ),
+                    "full-width limit, modes={modes:?}, rc={terminal}, base={base}"
+                );
+                count += 1;
+            }
+        }
+    }
+    assert_eq!(count, 2112);
 }

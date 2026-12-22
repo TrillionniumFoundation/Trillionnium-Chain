@@ -11,7 +11,8 @@ import unittest
 
 from hia.tests.worker_retry_main_original import (
     MAIN, ORIGINAL_SHA256, REGIONS, TEST_MODULE, recover_original_worker_main,
-    read_original_main,
+    read_original_main, recover_transition_worker_main, TRANSITION_PREFIX,
+    TRANSITION_PRIOR_MAIN_SHA256, TRANSITION_REGION_SHA256, TRANSITION_GATES,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -35,10 +36,49 @@ class WorkerRetryMainOriginalTests(unittest.TestCase):
     def test_each_selected_region_is_exactly_bound(self):
         for name, (prefix, _, _) in REGIONS.items():
             with self.subTest(name=name):
+                if name == "backoff_delay_ms":
+                    prefix = b"#[cfg(test)]\nfn backoff_delay_ms("
                 at = self.active.index(prefix) + len(prefix)
                 altered = self.active[:at] + b"\t" + self.active[at:]
                 with self.assertRaisesRegex(ValueError, "selection region differs|complete prior Worker main differs"):
                     recover_original_worker_main(altered)
+
+    def test_transition_inverse_preserves_every_prior_complete_main_pin(self):
+        previous = recover_transition_worker_main(self.active)
+        self.assertEqual(sha256(previous).hexdigest(), TRANSITION_PRIOR_MAIN_SHA256)
+        self.assertEqual(recover_transition_worker_main(previous), previous)
+        self.assertEqual(recover_original_worker_main(previous), self.original)
+        start = self.active.index(TRANSITION_PREFIX)
+        end = self.active.index(b"\n}", start) + 2
+        self.assertEqual(sha256(self.active[start:end]).hexdigest(), TRANSITION_REGION_SHA256)
+
+    def test_complete_selected_transaction_semantics_cannot_change(self):
+        start = self.active.index(TRANSITION_PREFIX)
+        end = self.active.index(b"\n}", start) + 2
+        region = self.active[start:end]
+        for old, new in (
+            (b"unwrap_or(1)", b"unwrap_or(0)"),
+            (b"parse_tx_hash(&stderr)", b"parse_tx_hash(&stdout)"),
+            (b"ReceiptSource::Current => tx_hash", b"ReceiptSource::Current => last_tx_hash"),
+            (b"TransactionAction::Success =>", b"TransactionAction::Continue =>"),
+            (b"transition.sleep_ms > 0", b"transition.sleep_ms >= 0"),
+            (b".map_err(|_| anyhow!", b".map_err(|error| anyhow!"),
+        ):
+            with self.subTest(change=old):
+                self.assertEqual(region.count(old), 1)
+                changed = self.active[:start] + region.replace(old, new, 1) + self.active[end:]
+                with self.assertRaisesRegex(ValueError, "selection region differs"):
+                    recover_original_worker_main(changed)
+
+    def test_transition_declaration_gates_and_neighboring_main_are_bound(self):
+        for _, selected in TRANSITION_GATES:
+            with self.subTest(gate=selected):
+                self.assertEqual(self.active.count(selected), 1)
+                changed = self.active.replace(selected, b"// changed gate\n" + selected, 1)
+                with self.assertRaisesRegex(ValueError, "complete prior Worker main differs"):
+                    recover_transition_worker_main(changed)
+        with self.assertRaisesRegex(ValueError, "selection region differs"):
+            recover_transition_worker_main(self.active + TRANSITION_PREFIX)
 
     def test_retained_original_cannot_reach_the_selected_wrapper(self):
         before = b"    backoff_delay_ms_original(base_ms, attempt)\n}"

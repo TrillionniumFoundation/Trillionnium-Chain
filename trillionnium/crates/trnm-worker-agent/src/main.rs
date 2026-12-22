@@ -84,7 +84,9 @@ pub(crate) const WORKER_PROGRESS_LOG_ENV: &str = "TRNM_WORKER_PROGRESS_LOG";
 
 const RC_OK: i32 = 0;
 const RC_DUPLICATE: i32 = 9;
+#[cfg(any(not(worker_decisions_hia), test))]
 const RC_NONCE_REJECTED: i32 = 10;
+#[cfg(any(not(worker_decisions_hia), test))]
 const RC_SLO_VIOLATION: i32 = 11;
 pub(crate) const RC_SKIPPED: i32 = -1;
 
@@ -783,6 +785,7 @@ fn parse_tx_hash(text: &str) -> Option<String> {
     })
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn is_deterministic_rejection(rc: i32) -> bool {
     matches!(rc, RC_DUPLICATE | RC_NONCE_REJECTED | RC_SLO_VIOLATION)
 }
@@ -866,7 +869,7 @@ pub(crate) fn persisted_ack_hashes_for_task(
     Ok(hashes)
 }
 
-#[cfg(any(worker_decisions_hia, test))]
+#[cfg(test)]
 fn backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
     #[cfg(worker_decisions_hia)]
     {
@@ -949,7 +952,8 @@ where
     F: FnMut() -> Result<Output>,
     S: FnMut(Duration),
 {
-    let mut last_rc = 1;
+    use trnm_worker_task_state_boundary::adapter_retry::{ReceiptSource, TransactionAction};
+
     let mut last_tx_hash: Option<String> = None;
 
     for attempt in 0..=max_retries {
@@ -958,46 +962,49 @@ where
         let stdout = String::from_utf8_lossy(&out.stdout);
         let stderr = String::from_utf8_lossy(&out.stderr);
         let tx_hash = parse_tx_hash(&stdout).or_else(|| parse_tx_hash(&stderr));
-
-        if out.status.success() {
-            return Ok(AdapterExecResult {
-                ok: true,
-                rc: RC_OK,
-                tx_hash: tx_hash.or(last_tx_hash),
-                terminal: true,
-            });
-        }
-
-        last_rc = rc;
-        if tx_hash.is_some() {
-            last_tx_hash = tx_hash;
-        }
-
-        // deterministic terminal rejections (duplicate/nonce_rejected/slo_violation)
-        // should not retry.
-        if is_deterministic_rejection(rc) {
-            return Ok(AdapterExecResult {
-                ok: false,
-                rc,
-                tx_hash: last_tx_hash,
-                terminal: true,
-            });
-        }
-
-        if attempt < max_retries {
-            let delay_ms = backoff_delay_ms(backoff_ms, attempt);
-            if delay_ms > 0 {
-                sleeper(Duration::from_millis(delay_ms));
+        let transition = trnm_worker_task_state_boundary::adapter_retry::transaction_transition(
+            out.status.success(),
+            tx_hash.is_some(),
+            last_tx_hash.is_some(),
+            rc,
+            attempt,
+            max_retries,
+            backoff_ms,
+        )
+        .map_err(|_| anyhow!("HIA worker transaction transition contract failed"))?;
+        last_tx_hash = match transition.receipt_source {
+            ReceiptSource::None => None,
+            ReceiptSource::Prior => last_tx_hash,
+            ReceiptSource::Current => tx_hash,
+        };
+        match transition.action {
+            TransactionAction::Success => {
+                return Ok(AdapterExecResult {
+                    ok: true,
+                    rc: RC_OK,
+                    tx_hash: last_tx_hash,
+                    terminal: true,
+                });
+            }
+            TransactionAction::TerminalRejection | TransactionAction::Exhausted => {
+                return Ok(AdapterExecResult {
+                    ok: false,
+                    rc,
+                    tx_hash: last_tx_hash,
+                    terminal: transition.action == TransactionAction::TerminalRejection,
+                });
+            }
+            TransactionAction::Continue => {
+                if transition.sleep_ms > 0 {
+                    sleeper(Duration::from_millis(transition.sleep_ms));
+                }
             }
         }
     }
 
-    Ok(AdapterExecResult {
-        ok: false,
-        rc: last_rc,
-        tx_hash: last_tx_hash,
-        terminal: false,
-    })
+    Err(anyhow!(
+        "HIA worker transaction transition did not terminate"
+    ))
 }
 
 #[cfg(any(not(worker_decisions_hia), test))]
@@ -2222,6 +2229,7 @@ pub(crate) fn reputation_impact_from_score_impact(
     reputation_signal_from_score_impact(label, delta).map(reputation_impact)
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn reputation_signal_from_delta(delta: i32) -> Option<ReputationSignal> {
     CANONICAL_REPUTATION_IMPACTS
         .iter()

@@ -1,9 +1,11 @@
 # Ordinary Worker HIA decisions
 
-This component connects three complete HIA value decisions to the ordinary
+This component connects ten HIA value entries to the ordinary
 `trnm-worker-agent` executable through an explicitly selected Selfhost archive.
 The actual `StandardProofAdapter::verify`, `assigned_skip_reason`, transaction
-backoff, and LLM retry callers select the native functions. TEE and ZK receipt
+transition, audit export, and LLM retry callers select the native functions.
+The separate clock archive supplies the existing native clock owner.
+TEE and ZK receipt
 adapters retain their existing receipt handling and reach the selected standard
 output classifier.
 
@@ -12,6 +14,13 @@ output classifier.
 | Model output | `trnm_worker_model_output_hia_v1` | Original Unicode trim, empty-output precedence, control/filler exclusions, scalar limit, acceptance and reason strings |
 | Assigned eligibility | `trnm_worker_assigned_eligibility_hia_v1` | Canonical RequestStatus parsing, status-first priority, absent versus empty assignment, exact worker bytes |
 | Adapter retry | `trnm_worker_adapter_retry_policy_hia_v1` | Full-width saturating backoff, retriable/attempt priority, zero-delay no-sleep, unchanged terminal results and exact sleep ordering |
+| Workflow templates | `trnm_worker_workflow_templates_hia_v1` | Complete commit/reveal text and checked output measurement |
+| Diagnostic text | `trnm_worker_adapter_error_truncate_hia_v2` | Original Unicode scalar truncation over the complete input domain |
+| Ack verdict | `trnm_worker_ack_flush_verdict_hia_v1` | Original flush outcome priority and result fields |
+| Terminal control | `trnm_worker_adapter_terminal_strip_hia_v1` | Original terminal cleanup and Unicode behavior |
+| Numeric configuration | `trnm_worker_adapter_retry_config_hia_v2` | CLI/environment/default precedence and full-width integer parsing |
+| Transaction transition | `trnm_worker_adapter_attempt_transition_hia_v1` | Success before deterministic rejection, retry exhaustion, current/prior receipt priority, exact sleep |
+| Audit reputation | `trnm_worker_audit_reputation_hia_v1` | All seven fields for the full optional signed delta domain; unknown deltas produce absent fields |
 
 The output classifier borrows the existing UTF-8 string without copying it.
 The eligibility boundary constructs one checked frame containing the three
@@ -40,7 +49,7 @@ reject unknown profiles, missing feature selection, a different target, missing
 verified dependency metadata, changed bound sources or changed archive bytes.
 A malformed native result is an explicit contract error in the selected caller.
 
-The archive contains three independently emitted objects from the repository's
+The archive contains ten independently emitted objects from the repository's
 pinned Selfhost compiler. Only their public `f0` symbols are renamed; the build
 compares the complete original and renamed `.text` sections byte for byte.
 The source manifest binds each actual composition dependency, the component
@@ -65,6 +74,8 @@ TRNM_HIA_RETRY_BACKEND=direct python3 -B -m unittest \
   hia.tests.test_worker_active_retry -v
 python3 -B -m hia.platform.worker_decisions.static_build \
   --output /tmp/trnm-worker-decisions-rebuild
+python3 -B -m hia.platform.worker_clock.static_build \
+  --output /tmp/trnm-worker-clock-rebuild
 ```
 
 The build directory must be new and outside the source checkout. Reproduction
@@ -75,9 +86,11 @@ emits `worker_decisions_source.json`, `worker_decisions_binding.rs`, and
 those files.
 
 The ordinary consumer qualification runs complete default and selected Worker
-tests, compares their exact test rosters, checks the three additional native
-paired tests and the three retry comparisons present in both profiles, and
-inspects both the executable and unit-test ELF. It verifies
+tests, compares their exact test rosters, checks all eleven additional native
+paired tests and the four retry comparisons present in both profiles, and
+inspects both the executable and unit-test ELF. It also runs six actual audit
+CLI exports per profile, comparing complete JSONL, Markdown and both index
+files for mixed, excluded and empty journals. It verifies
 the complete emitted HIA text, including internal helpers, rather than only a
 symbol name. Raw command output and exit codes remain in the qualification
 directory together with source snapshots and structured results.
@@ -87,14 +100,15 @@ python3 -B -m hia.platform.worker_decisions.qualify \
   --output /tmp/trnm-worker-decisions-consumer \
   --target-dir /tmp/trnm-worker-decisions-default-target \
   --selected-target /tmp/trnm-worker-decisions-selected-target \
-  --native /tmp/trnm-worker-decisions-rebuild
+  --native /tmp/trnm-worker-decisions-rebuild \
+  --clock-native /tmp/trnm-worker-clock-rebuild
 ```
 
 Set `TRNM_HIA_RUSTC` to the pinned toolchain's actual `bin/rustc`, rather than
 the rustup shim. `check_profiles.py` accepts the completed selected Cargo JSON
 stream and the selected target directory. It executes that actual compiled
-boundary build script in seven separate source copies, covering successful
-selection, feature-only behavior, and five configuration/source/archive
+boundary build script in ten separate source copies, covering successful
+selection, feature-only behavior, and eight configuration/source/archive
 refusals before native staging.
 
 ## Original behavior and tests
@@ -122,6 +136,25 @@ cases. They include terminal and execution failures, retry-budget exhaustion,
 zero-delay schedules, attempt 63/64 saturation, and full-width retry limits with
 early termination. Scalar checks cover both sides of every saturation threshold
 and compare the selected typed policy predicate at full-width attempt limits.
+
+The complete transaction consumer adds 2,112 comparisons of real loop results
+and operation/sleep traces. They cross receipt absence, stdout/stderr priority,
+receipt carry between attempts, all terminal outcomes, signal exits, zero delay
+and full-width saturation. The independent HIA transition uses a 23-byte request
+and returns action, receipt source and sleep in ten bytes. Receipt strings and
+process handles remain caller-owned.
+
+The audit consumer is reached through `main.rs`'s active `mod audit` and
+`audit.rs::handle_export_audit`. It applies the seven-field native projection inside
+the actual `to_enterprise_audit_export` conversion. Two selected tests compare 1,128 complete
+records and JSON byte sequences with the retained Rust conversion, including
+all four recognized deltas, unknown values, signed extremes, and provenance
+combinations. The native boundary checks its nine-byte input, result framing,
+output suffix and scratch. Actual CLI observations include 193 mixed input
+records, of which 184 must be exported in the same order, nine excluded records,
+and an empty journal. They verify all complete export and index bytes across
+both profiles. The complete default and selected suites and final ELF inspection
+remain the integration acceptance criteria.
 
 The output and eligibility kernels execute against Direct and Selfhost. Their tests cover malformed
 UTF-8, frame/configuration truncation, full-width limits, result-capacity
@@ -179,3 +212,12 @@ Run qualification with process-local `umask 077` so the existing private-file
 fixtures have owner-only creation permissions. The initial Mac SSH qualification
 inherited `umask 0002` and failed twelve existing permission checks in each mode.
 That failure remains in the evidence; product permission checks are unchanged.
+
+## Transaction and audit consumer qualification — 2026-12-22
+
+The current ten-entry integration passed 407 default and 418 selected unit
+tests, ten integration tests in each profile, both strict Clippy checks, the
+workspace format check, twelve actual audit CLI calls and all ten build-profile
+cases. The complete source guards passed 48 tests. The first sparse-checkout
+format failure and the subsequent full PASS are retained in
+[the qualification report](../../qualification/worker-transition-audit-consumer-20261222/README.md).
