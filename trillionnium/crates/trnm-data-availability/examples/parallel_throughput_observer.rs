@@ -31,6 +31,8 @@ mod scheduling;
 mod selection;
 #[path = "parallel_throughput_observer/sources.rs"]
 mod sources;
+#[path = "parallel_throughput_observer/waiting.rs"]
+mod waiting;
 
 type Worker<T> = thread::JoinHandle<Result<T, String>>;
 
@@ -321,6 +323,17 @@ fn batch_observation(report: &CellBep52StorageReadyBatchFetchReportV1) -> Value 
     })
 }
 
+struct ObserveOptions {
+    experiment_start: Instant,
+    normal_phase: bool,
+    publication_trace: bool,
+    ready_batch: bool,
+    service_quantum: Option<CellBep52StorageServiceQuantumV1>,
+    normal_batch_phase: bool,
+    service_schedule: Option<CellBep52StorageServiceScheduleV1>,
+    idle_wait_arm: Option<waiting::Arm>,
+}
+
 fn observe(
     fixture: &fixture::Fixture,
     sources: &[sources::SourcePeer],
@@ -328,7 +341,9 @@ fn observe(
     budget_on: bool,
     repeat: u32,
     deadline: Instant,
-    (
+    options: ObserveOptions,
+) -> Value {
+    let ObserveOptions {
         experiment_start,
         normal_phase,
         publication_trace,
@@ -336,16 +351,8 @@ fn observe(
         service_quantum,
         normal_batch_phase,
         service_schedule,
-    ): (
-        Instant,
-        bool,
-        bool,
-        bool,
-        Option<CellBep52StorageServiceQuantumV1>,
-        bool,
-        Option<CellBep52StorageServiceScheduleV1>,
-    ),
-) -> Value {
+        idle_wait_arm,
+    } = options;
     #[cfg(not(feature = "normal-phase-observer"))]
     let _ = publication_trace;
     let binding = &fixture.binding;
@@ -406,6 +413,10 @@ fn observe(
         } else {
             None
         };
+        #[cfg(unix)]
+        let mut wait_controller = idle_wait_arm
+            .filter(|_| mode.starts_with("parallel_"))
+            .and_then(waiting::Arm::controller);
         let start_cpu = cpu_ns(false);
         let start_thread = cpu_ns(true);
         let start = Instant::now();
@@ -440,7 +451,30 @@ fn observe(
                     CellBep52StorageRequestWindowV1::new(64)?,
                 )?;
                 let fetched = if let Some(schedule) = service_schedule {
-                    fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+                    #[cfg(unix)]
+                    let fetched = if let Some(wait) = wait_controller.as_mut() {
+                        fetch_cell_bep52_storage_parallel_ready_wait_v1(
+                            &destination,
+                            binding,
+                            &endpoints,
+                            *b"-CV2001-read-peer001",
+                            policy,
+                            wait,
+                            &mut session,
+                        )
+                    } else {
+                        fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
+                            &destination,
+                            binding,
+                            &endpoints,
+                            *b"-CV2001-read-peer001",
+                            policy,
+                            schedule,
+                            &mut session,
+                        )
+                    };
+                    #[cfg(not(unix))]
+                    let fetched = fetch_cell_bep52_storage_parallel_ready_scheduled_v1(
                         &destination,
                         binding,
                         &endpoints,
@@ -448,8 +482,8 @@ fn observe(
                         policy,
                         schedule,
                         &mut session,
-                    )
-                    .map(|report| {
+                    );
+                    fetched.map(|report| {
                         scheduling_observation = Some(scheduling::observation(&report.scheduling));
                         service_observation =
                             Some(scheduling::service(&report.ready_quantum.service));
@@ -540,6 +574,20 @@ fn observe(
         row["complete_transfer_process_cpu_ns"] = json!(cpu_ns(false)
             .zip(start_cpu)
             .map(|(end, start)| end.saturating_sub(start)));
+        if let Some(arm) = idle_wait_arm {
+            #[cfg(unix)]
+            let report = wait_controller.as_ref().map(|wait| wait.report().json());
+            #[cfg(not(unix))]
+            let report = None;
+            // The caller-owned report survives fetch errors. Serialize only
+            // after the original complete-transfer wall/CPU boundary.
+            row["idle_wait_comparison"] = waiting::observation(
+                arm,
+                mode.starts_with("parallel_"),
+                normal_batch_phase,
+                report,
+            );
+        }
         #[cfg(feature = "normal-phase-observer")]
         if let Some(diagnostics) = diagnostics {
             row["normal_phase"] = diagnostics.finish(
@@ -576,6 +624,10 @@ fn observe(
             .filter_map(|value| value.as_ref().err())
             .collect::<Vec<_>>());
         let (report, active, staging) = result?;
+        if idle_wait_arm.is_some() && row["idle_wait_comparison"]["complete_declared_scope"] != true
+        {
+            return Err("incomplete explicit idle-wait observation".into());
+        }
         if service_schedule.is_some()
             && mode.starts_with("parallel_")
             && row["service_schedule"]["complete"] != true
@@ -752,6 +804,10 @@ fn main() -> Result<(), Box<dyn Error>> {
                 ]);
             }
         }
+        if let Some(arm) = invocation.idle_wait_arm {
+            preregistration["idle_wait_comparison"] =
+                waiting::preregistration(arm, invocation.normal_batch_phase);
+        }
         #[cfg(feature = "normal-phase-observer")]
         if normal_phase {
             preregistration["normal_phase"] = phase::preregistration(publication_trace);
@@ -776,15 +832,16 @@ fn main() -> Result<(), Box<dyn Error>> {
                 budget_on,
                 repeat,
                 deadline,
-                (
-                    start,
+                ObserveOptions {
+                    experiment_start: start,
                     normal_phase,
                     publication_trace,
-                    invocation.ready_batch,
-                    invocation.service_quantum,
-                    invocation.normal_batch_phase,
-                    invocation.service_schedule,
-                ),
+                    ready_batch: invocation.ready_batch,
+                    service_quantum: invocation.service_quantum,
+                    normal_batch_phase: invocation.normal_batch_phase,
+                    service_schedule: invocation.service_schedule,
+                    idle_wait_arm: invocation.idle_wait_arm,
+                },
             );
             failed += usize::from(row["status"] != "PASS_LOCAL_OBSERVATION");
             #[cfg(feature = "normal-phase-observer")]

@@ -1,0 +1,204 @@
+{
+  "schema": "r9-idle-wait-observer-ordinary-preparation-v2",
+  "base": "e4f30e9dbdc6ad92d60bafd1371258fe95565d72",
+  "base_tree": "e82bc79fe7c78b2991d7655f57ea14ae97995ed0",
+  "branch": "feature/chain-storage-r9-observer-20261221-518996",
+  "scope": "explicit ordinary observer and fixed Q1 L/S/P experiment/analysis; core and dependencies unchanged",
+  "ordinary_gate_attempts": [
+    {
+      "job_id": "1a29c10d4a0-d253-7d41",
+      "state": "failed",
+      "exit_code": 1,
+      "retained_boundary": "15 Python and 14 default Rust tests passed, strict default Clippy type_complexity failed; later steps not executed"
+    },
+    {
+      "job_id": "1a29c13e24d-d253-7d73",
+      "state": "succeeded",
+      "exit_code": 0,
+      "commands_completed": 15,
+      "python_analysis_controls": 15,
+      "default_rust_example_tests": 14,
+      "phase_feature_rust_example_tests": 15,
+      "strict_clippy_configurations": 2,
+      "release_feature_builds": 1,
+      "selected_functional_invocations": 6,
+      "selected_functional_rows": 18
+    }
+  ],
+  "source_integrity_gate": {
+    "job_id": "1a29c17d56c-d253-7db7",
+    "state": "succeeded",
+    "exit_code": 0,
+    "tests": 43,
+    "argv": [
+      "/usr/bin/python3",
+      "scripts/ci/test_ci_source_integrity.py"
+    ],
+    "script_sha256": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e",
+    "scope": "ordinary source/packaging integrity controls"
+  },
+  "compiled_cargo_source_files": 1794,
+  "core_modified": false,
+  "cargo_or_dependencies_modified": false,
+  "full_historical_checkout_claimed": false,
+  "validated_feature_binary": {
+    "path": "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+    "bytes": 4864696,
+    "sha256": "da33ad60bcc99c407ee4a1778dec7dde14729a7c59cea57a98a624ee7a85c870",
+    "feature": "normal-phase-observer",
+    "ordinary_functional_use_only": true
+  },
+  "archive": {
+    "path": "preparation.tar.gz",
+    "bytes": 430219,
+    "sha256": "4962ca2349b0436384442a5640933e3f8083c8228858f3ef00a908f8cf1a9465",
+    "members": 116,
+    "index": "INDEX_V2.json",
+    "original_remote_members_unchanged": 70,
+    "prior_preparation_members_unchanged": 88
+  },
+  "original_remote_archive": {
+    "bytes": 398607,
+    "sha256": "8706d318bc876b4e1e01a5ea70a276b1c392d11ac699c9ca1f5a496187e629da"
+  },
+  "analysis_helpers": [
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/continuation_r8_independent.py",
+      "bytes": 31044,
+      "sha256": "b2fa3d1200bb719079130c7b88756589c77a5f05e0fec67903fa25511891def9",
+      "git_blob": "fbb0b1d4863366131995ddcadb67ce2dd9bfb78a"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/independent_r7_recompute.py",
+      "bytes": 11339,
+      "sha256": "916ae3635c210fa4fd60f04c1013fb4028489c3828609d9818b67154a807f77e",
+      "git_blob": "2c61d5ce2e65bf0eb16aa6e842bee4e5fbb20d3f"
+    }
+  ],
+  "performance_cohort_started": false,
+  "functional_samples_eligible_for_performance_analysis": false,
+  "candidate_commit_pinned_before_freeze": false,
+  "default_or_production_change": false,
+  "cloud_unknown_job_replayed": false,
+  "preparation_location_note": "new local freeze material uses a separate /tmp filesystem after workspace ENOSPC; original workspace evidence unchanged",
+  "original_eight_source_files_before_format_revision": [
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/continuation_r8_independent.py",
+      "bytes": 31044,
+      "sha256": "b2fa3d1200bb719079130c7b88756589c77a5f05e0fec67903fa25511891def9",
+      "git_blob": "fbb0b1d4863366131995ddcadb67ce2dd9bfb78a"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/independent_r7_recompute.py",
+      "bytes": 11340,
+      "sha256": "e629a498d541a85c2c1568c9a81e405ba56bb371187b783fea3fc8ba6cc09e05",
+      "git_blob": "49245e88126a43379d5a9bd20357b3cad18156f4"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/test_r9_idle_wait_analyze.py",
+      "bytes": 10120,
+      "sha256": "db6a1a533d1b9f243573fb3648830ec10b8108a53be5670d2961bd13f3754385",
+      "git_blob": "7733dc003c1dddf8123eb6895043dd486877d4c2"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analyze.py",
+      "bytes": 27259,
+      "sha256": "4b673eea1a3e006d295e0f98f12f4c0da34a034e1067fa1775480d3488594170",
+      "git_blob": "262700501ab3ff72d071c3ac29a374d714a23297"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_native_runner.py",
+      "bytes": 17326,
+      "sha256": "05222f290e42a7aba0fa2ace3f2ec50c5c33756841a3e1daf07b7534a9175fc5",
+      "git_blob": "1d382c9b6ae2e8b0352f9a1c46937cb863030140"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "bytes": 39878,
+      "sha256": "49d9762a5ea1bde9dd01b93cd1eb7cba6444e2f2cde2484b0a682ad3fcf115f0",
+      "git_blob": "394145660efb541951359a270694438c7ee3408b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+      "bytes": 29999,
+      "sha256": "fbd8b6b1cb39661ceb8471c930d140c9baee17836f146112f45fda9311185e1a",
+      "git_blob": "16a03663648e1336414fccc9eadf5fa05969e61a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/waiting.rs",
+      "bytes": 6727,
+      "sha256": "78dd5cd89d740932292f7b78c2507180e8aea1287751cc26800ad91b7b7eb5e6",
+      "git_blob": "519d81151da0c9a8906b1f9b12808e1c46a9f229"
+    }
+  ],
+  "current_source_files": [
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/continuation_r8_independent.py",
+      "bytes": 31044,
+      "sha256": "b2fa3d1200bb719079130c7b88756589c77a5f05e0fec67903fa25511891def9",
+      "git_blob": "fbb0b1d4863366131995ddcadb67ce2dd9bfb78a"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/independent_r7_recompute.py",
+      "bytes": 11339,
+      "sha256": "916ae3635c210fa4fd60f04c1013fb4028489c3828609d9818b67154a807f77e",
+      "git_blob": "2c61d5ce2e65bf0eb16aa6e842bee4e5fbb20d3f"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analysis/test_r9_idle_wait_analyze.py",
+      "bytes": 10120,
+      "sha256": "db6a1a533d1b9f243573fb3648830ec10b8108a53be5670d2961bd13f3754385",
+      "git_blob": "7733dc003c1dddf8123eb6895043dd486877d4c2"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_analyze.py",
+      "bytes": 27259,
+      "sha256": "ec15d582e2f1794ac45989afc6e82614fe595b0db39573c02304f0f401a7f19e",
+      "git_blob": "ceba263d8de53b5838eca1c9190e200480f0b39a"
+    },
+    {
+      "path": "scripts/experiments/storage_r9_idle_wait_native_runner.py",
+      "bytes": 17326,
+      "sha256": "05222f290e42a7aba0fa2ace3f2ec50c5c33756841a3e1daf07b7534a9175fc5",
+      "git_blob": "1d382c9b6ae2e8b0352f9a1c46937cb863030140"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer.rs",
+      "bytes": 39878,
+      "sha256": "49d9762a5ea1bde9dd01b93cd1eb7cba6444e2f2cde2484b0a682ad3fcf115f0",
+      "git_blob": "394145660efb541951359a270694438c7ee3408b"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/selection.rs",
+      "bytes": 29999,
+      "sha256": "fbd8b6b1cb39661ceb8471c930d140c9baee17836f146112f45fda9311185e1a",
+      "git_blob": "16a03663648e1336414fccc9eadf5fa05969e61a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/examples/parallel_throughput_observer/waiting.rs",
+      "bytes": 6727,
+      "sha256": "78dd5cd89d740932292f7b78c2507180e8aea1287751cc26800ad91b7b7eb5e6",
+      "git_blob": "519d81151da0c9a8906b1f9b12808e1c46a9f229"
+    }
+  ],
+  "post_native_format_revision": {
+    "job_id": "1a29c28225a-d253-7e9f",
+    "state": "succeeded",
+    "exit_code": 0,
+    "six_source_files_exact_original_bytes": true,
+    "two_python_files_controlled_delta": true,
+    "helper_ast_equal": true,
+    "analyzer_ast_only_one_helper_digest_constant_changed": true,
+    "helper_removed_bytes": "one terminal LF",
+    "python_controls_rerun": 15,
+    "full_staged_diff_check_exit_code": 0,
+    "compiled_cargo_closure_1794_unchanged": true,
+    "feature_elf_unchanged": true,
+    "rust_recompiled": false,
+    "native_observer_invoked": false,
+    "earlier_whitespace_gate_job": "1a29c252e65-d253-7e6c",
+    "earlier_full_diff_check_exit_code": 2,
+    "earlier_full_diff_check_preserved": true,
+    "gate_or_lint_settings_changed": false
+  }
+}

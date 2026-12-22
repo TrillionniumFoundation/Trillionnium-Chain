@@ -2,10 +2,11 @@
 //! Selection occurs before fixture creation or network effects. Resource policy
 //! remains the original matrix policy; a subset never qualifies that full matrix.
 use super::{
-    CellBep52StorageServiceQuantumV1, CellBep52StorageServiceScheduleV1, Matrix, PAYLOAD_SIZES,
+    waiting, CellBep52StorageServiceQuantumV1, CellBep52StorageServiceScheduleV1, Matrix,
+    PAYLOAD_SIZES,
 };
 
-pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> [--normal-batch-phase-v1] | --ready-schedule-v1 <burst|round-robin> <1|64> [--normal-batch-phase-v1] | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
+pub(super) const USAGE: &str = "usage: parallel_throughput_observer [--matched-io-v2 [--ready-batch-v1 | --ready-quantum-v1 <1|64> [--normal-batch-phase-v1] | --ready-schedule-v1 <burst|round-robin> <1|64> [--normal-batch-phase-v1] | --idle-wait-v1 <legacy|bounded-sleep|socket-readiness> [--normal-batch-phase-v1] | --normal-phase-v1 [--publication-trace-v1]] [--single-condition-v1 <8388608|33554432> <window_w64|parallel_1_w64|parallel_2_w64> <off|on>]]; idle-wait requires Unix and fixes burst Q1; phase flags require normal-phase-observer feature; ready-batch excludes per-chunk phase diagnostics";
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub(super) struct Condition {
@@ -29,6 +30,7 @@ pub(super) struct Invocation {
     pub(super) ready_batch: bool,
     pub(super) service_quantum: Option<CellBep52StorageServiceQuantumV1>,
     pub(super) service_schedule: Option<CellBep52StorageServiceScheduleV1>,
+    pub(super) idle_wait_arm: Option<waiting::Arm>,
     pub(super) condition: Option<Condition>,
 }
 
@@ -43,6 +45,7 @@ impl Invocation {
                 ready_batch: false,
                 service_quantum: None,
                 service_schedule: None,
+                idle_wait_arm: None,
                 condition: None,
             });
         }
@@ -57,10 +60,29 @@ impl Invocation {
             ready_batch: false,
             service_quantum: None,
             service_schedule: None,
+            idle_wait_arm: None,
             condition: None,
         };
         let mut next = 1;
+        if arguments.get(next).is_some_and(|v| v == "--idle-wait-v1") {
+            if !cfg!(unix) {
+                return Err(USAGE);
+            }
+            result.idle_wait_arm = Some(
+                arguments
+                    .get(next + 1)
+                    .and_then(|name| waiting::Arm::parse(name))
+                    .ok_or(USAGE)?,
+            );
+            result.service_schedule = Some(waiting::schedule());
+            result.service_quantum = Some(CellBep52StorageServiceQuantumV1::SingleStep);
+            result.ready_batch = true;
+            next += 2;
+        }
         if arguments.get(next).is_some_and(|v| v == "--ready-batch-v1") {
+            if result.ready_batch {
+                return Err(USAGE);
+            }
             result.ready_batch = true;
             next += 1;
         }
@@ -166,6 +188,14 @@ impl Invocation {
     }
 
     pub(super) fn schema(&self) -> &'static str {
+        if self.idle_wait_arm.is_some() {
+            return match (self.normal_batch_phase, self.condition.is_some()) {
+                (true, true) => "trnm-bep52-idle-wait-batch-phase-selected-throughput-owned-v1",
+                (true, false) => "trnm-bep52-idle-wait-batch-phase-throughput-owned-v1",
+                (false, true) => "trnm-bep52-idle-wait-selected-throughput-owned-v1",
+                (false, false) => "trnm-bep52-idle-wait-throughput-owned-v1",
+            };
+        }
         if self.service_schedule.is_some() {
             return match (self.normal_batch_phase, self.condition.is_some()) {
                 (true, true) => {
@@ -235,6 +265,140 @@ impl Invocation {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn idle_wait_arms_keep_fixed_q1_matrix_and_cumulative_owner_counts() {
+        let old = parse(&["--matched-io-v2", "--ready-schedule-v1", "burst", "1"]).unwrap();
+        for name in ["legacy", "bounded-sleep", "socket-readiness"] {
+            let result = parse(&["--matched-io-v2", "--idle-wait-v1", name]);
+            if !cfg!(unix) {
+                assert!(result.is_err());
+                continue;
+            }
+            let candidate = result.unwrap();
+            assert_eq!(candidate.cases(), old.cases());
+            assert_eq!(candidate.payload_sizes(), old.payload_sizes());
+            assert_eq!(
+                candidate.cases().len() * candidate.payload_sizes().len(),
+                36
+            );
+            assert_eq!(candidate.service_schedule, Some(waiting::schedule()));
+            assert_eq!(
+                candidate.service_quantum,
+                Some(CellBep52StorageServiceQuantumV1::SingleStep)
+            );
+            assert!(candidate.ready_batch);
+            assert_eq!(
+                candidate.schema(),
+                "trnm-bep52-idle-wait-throughput-owned-v1"
+            );
+            for peer in 0..2 {
+                for budget in [false, true] {
+                    assert_eq!(
+                        candidate.expected_connections(peer, budget),
+                        old.expected_connections(peer, budget)
+                    );
+                    assert_eq!(
+                        candidate.matrix.source_connections(peer),
+                        old.matrix.source_connections(peer)
+                    );
+                }
+            }
+        }
+        assert!(old.idle_wait_arm.is_none());
+    }
+
+    #[test]
+    fn idle_wait_cannot_silently_choose_another_quantum_or_ambiguous_path() {
+        for args in [
+            vec!["--idle-wait-v1", "legacy"],
+            vec!["--matched-io-v2", "--idle-wait-v1"],
+            vec!["--matched-io-v2", "--idle-wait-v1", "other"],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "socket-readiness",
+                "64",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "legacy",
+                "--ready-batch-v1",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "bounded-sleep",
+                "--ready-quantum-v1",
+                "64",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "socket-readiness",
+                "--ready-schedule-v1",
+                "round-robin",
+                "64",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--ready-schedule-v1",
+                "burst",
+                "1",
+                "--idle-wait-v1",
+                "legacy",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "legacy",
+                "--idle-wait-v1",
+                "bounded-sleep",
+            ],
+            vec![
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                "legacy",
+                "--normal-phase-v1",
+            ],
+        ] {
+            assert!(parse(&args).is_err(), "{args:?}");
+        }
+    }
+
+    #[test]
+    fn idle_wait_batch_observation_requires_feature_without_altering_selected_repeats() {
+        for name in ["legacy", "bounded-sleep", "socket-readiness"] {
+            let result = parse(&[
+                "--matched-io-v2",
+                "--idle-wait-v1",
+                name,
+                "--normal-batch-phase-v1",
+                "--single-condition-v1",
+                "8388608",
+                "parallel_2_w64",
+                "on",
+            ]);
+            if cfg!(unix) && cfg!(feature = "normal-phase-observer") {
+                let invocation = result.unwrap();
+                assert!(invocation.normal_batch_phase);
+                assert_eq!(invocation.cases().len(), 3);
+                assert_eq!(invocation.payload_sizes(), vec![8388608]);
+                assert_eq!(invocation.expected_connections(0, true), 3);
+                assert_eq!(invocation.expected_connections(1, true), 3);
+                assert_eq!(invocation.expected_connections(0, false), 0);
+                assert_eq!(invocation.matrix.source_connections(0), 9);
+                assert_eq!(invocation.matrix.source_connections(1), 3);
+                assert_eq!(
+                    invocation.schema(),
+                    "trnm-bep52-idle-wait-batch-phase-selected-throughput-owned-v1"
+                );
+            } else {
+                assert!(result.is_err());
+            }
+        }
+    }
 
     #[test]
     fn scheduled_choices_are_explicit_and_keep_the_original_case_matrix() {

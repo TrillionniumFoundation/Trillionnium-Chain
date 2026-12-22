@@ -18805,3 +18805,16 @@ Clippy passed in both configurations. The contract links the retained raw
 preparation evidence and describes the isolated sparse checkout's exact scope.
 No R9 benchmark has started, no performance improvement is claimed, and frozen
 R8 source/runner/results/defaults are untouched.
+
+
+## 2026-12-21 — R9 ordinary observer wiring and fixed Q1 wait protocol
+
+The explicit R9 readiness helper now has an ordinary observer adapter and a prospective three-arm protocol at fixed Q1: legacy fixed sleep (L), new bounded sleep (S), and new socket readiness (P). The storage core, original default APIs, finite owner lifetime, source work/network ceilings, complete native readback, payload fixture and dependencies remain unchanged. New wait observations identify their whole-helper scope and poll/ready/timeout/INTR/guard counts; they are not relabeled legacy sleep or received bytes.
+
+On the archived initial eight source files, ordinary job `1a29c13e24d-d253-7d73` passed 15 Python analysis controls, 14 default and 15 phase-feature Rust example tests, both strict Clippy configurations, one release feature build, and six selected 8-MiB/two-peer/budget-on functional invocations with 18 accepted full-readback observations. Ordinary source-integrity job `1a29c17d56c-d253-7db7` passed 43 controls. The first failed gate `1a29c10d4a0-d253-7d41`, including its actual Clippy tuple-complexity failure, remains in the evidence; the typed-options correction did not suppress a lint or change timer/control semantics.
+
+The subsequent complete diff check retained an inherited helper EOF blank-line failure. Current source removes exactly one terminal LF and updates only its analyzer digest; six files remain byte-for-byte unchanged and helper AST semantics are unchanged. Revision job `1a29c28225a-d253-7e9f` passed 15 affected Python controls and the complete staged diff check with no exceptions. All three Rust sources, 1,794 Cargo source records and the compiled feature ELF are unchanged; no native gate was rerun for this format revision.
+
+The new 24-invocation/864-observation performance cohort has not started. Its fixed primary comparisons are P/L and P/S; S/L is an overhead/deadline-projection diagnostic. Exact source/ELF/owner/resource/row-order/wait counters, all throughput/CPU/tail gates and a phase-collector sensitivity block must be retained. Selected functional observations and either cancelled R8 cohort are excluded from efficacy calculations. There is no default or production promotion claim.
+
+See [the complete ordinary observer and experiment contract](STORAGE_R9_IDLE_WAIT_OBSERVER_EXPERIMENT_V1.md), [preparation metadata](../../evidence/chain-storage-r9-observer-20261221-518996/preparation.json), and [original logs, source and submitted drivers](../../evidence/chain-storage-r9-observer-20261221-518996/preparation.tar.gz). A separate exact candidate-commit binding and independent frozen-input review remain required before any new performance execution.

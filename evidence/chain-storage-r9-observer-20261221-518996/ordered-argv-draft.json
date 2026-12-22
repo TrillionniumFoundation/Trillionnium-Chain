@@ -1,0 +1,369 @@
+{
+  "schema": "r9-idle-wait-ordered-argv-draft-v1",
+  "status": "NOT_EXECUTED_NOT_FROZEN",
+  "binary_identity_pending": false,
+  "runs": [
+    {
+      "id": "M1-01-L",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 1,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M1-02-S",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 2,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M1-03-P",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 3,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M1-04-P",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 4,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M1-05-S",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 5,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M1-06-L",
+      "phase": "main_phase",
+      "block": "M1",
+      "slot": 6,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-01-S",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 1,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-02-P",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 2,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-03-L",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 3,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-04-L",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 4,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-05-P",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 5,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M2-06-S",
+      "phase": "main_phase",
+      "block": "M2",
+      "slot": 6,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-01-P",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 1,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-02-L",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 2,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-03-S",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 3,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-04-S",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 4,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-05-L",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 5,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "M3-06-P",
+      "phase": "main_phase",
+      "block": "M3",
+      "slot": 6,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness",
+        "--normal-batch-phase-v1"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-01-L",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 1,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-02-S",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 2,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-03-P",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 3,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-04-P",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 4,
+      "arm": "P",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "socket-readiness"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-05-S",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 5,
+      "arm": "S",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "bounded-sleep"
+      ],
+      "expected_observations": 36
+    },
+    {
+      "id": "S1-06-L",
+      "phase": "observer_sensitivity_phase",
+      "block": "S1",
+      "slot": 6,
+      "arm": "L",
+      "argv": [
+        "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+        "--matched-io-v2",
+        "--idle-wait-v1",
+        "legacy"
+      ],
+      "expected_observations": 36
+    }
+  ],
+  "validated_feature_binary": {
+    "path": "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+    "bytes": 4864696,
+    "sha256": "da33ad60bcc99c407ee4a1778dec7dde14729a7c59cea57a98a624ee7a85c870",
+    "feature": "normal-phase-observer",
+    "ordinary_functional_use_only": true
+  },
+  "performance_execution_started": false
+}

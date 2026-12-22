@@ -1,0 +1,289 @@
+{
+  "schema": "trnm-storage-r9-idle-wait-preregistration-v1",
+  "status": "DRAFT_NOT_EXECUTED_NOT_FROZEN",
+  "identity": "storage-r9-idle-wait-observer-20261221-518996",
+  "scope": "ordinary valid synthetic loopback Cell/BEP52 storage; independent new cohort, no WAN/model/whole-chain claim",
+  "source_base": {
+    "commit": "e4f30e9dbdc6ad92d60bafd1371258fe95565d72",
+    "tree": "e82bc79fe7c78b2991d7655f57ea14ae97995ed0",
+    "core_change_planned": false,
+    "observer_source_commit": null,
+    "feature_binary_sha256": "da33ad60bcc99c407ee4a1778dec7dde14729a7c59cea57a98a624ee7a85c870",
+    "performance_execution_started": false
+  },
+  "historical_evidence": {
+    "r7_sleep_times": "hypothesis localization only; not all sleep is removable and scopes differ",
+    "r8_cancelled_cohorts_included_as_samples": false,
+    "old_job_identity_reused": false,
+    "old_failures_superseded": false
+  },
+  "arms": {
+    "L": {
+      "wait_flag": "legacy",
+      "api": "fetch_cell_bep52_storage_parallel_ready_scheduled_v1",
+      "schedule": "burst",
+      "quantum": 1,
+      "meaning": "original scheduled Q1 and fixed one-millisecond sleep; no R9 helper"
+    },
+    "S": {
+      "wait_flag": "bounded-sleep",
+      "api": "fetch_cell_bep52_storage_parallel_ready_wait_v1",
+      "schedule": "burst",
+      "quantum": 1,
+      "meaning": "R9 same deadline projection/owner checks/counters/clocks with bounded sleep"
+    },
+    "P": {
+      "wait_flag": "socket-readiness",
+      "api": "fetch_cell_bep52_storage_parallel_ready_wait_v1",
+      "schedule": "burst",
+      "quantum": 1,
+      "meaning": "R9 socket readiness plus residual original-slice guard"
+    }
+  },
+  "primary_condition": {
+    "payload_bytes": 33554432,
+    "mode": "parallel_2_w64",
+    "source_budget_on": true
+  },
+  "full_matrix": {
+    "payload_bytes": [
+      8388608,
+      33554432
+    ],
+    "modes": [
+      "window_w64",
+      "parallel_1_w64",
+      "parallel_2_w64"
+    ],
+    "source_budget_on": [
+      false,
+      true
+    ],
+    "repetitions_per_condition_per_invocation": 3,
+    "observations_per_invocation": 36,
+    "order": "original Invocation::cases rotation and off/on order, unchanged",
+    "window_control_affected_by_wait": false,
+    "all_three_repeats_share_original_per_peer_per_budget_owner": true
+  },
+  "main_phase": {
+    "normal_batch_phase_observer": true,
+    "blocks": [
+      {
+        "id": "M1",
+        "order": [
+          "L",
+          "S",
+          "P",
+          "P",
+          "S",
+          "L"
+        ]
+      },
+      {
+        "id": "M2",
+        "order": [
+          "S",
+          "P",
+          "L",
+          "L",
+          "P",
+          "S"
+        ]
+      },
+      {
+        "id": "M3",
+        "order": [
+          "P",
+          "L",
+          "S",
+          "S",
+          "L",
+          "P"
+        ]
+      }
+    ],
+    "observations": 648,
+    "separate_process_invocations_per_arm": 6,
+    "statistical_independence_assumed": false
+  },
+  "observer_sensitivity_phase": {
+    "normal_batch_phase_observer": false,
+    "same_feature_binary": true,
+    "new_wait_counters_and_clocks_enabled_for_S_and_P": true,
+    "blocks": [
+      {
+        "id": "S1",
+        "order": [
+          "L",
+          "S",
+          "P",
+          "P",
+          "S",
+          "L"
+        ]
+      }
+    ],
+    "observations": 216,
+    "purpose": "descriptive direction check for optional phase collector only; cannot remove the new R9 helper clocks or establish zero-instrumentation performance",
+    "separate_process_invocations_per_arm": 2,
+    "statistical_independence_assumed": false
+  },
+  "cohort_totals": {
+    "native_invocations": 24,
+    "expected_observations": 864,
+    "expected_preregistered_limits_records": 48,
+    "expected_source_final_records": 96,
+    "expected_total_jsonl_records": 1008,
+    "new_wait_reports_in_parallel_rows": 384,
+    "legacy_parallel_rows": 192,
+    "unchanged_window_control_rows": 288
+  },
+  "owner_and_payload_contract": {
+    "payload_fixture_and_digest_matching_required": true,
+    "fixture_sources_and_config_unchanged": true,
+    "source_owners": "new original off/on owner per logical peer per payload in each native invocation; each persists across all matching modes/connections/repeats; no cloning/replenishment/reset",
+    "same_owner_means": "identical finite original policy and lifetime across arms, not reuse of an already spent historical or other-arm owner",
+    "source_connections_per_budget_arm_per_payload": [
+      9,
+      3
+    ],
+    "source_thread_cpu_limit_ns_per_metered_peer_per_payload": 10000000000,
+    "logical_sources": 2,
+    "source_concurrency": "one synchronous connection per logical service; same host and no independent fault domains",
+    "network_credit_formula": "connections * payload_bytes + 16 MiB",
+    "load_credit_formula": "2 * manifest_chunks * connections",
+    "read_credit_formula": "load_credit * 2 * 4 MiB",
+    "hash_credit_formula": "load_credit * 32 MiB + 1 MiB",
+    "max_readback_attempts": 1,
+    "client_connection_limit": 2,
+    "client_sent_and_received_byte_limits": 67108864,
+    "client_message_limit": 10000,
+    "request_timeout_ns": 5000000000,
+    "per_payload_original_deadline_ns": 500000000000,
+    "per_row_accept_deadline_cap_ns": 60000000000,
+    "native_ordered_full_readback_preserved": true,
+    "extra_destination_verify_complete_after_complete_timer_preserved": true,
+    "sqlite_configuration_and_FULL_checkpoint_unchanged": true
+  },
+  "measurement": {
+    "goodput": "sum fully verified successful payload bytes / sum complete_transfer_wall_ns within one process and condition",
+    "process_cpu": "sum complete_transfer_process_cpu_ns / sum verified successful payload bytes, separately from wall time",
+    "complete_transfer_boundary": "existing client native fetch including native complete readback, then all proxy joins and source completion receipts; extra destination.verify_complete is after this existing timer and remains required",
+    "fixture_preparation_excluded_from_transfer_timer_but_recorded": true,
+    "new_report_serialization_after_complete_transfer": true,
+    "legacy_metric": "normal_batch_phase.client.phases.consumer_no_progress_sleep: original sleep span, applicable only to L parallel rows with collector enabled",
+    "new_metric": "idle_wait_comparison.report wall_ns/thread_cpu_ns: whole helper including projection/checks; applicable only S/P parallel rows",
+    "legacy_vs_new_scope_direct_subtraction_allowed": false,
+    "exclusive_poll_or_guard_durations_available": false,
+    "wait_request_bound": "each poll/sleep request <= min(1 ms, remaining existing original deadlines); readiness/INTR then unproductive round can sleep only to the same original slice endpoint, never extend it",
+    "os_wall_upper_bound_of_one_ms_claimed": false,
+    "all_sleep_declared_removable": false,
+    "readiness_means_progress_or_bytes": false,
+    "histograms": "original fixed ready-to-store-start and ready-to-store-return bucket counts, sums and exact maxima; no exact p95/p99"
+  },
+  "wait_counter_checks": {
+    "schema": "trnm-bep52-idle-wait-observation-v1",
+    "all_15_counts_nonnegative_integers_and_complete": true,
+    "cpu_clock_failures": 0,
+    "poll_partition": "poll_calls = poll_ready_returns + poll_timeout_returns + poll_interrupted_returns + poll_other_errors",
+    "successful_call_partition": "idle_wait_calls = sleep_calls + poll_calls + peer_deadline_due_skips; only enforce on successful normal rows",
+    "early_ready_bound": "poll_early_ready_returns <= poll_ready_returns",
+    "guard_bound": "guard_sleep_calls <= sleep_calls",
+    "descriptor_bound": "maximum_fds <= declared peers (1 or 2), and ready_fd_events <= maximum_fds * poll_ready_returns",
+    "event_bound": "each ERR/HUP/NVAL count <= ready_fd_events; these events alone are not received bytes",
+    "S": "poll_calls=0; guard_sleep_calls=0; all poll return/event counters=0",
+    "P": "sleep_calls=guard_sleep_calls; poll_other_errors=0 on successful rows",
+    "due_or_interrupt_observations": "retain actual values; do not postselect them away or create replacement runs",
+    "errors": "raw prefix report retained when fetch returns Err; failed or missing measurement is not zero",
+    "guard_source_relation": "guard_sleep_calls <= poll_ready_returns + poll_interrupted_returns",
+    "real_OS_poll_event_relation": "poll_ready_returns <= ready_fd_events <= maximum_fds * poll_ready_returns",
+    "new_path_old_phase_calls": "S/P parallel phase-on rows require consumer_no_progress_sleep.calls == 0; elapsed scopes are not subtracted"
+  },
+  "execution": {
+    "host": "ai395",
+    "working_root": "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996",
+    "binary_path": "/home/qq/chain-storage-r9-idle-wait-observer-20261221-518996/artifacts/observer-r9-idle-wait",
+    "feature": "normal-phase-observer",
+    "one_ELF_for_all_arms_and_phases": true,
+    "cargo_release_build_before_freeze_only": true,
+    "cpu_quota_percent": 200,
+    "memory_max_bytes": 4294967296,
+    "same_host_and_ext4_device_all_runs": true,
+    "fresh_tmpdir_per_invocation_under_same_device": true,
+    "per_invocation_timeout_seconds": 240,
+    "runtime_outer_timeout_seconds": 7200,
+    "new_cloud_allocation_authorized_by_this_draft": false,
+    "cloud_priority_evidence": "latest existing-account Kaggle refresh401 for all3; Colab inventory0. No unknown R7 replay. If an actually admissible cloud host is selected before freeze, register its own whole-cohort identity; never mix hosts or relabel private inputs.",
+    "cancellation_policy_modified": false,
+    "filesystem_identity_from_findmnt_and_open_fd_metadata_required": true,
+    "sum_of_24_native_timeout_budgets_seconds": 5760,
+    "termination_grace_seconds_per_invocation": 2,
+    "timeout_scope_qualification": "5760 s is the sum of native timeout budgets, not an absolute wall-time bound; each timeout has a 2 s TERM grace before KILL, plus launch, hashes, I/O and runtime teardown under the unchanged outer policy",
+    "known_this_task_heavy_work_overlap_allowed": false,
+    "execution_gate": "coordinate known tasks and record their completed boundaries before performance; record current host load/pressure; do not stop unrelated user work",
+    "exclusive_shared_host_claimed": false
+  },
+  "identity_and_retention": {
+    "freeze_before_first_performance_invocation": [
+      "reviewed preregistration",
+      "ordered argv manifest",
+      "actual candidate commit/tree and compiled source closure",
+      "Cargo.lock",
+      "rust-toolchain.toml",
+      "one ELF",
+      "runner source"
+    ],
+    "source_binary_runner_identity_check_before_and_after_every_invocation": true,
+    "stdout_stderr_native_wait4_rusage_required": true,
+    "same_original_runtime_job_reconciliation_on_unknown": true,
+    "automatic_replay_or_replacement": false,
+    "failure_or_missing_rows_eligible_for_success_analysis": false,
+    "cancelled_cohort_policy": "retain complete/partial/not-started slots and stop; no promotion, no silent continuation under another identity",
+    "source_or_budget_change_after_first_performance_invocation": "new experiment identity and full review; old cohort retained"
+  },
+  "analysis": {
+    "unit": "separate native process and owner lifetime; repeated invocations on one shared host are not assumed statistically independent",
+    "primary_comparisons": [
+      "P/L",
+      "P/S"
+    ],
+    "diagnostic_comparison": "S/L",
+    "pairing": "for each condition and mirrored block, geometric mean of two invocation aggregates per arm, then ratio; geometric mean of three block ratios is main result",
+    "report_all_three_block_ratios": true,
+    "data_pooled_with_R8": false,
+    "successful_repeats_substituted_for_failed_invocations": false,
+    "small_sample_claim": "descriptive registered experiment, not broad statistical or production qualification",
+    "analyzer": "scripts/experiments/storage_r9_idle_wait_analyze.py",
+    "helper_sources": "exact retained root ordinary arithmetic helpers; SHA identities frozen; old helper main/FROZEN constants are not invoked by the R9 entry point"
+  },
+  "candidate_advance_gates": {
+    "all24_native_exits_successful": true,
+    "all864_expected_observations_successful": true,
+    "all48_headers_and96_final_owner_records_complete": true,
+    "all_declared_measurements_counters_source_receipts_wire_and_budget_checks_complete": true,
+    "primary_goodput_P_over_L_at_least": 1.1,
+    "primary_goodput_P_over_S_at_least": 1.05,
+    "each_of_8_parallel_conditions_P_over_L_at_least": 0.95,
+    "each_of_8_parallel_conditions_P_over_S_at_least": 0.95,
+    "primary_cpu_per_verified_byte_P_over_L_at_most": 1.15,
+    "primary_cpu_per_verified_byte_P_over_S_at_most": 1.15,
+    "each_parallel_condition_ready_start_maximum": "P <= 1.25 * max(L,S) + 1,000,000 ns, all main samples",
+    "each_parallel_condition_ready_return_maximum": "P <= 1.25 * max(L,S) + 1,000,000 ns, all main samples",
+    "original_staging_bounds_and_Q1_round_bounds_retained": true,
+    "sensitivity_primary_P_over_L_and_P_over_S_direction_agrees": true,
+    "all_gates_required": true,
+    "automatic_default_change_even_if_all_pass": false,
+    "on_failure": "retain explicit experimental API; report exact failed gate/condition; no best-arm or condition selection after results"
+  },
+  "future_layers_not_in_this_cohort": {
+    "burst_Q64": false,
+    "round_robin_Q64": false,
+    "requires_separate_future_preregistration": true
+  },
+  "pending_before_execution": [
+    "ordinary candidate commit and exact entire parent-tree delta verification",
+    "bind actual candidate commit in a separate input and freeze exact argv/resource/cancellation/analysis identities",
+    "root review of final frozen package and explicit performance execution authorization after known task heavy work ends"
+  ],
+  "ordinary_functional_gates_completed": true
+}
