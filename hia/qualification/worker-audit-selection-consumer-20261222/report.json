@@ -1,0 +1,251 @@
+{
+  "actual_cli_fixture_count": 9,
+  "actual_clock_observations": 104,
+  "actual_rust_test_executions": 851,
+  "actual_selection_cli_invocations": 52,
+  "archive": {
+    "bytes": 17843112,
+    "sha256": "b3e6957b0aa58c762f4a6b6e4bb32a6e034bc1d66c3a6c3e8f9bd852c1e3d6bc"
+  },
+  "archive_member_count": 3032,
+  "cli_binding": {
+    "bytes": 3032,
+    "sha256": "ccaa6a638c3868affb343c3b8974be74ca185d35c518680edf43a3383d2da417"
+  },
+  "clock_archive": {
+    "bytes": 8992,
+    "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+  },
+  "clock_objects_and_archive_unchanged": true,
+  "complete_cli_fixtures": {
+    "all-excluded": {
+      "archive_directory": "cli/fixtures/all-excluded",
+      "identity": {
+        "bytes": 5207,
+        "sha256": "4b2cfa373d4392945290c0911bcdb4b17975174fdfe033f4fc898c52082e2848"
+      }
+    },
+    "byte-capacity-plus-one": {
+      "archive_directory": "cli/fixtures/byte-capacity-plus-one",
+      "identity": {
+        "bytes": 67108865,
+        "sha256": "6a80f91e9a6ed72c68e4d9083953ee6dff33c3cb17652574da17cd4da6870243"
+      }
+    },
+    "empty": {
+      "archive_directory": "cli/fixtures/empty",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "late-incomplete": {
+      "archive_directory": "cli/fixtures/late-incomplete",
+      "identity": {
+        "bytes": 1064962,
+        "sha256": "c1a5eeeac92afafe1a7c7d7c9f677df0b1c2490e74406cd87829a6a9c70085f8"
+      }
+    },
+    "late-invalid-utf8": {
+      "archive_directory": "cli/fixtures/late-invalid-utf8",
+      "identity": {
+        "bytes": 1064962,
+        "sha256": "f0013a28a2b5bc3e9cb61134c50dd0dd0b72b70e6508e54804154af3e2666f6e"
+      }
+    },
+    "late-malformed-json": {
+      "archive_directory": "cli/fixtures/late-malformed-json",
+      "identity": {
+        "bytes": 1064963,
+        "sha256": "dc8dbd993e6210b0b33d631369603c53b9ff28dcbdf8d3347743fe83b8ca4ba7"
+      }
+    },
+    "near-journal-limit": {
+      "archive_directory": "cli/fixtures/near-journal-limit",
+      "identity": {
+        "bytes": 67104768,
+        "sha256": "d2505c78a5c659da9a7c3720472d6fa62a0a2feaf63487308117f59d1bd7e552"
+      }
+    },
+    "oversized-status": {
+      "archive_directory": "cli/fixtures/oversized-status",
+      "identity": {
+        "bytes": 1064960,
+        "sha256": "472a7c540532f7ff2a4a4c13d01c7958e035409a0af65ccd6b156aedf82c2d81"
+      }
+    },
+    "status-domain": {
+      "archive_directory": "cli/fixtures/status-domain",
+      "identity": {
+        "bytes": 7664,
+        "sha256": "8364f2e4f589391dc9b50a9fa8ba027be09d291af0b9c24f294ffd85eb8ace24"
+      }
+    }
+  },
+  "complete_unfiltered_suites": 6,
+  "component_readme_is_qualified_source": false,
+  "evidence_manifest": {
+    "bytes": 677402,
+    "sha256": "bd27cd2b65a7b459a2b3786e0b1cfc5946bfa233d6263512f7cabdb830d252b4"
+  },
+  "exact_elf_refusals": 26,
+  "existing_audit_cli_invocations": 16,
+  "external_file_identities": {
+    "README.md": {
+      "bytes": 5262,
+      "sha256": "42a455bcb44494079601160b0bec3b46f8ce52dba706406fb9155b0370d872df"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 3032,
+      "sha256": "ccaa6a638c3868affb343c3b8974be74ca185d35c518680edf43a3383d2da417"
+    },
+    "cli.json": {
+      "bytes": 295982,
+      "sha256": "09164b7b87973c19390b2106c090d8ecd2dfbf45342a62db6deffc336dc27cbd"
+    },
+    "integrity-controls.json": {
+      "bytes": 53881,
+      "sha256": "de99a19cab3e62cea43913c2094c69b842266526104db55966807f70da3a67a6"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "8d80fa411ec87caebf64b8d966675b76d48cba4afe92d698157570fcec879b8a"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 545,
+      "sha256": "b52089cc302fa762c91a23ddd31273e0fe4c2294bdfd05aa18fb97628d9f0ccd"
+    },
+    "profiles.json": {
+      "bytes": 311336,
+      "sha256": "1fb154445e9c5253cd8067bcdd59ea74d8dd2d5a808291db5a22a4d3440e05be"
+    },
+    "qualification.json": {
+      "bytes": 448666,
+      "sha256": "79ac85adbdacd2f91d64361fb80c8f8439b123bc4eb101f649e050ea26a49ded"
+    },
+    "source-index-binding.json": {
+      "bytes": 173836,
+      "sha256": "5eea4fbcd0e2d21bebdb2e702058374c93ce1942ce03e895777e0abb4291290a"
+    },
+    "validation-summary.json": {
+      "bytes": 1107,
+      "sha256": "83524fdf78d47e2cf8c4b2d156d6b5154b01a7ea90e0b22ea4bd09e6249dc611"
+    }
+  },
+  "final_commit_and_push_receipt": "Recorded after commit in independent fifth publication evidence",
+  "fmt": {
+    "command_directory": "145-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "formal_schema": "trnm.worker-decisions-complete-retry-markdown-selection-audit-consumer-qualification.v6",
+  "formal_source_files": 592,
+  "formal_worker_artifact_role": "ordinary test-profile",
+  "full_qualifier_or_tests_reexecuted": false,
+  "integration_parent": "d077af73296b4e61f07aff93afbcd64073fa36ed",
+  "internal_concurrency_changed": false,
+  "internal_parallel_workers": 8,
+  "journal_deadline_changed": false,
+  "journal_lock_deadline_ms": 500,
+  "later_actual_execution_qualification_status": "PASS",
+  "migration": {
+    "all_hia_source_files": 1100,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 242,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "native_and_pure_oracle_tests": 30,
+  "native_archive": {
+    "bytes": 226728,
+    "sha256": "55e1717d300c50d01ed4009909fdc6f33d085004a7c8ed4aede9b04005143bf6"
+  },
+  "native_build_receipt_states": {
+    "clock": "EMITTED_NOT_EXECUTED",
+    "native": "EMITTED_NOT_EXECUTED"
+  },
+  "native_decision_objects": 15,
+  "new_audit_cli_exact_refusals": 32,
+  "new_audit_cli_successes": 20,
+  "old_stack_can_be_removed": false,
+  "open_global_gates": 9,
+  "ordinary_required_objects": 14,
+  "original_fourteen_native_objects_unchanged": true,
+  "package_retirement_accepted": false,
+  "parent_publication": {
+    "commit": "d077af73296b4e61f07aff93afbcd64073fa36ed",
+    "files": 178,
+    "manifest_sha256": "459e05b205f95b543566d588a3d3997ec3329135ab0a9ba6ecaefebd6a0e29c5"
+  },
+  "production_activation": false,
+  "profile_observations": 10,
+  "profiles_binding": {
+    "bytes": 545,
+    "sha256": "b52089cc302fa762c91a23ddd31273e0fe4c2294bdfd05aa18fb97628d9f0ccd"
+  },
+  "qualified_base": "c665401745ec19099320f9181a305e8576b76edf",
+  "qualified_snapshots_match_staged_blobs": true,
+  "qualified_sources_match_staged_blobs": true,
+  "runtime_history": {
+    "auxiliary_failure_included_in_original_counts": false,
+    "auxiliary_first_sealing_failure": {
+      "evidence": "sealing-attempt-r1.json",
+      "exit_code": 1,
+      "included_in_original_job_counts": false,
+      "job_id": "1a29d85a10b-d253-9d71",
+      "state": "failed"
+    },
+    "failed": 4,
+    "manifest_sha256": "9c9fce34df6310d454cee2c24ada052cecb956a1f0b8d53425ab15a97debee65",
+    "original_jobs": 19,
+    "succeeded": 15
+  },
+  "schema": "trnm.worker-audit-selection-consumer-publication.v1",
+  "scope": "Complete ordered audit-status selection in the actual ordinary Worker export consumer",
+  "source_binding": {
+    "bytes": 173836,
+    "sha256": "5eea4fbcd0e2d21bebdb2e702058374c93ce1942ce03e895777e0abb4291290a"
+  },
+  "source_files": 593,
+  "source_guards": 66,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "074-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "144-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "unit_required_objects": 15,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

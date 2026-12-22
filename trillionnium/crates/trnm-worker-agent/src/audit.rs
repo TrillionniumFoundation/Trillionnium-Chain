@@ -848,16 +848,7 @@ mod native_audit_markdown_tests {
 
 pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -> Result<()> {
     let records = load_ingress_records(&ingress_file)?;
-    let mut exports = Vec::new();
-
-    for rec in &records {
-        if matches!(
-            rec.status.as_str(),
-            "reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"
-        ) {
-            exports.push(to_enterprise_audit_export(rec));
-        }
-    }
+    let exports = collect_audit_exports(records)?;
 
     if let Some(parent) = output_file.parent() {
         fs::create_dir_all(parent)?;
@@ -892,6 +883,298 @@ pub(crate) fn handle_export_audit(ingress_file: PathBuf, output_file: PathBuf) -
         detect_audit_export_format(&output_file)
     );
     Ok(())
+}
+
+fn collect_audit_exports(
+    records: Vec<MessageIngressRecord>,
+) -> Result<Vec<EnterpriseAuditExportRecord>> {
+    #[cfg(worker_decisions_hia)]
+    {
+        collect_audit_exports_selected(records)
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        Ok(collect_audit_exports_original(records))
+    }
+}
+
+#[cfg(worker_decisions_hia)]
+fn collect_audit_exports_selected(
+    records: Vec<MessageIngressRecord>,
+) -> Result<Vec<EnterpriseAuditExportRecord>> {
+    // Decide the entire ordered snapshot before any conversion or output I/O.
+    // The boundary sends every original UTF-8 status to the existing HIA entry.
+    let selection = {
+        let statuses: Vec<&str> = records.iter().map(|rec| rec.status.as_str()).collect();
+        trnm_worker_task_state_boundary::audit_selection::select_statuses(&statuses)
+            .map_err(|error| anyhow!("native audit selection failed: {error:?}"))?
+    };
+    #[cfg(test)]
+    AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.set(counter.get() + 1));
+    let mut exports = Vec::new();
+    for (rec, selected) in records.iter().zip(selection) {
+        if selected {
+            exports.push(to_enterprise_audit_export(rec));
+        }
+    }
+    Ok(exports)
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn collect_audit_exports_original(
+    records: Vec<MessageIngressRecord>,
+) -> Vec<EnterpriseAuditExportRecord> {
+    let mut exports = Vec::new();
+
+    for rec in &records {
+        if matches!(
+            rec.status.as_str(),
+            "reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"
+        ) {
+            exports.push(to_enterprise_audit_export(rec));
+        }
+    }
+
+    exports
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+std::thread_local! {
+    static AUDIT_SELECTION_NATIVE_CALLS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_selection_tests {
+    use super::*;
+
+    fn record(index: u64, status: &str) -> MessageIngressRecord {
+        serde_json::from_value(serde_json::json!({
+            "request_id": format!("request-{}|鏈\n\0", index % 3),
+            "task_id": index,
+            "channel": "fixture",
+            "user_id": "local-test",
+            "session_id": "native-audit-selection",
+            "text": "ordinary ordered audit fixture",
+            "idempotency_key": format!("selection-{index}"),
+            "status": status,
+            "created_at_unix_ms": 7,
+            "provider_request_id": "  fixture-request  ",
+            "provenance_schema_version": "LLM.v2",
+            "llm_provenance": {
+                "provider": " fixture ",
+                "model": " model ",
+                "adapter": " local ",
+                "agent_protocol": "a2a",
+                "compliance_profile": "cn-pii-restricted"
+            },
+            "reputation_delta": -1
+        }))
+        .unwrap()
+    }
+
+    fn compare(
+        records: Vec<MessageIngressRecord>,
+        wanted: &[usize],
+    ) -> Vec<EnterpriseAuditExportRecord> {
+        let original = collect_audit_exports_original(records.clone());
+        let explicit: Vec<_> = wanted
+            .iter()
+            .map(|&index| to_enterprise_audit_export_original(&records[index]))
+            .collect();
+        assert_eq!(original, explicit);
+        let native_calls = AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get());
+        let conversions = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let selected = collect_audit_exports(records).unwrap();
+        assert_eq!(
+            AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get()),
+            native_calls + 1
+        );
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            conversions + wanted.len() as u64
+        );
+        assert_eq!(selected, original);
+        assert_eq!(
+            serde_json::to_vec(&selected).unwrap(),
+            serde_json::to_vec(&original).unwrap()
+        );
+        selected
+    }
+
+    #[test]
+    fn selected_audit_selection_preserves_literal_order_and_conversion_attendance() {
+        let statuses = [
+            "",
+            "reveal_submitted",
+            "Rejected",
+            "rejected",
+            "rejected ",
+            "failed_submission",
+            "failed_adapter",
+            "reveal_submitted\n",
+            "REVEAL_SUBMITTED",
+            " rejected",
+            "rejected\0",
+            "鏈😀",
+            "failed_adapter",
+            "rejected",
+            "pending",
+            "\0",
+            "failed_adapter\u{200b}",
+            "\u{feff}rejected",
+            "failed_submissioN",
+            "é",
+        ];
+        let mut records: Vec<_> = statuses
+            .iter()
+            .enumerate()
+            .map(|(index, status)| record(index as u64, status))
+            .collect();
+        records[13] = records[3].clone();
+        let selected = compare(records, &[1, 3, 5, 6, 12, 13]);
+        assert_eq!(selected[1], selected[5]);
+    }
+
+    #[test]
+    fn selected_audit_selection_accepts_empty_and_full_journal_count() {
+        use trnm_worker_task_state_boundary::audit_selection::{
+            select_statuses, SelectionError, MAX_RECORDS,
+        };
+
+        assert_eq!(MAX_RECORDS, crate::worker_journal::MAX_LOG_RECORDS);
+        assert!(compare(Vec::new(), &[]).is_empty());
+        let template: MessageIngressRecord = serde_json::from_value(serde_json::json!({
+            "request_id": "",
+            "task_id": 7,
+            "channel": "",
+            "user_id": "",
+            "session_id": "",
+            "text": "",
+            "idempotency_key": "",
+            "status": "reveal_submitted?",
+            "created_at_unix_ms": 0
+        }))
+        .unwrap();
+        let mut records = vec![template; MAX_RECORDS];
+        records[0].status = "rejected".to_string();
+        records[MAX_RECORDS / 2].status = "failed_submission".to_string();
+        records[MAX_RECORDS / 2].task_id = u64::MAX;
+        records[MAX_RECORDS - 1] = records[0].clone();
+        let frame_bytes = 8 + records
+            .iter()
+            .map(|rec| 4 + rec.status.len())
+            .sum::<usize>();
+        assert!(frame_bytes > 1 << 20);
+        let selected = compare(records, &[0, MAX_RECORDS / 2, MAX_RECORDS - 1]);
+        assert_eq!(selected[0], selected[2]);
+        assert_eq!(selected[1].task_id, u64::MAX);
+        assert_eq!(
+            select_statuses(&vec![""; MAX_RECORDS + 1]),
+            Err(SelectionError::InvalidInput)
+        );
+    }
+
+    #[test]
+    fn selected_audit_selection_preserves_statuses_beyond_fixture_extents() {
+        for bytes in [(1 << 20) + 1, (17 << 20) + 1] {
+            let mut excluded = record(8, "");
+            excluded.status = "q".repeat(bytes);
+            excluded.status.push_str("\0鏈😀");
+            let selected = compare(
+                vec![
+                    record(2, "reveal_submitted"),
+                    excluded,
+                    record(2, "failed_adapter"),
+                ],
+                &[0, 2],
+            );
+            assert_eq!(selected.len(), 2);
+        }
+        let mut full = record(9, "");
+        let overhead = serde_json::to_vec(&full).unwrap().len() + 1;
+        let bytes = crate::worker_journal::MAX_LOG_BYTES as usize - overhead;
+        assert!(bytes > 17 << 20);
+        // ASCII needs no JSON expansion: this one complete record plus its
+        // newline exactly fits the original journal's 64-MiB file capacity.
+        full.status = "x".repeat(bytes);
+        assert!(compare(vec![full], &[]).is_empty());
+    }
+
+    #[test]
+    fn selected_audit_export_preserves_io_order_and_actual_artifact_bytes() {
+        let directory = tempfile::tempdir().unwrap();
+        let journal = directory.path().join("ingress.jsonl");
+        let destination = directory.path().join("new-output");
+        let records = vec![
+            record(2, "rejected"),
+            record(9, "Rejected"),
+            record(2, "rejected"),
+        ];
+        let mut valid = Vec::new();
+        for rec in &records {
+            valid.extend_from_slice(&serde_json::to_vec(rec).unwrap());
+            valid.push(b'\n');
+        }
+        let mut malformed = valid.clone();
+        // This status would be excluded, but its incomplete typed row must
+        // still fail the original whole-journal decoder before selection.
+        malformed.extend_from_slice(b"{\"status\":\"pending\"}\n");
+        fs::write(&journal, &malformed).unwrap();
+        let native_calls = AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get());
+        let conversions = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let error = handle_export_audit(journal.clone(), destination.join("audit.md")).unwrap_err();
+        assert!(error.to_string().contains("invalid worker journal record"));
+        assert!(!destination.exists());
+        assert_eq!(fs::read(&journal).unwrap(), malformed);
+        assert_eq!(
+            AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get()),
+            native_calls
+        );
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            conversions
+        );
+
+        let expected = collect_audit_exports_original(records);
+        let expected_index =
+            serde_json::to_vec_pretty(&build_audit_export_index(&expected)).unwrap();
+        let mut expected_jsonl = Vec::new();
+        for row in &expected {
+            expected_jsonl.extend_from_slice(&serde_json::to_vec(row).unwrap());
+            expected_jsonl.push(b'\n');
+        }
+        let expected_markdown = render_enterprise_audit_markdown_original(&expected).into_bytes();
+        fs::write(&journal, &valid).unwrap();
+        for (extension, wanted) in [("jsonl", expected_jsonl), ("md", expected_markdown)] {
+            let output = destination.join(format!("audit.{extension}"));
+            let calls = AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get());
+            handle_export_audit(journal.clone(), output.clone()).unwrap();
+            assert_eq!(
+                AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get()),
+                calls + 1
+            );
+            assert_eq!(fs::read(&output).unwrap(), wanted);
+            assert_eq!(
+                fs::read(audit_export_index_path(&output)).unwrap(),
+                expected_index
+            );
+            assert_eq!(fs::read(&journal).unwrap(), valid);
+
+            fs::write(&journal, &malformed).unwrap();
+            let before_calls = AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get());
+            assert!(handle_export_audit(journal.clone(), output.clone()).is_err());
+            assert_eq!(fs::read(&output).unwrap(), wanted);
+            assert_eq!(
+                fs::read(audit_export_index_path(&output)).unwrap(),
+                expected_index
+            );
+            assert_eq!(
+                AUDIT_SELECTION_NATIVE_CALLS.with(|counter| counter.get()),
+                before_calls
+            );
+            fs::write(&journal, &valid).unwrap();
+        }
+    }
 }
 
 pub(crate) fn handle_query_audit(

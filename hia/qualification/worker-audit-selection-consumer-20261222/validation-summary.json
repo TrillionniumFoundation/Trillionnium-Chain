@@ -1,0 +1,38 @@
+{
+  "actual_rust_test_executions": 851,
+  "exact_elf_refusals": 26,
+  "existing_audit_cli_invocations": 16,
+  "formal_result": {
+    "bytes": 448666,
+    "sha256": "79ac85adbdacd2f91d64361fb80c8f8439b123bc4eb101f649e050ea26a49ded"
+  },
+  "formal_source_files": 592,
+  "integration_parent": "d077af73296b4e61f07aff93afbcd64073fa36ed",
+  "native_and_pure_oracle_tests": 30,
+  "native_decision_objects": 15,
+  "new_audit_cli_exact_refusals": 32,
+  "new_audit_cli_successes": 20,
+  "ordinary_required_objects": 14,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "profile_observations": 10,
+  "rust_tests": {
+    "default": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 407
+    },
+    "selfhost": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 424
+    }
+  },
+  "schema": "trnm.worker-audit-selection-qualified-summary.v1",
+  "source_files": 593,
+  "source_guards": 66,
+  "status": "PASS",
+  "unit_required_objects": 15,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

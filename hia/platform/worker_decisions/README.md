@@ -326,3 +326,37 @@ The ordinary artifact requires sixteen combined native objects and the unit-test
 artifact requires seventeen. Original internal concurrency and the 500 ms journal
 deadline remain unchanged. See
 [the complete combined qualification](../../qualification/worker-complete-clock-state-composition-20261222/README.md).
+
+
+## Complete audit selection consumer — 2026-12-22
+
+The selected audit export sends every original UTF-8 status, in source order,
+to the existing HIA selection entry before record conversion or output I/O.
+That entry owns every selection bit. The caller retains complete journal
+parsing, the original journal byte bound, output materialization and index
+creation. The typed borrowed-buffer boundary preserves empty, NUL, Unicode and
+very long excluded statuses without adding a one-MiB or seventeen-MiB cap.
+Native refusal remains an error; there is no Rust predicate fallback.
+
+This increment adds the audit selection object to the retained fourteen-object
+archive. The fifteen-object archive requires fourteen decision entries in an
+ordinary selected Worker and fifteen in its unit-test executable. The original
+fourteen objects and separately bound clock artifacts remain unchanged.
+
+Qualification passed 407 default and 424 selected unit tests plus ten integration
+tests per profile: 851 Rust test executions. Both strict Clippy modes, workspace
+formatting, sixteen retained audit CLI calls, 104 clock observations, twenty-six
+exact ELF controls and all ten build-profile cases passed. Sixty-six source
+guards and thirty native/pure oracle tests also passed in their retained runs.
+
+The additional real CLI qualification contains twenty successful processes and
+thirty-two exact exit-code-1 refusals. It retains complete near-64-MiB and
+64-MiB-plus-one journals, late malformed tails, original input bytes and
+unchanged pre-existing export/index files. Its binaries are the actual ordinary
+test-profile artifacts from formal qualification. All 593 union source files
+match the qualified snapshots and staged Git blobs. See
+[the complete audit selection qualification](../../qualification/worker-audit-selection-consumer-20261222/README.md).
+
+Whole-Worker and whole-chain native completion, production activation and
+package retirement remain false. The original eight-worker concurrency and
+500 ms journal deadline remain unchanged.

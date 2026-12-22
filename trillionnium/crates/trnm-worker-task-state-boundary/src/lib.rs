@@ -15,6 +15,9 @@ pub mod audit_markdown;
 pub mod audit_reputation;
 
 #[cfg(worker_decisions_hia)]
+pub mod audit_selection;
+
+#[cfg(worker_decisions_hia)]
 pub mod error_truncate;
 
 #[cfg(worker_clock_hia)]

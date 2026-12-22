@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The Markdown outer inverse first recovers the exact reputation-selected parent.
+The selection inverse first recovers the exact Markdown-selected parent.
+The Markdown inverse then recovers the exact reputation-selected parent.
 The existing conversion inverse then recovers the whole original file. Each
 selected region and retained body has an independent fixed identity; changed
 callers, helpers, retained tests or extra bytes are rejected as well.
@@ -63,6 +64,23 @@ MARKDOWN_RETAINED_SIGNATURE = (MARKDOWN_RETAINED_DECLARATION
                                + b"\n    exports: &[EnterpriseAuditExportRecord],\n"
                                  b") -> String {\n")
 
+SELECTION_PARENT_BYTES = 35932
+SELECTION_PARENT_SHA256 = "1959962b00a68ad12ff5e40c022c6cfb8e9cc2bda8278cc11b0b29cc759b79ec"
+SELECTION_ORIGINAL_BYTES = 1584
+SELECTION_ORIGINAL_SHA256 = "19fe2cd67dd0ca678d5aec927249f40eb4d507124ac4e9779f2ae61c03b4ebde"
+SELECTION_FILTER_BYTES = 288
+SELECTION_FILTER_SHA256 = "63200753f15a339a726313747b48da2677d060be9d90f38f9c99b639dddc3958"
+SELECTION_SELECTED_BYTES = 12482
+SELECTION_SELECTED_SHA256 = "5af02620bbaf605ad8f28b7fd75ccc2e48bc1fddafbac4eb3af88cd6cce83fb1"
+SELECTION_REGION_START = b"pub(crate) fn handle_export_audit("
+SELECTION_REGION_END = b"pub(crate) fn handle_query_audit("
+SELECTION_RETAINED_DECLARATION = CFG + b"fn collect_audit_exports_original("
+SELECTION_RETAINED_SIGNATURE = (SELECTION_RETAINED_DECLARATION
+                                + b"\n    records: Vec<MessageIngressRecord>,\n"
+                                  b") -> Vec<EnterpriseAuditExportRecord> {\n")
+SELECTION_RETAINED_END = b"    exports\n}\n"
+SELECTION_CALL = b"    let exports = collect_audit_exports(records)?;\n\n"
+
 
 def require(value, message):
     if not value:
@@ -102,9 +120,46 @@ def markdown_selected_region(raw):
     return start, end
 
 
+def selection_selected_region(raw):
+    require(raw.count(SELECTION_REGION_START) == raw.count(SELECTION_REGION_END) == 1,
+            "Selected audit selection region boundary differs")
+    start, end = raw.index(SELECTION_REGION_START), raw.index(SELECTION_REGION_END)
+    require(end > start and exact(raw[start:end], SELECTION_SELECTED_BYTES,
+                                 SELECTION_SELECTED_SHA256),
+            "Selected audit selection region bytes differ")
+    return start, end
+
+
+def recover_selection_parent(raw):
+    if exact(raw, SELECTION_PARENT_BYTES, SELECTION_PARENT_SHA256):
+        return raw
+    start, end = selection_selected_region(raw)
+    region = raw[start:end]
+    retained = converter_block(region, SELECTION_RETAINED_DECLARATION)
+    require(retained.startswith(SELECTION_RETAINED_SIGNATURE)
+            and retained.endswith(SELECTION_RETAINED_END),
+            "Retained original selection helper signature changed")
+    original_filter = retained[len(SELECTION_RETAINED_SIGNATURE):-len(SELECTION_RETAINED_END)]
+    require(exact(original_filter, SELECTION_FILTER_BYTES, SELECTION_FILTER_SHA256),
+            "Retained original audit selection loop changed")
+    handler = converter_block(region, SELECTION_REGION_START)
+    require(handler.count(SELECTION_CALL) == 1, "Selected audit selection caller changed")
+    original = handler.replace(SELECTION_CALL, original_filter, 1) + b"\n"
+    require(exact(original, SELECTION_ORIGINAL_BYTES, SELECTION_ORIGINAL_SHA256),
+            "Retained original audit export handler changed")
+    parent = raw[:start] + original + raw[end:]
+    require(exact(parent, SELECTION_PARENT_BYTES, SELECTION_PARENT_SHA256),
+            "Retained Markdown-selected audit parent changed")
+    return parent
+
+
 def recover_markdown_parent(raw):
     if exact(raw, MARKDOWN_PARENT_BYTES, MARKDOWN_PARENT_SHA256):
         return raw
+    # Preserve the existing strict Markdown diagnostic on a changed inner layer.
+    # The selection layer has no authority to normalize or relax that region.
+    markdown_selected_region(raw)
+    raw = recover_selection_parent(raw)
     start, end = markdown_selected_region(raw)
     region = raw[start:end]
     escape = converter_block(region, MARKDOWN_ESCAPE_DECLARATION)
@@ -165,6 +220,7 @@ def original_audit_binding(root=ROOT):
     active = path.read_bytes()
     selected_region(active)
     markdown_selected_region(active)
+    selection_selected_region(active)
     return {
         "retained_file_bytes": ORIGINAL_BYTES,
         "retained_file_sha256": ORIGINAL_SHA256,
@@ -184,5 +240,13 @@ def original_audit_binding(root=ROOT):
         "original_markdown_renderer_sha256": MARKDOWN_RENDERER_SHA256,
         "markdown_selected_region_bytes": MARKDOWN_SELECTED_BYTES,
         "markdown_selected_region_sha256": MARKDOWN_SELECTED_SHA256,
+        "selection_parent_file_bytes": SELECTION_PARENT_BYTES,
+        "selection_parent_file_sha256": SELECTION_PARENT_SHA256,
+        "original_selection_region_bytes": SELECTION_ORIGINAL_BYTES,
+        "original_selection_region_sha256": SELECTION_ORIGINAL_SHA256,
+        "original_selection_filter_bytes": SELECTION_FILTER_BYTES,
+        "original_selection_filter_sha256": SELECTION_FILTER_SHA256,
+        "selection_selected_region_bytes": SELECTION_SELECTED_BYTES,
+        "selection_selected_region_sha256": SELECTION_SELECTED_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

@@ -44,6 +44,8 @@ ENTRIES = (
      "trnm_worker_audit_cell_fragment_hia_v1"),
     ("audit_reputation_fragment", "hia/src/worker_agent/audit_reputation_fragment.hepta",
      "trnm_worker_audit_reputation_fragment_hia_v1"),
+    ("audit_select", "hia/src/worker_agent/audit_select.hepta",
+     "trnm_worker_audit_select_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -75,6 +77,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_selection.rs",
 )
 
 
@@ -110,6 +113,9 @@ def source_map():
                   ROOT / "hia/tests/test_worker_audit_active_table_tokens.py",
                   ROOT / "hia/tests/test_worker_audit_cell_fragment.py",
                   ROOT / "hia/tests/test_worker_audit_reputation_fragment.py",
+                  ROOT / "hia/tests/test_worker_audit_select.py",
+                  ROOT / "hia/tests/test_worker_audit_selection_cli.py",
+                  ROOT / "hia/platform/worker_decisions/audit_selection_cli.py",
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))

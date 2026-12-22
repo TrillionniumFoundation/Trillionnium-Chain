@@ -8,9 +8,11 @@ from pathlib import Path
 import struct
 import subprocess
 import unittest
+from unittest.mock import patch
 
 from hia.tests.native_support import NativeModule
 from hia.tests.test_worker_audit_jsonl_row import FIELDS, ROOT, frame
+from hia.tests.worker_audit_original import read_original_audit, converter_block
 
 
 SELECTOR = ROOT / "hia/src/worker_agent/audit_select.hepta"
@@ -77,6 +79,9 @@ class WorkerAuditSelect(unittest.TestCase):
 
 
 def original_inputs():
+    # The historical CLI oracle must still recover the whole original module
+    # before any Git receipt, compiler, or native test artifact is requested.
+    read_original_audit()
     cmd = ["git", "status", "--porcelain=v1", "--untracked-files=all", "--", *ORIGINAL_PATHS]
     if subprocess.check_output(cmd, cwd=ROOT):
         raise AssertionError("Original Worker build source is locally modified")
@@ -230,6 +235,26 @@ def main():
     target = args.cargo_target.resolve() if args.cargo_target else output / "cargo-target"
     binary, receipt = build_worker(output, target)
     print(json.dumps(observe_cli(binary, receipt, output), sort_keys=True))
+
+
+class WorkerAuditSelectSource(unittest.TestCase):
+    def test_literal_status_domain_matches_strictly_recovered_original_handler(self):
+        original = read_original_audit()
+        handler = converter_block(original, b"pub(crate) fn handle_export_audit(")
+        clause = b'"reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"'
+        self.assertEqual(handler.count(clause), 1)
+        self.assertEqual(tuple(part.strip().strip(b'"').decode("ascii")
+                               for part in clause.split(b"|")), INCLUDED)
+        self.assertIn(b"for rec in &records {", handler)
+        self.assertIn(b"rec.status.as_str(),", handler)
+        self.assertNotIn(b"RequestStatus", handler)
+
+    def test_original_source_integrity_gate_precedes_git_and_any_worker_build(self):
+        with patch(__name__ + ".read_original_audit", side_effect=ValueError("source changed")), \
+                patch.object(subprocess, "check_output") as commands:
+            with self.assertRaisesRegex(ValueError, "source changed"):
+                original_inputs()
+            commands.assert_not_called()
 
 
 if __name__ == "__main__":

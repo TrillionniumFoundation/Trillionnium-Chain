@@ -1,5 +1,5 @@
 // Generated from the pinned full clock owner; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "0972e3623437e3a0c1119805d3babdc9cd2bc2584ec80d09f1800b13a17d09c1";
+pub const MANIFEST_SHA256: &str = "a2c961609d1a6d9d23b454b01273daabfde0f9b57ef8ad0ea055dbf3ab08f2dd";
 pub const MANIFEST_BYTES: usize = 17658;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
@@ -101,5 +101,5 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs", 8150, "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs", 5369, "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"),
     ("trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs", 6072, "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"),
-    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5021, "f8f72725219a46faa5c6b31fca6dc444e13f55514fda60dcfa76156530aa3c43"),
+    ("trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs", 5076, "b488a59b18ebf51a83362e7928fe63571268b6059739dff404a013bed52a7e06"),
 ];

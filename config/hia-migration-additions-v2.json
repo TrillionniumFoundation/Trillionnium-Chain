@@ -310,6 +310,14 @@
       "hia/platform/worker_decisions/audit_cli.py",
       "hia/tests/test_worker_audit_original.py",
       "hia/tests/test_worker_audit_active_composition.py"
+    ],
+    "worker-agent/audit-select": [
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/audit_selection_cli.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_selection_cli.py"
     ]
   },
   "native_foundations": [

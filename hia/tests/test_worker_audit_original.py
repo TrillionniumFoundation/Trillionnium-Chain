@@ -316,5 +316,123 @@ class AuditOriginalRecovery(unittest.TestCase):
                 compiler.assert_not_called()
 
 
+class AuditSelectionRecovery(unittest.TestCase):
+    def setUp(self):
+        self.active = (reference.ROOT / reference.AUDIT).read_bytes()
+
+    def test_selection_outer_inverse_restores_exact_markdown_parent_and_original_chain(self):
+        parent = reference.recover_selection_parent(self.active)
+        self.assertEqual(len(parent), 35932)
+        self.assertEqual(sha256(parent).hexdigest(),
+                         "1959962b00a68ad12ff5e40c022c6cfb8e9cc2bda8278cc11b0b29cc759b79ec")
+        self.assertEqual(reference.recover_selection_parent(parent), parent)
+        self.assertEqual(reference.recover_markdown_parent(self.active),
+                         reference.recover_markdown_parent(parent))
+        self.assertEqual(reference.recover_original_audit(self.active),
+                         reference.recover_original_audit(parent))
+        start, end = reference.selection_selected_region(self.active)
+        self.assertEqual(end - start, 12482)
+        self.assertEqual(sha256(self.active[start:end]).hexdigest(),
+                         reference.SELECTION_SELECTED_SHA256)
+        handler = reference.converter_block(parent, reference.SELECTION_REGION_START) + b"\n"
+        self.assertEqual(len(handler), 1584)
+        self.assertEqual(sha256(handler).hexdigest(), reference.SELECTION_ORIGINAL_SHA256)
+
+    def test_selection_caller_finishes_full_load_and_collection_before_output_side_effects(self):
+        handler = reference.converter_block(self.active, reference.SELECTION_REGION_START)
+        operations = (b"let records = load_ingress_records(&ingress_file)?;",
+                      b"let exports = collect_audit_exports(records)?;",
+                      b"fs::create_dir_all(parent)?;",
+                      b"let mut file = fs::File::create(&output_file)?;",
+                      b"file.write_all(render_enterprise_audit_markdown(&exports).as_bytes())?;",
+                      b"let index = build_audit_export_index(&exports);",
+                      b"fs::write(&index_file, serde_json::to_string_pretty(&index)?)?;")
+        self.assertEqual([handler.count(operation) for operation in operations], [1] * len(operations))
+        positions = [handler.index(operation) for operation in operations]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn(b"matches!", handler)
+        self.assertNotIn(b"RequestStatus", handler)
+
+    def test_selection_dispatch_sends_every_raw_status_before_conversion(self):
+        dispatch = reference.converter_block(self.active, b"fn collect_audit_exports(")
+        self.assertIn(b"#[cfg(worker_decisions_hia)]\n    {\n"
+                      b"        collect_audit_exports_selected(records)\n    }", dispatch)
+        self.assertIn(b"#[cfg(not(worker_decisions_hia))]\n    {\n"
+                      b"        Ok(collect_audit_exports_original(records))\n    }", dispatch)
+        selected = reference.converter_block(self.active, b"fn collect_audit_exports_selected(")
+        inputs = b"records.iter().map(|rec| rec.status.as_str()).collect()"
+        native = b"trnm_worker_task_state_boundary::audit_selection::select_statuses(&statuses)"
+        output = b"for (rec, selected) in records.iter().zip(selection)"
+        conversion = b"exports.push(to_enterprise_audit_export(rec));"
+        self.assertEqual([selected.count(value) for value in (inputs, native, output, conversion)],
+                         [1, 1, 1, 1])
+        self.assertLess(selected.index(inputs), selected.index(native))
+        self.assertLess(selected.index(native), selected.index(output))
+        self.assertLess(selected.index(output), selected.index(conversion))
+        for forbidden in (b"matches!", b"RequestStatus", b".filter(", b".trim(",
+                          b"collect_audit_exports_original(", b".len() >", b"fs::"):
+            self.assertNotIn(forbidden, selected)
+
+    def test_selection_selected_caller_mask_retained_loop_and_test_mutations_refuse(self):
+        start, end = reference.selection_selected_region(self.active)
+        region = self.active[start:end]
+        mutations = (
+            (reference.SELECTION_CALL, b"    let exports = collect_audit_exports(Vec::new())?;\n\n"),
+            (b"collect_audit_exports_selected(records)", b"collect_audit_exports_selected(Vec::new())"),
+            (b"rec.status.as_str()).collect()", b"rec.request_id.as_str()).collect()"),
+            (b"select_statuses(&statuses)", b"select_statuses(&[])"),
+            (b"records.iter().zip(selection)", b"records.iter().rev().zip(selection)"),
+            (b"        if selected {", b"        if !selected {"),
+            (b'"reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"',
+             b'"reveal_submitted" | "Rejected" | "failed_submission" | "failed_adapter"'),
+            (b"assert_eq!(selected, original);", b"assert_eq!(selected, selected);"),
+            (b"native_calls + 1", b"native_calls + 0"),
+            (b"for bytes in [(1 << 20) + 1, (17 << 20) + 1]",
+             b"for bytes in [(1 << 10) + 1, (17 << 10) + 1]"),
+        )
+        for before, after in mutations:
+            self.assertIn(before, region)
+            changed = self.active[:start] + region.replace(before, after, 1) + self.active[end:]
+            with self.subTest(before=before), self.assertRaisesRegex(
+                    ValueError, "Selected audit selection region bytes differ"):
+                reference.recover_original_audit(changed)
+
+    def test_selection_missing_duplicate_cfg_signature_boundary_and_suffix_refuse(self):
+        start, end = reference.selection_selected_region(self.active)
+        region = self.active[start:end]
+        candidates = (
+            self.active[:start] + self.active[end:],
+            self.active[:start] + region + region + self.active[end:],
+            self.active.replace(reference.SELECTION_RETAINED_DECLARATION,
+                                b"fn collect_audit_exports_original(", 1),
+            self.active.replace(reference.SELECTION_RETAINED_SIGNATURE,
+                                reference.SELECTION_RETAINED_SIGNATURE.replace(b"records:", b"other:"), 1),
+            self.active + reference.SELECTION_REGION_END,
+            self.active[:end] + b"// unreviewed selector bytes\n" + self.active[end:],
+            self.active + b"\n// unreviewed suffix\n",
+        )
+        for changed in candidates:
+            self.assertNotEqual(changed, self.active)
+            with self.subTest(identity=sha256(changed).hexdigest()), self.assertRaises(ValueError):
+                reference.recover_original_audit(changed)
+
+    def test_selection_binding_rejects_markdown_parent_rollback(self):
+        parent = reference.recover_selection_parent(self.active)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            audit = root / reference.AUDIT
+            audit.parent.mkdir(parents=True)
+            audit.write_bytes(self.active)
+            binding = reference.original_audit_binding(root)
+            self.assertEqual(binding["selection_parent_file_bytes"], 35932)
+            self.assertEqual(binding["selection_parent_file_sha256"], reference.SELECTION_PARENT_SHA256)
+            self.assertEqual(binding["original_selection_filter_bytes"], 288)
+            self.assertEqual(binding["selection_selected_region_bytes"], 12482)
+            audit.write_bytes(parent)
+            self.assertEqual(reference.read_original_audit(audit), reference.recover_original_audit(parent))
+            with self.assertRaisesRegex(ValueError, "Selected audit selection region bytes differ"):
+                reference.original_audit_binding(root)
+
+
 if __name__ == "__main__":
     unittest.main()
