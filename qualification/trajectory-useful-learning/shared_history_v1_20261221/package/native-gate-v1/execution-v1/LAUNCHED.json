@@ -1,0 +1,19 @@
+{
+  "child_pid": 1040144,
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_useful_learning_gate",
+    "test_checkpoint_transport",
+    "test_checkpoint_owner",
+    "test_hepta_g4_trial_bridge",
+    "test_hepta_g4_trial_native_owner",
+    "test_checkpoint_completion",
+    "test_checkpoint_shared_history"
+  ],
+  "cwd": "/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/source/qualification/trajectory-useful-learning",
+  "time_unix_ns": 1797968484492953025
+}

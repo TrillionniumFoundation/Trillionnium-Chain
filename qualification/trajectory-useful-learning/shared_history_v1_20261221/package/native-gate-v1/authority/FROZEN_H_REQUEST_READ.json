@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\"atomic_snapshot\":false,\"encoding\":\"utf-8\",\"files\":[{\"eof\":true,\"path\":\"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/control/H_REQUEST_V1.json\",\"sha256\":\"5ab413442b80b221bb9224abd0d92e45c1b925a8f8190d6a3de6c47e54f07703\",\"size\":620,\"text\":\"{\\n  \\\"args\\\": [\\n    \\\"-B\\\",\\n    \\\"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/control/run_native_gate_v1.py\\\"\\n  ],\\n  \\\"cpu_quota_percent\\\": 100,\\n  \\\"cwd\\\": \\\"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/source/qualification/trajectory-useful-learning\\\",\\n  \\\"env\\\": {\\n    \\\"HEPTA_CHAIN_CONTROL_FREEZE_SHA\\\": \\\"a0bebfd27e2f9374eb8cfb1fb7e3ececd45ac5f0f79c01bab86248a242c986f7\\\",\\n    \\\"PYTHONDONTWRITEBYTECODE\\\": \\\"1\\\"\\n  },\\n  \\\"executable\\\": \\\"/usr/bin/python3\\\",\\n  \\\"host\\\": \\\"desktop\\\",\\n  \\\"idempotency_key\\\": \\\"chain-history-native-90-gate-d01ae8c518bc-v1\\\",\\n  \\\"memory_max_bytes\\\": 536870912,\\n  \\\"nice\\\": 15,\\n  \\\"timeout_seconds\\\": 390\\n}\\n\",\"version\":\"2050:38411375:620:1797968246259981329:1797968246264092016\"}],\"snapshot_scope\":\"independent_file\",\"truncated\":false}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

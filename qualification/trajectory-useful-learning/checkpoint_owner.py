@@ -91,10 +91,12 @@ class _TransitionPlan:
 
 
 class TrialOwner:
-    def __init__(self, policy, client, objects):
+    def __init__(self, policy, client, objects, *, materializer=None):
         gate.require(type(policy) is OwnerPolicy, "owner policy type")
         policy.validate()
         self.policy, self.client, self.objects = policy, client, objects
+        gate.require(materializer is None or materializer.objects is objects, "materializer object binding")
+        self._materializer = materializer
 
     def _load(self):
         raw = self.client.load(self.policy.owner_scope)
@@ -274,6 +276,11 @@ class TrialOwner:
         return tuple(result)
 
     def _materialize_plan(self, planned):
+        if self._materializer is not None:
+            gate.require(self._materializer.objects is self.objects, "materializer object binding")
+            self._materializer.materialize(planned)
+            self._verify_materialized_plan(planned)
+            return
         for raw in planned.object_bytes:
             value = decode(raw)
             gate.require(self.objects.put(value) == identity(value), "materialized object identity differs")
@@ -345,6 +352,10 @@ class TrialOwner:
         future_checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
         future_state = decode(planned.state_bytes)
         completions = self._completion_plans(future_checkpoint, future_state)
+        if self._materializer is not None:
+            gate.require(self._materializer.objects is self.objects, "materializer object binding")
+            # A primary write must not heal a pre-existing future closure.
+            self._materializer.preflight((planned, *completions))
         # Every immutable object for the chosen termination path is durable
         # before the primary native CAS can make this head current.
         self._materialize_plan(planned)

@@ -1,0 +1,96 @@
+{
+  "read_chunks": [
+    {
+      "offset": 0,
+      "next_offset": 65536,
+      "chunk_sha256": "00600f2b640fc2e3b456ba8cc3345584cbbae74b5ebb19ccbd076ce09cd89f14",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 65536,
+      "next_offset": 131072,
+      "chunk_sha256": "f2542b3eff2a67193ca9ef3bd0c9e912b667ef79553314dedd6f18fdb56cb3b7",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 131072,
+      "next_offset": 196608,
+      "chunk_sha256": "630eddfeebddf24a08fc0ed0bda0fae572f65e17d1cfd160c40c64ccfeefedfe",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 196608,
+      "next_offset": 262144,
+      "chunk_sha256": "cd794e6ebb8742a94dbd0cb413c8b6424c7c8572b7f8009e761f4a48a2edaa73",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 262144,
+      "next_offset": 327680,
+      "chunk_sha256": "9febe3092194c0ae2424be337ebb5ff49046e8ef190774306ff7fa03a90adfbb",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 327680,
+      "next_offset": 393216,
+      "chunk_sha256": "37121a2d056c501ffefe0359999699870bfcce9687f78f7ac318093ca181d2df",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 393216,
+      "next_offset": 458752,
+      "chunk_sha256": "89a59fb2f4757171788ae233a19de25def76cc17d60ef7b4faf6ffbd807a6703",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": false
+    },
+    {
+      "offset": 458752,
+      "next_offset": 513736,
+      "chunk_sha256": "30f0dc3b73ff3ab9a9efae2bfc45a3e4386f539acf4e74fa2fbf50ce9f2ca647",
+      "version": "16777232:834970381:513736:1797968031122279966:1797968031122279966",
+      "eof": true
+    }
+  ],
+  "write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"mode\":384,\"sha256\":\"64b443e981576663f16a725e3b41b741e8bfa00149e7e3829551944ac54ac8cf\",\"size\":513736,\"version\":\"2050:36973527:513736:1797968218255686448:1797968218261029220\",\"written\":513736}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prepare_status": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"at_unix_ms\": 1797968246677,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a29f4232ac-d253-c625\",\n  \"launch_nonce\": \"2a1897a37cddab3b04daff0910de3615\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 260,\n      \"stored\": 260\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  },
+  "prepare_read": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a29f4232ac-d253-c625\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22636f6d706c65746564223a20747275652c2022726f6f74223a20222f746d702f68657074612d636861696e2d7368617265642d686973746f72792d6e61746976652d6430316165386335313862632d7631222c20226d656d62657273223a2036312c2022736f757263655f66696c6573223a2035332c2022726563656970745f736861323536223a202237326531663961363466653865633961636163623864333866393734343439333162643632656535626130636162313134653136653537666636313131633137222c2022726563656970745f6279746573223a2031333530302c202266756e6374696f6e616c5f73746172746564223a2066616c73657d0a\",\n    \"eof\": true,\n    \"next_offset\": 260,\n    \"offset\": 0,\n    \"size\": 260,\n    \"text\": \"{\\\"completed\\\": true, \\\"root\\\": \\\"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1\\\", \\\"members\\\": 61, \\\"source_files\\\": 53, \\\"receipt_sha256\\\": \\\"72e1f9a64fe8ec9acacb8d38f97444931bd62ee5ba0cab114e16e57ff6111c17\\\", \\\"receipt_bytes\\\": 13500, \\\"functional_started\\\": false}\\n\"\n  }\n}"
+        }
+      ],
+      "structuredContent": null,
+      "isError": false
+    }
+  }
+}

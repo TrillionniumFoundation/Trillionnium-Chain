@@ -1,0 +1,48 @@
+{
+  "schema": "chain-history-v4-independent-review-package-v1",
+  "member_count_excluding_manifest": 5,
+  "regular_file_count_including_manifest": 6,
+  "scope": "Independent static source review and byte checks; 0 application/native/model execution.",
+  "members": [
+    {
+      "path": "INDEPENDENT_SHARED_HISTORY_V4_REVIEW_20261221_ZH.md",
+      "bytes": 12386,
+      "sha256": "963eecc5a987297f77233ae3b9617cdc822c446068b2f89b0410e131ed127822",
+      "git_blob": "d5fe2719a6065bf7799c6de49445ccc1ece260aa",
+      "host_mode": "0o600",
+      "git_mode": "100644"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1111,
+      "sha256": "7136acab5af20a91bb3d9a475f45ae2d8d04ca243e933f89391cbd2234b98fc9",
+      "git_blob": "ff310833efa7a8fca90e5f99522a25c7202a1d49",
+      "host_mode": "0o600",
+      "git_mode": "100644"
+    },
+    {
+      "path": "READ_OBSERVATIONS.json",
+      "bytes": 5913,
+      "sha256": "9bce603e9777f2146b7028eed86886f0794dc2207cd640471c616f358ccf77e2",
+      "git_blob": "e04ca2027cafb7cf00b4e3a4ed9a1da19afe8c9f",
+      "host_mode": "0o600",
+      "git_mode": "100644"
+    },
+    {
+      "path": "SOURCE_MAP.json",
+      "bytes": 5385,
+      "sha256": "64af6a9e2e3e15b673ae69bb80e22225af5a76a526d87a12a6a3fdd6eaf8dbfc",
+      "git_blob": "d8bc9aea81a3ef76aa980b0002d2c2b9c9c8a6e2",
+      "host_mode": "0o600",
+      "git_mode": "100644"
+    },
+    {
+      "path": "STATIC_TEXT_CHECK.json",
+      "bytes": 4478,
+      "sha256": "98d1c37686375ecb15bbe44b9aa08e9db483f874f4213ef5d75d3b6eb6eafb81",
+      "git_blob": "91e56548da807fa76d30831d0deb0bc6d0e2d430",
+      "host_mode": "0o600",
+      "git_mode": "100644"
+    }
+  ]
+}

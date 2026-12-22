@@ -1,0 +1,53 @@
+{
+  "admission": {
+    "cgroup_v2_limits_must_be_read_back": true,
+    "minimum_disk_free_bytes": 1073741824,
+    "minimum_mem_available_bytes": 2147483648,
+    "new_event_result_directory": true,
+    "no_automatic_retry": true,
+    "no_compilation": true,
+    "no_old_target_access": true,
+    "source_binary_exact_before_and_after": true
+  },
+  "binary": "/tmp/hepta-chain-owner-20261219-5f90a61e/trnm-external-node-checkpoint-v2",
+  "binary_sha256": "e8fd925bb8a71ff0c5d37e78f606bff8b55157fc7ffe7feda19e7405f1a9ea14",
+  "candidate_freeze_sha256": "e9913b5b3e1c849574901cc1b971802b5922f205e2235ed80e1a14353b35a5e3",
+  "cleanup": "Only normal fixture-owned temporary directories; preserve task output/source/evidence. No old artifact or target deletion.",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_useful_learning_gate",
+    "test_checkpoint_transport",
+    "test_checkpoint_owner",
+    "test_hepta_g4_trial_bridge",
+    "test_hepta_g4_trial_native_owner",
+    "test_checkpoint_completion",
+    "test_checkpoint_shared_history"
+  ],
+  "comparison_commit": "961a67c380841b82f90af3824a0f7a157fae578f",
+  "event_root": "/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1",
+  "expected_new_tests": 21,
+  "expected_tests": 90,
+  "host": "desktop",
+  "limits": {
+    "affinity": "CPU 1 if allowed; else first allowed CPU above 0; fail if none",
+    "budget_poll_seconds": 0.1,
+    "cgroup_cpu_seconds_since_admission": 240,
+    "cpu_quota_percent": 100,
+    "finalization_grace_seconds": 30,
+    "memory_max_bytes": 536870912,
+    "nice": 15,
+    "outer_H_timeout_seconds": 390,
+    "per_file_bytes": 16777216,
+    "stdout_stderr_limit_each": 8388608,
+    "wall_seconds_guard": 360
+  },
+  "schema": "chain-history-native-gate-plan-v1",
+  "scope": "90 normal unittest cases with original real native owner; not learning efficacy, all-fsync-fault or power-loss qualification",
+  "source_file_count": 53,
+  "source_manifest_sha256": "cd6f689cfe81d17cdf835bfb626f27798108d81472b45867a4084991f40f2de7",
+  "status": "prepared_not_executed_requires_root_review"
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/control/run_native_gate_v1.py\"\n    ],\n    \"created_unix_ms\": 1797968483690,\n    \"cwd\": \"/tmp/hepta-chain-shared-history-native-d01ae8c518bc-v1/source/qualification/trajectory-useful-learning\",\n    \"env_keys\": [\n      \"HEPTA_CHAIN_CONTROL_FREEZE_SHA\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a29f45d56a-d253-c683\",\n    \"idempotency_key\": \"chain-history-native-90-gate-d01ae8c518bc-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a29f45d56a-d253-c683\",\n    \"request_digest\": \"be7a83b950d4dadad0dfb12f08314bb0c890a5328cb76c4a9d3ecfc42e258b5f\",\n    \"request_fingerprint\": 13725427646313323226,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a29f45d56a-d253-c683\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a29f45d56a-d253-c683\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+      "type": "text"
+    }
+  ],
+  "isError": false,
+  "structuredContent": null
+}

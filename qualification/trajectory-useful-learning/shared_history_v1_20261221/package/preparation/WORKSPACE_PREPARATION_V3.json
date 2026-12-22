@@ -1,0 +1,412 @@
+{
+  "actual_branch": "feature/chain-terminal-admission-d01ae8c518bc",
+  "actual_git_head": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "feature/chain-terminal-admission-d01ae8c518bc\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "feature/chain-terminal-admission-d01ae8c518bc\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:PROJECT_BOUNDARY.json"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "bc783d4a37cfce22527c6e4f6c6ac9e3df461235\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:PROJECT_ID"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "ab1dfb68b8bd3859f43feb9a1899c23e8d7985f4\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "44df8f8d5eec880d10da42c12a903c03658cfc65\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-audit-events/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "0252a6a570ac9ac64745697706d994a255602a5a\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-bench/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "70d56f08c4892ec14c7e16b10e534b53224689fd\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-checkpoint-store/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "55f5d41a3c6dcb329f7136b1e665ffe5d8f6d9b3\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-checkpoint-types/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "957d104fd3bab32bfdd69c9dd54a67d025eea8bd\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-control-plane/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "4b41ec5aa5901ba9fb330e0e6990af5e5fbafa47\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-crypto-primitives/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "433712fbe135626c520b88e55c58e62198d50d07\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-data-availability/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c8587cf09dc20b7b5b463bbbcade44957d707415\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-escrow-vault/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "6ff7598967a829c71b634264947e3871cd99c1bd\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-executor/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "6ed0a58b6557204f2384bba131305d3634ef347e\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-governance-guard/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c2196efdc03ccc339c50c98017e3925d2ef3bf98\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-mempool/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "eabcba52f3bb0f8ea8797ca096ba4dc419f175e8\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-mvcc-fee/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "303c9cf5670099d7b544a4aa1a9507f9545f87ca\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-oracle/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "7c04204d59971846729f5dd6133e1fee708cb251\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-peer-lease/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "73687c9dbc823eb90062efb8b21d5c878bb97f7c\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-pon-node/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "140b9af87ebf85d3e05e525c638dc9c65b965a5e\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-protocol/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "ed83f028c9b961cf356d7a8fb96c8c916fe768a5\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-release-bundle/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "3bb6a071982b4c21be5a8a4481d0e46276f42a57\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-research-protocol/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "0cc1c71d4fee1bb88f5db32cf09ae9599109b2a9\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-service-settlement/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "3f86a1e1217381b6fd849c422c078eb5fe36476d\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "8f61cb972d60e67d8b83db6e9111998f372b5c95\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-state-import/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "4a30501a73aa419fd16e130f8b0c69e990fd631c\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-task-kernel/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "27b44911eaefd67ab18a8185b4237a6dd6e9325f\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-transport/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "d87b9de3738ddfce79506a82fc0bba42e960be8c\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-types/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "8372bda8d58e768b97503047a6412bc989872784\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-verification-profiles/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "40c52b49b2bb599e5e4d3fc77281b98b8f0ea24b\n"
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "rev-parse",
+        "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f:trillionnium/crates/trnm-worker-agent/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/hepta-chain-completion-admission-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "c76b97daaafc824a4c1339e1ebf771bf2123656a\n"
+    },
+    {
+      "argv": [
+        "/bin/bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 26, \"branch\": \"feature/chain-terminal-admission-d01ae8c518bc\", \"remote_policy_mutated\": false}\n"
+    }
+  ],
+  "comparison_commit": "961a67c380841b82f90af3824a0f7a157fae578f",
+  "completed": true,
+  "full961a_checkout": false,
+  "materialized_files": 50,
+  "native_or_cargo_executed": false,
+  "new_code_written": false,
+  "source": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/source",
+  "task": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1",
+  "wall_seconds": 0.3046730419737287
+}

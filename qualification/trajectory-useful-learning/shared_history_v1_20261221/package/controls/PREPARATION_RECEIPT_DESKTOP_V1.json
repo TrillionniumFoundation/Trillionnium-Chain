@@ -1,0 +1,380 @@
+{
+  "archive_bytes": 513736,
+  "archive_sha256": "64b443e981576663f16a725e3b41b741e8bfa00149e7e3829551944ac54ac8cf",
+  "completed": true,
+  "control_freeze_sha256": "a0bebfd27e2f9374eb8cfb1fb7e3ececd45ac5f0f79c01bab86248a242c986f7",
+  "functional_started": false,
+  "members": [
+    {
+      "bytes": 8828,
+      "mode": "0o600",
+      "path": "control/AST_TEST_ROSTER_V1.json",
+      "sha256": "539dc7135a30f57aabbdcb558fd646d6de18b00b670ae4b56e584600e5067c5e"
+    },
+    {
+      "bytes": 729,
+      "mode": "0o600",
+      "path": "control/CONTROL_FREEZE_V1.json",
+      "sha256": "a0bebfd27e2f9374eb8cfb1fb7e3ececd45ac5f0f79c01bab86248a242c986f7"
+    },
+    {
+      "bytes": 2109,
+      "mode": "0o600",
+      "path": "control/EXECUTION_PLAN_V1.json",
+      "sha256": "134bdf46e41e2f616f7368f65a3558a4a8347e6b30d8e019f2d3dc82e3568fde"
+    },
+    {
+      "bytes": 14724,
+      "mode": "0o600",
+      "path": "control/EXECUTION_SOURCE_MANIFEST.json",
+      "sha256": "cd6f689cfe81d17cdf835bfb626f27798108d81472b45867a4084991f40f2de7"
+    },
+    {
+      "bytes": 620,
+      "mode": "0o600",
+      "path": "control/H_REQUEST_V1.json",
+      "sha256": "5ab413442b80b221bb9224abd0d92e45c1b925a8f8190d6a3de6c47e54f07703"
+    },
+    {
+      "bytes": 9230,
+      "mode": "0o600",
+      "path": "control/READINESS_TOOL_READ_V1.json",
+      "sha256": "857e3a991813ea5f617f450f06f8e9324cefd31cece0ce6da356d390096128db"
+    },
+    {
+      "bytes": 954,
+      "mode": "0o600",
+      "path": "control/READINESS_TOOL_STATUS_V1.json",
+      "sha256": "1415729b46fd2aa7c4cfb83c7a1ccd03b7bd1d43525d5a71373b2b82a47ecbc7"
+    },
+    {
+      "bytes": 15298,
+      "mode": "0o600",
+      "path": "control/run_native_gate_v1.py",
+      "sha256": "592b74ac15c43cee127a0228011b1cfb88f0a144567b18e6d089729fee632ee4"
+    },
+    {
+      "bytes": 1416,
+      "mode": "0o644",
+      "path": "source/AGENTS.md",
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    },
+    {
+      "bytes": 2002,
+      "mode": "0o644",
+      "path": "source/PROJECT_BOUNDARY.json",
+      "sha256": "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"
+    },
+    {
+      "bytes": 19,
+      "mode": "0o644",
+      "path": "source/PROJECT_ID",
+      "sha256": "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"
+    },
+    {
+      "bytes": 30218,
+      "mode": "0o644",
+      "path": "source/config/portability-inventory-v1.json",
+      "sha256": "e766e17c0b85a79066f09ba609beca4439e91bc66b3039fa7b10f3b00fa0b390"
+    },
+    {
+      "bytes": 1181091,
+      "mode": "0o644",
+      "path": "source/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "sha256": "b379f2fddb86f45a40ec6fba1eadac46c5f108480d5d455a470b8c62797cc88d"
+    },
+    {
+      "bytes": 6315,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/CHECKPOINT_COMPLETION.md",
+      "sha256": "c1a543e16b5dfe0673ab4dbce840c67e73f7677b9cf6cd896cbdaaf36a8657ba"
+    },
+    {
+      "bytes": 17397,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/DURABLE_OWNER.md",
+      "sha256": "8ae2c0984db495b09be68101bed581d4a6c9bbc77dc40a868db9fcdbd4cb2697"
+    },
+    {
+      "bytes": 6826,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/EXPOSURE_HISTORY_V2.md",
+      "sha256": "cae7a6e52684b715a8d43271a8d15ab0f751a4d11fc71b1d88fb0d9cf3d4daac"
+    },
+    {
+      "bytes": 2648,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/check_hepta_g4_trial_native_wire.py",
+      "sha256": "739869e51a6bf549f9b2c90dd1dc76b308b61dc4cde938c0e3b89f08373312b7"
+    },
+    {
+      "bytes": 22125,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/checkpoint_history_codec.py",
+      "sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67"
+    },
+    {
+      "bytes": 12167,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/checkpoint_history_objects.py",
+      "sha256": "7dd4f4c72089b680ca6eed3b6fd62b9527313d88172246fe6686aa4307ca07e9"
+    },
+    {
+      "bytes": 25675,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/checkpoint_owner.py",
+      "sha256": "367639321c1737f96368574128c794b184faf0bc4828758e9682406affb77667"
+    },
+    {
+      "bytes": 13471,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/checkpoint_transport.py",
+      "sha256": "2466f8da4590e61b32ea077f023f9bc443e06cec3f161776fcd667e31664f743"
+    },
+    {
+      "bytes": 13471,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/durable_owner_evidence/run_002/checkpoint_transport.py.source",
+      "sha256": "54f79e2cf54d424b914dacc81fc08dcd02dc0235930a3fb24ee1d14701bdeb02"
+    },
+    {
+      "bytes": 10633,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/hepta_g4_trial_bridge.py",
+      "sha256": "339261a6b922a51edce7848a2abfebe6be36bd9fb3a4d3393605c9c6c767ca8b"
+    },
+    {
+      "bytes": 7487,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/hepta_g4_trial_record.py",
+      "sha256": "70d7eb3d713b201c750be171c59ec470b0dc496b739c6acef2cc02824727289b"
+    },
+    {
+      "bytes": 18979,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/test_checkpoint_completion.py",
+      "sha256": "2e63129792783a9e76cfe05bb7ce9095c490577261a910ce4e0b4792bf56083d"
+    },
+    {
+      "bytes": 25223,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/test_checkpoint_owner.py",
+      "sha256": "12e2b915520c0f557e5f616521e615a85f84af2873b52fae15064c5b68e496d5"
+    },
+    {
+      "bytes": 41848,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py",
+      "sha256": "3d37f70179b6262b122286c95132ef80d677d506ea119597fe5489b9c05db2f4"
+    },
+    {
+      "bytes": 5787,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/test_checkpoint_transport.py",
+      "sha256": "940608a9e2f076c3f333586031c2381c0c92edcbfc9784655f43c3549c119f78"
+    },
+    {
+      "bytes": 15546,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/test_hepta_g4_trial_bridge.py",
+      "sha256": "c0cf18766ae4eb742dbc2e9ee33e19430963938f2f8988d21bd63c92304fea38"
+    },
+    {
+      "bytes": 4848,
+      "mode": "0o600",
+      "path": "source/qualification/trajectory-useful-learning/test_hepta_g4_trial_native_owner.py",
+      "sha256": "4dab659774ea360703b6a81ea8e503bd83092ef12964637ec82a16ce113e07f1"
+    },
+    {
+      "bytes": 17000,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/test_useful_learning_gate.py",
+      "sha256": "97d1af3f65aadd198a1a43f155e5d14b3cb5f5205c9fe54798c464e5fb81219b"
+    },
+    {
+      "bytes": 14861,
+      "mode": "0o644",
+      "path": "source/qualification/trajectory-useful-learning/useful_learning_gate.py",
+      "sha256": "a5392ac05ab1fc64670fa8b9b017953b6bd7a5979af8c3ea14a567720851430f"
+    },
+    {
+      "bytes": 4485,
+      "mode": "0o644",
+      "path": "source/scripts/ci/project_boundary.py",
+      "sha256": "5845b10022c1ce625e864c38a9c69ba1982a1d1efad1dc934cc06f3d8dafda47"
+    },
+    {
+      "bytes": 242,
+      "mode": "0o755",
+      "path": "source/scripts/project-preflight.sh",
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    {
+      "bytes": 2204,
+      "mode": "0o644",
+      "path": "source/trillionnium/Cargo.toml",
+      "sha256": "48e0094090202b3b6d12331965be846a34c2a454ff3dc3717a532f228e4dd50b"
+    },
+    {
+      "bytes": 273,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-audit-events/Cargo.toml",
+      "sha256": "3b3ea395d825949d15125b2de9ebb3f3a1f737ea2fba1f6655123bfe0bc94b81"
+    },
+    {
+      "bytes": 341,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-bench/Cargo.toml",
+      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+    },
+    {
+      "bytes": 1076,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-checkpoint-store/Cargo.toml",
+      "sha256": "be08a5d633f6f5be655738a4e1579fe31a135b50633ad15a4f02fa272aba936c"
+    },
+    {
+      "bytes": 331,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-checkpoint-types/Cargo.toml",
+      "sha256": "fb881e814d9837952b0e291edbbb3bcfa498b8281e139321c556420cf313df15"
+    },
+    {
+      "bytes": 333,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-control-plane/Cargo.toml",
+      "sha256": "680461e37dc91dfac8c9eff9a3e713922fc117f88e0291f0e7fdf4cc735a9adf"
+    },
+    {
+      "bytes": 1016,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+      "sha256": "5ab0c24b08430a326f58c9ce3aa4a85eef538c4b11b2cb08287e5201b41892de"
+    },
+    {
+      "bytes": 1261,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9"
+    },
+    {
+      "bytes": 347,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-escrow-vault/Cargo.toml",
+      "sha256": "d7d15fe56bffccf5035e99702fbff36f19cde68adb978cddcb99cc81c909283e"
+    },
+    {
+      "bytes": 184,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-executor/Cargo.toml",
+      "sha256": "56b26002797bad62e4c078e10357a4cb529a209e80192490394161128a9824a3"
+    },
+    {
+      "bytes": 351,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-governance-guard/Cargo.toml",
+      "sha256": "0beb309f98afc7188026936d9c670be343acc969371cfa552eeb6f3444f1a7bf"
+    },
+    {
+      "bytes": 157,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-mempool/Cargo.toml",
+      "sha256": "a10979af23378c55c2709057f28e1e52c72f76b5092a4d037e33b37444e0d624"
+    },
+    {
+      "bytes": 998,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+      "sha256": "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"
+    },
+    {
+      "bytes": 251,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-oracle/Cargo.toml",
+      "sha256": "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"
+    },
+    {
+      "bytes": 2011,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-peer-lease/Cargo.toml",
+      "sha256": "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"
+    },
+    {
+      "bytes": 2357,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-pon-node/Cargo.toml",
+      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    {
+      "bytes": 684,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-protocol/Cargo.toml",
+      "sha256": "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"
+    },
+    {
+      "bytes": 673,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-release-bundle/Cargo.toml",
+      "sha256": "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"
+    },
+    {
+      "bytes": 442,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-research-protocol/Cargo.toml",
+      "sha256": "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"
+    },
+    {
+      "bytes": 630,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-service-settlement/Cargo.toml",
+      "sha256": "d03746a3a0e9f5449b3f5641276221bde996b0f93d3160ad72f975879900649e"
+    },
+    {
+      "bytes": 594,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml",
+      "sha256": "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"
+    },
+    {
+      "bytes": 408,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-state-import/Cargo.toml",
+      "sha256": "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"
+    },
+    {
+      "bytes": 563,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-task-kernel/Cargo.toml",
+      "sha256": "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"
+    },
+    {
+      "bytes": 395,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-transport/Cargo.toml",
+      "sha256": "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"
+    },
+    {
+      "bytes": 254,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-types/Cargo.toml",
+      "sha256": "a1575bd0372e63bdc5f733a8754ec2ec03caf288d43a74f7383e7953c9657538"
+    },
+    {
+      "bytes": 336,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-verification-profiles/Cargo.toml",
+      "sha256": "a834c59008c5f2ff6c131cba6ed73d7c7ef61ead7ad9eeb154eedae31dc21155"
+    },
+    {
+      "bytes": 577,
+      "mode": "0o644",
+      "path": "source/trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "sha256": "e1b14fd7b321e47f46e61ce1ac229a62720370b1b022d8017a1f16d88629105f"
+    }
+  ],
+  "native_execution": false,
+  "schema": "chain-history-native-input-materialization-v1",
+  "source_files": 53,
+  "target_access": false,
+  "time_unix_ns": 1797968246584421913
+}

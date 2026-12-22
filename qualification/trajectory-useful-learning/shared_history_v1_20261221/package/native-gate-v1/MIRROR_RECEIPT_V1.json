@@ -1,0 +1,70 @@
+{
+  "completed": true,
+  "files": [
+    {
+      "bytes": 2089,
+      "path": "RESULT.json",
+      "sha256": "88ca68041f056e717e1f781a612b873a2862343673ff161a2f976ebabb46b605"
+    },
+    {
+      "bytes": 25457,
+      "path": "CASE_RESULTS.json",
+      "sha256": "0383917ea38e98921ff4cedd133960464cd10c21575877b5f46b1bc6822cd565"
+    },
+    {
+      "bytes": 1700,
+      "path": "OUTPUT_MANIFEST.json",
+      "sha256": "689b98ea4e4086138d4d1e425325f3442de9f1ece173ea022b04ff65925334ce"
+    },
+    {
+      "bytes": 17066,
+      "path": "stderr.log",
+      "sha256": "2c13e63020cf64a61a85286735ed49dedf7aef15c261d65b3c1efbffe4ac47c7"
+    },
+    {
+      "bytes": 403,
+      "path": "ADMISSION.json",
+      "sha256": "86f1877d604fe3a9a09ffa95209273694743c44aee8824357f6966021f2e4ad1"
+    },
+    {
+      "bytes": 243,
+      "path": "BINARY_AFTER.json",
+      "sha256": "a65827aabbe5ad6c8cf4170c21dc0058a077f1f0f4a72282132f7d8fc502702c"
+    },
+    {
+      "bytes": 243,
+      "path": "BINARY_BEFORE.json",
+      "sha256": "a65827aabbe5ad6c8cf4170c21dc0058a077f1f0f4a72282132f7d8fc502702c"
+    },
+    {
+      "bytes": 511,
+      "path": "LAUNCHED.json",
+      "sha256": "3a3935d399dcab8d24e8acc3aaf346b48bbb685253f61f50ef4bec5067ec02b9"
+    },
+    {
+      "bytes": 10054,
+      "path": "SOURCE_AFTER.json",
+      "sha256": "083d2c268c5bf2a5a167f7e8b733eb2c71539022d99da74a9c2ec37984f75bb5"
+    },
+    {
+      "bytes": 10054,
+      "path": "SOURCE_BEFORE.json",
+      "sha256": "083d2c268c5bf2a5a167f7e8b733eb2c71539022d99da74a9c2ec37984f75bb5"
+    },
+    {
+      "bytes": 280,
+      "path": "START.json",
+      "sha256": "cfc29a84d5a33868d0ec0851ff3a2cd8c65bf93cfa47da348666f56014dd8dfb"
+    },
+    {
+      "bytes": 0,
+      "path": "stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "job": "1a29f45d56a-d253-c683",
+  "native_execution_performed_by_mirror": false,
+  "result_sha256": "88ca68041f056e717e1f781a612b873a2862343673ff161a2f976ebabb46b605",
+  "schema": "chain-history-native-gate-main-mirror-v1",
+  "source_host": "desktop"
+}

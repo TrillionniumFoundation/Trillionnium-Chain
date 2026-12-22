@@ -1,0 +1,1484 @@
+diff --git a/qualification/trajectory-useful-learning/checkpoint_history_codec.py b/qualification/trajectory-useful-learning/checkpoint_history_codec.py
+new file mode 100644
+--- /dev/null
++++ b/qualification/trajectory-useful-learning/checkpoint_history_codec.py
+@@ -0,0 +1,377 @@
++"""Closed physical recipes for the existing V2 logical objects.
++
++These recipes do not authorize a transition. They reconstruct canonical bytes
++already selected by the original TrialOwner and native checkpoint authority.
++Only one predecessor and new content are stored; no cumulative reference list.
++"""
++
++from copy import deepcopy
++from dataclasses import asdict
++
++import useful_learning_gate as gate
++from checkpoint_owner import EVENT_SCHEMA, OwnerPolicy, PERMISSIONS, SCHEMA, closed, decode_plan, roots
++from checkpoint_transport import canonical, identity
++
++
++DELTA_SCHEMA = "trajectory-useful-learning-physical-state-delta-v1"
++VIEW_SCHEMA = "trajectory-useful-learning-physical-terminal-view-v1"
++DELTA_SUFFIX = ".state-delta-v1"
++VIEW_SUFFIX = ".terminal-view-v1"
++MAX_HISTORY_NODES = 65_536
++STATE_FIELDS = (
++    "schema policy generation allocated_alpha_ppm study_count closed_studies "
++    "exposure_roots current requests last_event"
++)
++DELTA_FIELDS = (
++    "schema logical_root base_state_root event_root generation request_id operation "
++    "allocated_alpha_ppm study_count exposure_additions closed_append current_delta"
++)
++VIEW_FIELDS = "schema logical_root base_state_root base_generation projection"
++OPERATIONS = ("open_study", "reserve", "challenge", "finish", "abort", "close_study")
++
++
++def _ordered_roots(value, maximum, reason):
++    roots(value, maximum, reason)
++    gate.require(value == sorted(value), reason)
++    return value
++
++
++def _pending(value, plan):
++    closed(value, "trial proposal update_key groups training_roots calibration_roots", "physical pending fields")
++    gate.integer(value["trial"], 1, plan.max_trials, "physical pending trial")
++    closed(value["proposal"], "candidate_root update_digest root_work_id", "physical proposal fields")
++    for item in value["proposal"].values():
++        gate.root(item)
++    gate.root(value["update_key"])
++    for name in ("training_roots", "calibration_roots"):
++        _ordered_roots(value[name], gate.MAX_EXPOSURE_ROOTS, "physical pending sources")
++    groups = value["groups"]
++    if groups is not None:
++        gate.require(type(groups) is list and 1 <= len(groups) <= gate.MAX_GROUPS_PER_TRIAL,
++                     "physical groups capacity")
++        names = {s.name for s in plan.strata}
++        for item in groups:
++            closed(item, "group_root exposure_root stratum", "physical group fields")
++            gate.root(item["group_root"])
++            gate.root(item["exposure_root"])
++            gate.require(item["stratum"] in names, "physical group stratum")
++        gate.require(groups == sorted(groups, key=lambda item: item["group_root"]), "physical group order")
++
++
++def validate_state(value):
++    """Validate the original structural contract, not execution or utility."""
++    closed(value, STATE_FIELDS, "physical owner state fields")
++    gate.require(value["schema"] == SCHEMA, "physical owner state schema")
++    closed(value["policy"], "owner_scope lifetime_alpha_ppm maximum_studies maximum_operations",
++           "physical owner policy fields")
++    policy = OwnerPolicy(**value["policy"])
++    policy.validate()
++    gate.integer(value["generation"], 0, policy.maximum_operations - 1, "physical generation")
++    gate.integer(value["study_count"], 0, policy.maximum_studies, "physical study count")
++    gate.integer(value["allocated_alpha_ppm"], 0, policy.lifetime_alpha_ppm, "physical allocated alpha")
++    _ordered_roots(value["exposure_roots"], gate.MAX_EXPOSURE_ROOTS, "physical global exposure")
++    history = value["closed_studies"]
++    gate.require(type(history) is list and len(history) <= policy.maximum_studies, "physical closed studies")
++    allocated = 0
++    for ordinal, item in enumerate(history, 1):
++        closed(item, "scope plan_digest terminal_object alpha_ppm", "physical closed study fields")
++        gate.require(item["scope"] == policy.study_scope(ordinal), "physical closed study sequence")
++        gate.root(item["plan_digest"])
++        gate.root(item["terminal_object"])
++        gate.integer(item["alpha_ppm"], 1, 100_000, "physical closed study alpha")
++        allocated += item["alpha_ppm"]
++    current = value["current"]
++    if current is not None:
++        closed(current, "plan gate_state", "physical current fields")
++        plan = decode_plan(current["plan"])
++        gate.require(plan.owner_study_scope == policy.study_scope(len(history) + 1),
++                     "physical current study sequence")
++        gate.require(type(current["gate_state"]) is dict, "physical gate state")
++        gate.checked_state(plan, current["gate_state"], gate.digest(current["gate_state"]))
++        gate.require(current["gate_state"]["exposure_roots"] == value["exposure_roots"],
++                     "physical exposure binding")
++        if current["gate_state"]["pending"] is not None:
++            _pending(current["gate_state"]["pending"], plan)
++        allocated += plan.total_alpha_ppm
++    gate.require(allocated == value["allocated_alpha_ppm"], "physical allocation binding")
++    gate.require(len(history) + int(current is not None) == value["study_count"], "physical study accounting")
++    requests = value["requests"]
++    gate.require(type(requests) is dict and len(requests) == value["generation"] + 1,
++                 "physical request accounting")
++    for key, item in requests.items():
++        gate.root(key)
++        gate.root(item)
++    gate.root(value["last_event"])
++    gate.require(value["last_event"] in requests.values(), "physical last event membership")
++    canonical(value)
++    return policy
++
++
++def record_header(record, key, suffix):
++    gate.root(key)
++    if suffix == DELTA_SUFFIX:
++        closed(record, DELTA_FIELDS, "physical delta fields")
++        gate.require(record["schema"] == DELTA_SCHEMA, "physical delta schema")
++        gate.integer(record["generation"], 1, MAX_HISTORY_NODES - 1, "physical delta generation")
++        gate.root(record["event_root"])
++        gate.root(record["request_id"])
++        gate.require(record["operation"] in OPERATIONS, "physical delta operation")
++        gate.integer(record["allocated_alpha_ppm"], 0, 100_000, "physical delta alpha")
++        gate.integer(record["study_count"], 0, 1024, "physical delta studies")
++        _ordered_roots(record["exposure_additions"], gate.MAX_EXPOSURE_ROOTS, "physical exposure additions")
++        gate.require(type(record["closed_append"]) is list and len(record["closed_append"]) <= 1,
++                     "physical closed append")
++        gate.require(type(record["current_delta"]) is dict, "physical current delta")
++    elif suffix == VIEW_SUFFIX:
++        closed(record, VIEW_FIELDS, "physical terminal view fields")
++        gate.require(record["schema"] == VIEW_SCHEMA and record["projection"] == "current",
++                     "physical terminal view schema")
++        gate.integer(record["base_generation"], 0, MAX_HISTORY_NODES - 1, "physical view generation")
++    else:
++        raise ValueError("unknown physical representation")
++    gate.require(record["logical_root"] == key, "physical logical identity binding")
++    gate.root(record["base_state_root"])
++    gate.require(record["base_state_root"] != key, "physical self reference")
++    return record["base_state_root"]
++
++
++def _event(event, record):
++    closed(event, "schema generation before_checkpoint before_state request request_digest result",
++           "physical event fields")
++    gate.require(event["schema"] == EVENT_SCHEMA and identity(event) == record["event_root"],
++                 "physical event identity")
++    gate.require(type(event["generation"]) is int and event["generation"] == record["generation"],
++                 "physical event generation")
++    gate.require(event["before_state"] == record["base_state_root"], "physical event predecessor")
++    gate.root(event["before_checkpoint"])
++    request = event["request"]
++    closed(request, "request_id expected_checkpoint operation payload", "physical event request fields")
++    gate.require(request["request_id"] == record["request_id"] and request["operation"] == record["operation"],
++                 "physical event request binding")
++    gate.require(request["expected_checkpoint"] == event["before_checkpoint"]
++                 and identity(request) == event["request_digest"], "physical event expected binding")
++    gate.require(type(request["payload"]) is dict, "physical event payload")
++    result = event["result"]
++    gate.require(type(result) is dict and all(result.get(name) is False for name in PERMISSIONS),
++                 "physical event cannot grant authority")
++    return request["payload"], result
++
++
++def _append_only(before, after, maximum, reason):
++    gate.require(type(before) is list and type(after) is list, reason)
++    gate.require(after[:len(before)] == before and len(after) - len(before) <= maximum, reason)
++    return deepcopy(after[len(before):])
++
++
++def build_delta(before_key, before, event_key, event, after):
++    validate_state(before)
++    validate_state(after)
++    gate.require(identity(before) == before_key and identity(event) == event_key, "physical builder input identity")
++    gate.require(canonical(before["policy"]) == canonical(after["policy"]), "physical unchanged policy")
++    operation = event["request"]["operation"]
++    gate.require(operation in OPERATIONS, "physical builder operation")
++    exposure = set(before["exposure_roots"])
++    gate.require(exposure <= set(after["exposure_roots"]), "physical exposure removal")
++    left, right = before["current"], after["current"]
++    if operation == "open_study":
++        gate.require(left is None and right is not None, "physical open shape")
++        initial = deepcopy(right["gate_state"])
++        initial.pop("exposure_roots")
++        current = {"kind": "open", "plan": deepcopy(right["plan"]), "initial_gate": initial}
++    elif operation == "close_study":
++        gate.require(left is not None and right is None, "physical close shape")
++        current = {"kind": "close"}
++    else:
++        gate.require(left is not None and right is not None
++                     and canonical(left["plan"]) == canonical(right["plan"]), "physical retained plan")
++        old, new = left["gate_state"], right["gate_state"]
++        current = {
++            "kind": "gate", "next_trial": new["next_trial"],
++            "candidate_append": _append_only(old["candidate_roots"], new["candidate_roots"], 1, "candidate prefix"),
++            "update_append": _append_only(old["update_keys"], new["update_keys"], 1, "update prefix"),
++            "terminal_append": _append_only(old["terminal_digests"], new["terminal_digests"], 1, "terminal prefix"),
++        }
++        if operation == "reserve":
++            current["pending_delta"] = {"kind": "replace", "value": deepcopy(new["pending"])}
++        elif operation == "challenge":
++            gate.require(old["pending"] is not None and new["pending"] is not None, "physical challenge shape")
++            current["pending_delta"] = {"kind": "groups", "value": deepcopy(new["pending"]["groups"])}
++        else:
++            gate.require(new["pending"] is None, "physical terminal pending")
++            current["pending_delta"] = {"kind": "clear"}
++    record = {
++        "schema": DELTA_SCHEMA, "logical_root": identity(after), "base_state_root": before_key,
++        "event_root": event_key, "generation": after["generation"],
++        "request_id": event["request"]["request_id"], "operation": operation,
++        "allocated_alpha_ppm": after["allocated_alpha_ppm"], "study_count": after["study_count"],
++        "exposure_additions": sorted(set(after["exposure_roots"]) - exposure),
++        "closed_append": _append_only(before["closed_studies"], after["closed_studies"], 1, "closed study prefix"),
++        "current_delta": current,
++    }
++    check = deepcopy(before)
++    apply_delta_in_place(check, record, event)
++    gate.require(canonical(check) == canonical(after), "physical recipe changes logical bytes")
++    canonical(record)
++    return record
++
++
++def apply_delta_in_place(state, record, event):
++    """Apply one fixed typed recipe to a private working state, validating its root."""
++    key = record.get("logical_root")
++    record_header(record, key, DELTA_SUFFIX)
++    policy = validate_state(state)
++    gate.require(identity(state) == record["base_state_root"], "physical base state identity")
++    gate.require(state["generation"] + 1 == record["generation"], "physical predecessor generation")
++    payload, result = _event(event, record)
++    gate.require(record["request_id"] not in state["requests"], "physical repeated request")
++    operation = record["operation"]
++    additions = record["exposure_additions"]
++    exposed = set(state["exposure_roots"])
++    gate.require(not exposed.intersection(additions), "physical duplicate exposure addition")
++    next_exposure = sorted(exposed.union(additions))
++    gate.require(len(next_exposure) <= gate.MAX_EXPOSURE_ROOTS, "physical exposure capacity")
++    change = record["current_delta"]
++    current = state["current"]
++
++    if operation == "open_study":
++        closed(change, "kind plan initial_gate", "physical open fields")
++        closed(payload, "plan", "physical open payload")
++        gate.require(change["kind"] == "open" and current is None and not additions
++                     and not record["closed_append"], "physical open boundary")
++        gate.require(canonical(change["plan"]) == canonical(payload["plan"]), "physical open plan binding")
++        plan = decode_plan(change["plan"])
++        gate.require(plan.owner_study_scope == policy.study_scope(state["study_count"] + 1),
++                     "physical open scope")
++        initial = gate.initial_state(plan, next_exposure)
++        without_exposure = dict(initial)
++        without_exposure.pop("exposure_roots")
++        gate.require(canonical(change["initial_gate"]) == canonical(without_exposure), "physical initial gate")
++        gate.require(record["study_count"] == state["study_count"] + 1
++                     and record["allocated_alpha_ppm"] == state["allocated_alpha_ppm"] + plan.total_alpha_ppm,
++                     "physical open counters")
++        state["current"] = {"plan": deepcopy(change["plan"]), "gate_state": initial}
++    elif operation == "close_study":
++        closed(change, "kind", "physical close fields")
++        closed(payload, "plan_digest reason_evidence_root", "physical close payload")
++        gate.root(payload["reason_evidence_root"])
++        gate.require(change["kind"] == "close" and current is not None
++                     and current["gate_state"]["pending"] is None and not additions, "physical close boundary")
++        plan = decode_plan(current["plan"])
++        gate.require(payload["plan_digest"] == gate.digest(plan), "physical close plan")
++        terminal = identity(current)
++        expected = {"scope": plan.owner_study_scope, "plan_digest": gate.digest(plan),
++                    "terminal_object": terminal, "alpha_ppm": plan.total_alpha_ppm}
++        gate.require(canonical(record["closed_append"]) == canonical([expected])
++                     and result.get("terminal_object") == terminal, "physical terminal projection binding")
++        gate.require(record["study_count"] == state["study_count"]
++                     and record["allocated_alpha_ppm"] == state["allocated_alpha_ppm"], "physical close counters")
++        state["current"] = None
++    else:
++        closed(change, "kind next_trial candidate_append update_append terminal_append pending_delta",
++               "physical gate delta fields")
++        gate.require(change["kind"] == "gate" and current is not None and not record["closed_append"],
++                     "physical gate delta boundary")
++        plan = decode_plan(current["plan"])
++        gate.require(payload.get("plan_digest") == gate.digest(plan), "physical gate plan")
++        old = current["gate_state"]
++        gate.integer(change["next_trial"], 1, plan.max_trials + 1, "physical next trial")
++        for field in ("candidate_append", "update_append", "terminal_append"):
++            roots(change[field], 1, "physical gate append")
++        gate.require(record["study_count"] == state["study_count"]
++                     and record["allocated_alpha_ppm"] == state["allocated_alpha_ppm"], "physical gate counters")
++        pending = change["pending_delta"]
++        counts = tuple(len(change[name]) for name in ("candidate_append", "update_append", "terminal_append"))
++
++        if operation == "reserve":
++            closed(payload, "plan_digest proposal training_roots calibration_roots", "physical reserve payload")
++            closed(pending, "kind value", "physical reserve pending")
++            gate.require(pending["kind"] == "replace" and old["pending"] is None
++                         and counts == (1, 1, 0) and change["next_trial"] == old["next_trial"] + 1,
++                         "physical reserve delta")
++            value = pending["value"]
++            _pending(value, plan)
++            expected_update = gate.digest([plan.family_root, plan.parent_root, payload["proposal"]["update_digest"]])
++            gate.require(value["trial"] == old["next_trial"] and value["groups"] is None
++                         and canonical(value["proposal"]) == canonical(payload["proposal"])
++                         and value["update_key"] == expected_update
++                         and change["candidate_append"] == [value["proposal"]["candidate_root"]]
++                         and change["update_append"] == [expected_update], "physical reservation binding")
++            for name in ("training_roots", "calibration_roots"):
++                roots(payload[name], gate.MAX_EXPOSURE_ROOTS, "physical reserve known sources")
++                gate.require(value[name] == sorted(payload[name]), "physical reserve source binding")
++            known = set(value["training_roots"]).union(value["calibration_roots"])
++            gate.require(set(additions) == known - exposed, "physical reserve exposure difference")
++            old["pending"] = deepcopy(value)
++        elif operation == "challenge":
++            closed(payload, "plan_digest reservation_digest groups", "physical challenge payload")
++            closed(pending, "kind value", "physical challenge pending")
++            gate.require(pending["kind"] == "groups" and old["pending"] is not None
++                         and old["pending"]["groups"] is None and counts == (0, 0, 0)
++                         and change["next_trial"] == old["next_trial"], "physical challenge delta")
++            gate.require(payload["reservation_digest"] == gate.digest(old["pending"]),
++                         "physical reservation digest")
++            gate.require(type(payload["groups"]) is list and len(payload["groups"]) <= gate.MAX_GROUPS_PER_TRIAL,
++                         "physical challenge payload capacity")
++            expected_groups = sorted(payload["groups"], key=lambda item: item["group_root"])
++            gate.require(canonical(pending["value"]) == canonical(expected_groups), "physical challenge group binding")
++            trial = deepcopy(old["pending"])
++            trial["groups"] = deepcopy(pending["value"])
++            _pending(trial, plan)
++            new_roots = {item[name] for item in trial["groups"] for name in ("group_root", "exposure_root")}
++            gate.require(set(additions) == new_roots - exposed, "physical challenge exposure difference")
++            old["pending"]["groups"] = trial["groups"]
++        else:
++            closed(pending, "kind", "physical terminal pending fields")
++            gate.require(pending["kind"] == "clear" and old["pending"] is not None and not additions
++                         and counts == (0, 0, 1) and change["next_trial"] == old["next_trial"],
++                         "physical terminal delta")
++            digest_field = "challenge_digest" if operation == "finish" else "pending_digest"
++            gate.require(payload.get(digest_field) == gate.digest(old["pending"]), "physical terminal pending binding")
++            gate.require(type(result.get("gate_receipt")) is dict
++                         and change["terminal_append"] == [gate.digest(result["gate_receipt"])],
++                         "physical terminal receipt binding")
++            old["pending"] = None
++
++        old["candidate_roots"].extend(change["candidate_append"])
++        old["update_keys"].extend(change["update_append"])
++        old["terminal_digests"].extend(change["terminal_append"])
++        old["next_trial"] = change["next_trial"]
++        old["exposure_roots"] = list(next_exposure)
++
++    state["closed_studies"].extend(deepcopy(record["closed_append"]))
++    state["exposure_roots"] = next_exposure
++    state["allocated_alpha_ppm"] = record["allocated_alpha_ppm"]
++    state["study_count"] = record["study_count"]
++    state["generation"] = record["generation"]
++    state["last_event"] = record["event_root"]
++    state["requests"][record["request_id"]] = record["event_root"]
++    validate_state(state)
++    gate.require(identity(state) == key, "reconstructed logical state differs")
++    return state
++
++
++def build_view(terminal, base_key, base):
++    validate_state(base)
++    gate.require(identity(base) == base_key and base["current"] is not None
++                 and base["current"]["gate_state"]["pending"] is None, "physical terminal base")
++    gate.require(canonical(terminal) == canonical(base["current"]), "physical terminal projection")
++    record = {
++        "schema": VIEW_SCHEMA, "logical_root": identity(terminal),
++        "base_state_root": base_key, "base_generation": base["generation"], "projection": "current",
++    }
++    apply_view(base, record)
++    canonical(record)
++    return record
++
++
++def apply_view(state, record):
++    key = record.get("logical_root")
++    record_header(record, key, VIEW_SUFFIX)
++    validate_state(state)
++    gate.require(identity(state) == record["base_state_root"]
++                 and state["generation"] == record["base_generation"], "physical terminal base binding")
++    gate.require(state["current"] is not None and state["current"]["gate_state"]["pending"] is None,
++                 "physical terminal projection unavailable")
++    terminal = deepcopy(state["current"])
++    gate.require(identity(terminal) == key, "reconstructed terminal differs")
++    return terminal
+diff --git a/qualification/trajectory-useful-learning/checkpoint_history_objects.py b/qualification/trajectory-useful-learning/checkpoint_history_objects.py
+new file mode 100644
+--- /dev/null
++++ b/qualification/trajectory-useful-learning/checkpoint_history_objects.py
+@@ -0,0 +1,256 @@
++"""Opt-in immutable physical sharing for the original V2 checkpoint objects.
++
++Native checkpoint/CAS remains the only mutable authority. This store has no
++index, local HEAD, garbage collector, replayed authorization, or migration write.
++All active writers must understand this representation. Mixed legacy writers
++that create a second representation make that logical key unavailable.
++"""
++
++import os
++import stat
++import uuid
++
++import useful_learning_gate as gate
++import checkpoint_history_codec as codec
++from checkpoint_owner import _TransitionPlan
++from checkpoint_transport import (
++    ImmutableObjects, MAX_OBJECT_BYTES, MAX_STORED_BYTES, canonical, decode,
++    identity, object_digest,
++)
++
++
++class SharedHistoryObjectsV1(ImmutableObjects):
++    """Same pinned directory, materialization lock, quotas and raw-object reader."""
++
++    SUFFIXES = (".json", codec.DELTA_SUFFIX, codec.VIEW_SUFFIX)
++
++    def _locate(self, key):
++        gate.root(key)
++        self.revalidate()
++        found = []
++        for suffix in self.SUFFIXES:
++            try:
++                meta = os.stat(key + suffix, dir_fd=self.fd, follow_symlinks=False)
++            except FileNotFoundError:
++                continue
++            gate.require(stat.S_ISREG(meta.st_mode) and meta.st_uid == os.geteuid()
++                         and stat.S_IMODE(meta.st_mode) == 0o600, "private regular representation required")
++            found.append(suffix)
++        self.revalidate()
++        gate.require(len(found) <= 1, "ambiguous physical representations")
++        return found[0] if found else None
++
++    def _read_named(self, key, suffix):
++        fd = os.open(key + suffix, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC | os.O_NONBLOCK,
++                     dir_fd=self.fd)
++        with os.fdopen(fd, "rb") as stream:
++            meta = os.fstat(stream.fileno())
++            gate.require(stat.S_ISREG(meta.st_mode) and meta.st_uid == os.geteuid()
++                         and stat.S_IMODE(meta.st_mode) == 0o600, "private regular representation required")
++            gate.require(meta.st_size <= MAX_OBJECT_BYTES, "owner object capacity")
++            raw = stream.read(MAX_OBJECT_BYTES + 1)
++        value = decode(raw)
++        self.revalidate()
++        return raw, value
++
++    def _read_one(self, key):
++        suffix = self._locate(key)
++        if suffix is None:
++            raise FileNotFoundError("logical object representation is absent: " + key)
++        raw, value = self._read_named(key, suffix)
++        if suffix == ".json":
++            gate.require(object_digest(raw) == key, "owner object identity differs")
++        else:
++            codec.record_header(value, key, suffix)
++        return suffix, raw, value
++
++    def _raw_event(self, key):
++        suffix, raw, value = self._read_one(key)
++        gate.require(suffix == ".json", "physical event must retain original raw representation")
++        return raw, value
++
++    def get(self, key):
++        """Verify the complete predecessor closure, then return independent JSON."""
++        gate.root(key)
++        current_key = key
++        expected_generation = None
++        frames, seen = [], set()
++        consumed = 0
++
++        def account(raw):
++            nonlocal consumed
++            consumed += len(raw)
++            # A conforming chain is read twice; raw events and base are read once.
++            # This is an input-byte bound, not a peak-RSS or elapsed-time promise.
++            gate.require(consumed <= 2 * MAX_STORED_BYTES, "physical history read budget")
++
++        while True:
++            gate.require(current_key not in seen and len(seen) < codec.MAX_HISTORY_NODES + 1,
++                         "physical predecessor cycle or depth")
++            seen.add(current_key)
++            suffix, raw, value = self._read_one(current_key)
++            account(raw)
++            if suffix == ".json":
++                if frames:
++                    codec.validate_state(value)
++                    gate.require(value["generation"] == expected_generation, "physical raw base generation")
++                break
++            if suffix == codec.VIEW_SUFFIX:
++                gate.require(not frames, "terminal view cannot be a state predecessor")
++                expected_generation = value["base_generation"]
++            else:
++                if expected_generation is not None:
++                    gate.require(value["generation"] == expected_generation, "physical chain generation")
++                expected_generation = value["generation"] - 1
++            predecessor = codec.record_header(value, current_key, suffix)
++            frames.append((current_key, suffix, object_digest(raw)))
++            current_key = predecessor
++            del raw, value
++
++        # Keep one logical state plus O(depth) fixed-size frame metadata. Encoding,
++        # decoding and validation use additional bounded O(state-size) buffers.
++        for logical_key, expected_suffix, physical_pin in reversed(frames):
++            suffix, raw, record = self._read_one(logical_key)
++            account(raw)
++            gate.require(suffix == expected_suffix and object_digest(raw) == physical_pin,
++                         "physical representation changed during read")
++            if suffix == codec.DELTA_SUFFIX:
++                event_raw, event = self._raw_event(record["event_root"])
++                account(event_raw)
++                codec.apply_delta_in_place(value, record, event)
++                del event_raw, event
++            else:
++                value = codec.apply_view(value, record)
++            del raw, record
++        gate.require(identity(value) == key, "logical read identity differs")
++        self.revalidate()
++        # Never leak reconstruction aliases or a mutable private cache.
++        return decode(canonical(value))
++
++    def _write_record(self, key, suffix, raw, expected):
++        temporary = ".pending-history-" + uuid.uuid4().hex
++        fd = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
++                     0o600, dir_fd=self.fd)
++        try:
++            with os.fdopen(fd, "wb") as stream:
++                stream.write(raw)
++                stream.flush()
++                os.fsync(stream.fileno())
++            try:
++                os.link(temporary, key + suffix, src_dir_fd=self.fd, dst_dir_fd=self.fd,
++                        follow_symlinks=False)
++            except FileExistsError:
++                gate.require(canonical(self.get(key)) == expected, "existing logical object differs")
++        finally:
++            # Only this live attempt's temporary is removed. Crash leftovers and
++            # orphaned immutable records remain retained and count against quota.
++            os.unlink(temporary, dir_fd=self.fd)
++            os.fsync(self.fd)
++        self.revalidate()
++        return key
++
++    def _persist(self, value, suffix, make_record):
++        expected = canonical(value)
++        key = object_digest(expected)
++        with self._materializing():
++            # Only absence of the requested leaf permits a new write. A present
++            # recipe with a missing dependency must fail, never trigger fallback.
++            present = self._locate(key)
++            if present is not None:
++                gate.require(canonical(self.get(key)) == expected, "existing logical object differs")
++                os.fsync(self.fd)
++                return key
++            record = make_record(key)
++            raw = canonical(record)
++            # Quota sums directory-entry st_size, not allocated blocks. A
++            # link-before-unlink exit can retain temporary and final names.
++            self._check_capacity(2 * len(raw))
++            if suffix == ".json":
++                gate.require(raw == expected, "raw representation mismatch")
++                self._write_new(key, raw)
++            else:
++                codec.record_header(record, key, suffix)
++                self._write_record(key, suffix, raw, expected)
++            gate.require(canonical(self.get(key)) == expected, "materialized logical readback differs")
++            self.revalidate()
++            return key
++
++    def put(self, value):
++        # Existing delta/view is reused before capacity admission or raw creation.
++        return self._persist(value, ".json", lambda key: value)
++
++    def put_state_delta(self, value, base_key, event_key):
++        gate.root(base_key)
++        gate.root(event_key)
++
++        def make(key):
++            base = self.get(base_key)
++            _, event = self._raw_event(event_key)
++            record = codec.build_delta(base_key, base, event_key, event, value)
++            gate.require(record["logical_root"] == key, "physical state builder identity")
++            return record
++
++        return self._persist(value, codec.DELTA_SUFFIX, make)
++
++    def put_terminal_view(self, value, base_key):
++        gate.root(base_key)
++
++        def make(key):
++            record = codec.build_view(value, base_key, self.get(base_key))
++            gate.require(record["logical_root"] == key, "physical terminal builder identity")
++            return record
++
++        return self._persist(value, codec.VIEW_SUFFIX, make)
++
++
++class SharedHistoryMaterializerV1:
++    """Physical representation strategy; never an installed or current capability."""
++
++    def __init__(self, objects):
++        gate.require(isinstance(objects, SharedHistoryObjectsV1), "shared-history object store required")
++        self.objects = objects
++
++    def preflight(self, plans):
++        """Check the whole planned closure before any missing leaf is created."""
++        gate.require(type(plans) is tuple and 1 <= len(plans) <= 3, "planned closure tuple")
++        for planned in plans:
++            gate.require(type(planned) is _TransitionPlan, "original transition plan required")
++            gate.require(type(planned.object_bytes) is tuple and len(planned.object_bytes) in (2, 3)
++                         and all(type(raw) is bytes for raw in planned.object_bytes), "transition object tuple")
++            for raw in planned.object_bytes:
++                value = decode(raw)
++                key = identity(value)
++                if self.objects._locate(key) is not None:
++                    gate.require(canonical(self.objects.get(key)) == raw,
++                                 "existing planned logical object differs")
++
++    def materialize(self, planned):
++        gate.require(type(planned) is _TransitionPlan, "original transition plan required")
++        gate.require(type(planned.object_bytes) is tuple and len(planned.object_bytes) in (2, 3)
++                     and all(type(raw) is bytes for raw in planned.object_bytes), "transition object tuple")
++        gate.require(planned.object_bytes[-1] == planned.state_bytes, "transition final state binding")
++        event = decode(planned.object_bytes[-2])
++        state = decode(planned.state_bytes)
++        codec.validate_state(state)
++        event_key = identity(event)
++        gate.require(planned.request_bytes == canonical(event["request"])
++                     and state["last_event"] == event_key
++                     and state["generation"] == event["generation"], "transition materialization binding")
++        operation = event["request"]["operation"]
++        self.preflight((planned,))
++        if len(planned.object_bytes) == 3:
++            gate.require(operation == "close_study" and event["before_state"] is not None,
++                         "terminal view transition")
++            terminal = decode(planned.object_bytes[0])
++            gate.require(self.objects.put_terminal_view(terminal, event["before_state"]) == identity(terminal),
++                         "terminal view identity differs")
++        else:
++            gate.require(operation != "close_study", "missing terminal view")
++        gate.require(self.objects.put(event) == event_key, "raw event identity differs")
++        if event["generation"] == 0:
++            gate.require(operation == "initialize" and event["before_state"] is None,
++                         "raw genesis state boundary")
++            state_key = self.objects.put(state)
++        else:
++            state_key = self.objects.put_state_delta(state, event["before_state"], event_key)
++        gate.require(state_key == identity(state), "state representation identity differs")
+diff --git a/qualification/trajectory-useful-learning/checkpoint_owner.py b/qualification/trajectory-useful-learning/checkpoint_owner.py
+--- a/qualification/trajectory-useful-learning/checkpoint_owner.py
++++ b/qualification/trajectory-useful-learning/checkpoint_owner.py
+@@ -91,10 +91,12 @@
+ 
+ 
+ class TrialOwner:
+-    def __init__(self, policy, client, objects):
++    def __init__(self, policy, client, objects, *, materializer=None):
+         gate.require(type(policy) is OwnerPolicy, "owner policy type")
+         policy.validate()
+         self.policy, self.client, self.objects = policy, client, objects
++        gate.require(materializer is None or materializer.objects is objects, "materializer object binding")
++        self._materializer = materializer
+ 
+     def _load(self):
+         raw = self.client.load(self.policy.owner_scope)
+@@ -274,6 +276,11 @@
+         return tuple(result)
+ 
+     def _materialize_plan(self, planned):
++        if self._materializer is not None:
++            gate.require(self._materializer.objects is self.objects, "materializer object binding")
++            self._materializer.materialize(planned)
++            self._verify_materialized_plan(planned)
++            return
+         for raw in planned.object_bytes:
+             value = decode(raw)
+             gate.require(self.objects.put(value) == identity(value), "materialized object identity differs")
+@@ -345,6 +352,10 @@
+         future_checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
+         future_state = decode(planned.state_bytes)
+         completions = self._completion_plans(future_checkpoint, future_state)
++        if self._materializer is not None:
++            gate.require(self._materializer.objects is self.objects, "materializer object binding")
++            # A primary write must not heal a pre-existing future closure.
++            self._materializer.preflight((planned, *completions))
+         # Every immutable object for the chosen termination path is durable
+         # before the primary native CAS can make this head current.
+         self._materialize_plan(planned)
+diff --git a/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py b/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
+new file mode 100644
+--- /dev/null
++++ b/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
+@@ -0,0 +1,796 @@
++"""Physical-history controls; synthetic scores are not learning efficacy.
++
++Local tests exercise planned immutable bytes without a native head. The separate
++native class requires the original checkpoint executable, with no fake or skip.
++"""
++
++from concurrent.futures import ThreadPoolExecutor
++from copy import deepcopy
++from dataclasses import asdict
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import threading
++import unittest
++
++import checkpoint_history_codec as codec
++from checkpoint_history_objects import SharedHistoryMaterializerV1, SharedHistoryObjectsV1
++from checkpoint_owner import CommitUncertain, OwnerPolicy, PERMISSIONS, TrialOwner
++from checkpoint_transport import CompareFailed, ImmutableObjects, canonical, decode, decode_checkpoint, identity
++import useful_learning_gate as gate
++import test_checkpoint_owner as baseline
++
++
++def directory_bytes(path):
++    return {p.name: p.read_bytes() for p in path.iterdir()}
++
++
++def rewrite_private(path, value):
++    path.write_bytes(canonical(value))
++    path.chmod(0o600)
++
++
++class PlannedHistory:
++    """Pure original plans plus real files, without an installed/current claim."""
++
++    def __init__(self, objects):
++        self.objects = objects
++        self.policy = OwnerPolicy(identity("local-physical-codec-scope"), 50_000, maximum_operations=128)
++        self.strategy = SharedHistoryMaterializerV1(objects)
++        self.owner = TrialOwner(self.policy, None, objects, materializer=self.strategy)
++        self.checkpoint, self.state = None, None
++        self.plans = []
++        self.apply_plan("initialize", {})
++        parent = identity("local-parent")
++        self.plan = gate.Plan(
++            self.policy.study_scope(1), identity("local-family"), identity("local-semantics"),
++            parent, (parent, identity("local-control")),
++            (gate.Stratum("new", 0), gate.Stratum("retention", -100_000)),
++            30_000, 2, 24, tuple((name, 1000) for name in gate.COST_FIELDS),
++        )
++        self.apply_plan("open_study", {"plan": baseline.wire(self.plan)})
++
++    def apply_plan(self, operation, payload):
++        request = {
++            "request_id": identity(["local-plan", len(self.plans)]),
++            "expected_checkpoint": None if self.checkpoint is None else self.checkpoint.head,
++            "operation": operation, "payload": payload,
++        }
++        planned = self.owner._plan(self.checkpoint, self.state, request)
++        self.owner._materialize_plan(planned)
++        self.checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
++        self.state = decode(planned.state_bytes)
++        self.plans.append(planned)
++        return planned
++
++    def reserve(self, name="one", training=(), calibration=()):
++        return self.apply_plan("reserve", {
++            "plan_digest": gate.digest(self.plan),
++            "proposal": baseline.wire(gate.Proposal(identity([name, "candidate"]), identity([name, "update"]),
++                                                  identity([name, "work"]))),
++            "training_roots": list(training), "calibration_roots": list(calibration),
++        })
++
++    def challenge(self, name="one"):
++        pending = self.state["current"]["gate_state"]["pending"]
++        groups = [gate.Group(identity([name, s, i, "group"]), identity([name, s, i, "source"]), s)
++                  for s in ("new", "retention") for i in range(2)]
++        return self.apply_plan("challenge", {
++            "plan_digest": gate.digest(self.plan), "reservation_digest": gate.digest(pending),
++            "groups": [baseline.wire(item) for item in groups],
++        })
++
++    def abort(self):
++        pending = self.state["current"]["gate_state"]["pending"]
++        return self.apply_plan("abort", {
++            "plan_digest": gate.digest(self.plan), "pending_digest": gate.digest(pending),
++            "reason": "cancelled", "owner_evidence_root": identity("local-cancel-evidence"),
++        })
++
++    def close(self):
++        return self.apply_plan("close_study", {
++            "plan_digest": gate.digest(self.plan), "reason_evidence_root": identity("local-close-evidence"),
++        })
++
++
++class SharedHistoryObjectTests(unittest.TestCase):
++    def setUp(self):
++        self.temporary = tempfile.TemporaryDirectory(prefix="tul-history-local-")
++        self.path = Path(self.temporary.name)
++        self.objects = SharedHistoryObjectsV1(self.path)
++        self.history = PlannedHistory(self.objects)
++
++    def tearDown(self):
++        self.objects.close()
++        self.temporary.cleanup()
++
++    def test_original_logical_bytes_and_independent_returned_containers(self):
++        training, calibration = identity("local-training"), identity("local-calibration")
++        self.history.reserve(training=(training,), calibration=(calibration,))
++        self.history.challenge()
++        current_key = identity(self.history.state)
++        current = self.objects.get(current_key)
++        previous = list(current["current"]["gate_state"]["exposure_roots"])
++        current["exposure_roots"].append(identity("caller-mutated-only-one-container"))
++        self.assertEqual(current["current"]["gate_state"]["exposure_roots"], previous)
++        self.assertEqual(canonical(self.objects.get(current_key)), canonical(self.history.state))
++        self.history.abort()
++        self.history.close()
++        for planned in self.history.plans:
++            for raw in planned.object_bytes:
++                self.assertEqual(canonical(self.objects.get(identity(decode(raw)))), raw)
++        terminal = self.history.state["closed_studies"][0]["terminal_object"]
++        self.assertTrue((self.path / (terminal + codec.VIEW_SUFFIX)).is_file())
++        self.assertFalse((self.path / (terminal + ".json")).exists())
++
++    def test_closed_recipe_bindings_and_self_reference_refuse_without_repair(self):
++        self.history.reserve(training=(identity("new-known-source"),))
++        key = identity(self.history.state)
++        path = self.path / (key + codec.DELTA_SUFFIX)
++        original = path.read_bytes()
++        base = decode(original)
++        variants = [
++            dict(base, unknown_field=True), dict(base, generation=base["generation"] + 1),
++            dict(base, base_state_root=key), dict(base, request_id=identity("different-request")),
++            dict(base, event_root=identity("missing-event")),
++            dict(base, exposure_additions=base["exposure_additions"] * 2),
++        ]
++        for value in variants:
++            with self.subTest(value=value):
++                rewrite_private(path, value)
++                before = directory_bytes(self.path)
++                try:
++                    with self.assertRaises((ValueError, FileNotFoundError)):
++                        self.objects.get(key)
++                    with self.assertRaises((ValueError, FileNotFoundError)):
++                        self.objects.put(self.history.state)
++                    self.assertEqual(directory_bytes(self.path), before)
++                finally:
++                    path.write_bytes(original)
++        self.assertEqual(self.objects.get(key), self.history.state)
++
++    def test_missing_ancestor_is_not_absent_leaf_and_put_does_not_heal_it(self):
++        self.history.reserve()
++        value = deepcopy(self.history.state)
++        key = identity(value)
++        genesis = identity(decode(self.history.plans[0].state_bytes))
++        path = self.path / (genesis + ".json")
++        original = path.read_bytes()
++        path.unlink()
++        before = directory_bytes(self.path)
++        self.assertTrue((self.path / (key + codec.DELTA_SUFFIX)).exists())
++        try:
++            with self.assertRaises(FileNotFoundError):
++                self.objects.get(key)
++            with self.assertRaises(FileNotFoundError):
++                self.objects.put(value)
++            self.assertEqual(directory_bytes(self.path), before)
++            self.assertFalse((self.path / (key + ".json")).exists())
++        finally:
++            path.write_bytes(original)
++            path.chmod(0o600)
++
++    def test_terminal_projection_requires_verified_close_ready_base(self):
++        self.history.reserve()
++        self.history.abort()
++        self.history.close()
++        terminal = self.history.state["closed_studies"][0]["terminal_object"]
++        path = self.path / (terminal + codec.VIEW_SUFFIX)
++        raw = path.read_bytes()
++        value = decode(raw)
++        variants = [
++            dict(value, projection="requests"),
++            dict(value, base_generation=value["base_generation"] + 1),
++            dict(value, base_state_root=identity(self.history.state), base_generation=self.history.state["generation"]),
++            dict(value, base_state_root=terminal),
++        ]
++        for changed in variants:
++            with self.subTest(changed=changed):
++                rewrite_private(path, changed)
++                try:
++                    with self.assertRaises(ValueError):
++                        self.objects.get(terminal)
++                finally:
++                    path.write_bytes(raw)
++
++    def test_real_legacy_writer_dual_form_fails_closed(self):
++        key = identity(self.history.state)
++        legacy = ImmutableObjects(self.path)
++        try:
++            self.assertEqual(legacy.put(self.history.state), key)
++        finally:
++            legacy.close()
++        self.assertTrue((self.path / (key + ".json")).is_file())
++        self.assertTrue((self.path / (key + codec.DELTA_SUFFIX)).is_file())
++        before = directory_bytes(self.path)
++        with self.assertRaisesRegex(ValueError, "ambiguous"):
++            self.objects.get(key)
++        with self.assertRaisesRegex(ValueError, "ambiguous"):
++            self.objects.put(self.history.state)
++        self.assertEqual(directory_bytes(self.path), before)
++
++    def test_raw_orphans_and_interrupted_temporaries_are_all_charged(self):
++        self.objects.put({"orphan": identity("not-referenced-by-any-head")})
++        leftover = self.path / ".pending-interrupted-attempt"
++        leftover.write_bytes(b"x" * 97)
++        leftover.chmod(0o600)
++        self.objects.maximum_bytes = sum(p.stat().st_size for p in self.path.iterdir())
++        before = directory_bytes(self.path)
++        self.assertEqual(self.objects.put(self.history.state), identity(self.history.state))
++        with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++            self.objects.put({"new": "would-exceed-actual-retained-bytes"})
++        self.assertEqual(directory_bytes(self.path), before)
++        self.objects.maximum_bytes = 512 * 1024 * 1024
++        self.objects.maximum_files = len(list(self.path.iterdir())) + 1
++        with self.assertRaisesRegex(ValueError, "file capacity exhausted"):
++            self.objects.put({"new": "headroom-counts-every-file"})
++        self.assertEqual(directory_bytes(self.path), before)
++
++    def test_recipe_permissions_and_symlink_are_rejected(self):
++        key = identity(self.history.state)
++        path = self.path / (key + codec.DELTA_SUFFIX)
++        raw = path.read_bytes()
++        path.chmod(0o644)
++        with self.assertRaisesRegex(ValueError, "private regular"):
++            self.objects.get(key)
++        path.chmod(0o600)
++        other = self.path / "same-bytes-but-untrusted-link-target"
++        other.write_bytes(raw)
++        other.chmod(0o600)
++        path.unlink()
++        path.symlink_to(other.name)
++        try:
++            with self.assertRaisesRegex(ValueError, "private regular"):
++                self.objects.get(key)
++        finally:
++            path.unlink()
++            path.write_bytes(raw)
++            path.chmod(0o600)
++
++    def test_materializer_actual_objects_binding_and_original_plan_type(self):
++        other = SharedHistoryObjectsV1(self.path)
++        try:
++            before = directory_bytes(self.path)
++            with self.assertRaisesRegex(ValueError, "object binding"):
++                TrialOwner(self.history.policy, None, other, materializer=self.history.strategy)
++            with self.assertRaisesRegex(ValueError, "original transition"):
++                self.history.strategy.materialize({"state": self.history.state})
++            self.assertEqual(directory_bytes(self.path), before)
++        finally:
++            other.close()
++
++    def test_local_recipe_size_and_exact_reuse_at_capacity(self):
++        for index in range(8):
++            self.history.reserve(str(index), training=(identity(["training", index]),))
++            self.history.abort()
++        self.history.close()
++        deltas, views = [], []
++        for path in self.path.iterdir():
++            if path.name.endswith(codec.DELTA_SUFFIX):
++                value = decode(path.read_bytes())
++                event = self.objects.get(value["event_root"])
++                self.assertNotIn("requests", value)
++                self.assertNotIn("closed_studies", value)
++                self.assertIsInstance(value["base_state_root"], str)
++                self.assertLessEqual(len(value["closed_append"]), 1)
++                self.assertLessEqual(path.stat().st_size, 8192 + 3 * len(canonical(event)))
++                deltas.append(path)
++            elif path.name.endswith(codec.VIEW_SUFFIX):
++                self.assertLessEqual(path.stat().st_size, 512)
++                views.append(path)
++        self.assertEqual(len(deltas), len(self.history.plans) - 1)
++        self.assertEqual(len(views), 1)
++        key = identity(self.history.state)
++        path = self.path / (key + codec.DELTA_SUFFIX)
++        before = directory_bytes(self.path)
++        inode = (path.stat().st_dev, path.stat().st_ino)
++        self.objects.maximum_bytes = sum(len(raw) for raw in before.values())
++        self.assertEqual(self.objects.put(self.history.state), key)
++        self.assertEqual((path.stat().st_dev, path.stat().st_ino), inode)
++        self.assertEqual(directory_bytes(self.path), before)
++
++
++    def test_new_raw_delta_and_view_reserve_two_directory_entries(self):
++        base = self.history.state
++        base_key = identity(base)
++        request = {
++            "request_id": identity("two-entry-admission"),
++            "expected_checkpoint": self.history.checkpoint.head,
++            "operation": "reserve",
++            "payload": {
++                "plan_digest": gate.digest(self.history.plan),
++                "proposal": baseline.wire(gate.Proposal(identity("quota-candidate"),
++                                                       identity("quota-update"),
++                                                       identity("quota-work"))),
++                "training_roots": [], "calibration_roots": [],
++            },
++        }
++        planned = self.history.owner._plan(self.history.checkpoint, base, request)
++        event, after = decode(planned.object_bytes[-2]), decode(planned.state_bytes)
++        event_key = identity(event)
++        delta = codec.build_delta(base_key, base, event_key, event, after)
++        terminal = deepcopy(base["current"])
++        view = codec.build_view(terminal, base_key, base)
++        cases = [
++            ("raw", event, event, lambda: self.objects.put(event)),
++            ("delta", after, delta, lambda: self.objects.put_state_delta(after, base_key, event_key)),
++            ("view", terminal, view, lambda: self.objects.put_terminal_view(terminal, base_key)),
++        ]
++        for kind, logical, record, persist in cases:
++            with self.subTest(kind=kind):
++                before = directory_bytes(self.path)
++                used = sum(len(raw) for raw in before.values())
++                length = len(canonical(record))
++                self.objects.maximum_bytes = used + length
++                with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++                    persist()
++                self.assertEqual(directory_bytes(self.path), before)
++                self.objects.maximum_bytes = used + 2 * length
++                self.assertEqual(persist(), identity(logical))
++                self.assertLessEqual(sum(p.stat().st_size for p in self.path.iterdir()),
++                                     self.objects.maximum_bytes)
++                self.assertEqual(canonical(self.objects.get(identity(logical))), canonical(logical))
++        self.objects.maximum_bytes = 512 * 1024 * 1024
++
++
++class NativeSharedHistoryTests(unittest.TestCase):
++    perform = baseline.NativeOwnerTests.perform
++    plan = baseline.NativeOwnerTests.plan
++    open_study = baseline.NativeOwnerTests.open_study
++    reserve = baseline.NativeOwnerTests.reserve
++    challenge = baseline.NativeOwnerTests.challenge
++    finish_payload = baseline.NativeOwnerTests.finish_payload
++    abort = baseline.NativeOwnerTests.abort
++
++    @classmethod
++    def setUpClass(cls):
++        cls.binary = Path(os.environ.get("TRNM_CHECKPOINT_BIN", baseline.DEFAULT_BINARY)).resolve()
++        if not cls.binary.is_file():
++            raise RuntimeError("set TRNM_CHECKPOINT_BIN to original real checkpoint executable; no skip")
++
++    def setUp(self):
++        self.fixture = baseline.NativeFixture(self.binary)
++        self.addCleanup(self.fixture.close)
++        self.fixture.objects.close()
++        self.fixture.objects = SharedHistoryObjectsV1(self.fixture.object_path)
++        self.policy = OwnerPolicy(identity("externally-pinned-owner"), 50_000)
++        self.strategy = SharedHistoryMaterializerV1(self.fixture.objects)
++        self.owner = TrialOwner(self.policy, self.fixture.client, self.fixture.objects, materializer=self.strategy)
++        self.head, self.sequence = None, 0
++        self.initial_result, self.initial_request = self.perform("initialize", {})
++
++    def replace_objects(self, **kwargs):
++        self.fixture.objects.close()
++        self.fixture.objects = SharedHistoryObjectsV1(self.fixture.object_path, **kwargs)
++        self.strategy = SharedHistoryMaterializerV1(self.fixture.objects)
++        self.owner = TrialOwner(self.policy, self.fixture.client, self.fixture.objects, materializer=self.strategy)
++
++    def test_actual_raw_and_shared_owners_match_events_states_and_672_bytes(self):
++        raw_fixture = baseline.NativeFixture(self.binary)
++        self.addCleanup(raw_fixture.close)
++        raw_owner = TrialOwner(self.policy, raw_fixture.client, raw_fixture.objects)
++        self.assertEqual(raw_owner.apply(*self.initial_request), self.initial_result)
++        requests = [self.initial_request]
++
++        def mirror(result, request):
++            requests.append(request)
++            self.assertEqual(raw_owner.apply(*request), result)
++            self.assertEqual(raw_fixture.client.load(self.policy.owner_scope),
++                             self.fixture.client.load(self.policy.owner_scope))
++            self.assertEqual(len(self.fixture.client.load(self.policy.owner_scope)), 672)
++            self.assertEqual(raw_owner.status(), self.owner.status())
++            state = self.owner.status()["state"]
++            for event_root in state["requests"].values():
++                self.assertEqual(canonical(raw_fixture.objects.get(event_root)),
++                                 canonical(self.fixture.objects.get(event_root)))
++            self.assertTrue(all(result["result"][name] is False for name in PERMISSIONS))
++
++        plan = self.plan()
++        mirror(*self.perform("open_study", {"plan": baseline.wire(plan)}))
++        reserved, request = self.reserve(plan, training_roots=(identity("paired-training"),),
++                                         calibration_roots=(identity("paired-calibration"),))
++        mirror(reserved, request)
++        challenged, request, groups = self.challenge(plan, reserved)
++        mirror(challenged, request)
++        mirror(*self.perform("finish", self.finish_payload(plan, challenged, groups, high_cost=True)))
++        reserved, request = self.reserve(plan, "paired-second")
++        mirror(reserved, request)
++        mirror(*self.abort(plan, reserved))
++        mirror(*self.perform("close_study", {"plan_digest": gate.digest(plan),
++                                            "reason_evidence_root": identity("paired-close")}))
++        terminal = self.owner.status()["state"]["closed_studies"][0]["terminal_object"]
++        self.assertEqual(canonical(raw_fixture.objects.get(terminal)),
++                         canonical(self.fixture.objects.get(terminal)))
++        second = self.plan(ordinal=2, alpha=20_000, parent=identity("paired-next-parent"))
++        mirror(*self.perform("open_study", {"plan": baseline.wire(second)}))
++        self.assertEqual(self.owner.apply(*requests[1]), raw_owner.apply(*requests[1]))
++        changed = deepcopy(requests[1][3])
++        changed["plan"]["max_trials"] = True
++        with self.assertRaisesRegex(ValueError, "request identifier reused"):
++            self.owner.apply(requests[1][0], requests[1][1], requests[1][2], changed)
++
++    def test_reserved_cancel_close_at_full_quota_adds_no_object_bytes(self):
++        plan = self.open_study()
++        reservation, _ = self.reserve(plan, training_roots=(identity("quota-training"),))
++        self.challenge(plan, reservation)
++        before = directory_bytes(self.fixture.object_path)
++        self.replace_objects(maximum_bytes=sum(len(raw) for raw in before.values()),
++                             maximum_files=len(before))
++        previous_generation = self.owner.status()["state"]["generation"]
++        first = self.owner.complete_reserved(self.head)
++        self.head = first["current_checkpoint"]
++        self.assertEqual(first["result"]["decision"], "Aborted")
++        second = self.owner.complete_reserved(self.head)
++        self.head = second["current_checkpoint"]
++        self.assertEqual(second["result"]["decision"], "StudyClosed")
++        self.assertEqual(directory_bytes(self.fixture.object_path), before)
++        state = self.owner.status()["state"]
++        self.assertEqual(state["generation"], previous_generation + 2)
++        self.assertEqual(state["allocated_alpha_ppm"], 30_000)
++        self.assertIn(identity("quota-training"), state["exposure_roots"])
++        self.assertIsNone(state["current"])
++
++    def test_existing_raw_nonempty_owner_upgrades_without_rewriting_old_objects(self):
++        fixture = baseline.NativeFixture(self.binary)
++        self.addCleanup(fixture.close)
++        legacy = TrialOwner(self.policy, fixture.client, fixture.objects)
++        initial = legacy.apply(identity("upgrade-init"), None, "initialize", {})
++        plan = self.plan()
++        opened = legacy.apply(identity("upgrade-open"), initial["current_checkpoint"],
++                              "open_study", {"plan": baseline.wire(plan)})
++        before = directory_bytes(fixture.object_path)
++        status = legacy.status()
++        fixture.objects.close()
++        fixture.objects = SharedHistoryObjectsV1(fixture.object_path)
++        owner = TrialOwner(self.policy, fixture.client, fixture.objects,
++                           materializer=SharedHistoryMaterializerV1(fixture.objects))
++        self.assertEqual(owner.status(), status)
++        request = (identity("upgrade-reserve"), opened["current_checkpoint"], "reserve", {
++            "plan_digest": gate.digest(plan),
++            "proposal": baseline.wire(gate.Proposal(identity("upgrade-candidate"), identity("upgrade-update"),
++                                                  identity("upgrade-work"))),
++            "training_roots": [], "calibration_roots": [],
++        })
++        done = owner.apply(*request)
++        self.assertTrue(done["committed"])
++        current_key = identity(owner.status()["state"])
++        self.assertTrue((fixture.object_path / (current_key + codec.DELTA_SUFFIX)).is_file())
++        for name, raw in before.items():
++            self.assertEqual((fixture.object_path / name).read_bytes(), raw)
++
++    def test_native_cold_reopen_retains_exposure_and_rejects_old_external_pin(self):
++        plan = self.open_study()
++        old_pin = self.fixture.export("history-old-pin.bin")
++        training, calibration = identity("cold-known-training"), identity("cold-known-calibration")
++        reservation, request = self.reserve(plan, training_roots=(training,), calibration_roots=(calibration,))
++        challenged, _, _ = self.challenge(plan, reservation)
++        self.abort(plan, challenged)
++        self.perform("close_study", {"plan_digest": gate.digest(plan), "reason_evidence_root": identity("cold-close")})
++        before = self.owner.status()
++        fresh_pin = self.fixture.export("history-fresh-pin.bin")
++        self.fixture.stop()
++        self.fixture.objects.close()
++        stale = subprocess.run([str(self.binary), "reopen", str(self.fixture.socket), str(self.fixture.log), str(old_pin)],
++                               capture_output=True, timeout=5)
++        self.assertNotEqual(stale.returncode, 0)
++        self.assertIn(b"checkpoint", stale.stderr)
++        self.fixture.start(fresh_pin)
++        self.fixture.objects = SharedHistoryObjectsV1(self.fixture.object_path)
++        self.strategy = SharedHistoryMaterializerV1(self.fixture.objects)
++        self.owner = TrialOwner(self.policy, self.fixture.client, self.fixture.objects, materializer=self.strategy)
++        self.assertEqual(self.owner.status(), before)
++        replay = self.owner.apply(*request)
++        self.assertEqual(replay["event_root"], reservation["event_root"])
++        self.assertEqual(replay["current_checkpoint"], before["checkpoint"])
++        self.assertTrue({training, calibration}.issubset(before["state"]["exposure_roots"]))
++        second = self.open_study(ordinal=2, alpha=20_000, parent=identity("new-cold-parent"))
++        reserved, _ = self.reserve(second, "cold-next")
++        groups = [gate.Group(identity([s, i, "fresh-group"]), identity([s, i, "fresh-source"]), s)
++                  for s in ("new", "retention") for i in range(128)]
++        groups[0] = gate.Group(groups[0].group_root, training, groups[0].stratum)
++        with self.assertRaisesRegex(ValueError, "nonfresh"):
++            self.perform("challenge", {
++                "plan_digest": gate.digest(second), "reservation_digest": reserved["result"]["pending_digest"],
++                "groups": [baseline.wire(item) for item in groups],
++            })
++
++    def test_future_materialization_failure_keeps_old_head_and_exact_retry(self):
++        plan = self.open_study()
++        objects = self.fixture.objects
++
++        class FailFuture(SharedHistoryMaterializerV1):
++            calls = 0
++
++            def materialize(self, planned):
++                super().materialize(planned)
++                self.calls += 1
++                if self.calls == 2:
++                    raise OSError("injected future closure failure before CAS")
++
++        failing = TrialOwner(self.policy, self.fixture.client, objects, materializer=FailFuture(objects))
++        before = self.owner.status()
++        files_before = directory_bytes(self.fixture.object_path)
++        with self.assertRaisesRegex(OSError, "before CAS"):
++            self.reserve(plan, "orphan-attempt", owner=failing)
++        self.assertEqual(self.owner.status(), before)
++        files_after = directory_bytes(self.fixture.object_path)
++        self.assertGreater(len(files_after), len(files_before))
++        for name, raw in files_before.items():
++            self.assertEqual(files_after[name], raw)
++        request = (identity([self.id(), self.sequence]), self.head, "reserve", {
++            "plan_digest": gate.digest(plan),
++            "proposal": baseline.wire(gate.Proposal(identity("orphan-attempt/full-release"),
++                                                  identity("orphan-attempt/update"),
++                                                  identity("orphan-attempt/root-work"))),
++            "training_roots": [], "calibration_roots": [],
++        })
++        recovered = self.owner.apply(*request)
++        self.head = recovered["current_checkpoint"]
++        self.assertTrue(recovered["committed"])
++        self.assertEqual(self.owner.status()["state"]["current"]["gate_state"]["next_trial"], 2)
++
++    def test_lost_ack_and_failed_readback_replay_only_original_commit(self):
++        plan = self.open_study()
++        backend = self.fixture.client
++
++        class LostReadback:
++            fail = False
++
++            def load(self, scope):
++                if self.fail:
++                    self.fail = False
++                    raise TimeoutError("one unavailable committed readback")
++                return backend.load(scope)
++
++            def compare_and_advance(self, expected, target):
++                backend.compare_and_advance(expected, target)
++                self.fail = True
++                raise TimeoutError("ACK lost after actual CAS")
++
++        owner = TrialOwner(self.policy, LostReadback(), self.fixture.objects, materializer=self.strategy)
++        request = (identity("history-lost-ack"), self.head, "reserve", {
++            "plan_digest": gate.digest(plan),
++            "proposal": baseline.wire(gate.Proposal(identity("ack-candidate"), identity("ack-update"), identity("ack-work"))),
++            "training_roots": [identity("ack-training")], "calibration_roots": [],
++        })
++        with self.assertRaises(CommitUncertain):
++            owner.apply(*request)
++        observed = self.owner.status()
++        replay = self.owner.apply(*request)
++        self.assertTrue(replay["committed"])
++        self.assertEqual(replay["current_checkpoint"], observed["checkpoint"])
++        self.assertEqual(self.owner.status(), observed)
++        self.assertEqual(observed["state"]["current"]["gate_state"]["next_trial"], 2)
++        self.assertIn(identity("ack-training"), observed["state"]["exposure_roots"])
++
++    def test_two_actual_cas_writers_keep_one_winner_and_orphan_loser(self):
++        plan = self.open_study()
++        barrier = threading.Barrier(2)
++        backend, objects, expected = self.fixture.client, self.fixture.objects, self.head
++
++        class RacingClient:
++            load = staticmethod(backend.load)
++
++            @staticmethod
++            def compare_and_advance(before, target):
++                barrier.wait(timeout=5)
++                backend.compare_and_advance(before, target)
++
++        def attempt(label):
++            owner = TrialOwner(self.policy, RacingClient(), objects, materializer=SharedHistoryMaterializerV1(objects))
++            request = (identity([label, "request"]), expected, "reserve", {
++                "plan_digest": gate.digest(plan),
++                "proposal": baseline.wire(gate.Proposal(identity([label, "candidate"]), identity([label, "update"]),
++                                                      identity([label, "work"]))),
++                "training_roots": [identity([label, "training"])], "calibration_roots": [],
++            })
++            try:
++                return owner.apply(*request)
++            except CompareFailed:
++                return "conflict"
++
++        before_files = directory_bytes(self.fixture.object_path)
++        with ThreadPoolExecutor(max_workers=2) as pool:
++            results = list(pool.map(attempt, ("history-a", "history-b")))
++        self.assertEqual(results.count("conflict"), 1)
++        self.assertEqual(sum(type(value) is dict and value["committed"] for value in results), 1)
++        self.assertEqual(self.owner.status()["state"]["current"]["gate_state"]["next_trial"], 2)
++        for name, raw in before_files.items():
++            self.assertEqual((self.fixture.object_path / name).read_bytes(), raw)
++        events = [decode(p.read_bytes()) for p in self.fixture.object_path.glob("*.json")]
++        reservations = [e for e in events if type(e) is dict and type(e.get("request")) is dict
++                        and e["request"]["operation"] == "reserve"]
++        self.assertEqual(len(reservations), 2)
++
++    def test_process_exit_before_and_after_cas_preserves_exact_retry(self):
++        plan = self.open_study()
++        child = """
++import json,os,sys
++from checkpoint_owner import OwnerPolicy,TrialOwner
++from checkpoint_transport import NativeCheckpointClient
++from checkpoint_history_objects import SharedHistoryObjectsV1,SharedHistoryMaterializerV1
++v=json.load(sys.stdin)
++backend=NativeCheckpointClient(v["socket"])
++class CrashClient:
++ load=staticmethod(backend.load)
++ @staticmethod
++ def compare_and_advance(expected,target):
++  if v["phase"]=="before":os._exit(71)
++  backend.compare_and_advance(expected,target)
++  os._exit(72)
++objects=SharedHistoryObjectsV1(v["objects"])
++TrialOwner(OwnerPolicy(**v["policy"]),CrashClient(),objects,
++           materializer=SharedHistoryMaterializerV1(objects)).apply(*v["request"])
++"""
++        for phase, code in (("before", 71), ("after", 72)):
++            request = (identity(["history-process", phase]), self.head, "reserve", {
++                "plan_digest": gate.digest(plan),
++                "proposal": baseline.wire(gate.Proposal(identity([phase, "candidate"]), identity([phase, "update"]),
++                                                      identity([phase, "work"]))),
++                "training_roots": [identity([phase, "training"])], "calibration_roots": [],
++            })
++            before = self.owner.status()
++            process = subprocess.run([sys.executable, "-B", "-c", child], input=json.dumps({
++                "socket": str(self.fixture.socket), "objects": str(self.fixture.object_path),
++                "policy": asdict(self.policy), "phase": phase, "request": request,
++            }), text=True, cwd=baseline.HERE, capture_output=True, timeout=20)
++            self.assertEqual(process.returncode, code, process.stderr)
++            after = self.owner.status()
++            if phase == "before":
++                self.assertEqual(after, before)
++            else:
++                self.assertNotEqual(after["checkpoint"], before["checkpoint"])
++            replay = self.owner.apply(*request)
++            self.head = replay["current_checkpoint"]
++            self.assertEqual(self.owner.status()["state"]["current"]["gate_state"]["next_trial"],
++                             before["state"]["current"]["gate_state"]["next_trial"] + 1)
++            self.abort(plan, replay)
++            self.assertIn(identity([phase, "training"]), self.owner.status()["state"]["exposure_roots"])
++
++    def test_process_exit_after_link_keeps_charged_temporary_and_native_head(self):
++        plan = self.open_study()
++        child = """
++import json,os,sys
++from checkpoint_owner import OwnerPolicy,TrialOwner
++from checkpoint_transport import NativeCheckpointClient
++from checkpoint_history_objects import SharedHistoryObjectsV1,SharedHistoryMaterializerV1
++from checkpoint_history_codec import DELTA_SUFFIX
++v=json.load(sys.stdin)
++original_link=os.link
++def exit_after_link(*args,**kwargs):
++ original_link(*args,**kwargs)
++ if str(args[1]).endswith(DELTA_SUFFIX):os._exit(73)
++os.link=exit_after_link
++objects=SharedHistoryObjectsV1(v["objects"],maximum_bytes=v["maximum_bytes"])
++TrialOwner(OwnerPolicy(**v["policy"]),NativeCheckpointClient(v["socket"]),objects,
++           materializer=SharedHistoryMaterializerV1(objects)).apply(*v["request"])
++"""
++        request = (identity("history-link-exit"), self.head, "reserve", {
++            "plan_digest": gate.digest(plan),
++            "proposal": baseline.wire(gate.Proposal(identity("link-candidate"), identity("link-update"), identity("link-work"))),
++            "training_roots": [], "calibration_roots": [],
++        })
++        before = self.owner.status()
++        checkpoint, state = self.owner._load()
++        wire_request = dict(zip(("request_id", "expected_checkpoint", "operation", "payload"), request))
++        planned = self.owner._plan(checkpoint, state, wire_request)
++        event = decode(planned.object_bytes[-2])
++        after = decode(planned.state_bytes)
++        event_length = len(canonical(event))
++        delta_length = len(canonical(codec.build_delta(identity(state), state, identity(event), event, after)))
++        files_before = directory_bytes(self.fixture.object_path)
++        used_before = sum(len(raw) for raw in files_before.values())
++        old_cap = self.fixture.objects.maximum_bytes
++        self.fixture.objects.maximum_bytes = used_before + event_length
++        try:
++            with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++                self.owner.apply(*request)
++            self.assertEqual(directory_bytes(self.fixture.object_path), files_before)
++            self.assertEqual(self.owner.status(), before)
++        finally:
++            self.fixture.objects.maximum_bytes = old_cap
++        # Enough at every write stage, including two names for the delta when
++        # the child exits immediately after link and before unlink.
++        child_cap = used_before + max(2 * event_length, event_length + 2 * delta_length)
++        process = subprocess.run([sys.executable, "-B", "-c", child], input=json.dumps({
++            "socket": str(self.fixture.socket), "objects": str(self.fixture.object_path),
++            "policy": asdict(self.policy), "request": request, "maximum_bytes": child_cap,
++        }), text=True, cwd=baseline.HERE, capture_output=True, timeout=20)
++        self.assertEqual(process.returncode, 73, process.stderr)
++        self.assertEqual(self.owner.status(), before)
++        leftovers = list(self.fixture.object_path.glob(".pending-history-*"))
++        self.assertEqual(len(leftovers), 1)
++        self.assertEqual(leftovers[0].stat().st_nlink, 2)
++        raw = leftovers[0].read_bytes()
++        used = sum(p.stat().st_size for p in self.fixture.object_path.iterdir())
++        self.assertLessEqual(used, child_cap)
++        self.fixture.objects.maximum_bytes = used
++        with self.assertRaisesRegex(ValueError, "byte capacity exhausted"):
++            self.fixture.objects.put({"would-ignore-crash-orphan": True})
++        self.fixture.objects.maximum_bytes = old_cap
++        self.assertTrue(self.owner.apply(*request)["committed"])
++        self.assertEqual(leftovers[0].read_bytes(), raw)
++
++    def test_missing_reserved_dependency_cannot_reset_or_repair_admitted_owner(self):
++        plan = self.open_study()
++        self.reserve(plan)
++        requests = self.owner.reserved_completion(self.head)
++        checkpoint, state = self.owner._load()
++        planned = self.owner._plan(checkpoint, state, requests[0])
++        event = decode(planned.object_bytes[-2])
++        event_path = self.fixture.object_path / (identity(event) + ".json")
++        self.assertTrue(event_path.is_file())
++        event_path.unlink()
++        before_files = directory_bytes(self.fixture.object_path)
++        raw_head = self.fixture.client.load(self.policy.owner_scope)
++        with self.assertRaises(FileNotFoundError):
++            self.owner.reserved_completion(self.head)
++        with self.assertRaises(FileNotFoundError):
++            self.owner.complete_reserved(self.head)
++        with self.assertRaises(FileNotFoundError):
++            self.owner.apply(**requests[0])
++        self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
++        self.assertEqual(directory_bytes(self.fixture.object_path), before_files)
++
++    def test_missing_primary_base_of_future_close_rejects_before_any_plan_write(self):
++        plan = self.open_study()
++        reserved, _ = self.reserve(plan)
++        challenged, _, groups = self.challenge(plan, reserved)
++        request = (identity("finish-future-close-missing-base"), self.head, "finish",
++                   self.finish_payload(plan, challenged, groups, high_cost=True))
++        checkpoint, state = self.owner._load()
++        wire_request = dict(zip(("request_id", "expected_checkpoint", "operation", "payload"), request))
++        primary = self.owner._plan(checkpoint, state, wire_request)
++        future_checkpoint = decode_checkpoint(primary.target_bytes, self.policy.owner_scope, self.policy.root)
++        future_state = decode(primary.state_bytes)
++        completions = self.owner._completion_plans(future_checkpoint, future_state)
++        self.assertEqual(len(completions), 1)
++        close = completions[0]
++        self.assertEqual(decode(close.object_bytes[-2])["request"]["operation"], "close_study")
++        objects = self.fixture.objects
++
++        class FailAfterFuture(SharedHistoryMaterializerV1):
++            calls = 0
++
++            def materialize(self, planned):
++                super().materialize(planned)
++                self.calls += 1
++                if self.calls == 2:
++                    raise OSError("injected after future close before primary CAS")
++
++        strategy = FailAfterFuture(objects)
++        failing = TrialOwner(self.policy, self.fixture.client, objects, materializer=strategy)
++        before = self.owner.status()
++        raw_head = self.fixture.client.load(self.policy.owner_scope)
++        with self.assertRaisesRegex(OSError, "future close"):
++            failing.apply(*request)
++        self.assertEqual(strategy.calls, 2)
++        self.assertEqual(self.owner.status(), before)
++        self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
++        base_key = identity(future_state)
++        base_path = self.fixture.object_path / (base_key + codec.DELTA_SUFFIX)
++        terminal_key = identity(decode(close.object_bytes[0]))
++        terminal_path = self.fixture.object_path / (terminal_key + codec.VIEW_SUFFIX)
++        close_path = self.fixture.object_path / (identity(decode(close.state_bytes)) + codec.DELTA_SUFFIX)
++        self.assertTrue(base_path.is_file())
++        self.assertTrue(terminal_path.is_file())
++        self.assertTrue(close_path.is_file())
++        self.assertEqual(decode(terminal_path.read_bytes())["base_state_root"], base_key)
++        self.assertEqual(decode(close_path.read_bytes())["base_state_root"], base_key)
++        base_path.unlink()
++        after_damage = directory_bytes(self.fixture.object_path)
++        self.assertEqual(self.owner.status(), before)
++        with self.assertRaises(FileNotFoundError):
++            self.owner.apply(*request)
++        self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
++        self.assertEqual(self.owner.status(), before)
++        self.assertEqual(directory_bytes(self.fixture.object_path), after_damage)
++        self.assertFalse(base_path.exists())
++
++
++
++if __name__ == "__main__":
++    unittest.main()

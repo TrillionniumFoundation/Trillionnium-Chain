@@ -1,0 +1,46 @@
+{
+  "actual_git_head": "7ee5bbbc91eeaa509079194ff3e2f6755b46bf1f",
+  "comparison_commit": "961a67c380841b82f90af3824a0f7a157fae578f",
+  "files": [
+    {
+      "after_blob": "68c752a1ecfc815875585abfe6c9024f74ad6cb2",
+      "after_bytes": 22125,
+      "after_sha256": "658027632ac0df987072fc3d39b1c906fdbd1c8327be117b62ad2e56b0d46c67",
+      "before_blob": null,
+      "before_bytes": 0,
+      "before_sha256": null,
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_codec.py"
+    },
+    {
+      "after_blob": "4621df2a36b289b0997b3f3ebf97d3e1dd759e1b",
+      "after_bytes": 11103,
+      "after_sha256": "ba26099e04118aff4eb4a823ed9d4fce716f7f7620ee2b520604e8151e81cec6",
+      "before_blob": null,
+      "before_bytes": 0,
+      "before_sha256": null,
+      "path": "qualification/trajectory-useful-learning/checkpoint_history_objects.py"
+    },
+    {
+      "after_blob": "61a0c973c00b8316e8b2733ac01a9760b3880e61",
+      "after_bytes": 25391,
+      "after_sha256": "23b3f1521fa20b1eafe6e5037e2fe331ecf1f2d21d586ad6e320daf74f4af2b1",
+      "before_blob": "c60f141dc392143718fb6d54f7219d8b62b1f1cd",
+      "before_bytes": 24952,
+      "before_sha256": "3b2bdb65eaf6f0ec1e70bc456c3b48b52bd752a2848a72a1f1fc24ab3e0c4906",
+      "path": "qualification/trajectory-useful-learning/checkpoint_owner.py"
+    }
+  ],
+  "full_checkout": false,
+  "patch": {
+    "bytes": 35318,
+    "git_blob": "9eefda92d6b2e3110dda98f960060009d2d4f994",
+    "sha256": "67a9c5ad56fbedd80db2b95712acb337c10d4261dc883ff2e7e36ea4ecfb8f71"
+  },
+  "schema": "chain-shared-history-core-v1",
+  "validation": {
+    "ast_parse": true,
+    "cargo": false,
+    "functional_test": false,
+    "native": false
+  }
+}

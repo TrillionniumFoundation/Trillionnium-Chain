@@ -1,0 +1,118 @@
+--- a/qualification/trajectory-useful-learning/checkpoint_history_objects.py
++++ b/qualification/trajectory-useful-learning/checkpoint_history_objects.py
+@@ -210,6 +210,20 @@
+         gate.require(isinstance(objects, SharedHistoryObjectsV1), "shared-history object store required")
+         self.objects = objects
+ 
++    def preflight(self, plans):
++        """Check the whole planned closure before any missing leaf is created."""
++        gate.require(type(plans) is tuple and 1 <= len(plans) <= 3, "planned closure tuple")
++        for planned in plans:
++            gate.require(type(planned) is _TransitionPlan, "original transition plan required")
++            gate.require(type(planned.object_bytes) is tuple and len(planned.object_bytes) in (2, 3)
++                         and all(type(raw) is bytes for raw in planned.object_bytes), "transition object tuple")
++            for raw in planned.object_bytes:
++                value = decode(raw)
++                key = identity(value)
++                if self.objects._locate(key) is not None:
++                    gate.require(canonical(self.objects.get(key)) == raw,
++                                 "existing planned logical object differs")
++
+     def materialize(self, planned):
+         gate.require(type(planned) is _TransitionPlan, "original transition plan required")
+         gate.require(type(planned.object_bytes) is tuple and len(planned.object_bytes) in (2, 3)
+@@ -223,15 +237,7 @@
+                      and state["last_event"] == event_key
+                      and state["generation"] == event["generation"], "transition materialization binding")
+         operation = event["request"]["operation"]
+-        # An existing recipe is a promised immutable closure. Check every
+-        # pre-existing leaf before creating any absent event or terminal record,
+-        # so an exact retry cannot silently heal that recipe's missing input.
+-        for raw in planned.object_bytes:
+-            value = decode(raw)
+-            key = identity(value)
+-            if self.objects._locate(key) is not None:
+-                gate.require(canonical(self.objects.get(key)) == raw,
+-                             "existing planned logical object differs")
++        self.preflight((planned,))
+         if len(planned.object_bytes) == 3:
+             gate.require(operation == "close_study" and event["before_state"] is not None,
+                          "terminal view transition")
+--- a/qualification/trajectory-useful-learning/checkpoint_owner.py
++++ b/qualification/trajectory-useful-learning/checkpoint_owner.py
+@@ -352,6 +352,10 @@
+         future_checkpoint = decode_checkpoint(planned.target_bytes, self.policy.owner_scope, self.policy.root)
+         future_state = decode(planned.state_bytes)
+         completions = self._completion_plans(future_checkpoint, future_state)
++        if self._materializer is not None:
++            gate.require(self._materializer.objects is self.objects, "materializer object binding")
++            # A primary write must not heal a pre-existing future closure.
++            self._materializer.preflight((planned, *completions))
+         # Every immutable object for the chosen termination path is durable
+         # before the primary native CAS can make this head current.
+         self._materialize_plan(planned)
+--- a/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
++++ b/qualification/trajectory-useful-learning/test_checkpoint_shared_history.py
+@@ -735,6 +735,62 @@
+         self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
+         self.assertEqual(directory_bytes(self.fixture.object_path), before_files)
+ 
++    def test_missing_primary_base_of_future_close_rejects_before_any_plan_write(self):
++        plan = self.open_study()
++        reserved, _ = self.reserve(plan)
++        challenged, _, groups = self.challenge(plan, reserved)
++        request = (identity("finish-future-close-missing-base"), self.head, "finish",
++                   self.finish_payload(plan, challenged, groups, high_cost=True))
++        checkpoint, state = self.owner._load()
++        wire_request = dict(zip(("request_id", "expected_checkpoint", "operation", "payload"), request))
++        primary = self.owner._plan(checkpoint, state, wire_request)
++        future_checkpoint = decode_checkpoint(primary.target_bytes, self.policy.owner_scope, self.policy.root)
++        future_state = decode(primary.state_bytes)
++        completions = self.owner._completion_plans(future_checkpoint, future_state)
++        self.assertEqual(len(completions), 1)
++        close = completions[0]
++        self.assertEqual(decode(close.object_bytes[-2])["request"]["operation"], "close_study")
++        objects = self.fixture.objects
++
++        class FailAfterFuture(SharedHistoryMaterializerV1):
++            calls = 0
++
++            def materialize(self, planned):
++                super().materialize(planned)
++                self.calls += 1
++                if self.calls == 2:
++                    raise OSError("injected after future close before primary CAS")
++
++        strategy = FailAfterFuture(objects)
++        failing = TrialOwner(self.policy, self.fixture.client, objects, materializer=strategy)
++        before = self.owner.status()
++        raw_head = self.fixture.client.load(self.policy.owner_scope)
++        with self.assertRaisesRegex(OSError, "future close"):
++            failing.apply(*request)
++        self.assertEqual(strategy.calls, 2)
++        self.assertEqual(self.owner.status(), before)
++        self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
++        base_key = identity(future_state)
++        base_path = self.fixture.object_path / (base_key + codec.DELTA_SUFFIX)
++        terminal_key = identity(decode(close.object_bytes[0]))
++        terminal_path = self.fixture.object_path / (terminal_key + codec.VIEW_SUFFIX)
++        close_path = self.fixture.object_path / (identity(decode(close.state_bytes)) + codec.DELTA_SUFFIX)
++        self.assertTrue(base_path.is_file())
++        self.assertTrue(terminal_path.is_file())
++        self.assertTrue(close_path.is_file())
++        self.assertEqual(decode(terminal_path.read_bytes())["base_state_root"], base_key)
++        self.assertEqual(decode(close_path.read_bytes())["base_state_root"], base_key)
++        base_path.unlink()
++        after_damage = directory_bytes(self.fixture.object_path)
++        self.assertEqual(self.owner.status(), before)
++        with self.assertRaises(FileNotFoundError):
++            self.owner.apply(*request)
++        self.assertEqual(self.fixture.client.load(self.policy.owner_scope), raw_head)
++        self.assertEqual(self.owner.status(), before)
++        self.assertEqual(directory_bytes(self.fixture.object_path), after_damage)
++        self.assertFalse(base_path.exists())
++
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

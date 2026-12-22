@@ -1,0 +1,20 @@
+{
+  "after_gate_source_changes": [],
+  "excluded_duplicate_transport_archive": {
+    "bytes": 513736,
+    "path": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/gate-plan-v1/SOURCE_AND_CONTROL.tar.gz",
+    "sha256": "64b443e981576663f16a725e3b41b741e8bfa00149e7e3829551944ac54ac8cf"
+  },
+  "functional_gate_count": 1,
+  "functional_tests": 90,
+  "native_compiles": 0,
+  "opt_in": true,
+  "production_activation": false,
+  "publication_status": "No Git refs/index/object writes by this agent. Root publishes.",
+  "schema": "chain-history-packaging-notes-v1",
+  "source_scope": "53 selected files, not a full/clean961a checkout",
+  "unrelated_library_raw_read_not_published": {
+    "path": "/private/tmp/hepta-chain-shared-history-d01ae8c518bc-v1/LIBRARY_C48D_READ_RESPONSES_V1.json",
+    "reason": "Different storage paths; no implementation input from these unrelated report bodies. Scope conclusion in README."
+  }
+}
