@@ -77,6 +77,7 @@ def qualify(input_receipt, expected_head, donor, output, target):
                        and observed["actual_reference"]["head"] == expected_head
                        and observed["all_actual_source_domains_unchanged"] is True
                        and observed["current_graph_donor_tool_package_intervals_verified"] is True
+                       and observed["current_v49_checkout_intervals_verified"] is True
                        and observed["hia_donor_commit"] == c.DONOR,
                        "The genuine current V49/V13 Worker source-pair gate did not pass")
         phases = {}

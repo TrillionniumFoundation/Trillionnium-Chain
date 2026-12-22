@@ -1,3 +1,69 @@
+## 2026-12-22 — Worker checkout follow-up and complete b47 metadata
+
+The published V49 continuation is fixed at
+`b47baee90831869c0d00a3d9cb31dd8638bf10b1` on the d077 baseline. The
+[system review](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md) separately records
+read-only deltas at Chain `745ff985e0e3fd6205407ddb09856693f99a9492` and Hepta
+`a23a44a890f1155a6b02c235680a94cb7d0513b0`. Their observations do not extend the
+b47 execution interval.
+
+The nine-file Worker/CI follow-up adds a V13 checkout owner for the actual
+29-package workspace. The frozen 28-package owner keeps its original bytes and
+refusal behavior. The new owner checks the complete V49 manifest/lock graph,
+HEAD/tree identities and source intervals, and both outer consumers require
+its explicit checkout receipt. The two current profile source bindings include
+the new owner. Original native commands, named rosters, feature obligations,
+profiles, deadlines, 31 contexts and 27 native jobs retain their requirements.
+
+| Verification | Exact source | Current evidence |
+| --- | --- | --- |
+| Complete graph/metadata mode | Published b47 | PASS: 96 tests, zero failures/errors; 16 actual locked/offline Cargo commands, default plus all 15 nonempty feature combinations; original 60-second bounds; 3,016 source files stable before/after |
+| Worker source controls | b47 plus the nine-file follow-up | PASS: 58 + 41 controls, with the complete candidate source interval and raw receipts retained |
+| Central profile/scope/join controls | The same nine-file candidate | PASS: 26 + 33 + 35 profiles/scope/join controls on the same candidate, with complete raw receipts |
+
+The real metadata job is `1a29e19d850-d253-ae23`. Its `run.json` SHA-256 is
+`90ca43f8337e256cdaac1af01d5ec8aa4e241bef9e008240edcbfe51b9e0d86a`;
+the 23,001-byte graph result SHA-256 is
+`ec12b83adc791303871b0205de09e2892c6b5014750b267fc911e24edf626c0a`.
+The complete private raw archive is `metadata-b47-full-raw-evidence-v2.tar.xz`
+(3292740 bytes), with independently read SHA-256
+`aeab966649f84c793feb051126d19512277c91cd4bcd0c8b8506de95e3cccf5b`.
+The metadata result covers b47 only; native consumers, public
+qualification, complete exact-input preparation and research execution remain
+false.
+
+The separate ordinary Rust data-availability run on b47 completed with
+1,003 library tests, 47 integration tests and 17 compile-fail doctests: 1,067
+passed, with zero failures, ignored or filtered cases. Job
+`1a29e535495-d253-b313` exited 0 in 257.902447 seconds, using the fixed
+Rust 1.95.0 release package command, locked/offline dependencies and one
+test thread. All 3,024 materialized source files and the toolchain remained
+unchanged. The first attempt failed to compile because its sparse checkout
+omitted eight include fixtures; that preparation failure is retained.
+
+The complete stdout is 121,344 bytes with SHA-256
+`725d2c9d361f2ffcaf4c2d7f1a50f8a443a8ad63f35acc22239b665eaba6aaf8`;
+the 113,239-byte live test roster has SHA-256
+`5f0eda4919c17913829deb4fde2c3faf327cc1436dba7a8a250ba2f39f10a634`.
+The complete private archive `trnm-b47-da-functional-raw-evidence-v1.tar.xz`
+is 2,056,872 bytes, SHA-256
+`1dc0fd2d8c0fde6183be92bdf85ff7066992b024c349495d1b5063447299e8d0`.
+These results cover the ordinary package at b47; they do not execute the
+complete CI workflow, the Worker/Release HIA profiles, public-network
+acceptance or consensus research.
+
+The earlier pre-reset 94-control combination used profiles, scope and workflow;
+its raw logs were lost during executor reset. The newly approved 94 uses
+profiles, scope and join. The different third suite and new candidate require
+their own actual evidence. The new complete Worker and central run receipts
+have SHA-256 `3cb23cb6b2a36f882ecc0dc8125ee7de30824c2dcb759cf340665a9478de5140`
+and `7b84262e73d35c77ddc413b280999549d37ff48c0553be3f1502ea4f80b98644`, respectively.
+They cover b47 plus the nine Worker files before this documentation update.
+Final-commit source checks and actual checkout calls require separate records.
+Whole-worker/whole-chain native,
+product acceptance, public operation, retirement and activation gates remain
+unchanged.
+
 ## 2026-12-22 — Current source admission and complete-release timing audit
 
 The [fixed-source system review](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md)

@@ -27,6 +27,14 @@ identities must agree. Default and selected metadata remain separate and their
 complete source/command intervals must close. The two newly declared decisions
 features remain inactive in this profile.
 
+The V13 checkout adapter retains the complete frozen clone implementation,
+object-store checks, sparse source scope, exact Git commands and original
+preflight deadline. Its current package count is accepted only with the actual
+V49 graph: all 29 workspace members and all 31 manifest/lock inputs must match
+before and after cloning. Both real checkout receipts are required by the outer
+Worker gates. The historical 28-package checkout still rejects this current
+source; its bytes and original authority are unchanged.
+
 `test_names.json` requires every original 390 Worker name, 17 shared current
 names and the candidate's original 68 added names: 407/5/5 and 475/5/5 across
 the three suites. These are requirements, not execution results. Actual binaries

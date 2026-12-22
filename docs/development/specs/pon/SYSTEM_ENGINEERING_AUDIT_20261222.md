@@ -8,10 +8,26 @@ This record belongs to the [sole development plan](../../TRNM_AI_NATIVE_BLOCKCHA
 | --- | --- | --- |
 | Chain default main | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` | Last observed commit dated 2026-11-15 |
 | Initial HIA candidate | `c665401745ec19099320f9181a305e8576b76edf` | Source of the reproduced V48 CI failure |
-| Engineering continuation | `d077af73296b4e61f07aff93afbcd64073fa36ed` | Subsequent Worker qualification; reviewed storage sources and registry are unchanged from c665 |
+| V49 source baseline | `d077af73296b4e61f07aff93afbcd64073fa36ed` | Subsequent Worker qualification; reviewed storage sources and registry are unchanged from c665 |
+| Published V49 continuation | `b47baee90831869c0d00a3d9cb31dd8638bf10b1` | Reviewed source/CI repairs on d077; later Chain changes are outside this source interval |
+| Later fixed Chain observation | `745ff985e0e3fd6205407ddb09856693f99a9492` | Two later Worker audit-selection/display commits; read-only delta review |
 | Hepta main | `326c3296e9e77ead4b75a3ec6f214370e65bc1df` | Integration source; 379 reviewed subtree blobs match actual local bytes |
 | Subsequent Hepta observation | `781e41f8f1dcfaf425004649ea9c114b1a8fdeca` | One later commit adds four research records; reviewed runtime subtrees are unchanged |
+| Later fixed Hepta observation | `a23a44a890f1155a6b02c235680a94cb7d0513b0` | Read-only delta; the three reviewed runtime subtree identities remain unchanged |
 | Parallel storage branch | `22221d7b09148d8a1a145f853d28135c086acbc7` | Separate implementation and evidence, not integrated into d077 |
+
+The [fixed Chain delta](https://github.com/TrillionniumFoundation/Trillionnium-Chain/compare/d077af73296b4e61f07aff93afbcd64073fa36ed...745ff985e0e3fd6205407ddb09856693f99a9492)
+changes Worker audit selection/display, native boundary bindings, clock source
+bindings and their qualification records. Its two commits remain outside b47
+and the separate Worker checkout follow-up; they need their own source review
+and execution interval.
+
+At fixed Hepta a23a, tree comparison preserves the reviewed hepta-neuron,
+hepta-agentd and hepta-learning-artifacts subtrees (379 blobs). The production
+change in hepta-plasticity adds an
+[inverted-bound rejection](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/a23a44a890f1155a6b02c235680a94cb7d0513b0/codex-rs/hepta-plasticity/src/parameter_mutation_policy_v1.rs#L162)
+and two tests. This is a source-delta observation; no latest-source test rerun
+or completed learning-loop acceptance follows from the unchanged subtrees.
 
 The GitHub inventory contained 233 branches. GitHub compare reports d077 ahead of main by 1,266 commits. The storage branch and d077 diverge at main: storage has 146 commits absent from d077, and d077 has 1,266 absent from storage. These are history counts, not completion percentages. Separate branch successes do not qualify their unexecuted combination.
 
@@ -55,7 +71,37 @@ seven unchanged test methods now belong to Documents; the corrected graph
 suite actually passes all 84 controls and the scope suite passes 33. These are
 targeted reruns, not a newly executed thirteen-suite batch. The twelve actual
 metadata methods and all sixteen Cargo commands retain their original AST and
-deadlines. Complete real metadata execution remains required.
+deadlines.
+
+The subsequent complete run on b47 passes all 96 tests with zero failures or
+errors, including all sixteen actual Cargo metadata commands: the default and
+fifteen nonempty feature combinations. The original locked/offline arguments
+and 60-second command deadlines remain intact; 3,016 materialized source files
+match before and after. The [sole plan](../../TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md)
+records the exact run/result identities and remaining execution slots. This
+source interval covers b47. The Worker checkout follow-up and fixed 745 remain
+separate sources; native-consumer, public-qualification, complete-input-prepare
+and research-execution flags remain false.
+
+The separate ordinary Rust data-availability run on b47 completed with
+1,003 library tests, 47 integration tests and 17 compile-fail doctests: 1,067
+passed, with zero failures, ignored or filtered cases. Job
+`1a29e535495-d253-b313` exited 0 in 257.902447 seconds, using the fixed
+Rust 1.95.0 release package command, locked/offline dependencies and one
+test thread. All 3,024 materialized source files and the toolchain remained
+unchanged. The first attempt failed to compile because its sparse checkout
+omitted eight include fixtures; that preparation failure is retained.
+
+The complete stdout is 121,344 bytes with SHA-256
+`725d2c9d361f2ffcaf4c2d7f1a50f8a443a8ad63f35acc22239b665eaba6aaf8`;
+the 113,239-byte live test roster has SHA-256
+`5f0eda4919c17913829deb4fde2c3faf327cc1436dba7a8a250ba2f39f10a634`.
+The complete private archive `trnm-b47-da-functional-raw-evidence-v1.tar.xz`
+is 2,056,872 bytes, SHA-256
+`1dc0fd2d8c0fde6183be92bdf85ff7066992b024c349495d1b5063447299e8d0`.
+These results cover the ordinary package at b47; they do not execute the
+complete CI workflow, the Worker/Release HIA profiles, public-network
+acceptance or consensus research.
 
 Independent review rechecked all 25 adapter source relations, 464 unchanged
 source files during that interval, the exact 31-document Worker pair and its
@@ -79,7 +125,7 @@ PN3 still requires three cycles from an actually installed predecessor through a
 
 TCV1, the TMR1/TCD1/TCM1 closure, full CAS readback, BEP52 release sessions, parallel fetching, typed tensors, resident version selection and TCA3 reference-protected retention exist. The BEP5 lookup is a bounded IPv4 client, without a persistent routing/announce service. The declared closure cannot discover a dependency omitted from both the manifest and the expected view.
 
-Providers may jointly hold one fixed version. Loading it additionally requires compatible encoder/router, tensor layout, dtype/quantization, tokenizer, runtime and dependencies, followed by the original use authorization. The generic 64 GiB Cell format, 16 GiB complete-release profile and at most 32 MiB local per-peer staging describe different limits; they do not demonstrate model residency of those sizes.
+Providers may jointly hold one fixed version. Loading it additionally requires compatible encoder/router, tensor layout, dtype/quantization, tokenizer, runtime and dependencies, followed by the original use authorization. The generic 64 GiB Cell format, 16 GiB complete-release profile and at most 32 MiB aggregate local staging (eight peers × one raw chunk of at most 4 MiB) describe different limits; they do not demonstrate model residency of those sizes.
 
 Original storage acceptance still requires at least three independently administered failure domains and at least 72 hours. Several owned machines or processes do not satisfy that independence condition. The original service deadline and separate pressure profile remain distinct.
 

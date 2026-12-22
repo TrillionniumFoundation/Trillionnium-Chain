@@ -126,7 +126,7 @@ def retained_bytes(name, root=ROOT):
 DERIVATIONS = {'contract': (('OWN = "hia/platform/worker_ingress_graph_v10/"',
                'OWN = "hia/platform/worker_ingress_current_graph_v13/"'),
               ('("contract.py", "package.py", "worker.py", "qualify.py", "README.md"))',
-               '("contract.py", "package.py", "worker.py", "qualify.py", "graph.py", "source_bridge.py", '
+               '("contract.py", "package.py", "worker.py", "qualify.py", "checkout.py", "graph.py", "source_bridge.py", '
                '"source_migration.json", "test_names.json", "legacy_payload.json.xz", "README.md")) + CI_FILES + GRAPH_FILES + '
                'tuple(RETAINED_CONTEXT_FILES) + tuple("hia/platform/worker_ingress_graph_v10/" + name + '
                '".py" for name in RETAINED_FILES)'),
@@ -183,8 +183,14 @@ DERIVATIONS = {'contract': (('OWN = "hia/platform/worker_ingress_graph_v10/"',
               'changes."',
               '"The genuine donor 23-source transform plus the exact V13 reversible migration; seven '
               'current originals recovered, with 43 real Git changes."')),
- 'qualify': (('def materialize(commands, reference, output, package_directory):',
+ 'qualify': (('from hia.platform.worker_private_consumer_v3_qualification import checkout',
+              'from hia.platform.worker_ingress_current_graph_v13 import checkout'),
+             ('def materialize(commands, reference, output, package_directory):',
               'def materialize(commands, reference, output, package_directory, donor):'),
+             ('    checkout.clone(commands, reference_root, root, parent,',
+              '    candidate_checkout = checkout.clone(commands, reference_root, root, parent,'),
+             ('    return root, captured, proof',
+              '    return root, captured, proof, candidate_checkout'),
              ('feature/chain-worker-current-graph-v10-qualified',
               'feature/chain-worker-current-graph-v13-qualified'),
              ('transform.materialize(reference_root, root, package_directory)',
@@ -197,8 +203,19 @@ DERIVATIONS = {'contract': (('OWN = "hia/platform/worker_ingress_graph_v10/"',
               'hia.platform.worker_ingress_current_graph_v13.package'),
              ('hia.platform.worker_ingress_graph_v10.worker',
               'hia.platform.worker_ingress_current_graph_v13.worker'),
+             ('              "producer_graph_replaced": False, "old_results_reused": False,',
+              '              "current_v49_checkout_intervals_verified": False,\n'
+              '              "producer_graph_replaced": False, "old_results_reused": False,'),
+             ('        checkout.clone(commands, c.ROOT, reference_root, before["context"]["head"])',
+              '        reference_checkout = checkout.clone(commands, c.ROOT, reference_root, before["context"]["head"])'),
+             ('        candidate_root, candidate, proof = materialize(',
+              '        candidate_root, candidate, proof, candidate_checkout = materialize('),
              ('materialize(commands, reference, output, output / "package")',
-              'materialize(commands, reference, output, output / "package", donor)'))}
+              'materialize(commands, reference, output, output / "package", donor)'),
+             ('        result["actual_candidate"] = candidate["context"]',
+              '        result["current_v49_checkouts"] = {"reference": reference_checkout, "candidate": candidate_checkout}\n'
+              '        result["current_v49_checkout_intervals_verified"] = True\n'
+              '        result["actual_candidate"] = candidate["context"]'))}
 
 
 def derived_source(name, root=ROOT):

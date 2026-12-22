@@ -35,6 +35,14 @@ def selected_manifest(raw):
 
 
 class SourceControls(unittest.TestCase):
+    def test_both_outer_gates_require_the_exact_new_checkout_interval(self):
+        self.assertIn(c.PLATFORM + "checkout.py", c.OWN_FILES)
+        self.assertIn(b"from hia.platform.worker_ingress_current_graph_v13 import checkout",
+                      c.derived_source("qualify"))
+        for name in ("run_worker_current_graph_v13.py", "run_current_profile_v49_worker_current_v13.py"):
+            self.assertIn('and observed["current_v49_checkout_intervals_verified"] is True',
+                          (ROOT / "scripts/ci" / name).read_text())
+
     def test_frozen_v10_v11_and_current_v49_sources_keep_exact_bytes(self):
         self.assertEqual(len(c.retained_context()), 27)
         for name in c.RETAINED_FILES:

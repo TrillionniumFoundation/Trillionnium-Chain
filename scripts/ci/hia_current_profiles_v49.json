@@ -607,7 +607,8 @@
         "scripts/ci/hia_current_profile_v49.py",
         "scripts/ci/hia_current_profiles_v49.json",
         "scripts/ci/hia_current_profile_adapters_v49.json",
-        "hia/platform/worker_ingress_consumer_v9/contract.py"
+        "hia/platform/worker_ingress_consumer_v9/contract.py",
+        "hia/platform/worker_ingress_current_graph_v13/checkout.py"
       ],
       "require_original_native_profile_and_commands": true,
       "retained_driver": "scripts/ci/run_worker_current_graph_v11.py"
@@ -687,7 +688,8 @@
         "scripts/ci/hia_current_profile_v49.py",
         "scripts/ci/hia_current_profiles_v49.json",
         "scripts/ci/hia_current_profile_adapters_v49.json",
-        "hia/platform/worker_ingress_consumer_v9/contract.py"
+        "hia/platform/worker_ingress_consumer_v9/contract.py",
+        "hia/platform/worker_ingress_current_graph_v13/checkout.py"
       ],
       "require_original_native_profile_and_commands": true,
       "retained_driver": "scripts/ci/run_worker_current_graph_v10.py"

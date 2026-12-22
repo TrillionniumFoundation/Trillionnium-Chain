@@ -2756,8 +2756,8 @@
     "worker-current-v12": {
       "current_driver": "scripts/ci/run_worker_current_graph_v13.py",
       "current_identity": {
-        "bytes": 8555,
-        "sha256": "9b50a4501edc02838f5b03cb1ce42c5826166978bfd4a17cadac8785913150f0"
+        "bytes": 8642,
+        "sha256": "f4e73c2d9fdf3b08617201cbb8896d7406c2870a80c9875b52b08518810b9c18"
       },
       "current_schema": "trnm.worker-current-v49-public-ci.v13",
       "edits": [
@@ -2835,6 +2835,11 @@
           "new": "                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n                       and observed[\"comparison\"][\"complete_current_test_names_verified\"] is True\n                       and observed[\"comparison\"][\"current_required_counts\"] == {'reference': {'trnm-worker-agent': 407, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 475, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n                       and observed[\"comparison\"][\"historical_counts\"] == {'reference': {'trnm-worker-agent': 390, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 458, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n",
           "occurrences": 1,
           "old": "                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n"
+        },
+        {
+          "new": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"current_v49_checkout_intervals_verified\"] is True\n",
+          "occurrences": 1,
+          "old": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n"
         }
       ],
       "retained_driver": "scripts/ci/run_worker_current_graph_v11.py",
@@ -2856,8 +2861,8 @@
     "worker-current-v42": {
       "current_driver": "scripts/ci/run_current_profile_v49_worker_current_v13.py",
       "current_identity": {
-        "bytes": 6686,
-        "sha256": "26e31ab35002b22a0787d2351c4d9e2ba9f3b024907968b5643a62891e84f078"
+        "bytes": 6773,
+        "sha256": "fe6c9ce77cbeb60fd5cdd3a6a2309787c886dad2048c51901cf7a74ea60154e9"
       },
       "current_schema": "trnm.hia-current-profile.worker-current-v42.v13",
       "edits": [
@@ -2945,6 +2950,11 @@
           "new": "                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n                       and observed[\"comparison\"][\"complete_current_test_names_verified\"] is True\n                       and observed[\"comparison\"][\"current_required_counts\"] == {'reference': {'trnm-worker-agent': 407, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 475, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n                       and observed[\"comparison\"][\"historical_counts\"] == {'reference': {'trnm-worker-agent': 390, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 458, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n",
           "occurrences": 1,
           "old": "                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n"
+        },
+        {
+          "new": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"current_v49_checkout_intervals_verified\"] is True\n",
+          "occurrences": 1,
+          "old": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n"
         }
       ],
       "retained_driver": "scripts/ci/run_worker_current_graph_v10.py",

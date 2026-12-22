@@ -35,6 +35,14 @@ def selected_manifest(raw):
 
 
 class SourceControls(unittest.TestCase):
+    def test_both_outer_gates_require_the_exact_new_checkout_interval(self):
+        self.assertIn(c.PLATFORM + "checkout.py", c.OWN_FILES)
+        self.assertIn(b"from hia.platform.worker_ingress_current_graph_v13 import checkout",
+                      c.derived_source("qualify"))
+        for name in ("run_worker_current_graph_v13.py", "run_current_profile_v49_worker_current_v13.py"):
+            self.assertIn('and observed["current_v49_checkout_intervals_verified"] is True',
+                          (ROOT / "scripts/ci" / name).read_text())
+
     def test_frozen_v10_v11_and_current_v49_sources_keep_exact_bytes(self):
         self.assertEqual(len(c.retained_context()), 27)
         for name in c.RETAINED_FILES:
@@ -680,6 +688,198 @@ class SourceMigrationControls(unittest.TestCase):
         observed = ast.get_source_segment(raw, node)
         self.assertNotIn("legacy_payload", observed)
         self.assertIn("subprocess.run", observed)
+
+
+class CheckoutControls(unittest.TestCase):
+    """Source-graph and clone-transport controls; no native executable is built."""
+
+    @classmethod
+    def setUpClass(cls):
+        from hia.platform.worker_ingress_current_graph_v13 import checkout
+        cls.checkout = checkout
+        cls.head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT).decode().strip()
+        cls.actual = checkout.graph_snapshot(ROOT, cls.head)
+
+    def test_complete_original_clone_commands_and_exact_inverse_are_retained(self):
+        module = self.checkout
+        original, derived = module.retained_clone_source(), module.derived_source()
+        self.assertEqual(calls(original), calls(derived))
+        text = derived.decode()
+        for old, new in reversed(module.DERIVATIONS):
+            self.assertEqual(text.count(new), 1)
+            text = text.replace(new, old, 1)
+        self.assertEqual(text.encode(), original)
+        self.assertIn(b'parsed["packages"] == 28', module.retained_bytes())
+        self.assertEqual(module.retained_bytes(), (ROOT / module.RETAINED_PATH).read_bytes())
+
+    def test_real_current_graph_has_all_manifest_lock_inputs(self):
+        row = self.actual
+        self.assertEqual(row["head"], self.head)
+        self.assertEqual(row["producer_graph"], c.current_graph(ROOT)[0])
+        self.assertEqual(row["producer_graph"]["workspace_members"], 29)
+        self.assertEqual(len(row["producer_graph"]["producer_manifests"]), 31)
+        self.assertEqual(row["producer_graph"]["producer_lock"],
+                         row["producer_graph"]["producer_manifests"]["trillionnium/Cargo.lock"])
+
+    def test_every_missing_manifest_or_lock_refuses_even_with_count_29(self):
+        admitted = self.actual["producer_graph"]
+        for name in admitted["producer_manifests"]:
+            changed = copy.deepcopy(admitted)
+            del changed["producer_manifests"][name]
+            with self.subTest(missing=name), patch.object(c, "current_graph", return_value=(changed, object())):
+                with self.assertRaisesRegex(ValueError, "complete exact V49"):
+                    self.checkout.graph_snapshot(ROOT, self.head)
+
+    def test_changed_schema_count_roster_or_duplicate_lock_refuses(self):
+        admitted = self.actual["producer_graph"]
+        variations = []
+        for count in (28, 30, True, 29.0, "29"):
+            changed = copy.deepcopy(admitted)
+            changed["workspace_members"] = count
+            variations.append(changed)
+        changed = copy.deepcopy(admitted)
+        changed["schema"] = "trnm.generation-settlement-producer-graph.v42"
+        variations.append(changed)
+        changed = copy.deepcopy(admitted)
+        changed["producer_lock"]["sha256"] = "0" * 64
+        variations.append(changed)
+        changed = copy.deepcopy(admitted)
+        changed["workspace_roster"][-1] = changed["workspace_roster"][0]
+        variations.append(changed)
+        for index, changed in enumerate(variations):
+            with self.subTest(variation=index), patch.object(c, "current_graph", return_value=(changed, object())):
+                with self.assertRaises(ValueError):
+                    self.checkout.graph_snapshot(ROOT, self.head)
+
+    def test_wrong_commit_branch_and_changed_original_clone_refuse(self):
+        with self.assertRaisesRegex(ValueError, "source head differs"):
+            self.checkout.graph_snapshot(ROOT, "0" * 40)
+        for branch in ("feature/other", "HEAD", "", True):
+            with self.subTest(branch=branch), patch.object(self.checkout, "graph_snapshot") as graph_read:
+                with self.assertRaisesRegex(ValueError, "exact V13"):
+                    self.checkout.begin_graph(ROOT, self.head, branch)
+                graph_read.assert_not_called()
+        with patch.object(c, "read", return_value=self.checkout.retained_bytes() + b"\n"):
+            with self.assertRaisesRegex(ValueError, "frozen original checkout"):
+                self.checkout.retained_bytes()
+
+    def test_unadmitted_graph_never_starts_a_git_clone(self):
+        with tempfile.TemporaryDirectory(prefix="worker-v13-unadmitted-") as directory:
+            destination = Path(directory) / "never-created"
+            commands = type("NoGitCommands", (), {"run": lambda *args, **kwargs: self.fail("Git started")})()
+            with patch.object(self.checkout, "begin_graph", side_effect=ValueError("unadmitted graph")):
+                with self.assertRaisesRegex(ValueError, "unadmitted graph"):
+                    self.checkout.clone(commands, ROOT, destination, self.head)
+            self.assertFalse(destination.exists())
+
+    def run_clone_transport(self, proof, *, branch=None, stderr=b"", closed=None, clone_function=None):
+        """Use actual graph input with an explicitly fake Git command transport."""
+        module = self.checkout
+        with tempfile.TemporaryDirectory(prefix="worker-v13-checkout-controls-") as temporary:
+            directory = Path(temporary)
+            destination = directory / "actual-test-destination"
+
+            class FakeCommands:
+                output = directory
+
+                def __init__(self):
+                    self.records = []
+
+                def run(self, name, argv, **kwargs):
+                    self.records.append((name, list(argv), kwargs))
+                    if name.endswith("-init"):
+                        (destination / ".git/objects/info").mkdir(parents=True)
+                    if name.endswith("-source-promisor"):
+                        return subprocess.CompletedProcess(argv, 1, b"", b"")
+                    if name.endswith("-preflight"):
+                        return subprocess.CompletedProcess(argv, 0, json.dumps(proof).encode(), stderr)
+                    return subprocess.CompletedProcess(argv, 0, b"", b"")
+
+            commands = FakeCommands()
+            stores = ([str(ROOT / ".git/objects")], {"explicit": "transport fixture"})
+            sentinel = {"transport_control_only": True}
+            with patch.object(module, "begin_graph", return_value=copy.deepcopy(self.actual)), \
+                    patch.object(module, "object_stores", return_value=stores), \
+                    patch.object(module, "close_graph", return_value=sentinel) as close:
+                clone = module.clone if clone_function is None else clone_function
+                result = clone(commands, ROOT, destination, self.head, branch=branch)
+                self.assertIs(result, sentinel)
+                close.assert_called_once()
+                self.assertEqual((destination / ".git/info/sparse-checkout").read_text(), c.original.SPARSE)
+                if closed is not None:
+                    closed.extend(commands.records)
+
+    def test_complete_clone_transport_uses_graph_count_and_preserves_branch_commands(self):
+        for branch in (None, self.checkout.BRANCH):
+            records = []
+            proof = {"result": "PASS", "mode": "--dev" if branch else "--audit",
+                     "packages": 29, "remote_policy_mutated": False}
+            self.run_clone_transport(proof, branch=branch, closed=records)
+            checkout = next(row for row in records if row[0].endswith("-checkout"))
+            wanted = ["-b", branch, self.head] if branch else ["--detach", self.head]
+            self.assertEqual(checkout[1][-len(wanted):], wanted)
+            preflight = next(row for row in records if row[0].endswith("-preflight"))
+            self.assertEqual(preflight[2]["timeout"], 30)
+
+    def test_original_preflight_refusals_and_non_integer_counts_remain(self):
+        good = {"result": "PASS", "mode": "--audit", "packages": 29, "remote_policy_mutated": False}
+        for key, values in (("result", ("FAIL",)), ("mode", ("--dev",)),
+                            ("packages", (28, 30, True, 29.0, "29")),
+                            ("remote_policy_mutated", (True, 0))):
+            for value in values:
+                changed = {**good, key: value}
+                with self.subTest(field=key, value=value), self.assertRaisesRegex(ValueError, "preflight differs"):
+                    self.run_clone_transport(changed)
+        with self.assertRaisesRegex(ValueError, "preflight differs"):
+            self.run_clone_transport(good, stderr=b"unexpected preflight diagnostics")
+
+    def test_frozen_clone_still_refuses_current_29_package_preflight(self):
+        from hia.platform.worker_private_consumer_v3_qualification import checkout as frozen
+        proof = {"result": "PASS", "mode": "--audit", "packages": 29, "remote_policy_mutated": False}
+        stores = ([str(ROOT / ".git/objects")], {"explicit": "transport fixture"})
+        with patch.object(frozen, "object_stores", return_value=stores):
+            with self.assertRaisesRegex(ValueError, "Actual new checkout preflight differs"):
+                self.run_clone_transport(proof, clone_function=frozen.clone)
+
+    def close_fixture(self, *, source_change=None, destination_change=None, branch=None):
+        before = copy.deepcopy(self.actual)
+        after = copy.deepcopy(before)
+        copied = copy.deepcopy(before)
+        copied.update(root="/complete/checkout/fixture", branch=branch or "HEAD")
+        if source_change:
+            source_change(after)
+        if destination_change:
+            destination_change(copied)
+        with tempfile.TemporaryDirectory(prefix="worker-v13-checkout-close-") as directory:
+            commands = type("RecordedOutput", (), {"output": Path(directory)})()
+            with patch.object(self.checkout, "graph_snapshot", side_effect=(after, copied)):
+                report = self.checkout.close_graph(commands, ROOT, Path(copied["root"]),
+                                                   self.head, branch, before)
+            written = json.loads((Path(directory) / "fixture-current-graph.json").read_text())
+            self.assertEqual(written, report)
+            return report
+
+    def test_closed_graph_receipt_is_explicitly_source_only(self):
+        for branch in (None, self.checkout.BRANCH):
+            report = self.close_fixture(branch=branch)
+            self.assertTrue(report["through_end_verified"])
+            self.assertTrue(report["complete_manifest_lock_graph_verified"])
+            self.assertFalse(report["metadata_execution_claimed"])
+            self.assertFalse(report["native_execution_claimed"])
+            self.assertEqual(report["source"]["head"], self.head)
+
+    def test_changed_source_or_copied_graph_tree_and_branch_never_close(self):
+        changes = (
+            lambda row: row.update(tree="0" * 40),
+            lambda row: row.update(branch="feature/other"),
+            lambda row: row["producer_graph"]["producer_manifests"].pop("trillionnium/Cargo.lock"),
+            lambda row: row["retained_checkout"].update(sha256="0" * 64),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(side="source", variation=index), self.assertRaises(ValueError):
+                self.close_fixture(source_change=change)
+            with self.subTest(side="destination", variation=index), self.assertRaises(ValueError):
+                self.close_fixture(destination_change=change)
 
 
 if __name__ == "__main__":
