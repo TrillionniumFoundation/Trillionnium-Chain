@@ -1,0 +1,110 @@
+{
+  "controller_sha256": "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+  "endpoints_sha256": "320cff23f8d9fb6e087105488d4d328b689b66778c7ae3e89433966d982aa81b",
+  "full_model_or_hepta_adoption": false,
+  "network_policy_changes": false,
+  "new_diagnostic_revision_used_for_original_attempt": false,
+  "offline_success_gate_executed": false,
+  "original_binary_sha256": "1064acfaf3a1795c1f20c6a86aac93eafc296000d00d6f35377dd64214892ba2",
+  "original_unit_policy": "unknown: original units not found at later observation",
+  "performance_measurement": false,
+  "raw_archive_sha256": {
+    "receiver": "5c5b60dc3aa32d855ebc5708cc7b0ea2d5eb8c9ee7f7885ec39d48f809478b00",
+    "source": "04cfb5f567b41a857912876a67d1d18d859d6ed7ff50f39759ee766e273c58b1"
+  },
+  "received_wire_bytes": null,
+  "receiver": {
+    "native": {
+      "argv": [
+        "/home/qian-qi/chain-twohost-snapshot-20261221-518996/artifacts/cell_two_host_snapshot_v1",
+        "fetch",
+        "/home/qian-qi/chain-twohost-snapshot-20261221-518996/inputs/control.json",
+        "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+        "/home/qian-qi/chain-twohost-snapshot-20261221-518996/inputs/actual-twohost-v1-endpoints.json",
+        "320cff23f8d9fb6e087105488d4d328b689b66778c7ae3e89433966d982aa81b",
+        "twohost-fixed-dense-ai395-rog-v1-518996",
+        "10.77.0.2",
+        "/home/qian-qi/chain-twohost-snapshot-20261221-518996/receiver-v1"
+      ],
+      "controller_sha256": "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+      "cwd": "/home/qian-qi/chain-twohost-snapshot-20261221-518996",
+      "expected_terminal_event": false,
+      "final_event": null,
+      "finished_unix_ns": 1797913333642992426,
+      "full_model_or_hepta_adoption": false,
+      "native_returncode": 1,
+      "performance_measurement": false,
+      "pid": 1273775,
+      "schema": "trnm-twohost-native-invocation-v1",
+      "source_binary_sha256": "1064acfaf3a1795c1f20c6a86aac93eafc296000d00d6f35377dd64214892ba2",
+      "stage": "receiver",
+      "started_unix_ns": 1797913323584171057,
+      "stderr_bytes": 184,
+      "stderr_sha256": "47af5fadbc2f869a89a162898a4749251cb16c03c2de3541600d66cb4b7e264d",
+      "stdout_bytes": 0,
+      "stdout_parse_error": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native_stderr": "{\"error\":\"cell: BEP52 storage pinned chunks unavailable\",\"event\":\"operation_failed\",\"full_model_or_hepta_adoption\":false,\"partial_files_retained\":true,\"performance_measurement\":false}\n",
+    "retained_specific_refusals": null,
+    "runtime_cancelled": false,
+    "runtime_job": "1a29bfc2564-d253-7bc2",
+    "runtime_timed_out": false
+  },
+  "receiver_completed_member_reports": 0,
+  "receiver_persisted_chunks": 0,
+  "receiver_persisted_manifests": 1,
+  "schema": "trnm-original-twohost-negative-evidence-v1",
+  "source": {
+    "native": {
+      "argv": [
+        "/home/qq/chain-twohost-snapshot-20261221-518996/artifacts/cell_two_host_snapshot_v1",
+        "serve",
+        "/home/qq/chain-twohost-snapshot-20261221-518996/fixed-source-v1",
+        "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+        "/home/qq/chain-twohost-snapshot-20261221-518996/evidence/actual-twohost-v1/endpoints.json",
+        "twohost-fixed-dense-ai395-rog-v1-518996",
+        "10.77.0.2",
+        "10.77.0.1"
+      ],
+      "controller_sha256": "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+      "cwd": "/home/qq/chain-twohost-snapshot-20261221-518996",
+      "expected_terminal_event": false,
+      "final_event": {
+        "allowed_peer_ip": "10.77.0.1",
+        "bind_ip": "10.77.0.2",
+        "control_sha256": "fae6756b6515fa8dc365448c0d7ade296024ad3647a9ed22acbd768a53e9fe1e",
+        "endpoints_sha256": "320cff23f8d9fb6e087105488d4d328b689b66778c7ae3e89433966d982aa81b",
+        "event": "source_listening",
+        "members": [
+          "10.77.0.2:44495",
+          "10.77.0.2:35837",
+          "10.77.0.2:46077",
+          "10.77.0.2:36499"
+        ],
+        "performance_measurement": false,
+        "run_id": "twohost-fixed-dense-ai395-rog-v1-518996"
+      },
+      "finished_unix_ns": 1797913663797780329,
+      "full_model_or_hepta_adoption": false,
+      "native_returncode": 1,
+      "performance_measurement": false,
+      "pid": 1693622,
+      "schema": "trnm-twohost-native-invocation-v1",
+      "source_binary_sha256": "1064acfaf3a1795c1f20c6a86aac93eafc296000d00d6f35377dd64214892ba2",
+      "stage": "source",
+      "started_unix_ns": 1797913303795466544,
+      "stderr_bytes": 166,
+      "stderr_sha256": "a49055148cbaebe26b155a436d8336657fa4a53857ed2202f9364cd1fc7207b3",
+      "stdout_bytes": 418,
+      "stdout_parse_error": null,
+      "stdout_sha256": "cc3f52a4327cc63457ca015b03c7dc04a6b8e73fe6df43e68282e1ece5d6d217"
+    },
+    "native_stderr": "{\"error\":\"original operation deadline\",\"event\":\"operation_failed\",\"full_model_or_hepta_adoption\":false,\"partial_files_retained\":true,\"performance_measurement\":false}\n",
+    "retained_specific_refusals": null,
+    "runtime_cancelled": false,
+    "runtime_job": "1a29bfbd808-d253-7bbd",
+    "runtime_timed_out": false
+  },
+  "specific_peer_failure": "unknown: owner refusals not serialized before original native exit"
+}

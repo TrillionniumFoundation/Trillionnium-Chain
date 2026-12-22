@@ -1,0 +1,303 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+      "finished_unix_ns": 1797913813550901277,
+      "record": "00-parent-head.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913813538184079,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "17e70a71170099d405e4e5d3678bfb9cd591e196d680c13550cf108e79fbea2a"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+      "finished_unix_ns": 1797913813991429741,
+      "record": "01-parent-status.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913813551077349,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+      "finished_unix_ns": 1797913814271436678,
+      "record": "02-parent-preflight.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913813991627573,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "76cce47334217e54f24a4cb6ddd246db7a0b0384d4e4161883e1da319846c0bb"
+    },
+    {
+      "argv": [
+        "git",
+        "ls-files",
+        "--",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1.rs",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/control.rs",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/driver.rs",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/fixture.rs",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/readback.rs",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/tests.rs"
+      ],
+      "cwd": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+      "finished_unix_ns": 1797913814290276551,
+      "record": "03-example-conflicts.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814271634959,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+        "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo"
+      ],
+      "cwd": "/home/qq/chain-storage-r9-readiness-20261221-518996/repo",
+      "finished_unix_ns": 1797913814428303410,
+      "record": "04-isolated-clone.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814304700395,
+      "stderr_sha256": "d2fa588d76db8baa9c95d288c8dd126f2afa45c5736d8a71bc061df0a9a6f4c0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "remote",
+        "set-url",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913814430191248,
+      "record": "05-origin.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814428493042,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.sparseCheckout",
+        "true"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913814432540436,
+      "record": "06-sparse-enabled.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814430274834,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "config",
+        "core.sparseCheckoutCone",
+        "true"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913814433527083,
+      "record": "07-sparse-cone.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814432639651,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "checkout",
+        "-b",
+        "feature/chain-twohost-snapshot-diagnostics-20261221-518996",
+        "e4f30e9dbdc6ad92d60bafd1371258fe95565d72"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913815383071933,
+      "record": "08-isolated-checkout.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913814433604730,
+      "stderr_sha256": "27134a02ec748735e23b0b1f99b4edbbd457632244f574737dcfd15ef4aff7e8",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913815415260786,
+      "record": "09-new-preflight-before-edit.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913815383245395,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8371b8179d142dd8ad9cd83f9dc29d4d08e34ddd0c378a4a5d8538578d42dee7"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1.rs"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913816356289155,
+      "record": "10-rustfmt.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913815416029473,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1.rs"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913816384114328,
+      "record": "11-rustfmt-check.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913816356454648,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913816409303345,
+      "record": "12-preflight-before-build.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913816384241543,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8371b8179d142dd8ad9cd83f9dc29d4d08e34ddd0c378a4a5d8538578d42dee7"
+    },
+    {
+      "argv": [
+        "cp",
+        "-a",
+        "--reflink=auto",
+        "/home/qq/chain-twohost-snapshot-20261221-518996/target",
+        "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/target"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996",
+      "finished_unix_ns": 1797913818420230188,
+      "record": "13-copy-owned-dependency-cache.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913816629743213,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "test",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_two_host_snapshot_v1",
+        "--",
+        "--test-threads=1"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/trillionnium",
+      "finished_unix_ns": 1797913848021167160,
+      "record": "14-native-seven-tests.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913818420399660,
+      "stderr_sha256": "646d9ef95bcc30a47dec363372db20cded43ac60e3828f8d7478948be1e8d498",
+      "stdout_sha256": "1e057a2412ec46ff777e2419566a01ace35554eeb98cc97b85aa219ff1f81443"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "clippy",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_two_host_snapshot_v1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/trillionnium",
+      "finished_unix_ns": 1797913854359969635,
+      "record": "15-strict-clippy.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913848021329313,
+      "stderr_sha256": "35cdd4028bc11858d96e5a188c8083f9834f39f6667fe7045ce56e54eb2a8446",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/home/qq/.cargo/bin/cargo",
+        "build",
+        "--release",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-data-availability",
+        "--example",
+        "cell_two_host_snapshot_v1"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo/trillionnium",
+      "finished_unix_ns": 1797913855976543211,
+      "record": "16-build-example.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913854360135318,
+      "stderr_sha256": "aa59a05830ec239cb3fdb687cac451513a2f49725ce45875217f4b0d388d50ce",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/repo",
+      "finished_unix_ns": 1797913857895820346,
+      "record": "17-diff-check.json",
+      "returncode": 0,
+      "started_unix_ns": 1797913855976660806,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "original_failed_compilation_retained": true,
+  "performance_qualification": false,
+  "raw_archive_bytes": 32512,
+  "raw_archive_sha256": "461aeca0464ccb5e55a629c1f2e0c9c3e6b2dce877aae9fce7112f27d73d8762",
+  "scope": "ordinary example only; no broad repository or cryptographic research target",
+  "stdout_sha256": "1e057a2412ec46ff777e2419566a01ace35554eeb98cc97b85aa219ff1f81443",
+  "tests_passed": 7
+}

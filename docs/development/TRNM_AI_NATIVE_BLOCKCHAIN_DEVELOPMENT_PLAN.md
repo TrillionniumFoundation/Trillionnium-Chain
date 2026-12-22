@@ -18805,3 +18805,25 @@ Clippy passed in both configurations. The contract links the retained raw
 preparation evidence and describes the isolated sparse checkout's exact scope.
 No R9 benchmark has started, no performance improvement is claimed, and frozen
 R8 source/runner/results/defaults are untouched.
+
+### Ordinary snapshot transport and refusal evidence (2026-12-21)
+
+The Linux-only `cell_two_host_snapshot_v1` example uses existing public
+CellStore/BEP52/TCV1/CTS1/resident/sealed interfaces for a fixed four-member,
+65,762-byte/eight-chunk fixture with 16,384 individually checked F32 elements.
+Seven scoped native tests, strict example Clippy, formatting and build passed
+on the published R9 parent. Failure reporting retains the same owner's operation,
+actual peer refusals, counters and deadline before returning the original error,
+without retries or changed limits.
+
+An earlier actual AI395-to-ROG invocation failed: the receiver retained one
+manifest and zero chunks, with an unretained specific cause behind the aggregate
+unavailable error. The source reached its original deadline. Both native exits
+were 1, without runtime cancellation/timeout. No offline-success gate ran on that
+incomplete cache. The failure is retained, and interface/neighbor state or
+not-found unit defaults do not establish successful TCP or original policy.
+
+See the [ordinary example and evidence boundaries](../../trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/README.md).
+This is byte/codec functionality, not model semantics, Hepta JSON adoption,
+full-model availability, performance qualification, consensus or activation.
+Both cancelled R8 cohorts remain incomplete.

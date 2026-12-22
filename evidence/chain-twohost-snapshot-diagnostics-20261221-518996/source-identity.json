@@ -1,0 +1,42 @@
+{
+  "base": "e4f30e9dbdc6ad92d60bafd1371258fe95565d72",
+  "binary_bytes": 4095048,
+  "binary_path": "/home/qq/chain-twohost-snapshot-diagnostics-20261221-518996/target/release/examples/cell_two_host_snapshot_v1",
+  "binary_sha256": "e98f6396d50f3a5cc5866f0f9ab7f5cae321499559035e7fdcceeb133bc298f7",
+  "branch": "feature/chain-twohost-snapshot-diagnostics-20261221-518996",
+  "files": [
+    {
+      "bytes": 475,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1.rs",
+      "sha256": "48ce44a6f6311c97d8fe80aaf4a9d200628e01abc2284716d0c64067d85a7bbe"
+    },
+    {
+      "bytes": 9145,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/control.rs",
+      "sha256": "c842c128259748f4e487ad7dad74b84863a30d6374d19f5382098a9cd26a7fd1"
+    },
+    {
+      "bytes": 17685,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/driver.rs",
+      "sha256": "81e485e11d70990539156653167742a4bf0728c15f886dad65c067593ad7d671"
+    },
+    {
+      "bytes": 7642,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/fixture.rs",
+      "sha256": "88f2d87580a001b398ccb1798f0e71e8c633725ba1f14c8915d0848e87af6e5a"
+    },
+    {
+      "bytes": 6978,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/readback.rs",
+      "sha256": "b35335d949927abd393a5fbd2af04c74edb88d59a01fd254a9011cfbbbc56662"
+    },
+    {
+      "bytes": 12323,
+      "path": "trillionnium/crates/trnm-data-availability/examples/cell_two_host_snapshot_v1/tests.rs",
+      "sha256": "2b4ef9749350354328847858e93342dc80560b124bf1bebf60f76dfa80a400a3"
+    }
+  ],
+  "native_benchmark_run": false,
+  "new_two_host_gate_run": false,
+  "old_two_host_failure_unchanged": true
+}
