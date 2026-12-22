@@ -21,6 +21,9 @@ pub mod audit_jsonl;
 pub mod audit_markdown;
 
 #[cfg(worker_decisions_hia)]
+pub mod audit_provenance;
+
+#[cfg(worker_decisions_hia)]
 pub mod audit_reputation;
 
 #[cfg(worker_decisions_hia)]

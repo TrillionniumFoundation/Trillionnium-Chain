@@ -353,9 +353,9 @@ class AuditIndexRecovery(unittest.TestCase):
 
 
 def load_tests(loader, standard_tests, pattern):
-    """Run the exact nine index guards on the verified seventh parent."""
-    from hia.tests.worker_audit_verified_seventh_parent import verified_seventh_suite
-    return verified_seventh_suite(loader, Path(__file__), kind="index")
+    """Run the exact 9 index guards through the verified eighth parent."""
+    from hia.tests.worker_audit_verified_eighth_parent import verified_eighth_suite
+    return verified_eighth_suite(loader, Path(__file__), kind="index")
 
 if __name__ == "__main__":
     unittest.main()

@@ -334,6 +334,27 @@
       "hia/tests/worker_audit_verified_seventh_parent.py",
       "hia/tests/test_worker_audit_jsonl_original.py"
     ],
+    "worker-agent/audit-metadata-normalize": [
+      "hia/src/worker_agent/audit_provenance.md",
+      "hia/tests/test_worker_audit_provenance.py",
+      "hia/tests/rust_worker_audit_provenance_boundary.rs",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/check_profiles.py",
+      "hia/platform/worker_decisions/audit_provenance_cli.py",
+      "hia/tests/test_worker_audit_provenance_cli.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_index_original.py",
+      "hia/tests/test_worker_audit_jsonl_original.py",
+      "hia/tests/worker_audit_sixth_parent_original.py",
+      "hia/tests/worker_audit_verified_sixth_parent.py",
+      "hia/tests/worker_audit_seventh_parent_original.py",
+      "hia/tests/worker_audit_verified_seventh_parent.py",
+      "hia/tests/worker_audit_eighth_parent_original.py",
+      "hia/tests/worker_audit_verified_eighth_parent.py",
+      "hia/tests/test_worker_audit_provenance_original.py"
+    ],
     "worker-agent/audit-reputation-fragment": [
       "hia/platform/worker_decisions/static_build.py",
       "hia/platform/worker_decisions/qualify.py",
@@ -2130,6 +2151,37 @@
         "hia/tests/worker_audit_seventh_parent_original.py",
         "hia/tests/worker_audit_verified_seventh_parent.py",
         "hia/tests/test_worker_audit_jsonl_original.py"
+      ]
+    },
+    {
+      "id": "worker-agent/audit-provenance",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Full original optional UTF-8 normalization of provider request identifiers, protocol aliases and compliance profiles through one WPP1 typed input. HIA validates the entire input before output capacity, preserves the original Unicode whitespace and invisible-filler rules, and applies field-specific post-trim length and ASCII admission without a fixture-size cap on raw text. The selected actual Worker retains original v2 short-circuit gates, field evaluation positions, row order and unchanged provenance-fingerprint construction. Rust transports complete raw bytes and validates returned extents without normalization fallback. Independent complete original-function oracles and large typed ABI executions have separate evidence; complete Worker and command-line qualification is separately required. Whole-node integration, original package retirement, cross-target activation and service-budget gates remain open.",
+      "sources": [
+        "hia/src/worker_agent/audit_provenance.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/audit_provenance.md",
+        "hia/tests/test_worker_audit_provenance.py",
+        "hia/tests/test_worker_audit_metadata_normalize.py",
+        "hia/tests/rust_worker_audit_provenance_boundary.rs",
+        "hia/platform/worker_decisions/static_build.py",
+        "hia/platform/worker_decisions/qualify.py",
+        "hia/platform/worker_decisions/check_profiles.py",
+        "hia/platform/worker_decisions/audit_provenance_cli.py",
+        "hia/tests/test_worker_audit_provenance_cli.py",
+        "hia/tests/worker_audit_original.py",
+        "hia/tests/test_worker_audit_original.py",
+        "hia/tests/test_worker_audit_index_original.py",
+        "hia/tests/test_worker_audit_jsonl_original.py",
+        "hia/tests/worker_audit_sixth_parent_original.py",
+        "hia/tests/worker_audit_verified_sixth_parent.py",
+        "hia/tests/worker_audit_seventh_parent_original.py",
+        "hia/tests/worker_audit_verified_seventh_parent.py",
+        "hia/tests/worker_audit_eighth_parent_original.py",
+        "hia/tests/worker_audit_verified_eighth_parent.py",
+        "hia/tests/test_worker_audit_provenance_original.py"
       ]
     }
   ],

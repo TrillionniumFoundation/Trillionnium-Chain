@@ -473,3 +473,36 @@ journal files. Eight internal workers and the 500 ms journal-lock deadline
 remain unchanged. Whole Worker/chain completion, production activation and
 package retirement remain false. See [the complete audit JSONL qualification](../../qualification/worker-audit-jsonl-consumer-20261222/README.md).
 
+
+
+## Complete audit provenance consumer — 2026-12-22
+
+The selected ordinary Worker now projects the provider request ID, agent
+protocol and compliance profile through the HIA provenance entry. The typed
+boundary passes each complete optional UTF-8 string to the native owner.
+Unicode trimming, invisible fillers, protocol aliases, character rules and
+the original normalized length limits follow the actual main-module
+functions. There is no host normalization fallback or fixture-length cap.
+
+The converter retains its existing v2 short circuit for protocol and profile
+projection and the original record-field position for provider request IDs.
+Fingerprint inputs, fingerprint construction and reputation ordering stay in
+their original positions. The prior native JSONL row serializer, eight-map
+index and all historical audit tests remain preserved by the strict inverse.
+
+The final v10 qualification executed 407 default and 440 selected unit tests,
+plus ten integration tests in each profile: 867 actual Rust executions.
+Both strict Clippy passes, formatting, 47 exact ELF refusals, the original
+16 audit CLI processes and 104 clock observations passed. Additional evidence
+contains 48 actual exports, 72 queries, ten build profiles, twelve standalone
+Rust ABI tests and the original-main oracle comparison with 21,198 actual
+Direct/Selfhost native calls. The complete 645-source union is bound to the
+qualified snapshots and actual staged Git blobs.
+
+The [qualification record](../../qualification/worker-audit-provenance-consumer-20261222/README.md)
+contains the original reports, complete large fixtures, native and ordinary
+ELF artifacts, and the sealed runtime history. Its 33 qualification and
+diagnostic jobs retain 29 successful exits and four original failures.
+This component evidence does not close the nine global migration gates;
+whole Worker, whole chain, production activation and package retirement
+remain unaccepted.

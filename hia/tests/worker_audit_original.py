@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The JSONL inverse first recovers the exact final seventh parent.
+The provenance inverse first recovers the exact final eighth parent.
+The JSONL inverse then recovers the exact final seventh parent.
 The index inverse then recovers the exact display-selected sixth parent.
 The display inverse then recovers the exact selection-selected parent.
 The selection inverse then recovers the exact Markdown-selected parent.
@@ -179,6 +180,42 @@ JSONL_HISTORICAL_FILES = (
 )
 
 
+PROVENANCE_ACTIVE_BYTES = 106753
+PROVENANCE_ACTIVE_SHA256 = "b285a476bcf2f7d8b39edb8d7db5ddbf9210ffd26e3d018853c56a1f04377ad5"
+PROVENANCE_PARENT_BYTES = 92075
+PROVENANCE_PARENT_SHA256 = "ca9dafd7fc357e2cab8e4e49a6080d55bf47c7846eed293b0807f1920d2bf1b8"
+PROVENANCE_SELECTED_IMPORTS = b"use crate::{\n    load_ingress_records, normalized_optional_field, normalized_provenance_label,\n    trim_boundary_audit_fillers, MessageIngressRecord,\n};\n#[cfg(any(not(worker_decisions_hia), test))]\nuse crate::{\n    normalized_agent_protocol, normalized_compliance_profile, normalized_provider_request_id,\n    reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface,\n};\n"
+PROVENANCE_ORIGINAL_IMPORTS_BYTES = 385
+PROVENANCE_ORIGINAL_IMPORTS_SHA256 = "354ff3ca06cb03f5c7f1ba5aec272765a415951835d5f2d226478e075292ec13"
+PROVENANCE_SELECTED_IMPORTS_BYTES = 392
+PROVENANCE_SELECTED_IMPORTS_SHA256 = "bc8d7a88bd94285fd3fbfa11884086a62d5065340561c86a1007bdb2d91813ee"
+PROVENANCE_SELECTED_DECLARATION = b"fn to_enterprise_audit_export_selected("
+PROVENANCE_SELECTED_CFG = b"#[cfg(worker_decisions_hia)]\n"
+PROVENANCE_SELECTED_BYTES = 3622
+PROVENANCE_SELECTED_SHA256 = "64ab6cd13ea2f76b2bba07f4fe148a2af17e70564012051d6398bb5aea6fff19"
+PROVENANCE_ORIGINAL_SELECTED = b"fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {\n    use trnm_worker_task_state_boundary::audit_display::{project, DisplayField};\n\n    let provenance = rec.llm_provenance.as_ref();\n    let schema_version = project(\n        DisplayField::SchemaVersion,\n        rec.provenance_schema_version.as_deref(),\n    )\n    .expect(\"selected native Worker audit schema projection refused its typed request\");\n    let is_v2 = schema_version.as_deref() == Some(\"llm.v2\");\n\n    let provider = project(\n        DisplayField::Provider,\n        provenance.and_then(|p| p.provider.as_deref()),\n    )\n    .expect(\"selected native Worker audit provider projection refused its typed request\");\n    let model = project(\n        DisplayField::Model,\n        provenance.and_then(|p| p.model.as_deref()),\n    )\n    .expect(\"selected native Worker audit model projection refused its typed request\");\n    let adapter = project(\n        DisplayField::Adapter,\n        provenance.and_then(|p| p.adapter.as_deref()),\n    )\n    .expect(\"selected native Worker audit adapter projection refused its typed request\");\n    let agent_protocol = is_v2\n        .then(|| normalized_agent_protocol(provenance.and_then(|p| p.agent_protocol.as_deref())))\n        .flatten();\n    let compliance_profile = is_v2\n        .then(|| {\n            normalized_compliance_profile(provenance.and_then(|p| p.compliance_profile.as_deref()))\n        })\n        .flatten();\n\n    let provenance_fingerprint = build_provenance_fingerprint(\n        schema_version.as_deref(),\n        provider.as_deref(),\n        model.as_deref(),\n        adapter.as_deref(),\n        agent_protocol.as_deref(),\n        compliance_profile.as_deref(),\n    );\n\n    #[cfg(test)]\n    AUDIT_REPUTATION_NATIVE_CALLS.with(|calls| calls.set(calls.get() + 1));\n    let reputation =\n        trnm_worker_task_state_boundary::audit_reputation::project(rec.reputation_delta)\n            .expect(\"selected native Worker audit projection refused its typed request\");\n\n    EnterpriseAuditExportRecord {\n        request_id: rec.request_id.clone(),\n        task_id: rec.task_id,\n        status: rec.status.clone(),\n        provider_request_id: normalized_provider_request_id(rec.provider_request_id.as_deref()),\n        provenance_schema_version: schema_version,\n        provenance_fingerprint,\n        provider,\n        model,\n        adapter,\n        agent_protocol,\n        compliance_profile,\n        reputation_label: reputation.as_ref().map(|value| value.label().to_string()),\n        reputation_delta: reputation.map(|value| value.delta),\n        reputation_tier: reputation.map(|value| value.tier),\n        reputation_weight_bps: reputation.map(|value| value.weight_bps),\n        reputation_score_bps: reputation.map(|value| value.score_bps),\n        reputation_rank_ordinal: reputation.map(|value| value.rank_ordinal),\n        reputation_gap_bps_from_best: reputation.map(|value| value.gap_bps_from_best),\n    }\n}\n"
+PROVENANCE_ORIGINAL_SELECTED_BYTES = 2977
+PROVENANCE_ORIGINAL_SELECTED_SHA256 = "a8087a78029a31b6919045c4ec50dad9105c74c849e92114d1c02497e85d5b3e"
+PROVENANCE_TESTS_START = b"\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_provenance_tests {\n"
+PROVENANCE_TESTS_BYTES = 14026
+PROVENANCE_TESTS_SHA256 = "09fc3b3f71a4aeada35e9460e561f74b7ebbf9f949d3db376fa3ef1b07dda553"
+PROVENANCE_LIB_ACTIVE_BYTES = 5287
+PROVENANCE_LIB_ACTIVE_SHA256 = "dc1e5a8bd808eba3587989b7a4f52aa5906bc90dafd4c201255e4278972bcaa3"
+PROVENANCE_LIB_PARENT_BYTES = 5231
+PROVENANCE_LIB_PARENT_SHA256 = "588df983914d7ea1cf263d26ccfe9a8fcaccecaa318fca2bcb0823b7859fdf2d"
+PROVENANCE_LIB_ADDITION = b"#[cfg(worker_decisions_hia)]\npub mod audit_provenance;\n\n"
+PROVENANCE_BOUNDARY = "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_provenance.rs"
+PROVENANCE_BOUNDARY_BYTES = 5834
+PROVENANCE_BOUNDARY_SHA256 = "0a6833998e2523c6eb73c2bf511d7f91b933f9bfc226622bc10c61c7f996ee70"
+PROVENANCE_NATIVE = "hia/src/worker_agent/audit_provenance.hepta"
+PROVENANCE_NATIVE_BYTES = 263511
+PROVENANCE_NATIVE_SHA256 = "07bd99a4eea8f6f3f15342341d26d550d9b395f7f985e05550887f6b6b25785b"
+PROVENANCE_HISTORICAL_FILES = (
+    (JSONL_ACTIVE_BYTES, JSONL_ACTIVE_SHA256),
+    *JSONL_HISTORICAL_FILES,
+)
+
+
 def require(value, message):
     if not value:
         raise ValueError(message)
@@ -328,6 +365,87 @@ def jsonl_tests_region(raw):
     require(exact(raw[start:], JSONL_TESTS_BYTES, JSONL_TESTS_SHA256),
             "Selected audit JSONL tests bytes differ")
     return start, len(raw)
+
+
+def provenance_imports_region(raw):
+    require(raw.count(PROVENANCE_SELECTED_IMPORTS) == 1
+            and raw.count(SELECTED_IMPORTS) == 0,
+            "Selected audit provenance imports differ")
+    start = raw.index(PROVENANCE_SELECTED_IMPORTS)
+    end = start + len(PROVENANCE_SELECTED_IMPORTS)
+    require(exact(raw[start:end], PROVENANCE_SELECTED_IMPORTS_BYTES,
+                  PROVENANCE_SELECTED_IMPORTS_SHA256)
+            and exact(SELECTED_IMPORTS, PROVENANCE_ORIGINAL_IMPORTS_BYTES,
+                      PROVENANCE_ORIGINAL_IMPORTS_SHA256),
+            "Selected audit provenance import bytes differ")
+    return start, end
+
+
+def provenance_selected_region(raw):
+    marker = PROVENANCE_SELECTED_CFG + PROVENANCE_SELECTED_DECLARATION
+    require(raw.count(marker) == raw.count(PROVENANCE_SELECTED_DECLARATION) == 1,
+            "Selected audit provenance converter boundary differs")
+    start = raw.index(marker) + len(PROVENANCE_SELECTED_CFG)
+    block = converter_block(raw, PROVENANCE_SELECTED_DECLARATION)
+    end = start + len(block)
+    require(raw[start:end] == block
+            and exact(block, PROVENANCE_SELECTED_BYTES, PROVENANCE_SELECTED_SHA256),
+            "Selected audit provenance converter bytes differ")
+    return start, end
+
+
+def provenance_tests_region(raw):
+    require(raw.count(PROVENANCE_TESTS_START) == 1,
+            "Selected audit provenance tests boundary differs")
+    start = raw.index(PROVENANCE_TESTS_START)
+    require(exact(raw[start:], PROVENANCE_TESTS_BYTES, PROVENANCE_TESTS_SHA256),
+            "Selected audit provenance tests bytes differ")
+    return start, len(raw)
+
+
+def recover_provenance_parent(raw):
+    # This entry accepts only active nine. Exact older files remain pure inverse
+    # inputs; a current file reader never presents them as a ninth consumer.
+    imports_start, imports_end = provenance_imports_region(raw)
+    selected_start, selected_end = provenance_selected_region(raw)
+    tests_start, tests_end = provenance_tests_region(raw)
+    require(imports_start < imports_end <= selected_start < selected_end
+            <= tests_start < tests_end,
+            "Selected audit provenance region order differs")
+    require(exact(PROVENANCE_ORIGINAL_SELECTED, PROVENANCE_ORIGINAL_SELECTED_BYTES,
+                  PROVENANCE_ORIGINAL_SELECTED_SHA256),
+            "Retained eighth provenance converter constant changed")
+    parent = raw[:tests_start]
+    parent = (parent[:selected_start] + PROVENANCE_ORIGINAL_SELECTED
+              + parent[selected_end:])
+    parent = parent[:imports_start] + SELECTED_IMPORTS + parent[imports_end:]
+    require(exact(parent, PROVENANCE_PARENT_BYTES, PROVENANCE_PARENT_SHA256),
+            "Retained eighth-selected audit parent changed")
+    require(exact(raw, PROVENANCE_ACTIVE_BYTES, PROVENANCE_ACTIVE_SHA256),
+            "Selected audit provenance module changed")
+    return parent
+
+
+def recover_provenance_lib_parent(raw):
+    require(exact(raw, PROVENANCE_LIB_ACTIVE_BYTES, PROVENANCE_LIB_ACTIVE_SHA256),
+            "Selected audit provenance lib identity differs")
+    require(raw.count(PROVENANCE_LIB_ADDITION) == 1,
+            "Selected audit provenance module declaration differs")
+    parent = raw.replace(PROVENANCE_LIB_ADDITION, b"", 1)
+    require(exact(parent, PROVENANCE_LIB_PARENT_BYTES, PROVENANCE_LIB_PARENT_SHA256),
+            "Retained eighth lib changed")
+    return parent
+
+
+def read_provenance_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit provenance " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit provenance " + label + " source identity differs")
+    return raw
 
 
 def recover_jsonl_parent(raw):
@@ -492,6 +610,9 @@ def recover_markdown_parent(raw):
 
 
 def recover_original_audit(raw):
+    if not any(exact(raw, length, identity)
+               for length, identity in PROVENANCE_HISTORICAL_FILES):
+        raw = recover_provenance_parent(raw)
     # Complete historical byte strings are intermediate oracles only. Every
     # other byte string must first pass the strict active-eighth inverse.
     if not any(exact(raw, length, identity) for length, identity in JSONL_HISTORICAL_FILES):
@@ -535,24 +656,32 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active eight. Earlier
+    # A file presented by a current extractor must be active nine. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_jsonl_parent(path.read_bytes()))
+    return recover_original_audit(recover_provenance_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    jsonl_parent = recover_jsonl_parent(active)
+    provenance_parent = recover_provenance_parent(active)
+    jsonl_parent = recover_jsonl_parent(provenance_parent)
     lib_path = Path(root) / JSONL_LIB
     require(lib_path.is_file() and lib_path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
-            "Selected audit JSONL lib source is missing or aliased")
+            "Selected audit provenance lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    recover_jsonl_lib_parent(active_lib)
+    jsonl_active_lib = recover_provenance_lib_parent(active_lib)
+    recover_jsonl_lib_parent(jsonl_active_lib)
+    read_provenance_source(root, PROVENANCE_BOUNDARY, PROVENANCE_BOUNDARY_BYTES,
+                           PROVENANCE_BOUNDARY_SHA256, "boundary")
+    read_provenance_source(root, PROVENANCE_NATIVE, PROVENANCE_NATIVE_BYTES,
+                           PROVENANCE_NATIVE_SHA256, "native")
     index_parent = recover_index_parent(jsonl_parent)
-    # JSONL helper/seam/tests belong to active eight. Index handler/helper/tests
+    # JSONL helper/seam/tests belong to the exact verified eighth parent.
+    # Provenance imports/converter/tests and module declaration bind active nine.
+    # Index handler/helper/tests
     # are verified in the exact recovered seventh parent. Selection and display
     # test extents are verified in the exact recovered sixth parent.
     markdown_selected_region(index_parent)
@@ -631,17 +760,41 @@ def original_audit_binding(root=ROOT):
         "jsonl_selected_seam_sha256": JSONL_SEAM_SHA256,
         "jsonl_selected_tests_bytes": JSONL_TESTS_BYTES,
         "jsonl_selected_tests_sha256": JSONL_TESTS_SHA256,
-        "jsonl_lib_file_bytes": len(active_lib),
-        "jsonl_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "jsonl_lib_file_bytes": len(jsonl_active_lib),
+        "jsonl_lib_file_sha256": sha256(jsonl_active_lib).hexdigest(),
         "jsonl_parent_lib_bytes": JSONL_LIB_PARENT_BYTES,
         "jsonl_parent_lib_sha256": JSONL_LIB_PARENT_SHA256,
         "jsonl_module_declaration_bytes": len(JSONL_LIB_ADDITION),
         "jsonl_module_declaration_sha256": sha256(JSONL_LIB_ADDITION).hexdigest(),
-        "jsonl_selected_helper_source": "active_file",
-        "jsonl_selected_seam_source": "active_file",
-        "jsonl_selected_tests_source": "active_file",
+        "jsonl_selected_helper_source": "verified_provenance_parent",
+        "jsonl_selected_seam_source": "verified_provenance_parent",
+        "jsonl_selected_tests_source": "verified_provenance_parent",
         "index_selected_handler_source": "verified_jsonl_parent",
         "index_selected_helper_source": "verified_jsonl_parent",
         "index_selected_tests_source": "verified_jsonl_parent",
+        "provenance_projection_applied": True,
+        "provenance_parent_file_bytes": len(provenance_parent),
+        "provenance_parent_file_sha256": sha256(provenance_parent).hexdigest(),
+        "provenance_selected_imports_bytes": PROVENANCE_SELECTED_IMPORTS_BYTES,
+        "provenance_selected_imports_sha256": PROVENANCE_SELECTED_IMPORTS_SHA256,
+        "provenance_selected_converter_bytes": PROVENANCE_SELECTED_BYTES,
+        "provenance_selected_converter_sha256": PROVENANCE_SELECTED_SHA256,
+        "provenance_original_converter_bytes": PROVENANCE_ORIGINAL_SELECTED_BYTES,
+        "provenance_original_converter_sha256": PROVENANCE_ORIGINAL_SELECTED_SHA256,
+        "provenance_selected_tests_bytes": PROVENANCE_TESTS_BYTES,
+        "provenance_selected_tests_sha256": PROVENANCE_TESTS_SHA256,
+        "provenance_selected_source": "active_file",
+        "provenance_lib_file_bytes": len(active_lib),
+        "provenance_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "provenance_parent_lib_bytes": len(jsonl_active_lib),
+        "provenance_parent_lib_sha256": sha256(jsonl_active_lib).hexdigest(),
+        "provenance_module_declaration_bytes": len(PROVENANCE_LIB_ADDITION),
+        "provenance_module_declaration_sha256": sha256(PROVENANCE_LIB_ADDITION).hexdigest(),
+        "provenance_boundary_file": PROVENANCE_BOUNDARY,
+        "provenance_boundary_bytes": PROVENANCE_BOUNDARY_BYTES,
+        "provenance_boundary_sha256": PROVENANCE_BOUNDARY_SHA256,
+        "provenance_native_file": PROVENANCE_NATIVE,
+        "provenance_native_bytes": PROVENANCE_NATIVE_BYTES,
+        "provenance_native_sha256": PROVENANCE_NATIVE_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }

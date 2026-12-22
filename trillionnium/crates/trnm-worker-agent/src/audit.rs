@@ -18,12 +18,14 @@ use std::{
 };
 
 use crate::{
-    load_ingress_records, normalized_agent_protocol, normalized_compliance_profile,
-    normalized_optional_field, normalized_provenance_label, normalized_provider_request_id,
+    load_ingress_records, normalized_optional_field, normalized_provenance_label,
     trim_boundary_audit_fillers, MessageIngressRecord,
 };
 #[cfg(any(not(worker_decisions_hia), test))]
-use crate::{reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface};
+use crate::{
+    normalized_agent_protocol, normalized_compliance_profile, normalized_provider_request_id,
+    reputation_gap_bps_from_best, reputation_signal_from_delta, reputation_surface,
+};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub(crate) struct EnterpriseAuditExportRecord {
@@ -421,6 +423,9 @@ fn to_enterprise_audit_export_original(rec: &MessageIngressRecord) -> Enterprise
 #[cfg(worker_decisions_hia)]
 fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
     use trnm_worker_task_state_boundary::audit_display::{project, DisplayField};
+    use trnm_worker_task_state_boundary::audit_provenance::{
+        project as project_provenance, ProvenanceField,
+    };
 
     let provenance = rec.llm_provenance.as_ref();
     let schema_version = project(
@@ -446,11 +451,21 @@ fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> Enterprise
     )
     .expect("selected native Worker audit adapter projection refused its typed request");
     let agent_protocol = is_v2
-        .then(|| normalized_agent_protocol(provenance.and_then(|p| p.agent_protocol.as_deref())))
+        .then(|| {
+            project_provenance(
+                ProvenanceField::AgentProtocol,
+                provenance.and_then(|p| p.agent_protocol.as_deref()),
+            )
+            .expect("selected native Worker audit protocol projection refused its typed request")
+        })
         .flatten();
     let compliance_profile = is_v2
         .then(|| {
-            normalized_compliance_profile(provenance.and_then(|p| p.compliance_profile.as_deref()))
+            project_provenance(
+                ProvenanceField::ComplianceProfile,
+                provenance.and_then(|p| p.compliance_profile.as_deref()),
+            )
+            .expect("selected native Worker audit compliance projection refused its typed request")
         })
         .flatten();
 
@@ -473,7 +488,11 @@ fn to_enterprise_audit_export_selected(rec: &MessageIngressRecord) -> Enterprise
         request_id: rec.request_id.clone(),
         task_id: rec.task_id,
         status: rec.status.clone(),
-        provider_request_id: normalized_provider_request_id(rec.provider_request_id.as_deref()),
+        provider_request_id: project_provenance(
+            ProvenanceField::ProviderRequestId,
+            rec.provider_request_id.as_deref(),
+        )
+        .expect("selected native Worker audit request ID projection refused its typed request"),
         provenance_schema_version: schema_version,
         provenance_fingerprint,
         provider,
@@ -2360,6 +2379,342 @@ mod native_audit_jsonl_consumer_tests {
                 fs::read(index).unwrap(),
                 b"index before late write failure\n"
             );
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_provenance_tests {
+    use super::*;
+
+    const WHITESPACE: &[u32] = &[
+        0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x20, 0x85, 0xa0, 0x1680, 0x2000, 0x2001, 0x2002, 0x2003,
+        0x2004, 0x2005, 0x2006, 0x2007, 0x2008, 0x2009, 0x200a, 0x2028, 0x2029, 0x202f, 0x205f,
+        0x3000,
+    ];
+    const FILLERS: &[u32] = &[
+        0xfeff, 0x200b, 0x200c, 0x200d, 0x200e, 0x200f, 0x061c, 0x2060, 0x2061, 0x2062, 0x2063,
+        0x2064, 0x2066, 0x2067, 0x2068, 0x2069, 0x00ad, 0x034f, 0x180e, 0xfe0e, 0xfe0f,
+    ];
+
+    fn record(index: usize) -> MessageIngressRecord {
+        let task_id = [2, 10, 20, u64::MAX, 0, 1][index % 6];
+        let status = [
+            "reveal_submitted",
+            "rejected",
+            "failed_submission",
+            "failed_adapter",
+        ][index % 4];
+        let delta = [i32::MIN, -2, -1, 0, 1, 2, i32::MAX][index % 7];
+        serde_json::from_value(serde_json::json!({
+            "request_id": format!("provenance|鏈\n\0{}", index % 3),
+            "task_id": task_id,
+            "channel": "fixture",
+            "user_id": "local-test",
+            "session_id": "native-audit-provenance",
+            "text": "complete provenance fixture",
+            "idempotency_key": format!("native-audit-provenance-{index}"),
+            "status": status,
+            "created_at_unix_ms": index,
+            "provider_request_id": " request-1 ",
+            "provenance_schema_version": "LLM/v2",
+            "llm_provenance": {
+                "provider": " Provider A ",
+                "model": " Model B ",
+                "adapter": " Adapter C ",
+                "agent_protocol": "MCP",
+                "compliance_profile": "CN-PII-RESTRICTED"
+            },
+            "reputation_delta": delta
+        }))
+        .unwrap()
+    }
+
+    fn set_field(rec: &mut MessageIngressRecord, field: usize, value: Option<String>) {
+        match field {
+            0 => rec.provider_request_id = value,
+            1 => rec.llm_provenance.as_mut().unwrap().agent_protocol = value,
+            2 => rec.llm_provenance.as_mut().unwrap().compliance_profile = value,
+            _ => panic!("invalid provenance fixture field"),
+        }
+    }
+
+    fn projected(row: &EnterpriseAuditExportRecord, field: usize) -> Option<&str> {
+        match field {
+            0 => row.provider_request_id.as_deref(),
+            1 => row.agent_protocol.as_deref(),
+            2 => row.compliance_profile.as_deref(),
+            _ => panic!("invalid provenance fixture field"),
+        }
+    }
+
+    fn compare(rec: &MessageIngressRecord) -> EnterpriseAuditExportRecord {
+        let original = to_enterprise_audit_export_original(rec);
+        let calls = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let selected = to_enterprise_audit_export(rec);
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 1
+        );
+        assert_eq!(selected, original);
+        let original_json = serde_json::to_string(&original).unwrap();
+        assert_eq!(serde_json::to_string(&selected).unwrap(), original_json);
+        let native_json = serialize_enterprise_audit_jsonl_selected(&selected).unwrap();
+        assert_eq!(native_json, original_json);
+        assert_eq!(
+            serde_json::from_str::<serde_json::Value>(&native_json)
+                .unwrap()
+                .as_object()
+                .unwrap()
+                .len(),
+            18
+        );
+        selected
+    }
+
+    #[test]
+    fn selected_audit_provenance_options_limits_aliases_and_v2_gating_match_original() {
+        let values = [
+            vec![
+                None,
+                Some(String::new()),
+                Some(" \t\u{2003} ".into()),
+                Some(" \0\u{feff}Req_123-ab.C\u{200b}\u{7f} ".into()),
+                Some("-bad".into()),
+                Some("bad.".into()),
+                Some("a b".into()),
+                Some("R".repeat(128)),
+                Some("R".repeat(129)),
+            ],
+            vec![
+                None,
+                Some(String::new()),
+                Some(" \t\u{2003} ".into()),
+                Some("m.c.p-2026".into()),
+                Some("A2A".into()),
+                Some("unknown-protocol".into()),
+                Some("mcp\0".into()),
+                Some(format!("MCP{}", ".".repeat(125))),
+                Some(format!("MCP{}", ".".repeat(126))),
+            ],
+            vec![
+                None,
+                Some(String::new()),
+                Some(" \t\u{2003} ".into()),
+                Some("CN.PII/RESTRICTED_V1".into()),
+                Some("a b".into()),
+                Some("a--b".into()),
+                Some("a\tb".into()),
+                Some(format!("A-{}", "b".repeat(62))),
+                Some(format!("A-{}", "b".repeat(63))),
+            ],
+        ];
+        for (field, values) in values.into_iter().enumerate() {
+            for value in values {
+                let mut rec = record(field);
+                set_field(&mut rec, field, value);
+                compare(&rec);
+            }
+        }
+        let mut canonical = record(0);
+        set_field(
+            &mut canonical,
+            0,
+            Some(" \0\u{feff}Req_123-ab.C\u{200b}\u{7f} ".into()),
+        );
+        set_field(&mut canonical, 1, Some("m.c.p-2026".into()));
+        set_field(&mut canonical, 2, Some("CN.PII/RESTRICTED_V1".into()));
+        let row = compare(&canonical);
+        assert_eq!(row.provider_request_id.as_deref(), Some("Req_123-ab.C"));
+        assert_eq!(row.agent_protocol.as_deref(), Some("mcp"));
+        assert_eq!(
+            row.compliance_profile.as_deref(),
+            Some("cn-pii-restricted-v1")
+        );
+        for schema in [
+            None,
+            Some(""),
+            Some("llm1"),
+            Some("LLM/v1"),
+            Some("unknown"),
+        ] {
+            let mut rec = canonical.clone();
+            rec.provenance_schema_version = schema.map(str::to_owned);
+            let row = compare(&rec);
+            assert_eq!(row.agent_protocol, None);
+            assert_eq!(row.compliance_profile, None);
+            assert_eq!(row.provider_request_id.as_deref(), Some("Req_123-ab.C"));
+        }
+        let mut absent = record(1);
+        absent.llm_provenance = None;
+        compare(&absent);
+        absent.provenance_schema_version = None;
+        compare(&absent);
+    }
+
+    #[test]
+    fn selected_audit_provenance_unicode_controls_and_fillers_match_original() {
+        let canonical = ["Req_123-ab.C", "MCP", "CN-PII"];
+        for (field, value) in canonical.into_iter().enumerate() {
+            for cp in WHITESPACE
+                .iter()
+                .chain(FILLERS.iter())
+                .copied()
+                .chain(0..=31)
+                .chain(127..=159)
+            {
+                let c = char::from_u32(cp).unwrap();
+                for text in [format!("{c}{value}{c}"), format!("A{c}B"), c.to_string()] {
+                    let mut rec = record(field);
+                    set_field(&mut rec, field, Some(text));
+                    compare(&rec);
+                }
+            }
+        }
+        for c in [
+            '\u{feff}', '\u{180e}', '\u{200b}', '\u{2060}', '\u{1c}', '\u{1d}', '\u{1e}', '\u{1f}',
+        ] {
+            let mut rec = record(0);
+            for (field, value) in canonical.into_iter().enumerate() {
+                set_field(&mut rec, field, Some(format!("{c}{value}{c}")));
+            }
+            let row = compare(&rec);
+            assert_eq!(row.provider_request_id.as_deref(), Some("Req_123-ab.C"));
+            assert_eq!(row.agent_protocol, None);
+            assert_eq!(row.compliance_profile, None);
+        }
+    }
+
+    #[test]
+    fn selected_audit_provenance_complete_raw_fields_over_seventeen_mib_match_original() {
+        let canonical = ["Req_123-ab.C", "mcp", "cn-pii"];
+        for (field, expected) in canonical.into_iter().enumerate() {
+            let edge = if field == 0 { "\u{feff}" } else { "\u{2003}" }.repeat(3 * 1024 * 1024);
+            let raw = format!("{edge}{expected}{edge}");
+            assert!(raw.len() > (17 << 20));
+            let mut rec = record(field);
+            set_field(&mut rec, field, Some(raw));
+            let row = compare(&rec);
+            assert_eq!(projected(&row, field), Some(expected));
+            set_field(&mut rec, field, Some("!".repeat((17 << 20) + 1)));
+            let row = compare(&rec);
+            assert_eq!(projected(&row, field), None);
+        }
+    }
+
+    #[test]
+    fn selected_audit_provenance_real_export_preserves_full_rows_index_and_fingerprint_inputs() {
+        let mut records: Vec<_> = (0..129).map(record).collect();
+        for (i, rec) in records.iter_mut().enumerate() {
+            let request = ["\u{feff}Req-1\0", " Req-2 ", "-bad", ""][i % 4];
+            let protocol = ["m.c.p-2026", "MCP", "A2A", "unknown"][i % 4];
+            let profile = ["CN.PII", "cn-pii", "audit_readonly_v1", "a--b"][i % 4];
+            set_field(rec, 0, Some(request.to_string()));
+            set_field(rec, 1, Some(protocol.to_string()));
+            set_field(rec, 2, Some(profile.to_string()));
+            if i.is_multiple_of(11) {
+                rec.provenance_schema_version = Some("llm1".to_string());
+            }
+        }
+        records.push(records[1].clone());
+        let mut excluded = record(999);
+        excluded.status = "queued".to_string();
+        records.insert(64, excluded);
+        let original_rows: Vec<_> = records
+            .iter()
+            .filter(|rec| {
+                matches!(
+                    rec.status.as_str(),
+                    "reveal_submitted" | "rejected" | "failed_submission" | "failed_adapter"
+                )
+            })
+            .map(to_enterprise_audit_export_original)
+            .collect();
+        assert_eq!(original_rows.len(), 130);
+        let calls = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+        let selected_rows = collect_audit_exports(records.clone()).unwrap();
+        assert_eq!(
+            AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+            calls + 130
+        );
+        assert_eq!(selected_rows, original_rows);
+        assert_eq!(selected_rows.last(), selected_rows.get(1));
+
+        let mut alias_a = record(1);
+        set_field(&mut alias_a, 1, Some("m.c.p-2026".into()));
+        set_field(&mut alias_a, 2, Some("CN.PII".into()));
+        let mut alias_b = alias_a.clone();
+        set_field(&mut alias_b, 0, Some("Different_Request-1".into()));
+        set_field(&mut alias_b, 1, Some("MCP".into()));
+        set_field(&mut alias_b, 2, Some("cn-pii".into()));
+        let row_a = compare(&alias_a);
+        let row_b = compare(&alias_b);
+        assert!(row_a.provenance_fingerprint.is_some());
+        assert_eq!(row_a.provenance_fingerprint, row_b.provenance_fingerprint);
+        assert_ne!(row_a.provider_request_id, row_b.provider_request_id);
+
+        let original_index = build_audit_export_index(&original_rows);
+        let prepared = prepare_export_audit_index(&selected_rows).unwrap();
+        assert_eq!(prepared.index, original_index);
+        validate_audit_export_index(&prepared.index, selected_rows.len()).unwrap();
+        assert!(prepared.index.by_agent_protocol.contains_key("mcp"));
+        assert!(prepared.index.by_compliance_profile.contains_key("cn-pii"));
+        assert_eq!(
+            query_audit_export_by_task_id(&selected_rows, prepared.for_query(), 10),
+            query_audit_export_by_task_id(&original_rows, &original_index, 10)
+        );
+        let expected_index = serde_json::to_string_pretty(&original_index).unwrap();
+        assert_eq!(prepared.serialize_pretty().unwrap(), expected_index);
+
+        let mut expected_jsonl = Vec::new();
+        let mut selected_jsonl = Vec::new();
+        for (selected, original) in selected_rows.iter().zip(&original_rows) {
+            expected_jsonl.extend_from_slice(serde_json::to_string(original).unwrap().as_bytes());
+            expected_jsonl.push(b'\n');
+            selected_jsonl.extend_from_slice(
+                serialize_enterprise_audit_jsonl_selected(selected)
+                    .unwrap()
+                    .as_bytes(),
+            );
+            selected_jsonl.push(b'\n');
+        }
+        assert_eq!(selected_jsonl, expected_jsonl);
+        let expected_markdown = render_enterprise_audit_markdown_original(&original_rows);
+        assert_eq!(
+            render_enterprise_audit_markdown(&selected_rows),
+            expected_markdown
+        );
+
+        let dir = tempfile::tempdir().unwrap();
+        let ingress = dir.path().join("ingress.jsonl");
+        let mut journal = Vec::new();
+        for rec in &records {
+            journal.extend_from_slice(serde_json::to_vec(rec).unwrap().as_slice());
+            journal.push(b'\n');
+        }
+        fs::write(&ingress, &journal).unwrap();
+        for (name, expected) in [
+            ("audit.jsonl", expected_jsonl.as_slice()),
+            ("audit.md", expected_markdown.as_bytes()),
+        ] {
+            let output = dir.path().join(name);
+            AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow_mut().clear());
+            let before = AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get());
+            handle_export_audit(ingress.clone(), output.clone()).unwrap();
+            assert_eq!(
+                AUDIT_REPUTATION_NATIVE_CALLS.with(|counter| counter.get()),
+                before + 130
+            );
+            assert_eq!(fs::read(&output).unwrap(), expected);
+            assert_eq!(
+                fs::read(audit_export_index_path(&output)).unwrap(),
+                expected_index.as_bytes()
+            );
+            assert_eq!(
+                AUDIT_INDEX_NATIVE_STAGES.with(|stages| stages.borrow().clone()),
+                ["group", "query", "serialize"]
+            );
+            assert_eq!(fs::read(&ingress).unwrap(), journal);
         }
     }
 }
