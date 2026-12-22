@@ -1,0 +1,170 @@
+{
+  "exact_diagnostics": true,
+  "inputs_unchanged": true,
+  "mutated_images_executed": false,
+  "ordinary_policy_not_required": true,
+  "refusals": {
+    "clock-call-__errno_location": {
+      "expected_diagnostic": "Clock external call is not the declared GNU PLT jump",
+      "refusal": "Clock external call is not the declared GNU PLT jump",
+      "status": "PASS"
+    },
+    "clock-call-clock_gettime": {
+      "expected_diagnostic": "Clock external call is not the declared GNU PLT jump",
+      "refusal": "Clock external call is not the declared GNU PLT jump",
+      "status": "PASS"
+    },
+    "clock-call-wnow_millis_hia": {
+      "expected_diagnostic": "Clock does not call the linked genuine HIA conversion",
+      "refusal": "Clock does not call the linked genuine HIA conversion",
+      "status": "PASS"
+    },
+    "clock_millis-full-text": {
+      "expected_diagnostic": "Linking changed undeclared clock instructions",
+      "refusal": "Linking changed undeclared clock instructions",
+      "status": "PASS"
+    },
+    "clock_platform-full-text": {
+      "expected_diagnostic": "Linking changed undeclared clock instructions",
+      "refusal": "Linking changed undeclared clock instructions",
+      "status": "PASS"
+    },
+    "decision-full-text-trnm_worker_adapter_retry_config_hia_v2": {
+      "expected_diagnostic": "Worker consumer changed the complete native decision text",
+      "refusal": "Worker consumer changed the complete native decision text",
+      "status": "PASS"
+    },
+    "decision-full-text-trnm_worker_audit_cell_fragment_hia_v1": {
+      "expected_diagnostic": "Worker consumer changed the complete native decision text",
+      "refusal": "Worker consumer changed the complete native decision text",
+      "status": "PASS"
+    },
+    "decision-full-text-trnm_worker_audit_reputation_fragment_hia_v1": {
+      "expected_diagnostic": "Worker consumer changed the complete native decision text",
+      "refusal": "Worker consumer changed the complete native decision text",
+      "status": "PASS"
+    },
+    "decision-full-text-trnm_worker_audit_table_tokens_hia_v1": {
+      "expected_diagnostic": "Worker consumer changed the complete native decision text",
+      "refusal": "Worker consumer changed the complete native decision text",
+      "status": "PASS"
+    },
+    "decision-full-text-trnm_worker_llm_attempt_transition_hia_v1": {
+      "expected_diagnostic": "Worker consumer changed the complete native decision text",
+      "refusal": "Worker consumer changed the complete native decision text",
+      "status": "PASS"
+    },
+    "missing-clock-archive": {
+      "expected_diagnostic": "Actual Cargo boundary did not link exactly the three declared archives",
+      "refusal": "Actual Cargo boundary did not link exactly the three declared archives",
+      "status": "PASS"
+    },
+    "missing-task-state-feature": {
+      "expected_diagnostic": "Actual composed artifact target, features or source differ",
+      "refusal": "Actual composed artifact target, features or source differ",
+      "status": "PASS"
+    },
+    "missing-worker_clock_hia": {
+      "expected_diagnostic": "Actual Cargo build did not select every composed owner: trnm-worker-task-state-boundary",
+      "refusal": "Actual Cargo build did not select every composed owner: trnm-worker-task-state-boundary",
+      "status": "PASS"
+    },
+    "missing-worker_task_state_hia": {
+      "expected_diagnostic": "Actual Cargo build did not select every composed owner: trnm-worker-agent",
+      "refusal": "Actual Cargo build did not select every composed owner: trnm-worker-agent",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_ack_flush_verdict_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_adapter_attempt_transition_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_adapter_error_truncate_hia_v2": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_adapter_retry_config_hia_v2": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_adapter_terminal_strip_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_assigned_eligibility_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_audit_cell_fragment_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_audit_reputation_fragment_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_audit_reputation_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_audit_table_tokens_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_llm_attempt_transition_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_model_output_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "ordinary-missing-trnm_worker_workflow_templates_hia_v1": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "state-file-mapping": {
+      "expected_diagnostic": "Native task-state executable segment does not map its verified section bytes",
+      "refusal": "Native task-state executable segment does not map its verified section bytes",
+      "status": "PASS"
+    },
+    "state-full-helper-text": {
+      "expected_diagnostic": "Ordinary Worker changed the complete native task-state text",
+      "refusal": "Ordinary Worker changed the complete native task-state text",
+      "status": "PASS"
+    },
+    "state-writable-load": {
+      "expected_diagnostic": "Native task-state text is not in one read-only executable load segment",
+      "refusal": "Native task-state text is not in one read-only executable load segment",
+      "status": "PASS"
+    },
+    "unit-missing-retained-policy": {
+      "expected_diagnostic": "Worker decisions entry is absent or duplicated",
+      "refusal": "Worker decisions entry is absent or duplicated",
+      "status": "PASS"
+    },
+    "unknown-artifact-role": {
+      "expected_diagnostic": "Unknown Worker artifact role",
+      "refusal": "Unknown Worker artifact role",
+      "status": "PASS"
+    }
+  },
+  "status": "PASS",
+  "unit_policy_required": true
+}

@@ -310,3 +310,19 @@ Selfhost, while cell and numeric ABI suites used pinned Selfhost. Large CLI
 fixtures cross both UTF-8 fragment boundaries and the one-MiB cell threshold.
 All 587 complete qualification inputs match their staged Git blobs. See
 [the complete Markdown qualification](../../qualification/worker-markdown-consumer-20261222/README.md).
+
+## Combined decisions, task state and clock — 2026-12-22
+
+The current fourteen decision objects, the retained native task-state object and
+the two separately bound clock objects passed together in the actual Worker.
+The complete selected roster ran 430 tests, followed by the original 25 task-state
+CLI processes, all 52 clock inputs and eight complete audit CLI exports. Both
+strict Clippy and workspace formatting passed. Thirty-two exact diagnostic
+controls exercised the actual ELF and Cargo observations; eighteen independent
+validator tests also passed. All 612 local qualification inputs match staged Git
+blobs, and 57 external reference files retain their exact formal identities.
+
+The ordinary artifact requires sixteen combined native objects and the unit-test
+artifact requires seventeen. Original internal concurrency and the 500 ms journal
+deadline remain unchanged. See
+[the complete combined qualification](../../qualification/worker-complete-clock-state-composition-20261222/README.md).

@@ -1,0 +1,156 @@
+{
+  "actual_audit_cli_processes": 8,
+  "actual_clock_observations": 52,
+  "actual_command_count": 104,
+  "actual_fixture_file_count": 30,
+  "actual_fixture_state_json_count": 15,
+  "actual_fixture_state_paths": [
+    "carry/state.json",
+    "duplicate-exhausted/state.json",
+    "exact-capacity/state.json",
+    "exact-exhausted/state.json",
+    "exhausted/state.json",
+    "fresh/state.json",
+    "held-lock/state.json",
+    "high-bit/state.json",
+    "invalid-json/state.json",
+    "max/state.json",
+    "one/state.json",
+    "oversized-exhausted/state.json",
+    "oversized/state.json",
+    "parallel/state.json",
+    "run-once/state.json"
+  ],
+  "actual_task_state_cli_processes": 25,
+  "archive": {
+    "bytes": 14950988,
+    "sha256": "c505efad0d0e8e7c9c0ecc553f7bd6c9e3d021528cac4a76b8b5b6f18cb3ec74"
+  },
+  "archive_decision_members": 14,
+  "archive_member_count": 1180,
+  "base_commit": "c665401745ec19099320f9181a305e8576b76edf",
+  "complete_unfiltered_suites": 3,
+  "evidence_manifest": {
+    "bytes": 267923,
+    "sha256": "76f2af0d988b212946d038d8131c7d7cc4366666c62fab9716b9d20583244941"
+  },
+  "exact_integrity_refusals": 32,
+  "external_file_identities": {
+    "README.md": {
+      "bytes": 4815,
+      "sha256": "141197a75e9c92a0e59f6e322507c20d216037ff5d7b7c4c7e9305d441cecdcb"
+    },
+    "integrity-controls.json": {
+      "bytes": 7960,
+      "sha256": "2ffa3f6f5b7a4428f47c41c0761d3e0d8d8f0381817709a4091053f0b488d89b"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "8d80fa411ec87caebf64b8d966675b76d48cba4afe92d698157570fcec879b8a"
+    },
+    "qualification.json": {
+      "bytes": 484469,
+      "sha256": "a72abc9ba4f3e00f8f7e5f7134c85beeba03d61d3bf1b0b34b5568f95343cc72"
+    },
+    "reference-binding.json": {
+      "bytes": 20765,
+      "sha256": "4bae4ef6ece655c70e1ec939a864516068907cfe13bd80a594c2b262864404d4"
+    },
+    "source-index-binding.json": {
+      "bytes": 220514,
+      "sha256": "38a0a7fe0ca93587b5475592cfe353b1ca71a078391d22103305cb19811a5bf0"
+    },
+    "task-state-cli.json": {
+      "bytes": 13415,
+      "sha256": "d3817e1c142f5160608e8b1e2e1101ecb1854e2f6a78b4e164f1893c3ab21cb1"
+    }
+  },
+  "final_commit_and_publication_receipt": "Recorded after commit in independent fourth-publication evidence",
+  "fmt": {
+    "command_directory": "100-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "full_qualification_job": "1a29d4939cb-d253-97a3",
+  "independent_validator_tests": 18,
+  "internal_concurrency_changed": false,
+  "internal_parallel_workers": 8,
+  "journal_deadline_changed": false,
+  "journal_lock_deadline_ms": 500,
+  "migration": {
+    "all_hia_source_files": 1100,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 242,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "old_stack_can_be_removed": false,
+  "package_retirement_accepted": false,
+  "parent_publication": {
+    "commit": "c665401745ec19099320f9181a305e8576b76edf",
+    "manifest_sha256": "d831fda130917b55b11bb3f044390178e5c8d0e57cec9ef8e6d1598960a36def"
+  },
+  "production_activation": false,
+  "qualification_flags": {
+    "clock_inputs_unchanged": true,
+    "locked_cargo_commands": true,
+    "native_artifacts_unchanged": true,
+    "native_fallback_used": false,
+    "runtime_failure_relabelled_as_pass": false,
+    "source_unchanged": true
+  },
+  "qualification_schema": "trnm.worker-decisions-complete-clock-state-composition.v3",
+  "qualified_local_source_count": 612,
+  "qualified_reference_count": 57,
+  "qualified_sources_match_staged_git_blobs": true,
+  "reference_copies_match_exact_identities": true,
+  "required_native_objects": {
+    "ordinary": 16,
+    "unit-test": 17
+  },
+  "runtime_observations": {
+    "actual_jobs": 6,
+    "failed": 1,
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "historical_unknown_launches": 1,
+    "management_acquisition_jobs": 1,
+    "original_unknown_request_replayed": false,
+    "succeeded": 5
+  },
+  "rust_test_executions": 430,
+  "schema": "trnm.worker-complete-clock-state-composition.v1",
+  "scope": "Actual current native decisions, task state and separate clock composition in the complete selected Worker",
+  "status": "PASS",
+  "strict_clippy": {
+    "command_directory": "099-composition-strict-clippy",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "validator_test_job": "1a29d40f3f6-d253-96cf",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

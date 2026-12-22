@@ -1,0 +1,409 @@
+{
+  "all_reference_bytes_match": true,
+  "files": [
+    {
+      "archive_path": "reference/clock-after.json",
+      "bytes": 941,
+      "name": "@baseline/clock-after.json",
+      "sha256": "44dd6e21a1c92958aeea5cbfbfeb2b168cbd9d3bf5399f9414e97bb6ef8322b2",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/clock-after.json"
+    },
+    {
+      "archive_path": "reference/clock-before.json",
+      "bytes": 941,
+      "name": "@baseline/clock-before.json",
+      "sha256": "44dd6e21a1c92958aeea5cbfbfeb2b168cbd9d3bf5399f9414e97bb6ef8322b2",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/clock-before.json"
+    },
+    {
+      "archive_path": "reference/clock-native/adapter.o",
+      "bytes": 1368,
+      "name": "@baseline/clock-native/adapter.o",
+      "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/adapter.o"
+    },
+    {
+      "archive_path": "reference/clock-native/conversion-renamed.o",
+      "bytes": 7304,
+      "name": "@baseline/clock-native/conversion-renamed.o",
+      "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/conversion-renamed.o"
+    },
+    {
+      "archive_path": "reference/clock-native/libtrnm_worker_clock_hia.a",
+      "bytes": 8992,
+      "name": "@baseline/clock-native/libtrnm_worker_clock_hia.a",
+      "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/libtrnm_worker_clock_hia.a"
+    },
+    {
+      "archive_path": "reference/clock-native/owner/build.json",
+      "bytes": 23506,
+      "name": "@baseline/clock-native/owner/build.json",
+      "sha256": "f31bf8ef0a78fe5024827a1ee9140c3020c8a08ce4413ef3715ce3e10427b819",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/owner/build.json"
+    },
+    {
+      "archive_path": "reference/clock-native/worker_clock_binding.rs",
+      "bytes": 12799,
+      "name": "@baseline/clock-native/worker_clock_binding.rs",
+      "sha256": "c0938861e82a342bb46cd6e1c4030a7e7a3bc347c4f21873094ba173d1dd1a09",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/worker_clock_binding.rs"
+    },
+    {
+      "archive_path": "reference/clock-native/worker_clock_selfhost.hex",
+      "bytes": 18172,
+      "name": "@baseline/clock-native/worker_clock_selfhost.hex",
+      "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/worker_clock_selfhost.hex"
+    },
+    {
+      "archive_path": "reference/clock-native/worker_clock_source.json",
+      "bytes": 17658,
+      "name": "@baseline/clock-native/worker_clock_source.json",
+      "sha256": "0972e3623437e3a0c1119805d3babdc9cd2bc2584ec80d09f1800b13a17d09c1",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/worker_clock_source.json"
+    },
+    {
+      "archive_path": "reference/clock-owner-build.json",
+      "bytes": 23506,
+      "name": "@baseline/clock-owner-build.json",
+      "sha256": "f31bf8ef0a78fe5024827a1ee9140c3020c8a08ce4413ef3715ce3e10427b819",
+      "source_path": "/home/qq/chain-hia-913b-markdown-clock-r1/owner/build.json"
+    },
+    {
+      "archive_path": "reference/default/audit-worker",
+      "bytes": 5272496,
+      "name": "@baseline/default/audit-worker",
+      "sha256": "7e89cf138fb8c0bb7c5a091f32dcb1c619893bae6fe9de170d426d344b96a472",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/artifacts/worker-test-profile"
+    },
+    {
+      "archive_path": "reference/default/audit/all-excluded/export.jsonl",
+      "bytes": 0,
+      "name": "@baseline/default/audit/all-excluded/export.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/all-excluded/export.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/all-excluded/export.jsonl.index.json",
+      "bytes": 236,
+      "name": "@baseline/default/audit/all-excluded/export.jsonl.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/all-excluded/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/all-excluded/export.md",
+      "bytes": 446,
+      "name": "@baseline/default/audit/all-excluded/export.md",
+      "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/all-excluded/export.md"
+    },
+    {
+      "archive_path": "reference/default/audit/all-excluded/export.md.index.json",
+      "bytes": 236,
+      "name": "@baseline/default/audit/all-excluded/export.md.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/all-excluded/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/all-excluded/ingress.jsonl",
+      "bytes": 3917,
+      "name": "@baseline/default/audit/all-excluded/ingress.jsonl",
+      "sha256": "2aac9b5d98aa448e8195a6a2a8cba478e36ab95e429b3ffa48e71046c744588e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/all-excluded/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/empty/export.jsonl",
+      "bytes": 0,
+      "name": "@baseline/default/audit/empty/export.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/empty/export.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/empty/export.jsonl.index.json",
+      "bytes": 236,
+      "name": "@baseline/default/audit/empty/export.jsonl.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/empty/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/empty/export.md",
+      "bytes": 446,
+      "name": "@baseline/default/audit/empty/export.md",
+      "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/empty/export.md"
+    },
+    {
+      "archive_path": "reference/default/audit/empty/export.md.index.json",
+      "bytes": 236,
+      "name": "@baseline/default/audit/empty/export.md.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/empty/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/empty/ingress.jsonl",
+      "bytes": 0,
+      "name": "@baseline/default/audit/empty/ingress.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/empty/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/mixed/export.jsonl",
+      "bytes": 90878,
+      "name": "@baseline/default/audit/mixed/export.jsonl",
+      "sha256": "429e50f0729291e03828b1cd4ac439298b33570da443b16c2a339f77f2e94abb",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/mixed/export.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/mixed/export.jsonl.index.json",
+      "bytes": 9629,
+      "name": "@baseline/default/audit/mixed/export.jsonl.index.json",
+      "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/mixed/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/mixed/export.md",
+      "bytes": 28398,
+      "name": "@baseline/default/audit/mixed/export.md",
+      "sha256": "1c4b9f82a5929d0302868be2bb764ba40bb9a2881e9b682ea3ebf6769efc78c2",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/mixed/export.md"
+    },
+    {
+      "archive_path": "reference/default/audit/mixed/export.md.index.json",
+      "bytes": 9629,
+      "name": "@baseline/default/audit/mixed/export.md.index.json",
+      "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/mixed/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/mixed/ingress.jsonl",
+      "bytes": 87029,
+      "name": "@baseline/default/audit/mixed/ingress.jsonl",
+      "sha256": "597c7dbde7e0c8e66103b9b1bb2c0843d669ba38c1164a9211b928148f271bbf",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/mixed/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/oversized/export.jsonl",
+      "bytes": 2401443,
+      "name": "@baseline/default/audit/oversized/export.jsonl",
+      "sha256": "625bda65baf635260429df6746d82f9cc96a6efb56bdad7e0310d07a58e8acdc",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/oversized/export.jsonl"
+    },
+    {
+      "archive_path": "reference/default/audit/oversized/export.jsonl.index.json",
+      "bytes": 549,
+      "name": "@baseline/default/audit/oversized/export.jsonl.index.json",
+      "sha256": "fb09173040ea245172365523008cc58600afacc212ae99afd7fb1356eed28a25",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/oversized/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/oversized/export.md",
+      "bytes": 2400881,
+      "name": "@baseline/default/audit/oversized/export.md",
+      "sha256": "bc1b6187582c05f2eaf3f766207a932210249127e54810ab56673df9f2e460de",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/oversized/export.md"
+    },
+    {
+      "archive_path": "reference/default/audit/oversized/export.md.index.json",
+      "bytes": 549,
+      "name": "@baseline/default/audit/oversized/export.md.index.json",
+      "sha256": "fb09173040ea245172365523008cc58600afacc212ae99afd7fb1356eed28a25",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/oversized/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/default/audit/oversized/ingress.jsonl",
+      "bytes": 3601804,
+      "name": "@baseline/default/audit/oversized/ingress.jsonl",
+      "sha256": "c2112ea77b0f58314651d69f4751c07f3a69ca126a8ff3a5eff35a9592ef81c9",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/default/audit-cli/oversized/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/native-after.json",
+      "bytes": 2494,
+      "name": "@baseline/native-after.json",
+      "sha256": "5f056e6650825bd6872531e63d3ee74fa4b3502c3bc98d0251701b9a14ab2117",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/native-after.json"
+    },
+    {
+      "archive_path": "reference/native-before.json",
+      "bytes": 2494,
+      "name": "@baseline/native-before.json",
+      "sha256": "5f056e6650825bd6872531e63d3ee74fa4b3502c3bc98d0251701b9a14ab2117",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/native-before.json"
+    },
+    {
+      "archive_path": "reference/result.json",
+      "bytes": 437903,
+      "name": "@baseline/result.json",
+      "sha256": "0b697fda5e7c63178287287e3aa76024ba35d84dfad2791182e90d19e63ae966",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/result.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit-worker",
+      "bytes": 5580960,
+      "name": "@baseline/selfhost/audit-worker",
+      "sha256": "ea0d93d5a48923028c035807e9054a63c46f43717f986407cfb1dbc028c82e86",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/artifacts/worker-test-profile"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/all-excluded/export.jsonl",
+      "bytes": 0,
+      "name": "@baseline/selfhost/audit/all-excluded/export.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/all-excluded/export.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/all-excluded/export.jsonl.index.json",
+      "bytes": 236,
+      "name": "@baseline/selfhost/audit/all-excluded/export.jsonl.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/all-excluded/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/all-excluded/export.md",
+      "bytes": 446,
+      "name": "@baseline/selfhost/audit/all-excluded/export.md",
+      "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/all-excluded/export.md"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/all-excluded/export.md.index.json",
+      "bytes": 236,
+      "name": "@baseline/selfhost/audit/all-excluded/export.md.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/all-excluded/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/all-excluded/ingress.jsonl",
+      "bytes": 3917,
+      "name": "@baseline/selfhost/audit/all-excluded/ingress.jsonl",
+      "sha256": "2aac9b5d98aa448e8195a6a2a8cba478e36ab95e429b3ffa48e71046c744588e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/all-excluded/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/empty/export.jsonl",
+      "bytes": 0,
+      "name": "@baseline/selfhost/audit/empty/export.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/empty/export.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/empty/export.jsonl.index.json",
+      "bytes": 236,
+      "name": "@baseline/selfhost/audit/empty/export.jsonl.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/empty/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/empty/export.md",
+      "bytes": 446,
+      "name": "@baseline/selfhost/audit/empty/export.md",
+      "sha256": "05f17e3de459bc388b79a4ecf0238852d9a7daf5477fa05343763fd23b3fd7b4",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/empty/export.md"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/empty/export.md.index.json",
+      "bytes": 236,
+      "name": "@baseline/selfhost/audit/empty/export.md.index.json",
+      "sha256": "b1925082e4b40e98847383c82030d8a97bc25902b5f0162ef9c6e2d8e8ee2b9e",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/empty/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/empty/ingress.jsonl",
+      "bytes": 0,
+      "name": "@baseline/selfhost/audit/empty/ingress.jsonl",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/empty/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/mixed/export.jsonl",
+      "bytes": 90878,
+      "name": "@baseline/selfhost/audit/mixed/export.jsonl",
+      "sha256": "429e50f0729291e03828b1cd4ac439298b33570da443b16c2a339f77f2e94abb",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/mixed/export.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/mixed/export.jsonl.index.json",
+      "bytes": 9629,
+      "name": "@baseline/selfhost/audit/mixed/export.jsonl.index.json",
+      "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/mixed/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/mixed/export.md",
+      "bytes": 28398,
+      "name": "@baseline/selfhost/audit/mixed/export.md",
+      "sha256": "1c4b9f82a5929d0302868be2bb764ba40bb9a2881e9b682ea3ebf6769efc78c2",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/mixed/export.md"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/mixed/export.md.index.json",
+      "bytes": 9629,
+      "name": "@baseline/selfhost/audit/mixed/export.md.index.json",
+      "sha256": "e4b5c94d405fd84e39c11a13caac0f4d6ab47cbba54639cc218c71a299ce6e1f",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/mixed/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/mixed/ingress.jsonl",
+      "bytes": 87029,
+      "name": "@baseline/selfhost/audit/mixed/ingress.jsonl",
+      "sha256": "597c7dbde7e0c8e66103b9b1bb2c0843d669ba38c1164a9211b928148f271bbf",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/mixed/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/oversized/export.jsonl",
+      "bytes": 2401443,
+      "name": "@baseline/selfhost/audit/oversized/export.jsonl",
+      "sha256": "625bda65baf635260429df6746d82f9cc96a6efb56bdad7e0310d07a58e8acdc",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/oversized/export.jsonl"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/oversized/export.jsonl.index.json",
+      "bytes": 549,
+      "name": "@baseline/selfhost/audit/oversized/export.jsonl.index.json",
+      "sha256": "fb09173040ea245172365523008cc58600afacc212ae99afd7fb1356eed28a25",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/oversized/export.jsonl.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/oversized/export.md",
+      "bytes": 2400881,
+      "name": "@baseline/selfhost/audit/oversized/export.md",
+      "sha256": "bc1b6187582c05f2eaf3f766207a932210249127e54810ab56673df9f2e460de",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/oversized/export.md"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/oversized/export.md.index.json",
+      "bytes": 549,
+      "name": "@baseline/selfhost/audit/oversized/export.md.index.json",
+      "sha256": "fb09173040ea245172365523008cc58600afacc212ae99afd7fb1356eed28a25",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/oversized/export.md.index.json"
+    },
+    {
+      "archive_path": "reference/selfhost/audit/oversized/ingress.jsonl",
+      "bytes": 3601804,
+      "name": "@baseline/selfhost/audit/oversized/ingress.jsonl",
+      "sha256": "c2112ea77b0f58314651d69f4751c07f3a69ca126a8ff3a5eff35a9592ef81c9",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/selfhost/audit-cli/oversized/ingress.jsonl"
+    },
+    {
+      "archive_path": "reference/source-after.json",
+      "bytes": 104144,
+      "name": "@baseline/source-after.json",
+      "sha256": "e1d2a8461a27a1bc45ae8760726307ea9594e4cee37cd4ec985721f584d06477",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/source-after.json"
+    },
+    {
+      "archive_path": "reference/source-before.json",
+      "bytes": 104144,
+      "name": "@baseline/source-before.json",
+      "sha256": "e1d2a8461a27a1bc45ae8760726307ea9594e4cee37cd4ec985721f584d06477",
+      "source_path": "/home/qq/chain-hia-913b-markdown-qualification-r1/source-before.json"
+    }
+  ],
+  "reference_commit": "c665401745ec19099320f9181a305e8576b76edf",
+  "reference_count": 57,
+  "schema": "trnm.worker-composition-reference-copies.v1",
+  "source_before_after_equal": true,
+  "status": "PASS"
+}
