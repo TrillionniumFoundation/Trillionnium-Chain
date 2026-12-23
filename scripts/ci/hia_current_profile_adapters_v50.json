@@ -1,0 +1,379 @@
+{
+  "baseline_head": "f4a7f19c0fe3eab148d354886053b6a859b33e2b",
+  "components": {
+    "hia/platform/release_unsigned_current_graph_v8/README.md": {
+      "bytes": 6928,
+      "sha256": "d1bda5e58820a067fce7a8469f8197ad54b890b6ae37d8f3484511059255f1d8"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/contract.py": {
+      "bytes": 17881,
+      "sha256": "0d4afb8e59cc1a9ba5b9bad4dcef60af0aed91ee81aea8c4256e8323347c3bc0"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/current.py": {
+      "bytes": 23921,
+      "sha256": "2e983a8ef9338e0a872cddeae12547e116c3d856e6d72592bf25413be8e2ee9a"
+    },
+    "hia/platform/release_unsigned_current_graph_v8/source_policy.json": {
+      "bytes": 5209,
+      "sha256": "30628fe0a89ba8e92d8e26ff020ca3a39a508821e8bff10d43fd772dc5e089fe"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/README.md": {
+      "bytes": 4586,
+      "sha256": "cda8aed56ad9f7d90863481b833b4ae2a13110a5912c986f2868187abea9ba5c"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/checkout.py": {
+      "bytes": 6056,
+      "sha256": "ea204f06f2509d336a96244e71f8f862539cd92a9e5486ca226a402a2429fde2"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/contract.py": {
+      "bytes": 47869,
+      "sha256": "375fca31a921f57bb52a84b2fc8bf82b6e0600794f86846e3a39fc0ade684958"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/graph.py": {
+      "bytes": 22391,
+      "sha256": "27e484acfa16b0123fe96d7694fdfbfb2c596c658c3158001ac288f60d111151"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/legacy_payload.json.xz": {
+      "bytes": 103156,
+      "sha256": "aa8a59fdd5061a02ede603da2cb4d080a6fb09444a75cd0e504f7f3d08028b20"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/package.py": {
+      "bytes": 147,
+      "sha256": "09d06dc64d400fe2c5524ddadb76f6d2c6a9a7aa06e8674e6d7cc941e108d64a"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/qualify.py": {
+      "bytes": 147,
+      "sha256": "538a93492135db01e325c932f11b77d13f7923328866725390e8ba2b92ebfe4a"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/source_bridge.py": {
+      "bytes": 7120,
+      "sha256": "64397bd29ad2a1d2f4476ceaa1f2ed15f5a6e6fc3b0ea0dc85135b1a3bdadb74"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/source_migration.json": {
+      "bytes": 503164,
+      "sha256": "e11982cdbe63ad04368df822cec2c2f87b2cafcbf43313664bbff0a36c600d2b"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/source_roles.py": {
+      "bytes": 6562,
+      "sha256": "f44f91c1e7b200dbe44ee59ed34be2ed9eb248f066a2d177a95b1debf5b062b3"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/test_names.json": {
+      "bytes": 148692,
+      "sha256": "e7f21c48070c5ae0070efed0f015ac078c859362331d32af43234f1ef631b21b"
+    },
+    "hia/platform/worker_ingress_current_graph_v14/worker.py": {
+      "bytes": 145,
+      "sha256": "0e3088eb3adb8c4a0c91c8360e9aec0bad2767319d562dc21ffd7a66df1703a3"
+    },
+    "scripts/ci/hia_release_unsigned_current_v8.py": {
+      "bytes": 25847,
+      "sha256": "627645f139f05426c6cbaa006646b454802d68dec838bced6b4dbf81be4f7540"
+    },
+    "scripts/ci/hia_release_unsigned_legacy_reference_v8.py": {
+      "bytes": 7299,
+      "sha256": "d4be55ab99611f9c6c8b4fef756fac405c658115d9342f7efb31b2737c5fd7a3"
+    },
+    "scripts/ci/run_current_profile_v49_worker_current_v14.py": {
+      "bytes": 6773,
+      "sha256": "d923091cab4217c5fe23f78f2ccfeb279959cb63f28124211ab40073aef33dcc"
+    },
+    "scripts/ci/run_worker_current_graph_v14.py": {
+      "bytes": 8642,
+      "sha256": "3c97597b16fdb8587550976c2e42e5714f2ede6cd8568a5bae96cea1605d035d"
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v8.py": {
+      "bytes": 13589,
+      "sha256": "b7f03594b02cbdb78483d3219e63e1ba594a66d0c7dc1e04b9b27db08063cf53"
+    },
+    "scripts/ci/test_worker_current_graph_v14.py": {
+      "bytes": 64092,
+      "sha256": "343f21d97ed4fc1d37a9bfcab0e14d683a6af90230b26f6b22062edb231506d1"
+    }
+  },
+  "historical_qualification_transferred": false,
+  "historical_readers_modified": false,
+  "profiles": {
+    "release-unsigned-current-v6": {
+      "current_driver": "scripts/ci/hia_release_unsigned_current_v8.py",
+      "current_identity": {
+        "bytes": 25847,
+        "sha256": "627645f139f05426c6cbaa006646b454802d68dec838bced6b4dbf81be4f7540"
+      },
+      "current_schema": "trnm.release-unsigned-current-graph.v8",
+      "edits": [
+        {
+          "new": "#!/usr/bin/env python3\n\"\"\"V8 unsigned source domains with a distinct V50 route and retained V49 graph.\"\"\"\nfrom __future__ import annotations\n\nimport argparse\n",
+          "occurrences": 1,
+          "old": "#!/usr/bin/env python3\n'Fresh unsigned source pair with genuine V42 admission and complete retained native suites.'\nfrom __future__ import annotations\n\nimport argparse\n"
+        },
+        {
+          "new": "    python_entry.__package__ = \"\"\n    exec(compile(entry_raw, str(entry_path), \"exec\", dont_inherit=True), python_entry.__dict__)\n    python_entry.reexec_canonical_python()\nfrom hia.platform.release_unsigned_current_graph_v8 import current\n\n# These parameterized original suite helpers retain their original definitions.\n# Neither their globals nor their source-root policy is modified.\n",
+          "occurrences": 1,
+          "old": "    python_entry.__package__ = \"\"\n    exec(compile(entry_raw, str(entry_path), \"exec\", dont_inherit=True), python_entry.__dict__)\n    python_entry.reexec_canonical_python()\nfrom hia.platform.release_unsigned_current_graph_v7 import current\n\n# These parameterized original suite helpers retain their original definitions.\n# Neither their globals nor their source-root policy is modified.\n"
+        },
+        {
+          "new": "                              for path in (root, donor)):\n        raise ValueError(\"Use fresh independent evidence outside both source checkouts\")\n    sys.path.insert(0, str(root))\n    c = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v8.contract\")\n    c.require(Path(c.__file__).resolve() == root / c.NEW_PLATFORM / \"contract.py\",\n              \"V8 current graph contract came from another source\")\n    c.require(Path(current.__file__).resolve(strict=True) == root / c.NEW_PLATFORM / \"current.py\",\n              \"V8 current builder came from another actual producer\")\n    output.mkdir(parents=True, mode=0o700)\n    started = time.monotonic()\n    result = {\n        \"schema\": 'trnm.release-unsigned-current-graph.v8', \"status\": \"FAIL\",\n        \"expected_head\": args.expected_head, \"source_root\": str(root), \"hia_donor_root\": str(donor),\n        \"legacy_execution_root\": str(donor), \"legacy_execution_relabelled_as_current\": False,\n        \"old_v7_gate_executed\": False, \"old_v7_failure_superseded\": False,\n        \"hia_donor_commit\": c.DONOR, \"original_reference_commit\": c.ORIGINAL,\n        \"driver\": c.identity(Path(__file__)), \"contract\": c.identity(Path(c.__file__)),\n        \"complete_original_crate_reference_built\": False, \"crate_test_suite_executed\": False,\n        \"original_rust_crate_suite_passed\": False, \"original_rust_normal_differential_passed\": False,\n        \"whole_workspace_tested\": False, \"optional_features_tested\": False,\n        \"current_package_format_passed\": False, \"current_strict_clippy_passed\": False,\n        \"same_call_signature_authority_qualified\": False, \"accept_bundle_owner_qualified\": False,\n        \"whole_crate_qualified\": False, \"direct_full_domain_qualified\": False,\n        \"service_budget_qualified\": False, \"whole_chain_complete\": False,\n",
+          "occurrences": 1,
+          "old": "                              for path in (root, donor)):\n        raise ValueError(\"Use fresh independent evidence outside both source checkouts\")\n    sys.path.insert(0, str(root))\n    c = importlib.import_module(\"hia.platform.release_unsigned_current_graph_v7.contract\")\n    c.require(Path(c.__file__).resolve() == root / c.NEW_PLATFORM / \"contract.py\",\n              \"V6 current graph contract came from another source\")\n    c.require(Path(current.__file__).resolve(strict=True) == root / c.NEW_PLATFORM / \"current.py\",\n              \"V6 current builder came from another actual producer\")\n    output.mkdir(parents=True, mode=0o700)\n    started = time.monotonic()\n    result = {\n        \"schema\": 'trnm.hia-current-profile.release-unsigned-current-v6.v49', \"status\": \"FAIL\",\n        \"expected_head\": args.expected_head, \"source_root\": str(root), \"hia_donor_root\": str(donor),\n        \"hia_donor_commit\": c.DONOR, \"original_reference_commit\": c.ORIGINAL,\n        \"driver\": c.identity(Path(__file__)), \"contract\": c.identity(Path(c.__file__)),\n        \"complete_original_crate_reference_built\": False, \"crate_test_suite_executed\": False,\n        \"original_rust_crate_suite_passed\": False, \"original_rust_normal_differential_passed\": False,\n        \"whole_workspace_tested\": False, \"optional_features_tested\": False,\n        \"same_call_signature_authority_qualified\": False, \"accept_bundle_owner_qualified\": False,\n        \"whole_crate_qualified\": False, \"direct_full_domain_qualified\": False,\n        \"service_budget_qualified\": False, \"whole_chain_complete\": False,\n"
+        },
+        {
+          "new": "    prepared = prepared_env = prepared_identity = reference_before = suite_before = None\n    natives = {}\n    current_before = current_differential_before = original_streams_before = None\n    reference_bridge_before = None\n    quality_before = None\n    completed = False\n    saved_environment = dict(os.environ)\n    try:\n",
+          "occurrences": 1,
+          "old": "    prepared = prepared_env = prepared_identity = reference_before = suite_before = None\n    natives = {}\n    current_before = current_differential_before = original_streams_before = None\n    completed = False\n    saved_environment = dict(os.environ)\n    try:\n"
+        },
+        {
+          "new": "        c.save(output / \"include-admission-before.json\", admission_before)\n        python = Path(sys.executable).resolve(strict=True)\n        stage(\"generator-check-historical-donor\",\n              [python, \"-B\", donor / \"hia/tools/generate_release_unsigned_full_v1.py\",\n               \"--hia-root\", donor / \"hia\", \"--output\", donor, \"--check\"], 60)\n        for backend in (\"direct\", \"selfhost\"):\n            argv = [python, \"-B\", donor / PLATFORM / \"build.py\",\n                    \"--repository\", donor, \"--backend\", backend,\n                    \"--output\", output / (\"native-\" + backend)]\n            if backend == \"selfhost\":\n                argv += [\"--compiler\", env[\"HIA_NATIVE_COMPILER\"]]\n            stage(\"native-\" + backend, argv, 180)\n            natives[backend] = previous.native_snapshot(donor, output / (\"native-\" + backend), backend)\n        c.save(output / \"native-before.json\", natives)\n        stage(\"complete-original-reference\",\n              [python, \"-B\", donor / PLATFORM / \"run_reference.py\", \"--producer\", donor,\n               \"--commit\", c.ORIGINAL, \"--output\", output / \"reference\",\n               \"--rustc\", env[\"TRNM_HIA_RUSTC\"], \"--cargo-home\", env[\"CARGO_HOME\"],\n               \"--tmpdir\", output / \"reference-tmp\", \"--adapter\", donor / PLATFORM / \"reference.rs\"], 900)\n        reference_before = c.reference_snapshot(\n            root, donor, args.expected_head, output, stage, label=\"before-tests-and-differential\")\n        reference_bridge_before = c.reference_bridge_snapshot(output, \"before-tests-and-differential\")\n        result[\"historical_reference_bridge_before\"] = reference_bridge_before\n        c.save(output / \"reference-before.json\", reference_before)\n        result[\"complete_original_crate_reference_built\"] = True\n        suite_before = v2_driver.original_suite(root, output, reference_before, env, stage, c)\n",
+          "occurrences": 1,
+          "old": "        c.save(output / \"include-admission-before.json\", admission_before)\n        python = Path(sys.executable).resolve(strict=True)\n        stage(\"generator-check-historical-donor\",\n              [python, \"-B\", root / \"hia/tools/generate_release_unsigned_full_v1.py\",\n               \"--hia-root\", donor / \"hia\", \"--output\", root, \"--check\"], 60)\n        for backend in (\"direct\", \"selfhost\"):\n            argv = [python, \"-B\", root / PLATFORM / \"build.py\",\n                    \"--repository\", donor, \"--backend\", backend,\n                    \"--output\", output / (\"native-\" + backend)]\n            if backend == \"selfhost\":\n                argv += [\"--compiler\", env[\"HIA_NATIVE_COMPILER\"]]\n            stage(\"native-\" + backend, argv, 180)\n            natives[backend] = previous.native_snapshot(root, output / (\"native-\" + backend), backend)\n        c.save(output / \"native-before.json\", natives)\n        stage(\"complete-original-reference\",\n              [python, \"-B\", root / PLATFORM / \"run_reference.py\", \"--producer\", root,\n               \"--commit\", c.ORIGINAL, \"--output\", output / \"reference\",\n               \"--rustc\", env[\"TRNM_HIA_RUSTC\"], \"--cargo-home\", env[\"CARGO_HOME\"],\n               \"--tmpdir\", output / \"reference-tmp\", \"--adapter\", root / PLATFORM / \"reference.rs\"], 900)\n        reference_before = previous.reference_snapshot(root, output / \"reference\", c.ORIGINAL, env,\n                                                        label=\"before-tests-and-differential\")\n        c.save(output / \"reference-before.json\", reference_before)\n        result[\"complete_original_crate_reference_built\"] = True\n        suite_before = v2_driver.original_suite(root, output, reference_before, env, stage, c)\n"
+        },
+        {
+          "new": "        result[\"crate_suite\"] = suite_before\n        c.save(output / \"suite-before.json\", suite_before)\n        stage(\"full-original-rust-differential\",\n              [python, \"-B\", donor / PLATFORM / \"observe.py\", \"observe\",\n               \"--reference\", output / \"reference\",\n               \"--selfhost\", output / \"native-selfhost/unsigned.so\",\n               \"--direct\", output / \"native-direct/unsigned.so\",\n",
+          "occurrences": 1,
+          "old": "        result[\"crate_suite\"] = suite_before\n        c.save(output / \"suite-before.json\", suite_before)\n        stage(\"full-original-rust-differential\",\n              [python, \"-B\", root / PLATFORM / \"observe.py\", \"observe\",\n               \"--reference\", output / \"reference\",\n               \"--selfhost\", output / \"native-selfhost/unsigned.so\",\n               \"--direct\", output / \"native-direct/unsigned.so\",\n"
+        },
+        {
+          "new": "        current_before = current.build_and_test(\n            root, output, metadata, env, stage, c, graph, graph_authority)\n        result[\"current_crate\"] = current_before\n        quality_before = current.quality(root, output, env, stage, c)\n        result[\"current_release_quality\"] = quality_before\n        result[\"current_source_selected_from_original_export\"] = False\n        current_differential_before = current.compare(\n            root, output, current_before, natives, c)\n",
+          "occurrences": 1,
+          "old": "        current_before = current.build_and_test(\n            root, output, metadata, env, stage, c, graph, graph_authority)\n        result[\"current_crate\"] = current_before\n        result[\"current_source_selected_from_original_export\"] = False\n        current_differential_before = current.compare(\n            root, output, current_before, natives, c)\n"
+        },
+        {
+          "new": "        after_admission = None\n        after_graph = after_metadata_command = None\n        after_current = after_current_differential = after_original_streams = None\n        after_quality = None\n        after_natives = {}\n        prepared_okay = None\n\n",
+          "occurrences": 1,
+          "old": "        after_admission = None\n        after_graph = after_metadata_command = None\n        after_current = after_current_differential = after_original_streams = None\n        after_natives = {}\n        prepared_okay = None\n\n"
+        },
+        {
+          "new": "                c.require(after == domains, \"Actual producer, historical donor or original Git domain changed\")\n                c.require(c.identity(Path(__file__)) == result[\"driver\"]\n                          and c.identity(Path(c.__file__)) == result[\"contract\"],\n                          \"Executing V8 qualifier source changed\")\n                return receipt\n            after_domains = check(\"three-source-domains\", unchanged_domains)\n\n",
+          "occurrences": 1,
+          "old": "                c.require(after == domains, \"Actual producer, historical donor or original Git domain changed\")\n                c.require(c.identity(Path(__file__)) == result[\"driver\"]\n                          and c.identity(Path(c.__file__)) == result[\"contract\"],\n                          \"Executing V6 qualifier source changed\")\n                return receipt\n            after_domains = check(\"three-source-domains\", unchanged_domains)\n\n"
+        },
+        {
+          "new": "\n        for backend, before in natives.items():\n            def unchanged_native(backend=backend, before=before):\n                after = previous.native_snapshot(donor, output / (\"native-\" + backend), backend)\n                c.require(after == before, \"Actual native unsigned HIA interval changed\")\n                return after\n            observed = check(\"native-\" + backend, unchanged_native)\n",
+          "occurrences": 1,
+          "old": "\n        for backend, before in natives.items():\n            def unchanged_native(backend=backend, before=before):\n                after = previous.native_snapshot(root, output / (\"native-\" + backend), backend)\n                c.require(after == before, \"Actual native unsigned HIA interval changed\")\n                return after\n            observed = check(\"native-\" + backend, unchanged_native)\n"
+        },
+        {
+          "new": "\n        if reference_before is not None and env is not None:\n            def unchanged_reference():\n                after = c.reference_snapshot(\n                    root, donor, args.expected_head, output, stage, label=\"after-tests-and-differential\")\n                c.verify_reference_bridge_interval(\n                    output, \"before-tests-and-differential\", reference_bridge_before)\n                result[\"historical_reference_bridge_after\"] = c.reference_bridge_snapshot(\n                    output, \"after-tests-and-differential\")\n                c.save(output / \"reference-after.json\", after)\n                c.require(after == reference_before, \"Complete original Rust source/reference/dependencies changed\")\n                return after\n",
+          "occurrences": 1,
+          "old": "\n        if reference_before is not None and env is not None:\n            def unchanged_reference():\n                after = previous.reference_snapshot(\n                    root, output / \"reference\", c.ORIGINAL, env, label=\"after-tests-and-differential\")\n                c.save(output / \"reference-after.json\", after)\n                c.require(after == reference_before, \"Complete original Rust source/reference/dependencies changed\")\n                return after\n"
+        },
+        {
+          "new": "                          \"Actual current release library, observer, test or command interval changed\")\n                return after\n            after_current = check(\"complete-current-crate-suite\", unchanged_current)\n\n        if quality_before is not None:\n            def unchanged_quality():\n                after = current.quality_snapshot(root, output, c)\n                c.require(after == quality_before, \"Current Release quality interval changed\")\n                return after\n            after_quality = check(\"current-release-quality\", unchanged_quality)\n\n        if current_differential_before is not None:\n            def unchanged_current_differential():\n",
+          "occurrences": 1,
+          "old": "                          \"Actual current release library, observer, test or command interval changed\")\n                return after\n            after_current = check(\"complete-current-crate-suite\", unchanged_current)\n\n        if current_differential_before is not None:\n            def unchanged_current_differential():\n"
+        },
+        {
+          "new": "            and reference_before is not None and after_reference == reference_before\n            and suite_before is not None and after_suite == suite_before\n            and current_before is not None and after_current == current_before\n            and quality_before is not None and after_quality == quality_before\n            and current_differential_before is not None\n            and after_current_differential == current_differential_before\n            and original_streams_before is not None and after_original_streams == original_streams_before\n",
+          "occurrences": 1,
+          "old": "            and reference_before is not None and after_reference == reference_before\n            and suite_before is not None and after_suite == suite_before\n            and current_before is not None and after_current == current_before\n            and current_differential_before is not None\n            and after_current_differential == current_differential_before\n            and original_streams_before is not None and after_original_streams == original_streams_before\n"
+        },
+        {
+          "new": "            result.update(status=\"PASS\", original_rust_crate_suite_passed=True,\n                          original_rust_normal_differential_passed=True,\n                          current_rust_crate_suite_passed=True,\n                          current_rust_normal_differential_passed=True,\n                          current_package_format_passed=True, current_strict_clippy_passed=True)\n        else:\n            result[\"status\"] = \"FAIL\"\n            result.setdefault(\"failure\", \"Required execution or final identity checks did not complete\")\n",
+          "occurrences": 1,
+          "old": "            result.update(status=\"PASS\", original_rust_crate_suite_passed=True,\n                          original_rust_normal_differential_passed=True,\n                          current_rust_crate_suite_passed=True,\n                          current_rust_normal_differential_passed=True)\n        else:\n            result[\"status\"] = \"FAIL\"\n            result.setdefault(\"failure\", \"Required execution or final identity checks did not complete\")\n"
+        }
+      ],
+      "retained_driver": "scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py",
+      "retained_identity": {
+        "bytes": 24448,
+        "sha256": "29b0b4cde5e165ec3546f5d40862ee280ecc54661e04bbe68b92484100b5bea1"
+      }
+    },
+    "worker-current-v12": {
+      "current_driver": "scripts/ci/run_worker_current_graph_v14.py",
+      "current_identity": {
+        "bytes": 8642,
+        "sha256": "3c97597b16fdb8587550976c2e42e5714f2ede6cd8568a5bae96cea1605d035d"
+      },
+      "current_schema": "trnm.worker-current-v49-public-ci.v14",
+      "edits": [
+        {
+          "new": "    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v49 as inputs\nimport hia_current_profile_v50 as current_profile\nfrom hia.platform.worker_ingress_current_graph_v14 import contract as c\n\nSCHEMA = \"trnm.worker-current-v49-public-ci.v14\"\n\n\ndef load_inputs(path, expected_head):\n",
+          "occurrences": 1,
+          "old": "    python_entry.reexec_canonical_python()\n\nimport hia_exact_ci_inputs_v49 as inputs\nimport hia_current_profile_v49 as current_profile\nfrom hia.platform.worker_ingress_current_graph_v13 import contract as c\n\nSCHEMA = \"trnm.worker-current-v49-public-ci.v13\"\n\n\ndef load_inputs(path, expected_head):\n"
+        },
+        {
+          "new": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_current_graph_v14/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n",
+          "occurrences": 1,
+          "old": "    before = None\n    try:\n        inputs.require(c.ROOT == ROOT and Path(c.__file__).resolve(strict=True) ==\n                       ROOT / \"hia/platform/worker_ingress_current_graph_v13/contract.py\",\n                       \"Current Worker contract belongs to another source\")\n        prepared, env = load_inputs(input_receipt, expected_head)\n        result[\"current_inputs\"] = {\"schema\": prepared[\"schema\"],\n"
+        },
+        {
+          "new": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v14.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n",
+          "occurrences": 1,
+          "old": "        inputs.require(donor_before == donor_after, \"Original donor changed during its original controls\")\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate-current-v41\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v13.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head],\n            cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n"
+        },
+        {
+          "new": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"current_v49_checkout_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V49/V14 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (407, 5, 5)), (\"candidate\", (475, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n",
+          "occurrences": 1,
+          "old": "                       and observed[\"current_graph_donor_tool_package_intervals_verified\"] is True\n                       and observed[\"current_v49_checkout_intervals_verified\"] is True\n                       and observed[\"hia_donor_commit\"] == c.DONOR,\n                       \"The genuine current V49/V13 Worker source-pair gate did not pass\")\n        phases = {}\n        for role, wanted in ((\"reference\", (407, 5, 5)), (\"candidate\", (475, 5, 5))):\n            phase, counts = observed[\"actual_worker_phases\"][role], {}\n"
+        },
+        {
+          "new": "                           and phase[\"current_v49_metadata\"][\"through_end_verified\"] is True\n                           and phase[\"current_v49_metadata\"][\"role\"] == role\n                           and phase[\"current_v49_metadata\"][\"candidate_metadata_relabelled_as_default\"] is False,\n                           \"Actual formatting, strict Clippy or V49/V14 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_v49_metadata\": phase[\"current_v49_metadata\"]}\n",
+          "occurrences": 1,
+          "old": "                           and phase[\"current_v49_metadata\"][\"through_end_verified\"] is True\n                           and phase[\"current_v49_metadata\"][\"role\"] == role\n                           and phase[\"current_v49_metadata\"][\"candidate_metadata_relabelled_as_default\"] is False,\n                           \"Actual formatting, strict Clippy or V49/V13 metadata gate failed\")\n            phases[role] = {\"counts\": counts, \"fmt\": phase[\"fmt\"], \"strict_clippy\": phase[\"strict_clippy\"],\n                            \"actual_context\": phase[\"actual_context\"],\n                            \"current_v49_metadata\": phase[\"current_v49_metadata\"]}\n"
+        }
+      ],
+      "retained_driver": "scripts/ci/run_worker_current_graph_v13.py",
+      "retained_identity": {
+        "bytes": 8642,
+        "sha256": "f4e73c2d9fdf3b08617201cbb8896d7406c2870a80c9875b52b08518810b9c18"
+      }
+    },
+    "worker-current-v42": {
+      "current_driver": "scripts/ci/run_current_profile_v49_worker_current_v14.py",
+      "current_identity": {
+        "bytes": 6773,
+        "sha256": "d923091cab4217c5fe23f78f2ccfeb279959cb63f28124211ab40073aef33dcc"
+      },
+      "current_schema": "trnm.hia-current-profile.worker-current-v42.v14",
+      "edits": [
+        {
+          "new": "import sys\nimport traceback\nimport hia_exact_ci_inputs as inputs\nimport hia_current_profile_v50 as current_profile\n\nROOT = Path(__file__).resolve().parents[2]\n\n",
+          "occurrences": 1,
+          "old": "import sys\nimport traceback\nimport hia_exact_ci_inputs as inputs\nimport hia_current_profile_v49 as current_profile\n\nROOT = Path(__file__).resolve().parents[2]\n\n"
+        },
+        {
+          "new": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v14', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n",
+          "occurrences": 1,
+          "old": "                   and not output.is_relative_to(target) and not target.is_relative_to(output),\n                   \"Use fresh independent evidence and target directories\")\n    output.mkdir(parents=True)\n    result = {\"schema\": 'trnm.hia-current-profile.worker-current-v42.v13', \"status\": \"FAIL\",\n              \"expected_head\": expected_head, \"full_worker_accepted\": False,\n              \"old_results_reused\": False, \"production_activation\": False}\n    try:\n"
+        },
+        {
+          "new": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v14.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v49-source-pair-qualification.v14\"\n                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n                       and observed[\"comparison\"][\"complete_current_test_names_verified\"] is True\n                       and observed[\"comparison\"][\"current_required_counts\"] == {'reference': {'trnm-worker-agent': 407, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 475, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n",
+          "occurrences": 1,
+          "old": "        inputs.save(output / \"producer-before.json\", before)\n        gate = output / \"qualification\"\n        process = inputs.run(output, \"complete-original-v9-gate\", [sys.executable, \"-B\", \"-m\",\n            \"hia.platform.worker_ingress_current_graph_v13.qualify\", \"--output\", gate,\n            \"--target-dir\", target, \"--donor\", donor, \"--expected-head\", expected_head], cwd=ROOT, env=env, timeout=9000, check=False)\n        observed = json.loads((gate / \"result.json\").read_bytes())\n        result.update(qualification_receipt=inputs.identity(gate / \"result.json\"), gate_exit_code=process.returncode)\n        inputs.require(process.returncode == 0 and observed[\"status\"] == \"PASS\"\n                       and observed[\"schema\"] == \"trnm.worker-current-v49-source-pair-qualification.v13\"\n                       and observed[\"comparison\"][\"current_v49_metadata_intervals_verified\"] is True\n                       and observed[\"comparison\"][\"complete_current_test_names_verified\"] is True\n                       and observed[\"comparison\"][\"current_required_counts\"] == {'reference': {'trnm-worker-agent': 407, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}, 'candidate': {'trnm-worker-agent': 475, 'flush_bounded_runtime': 5, 'private_submit_stdio': 5}}\n"
+        }
+      ],
+      "retained_driver": "scripts/ci/run_current_profile_v49_worker_current_v13.py",
+      "retained_identity": {
+        "bytes": 6773,
+        "sha256": "fe6c9ce77cbeb60fd5cdd3a6a2309787c886dad2048c51901cf7a74ea60154e9"
+      }
+    }
+  },
+  "retained_routes": {
+    ".github/workflows/hia-current-profiles-v42.yml": {
+      "bytes": 169455,
+      "sha256": "318728287d17c15f55178842b9cecb4ac66f2bdf1ddca4fbccc7dde889b84d39"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/README.md": {
+      "bytes": 3455,
+      "sha256": "3845b88d295eb86d6d639575c2d2b763d8f6333e05f220698827d9517f23ad10"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/__init__.py": {
+      "bytes": 65,
+      "sha256": "e3d758d4d3ca08701fc7ffb5bfce657df1eb1bd5b8d0387b464cdba988bf956e"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/contract.py": {
+      "bytes": 19015,
+      "sha256": "ba1b9b2d337a503ec0658071619e3353ba752d9ecdca7ed0213622ddaf5d3d8d"
+    },
+    "hia/platform/release_unsigned_current_graph_v7/current.py": {
+      "bytes": 19213,
+      "sha256": "23a5b750d91dcc9292343c0f0be1e71a2274082922111d00c4245d516cb1b949"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/README.md": {
+      "bytes": 3142,
+      "sha256": "652b3fc5ff2e4b981635a41eefa3d989996cda2cea1b2366f98e33cd7221a4e4"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/checkout.py": {
+      "bytes": 6056,
+      "sha256": "89edf4d211d477e081676394bc0cfd0edb76fc377cadf51c06d333535c51b5ba"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/contract.py": {
+      "bytes": 43746,
+      "sha256": "aa2f80d1794202f68ee101fc102c88ee1a0d0709211fe5de6f2d72659192d54a"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/graph.py": {
+      "bytes": 22391,
+      "sha256": "d3dd6a5c0bf00521c1f9bd16940734a8b7e2428f652f338b8c758c80b2d717e4"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/legacy_payload.json.xz": {
+      "bytes": 103156,
+      "sha256": "aa8a59fdd5061a02ede603da2cb4d080a6fb09444a75cd0e504f7f3d08028b20"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/package.py": {
+      "bytes": 147,
+      "sha256": "165ab7cf8de4e6b4031d60dbe627251a28b79a970f92999adccfec0c8045fc2f"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/qualify.py": {
+      "bytes": 147,
+      "sha256": "45ee9210b009e41e6847e944ecb49d045030f07ab30902dd2be28e7ad775ddcf"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/source_bridge.py": {
+      "bytes": 7120,
+      "sha256": "f7b280e483411f9d04ebed0e2c19a0d931fd002c84b8d8afd2b539c5efd1c148"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/source_migration.json": {
+      "bytes": 499937,
+      "sha256": "b36fd2d5dd087c93cf21f4cef0e73183759dff22f094fb33b96c0766f1c76600"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/test_names.json": {
+      "bytes": 148692,
+      "sha256": "e7f21c48070c5ae0070efed0f015ac078c859362331d32af43234f1ef631b21b"
+    },
+    "hia/platform/worker_ingress_current_graph_v13/worker.py": {
+      "bytes": 145,
+      "sha256": "84a1697e72cf3fede6e15bf5a7a43dbb8ddbf9657f83d8a90884089f2bb5a7b4"
+    },
+    "hia/platform/worker_ingress_graph_v10/package.py": {
+      "bytes": 10436,
+      "sha256": "0f2c7f70940905e6002367869c89b436089d7387ea9f75add4248a5eed0aaa6c"
+    },
+    "scripts/ci/hia_current_profile_adapters_v49.json": {
+      "bytes": 424413,
+      "sha256": "f177eb5462c3d61f980af57487a67210efb0fdc31407385ab08bcfaf63411222"
+    },
+    "scripts/ci/hia_current_profile_v42.py": {
+      "bytes": 21984,
+      "sha256": "75228031e5b26e9b2dbda20df97ea621f57627a93328c6d5cd44c27be71d1726"
+    },
+    "scripts/ci/hia_current_profile_v49.py": {
+      "bytes": 38301,
+      "sha256": "3667ddfd22d4aef5622f46178900515cbdb964626b0516f791f87c76618984fc"
+    },
+    "scripts/ci/hia_current_profiles_v49.json": {
+      "bytes": 52267,
+      "sha256": "94e7131a4d08557f8b5acc8db18306d8efde142c3530ff3149de69592d76bed9"
+    },
+    "scripts/ci/hia_current_workflow_v42.py": {
+      "bytes": 42674,
+      "sha256": "5eace3d7bc2c4d30f8e57ff5051e3bbe3a0c64db02e841699f6f8633116ab90d"
+    },
+    "scripts/ci/hia_workflow_source_scope_v42.py": {
+      "bytes": 19309,
+      "sha256": "3019bb9ac209017655a12193c77ccfe84063bbf615b1205e5a39b5574ca19f9e"
+    },
+    "scripts/ci/run_current_profile_v49_release_unsigned_current_v7.py": {
+      "bytes": 24448,
+      "sha256": "29b0b4cde5e165ec3546f5d40862ee280ecc54661e04bbe68b92484100b5bea1"
+    },
+    "scripts/ci/run_current_profile_v49_worker_current_v13.py": {
+      "bytes": 6773,
+      "sha256": "fe6c9ce77cbeb60fd5cdd3a6a2309787c886dad2048c51901cf7a74ea60154e9"
+    },
+    "scripts/ci/run_worker_current_graph_v13.py": {
+      "bytes": 8642,
+      "sha256": "f4e73c2d9fdf3b08617201cbb8896d7406c2870a80c9875b52b08518810b9c18"
+    },
+    "scripts/ci/test_hia_current_profiles_v49.py": {
+      "bytes": 28944,
+      "sha256": "341d81bc0ee5ab901d28d74c83c2a8785e62eee226ea3e8c6c653ea6aa28f7e4"
+    },
+    "scripts/ci/test_hia_release_unsigned_current_v7.py": {
+      "bytes": 16628,
+      "sha256": "f1f7c29128012aa938e9def45cf098d01392cddd42b2d64862d06e9785c427f0"
+    },
+    "scripts/ci/test_hia_worker_current_graph_v49.py": {
+      "bytes": 22248,
+      "sha256": "a1542baf78f47de6f95fc873e6309d7b384fa7f9dff21bde0a38dfb5e918b777"
+    },
+    "scripts/ci/test_hia_workflow_source_scope_v42.py": {
+      "bytes": 36735,
+      "sha256": "68751e9ab508d09301fdf32fdf36e7b6597d12a855833daa65de134756c87dae"
+    },
+    "scripts/ci/test_worker_current_graph_v13.py": {
+      "bytes": 51739,
+      "sha256": "feb1514335b6c86f4241dffead4170090fee3b42cce9a2a6a99ee7546e5b2bef"
+    }
+  },
+  "schema": "trnm.hia-current-profile-adapter-relations.v50"
+}

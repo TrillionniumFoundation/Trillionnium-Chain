@@ -174,3 +174,120 @@ exact source checks or to relabel historical native observations.
 6. Complete ordinary version loading and independently administered long-lived retrieval/repair under original service contracts.
 
 Public consensus, sustained useful model improvement, global data availability, all native targets and retirement retain their original open acceptance gates.
+
+## Evening execution and explicit source domains
+
+The independent continuation published `87707f07279df37ac628a6e26463d0a15650e7ba`
+with 193 actual source controls, two genuine source checkouts, a complete
+committed-tree Markdown stage and the separate 96-test/16-command metadata
+run. Those observations belong to 87707, not to a later documentation or
+source revision. The subsequent `f4a7f19c0fe3eab148d354886053b6a859b33e2b`
+changes only `CELL_LEARNING_ITERATION_JOIN_V2.md`: it documents the actual
+HEPLCP02/HEPLCP03 reader boundary and the independent trainer-NoUpdate/root
+profile requirement. It does not add a model iteration or runtime pass.
+
+On 87707, genuine inputs.v9 preparation and the specified compiler fixed
+points passed. The complete Worker V13 execution then failed. All 407 library
+and two five-test integration rosters in the reference phase passed, with
+unfiltered tests, workspace formatting and strict Worker Clippy. Candidate
+compilation exited 101 at the source-identity guard; its 475 library and two
+five-test integration rosters never started. The complete 902-test obligation
+is therefore not accepted. Job `1a2a051640b-d253-dc3d` exited 1 after
+406.281783 seconds, before its unchanged 9,000-second deadline.
+
+The observed candidate source list correctly contained current producer
+identities. Four of the seven original Worker paths had changed relative to
+the genuine frozen donor, but the derived build guard still required the
+historical tuple in that current list. Donor source bytes themselves matched
+the retained originals. The new V14 domain binds frozen donor originals and
+current inverse originals in separately named exact maps, with no alternative
+identity accepted for one current source path. Both the initial membership
+check and the later overwritten-source overlap use their explicit roles.
+The retained V9/V10/V13 files, migration source and original test obligations
+remain unchanged; fresh complete execution is still required.
+
+Before integrating V14, an actual read-only path control found that two
+candidate-admission expressions appended an extra slash to an already
+slash-terminated artifact prefix. The unchanged canonical-path reader
+correctly refused both resulting names. The first 16 Python and six Rust
+controls had not covered those actual call expressions. The initial proposal
+and that refusal remain recorded; the reviewed correction removes the two
+extra separators and adds a regression bound to the real expressions. Its
+complete source and native gates still require the new combined commit.
+
+The complete failed Worker evidence was archived separately: 3,446 members,
+163,198,143 compressed bytes, SHA-256
+`c1816b6077333e566e3c64c11104fdb6c645150baf132f817562fbe71cc8ca70`.
+It contains command streams, rosters, results and native artifacts; rebuildable
+source/cache copies are excluded. Transfer and destination file identity were
+independently read back. Saving a failure is not a new successful execution.
+
+The unchanged Release V7 driver also failed on 87707. Job
+`1a2a0633a27-d253-de81` exited 1 in 1.943142 seconds during source admission,
+with zero completed stages and no native or Cargo tests. Exactly two of its
+23 legacy helpers differed between the current checkout and donor:
+`test_worker_audit_active_scope.py` (5,519 versus 5,053 bytes) and
+`test_worker_commitment_hash.py` (25,987 versus 25,491 bytes). The latter must
+also remain equal to the genuine original reference bytes. Replacing a single
+pin would not repair both execution domains.
+
+The additive Release V8 policy retains all 23 genuine historical helpers,
+separately binds those two current helpers, and executes the old generator,
+builder and observer from the actual historical checkout. A fresh historical
+Python process performs reference observation without current HIA imports;
+the parent retains and rechecks its raw source and command interval. Current
+crate execution has its own source owner. Two explicitly new current-only
+stages check package formatting (60 seconds) and strict no-default-features
+Clippy (360 seconds). Existing native/test rosters and original deadlines
+remain intact. These definitions and synthetic controls do not establish a
+completed Release execution.
+
+The V50 routing boundary is additive. The old V49 catalog, adapters, loader,
+V42 workflow generator/YAML and retained controls remain unchanged. In
+particular, V13 controls still inspect their actual V13 job bodies. The new
+route independently binds three profile definitions and five native jobs,
+then uses the unchanged V49 input/graph checks as a parameterized source
+sub-check. New source files are captured before and after admission. This
+neither changes imported old module globals nor claims old native jobs ran.
+The five jobs retain their separate preparers, native obligations, evidence,
+archive steps and deadlines. One local invocation cannot satisfy all five.
+
+See the [V50 route](../../../../scripts/ci/hia_current_profile_v50.py),
+[Worker V14 source roles](../../../../hia/platform/worker_ingress_current_graph_v14/source_roles.py),
+and [Release V8 contract](../../../../hia/platform/release_unsigned_current_graph_v8/README.md).
+The independent source/native controls must pass on the actual committed
+combination before any new qualification is reported.
+
+## Later development and 2026 research readback
+
+The later development observation fixes Chain
+`5da4c687f9b75f55820425a6e9caae4fc772e91f` and Hepta
+`f3f73e2a24371ddea2d72e50733649bb4c50d298`. Chain adds real Worker audit
+consumers and their recorded qualification. Its current registry still has
+zero accepted product integrations and zero independent acceptances among
+eighteen modules, zero retirements among 26 packages and nine open whole-chain
+gates. The newer HIA source count does not measure completed model evolution.
+Those upstream execution reports were read, not rerun in this source interval.
+
+The Hepta comparison exceeded the GitHub compare file limit, so complete root
+and research trees were compared. The endpoint change comprises 477 added,
+two modified and zero removed files, all in research. All non-research root
+entries retain their type, mode and Git identity; the production codex-rs tree
+remains `d4e233afa39108ad5d1eda775af9a4526e718ab6`. This is an endpoint source
+comparison, not a claim that no intermediate commit ever changed runtime code.
+The documented research edit/restore transactions still do not constitute
+three installed-predecessor-to-next-task PN3 cycles.
+
+Three 2026 published systems papers add useful training-layer reference
+points. [Factored Gossip DiLoCo, ICML 2026](https://proceedings.mlr.press/v306/hewa-koneputugodage26a.html)
+splits synchronization into overlapping mixing and blocking worker-agreement
+steps. [DES-LOC, ICLR 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/46a64917ae77556266a5fb4cbc99a201-Abstract-Conference.html)
+separates parameter and optimizer-momentum synchronization periods.
+[MuLoCo, ICML 2026](https://proceedings.mlr.press/v306/therien26a.html)
+studies the inner optimizer used to form DiLoCo updates. These primary
+proceedings abstracts were read; their complete proofs and experiments were
+not reproduced here. They motivate measuring communication overlap, optimizer
+state, worker count, token budget and model quality together. Their reported
+improvements are not Trillionnium or Hepta throughput measurements, and their
+training synchronization does not supply chain authority, version publication
+or next-use authorization.

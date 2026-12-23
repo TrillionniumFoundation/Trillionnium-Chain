@@ -21511,3 +21511,21 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 ## 2026-12-19：第九项接入的任务编号日志前置修复
 
 任务编号快照在持锁期间完成写入、文件同步、重命名和父目录句柄获取，随后释放锁并同步父目录；仅在本次目录同步成功后返回编号。新增三个回归覆盖并发目录同步、同步错误传播与重命名失败。原有八线程并发测试和 500 毫秒锁期限保持原文，所有旧辅助函数的 9343 字节前缀不变。默认与真实 HIA 状态路径的独立候选回归已完成 832 项；第九项完整回归按 841 项、后续时钟状态组合按 425 项单独执行并记录。完整旧日志源码由严格逆向投影恢复，纯判定和时钟原生对象保持字节一致，源码绑定随当前源码重新生成。此前四次正式失败及其产物完整保留，服务预算仍为 OPEN。
+
+## 2026-12-22：Worker V14、Release V8 显式来源域与 V50 独立路由
+
+本轮以已发布 `f4a7f19c0fe3eab148d354886053b6a859b33e2b` 为联合源码基线。原 `b47baee` 与 `87707f0` 的成功和失败保持各自来源；f4a7 只修正 PN3 checkpoint 文档，未执行新的模型迭代。877 的 193 项源码控制、两次真实 checkout、完整 Markdown 阶段与 96 项测试/16 条实际 metadata 命令的通过，不能转记为后续候选的原生资格。
+
+877 上真实 inputs.v9 与指定 compiler 固定点已通过，但原 Worker V13 完整门禁失败：参考阶段 `407+5+5=417` 项全部通过，候选构建在 `composed_native_v9_build.rs` 的来源身份校验退出 101，`475+5+5=485` 项未开始。实际总耗时 406.281783 秒，原 9000 秒期限不变。当前候选列表绑定了真正当前 producer，旧 guard 却仍要求历史七项 ORIGINALS 的 tuple。四份合法变化与这条隐式角色假设矛盾。完整失败归档为 3446 成员、163198143 B，SHA256 `c1816b6077333e566e3c64c11104fdb6c645150baf132f817562fbe71cc8ca70`，两端原件和 main 独立读回已保存。
+
+原 Release V7 同样实际失败：来源准入在 1.943142 秒拒绝，零阶段执行。23 个 legacy helper 中恰有两份 current 与 donor 不同；历史 reference 又要求其中一份与真正原始提交相同。新 V8 将23份历史 helper 与两份 current helper 分别绑定，旧 generator/builder/observer 从真实 donor 路径执行，reference readback 使用独立的历史 Python 进程；current crate 的测试与新增 package fmt/strict no-default-features Clippy 另行执行。原 V7 文件、pins、失败与各原始期限保留。
+
+新 Worker V14 明确区分 frozen donor 的七项原件与 current inverse 的七项原件。旧 renderer 的 current SOURCES 仍只容纳一个当前身份，新增独立 frozen 表并要求其与原 ORIGINALS 完全相等；后续 overwritten overlap 使用 current 七项。精确可逆迁移、原 payload、原完整测试名单与历史文件保持独立。
+
+集成前的真实只读控制另发现 V14 两处把已带末尾斜杠的 artifact 前缀再次拼接 `/`，原 canonical reader 正确拒绝双斜杠路径。初版 16 项 Python/6 项 Rust 来源控制未覆盖这两处实际参数表达式；初版提案和拒绝原件保留，修订只纠正拼接并新增实际表达式回归，不放宽 reader。
+
+V50 是新增的三 profile、五 native job 路由。原 V49 catalog/adapters/loader、V42 workflow/generator 及旧 controls 不改，避免旧 V13 controls 被错误地改成检查新入口。新路由先后完整绑定其新源码，再参数化调用原 V49 inputs/graph 子检查；不改旧模块 globals、不将旧来源检查说成旧 native 已执行。五个 native jobs 保留各自原准备、原入口义务、deadline、after 和归档，单次本地执行不能替代全部五项。其专属来源 gate 的范围也不等于旧整份 source-and-archive 或研究 workflow。
+
+上述新增入口须在真实已提交候选上重新准备 inputs、核验完整来源/图/锁、执行原名单、严格 Clippy/格式与前后区间。来源控制或合成负例通过不能提前写成 Worker/Release 完整通过，整链九项 OPEN、PN3 连续三轮、PN5 独立管理域/72小时、默认启用与旧栈退役仍按原合同验收。
+
+具体已观察结果、来源域说明与最新正式研究见 [现有系统工程审计的晚间增量](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md#evening-execution-and-explicit-source-domains)。
