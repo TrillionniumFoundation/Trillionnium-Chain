@@ -21390,3 +21390,59 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 ## 2026-12-19：第九项接入的任务编号日志前置修复
 
 任务编号快照在持锁期间完成写入、文件同步、重命名和父目录句柄获取，随后释放锁并同步父目录；仅在本次目录同步成功后返回编号。新增三个回归覆盖并发目录同步、同步错误传播与重命名失败。原有八线程并发测试和 500 毫秒锁期限保持原文，所有旧辅助函数的 9343 字节前缀不变。默认与真实 HIA 状态路径的独立候选回归已完成 832 项；第九项完整回归按 841 项、后续时钟状态组合按 425 项单独执行并记录。完整旧日志源码由严格逆向投影恢复，纯判定和时钟原生对象保持字节一致，源码绑定随当前源码重新生成。此前四次正式失败及其产物完整保留，服务预算仍为 OPEN。
+
+## 2026-12-23: complete Node initialization build inputs and current qualification
+
+The additive entry at `hia/platform/node_init_build_inputs_v1/controller.py`
+binds the reviewed SQLite boundary build owner and its package-root
+`unix_layout_witness.c` input before publication, preparation and execution.
+The former source census did not capture this unconditional C input. An
+independent complete-input rerun reached 20 original commands successfully,
+then the retained resolver rejected the repeated native search path emitted
+by the HIA and C portions of the same boundary build. That failed run remains
+an unchanged observation; its partial results do not qualify this entry.
+
+The new checked-in qualifier has a distinct result schema and records its own
+source identity alongside the retained qualifier identity. Each candidate
+archive still passes the original canonical-path, target containment,
+regular-file and complete-byte checks. Repeated references to the same
+canonical archive are one candidate; two different archive paths remain
+ambiguous, even when their bytes match. Original Cargo events are retained.
+
+The existing Node14/15 publisher, source helpers, test fixtures and original
+qualification entry retain their bytes. The original publisher receives the
+C input and every new policy source through its existing additional-caller
+interface. Both the current and embedded predecessor manifest must bind these
+inputs. The original five-member machine archive and its canonical hex retain
+their existing identity requirements. Installation requires the complete
+accepted prior publisher receipt and the exact existing three-file group.
+
+Preparation retains the original command plan and separately binds the current
+entry, its source contract and the accepted terminal preparation result. A
+prepared plan whose final source check failed cannot authorize execution.
+The current entry retains all 43 original command obligations and deadlines,
+including both profiles, their original initialization/cold-recovery tests,
+eight CLI invocations, strict Clippy and scoped formatting. No historical
+qualification result is transferred to this entry.
+
+The outer reader additionally requires all eight original C-producing build
+stages to contain their actual qualified build markers, Cargo linkage and
+regular C archive. It captures the original metadata/command streams,
+build-script output and archive bytes and checks their final readback.
+A successful Cargo exit alone is insufficient. Missing stages retain
+`NOT_REACHED`, failed stages remain failures, and a failed inner qualification
+cannot become accepted through a successful outer source check.
+
+The implementation and its finite source/reader tests are separate from an
+accepted native execution. Qualification requires fresh generation and
+installation, a full preparation on the final committed sources, all original
+43 commands, all eight C build observations and complete final source/tool
+intervals. The exact execution result belongs in its external immutable
+evidence directory. This entry grants no whole-Node, general SQLite bounded
+API, model-product-loop, release or production-activation acceptance.
+
+Operational commands and finite test scope are documented in
+`hia/platform/node_init_build_inputs_v1/README.md`. The original sole-plan,
+source ownership, Cargo graph, lockfile and project preflight obligations
+remain in force. Historical failed observations and existing open gates
+remain visible.
