@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.ndu.cloud-parent-reconciliation.v1",
+  "recorded_at_utc": "2026-12-23 11:22:31 UTC",
+  "scientific_job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+  "original_platform_receipt_preserved": true,
+  "science_result_origin": "local_cpu_full_fallback",
+  "parent_observation": {
+    "controller_job_id": "1a2a29533ac-d253-12723",
+    "receipt": {
+      "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+      "state": "unknown",
+      "cloud_execution_stopped": false,
+      "cancel_requested_at": null,
+      "cloud_observation": "unavailable",
+      "error_code": "FileNotFoundError",
+      "refresh_error": "FileNotFoundError",
+      "local_only_cancel": false,
+      "submit_attempts": 1,
+      "created_at": 1798022898.4488628,
+      "dispatched_at": 1798022953.2083893,
+      "updated_at": 1798024021.2009642
+    }
+  },
+  "cancel_request": {
+    "controller_job_id": "1a2a297e4ab-d253-12767",
+    "receipt": {
+      "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+      "state": "unknown",
+      "cloud_execution_stopped": false,
+      "cancel_requested_at": 1798024194.540098,
+      "cloud_observation": "unavailable",
+      "error_code": "FileNotFoundError",
+      "refresh_error": "FileNotFoundError",
+      "local_only_cancel": false,
+      "submit_attempts": 1,
+      "created_at": 1798022898.4488628,
+      "dispatched_at": 1798022953.2083893,
+      "updated_at": 1798024201.9378774
+    }
+  },
+  "release_attempts": [
+    {
+      "controller_job_id": "1a2a2985729-d253-12771",
+      "error_code": "ACCOUNT_IDENTITY_OVERRIDE_DENIED",
+      "cause": "Explicit protected jobs-state-dir argument rejected; no identity override performed."
+    },
+    {
+      "controller_job_id": "1a2a298fc42-d253-12788",
+      "receipt": {
+        "error_code": "RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB",
+        "status": "blocked"
+      },
+      "invocation": "canonical account manage release --key; protected state path supplied by launcher"
+    }
+  ],
+  "original_iopub_diagnosis": {
+    "controller_job_id": "1a2a29cdb5b-d253-127e8",
+    "errors": [
+      {
+        "ename": "ValueError",
+        "evalue": "public_resource_contract_mismatch"
+      }
+    ],
+    "iopub_bytes": 4825,
+    "iopub_sha256": "034b6747a43ef39469dc0ae0c989815edd561218c081622db39353e189d8dfe9",
+    "known_error_occurrences": {
+      "FileNotFoundError": 0,
+      "private600_resource_protocol_pair_mismatch": 0,
+      "private600_resource_wall_limit": 0,
+      "public_resource_contract_mismatch": 3
+    },
+    "record_count": 1,
+    "record_field_names": [
+      [
+        "ename",
+        "evalue",
+        "output_type",
+        "traceback"
+      ]
+    ]
+  },
+  "root_cause": {
+    "observed_exception": "ValueError: public_resource_contract_mismatch",
+    "submitted_profile": "private-ml-cpu600-as16g-art96m-v1",
+    "private_inputs": null,
+    "retained_release": "private-owned-encoder-v1",
+    "validated_code_order": "remote_runner validates a public contract when private_inputs is null, before scientific subprocess launch and before creating the status receipt.",
+    "scientific_subprocess_started": false,
+    "kernel_invocation_observed": true,
+    "missing_status_explanation": "No status.json was created before the validation exception.",
+    "http_404": "Inference from the observed missing-file error and inspected Contents API mapping; HTTP status was not preserved in the original receipt."
+  },
+  "inspected_source_identity": {
+    "remote_runner.py": {
+      "release": "private-owned-encoder-v1",
+      "sha256": "80b94654b31fb659a1468f4ffa634ce31f99f13308275684da6c0ed74fa37171",
+      "relevant_lines": [99, 118, 166, 186]
+    },
+    "hepta_colab.py": {
+      "release": "private-owned-encoder-v1",
+      "sha256": "88cd82b7cf72fe78644b87246a14e0b123224358f9d6f53a560eb3fef0d9a00c",
+      "relevant_lines": [1104, 1114]
+    },
+    "manage_colab.py": {
+      "release": "private-owned-encoder-control-v1",
+      "sha256": "1d7154e7efc6c751945e911ec458d2b972b4291be9280e489b278fe9696a3ae1",
+      "relevant_lines": [1035, 1062]
+    },
+    "identity_scope": "Retained implementation bytes checked against release manifests; not evidence of runtime release."
+  },
+  "resource_disposition": {
+    "cancel_requested": true,
+    "scientific_terminal_in_runtime_ledger_confirmed": false,
+    "remote_stop_confirmed": false,
+    "runtime_release_confirmed": false,
+    "canonical_release_blocked": true,
+    "error_code": "RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB",
+    "active_unknown_guard_bypassed": false,
+    "original_job_resubmitted": false,
+    "new_scientific_job_created": false,
+    "ledger_or_allowlist_or_release_map_modified": false,
+    "required_recovery": "A maintainer-approved canonical recovery covering dispatched prelaunch validation errors; no such current route was identified."
+  },
+  "sanitization": {
+    "account_identity_removed": true,
+    "endpoints_removed": true,
+    "private_host_paths_removed": true,
+    "sessions_and_kernel_ids_removed": true,
+    "credential_contents_not_read_or_published": true
+  }
+}

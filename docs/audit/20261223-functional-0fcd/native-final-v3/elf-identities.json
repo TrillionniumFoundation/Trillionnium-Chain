@@ -1,0 +1,93 @@
+{
+  "schema": "native-v3-six-elf-identity-pairs-v1",
+  "original_record": "raw/qualification/node-initialization/result.json within archive",
+  "verification_record": "verification/observed-outcome.json within archive",
+  "scope": "Original Cargo output and copied qualifier ELF were both read and hashed on desktop after terminal success",
+  "six_original_and_copied_elf_identities": {
+    "default/integration": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/integration.elf",
+        "bytes": 14426496,
+        "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+        "bytes": 14426496,
+        "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992",
+        "mode": 448
+      }
+    },
+    "default/ordinary": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/ordinary.elf",
+        "bytes": 43180280,
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node",
+        "bytes": 43180280,
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+        "mode": 448
+      }
+    },
+    "default/unit": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/unit.elf",
+        "bytes": 160170552,
+        "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+        "bytes": 160170552,
+        "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee",
+        "mode": 448
+      }
+    },
+    "selected/integration": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/integration.elf",
+        "bytes": 14564880,
+        "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+        "bytes": 14564880,
+        "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96",
+        "mode": 448
+      }
+    },
+    "selected/ordinary": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/ordinary.elf",
+        "bytes": 43318312,
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node",
+        "bytes": 43318312,
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+        "mode": 448
+      }
+    },
+    "selected/unit": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/unit.elf",
+        "bytes": 160307968,
+        "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+        "bytes": 160307968,
+        "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3",
+        "mode": 448
+      }
+    }
+  },
+  "large_binaries_not_in_archive": true
+}

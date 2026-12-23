@@ -1,0 +1,75 @@
+{
+  "after": {
+    "external_inputs_unchanged": true,
+    "git_unchanged": true,
+    "source_unchanged": true,
+    "unchanged_elf_count": 6
+  },
+  "before": {
+    "external_inputs_unchanged": true,
+    "git_unchanged": true,
+    "source_unchanged": true,
+    "unchanged_elf_count": 6
+  },
+  "command": {
+    "argv": [
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/unit.elf",
+      "--exact",
+      "store::native_authenticated::post_write_readback::tests::fences::four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt",
+      "--nocapture",
+      "--test-threads=1"
+    ],
+    "cleanup": [],
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "env": {
+      "CARGO_BUILD_JOBS": "2",
+      "CARGO_HOME": "/home/qian-qi/.cargo",
+      "CARGO_INCREMENTAL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "CARGO_PROFILE_DEV_DEBUG": "0",
+      "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/targets/default",
+      "CARGO_TERM_COLOR": "never",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "HOME": "/home/qian-qi",
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+      "TMPDIR": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/tmp/default",
+      "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+    },
+    "label": "default-readback-roles",
+    "launch_error": null,
+    "returncode": 0,
+    "seconds": 2.621860809158534,
+    "stderr": {
+      "bytes": 0,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/commands/008-default-readback-roles/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 265,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/commands/008-default-readback-roles/stdout.raw",
+      "sha256": "90b0f9261029a2603cabf4e08985b2fad88f142d688bfdd64cca22f4848a57b6"
+    },
+    "timed_out": false
+  },
+  "errors": [],
+  "passed": true,
+  "seconds": 10.616529173217714,
+  "stage": "default-readback-roles",
+  "validation": {
+    "failed": 0,
+    "ignored": 0,
+    "methods": [
+      "store::native_authenticated::post_write_readback::tests::fences::four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt"
+    ],
+    "tests_passed": 1
+  }
+}

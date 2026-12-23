@@ -1,0 +1,261 @@
+{
+  "current_source_controls": {
+    "native_executed": false,
+    "tests_passed": 14
+  },
+  "direct_pure_calls": 8949,
+  "historical_source_tests": {
+    "files": {
+      "hia/platform/node_directory_sync_v1/store_inverse.json": {
+        "bytes": 863,
+        "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85"
+      },
+      "hia/platform/node_directory_sync_v1/store_original.py": {
+        "bytes": 1490,
+        "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+      },
+      "hia/platform/node_init_cleanup_v1/install_publication.py": {
+        "bytes": 28225,
+        "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+      },
+      "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+        "bytes": 18950,
+        "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+      },
+      "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+        "bytes": 39024,
+        "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+      },
+      "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+        "bytes": 3708,
+        "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+      },
+      "hia/platform/node_init_cleanup_v1/store_original.py": {
+        "bytes": 3154,
+        "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+      },
+      "hia/platform/node_init_io_v1/store_inverse.json": {
+        "bytes": 12442,
+        "sha256": "a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f"
+      },
+      "hia/tests/test_node_directory_sync_original.py": {
+        "bytes": 1605,
+        "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+      },
+      "hia/tests/test_node_init_cleanup_original.py": {
+        "bytes": 4231,
+        "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+      },
+      "trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "bytes": 397031,
+        "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073"
+      }
+    },
+    "native_executed": false,
+    "reference_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+    "root": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root",
+    "scope": "exact historical 808 source tests only",
+    "source_recovery_only": true,
+    "tests_passed": 2
+  },
+  "native_elf_readback": {
+    "elf": {
+      "bytes": 7383008,
+      "sha256": "45df27d7b4e340e4e19aeaccf4d350568e6d9e26b376070638e4183d621eba68"
+    },
+    "members": {
+      "node_directory_sync_step.o": {
+        "address": 299168,
+        "file_offset": 295072,
+        "linked_text": {
+          "bytes": 25724,
+          "sha256": "27e9b6ffaecd086701e5f2079f33d6bdb15d42e06915a6a2f73ca8bba45e23f5"
+        },
+        "object_text": {
+          "bytes": 25724,
+          "sha256": "27e9b6ffaecd086701e5f2079f33d6bdb15d42e06915a6a2f73ca8bba45e23f5"
+        },
+        "rx_without_write": true
+      },
+      "node_directory_sync_transport.o": {
+        "address": 298929,
+        "file_offset": 294833,
+        "linked_text": {
+          "bytes": 237,
+          "sha256": "d0ed7a1758e80529ce6bbf5b960471420dc400998a44577c3a4966e773c8b913"
+        },
+        "object_text": {
+          "bytes": 237,
+          "sha256": "2b96cf892f112013726150d68492cf9596b9679c6aad18ec151dac57cad8f3b5"
+        },
+        "rx_without_write": true
+      }
+    },
+    "transport_target": 299168
+  },
+  "ordinary_node_executed": false,
+  "production_activation": false,
+  "rust_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": 0,
+    "overflow_checks": true,
+    "release": "1.95.0"
+  },
+  "rust_tests_passed": 8,
+  "schema": "trnm.node-directory-sync.qualification.v1",
+  "selfhost_pure_calls": 8951,
+  "source_interval_unchanged": true,
+  "sources": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 200821,
+      "sha256": "83e612559cd6b2013afa4bcc03349d01a0b1c99082f5fd1bfc805b9aff34feb3"
+    },
+    "hia/components.json": {
+      "bytes": 1100394,
+      "sha256": "8827dcf63d8d2874093a067065c86d87f28db0714dfcd55e983b8d7d04e2035b"
+    },
+    "hia/platform/node_directory_sync_v1/CONTRACT.md": {
+      "bytes": 6481,
+      "sha256": "8bce58e97f59eeda9648905a9603137568e64dbfce7d4275221203464e9c8293"
+    },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
+    "hia/platform/node_directory_sync_v1/install_publication.py": {
+      "bytes": 4375,
+      "sha256": "ee5f8f74909d7dd64afa652b116567cadb5a750aea072c10728f5c7aba5a06c9"
+    },
+    "hia/platform/node_directory_sync_v1/linux_x64.S": {
+      "bytes": 2183,
+      "sha256": "c56debcb0b52bad9b8bced2cd8f45f0e161782561b24c6cda95e3fea2ec692f8"
+    },
+    "hia/platform/node_directory_sync_v1/node_directory_sync.h": {
+      "bytes": 347,
+      "sha256": "0c2e744d06abbbc6944bfa5d49d39ce9abf4076c53d93a701b3f469e0f4b2a17"
+    },
+    "hia/platform/node_directory_sync_v1/qualify.py": {
+      "bytes": 9870,
+      "sha256": "a955171f1d14932a2d62b76df8f6fc631713767db86082cc01f6d3099edc37ad"
+    },
+    "hia/platform/node_directory_sync_v1/qualify_node.py": {
+      "bytes": 20425,
+      "sha256": "93557b9bf217792268ecc04a6ebe341228c4ca53e05a65ad81998f34608f3e4b"
+    },
+    "hia/platform/node_directory_sync_v1/refresh_predecessor.py": {
+      "bytes": 12226,
+      "sha256": "2a441a206d824c3d9a221a84e5ec443f6eb09e71586c55d00aa6eea77522a944"
+    },
+    "hia/platform/node_directory_sync_v1/static_build.py": {
+      "bytes": 8998,
+      "sha256": "041f20cecd629b8d9825a31f6ea27b668b876f006e82e6c0d7832dff54be8269"
+    },
+    "hia/platform/node_directory_sync_v1/step.hepta": {
+      "bytes": 5177,
+      "sha256": "ebe18e37e12aa396cb22ec0a437adab9b6dd0791991c9cb0b6dd921b2969b518"
+    },
+    "hia/platform/node_directory_sync_v1/store_inverse.json": {
+      "bytes": 863,
+      "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85"
+    },
+    "hia/platform/node_directory_sync_v1/store_original.py": {
+      "bytes": 1490,
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "bytes": 28225,
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "bytes": 18950,
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "bytes": 39024,
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "hia/platform/node_init_cleanup_v1/step.hepta": {
+      "bytes": 29273,
+      "sha256": "7e175c2b0aac449fe7a7ddd83f97bf60c4639b3be96ca2ac04e5757c1538990b"
+    },
+    "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "bytes": 3708,
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "hia/platform/node_init_cleanup_v1/store_original.py": {
+      "bytes": 3154,
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "hia/platform/node_init_io_v1/static_build.py": {
+      "bytes": 12457,
+      "sha256": "aa20692246eb5b688b1b0edfd81cfd4759c23b4548a36d5f0dfe2497991554d7"
+    },
+    "hia/platform/node_init_io_v1/store_inverse.json": {
+      "bytes": 12442,
+      "sha256": "a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f"
+    },
+    "hia/tests/node_directory_sync_vectors.py": {
+      "bytes": 4443,
+      "sha256": "cf3e7f37ab0b2385b9cb18e7d0cce27e1a0eaf8d4abe8460c98e41668e1dd133"
+    },
+    "hia/tests/rust_node_directory_sync_boundary.rs": {
+      "bytes": 4532,
+      "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
+    },
+    "hia/tests/test_active_read_epoch_original.py": {
+      "bytes": 4557,
+      "sha256": "ac9c539df3ddc7b1eb2b410ce54627f3b57f0490168a0d822bc49a02cfc99e1f"
+    },
+    "hia/tests/test_node_directory_sync_original.py": {
+      "bytes": 1605,
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    },
+    "hia/tests/test_node_directory_sync_qualification.py": {
+      "bytes": 6897,
+      "sha256": "da67ee74012188f79576543252e7a68ae02e63669171da7439ad92aefdea607c"
+    },
+    "hia/tests/test_node_directory_sync_step.py": {
+      "bytes": 1685,
+      "sha256": "29e3b57929b662e5f8cf0b46e16d663a8accc9cc65792f8cbf41a190dba4be87"
+    },
+    "hia/tests/test_node_init_cleanup_original.py": {
+      "bytes": 4231,
+      "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs": {
+      "bytes": 28237,
+      "sha256": "aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs": {
+      "bytes": 3450,
+      "sha256": "9d5aedd0dca7c97340f547ae85a7cb78e1a36bcafaf08a70924456bb5c415473"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs": {
+      "bytes": 9195,
+      "sha256": "0d7f8f238cbbb6a42bfc533855b064cab75fe01558a1a82693bf3be6a1dd907c"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 3035,
+      "sha256": "dc8673db69b984fbbb4879627daa537d87dcc6a4d982edcb7a4027c573fc04c5"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs": {
+      "bytes": 6758,
+      "sha256": "c70cfdb520b4dd79b5251fbc54d5f97fe6868d7e290c2feabd80052b268cd3f1"
+    }
+  },
+  "status": "PASS",
+  "whole_chain_native": false
+}

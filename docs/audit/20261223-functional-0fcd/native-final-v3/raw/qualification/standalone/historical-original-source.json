@@ -1,0 +1,53 @@
+{
+  "files": {
+    "hia/platform/node_directory_sync_v1/store_inverse.json": {
+      "bytes": 863,
+      "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85"
+    },
+    "hia/platform/node_directory_sync_v1/store_original.py": {
+      "bytes": 1490,
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "bytes": 28225,
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "bytes": 18950,
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "bytes": 39024,
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "bytes": 3708,
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "hia/platform/node_init_cleanup_v1/store_original.py": {
+      "bytes": 3154,
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "hia/platform/node_init_io_v1/store_inverse.json": {
+      "bytes": 12442,
+      "sha256": "a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f"
+    },
+    "hia/tests/test_node_directory_sync_original.py": {
+      "bytes": 1605,
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    },
+    "hia/tests/test_node_init_cleanup_original.py": {
+      "bytes": 4231,
+      "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397031,
+      "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073"
+    }
+  },
+  "native_executed": false,
+  "reference_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "root": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/standalone/historical-original-source-root",
+  "scope": "exact historical 808 source tests only",
+  "source_recovery_only": true
+}

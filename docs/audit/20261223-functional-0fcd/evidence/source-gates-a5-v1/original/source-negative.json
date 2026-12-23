@@ -1,0 +1,147 @@
+{
+  "actual_tests": {
+    "entries": [
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+        "id": "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+        "short_name": "test_valid_offline_fixture_is_still_hold",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+        "short_name": "test_changed_signature_or_source_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+        "short_name": "test_default_chain_activation_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+        "short_name": "test_malformed_pq_gate_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+        "short_name": "test_missing_source_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+        "short_name": "test_source_symlink_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+        "short_name": "test_traversal_pin_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+        "short_name": "test_missing_source_pin_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+        "id": "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+        "short_name": "test_duplicate_json_field_refuses",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed",
+        "id": "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed",
+        "short_name": "test_new_unpinned_pq_implementations_fail_closed",
+        "status": "ok"
+      }
+    ],
+    "failure_headers": [],
+    "reported_counts": [
+      10
+    ],
+    "terminal_ok": true
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {
+    "PYTHONPATH": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/scripts/ci"
+  },
+  "exit_code": 0,
+  "expected_count": 10,
+  "expected_test_ids": [
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed"
+  ],
+  "finished_utc": "2026-12-23T12:26:46.267349+00:00",
+  "historical_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed"
+  ],
+  "historical_environment": {},
+  "historical_log": "docs/audit/20261223-functional-0fcd/evidence/source-negative.stderr",
+  "launch_error": null,
+  "name": "source-negative",
+  "receipt_path": "docs/audit/20261223-functional-0fcd/evidence/source-negative.json",
+  "result": "PASS",
+  "source_manifest_sha256_after": "d805193f219548099c3cbaf15e9c886b2f936f047d170e4fa7633d8e79ebe679",
+  "started_utc": "2026-12-23T12:26:36.278366+00:00",
+  "stderr": "source-negative.stderr",
+  "stderr_identity": {
+    "bytes": 1337,
+    "git_blob": "3d5f073e8c5b38b8a38ebfc4e22399a8c303ace3",
+    "sha256": "3e1cfa954e67816d3a5506c396bb68bcd0669783c0e93b58c0f126fb7b9691e9"
+  },
+  "stdout": "source-negative.stdout",
+  "stdout_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 9.989007050171494
+}

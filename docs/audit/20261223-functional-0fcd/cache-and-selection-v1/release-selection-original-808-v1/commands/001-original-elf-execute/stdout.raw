@@ -1,0 +1,13 @@
+
+running 8 tests
+test cell::residency::release_selection::tests::cancelled_expired_and_underbudget_switches_preserve_selected_release ... ok
+test cell::residency::release_selection::tests::complete_release_switch_pins_both_closures_and_reuses_shared_chunks ... ok
+test cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets ... ok
+test cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse ... ok
+test cell::residency::release_selection::tests::incomplete_successor_and_actual_tensor_mismatch_preserve_complete_selection ... ok
+test cell::residency::release_selection::tests::restart_rehydrates_bytes_without_restoring_selection_or_old_ticket ... ok
+test cell::residency::release_selection::tests::selected_release_admission_rejects_wrong_complete_pins_and_current_contexts ... ok
+test cell::residency::release_selection::tests::selected_release_task_cancellation_is_latched_and_old_task_id_refuses ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 995 filtered out; finished in 4.48s
+

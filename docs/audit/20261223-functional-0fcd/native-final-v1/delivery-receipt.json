@@ -1,0 +1,157 @@
+{
+  "schema": "chain-native-final-v1-compact-docs-delivery-v1",
+  "source_archive_original_status": "FAIL",
+  "preflight": {
+    "command": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "cwd": "/workspace/scratch/0fcd639f67e3/chain",
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 29, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n"
+  },
+  "copied_files": {
+    "final-native-v1.tar.gz": {
+      "bytes": 2310024,
+      "sha256": "2b8314902e1dc65e5e4509678144e95e968f500809e2b7cc4bcdb0a13d16ba11",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/final-native-v1.tar.gz"
+    },
+    "transport-receipt.json": {
+      "bytes": 55883,
+      "sha256": "1df8a23101b0e073adf67824e1eeae943b2a7740e3dfc34a0e868cfa6963a299",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/transport-receipt.json"
+    },
+    "extraction-verification.json": {
+      "bytes": 28943,
+      "sha256": "3b64b007f92abe65a50ac278b308467d01d36f71286cd335630a89a7b5360df9",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/extraction-verification.json"
+    },
+    "observed-outcome.json": {
+      "bytes": 1581,
+      "sha256": "30951e2a1f81abb7a229ff20b2cae4b60eb4fb48a940d9f494213443a3a27a9e",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/observed-outcome.json"
+    },
+    "original-job.status.json": {
+      "bytes": 728,
+      "sha256": "52e9e2ce35f33a2e4988017054f198e5d9de34e8824111acb36bb48d8175cdb3",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/original-job.status.json"
+    },
+    "original-job.stdout.log": {
+      "bytes": 838,
+      "sha256": "c07978da9a661fad34b376f226c97b1286aaaeb1274f8cba53bd03c7bb8257c2",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/original-job.stdout.log"
+    },
+    "original-job.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/original-job.stderr.log"
+    },
+    "pack-job.status.json": {
+      "bytes": 733,
+      "sha256": "36a040eec70ccd3050dd038014afdb7fc8e71ec1b5ecfdd8114627d4ceac6160",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/pack-job.status.json"
+    },
+    "pack-job.stdout.log": {
+      "bytes": 8453,
+      "sha256": "f98322d1761c2be8d2005b3783ae8aaa2a947f2660b38f021ead42a456394d2d",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/pack-job.stdout.log"
+    },
+    "pack-job.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/pack-job.stderr.log"
+    },
+    "raw/transfer-manifest.json": {
+      "bytes": 55004,
+      "sha256": "1c44084f34cdf31b3446931c09f0975177a8691c1b0eb1dc9cf8fa94a9f71608",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/transfer-manifest.json"
+    },
+    "raw/code-commit-v1/summary.json": {
+      "bytes": 436,
+      "sha256": "665a207b31fa3425f5f5b0ff3011ad5fecaf3e4158ac12c603093c8af48057c7",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/code-commit-v1/summary.json"
+    },
+    "raw/final-native-qualification-v1/summary.json": {
+      "bytes": 19374,
+      "sha256": "7b8d7315604d18809d09144de79b5dd1c92fffe826ff0a7946001d71e19eff54",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/summary.json"
+    },
+    "raw/final-native-qualification-v1/input-source-manifest.json": {
+      "bytes": 6129,
+      "sha256": "32adced9397fd77211f53549c48be0d441fe2966698f5ba0ae96999e5c7299ad",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/input-source-manifest.json"
+    },
+    "raw/final-native-qualification-v1/standalone/report.json": {
+      "bytes": 10393,
+      "sha256": "e1c172a7149247d17ab58d48fe76eae479cc2e2e3332534b61f5027ac13558b8",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/standalone/report.json"
+    },
+    "raw/final-native-qualification-v1/standalone/rust-execute.stdout": {
+      "bytes": 786,
+      "sha256": "607c7565ed3bf2518572e37756394fbb1a6e8b29315a3e3bfa88b39d692f9075",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/standalone/rust-execute.stdout"
+    },
+    "raw/final-native-qualification-v1/standalone/current-source-controls.stderr": {
+      "bytes": 2809,
+      "sha256": "00fc50b40001156972acc3ef900513dd990b7a849ce41c104dd1b447128b680a",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/standalone/current-source-controls.stderr"
+    },
+    "raw/final-native-qualification-v1/standalone/historical-original-tests.stderr": {
+      "bytes": 412,
+      "sha256": "a503e04da939575a47e1e645b8c5ed138e6d46d3757a50ba36167d0ee8945af0",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/standalone/historical-original-tests.stderr"
+    },
+    "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/command.json": {
+      "bytes": 2569,
+      "sha256": "f5449dbc75a4612c4d8e810a1fa598315e8fea8058a68f7c1fa12c578d3661df",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/command.json"
+    },
+    "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stdout.raw"
+    },
+    "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw": {
+      "bytes": 278,
+      "sha256": "b3361be436def0a66cd6842638e6555db8c7f987be422ceef520d53342271a99",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw"
+    },
+    "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/command.json": {
+      "bytes": 2686,
+      "sha256": "462bb63ef7b9a0257a808128c1a7a543cd0531749365f61ba6cc513fe62c2ce6",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/command.json"
+    },
+    "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stdout.raw"
+    },
+    "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw": {
+      "bytes": 226,
+      "sha256": "5f813418ccf400abd715c12842eab3ea9716c7b938ce0d89d38afe02e49d76df",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw"
+    },
+    "raw/final-native-qualification-v1/commands/004-node-initialization-qualification/command.json": {
+      "bytes": 3120,
+      "sha256": "77e60cd1544b9bd4fe067d2233caa714e8ce9909779c754d0c72e64cbb05564b",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/commands/004-node-initialization-qualification/command.json"
+    },
+    "raw/final-native-qualification-v1/commands/004-node-initialization-qualification/stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/commands/004-node-initialization-qualification/stdout.raw"
+    },
+    "raw/final-native-qualification-v1/commands/004-node-initialization-qualification/stderr.raw": {
+      "bytes": 1608,
+      "sha256": "ad76f9f0aa9eb2b04cb589b213dffafc02c02525b11e8f38bfa8b0452b21b8c1",
+      "copied_exactly_from": "/tmp/chain-audit-0fcd639f67e3/final-native-v1/raw/final-native-qualification-v1/commands/004-node-initialization-qualification/stderr.raw"
+    }
+  },
+  "copied_count": 27,
+  "copied_bytes": 2513013,
+  "full_raw_tree_repeated": false,
+  "archive_contains_all_138_included_original_files": true,
+  "all_14_original_exclusions_retained_in_manifest": true,
+  "candidate_source_files_verified_before_copy": 23,
+  "index_or_head_changed": false
+}

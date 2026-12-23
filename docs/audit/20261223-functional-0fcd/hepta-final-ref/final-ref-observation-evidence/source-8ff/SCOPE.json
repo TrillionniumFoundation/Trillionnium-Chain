@@ -1,0 +1,154 @@
+{
+  "schema": "hepta.ndu.native-joint.audit-scope.v1",
+  "date": "2026-12-23",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "audited_main": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "inventory": {
+    "git_leaf_paths": 18322,
+    "cargo_manifests": 239,
+    "rust_source_paths": 6964,
+    "hepta_prefixed_crate_manifests": 49,
+    "remote_head_names_observed": 5882,
+    "all_paths_inventoried": true,
+    "every_file_semantically_audited": false,
+    "every_remote_branch_semantically_audited": false
+  },
+  "semantic_review": [
+    "readiness status and source bindings",
+    "NDU forward preference and recursive utility specification",
+    "multimodal stem and shared encoder owner",
+    "Hepta neuron and frozen task-head boundaries",
+    "Bellman empirical transition model and frozen dataset admission",
+    "feedback generation and modality portfolio owners",
+    "Agentd composition, invocation provider, neural state and evaluation seams",
+    "selected prior control, continuation, actual training, HIA and E64 evidence"
+  ],
+  "research_snapshots": [
+    {
+      "ref": "research/ndu-portfolio-native-20261219-1786",
+      "commit": "0da0c244afc878464e9e68d2667eeb763213cf32",
+      "role": "prior finite-control theory and source for the narrow joint-model/entropic port"
+    },
+    {
+      "ref": "research/ndu-continuation-value-20261223-54bd",
+      "commit": "7d005e3801343c6b154477c6ffb9909d0a495109",
+      "role": "actual continuation, initial-state/phase training, inference timing, vectorization and natural E64 progress"
+    }
+  ],
+  "published_code": [
+    {
+      "commit": "5b8a332fd508204fccb837e7bda1567e57e135d2",
+      "tree": "7420e83e705158bf1f0629f864f784558ef480df",
+      "scope": "immutable paired empirical law with exact counts and detached inspection",
+      "crate_tests_passed": 49
+    },
+    {
+      "commit": "fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+      "tree": "60343d6fbac3a6f7c2b841634506a98f0322783c",
+      "scope": "frozen fixed-eta entropic backup and existing frozen-evidence membership ingress",
+      "crate_tests_passed": 58
+    },
+    {
+      "commit": "868c650335f0adfbe83f6b260da9f18fc5ed4557",
+      "tree": "a8eda9103674d7f46af070cdc48bbbc4d9efa4c8",
+      "scope": "complete ordered joint candidate table and aggregate structural work preflight",
+      "crate_tests_passed": 65
+    }
+  ],
+  "verification": {
+    "rustc": "1.96.0",
+    "just": "1.59.0",
+    "cargo_nextest": "0.9.154",
+    "stage1_stage2_test_command": "just test --locked -p codex-hepta-bellman-operator",
+    "stage4_test_command": "just test -p codex-hepta-bellman-operator",
+    "fix_command": "just fix --locked -p codex-hepta-bellman-operator",
+    "format_command": "just fmt",
+    "execution_order": ["scoped tests", "clippy fix", "format", "diff checks"],
+    "tests_rerun_after_fix_and_format": false,
+    "full_workspace_suite_executed": false,
+    "github_actions_success_claimed": false,
+    "stage1_test_log_sha256": "ab23619100a0c35acf3cef3860157e3f430f47a881bb7ec9599538446973011f",
+    "stage1_clippy_log_sha256": "61a1b9ba7e329bd767574540c2df9801bc79f6ccaf7136a93a37d8fc06506e22",
+    "stage2_test_log_sha256": "ee016421c17e540f008fc25c38ed98f81cc96a4c602cba18a4f6b3a201ad9707",
+    "stage2_clippy_log_sha256": "f33a015f5bc03e1c7f7157cba89a8f74f2ed2f2938d42ee2d71fb339452f8afd",
+    "stage4_test_log_sha256": "703d9b0ddbf579e8e17ebbebcdf8dde6c09d4e83cbb444e8a44c3562196ef134",
+    "stage4_clippy_log_sha256": "91f5cb6c1b43ac55f9106b6f5c23c8cc3b2e46dce96283feb466a0f56c106f59",
+    "format_logs_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "prior_e64_progress": {
+    "evidence_path": "research/ndu_natural_p16_20261223/e64_verification/evidence/first_run/AUDIT_SUMMARY.json",
+    "contexts": 16,
+    "actual_encoder_forwards_reported": 64,
+    "modalities": ["text", "image", "audio", "video"],
+    "bank_shape": [16, 4, 768],
+    "training_reported": false,
+    "semantic_quality_or_ndu_gain_reported": false,
+    "read_during_this_audit": "public aggregate receipts and their documented checks",
+    "original_private_archive_reverified_during_this_audit": false,
+    "original_private_media_published_by_this_change": false
+  },
+  "new_mechanism_experiment": {
+    "profile": "synthetic one-stage four-atom control; eta=1; STOP=-0.2",
+    "origin": "local_cpu_full_fallback",
+    "contexts": 41,
+    "replications_per_sample_size": 2048,
+    "sample_sizes": [8, 32, 128, 512],
+    "training_count_rows": 335872,
+    "sampled_transitions": 57098240,
+    "final_wall_seconds": 21.982213139000123,
+    "archive_sha256": "31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3",
+    "source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+    "earlier_complete_engineering_prerun_disclosed": true,
+    "duplicate_seed_runs_counted_as_independent_evidence": false,
+    "real_multimodal_training": false
+  },
+  "independent_reconstruction": {
+    "status": "passed",
+    "checker_tests_passed": 10,
+    "producer_imported_or_executed": false,
+    "counts_rows_verified": 335872,
+    "policy_bits_verified": 1343488,
+    "numeric_comparisons": 171712,
+    "maximum_absolute_difference": 1.7763568394002505e-15,
+    "absolute_tolerance": 1e-11,
+    "blind_preregistration": false,
+    "random_draws_replayed": false,
+    "cloud_identity_validated": false,
+    "real_multimodal_quality_validated": false
+  },
+  "cloud_execution": {
+    "provider": "Google Colab",
+    "runtime_created_and_kernel_bound": true,
+    "scientific_submission_count": 1,
+    "scientific_subprocess_started": false,
+    "direct_iopub_error": "ValueError: public_resource_contract_mismatch",
+    "cause": "private CPU600 resource contract submitted with private_inputs=null",
+    "following_observation_error": "FileNotFoundError",
+    "canonical_cancel_requested": true,
+    "canonical_release_error": "RELEASE_BLOCKED_BY_ACTIVE_OR_UNKNOWN_JOB",
+    "runtime_stop_or_release_confirmed": false,
+    "guard_or_ledger_bypassed": false,
+    "detail": "cloud/parent_reconciliation.json"
+  },
+  "finite_horizon_extension": {
+    "document": "FINITE_HORIZON_SPLIT_ZH.md",
+    "profile": "finite state/action, finite horizon, fixed positive eta, exact backward table planning",
+    "sampling": "fixed per-cell iid joint samples; independent stage datasets; continuation uses future-stage data only",
+    "concentration_scope": "all finite action cells at the random independent continuation; no uniform all-continuation claim",
+    "value_error_bound": "terminal error plus sum of stage maximum residual bounds",
+    "learned_policy_loss_bound": "twice terminal error plus twice sum of stage maximum residual bounds",
+    "requires_known_population_payoff_ranges": true,
+    "requires_complete_state_action_coverage": true,
+    "general_ndu_or_continuous_state_result": false,
+    "production_population_or_numerical_bound_activated": false
+  },
+  "historical_diff_note": "engineering_to_frozen.diff is a retained unified-diff artifact. Blank context lines intentionally retain their leading diff-space; bytes and published receipt hash are preserved.",
+  "claim_limits": [
+    "Structural inventory is not a line-by-line proof of the entire repository or every branch.",
+    "Prior research measurements are retained observations, not experiments rerun by this port.",
+    "Verified dataset ingress binds evidence membership, not independently established outcome semantics.",
+    "The native backup is an empirical fixed-positive-eta point calculation, not a general NDU solver.",
+    "No production policy, model selection, caller authority or service configuration was activated.",
+    "All original research blockers and twenty hours of continuous active work are not claimed complete."
+  ]
+}

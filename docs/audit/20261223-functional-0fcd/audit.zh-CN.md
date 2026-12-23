@@ -1,12 +1,12 @@
 # Trillionnium-Chain 全系统功能与架构审计
 
-日期：2026-12-23（America/New_York）。主要基线 `8089632b9307882fdade69e20d951bcdcf6d3d15`；跨仓 Hepta 原测试基线 `17568f4011b1947a3731dbc764689244b6ef0ac5`，增量源码核对至 `d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3`。
+日期：2026-12-23（America/New_York）。主要基线 `8089632b9307882fdade69e20d951bcdcf6d3d15`；跨仓 Hepta 原源码审阅基线 `17568f4011b1947a3731dbc764689244b6ef0ac5`，增量可执行源码核对至 `d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3`，文档及实时 refs 观察至 `8ff72549f6972c29fa4466e1b77be918ad353b83`（12:00:47 UTC／纽约 07:00:47）。
 
 ## 1. 结论与范围
 
 **项目已有实质性的协议、持久化、Cell 存储、模型迭代和 HIA 组件工程，尚未完成可由独立运营者部署的去中心化 Hepta 进化网络。** 它可以继续建设为 Hepta 的共享记录、版本、资源与结算基础设施；当前证据不足以将其称为完整可信执行层、公开 PoN 网络或已经闭环的持续模型进化系统。
 
-详细技术文档确实存在：唯一开发计划约 1.86 MB、21,409 行，另有协议、状态所有权、字节格式、预算、错误和验收规范。问题是历史记录与最新能力导航不同步、普通产品接线及独立验收未完成。本轮修补 BEP52 导航和 V6 配置索引，仍沿用唯一开发计划。
+详细技术文档确实存在：`8089632` 基线的唯一开发计划约 1.86 MB、21,409 行，另有协议、状态所有权、字节格式、预算、错误和验收规范。问题是历史记录与最新能力导航不同步、普通产品接线及独立验收未完成。本轮修补 BEP52 导航和 V6 配置索引，仍沿用唯一开发计划。
 
 本轮完成远端分支与跟踪路径清点，重点读取 Node 持久化、共识状态、Hepta Cell/learning、分布式权重、预算、标准密码库迁移及 CI。这不是全部跟踪路径的逐行审计。范围限于防御工程、功能正确性与标准库使用，不进行密码破解、密码算法数学弱点、困难性或量子攻击研究，因此不出具自定义工作原语的密码学强度结论。
 
@@ -14,8 +14,11 @@
 |---|---|
 | Chain main | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`，2026-11-15 |
 | Chain 开发线 | `feature/chain-hia-native`，`8089632b9307882fdade69e20d951bcdcf6d3d15` |
-| Hepta 原测试基线 | `17568f4011b1947a3731dbc764689244b6ef0ac5`；67 项不同解析/关联测试 |
-| Hepta main 增量 | `d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3`；9 提交、56 文件，增量审查与旧测试分开登记 |
+| Hepta 原源码审阅基线 | `17568f4011b1947a3731dbc764689244b6ef0ac5`；Cell、Agentd 与 learning owner 源码审阅 |
+| Chain 跨仓 reader 功能重跑 | `8089632b9307882fdade69e20d951bcdcf6d3d15`；67 个不同 Python 测试、71 次执行，使用原历史 fixture |
+| Hepta 可执行源码增量 | `d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3`；9 提交、56 文件，增量审查与旧测试分开登记 |
+| Hepta 最新 main 观察 | `8ff72549f6972c29fa4466e1b77be918ad353b83`；比 d7 多 1 次提交，仅 9 份研究文档／JSON 状态变化 |
+| 本轮修复代码 | 已推送提交 `a5c88c2d22a23b5a613ad8369684fb3bd09b8362`；23 个代码、配置、文档绑定及生成输入 |
 | Hepta HIA 候选 | `0f3d844e0a8caa475af0a57076681a194d5a02e7`；仅顶层 manifest，非全树复验 |
 | 分支 | 完整分页得到 235 个；未自动合并或删除 |
 | Chain 跟踪路径 | 54,012；其中 evidence 35,236、hia 12,449、formal 2,608、trillionnium 1,881、scripts 856、docs 468 |
@@ -52,7 +55,7 @@ Hepta 已有 Cell definition/compatibility/三组件 parameter bundle，绑定 e
 
 详细源码与边界见 [Hepta 集成审计](hepta-integration.zh-CN.md) 和 [Node/经济边界审计](node-consensus.zh-CN.md)。
 
-12 月 23 日增量 main `d7b8b2c` 新增联合经验模型、固定风险参数的 entropic 估值、最多 64 个候选动作的完整估值表和总体结构预算。Agentd、Neuron、learning-artifacts、learning-ledger 的源码树与旧审计基线完全相同；新原语保留 `DENY_ALL`，未接成普通模型采用流程。本轮另运行新版 checker 10/10，仓库所附 Rust 65/65 日志仅列为已有证据。旧基线的 67 项通过结果不计入新 HEAD。详见 [固定增量审计](hepta-latest-delta/delta-audit.zh-CN.md)。
+12 月 23 日增量 main `d7b8b2c` 新增联合经验模型、固定风险参数的 entropic 估值、最多 64 个候选动作的完整估值表和总体结构预算。Agentd、Neuron、learning-artifacts、learning-ledger 的源码树与旧审计基线完全相同；新原语保留 `DENY_ALL`，未接成普通模型采用流程。本轮另运行新版 checker 10/10，仓库所附 Rust 65/65 日志仅列为已有证据。Chain `8089632` 上的 67 项 reader 通过结果不计为新版 Hepta HEAD 的执行。详见 [固定增量审计](hepta-latest-delta/delta-audit.zh-CN.md)。 随后的 `8ff72549` 仅更新研究文档和状态记录，四个 owner 源码树仍相同；没有将旧 67 项或 d7 上的 10 项自测重新标成这一新 HEAD 的执行结果。
 
 ### 目标闭环及其所有权
 
@@ -61,14 +64,15 @@ flowchart TD
     A["Hepta 普通任务与原 owner"] --> B["受预算约束的训练或编辑"]
     B --> C["独立评价及 NoUpdate"]
     C -->|接受| D["链上版本、权益与结算"]
-    C -->|继续改进| B
+    C -->|NoUpdate，保留原部署版本| G["原 Selection 与实际 NextUse"]
+    G --> A
     D -->|完整 release 身份| E["P2P 不可变 Cell"]
     E --> F["原 loader、CURRENT 与 FinalUse"]
     D -->|资格与撤销| F
     F --> A
 ```
 
-图是目标流程，不能当所有边已产品化。链排序共享状态；实际计算、持有与最终使用分别由原执行/资源 owner 承担。native_budget reservation 是本地负债记录，chain_funds_locked/payment_executed/execution_authority=false；128 条终身记录上限也要求接入原 retention/effect owner，不能删除操作历史后宣布持续运营。
+图是目标流程，不能当所有边已产品化。NoUpdate 不产生新模型采用事实，但仍须完成原版本的选择与下一任务使用观察；费用和退款按原契约处理。继续训练需要原 owner 允许的后续任务及预算，不是 NoUpdate 的自动续跑。链排序共享状态；实际计算、持有与最终使用分别由原执行/资源 owner 承担。native_budget reservation 是本地负债记录，chain_funds_locked/payment_executed/execution_authority=false；128 条终身记录上限也要求接入原 retention/effect owner，不能删除操作历史后宣布持续运营。
 
 ## 4. BT 式去中心化权重
 
@@ -80,23 +84,25 @@ DHT 有 opt-in 的最多 8 次迭代查询、32 peer hints 和 IPv4 policy；尚
 
 当前 complete-release V2 总上限 16 GiB/4096 chunks，model+environment 一起计入；TMT1 支持 F32/F16/BF16、rank≤8，没有一般量化 codec。
 
+下表固定未压缩 BF16 表示，按每参数 2 字节、B=10⁹ 个参数计算；假设全部参数均需冷读取，没有缓存、差分、额外压缩或本地重建，并将 1 Gbit/s 全部用于有效 payload，忽略协议、元数据和本地回读成本。
+
 | BF16 假想模型 | 仅参数 GiB | 当前 V2 release | 1 Gbit/s 理想冷传输下界 |
 |---|---:|---|---:|
 | 7B | 13.04 | 仅参数可容纳，其他另计 | 112 秒 |
 | 8B | 14.90 | 剩余空间有限 | 128 秒 |
 | 70B | 130.39 | 超限 | 1120 秒 |
 
-这些是容量/物理下界，非实际测速或模型兼容证明。扩大模型需版本化 streaming/分页、aggregate accounting、真实量化 packing/scale/shape 契约及 RAM/GPU 移交，不能只提高常量。BEP52/magnet 提供定位与传输，不选择被授权的版本；IPFS CID 同样不保证永久保存，仍需 pinning 和保管责任。
+表内秒数是该固定表示及链路假设下的传输时间下界，不是任意编码下的通用物理下界，也不是当前客户端的实测吞吐或模型兼容证明。扩大模型需版本化 streaming/分页、aggregate accounting、真实量化 packing/scale/shape 契约及 RAM/GPU 移交，不能只提高常量。BEP52/magnet 提供定位与传输，不选择被授权的版本；IPFS CID 同样不保证永久保存，仍需 pinning 和保管责任。
 
 参考：[BEP52](https://www.bittorrent.org/beps/bep_0052.html)、[IPFS persistence](https://docs.ipfs.tech/concepts/persistence/)、[Petals, ACL 2023](https://aclanthology.org/2023.acl-demo.54/)、[SWARM, ICML 2023](https://proceedings.mlr.press/v202/ryabinin23a.html)。分布式存储与这些分布式执行/训练工作是不同层次。细节见 [存储架构审计](storage-architecture.zh-CN.md)。
 
 ## 5. Throughput 与架构取舍
 
-至少分开报告：满足原确认规则的唯一事务/秒、成功完整读取的独特内容字节/秒、被接受且可回读的学习更新/秒，以及真实 Hepta 普通任务/有效 token 完成速率。拒绝、NoUpdate、超时、失败、重试和未完成请求保留在原 cohort；单算子速度、逻辑 block spacing 或论文 TPS 均不能替代。
+至少分开报告：满足原确认规则的唯一事务/秒、成功完整读取的独特内容字节/秒、被接受且可回读的候选更新/秒、有原 NextUse 证据的新模型采用/秒，以及真实普通任务和有效 token 完成速率。NoUpdate 的评价结果与保留原版本的 NextUse 单独列示，不计入新模型采用数；拒绝、超时、失败、重试和未完成请求保留在原 cohort。单算子速度、逻辑 block spacing 或论文 TPS 均不能替代。
 
 源码中的具体成本：Legacy/AuthenticatedV1 的确认 batch 虽限于 1–256，仍完整读取 State 并走 active ancestry 至 genesis；普通 confirmation 已分派独立 Growth 路径，不能把所有后端归为全 State 扫描；fork staging 有整状态 INSERT SELECT；预算源校验可能重复历史重建。有限请求预算不等于总历史增长成本消失。应分别测 State/History/热点/RTT/模型大小和冷/热/重组，再优化历史索引、批量读取、冲突集合并行准备和有界提交。
 
-在途窗口的条件上界为 Wb/RTT：16 KiB 叶子、64 窗口、100 ms RTT，约 10 MiB/s/peer；8 peers 理想和约 80 MiB/s。还受链路、供应者、磁盘、校验 CPU 与调度限制。这是算术模型，不是实测吞吐。优化不能省略最终完整回读来制造高 goodput。
+在稳定请求集合下，窗口占用满足 `λ_req × L̄ ≤ w`，故请求 payload 的条件上界为 `wb/L̄`；其中 `L̄` 是实际 slot 平均占用时间，不能直接由平均 ping RTT 代替。若另有证据保证每个 peer 的该均值至少 100 ms，则 16 KiB 叶子、64 窗口对应约 10 MiB/s/peer，8 peers 理想和约 80 MiB/s。还受链路、供应者、磁盘、校验 CPU、共享 session 预算与调度限制。这是带条件的算术上界，不是实测吞吐。优化不能省略最终完整回读来制造高 goodput。
 
 | 研究 | 可借鉴分工 | 约束 |
 |---|---|---|
@@ -104,6 +110,8 @@ DHT 有 opt-in 的最多 8 次迭代查询、32 peer hints 和 IPv4 policy；尚
 | Conflux，ATC 2020 | 并发块的 Tree-Graph 处理 | 需重新明确排序、冲突执行和恢复 |
 | Narwhal/Tusk，EuroSys 2022 | 传播/存储与 ordering 分离 | 可参考 receipt/reference 数据平面 |
 | Mysticeti，NDSS 2025 | DAG commit 与消息路径 | 比较基线，非当前 PoN 兼容替换 |
+
+逐对象故障域覆盖、P2P 必需总接收字节、版本切换条件及各阶段吞吐上界的详细推导见 [架构条件推导](architecture-derivations.zh-CN.md)。
 
 当前 PROJECT_BOUNDARY 不允许外部/fallback 共识，比较不等于本轮切换引擎。保留内容身份和状态 owner，将大权重分发移出共识关键路径；等相同 workload 证明 ordering 为主要瓶颈，再考虑协议替换。论文数字必须保留原硬件、载荷、网络与故障条件。
 
@@ -130,11 +138,29 @@ DHT 有 opt-in 的最多 8 次迭代查询、32 peer hints 和 IPv4 policy；尚
 
 原 CI workflow 为 489,946 bytes；非法 context 样例加 59 bytes 后先触发 490,000-byte 限制，使原 16 个测试出现四个诊断失败。修复保留完整真实 workflow 检查与四阶段/四 context 组合，从原 job bodies 构造有余量样例，并增加 UTF-8 字节 490,000/490,001 边界。修复后 17/17 通过；validator 与原 workflow 字节未改。这没有被当成另外三个失败工作流已修好。
 
-Hepta 跨仓原解析/关联测试 67 个不同测试通过；预算参考模型 23/23；纯数值与时间域 10/10。这些分别是受限功能证据，不是完整原生产品、公开经济或共识安全验收。
+Chain `8089632` 的跨仓解析／关联功能重跑有 67 个不同 Python 测试通过，共 71 次执行，其中 4 项重复；它们在固定源码提取目录中使用原历史 fixture，不是 Hepta 原生测试或完整双仓产品验证。预算参考模型 23/23、纯数值与时间域 10/10 属于另外的受限功能证据，不能相加成为产品、经济或共识安全完成度。
+
+固定代码提交 `a5c88c2` 上的最终源码检查实际执行 98 项并全部通过：CI ingress 17、project boundary 28、选定的来源完整性检查 10、applicability 42、current view 1。执行保留每项原测试名，并核对整份已物化跟踪源码在各阶段前后不变；这不等于执行了仓库全部研究或发布工作流。
+
+上述98项的完整名单、逐项原始输出、58份精确输入及全部tracked-path身份快照，见[最终源码检查归档](evidence/source-gates-a5-v1/README.zh-CN.md)。54,245条路径中14,554条已物化、39,691条明确为absent；没有把缺失文件写成已验证源码。大型身份快照只在紧凑归档保留一份，避免重复展开。
 
 Active State 的新契约基线4项测试为1通过/3失败；三类最后回调变更在Legacy/Auth两后端都被原实现接受。现已应用4行epoch fence防御强化。初步候选已通过15项 account-query、4项原 readback/错误分类、2项 active-state integration，共21项方法；该轮末尾严格 Clippy 因两份原 binary fixture 未物化而中止，不能记录为 lint 通过。按原 Git 对象恢复 fixture 后，重新生成和安装 HIA 来源绑定：两份归档机器码保持不变，来源数分别为498和31。发射与安装成功尚不等于最终 Native 资格通过；最终提交上的验证结果单独登记。它不证明State内容损坏或远端数据库写能力，也不是吞吐优化。Node 初次编译因 sparse checkout 缺原 compiler-binding fixture 中止，未运行测试，按固定 Git blob 补齐后重跑。其他连接的同值 UPDATE 可能不改变 SQLite data_version，因此测试改用真实 generation +1/-1 autocommit 并检查 epoch 已改变；原测试输入和编译失败均保留。
 
-BEP52 默认并发初跑 140/147，7 项 deadline/线程相关失败；现行存储 CI 明确要求串行。保持所有源码、期限和断言不变后，147/147 全部通过，测试名称集合完全相同、ignored=0，内部多 peer 并发仍执行。两次 libtest 时间为28.17/99.40秒；运行条件敏感性不等于运行时协议缺陷，也不等于高负载或 WAN 验收。原失败及两次原始收据完整保留。独立工作树 preflight 29 packages PASS；早期仅有提取源码、无 .git 的目录 preflight 失败另存。
+BEP52 默认并发初跑 140/147，7 项 deadline/线程相关失败；现行存储 CI 明确要求串行。保持所有源码、期限和断言不变后，147/147 全部通过，测试名称集合完全相同、ignored=0，内部多 peer 并发仍执行。两次 libtest 时间为28.17/99.40秒；运行条件敏感性不等于运行时协议缺陷，也不等于高负载或 WAN 验收。 随后对原 `8089632`、完整 SHA-256 相同的 DA ELF 补验8项 release-selection，8/8通过、0 ignored、4.48秒；此观察只补齐该版本选择组件的执行证据，不是a5新二进制或持久CURRENT验收。原失败及两次原始收据完整保留。独立工作树 preflight 29 packages PASS；早期仅有提取源码、无 .git 的目录 preflight 失败另存。
+
+### 固定提交的原生资格记录
+
+修复代码已在独立 desktop checkout 提交为 `a5c88c2d22a23b5a613ad8369684fb3bd09b8362`；源集合包括23项候选输入，外层验证同时捕获2,254项编译相关来源，其中含原2,220项 embedded inventory。当前副本、stage-0 Git对象和固定提交保持一致。最终远端发布状态另行登记。
+
+第一轮固定提交验证保留为 **FAIL**：preflight、workspace fmt、29包 locked/offline no-deps metadata通过；standalone原生8项、当前来源14项、历史来源2项均通过。随后default/selected两个完整offline metadata命令均因缓存缺少`clap_lex 1.1.0`返回101，六份Node ELF构建尚未开始。前后2,254项来源、Git、工具及外部输入身份相同，不能把这次中止计为Node资格通过。
+
+随后按现有锁文件补齐16个`.crate`包，全部匹配锁定checksum；原2,049个registry source-package trees未变。23候选源、29包manifest、workspace/lock及3个冻结环境/记录器源共57项身份和Git HEAD／语义index均未变。两个模式原始offline metadata随后通过，各29个workspace members、138个resolved packages。该准备没有执行build/test/research。
+
+第二轮在同一代码提交、相同锁文件和原offline／profile条件下执行。运行时最终登记 `cancelled=true`、退出 `-15`、`timed_out=false`；已完成的前四阶段和 Node 内部已结束命令保留原结果，但缺少外层完整终态，不能登记整轮通过。原件表明运行时收到匹配 job／nonce 的取消请求；配置超时为14400秒，本次未超时，原件没有原因或操作者字段，归因未知。确认没有残留后代后，第三轮继续使用同一源码、同一控制器和设置，保留独立输出目录。
+
+第三轮取得完整 **PASS**：18/18 阶段完成，包括29包 locked/offline metadata、workspace fmt、standalone原生8项、当前来源14项、历史来源2项；default/selected各构建ordinary、unit、integration三份ELF，共六份。原Node初始化每模式五个方法、八次实际CLI调用及两模式严格Clippy完成；随后在捕获的同六份ELF上执行每模式21项相关方法，共42次执行，0失败、0忽略；末尾较广范围的default `--lib --tests -D warnings` Clippy也通过。前后2,254项相关来源、Git HEAD／语义index、工具和外部输入相同，六份ELF身份保持不变。运行时终态succeeded、exit0、输出完整持久，无超时或取消。该结果限定于本次功能与来源资格，`whole_node_qualified`和`whole_chain_qualified`仍为false；全部早期失败与取消记录保留。[V1失败原件](native-final-v1/README.md)、[V2取消原件](native-final-v2/README.md)、[V3最终原件与ELF身份复核](native-final-v3/README.md)。
+
+代码提交 `a5c88c2` 已经由ProfHepta经HeptaRuntime本地GitHub通道正常推送，远端ref及GitHub API读回一致。推送前后2,303个相关输入和语义index未变；直接读取固定commit的23份变化Markdown，985个相对文件链接均找到目标。该分支没有匹配的既有push workflow，随后观察到该commit的Actions计数为0；不将其当作完整hosted CI通过。原记录与发布脚本见[实际发布证据](evidence/publication-a5-v1/README.zh-CN.md)。
 
 ## 8. 保留、重构与闭合顺序
 
@@ -143,7 +169,7 @@ BEP52 默认并发初跑 140/147，7 项 deadline/线程相关失败；现行存
 | 次序 | 工作 | 完成出口 |
 |---|---|---|
 | P0 | 已复现功能/CI 修复与能力导航 | exact-source 回归、fmt/Clippy、来源/链接检查，保留失败 |
-| P1 | 一条普通 Hepta 闭环 | 原 agentd/worker→训练/编辑→独立评价/NoUpdate→版本/资金→P2P→原 CURRENT/FinalUse→下一任务 |
+| P1 | 一条普通 Hepta 闭环 | 接受更新：原 agentd/worker→训练/编辑→独立评价→版本/资金→需要时的 P2P→原 CURRENT/FinalUse→下一任务；NoUpdate：保留原 bundle，仍完成 Selection 与实际 NextUse |
 | P1 | 资金、资源、撤销与重组 | 真锁资/退款/回执，不重复外部作用 |
 | P2 | 分离负载曲线 | 完整 cohort、状态/历史/热点/RTT/大小/冷暖/故障分母 |
 | P2 | BEP52 普通入口及长期 owner | CLI 实际 cold/warm、错版本、取消、重启、原预算 |

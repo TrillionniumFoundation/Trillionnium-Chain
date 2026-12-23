@@ -1,0 +1,19 @@
+test_changed_outer_source_either_new_region_and_historical_tests_refuse (hia.tests.test_active_read_epoch_original.ActiveReadEpochOriginalTests.test_changed_outer_source_either_new_region_and_historical_tests_refuse) ... ok
+test_exact_outer_inverse_preserves_all_historical_source_layers (hia.tests.test_active_read_epoch_original.ActiveReadEpochOriginalTests.test_exact_outer_inverse_preserves_all_historical_source_layers) ... ok
+test_inverse_contract_mutation_refuses_and_all_acceptance_flags_stay_false (hia.tests.test_active_read_epoch_original.ActiveReadEpochOriginalTests.test_inverse_contract_mutation_refuses_and_all_acceptance_flags_stay_false) ... ok
+test_predecessor_partial_inverse_duplicate_and_extra_bytes_refuse (hia.tests.test_active_read_epoch_original.ActiveReadEpochOriginalTests.test_predecessor_partial_inverse_duplicate_and_extra_bytes_refuse) ... ok
+test_changed_frozen_source_is_refused_before_recovery (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_changed_frozen_source_is_refused_before_recovery) ... ok
+test_current_account_tests_retain_exact_eleven_test_prefix (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_current_account_tests_retain_exact_eleven_test_prefix) ... ok
+test_current_store_recovery_preserves_frozen_predecessor (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_current_store_recovery_preserves_frozen_predecessor) ... ok
+test_distinct_paths_and_alias_spellings_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_distinct_paths_and_alias_spellings_are_refused) ... ok
+test_exact_single_search_is_preserved (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_exact_single_search_is_preserved) ... ok
+test_extra_duplicate_missing_witness_and_default_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_extra_duplicate_missing_witness_and_default_are_refused) ... ok
+test_fresh_emission_binds_current_source_controls_and_tests (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_fresh_emission_binds_current_source_controls_and_tests) ... ok
+test_identical_duplicate_retains_actual_event (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_identical_duplicate_retains_actual_event) ... ok
+test_old_tests_prefix_edits_and_unreviewed_additions_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_old_tests_prefix_edits_and_unreviewed_additions_are_refused) ... ok
+test_store_predecessor_and_unreviewed_edits_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_store_predecessor_and_unreviewed_edits_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.227s
+
+OK

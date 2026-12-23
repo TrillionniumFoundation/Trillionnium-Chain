@@ -1,0 +1,61 @@
+{
+  "actual_tests": {
+    "entries": [
+      {
+        "displayed_id": "test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim",
+        "id": "test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim",
+        "short_name": "test_summary_is_derived_and_cannot_promote_a_manual_claim",
+        "status": "ok"
+      }
+    ],
+    "failure_headers": [],
+    "reported_counts": [
+      1
+    ],
+    "terminal_ok": true
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {
+    "PYTHONPATH": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/scripts/ci"
+  },
+  "exit_code": 0,
+  "expected_count": 1,
+  "expected_test_ids": [
+    "test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim"
+  ],
+  "finished_utc": "2026-12-23T12:28:46.660356+00:00",
+  "historical_command": "PYTHONPATH=scripts/ci python3 -B -m unittest -v test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim",
+  "historical_environment": {
+    "PYTHONPATH": "scripts/ci"
+  },
+  "historical_log": "docs/audit/20261223-functional-0fcd/evidence/test_current_view.log",
+  "launch_error": null,
+  "name": "current-view",
+  "receipt_path": "docs/audit/20261223-functional-0fcd/evidence/applicability-verification.json",
+  "result": "PASS",
+  "source_manifest_sha256_after": "d805193f219548099c3cbaf15e9c886b2f936f047d170e4fa7633d8e79ebe679",
+  "started_utc": "2026-12-23T12:28:43.786585+00:00",
+  "stderr": "current-view.stderr",
+  "stderr_identity": {
+    "bytes": 255,
+    "git_blob": "3e0aeebd62e9e12f34601c8b13a1d0218dfd5f41",
+    "sha256": "e3987d940545d8a21794e6addd22cb6e16a2b65757be399ec4f68ac0baec8055"
+  },
+  "stdout": "current-view.stdout",
+  "stdout_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 2.873803725000471
+}

@@ -1,0 +1,40 @@
+{
+  "command": [
+    "bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {},
+  "exit_code": 0,
+  "expected_count": 0,
+  "finished_utc": "2026-12-23T12:25:24.273590+00:00",
+  "launch_error": null,
+  "name": "preflight",
+  "preflight_report": {
+    "branch": "fix/chain-functional-audit-20261223-0fcd",
+    "mode": "--dev",
+    "packages": 29,
+    "project": "trillionnium-chain",
+    "remote_policy_mutated": false,
+    "result": "PASS"
+  },
+  "result": "PASS",
+  "source_manifest_sha256_after": "d805193f219548099c3cbaf15e9c886b2f936f047d170e4fa7633d8e79ebe679",
+  "started_utc": "2026-12-23T12:25:24.158804+00:00",
+  "stderr": "preflight.stderr",
+  "stderr_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": "preflight.stdout",
+  "stdout_identity": {
+    "bytes": 171,
+    "git_blob": "7c217520793b78c33a79c5f298f5a11b1a78c3fb",
+    "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 0.11482419911772013
+}

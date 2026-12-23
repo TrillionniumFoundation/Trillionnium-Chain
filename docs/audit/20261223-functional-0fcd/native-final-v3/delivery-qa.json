@@ -1,0 +1,405 @@
+{
+  "schema": "native-v3-delivery-qa-v1",
+  "status": "PASS",
+  "scope": "Read-only artifact verification and docs-only delivery; no repository tests, compiler, runtime cancellation or desktop source changes",
+  "copied_files_verified": 156,
+  "frozen_source_files_verified": 23,
+  "relative_markdown_links_verified": 92,
+  "relative_links": [
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/code-commit-v1/summary.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/final-native-qualification-v1/summary.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/final-native-qualification-v1/standalone/report.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/observed-outcome.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/README.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/final-native-v1.tar.gz"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/raw/transfer-manifest.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/transport-receipt.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v1/extraction-verification.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2-live/README.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2-live/snapshot.raw.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2-live/runtime-receipt.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/raw/runtime-job/cancel-request.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/raw/runtime-job/exit.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/raw/runtime-job/request.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/observed-outcome.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/README.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/raw/investigation/initial-observation.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/native-v2-cancelled.tar.gz"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/raw/transfer-manifest.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/transport-receipt.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v2/extraction-verification.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/qualification/summary.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/runtime-job/exit.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/runtime-job/exit.witness.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/runtime-job/stdout.log"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/qualification/standalone/report.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/observed-outcome.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/qualification/original-elf-identities.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/elf-identities.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/transport-receipt.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/extraction-verification.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/README.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/native-v3-final.tar.gz"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "target": "native-final-v3/raw/transfer-manifest.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/qualification/summary.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/runtime-job/exit.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/runtime-job/exit.witness.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/runtime-job/stdout.log"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/qualification/standalone/report.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/qualification/original-elf-identities.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/qualification/input-source-manifest.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "observed-outcome.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "elf-identities.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "extraction-verification.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "native-v3-final.tar.gz"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "raw/transfer-manifest.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "transport-receipt.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "delivery-receipt.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "pack-receipt.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "pack-runtime/exit.json"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "archive-tools/verify_archive.py"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "../native-final-v1/README.md"
+    },
+    {
+      "file": "native-final-v3/README.md",
+      "target": "../native-final-v2/README.md"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/final-native-qualification-v1/summary.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/final-native-qualification-v1/standalone/report.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "final-native-v1.tar.gz"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/transfer-manifest.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "transport-receipt.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "extraction-verification.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "observed-outcome.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "original-job.status.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "original-job.stdout.log"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "original-job.stderr.log"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "delivery-receipt.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "raw/code-commit-v1/summary.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "../cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "../native-final-v2-live/README.md"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "../native-final-v2/README.md"
+    },
+    {
+      "file": "native-final-v1/README.md",
+      "target": "../native-final-v3/README.md"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/runtime-job/cancel-request.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/runtime-job/exit.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/runtime-job/request.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/runtime-job/exit.witness.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "observed-outcome.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/investigation/initial-observation.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "native-v2-cancelled.tar.gz"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/transfer-manifest.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "transport-receipt.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "extraction-verification.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "delivery-receipt.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "raw/investigation/cause-details.json"
+    },
+    {
+      "file": "native-final-v2/README.md",
+      "target": "../native-final-v3/README.md"
+    },
+    {
+      "file": "native-final-v2-live/README.md",
+      "target": "snapshot.raw.json"
+    },
+    {
+      "file": "native-final-v2-live/README.md",
+      "target": "runtime-receipt.json"
+    },
+    {
+      "file": "native-final-v2-live/README.md",
+      "target": "../native-final-v2/README.md"
+    },
+    {
+      "file": "native-final-v2-live/README.md",
+      "target": "../native-final-v3/README.md"
+    }
+  ],
+  "node_report": {
+    "bytes": 39384,
+    "sha256": "d5a10bbc65890ba8d0a175e0c158f4643358106a8d5756ba0f7a29866ad8e89a"
+  },
+  "native_v3_archive": {
+    "bytes": 4425903,
+    "sha256": "172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a"
+  },
+  "archive_verification": {
+    "status": "ARCHIVE_AND_PRIOR_RESULTS_VERIFIED",
+    "archive_bytes": 4425903,
+    "archive_sha256": "172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a",
+    "archive_members": 283,
+    "included_files": 282,
+    "excluded_file_identities": 20,
+    "original_stages_passed": 18,
+    "original_source_count": 2254,
+    "copied_files_verified": 156,
+    "native_or_repository_tests_executed_during_verification": 0,
+    "whole_node_qualified": false,
+    "whole_chain_qualified": false,
+    "production_activation": false
+  },
+  "docs_diff_check_exit_code": 0,
+  "whole_node_qualified": false,
+  "whole_chain_qualified": false,
+  "production_activation": false
+}

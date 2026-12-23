@@ -1,0 +1,2607 @@
+{
+  "schema": "native-v2-cancellation-readonly-investigation-v1",
+  "observed_at_utc": "2026-12-23T12:26:57.400655+00:00",
+  "job": "1a2a2c5fd37-d253-12c9f",
+  "read_only": true,
+  "source_gate_job_not_signalled_or_read": "1a2a2dca8fa-d253-12ed9",
+  "original_runtime_job_directory": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f",
+  "systemd_show": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a2c5fd37-d253-12c9f",
+      "--property=Id,LoadState,ActiveState,SubState,Result,MainPID,ExecMainPID,ExecMainCode,ExecMainStatus,ControlGroup,KillMode,KillSignal,SendSIGKILL,TimeoutStopUSec,ExecMainStartTimestamp,ExecMainExitTimestamp"
+    ],
+    "returncode": 0,
+    "stdout": "TimeoutStopUSec=1min 30s\nMainPID=0\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainPID=0\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nKillMode=control-group\nKillSignal=15\nSendSIGKILL=yes\nId=hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "stderr": ""
+  },
+  "journal": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "--unit=hepta-runtime-job-1a2a2c5fd37-d253-12c9f",
+      "--no-pager",
+      "-n",
+      "40",
+      "--output=short-iso"
+    ],
+    "returncode": 0,
+    "stdout": "2026-12-23T07:00:14-05:00 qian-qi systemd[2356]: Started hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service - Hepta Runtime job 1a2a2c5fd37-d253-12c9f fb6926bc3b259472600e952b70a650bf.\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Main process exited, code=exited, status=1/FAILURE\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Failed with result 'exit-code'.\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Consumed 1h 10min 45.349s CPU time, 7.3G memory peak, 0B memory swap peak.\n",
+    "stderr": ""
+  },
+  "job_directory_inventory": [
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/cancel-request.json",
+      "bytes": 118,
+      "mtime_ns": 1798028491382076930
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/child.json",
+      "bytes": 118,
+      "mtime_ns": 1798027214851479617
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/exit.json",
+      "bytes": 500,
+      "mtime_ns": 1798028491477914013
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/exit.witness.json",
+      "bytes": 208,
+      "mtime_ns": 1798028491523104360
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/launch.json",
+      "bytes": 97,
+      "mtime_ns": 1798027214769459512
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/launch.lock",
+      "bytes": 0,
+      "mtime_ns": 1798027214697889976
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/owner-intent.json",
+      "bytes": 333,
+      "mtime_ns": 1798027214830565007
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/owner.lock",
+      "bytes": 0,
+      "mtime_ns": 1798027214828885925
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/request.json",
+      "bytes": 1205,
+      "mtime_ns": 1798027214699018596
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/runner.py",
+      "bytes": 40463,
+      "mtime_ns": 1798027214710255089
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/started.json",
+      "bytes": 333,
+      "mtime_ns": 1798027214838668747
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/stderr.log",
+      "bytes": 0,
+      "mtime_ns": 1798027214848885306
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2c5fd37-d253-12c9f/stdout.log",
+      "bytes": 601,
+      "mtime_ns": 1798027263053393648
+    }
+  ],
+  "job_metadata_selected": {
+    "cancel-request.json": {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ff7202ddd199e55a4da88fa37e9ee842334eafd530f9b3f38ace2fa19d24981e"
+      },
+      "keys": [
+        "at_unix_ms",
+        "job_id",
+        "launch_nonce"
+      ],
+      "selected_fields": {
+        "at_unix_ms": 1798028491381,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf"
+      }
+    },
+    "child.json": {
+      "identity": {
+        "bytes": 118,
+        "sha256": "60d423f278c72e59c895df961c8974ca4c4f8115fb681d846f776e01983aa848"
+      },
+      "keys": [
+        "identity",
+        "pid"
+      ],
+      "selected_fields": {
+        "pid": 3659662
+      }
+    },
+    "exit.json": {
+      "identity": {
+        "bytes": 500,
+        "sha256": "b086a579d26cc01426da73d30edf17203f56e6b70021d81aae41985cf5a2e509"
+      },
+      "keys": [
+        "at_unix_ms",
+        "cancelled",
+        "exit_code",
+        "job_id",
+        "launch_nonce",
+        "log_bytes",
+        "log_errors",
+        "log_synced",
+        "log_truncated",
+        "output_complete",
+        "output_durable",
+        "terminal_publication_protocol",
+        "timed_out"
+      ],
+      "selected_fields": {
+        "at_unix_ms": 1798028491477,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "output_complete": true,
+        "output_durable": true,
+        "timed_out": false
+      }
+    },
+    "exit.witness.json": {
+      "identity": {
+        "bytes": 208,
+        "sha256": "0f91a99738ffbda00fddcee5df3e879eb8c84795054d310835a0a2041c9aa12b"
+      },
+      "keys": [
+        "exit_sha256",
+        "job_id",
+        "launch_nonce",
+        "terminal_publication_protocol"
+      ],
+      "selected_fields": {
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf"
+      }
+    },
+    "launch.json": {
+      "identity": {
+        "bytes": 97,
+        "sha256": "dd0edf34d936f542ff76859a400c13c573640e69ea0b82c59b069c949da13faf"
+      },
+      "keys": [
+        "backend",
+        "launcher_pid",
+        "unit"
+      ],
+      "selected_fields": {
+        "unit": "hepta-runtime-job-1a2a2c5fd37-d253-12c9f"
+      }
+    },
+    "owner-intent.json": {
+      "identity": {
+        "bytes": 333,
+        "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40"
+      },
+      "keys": [
+        "at_unix_ms",
+        "invocation_id",
+        "job_id",
+        "launch_nonce",
+        "supervisor_identity",
+        "supervisor_pid",
+        "supervisor_uid"
+      ],
+      "selected_fields": {
+        "at_unix_ms": 1798027214830,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf"
+      }
+    },
+    "request.json": {
+      "identity": {
+        "bytes": 1205,
+        "sha256": "6713b59f2de137af93c7da5da1c456b196b8387d5f2746fda384062aaebf91a8"
+      },
+      "keys": [
+        "allow_detached_fallback",
+        "allow_job_network",
+        "args",
+        "cpu_quota_percent",
+        "cwd",
+        "default_cwd",
+        "env",
+        "executable",
+        "execution_mode",
+        "job_dir",
+        "job_id",
+        "launch_nonce",
+        "memory_max_bytes",
+        "nice",
+        "platform",
+        "request_digest",
+        "request_fingerprint",
+        "terminal_publication_protocol",
+        "timeout_seconds",
+        "unit"
+      ],
+      "selected_fields": {
+        "args": [
+          "-B",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/run_final_native_controller.py",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-manifest.json",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-settings.json"
+        ],
+        "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "executable": "/usr/bin/python3",
+        "execution_mode": "operator",
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "timeout_seconds": 14400,
+        "unit": "hepta-runtime-job-1a2a2c5fd37-d253-12c9f"
+      }
+    },
+    "started.json": {
+      "identity": {
+        "bytes": 333,
+        "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40"
+      },
+      "keys": [
+        "at_unix_ms",
+        "invocation_id",
+        "job_id",
+        "launch_nonce",
+        "supervisor_identity",
+        "supervisor_pid",
+        "supervisor_uid"
+      ],
+      "selected_fields": {
+        "at_unix_ms": 1798027214830,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf"
+      }
+    }
+  },
+  "remaining_matching_processes": [],
+  "process_scope_note": "Exact original cgroup, original PID descendants/session/group, dedicated native target executable or cargo/rustc target args; no signal or cancellation sent.",
+  "root_result_files": {
+    "summary.json": {
+      "exists": false
+    },
+    "sources.before.json": {
+      "exists": true,
+      "bytes": 574487,
+      "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7",
+      "top_keys": [
+        "embedded_source_count",
+        "external_inputs",
+        "files",
+        "final_manifest_files",
+        "frozen_hex_reference_commit",
+        "git",
+        "hexes",
+        "historical_sources",
+        "tools"
+      ],
+      "selected": {}
+    },
+    "sources.after.json": {
+      "exists": false
+    },
+    "node-initialization/result.json": {
+      "exists": false
+    },
+    "standalone/report.json": {
+      "exists": true,
+      "bytes": 10393,
+      "sha256": "52b5b706aa138caa245a53b735de33ecf13acf5e8d098f0072c0fd16b356d802",
+      "top_keys": [
+        "current_source_controls",
+        "direct_pure_calls",
+        "historical_source_tests",
+        "native_elf_readback",
+        "ordinary_node_executed",
+        "production_activation",
+        "rust_profile",
+        "rust_tests_passed",
+        "schema",
+        "selfhost_pure_calls",
+        "source_interval_unchanged",
+        "sources",
+        "status",
+        "whole_chain_native"
+      ],
+      "selected": {
+        "status": "PASS",
+        "rust_tests_passed": 8,
+        "source_interval_unchanged": true,
+        "ordinary_node_executed": false
+      }
+    }
+  },
+  "commands": [
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/000-preflight",
+      "command_record_exists": true,
+      "command": {
+        "label": "preflight",
+        "argv": [
+          "/usr/bin/bash",
+          "scripts/project-preflight.sh"
+        ],
+        "returncode": 0,
+        "seconds": 0.11496213963255286,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/000-preflight/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/000-preflight/stdout.raw",
+        "observed_bytes": 171,
+        "tail_offset": 0,
+        "tail_bytes": 171,
+        "tail_sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992",
+        "tail": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 29, \"branch\": \"fix/chain-functional-audit-20261223-0fcd\", \"remote_policy_mutated\": false}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/001-workspace-fmt",
+      "command_record_exists": true,
+      "command": {
+        "label": "workspace-fmt",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "fmt",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "seconds": 23.682548260781914,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/001-workspace-fmt/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/001-workspace-fmt/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/002-workspace-metadata",
+      "command_record_exists": true,
+      "command": {
+        "label": "workspace-metadata",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--format-version",
+          "1",
+          "--no-deps"
+        ],
+        "returncode": 0,
+        "seconds": 0.06495433812960982,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/002-workspace-metadata/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/002-workspace-metadata/stdout.raw",
+        "observed_bytes": 200140,
+        "tail_offset": 199116,
+        "tail_bytes": 1024,
+        "tail_sha256": "0ed9bdda287d7b3c9737a300cf2fd6d80a0be63ee0178e93cd391c5f13027da2",
+        "tail": "um/crates/trnm-checkpoint-store#0.1.0\",\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-checkpoint-types#0.1.0\",\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport#0.1.0\",\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary#0.1.0\"],\"resolve\":null,\"target_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/targets/default\",\"build_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/targets/default\",\"version\":1,\"workspace_root\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium\",\"metadata\":{\"trnm\":{\"lane\":\"chain-protocol\",\"development_target\":\"pon-nakamoto-v1\",\"implementation_status\":\"native-development-profiles-not-publicly-qualified\",\"production_consensus_activation\":false}}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/003-standalone-qualification",
+      "command_record_exists": true,
+      "command": {
+        "label": "standalone-qualification",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_directory_sync_v1/qualify.py",
+          "--source-root",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+          "--output-dir",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/standalone",
+          "--build-dir",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node16",
+          "--rustc",
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+        ],
+        "returncode": 0,
+        "seconds": 15.785239217802882,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/003-standalone-qualification/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/003-standalone-qualification/stdout.raw",
+        "observed_bytes": 99,
+        "tail_offset": 0,
+        "tail_bytes": 99,
+        "tail_sha256": "65b8c0b678253f25950f79699e3ef058caaf9e53adf57a8920b3e9aeff60aa56",
+        "tail": "{\"direct_pure_calls\": 8949, \"rust_tests_passed\": 8, \"selfhost_pure_calls\": 8951, \"status\": \"PASS\"}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/004-node-initialization-qualification",
+      "command_record_exists": false,
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/004-node-initialization-qualification/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/commands/004-node-initialization-qualification/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/000-before-git-head",
+      "command_record_exists": true,
+      "command": {
+        "label": "before-git-head",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "rev-parse",
+          "--verify",
+          "HEAD"
+        ],
+        "returncode": 0,
+        "seconds": 0.004426497966051102,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/000-before-git-head/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/000-before-git-head/stdout.raw",
+        "observed_bytes": 41,
+        "tail_offset": 0,
+        "tail_bytes": 41,
+        "tail_sha256": "8e1d133a60ca88c70109a49256c5c50eec3b76c3fa392da95f3f36d210a18a86",
+        "tail": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/001-before-git-index",
+      "command_record_exists": true,
+      "command": {
+        "label": "before-git-index",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "ls-files",
+          "--stage",
+          "-z"
+        ],
+        "returncode": 0,
+        "seconds": 0.06419201474636793,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/001-before-git-index/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/001-before-git-index/stdout.raw",
+        "observed_bytes": 7771822,
+        "tail_offset": 7770798,
+        "tail_bytes": 1024,
+        "tail_sha256": "37ec0768c7988f5440e61aa64cffeafa6e562a649f8f4cfc81685dc13b0245de",
+        "tail": "er-task-state-boundary/src/lib.rs\u0000100644 4eb684e4d7cc62d18c56acb5dd2558afc43eca95 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/log_append.rs\u0000100644 f64b313a6e2cb89504756e7cab29cd5644c1cd2c 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs\u0000100644 79511b27aaeff0b5432fec5888b2fed18e9eff1b 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/private_owner.rs\u0000100644 1d7e11db0b51ce7856005fd22fb48c02909ea903 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/private_owner_tests.rs\u0000100644 499cd3ce1fab752a9ac9426823a83afbd4b8e940 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs\u0000100644 bbff49088b44af625d20a0291b0f3fde050961b3 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs\u0000100644 a457ab6fa2f4c78f60c732900a34824642beb14e 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs\u0000100644 2511543939ebca74f04a65df282cb4f941edf033 0\ttrillionnium/crates/trnm-worker-task-state-boundary/task_lock_build.rs\u0000"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/002-before-git-tracked-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "before-git-tracked-status",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=no"
+        ],
+        "returncode": 0,
+        "seconds": 0.06448799138888717,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/002-before-git-tracked-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/002-before-git-tracked-status/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/003-original-project-preflight",
+      "command_record_exists": true,
+      "command": {
+        "label": "original-project-preflight",
+        "argv": [
+          "/usr/bin/bash",
+          "scripts/project-preflight.sh",
+          "--dev"
+        ],
+        "returncode": 0,
+        "seconds": 0.11494864383712411,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/003-original-project-preflight/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/003-original-project-preflight/stdout.raw",
+        "observed_bytes": 171,
+        "tail_offset": 0,
+        "tail_bytes": 171,
+        "tail_sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992",
+        "tail": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 29, \"branch\": \"fix/chain-functional-audit-20261223-0fcd\", \"remote_policy_mutated\": false}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/004-rustc-version",
+      "command_record_exists": true,
+      "command": {
+        "label": "rustc-version",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+          "-vV"
+        ],
+        "returncode": 0,
+        "seconds": 0.01664680987596512,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/004-rustc-version/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/004-rustc-version/stdout.raw",
+        "observed_bytes": 196,
+        "tail_offset": 0,
+        "tail_bytes": 196,
+        "tail_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+        "tail": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/005-versioned-binding-regressions",
+      "command_record_exists": true,
+      "command": {
+        "label": "versioned-binding-regressions",
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_node_directory_sync_qualification"
+        ],
+        "returncode": 0,
+        "seconds": 0.16524528712034225,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/005-versioned-binding-regressions/stderr.raw",
+        "observed_bytes": 1935,
+        "tail_offset": 0,
+        "tail_bytes": 1935,
+        "tail_sha256": "adb497f51c33ac7a32057692bd1648ab54c02e81e1c1f32e615f65e007507516",
+        "tail": "test_changed_frozen_source_is_refused_before_recovery (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_changed_frozen_source_is_refused_before_recovery) ... ok\ntest_current_account_tests_retain_exact_eleven_test_prefix (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_current_account_tests_retain_exact_eleven_test_prefix) ... ok\ntest_current_store_recovery_preserves_frozen_predecessor (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_current_store_recovery_preserves_frozen_predecessor) ... ok\ntest_distinct_paths_and_alias_spellings_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_distinct_paths_and_alias_spellings_are_refused) ... ok\ntest_exact_single_search_is_preserved (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_exact_single_search_is_preserved) ... ok\ntest_extra_duplicate_missing_witness_and_default_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_extra_duplicate_missing_witness_and_default_are_refused) ... ok\ntest_fresh_emission_binds_current_source_controls_and_tests (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_fresh_emission_binds_current_source_controls_and_tests) ... ok\ntest_identical_duplicate_retains_actual_event (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_identical_duplicate_retains_actual_event) ... ok\ntest_old_tests_prefix_edits_and_unreviewed_additions_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_old_tests_prefix_edits_and_unreviewed_additions_are_refused) ... ok\ntest_store_predecessor_and_unreviewed_edits_are_refused (hia.tests.test_node_directory_sync_qualification.LinkSearchTests.test_store_predecessor_and_unreviewed_edits_are_refused) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.061s\n\nOK\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/005-versioned-binding-regressions/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/006-scoped-rustfmt",
+      "command_record_exists": true,
+      "command": {
+        "label": "scoped-rustfmt",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+          "--edition",
+          "2021",
+          "--config",
+          "skip_children=true",
+          "--check",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/tests/rust_node_directory_sync_boundary.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/tests/rust_node_init_cleanup_boundary.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/tests/rust_node_init_io_boundary.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/store.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/tests/support/current_elf_host.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/build.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_io.rs"
+        ],
+        "returncode": 0,
+        "seconds": 1.0679481090046465,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/006-scoped-rustfmt/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/006-scoped-rustfmt/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/007-cli-legacy-v2-default-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-legacy-v2-default-status",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+          "status",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/legacy-v2-default-created/store",
+          "--state-backend",
+          "legacy-v2",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 1.1683720988221467,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/007-cli-legacy-v2-default-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/007-cli-legacy-v2-default-status/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/008-cli-legacy-v2-default-recover",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-legacy-v2-default-recover",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+          "recover",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/legacy-v2-default-created/store",
+          "--state-backend",
+          "legacy-v2",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.11508734989911318,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/008-cli-legacy-v2-default-recover/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/008-cli-legacy-v2-default-recover/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/009-cli-legacy-v2-selected-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-legacy-v2-selected-status",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+          "status",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/legacy-v2-selected-created/store",
+          "--state-backend",
+          "legacy-v2",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.3156589912250638,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/009-cli-legacy-v2-selected-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/009-cli-legacy-v2-selected-status/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/010-cli-legacy-v2-selected-recover",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-legacy-v2-selected-recover",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+          "recover",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/legacy-v2-selected-created/store",
+          "--state-backend",
+          "legacy-v2",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.11530658509582281,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/010-cli-legacy-v2-selected-recover/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/010-cli-legacy-v2-selected-recover/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/011-cli-authenticated-v1-default-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-authenticated-v1-default-status",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+          "status",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/authenticated-v1-default-created/store",
+          "--state-backend",
+          "authenticated-v1",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.36577490670606494,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/011-cli-authenticated-v1-default-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/011-cli-authenticated-v1-default-status/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/012-cli-authenticated-v1-default-recover",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-authenticated-v1-default-recover",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+          "recover",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/authenticated-v1-default-created/store",
+          "--state-backend",
+          "authenticated-v1",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.11536392103880644,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/012-cli-authenticated-v1-default-recover/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/012-cli-authenticated-v1-default-recover/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/013-cli-authenticated-v1-selected-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-authenticated-v1-selected-status",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+          "status",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/authenticated-v1-selected-created/store",
+          "--state-backend",
+          "authenticated-v1",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.31573091773316264,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/013-cli-authenticated-v1-selected-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/013-cli-authenticated-v1-selected-status/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/014-cli-authenticated-v1-selected-recover",
+      "command_record_exists": true,
+      "command": {
+        "label": "cli-authenticated-v1-selected-recover",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+          "recover",
+          "--development",
+          "--store",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/cli/authenticated-v1-selected-created/store",
+          "--state-backend",
+          "authenticated-v1",
+          "--genesis-time",
+          "1",
+          "--workers",
+          "1",
+          "--logical-now",
+          "1800010000"
+        ],
+        "returncode": 0,
+        "seconds": 0.11515159113332629,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stdout.raw",
+        "observed_bytes": 855,
+        "tail_offset": 0,
+        "tail_bytes": 855,
+        "tail_sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5",
+        "tail": "{\"clock_scope\":\"logical-test\",\"production_activation\":false,\"result\":{\"authenticated_audit_rows\":0,\"authenticated_outbox_pending\":0,\"authenticated_outbox_sessions\":0,\"authenticated_pending\":0,\"authenticated_sessions\":0,\"chainwork_hex\":\"00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\",\"events\":0,\"generation\":0,\"genesis\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\",\"height\":0,\"network\":\"a567a600cd8730adc5dba6c29846aa6f16cbdf8e986999a7a528b3c29c8580b2\",\"parameters\":\"55550d1449accdacacbcdde75db1982de6448fff3f864bcf6b61aa9a7e5d4095\",\"production_activation\":false,\"state_keys\":7,\"state_root\":\"a38261e0626576626728f955fa597c25420324cf6fd5bc7e55bd3da525f3a338\",\"stored_blocks\":1,\"tip\":\"b903759c2b1e448772c891712526988294b524d93dbefe2ffa0e429310cb30b6\"}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/015-after-git-head",
+      "command_record_exists": true,
+      "command": {
+        "label": "after-git-head",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "rev-parse",
+          "--verify",
+          "HEAD"
+        ],
+        "returncode": 0,
+        "seconds": 0.01632147515192628,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/015-after-git-head/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/015-after-git-head/stdout.raw",
+        "observed_bytes": 41,
+        "tail_offset": 0,
+        "tail_bytes": 41,
+        "tail_sha256": "8e1d133a60ca88c70109a49256c5c50eec3b76c3fa392da95f3f36d210a18a86",
+        "tail": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/016-after-git-index",
+      "command_record_exists": true,
+      "command": {
+        "label": "after-git-index",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "ls-files",
+          "--stage",
+          "-z"
+        ],
+        "returncode": 0,
+        "seconds": 0.11491270782426,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/016-after-git-index/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/016-after-git-index/stdout.raw",
+        "observed_bytes": 7771822,
+        "tail_offset": 7770798,
+        "tail_bytes": 1024,
+        "tail_sha256": "37ec0768c7988f5440e61aa64cffeafa6e562a649f8f4cfc81685dc13b0245de",
+        "tail": "er-task-state-boundary/src/lib.rs\u0000100644 4eb684e4d7cc62d18c56acb5dd2558afc43eca95 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/log_append.rs\u0000100644 f64b313a6e2cb89504756e7cab29cd5644c1cd2c 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs\u0000100644 79511b27aaeff0b5432fec5888b2fed18e9eff1b 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/private_owner.rs\u0000100644 1d7e11db0b51ce7856005fd22fb48c02909ea903 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/private_owner_tests.rs\u0000100644 499cd3ce1fab752a9ac9426823a83afbd4b8e940 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/task_lock.rs\u0000100644 bbff49088b44af625d20a0291b0f3fde050961b3 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs\u0000100644 a457ab6fa2f4c78f60c732900a34824642beb14e 0\ttrillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs\u0000100644 2511543939ebca74f04a65df282cb4f941edf033 0\ttrillionnium/crates/trnm-worker-task-state-boundary/task_lock_build.rs\u0000"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/017-after-git-tracked-status",
+      "command_record_exists": true,
+      "command": {
+        "label": "after-git-tracked-status",
+        "argv": [
+          "/usr/bin/git",
+          "--no-optional-locks",
+          "status",
+          "--porcelain=v1",
+          "--untracked-files=no"
+        ],
+        "returncode": 0,
+        "seconds": 0.06491808407008648,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/017-after-git-tracked-status/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/commands/017-after-git-tracked-status/stdout.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/000-default-metadata",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-metadata",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu"
+        ],
+        "returncode": 0,
+        "seconds": 0.6165926163084805,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+        "observed_bytes": 104,
+        "tail_offset": 0,
+        "tail_bytes": 104,
+        "tail_sha256": "e237bf68452f394ffe54e018832419d40907390b5a98d44e8939943ca20bf452",
+        "tail": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/000-default-metadata/stdout.raw",
+        "observed_bytes": 695685,
+        "tail_offset": 694661,
+        "tail_bytes": 1024,
+        "tail_sha256": "ec238110d5c9170ab846e01fb16719d60bed0d15fdd39373cb4533259622d81c",
+        "tail": "egistry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[\"alloc\",\"ascii\",\"binary\",\"default\",\"parser\",\"std\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1\",\"dependencies\":[],\"deps\":[],\"features\":[\"alloc\",\"default\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":null},\"target_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/default\",\"build_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/default\",\"version\":1,\"workspace_root\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium\",\"metadata\":{\"trnm\":{\"lane\":\"chain-protocol\",\"development_target\":\"pon-nakamoto-v1\",\"implementation_status\":\"native-development-profiles-not-publicly-qualified\",\"production_consensus_activation\":false}}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/001-default-ordinary-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-ordinary-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--bin",
+          "trnm-pon-node",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 121.76049253810197,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/001-default-ordinary-build/stderr.raw",
+        "observed_bytes": 4286,
+        "tail_offset": 190,
+        "tail_bytes": 4096,
+        "tail_sha256": "6edcdf343feeb1e9d24cb99282ac21d60880b73ee62e16661fc3c921de6c3d18",
+        "tail": "proc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling find-msvc-tools v0.1.9\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling cpufeatures v0.2.17\n   Compiling syn v2.0.117\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling syn v3.0.9\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling cfg_aliases v0.2.2\n   Compiling pkg-config v0.3.32\n   Compiling vcpkg v0.2.15\n   Compiling digest v0.10.7\n   Compiling curve25519-dalek v5.1.0\n   Compiling libsqlite3-sys v0.39.1\n   Compiling signature v3.0.0\n   Compiling bitflags v2.11.0\n   Compiling autocfg v1.5.1\n   Compiling winnow v1.0.4\n   Compiling equivalent v1.0.2\n   Compiling zmij v1.0.21\n   Compiling hashbrown v0.16.1\n   Compiling cpufeatures v0.3.1\n   Compiling libc v0.2.184\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling num-traits v0.2.19\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde v1.0.229\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling serde_json v1.0.149\n   Compiling subtle v2.6.1\n   Compiling foldhash v0.2.0\n   Compiling hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling memchr v2.8.0\n   Compiling itoa v1.0.18\n   Compiling thiserror v1.0.69\n   Compiling ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling fallible-iterator v0.3.0\n   Compiling once_cell v1.21.4\n   Compiling sponge-cursor v0.1.0\n   Compiling smallvec v1.15.1\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling anyhow v1.0.103\n   Compiling rusqlite v0.41.1\n   Compiling shake v0.1.0\n   Compiling borsh-derive v1.8.1\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling ml-dsa v0.1.1\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n   Compiling linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling tempfile v3.27.0\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 2m 01s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/001-default-ordinary-build/stdout.raw",
+        "observed_bytes": 117622,
+        "tail_offset": 116598,
+        "tail_bytes": 1024,
+        "tail_sha256": "ba80445e654110d94cbfc20391a8b2c7bebf402221667fdd764c7505ba55e0e0",
+        "tail": "/targets/default/ordinary/debug/deps/libtrnm_pon_node-be46eb514d5373c9.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node",
+          "target": {
+            "kind": [
+              "bin"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "trnm-pon-node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "exists": true,
+          "bytes": 43180280,
+          "mtime_ns": 1798027398904181806,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/002-default-unit-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--no-run",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 651.3437374290079,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/002-default-unit-build/stderr.raw",
+        "observed_bytes": 4392,
+        "tail_offset": 296,
+        "tail_bytes": 4096,
+        "tail_sha256": "961322f90695d3242792de249437808db2780a68af2c00a1b2d4b1e8f7dc0b53",
+        "tail": "oc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling find-msvc-tools v0.1.9\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling cpufeatures v0.2.17\n   Compiling syn v2.0.117\n   Compiling digest v0.11.3\n   Compiling syn v3.0.9\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling pkg-config v0.3.32\n   Compiling vcpkg v0.2.15\n   Compiling cfg_aliases v0.2.2\n   Compiling digest v0.10.7\n   Compiling libsqlite3-sys v0.39.1\n   Compiling curve25519-dalek v5.1.0\n   Compiling signature v3.0.0\n   Compiling winnow v1.0.4\n   Compiling autocfg v1.5.1\n   Compiling libc v0.2.184\n   Compiling zmij v1.0.21\n   Compiling cpufeatures v0.3.1\n   Compiling equivalent v1.0.2\n   Compiling hashbrown v0.16.1\n   Compiling bitflags v2.11.0\n   Compiling num-traits v0.2.19\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde_json v1.0.149\n   Compiling subtle v2.6.1\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling foldhash v0.2.0\n   Compiling serde v1.0.229\n   Compiling hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling itoa v1.0.18\n   Compiling thiserror v1.0.69\n   Compiling memchr v2.8.0\n   Compiling ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling anyhow v1.0.103\n   Compiling sponge-cursor v0.1.0\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling fallible-iterator v0.3.0\n   Compiling once_cell v1.21.4\n   Compiling smallvec v1.15.1\n   Compiling rusqlite v0.41.1\n   Compiling borsh-derive v1.8.1\n   Compiling shake v0.1.0\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling ml-dsa v0.1.1\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n   Compiling linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 10m 51s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/002-default-unit-build/stdout.raw",
+        "observed_bytes": 115754,
+        "tail_offset": 114730,
+        "tail_bytes": 1024,
+        "tail_sha256": "7d6a80218776da31464cb18ac88962a738a187a0ce9183c74f52d320a0988929",
+        "tail": "eps/libtrnm_mvcc_fee-34c08e42483adaaa.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"lib\"],\"crate_types\":[\"lib\"],\"name\":\"trnm_pon_node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":true},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_pon_node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": true
+          },
+          "exists": true,
+          "bytes": 160170552,
+          "mtime_ns": 1798028051619844665,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/003-default-integration-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-integration-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--no-run",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 308.90296550886706,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/003-default-integration-build/stderr.raw",
+        "observed_bytes": 4235,
+        "tail_offset": 139,
+        "tail_bytes": 4096,
+        "tail_sha256": "b03e3b4b5e6bfeb39a78c5a0e1daaeb1e4b09e70fcde16c13f8a9000780adf95",
+        "tail": "roc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling shlex v1.3.0\n   Compiling find-msvc-tools v0.1.9\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling cpufeatures v0.2.17\n   Compiling syn v3.0.9\n   Compiling crypto-common v0.2.2\n   Compiling block-buffer v0.12.1\n   Compiling digest v0.11.3\n   Compiling syn v2.0.117\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling cfg_aliases v0.2.2\n   Compiling vcpkg v0.2.15\n   Compiling pkg-config v0.3.32\n   Compiling digest v0.10.7\n   Compiling libsqlite3-sys v0.39.1\n   Compiling curve25519-dalek v5.1.0\n   Compiling signature v3.0.0\n   Compiling zmij v1.0.21\n   Compiling winnow v1.0.4\n   Compiling bitflags v2.11.0\n   Compiling cpufeatures v0.3.1\n   Compiling autocfg v1.5.1\n   Compiling libc v0.2.184\n   Compiling equivalent v1.0.2\n   Compiling hashbrown v0.16.1\n   Compiling num-traits v0.2.19\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde v1.0.229\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling serde_json v1.0.149\n   Compiling subtle v2.6.1\n   Compiling foldhash v0.2.0\n   Compiling hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling memchr v2.8.0\n   Compiling thiserror v1.0.69\n   Compiling itoa v1.0.18\n   Compiling ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling sponge-cursor v0.1.0\n   Compiling anyhow v1.0.103\n   Compiling fallible-iterator v0.3.0\n   Compiling once_cell v1.21.4\n   Compiling smallvec v1.15.1\n   Compiling borsh-derive v1.8.1\n   Compiling rusqlite v0.41.1\n   Compiling shake v0.1.0\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling ml-dsa v0.1.1\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling linux-raw-sys v0.12.1\n   Compiling getrandom v0.4.2\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 5m 08s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/003-default-integration-build/stdout.raw",
+        "observed_bytes": 119297,
+        "tail_offset": 118273,
+        "tail_bytes": 1024,
+        "tail_sha256": "59de4fac5e617eb95af2cb8365cbbf2787ff65c7154450507d7c3f89d41f5c0c",
+        "tail": "3-hia-target-20261223/targets/default/integration/debug/deps/native_node-6e8baaa29c268544\",\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+          "target": {
+            "kind": [
+              "test"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "native_node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+            "edition": "2021",
+            "doc": false,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": true
+          },
+          "exists": true,
+          "bytes": 14426496,
+          "mtime_ns": 1798028354839368474,
+          "elf_magic": true
+        },
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/trnm-pon-node",
+          "target": {
+            "kind": [
+              "bin"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "trnm-pon-node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "exists": true,
+          "bytes": 22380120,
+          "mtime_ns": 1798028362549127412,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/004-default-unit-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "store::init_marker_tests::",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.00841474998742342,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/004-default-unit-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/004-default-unit-roster/stdout.raw",
+        "observed_bytes": 477,
+        "tail_offset": 0,
+        "tail_bytes": 477,
+        "tail_sha256": "a6cb5d6813722803fac046e7f2d949409edda2b84b3088fc8f47561cc6e97b13",
+        "tail": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors: test\nstore::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors: test\nstore::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state: test\nstore::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution: test\nstore::init_marker_tests::initialization_marker_special_file_child: test\n\n5 tests, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/005-default-ignored-child-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-ignored-child-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--ignored",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_special_file_child",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.008312146179378033,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/005-default-ignored-child-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/005-default-ignored-child-roster/stdout.raw",
+        "observed_bytes": 95,
+        "tail_offset": 0,
+        "tail_bytes": 95,
+        "tail_sha256": "89ced34f15bfdc607cc8c0404a02ac628c335bcf556915b6e28af99c6eda9848",
+        "tail": "store::init_marker_tests::initialization_marker_special_file_child: test\n\n1 test, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/006-default-integration-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-integration-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.004032836761325598,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/006-default-integration-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/006-default-integration-roster/stdout.raw",
+        "observed_bytes": 92,
+        "tail_offset": 0,
+        "tail_bytes": 92,
+        "tail_sha256": "4c41fad37d7879182b3150caf0a7832b7db7efbf8388cc67c89d94af8390fc2e",
+        "tail": "test_initialization_process_cuts_recover_only_the_owned_context: test\n\n1 test, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/007-default-unit-test-0",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-test-0",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 0.06454885005950928,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/007-default-unit-test-0/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/007-default-unit-test-0/stdout.raw",
+        "observed_bytes": 216,
+        "tail_offset": 0,
+        "tail_bytes": 216,
+        "tail_sha256": "eb93b53315b6467c0a835e6a2a0ff0a7575b67a4289dd67dadb7c4b0a0667b23",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.05s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/008-default-unit-test-1",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-test-1",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 13.512180884368718,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/008-default-unit-test-1/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/008-default-unit-test-1/stdout.raw",
+        "observed_bytes": 207,
+        "tail_offset": 0,
+        "tail_bytes": 207,
+        "tail_sha256": "46775e30e08cfd966a0a8efb4a4f4a0c7e6b857d1167d789c8de933e27d3bc91",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_preserves_exact_context_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 13.49s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/009-default-unit-test-2",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-test-2",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 1.8200146681629121,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/009-default-unit-test-2/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/009-default-unit-test-2/stdout.raw",
+        "observed_bytes": 215,
+        "tail_offset": 0,
+        "tail_bytes": 215,
+        "tail_sha256": "6229f101187afc311b60fb6f1807d8cb828960a8629a78660880b5aa478429b8",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.78s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/010-default-unit-test-3",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-unit-test-3",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 3.0727944653481245,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/010-default-unit-test-3/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/010-default-unit-test-3/stdout.raw",
+        "observed_bytes": 228,
+        "tail_offset": 0,
+        "tail_bytes": 228,
+        "tail_sha256": "2db13aec2bb1796c72fb5b4476627883de6e78125c883d6e33c2b1bce8a86773",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.04s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/011-default-initialization-process-cuts",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-initialization-process-cuts",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 0.8670639619231224,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stdout.raw",
+        "observed_bytes": 339,
+        "tail_offset": 0,
+        "tail_bytes": 339,
+        "tail_sha256": "c86f59c5dcef96b07243bdfc151721f41057eaea449500d4646b7ef47c83e47f",
+        "tail": "\nrunning 1 test\ntest test_initialization_process_cuts_recover_only_the_owned_context ... actual child exit86 at init-intent\nactual child exit86 at init-schema\nactual child exit86 at init-before-commit\nactual child exit86 at init-committed\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.83s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/012-default-strict-clippy",
+      "command_record_exists": true,
+      "command": {
+        "label": "default-strict-clippy",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--bin",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--message-format=json-render-diagnostics",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "seconds": 85.57126011373475,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/012-default-strict-clippy/stderr.raw",
+        "observed_bytes": 4390,
+        "tail_offset": 294,
+        "tail_bytes": 4096,
+        "tail_sha256": "7b2b8260838228e433c2610443d3cbe3c2e0460509d2c1dbc50e48464b6a134e",
+        "tail": "piling unicode-ident v1.0.24\n   Compiling quote v1.0.45\n   Compiling find-msvc-tools v0.1.9\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n    Checking cfg-if v1.0.4\n    Checking cmov v0.5.4\n    Checking ctutils v0.4.6\n    Checking zeroize v1.9.1\n    Checking hybrid-array v0.4.15\n   Compiling syn v3.0.9\n    Checking block-buffer v0.12.1\n    Checking crypto-common v0.2.2\n    Checking digest v0.11.3\n   Compiling syn v2.0.117\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n   Compiling pkg-config v0.3.32\n   Compiling cfg_aliases v0.2.2\n   Compiling vcpkg v0.2.15\n    Checking digest v0.10.7\n   Compiling curve25519-dalek v5.1.0\n   Compiling libsqlite3-sys v0.39.1\n    Checking signature v3.0.0\n   Compiling equivalent v1.0.2\n   Compiling autocfg v1.5.1\n   Compiling hashbrown v0.16.1\n    Checking cpufeatures v0.3.1\n   Compiling zmij v1.0.21\n   Compiling winnow v1.0.4\n    Checking cpufeatures v0.2.17\n    Checking bitflags v2.11.0\n   Compiling libc v0.2.184\n    Checking sha2 v0.10.9\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling num-traits v0.2.19\n   Compiling curve25519-dalek-derive v0.1.1\n    Checking subtle v2.6.1\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling serde v1.0.229\n   Compiling serde_json v1.0.149\n    Checking foldhash v0.2.0\n    Checking hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n    Checking sha2 v0.11.1\n    Checking ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n    Checking itoa v1.0.18\n   Compiling thiserror v1.0.69\n    Checking memchr v2.8.0\n    Checking ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n    Checking hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n    Checking keccak v0.2.2\n    Checking smallvec v1.15.1\n    Checking sponge-cursor v0.1.0\n   Compiling anyhow v1.0.103\n    Checking fallible-iterator v0.3.0\n    Checking fallible-streaming-iterator v0.1.9\n   Compiling once_cell v1.21.4\n   Compiling borsh-derive v1.8.1\n    Checking rusqlite v0.41.1\n    Checking shake v0.1.0\n    Checking module-lattice v0.2.3\n    Checking hex v0.4.3\n    Checking ml-dsa v0.1.1\n    Checking trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n    Checking trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n    Checking linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n    Checking trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n    Checking fs2 v0.4.3\n    Checking getrandom v0.2.17\n    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n    Checking trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n    Checking trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n    Checking trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n    Checking trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 1m 25s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/012-default-strict-clippy/stdout.raw",
+        "observed_bytes": 110438,
+        "tail_offset": 109414,
+        "tail_bytes": 1024,
+        "tail_sha256": "12914dc9b9c4716dbfdd6f6bf05b2eab2db76739e0db45f19e53dfcad1dc0cfa",
+        "tail": "t\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/clippy/debug/deps/libnative_node-559eb64b81293afe.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/clippy/debug/deps/libtrnm_pon_node-c44eab8931ebe191.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/000-selected-metadata",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-metadata",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu",
+          "--features",
+          "trnm-pon-node/hia-node-init-io-native"
+        ],
+        "returncode": 0,
+        "seconds": 0.6769160209223628,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+        "observed_bytes": 156,
+        "tail_offset": 0,
+        "tail_bytes": 156,
+        "tail_sha256": "11fca5a9ed41b89c9405e220a9fd6b471fdc9e7641b3d830bfafc04e615ae753",
+        "tail": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/000-selected-metadata/stdout.raw",
+        "observed_bytes": 695739,
+        "tail_offset": 694715,
+        "tail_bytes": 1024,
+        "tail_sha256": "d68c3ad9712207dc74faca08a2f775123c0744bc44543d8851141f6ef1f2cdcd",
+        "tail": "istry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0\",\"dep_kinds\":[{\"kind\":null,\"target\":null}]}],\"features\":[\"alloc\",\"ascii\",\"binary\",\"default\",\"parser\",\"std\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zeroize@1.9.1\",\"dependencies\":[],\"deps\":[],\"features\":[\"alloc\",\"default\"]},{\"id\":\"registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21\",\"dependencies\":[],\"deps\":[],\"features\":[]}],\"root\":null},\"target_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/selected\",\"build_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/selected\",\"version\":1,\"workspace_root\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium\",\"metadata\":{\"trnm\":{\"lane\":\"chain-protocol\",\"development_target\":\"pon-nakamoto-v1\",\"implementation_status\":\"native-development-profiles-not-publicly-qualified\",\"production_consensus_activation\":false}}}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/001-selected-ordinary-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-ordinary-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--bin",
+          "trnm-pon-node",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 121.63230580976233,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/001-selected-ordinary-build/stderr.raw",
+        "observed_bytes": 4286,
+        "tail_offset": 190,
+        "tail_bytes": 4096,
+        "tail_sha256": "982eb39ac6012ea1da993b093d56b7d7a4cf5e17d888bb0ffa20e1049140cb35",
+        "tail": "proc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling shlex v1.3.0\n   Compiling find-msvc-tools v0.1.9\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling cpufeatures v0.2.17\n   Compiling syn v3.0.9\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling digest v0.11.3\n   Compiling syn v2.0.117\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling cfg_aliases v0.2.2\n   Compiling vcpkg v0.2.15\n   Compiling pkg-config v0.3.32\n   Compiling digest v0.10.7\n   Compiling libsqlite3-sys v0.39.1\n   Compiling curve25519-dalek v5.1.0\n   Compiling signature v3.0.0\n   Compiling equivalent v1.0.2\n   Compiling libc v0.2.184\n   Compiling bitflags v2.11.0\n   Compiling winnow v1.0.4\n   Compiling zmij v1.0.21\n   Compiling cpufeatures v0.3.1\n   Compiling hashbrown v0.16.1\n   Compiling autocfg v1.5.1\n   Compiling num-traits v0.2.19\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde_json v1.0.149\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling serde v1.0.229\n   Compiling foldhash v0.2.0\n   Compiling subtle v2.6.1\n   Compiling hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling itoa v1.0.18\n   Compiling memchr v2.8.0\n   Compiling thiserror v1.0.69\n   Compiling ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling fallible-iterator v0.3.0\n   Compiling smallvec v1.15.1\n   Compiling sponge-cursor v0.1.0\n   Compiling once_cell v1.21.4\n   Compiling anyhow v1.0.103\n   Compiling borsh-derive v1.8.1\n   Compiling shake v0.1.0\n   Compiling rusqlite v0.41.1\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling ml-dsa v0.1.1\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling linux-raw-sys v0.12.1\n   Compiling getrandom v0.4.2\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 2m 01s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/001-selected-ordinary-build/stdout.raw",
+        "observed_bytes": 118247,
+        "tail_offset": 117223,
+        "tail_bytes": 1024,
+        "tail_sha256": "50dcbfcfa233d6f3f51ac43d97f9a056bff959d2318840835ddf8d1d430e9004",
+        "tail": "bug/deps/libtrnm_pon_node-2929fdcb3f58a732.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node",
+          "target": {
+            "kind": [
+              "bin"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "trnm-pon-node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "0",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "exists": true,
+          "bytes": 43318312,
+          "mtime_ns": 1798027398912181558,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/002-selected-unit-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--no-run",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 651.1327043161727,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/002-selected-unit-build/stderr.raw",
+        "observed_bytes": 4392,
+        "tail_offset": 296,
+        "tail_bytes": 4096,
+        "tail_sha256": "21ef83eb092bf08c133939998227e0d4280151c17d3a83767eec8ff0a6d34a50",
+        "tail": "oc-macro2 v1.0.106\n   Compiling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling shlex v1.3.0\n   Compiling find-msvc-tools v0.1.9\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling cpufeatures v0.2.17\n   Compiling syn v2.0.117\n   Compiling digest v0.11.3\n   Compiling syn v3.0.9\n   Compiling sha2-asm v0.6.4\n   Compiling serde_core v1.0.229\n   Compiling semver v1.0.27\n   Compiling rustc_version v0.4.1\n   Compiling block-buffer v0.10.4\n   Compiling crypto-common v0.1.7\n   Compiling pkg-config v0.3.32\n   Compiling cfg_aliases v0.2.2\n   Compiling vcpkg v0.2.15\n   Compiling digest v0.10.7\n   Compiling libsqlite3-sys v0.39.1\n   Compiling curve25519-dalek v5.1.0\n   Compiling signature v3.0.0\n   Compiling equivalent v1.0.2\n   Compiling autocfg v1.5.1\n   Compiling winnow v1.0.4\n   Compiling libc v0.2.184\n   Compiling zmij v1.0.21\n   Compiling bitflags v2.11.0\n   Compiling hashbrown v0.16.1\n   Compiling cpufeatures v0.3.1\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling num-traits v0.2.19\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde_json v1.0.149\n   Compiling serde v1.0.229\n   Compiling subtle v2.6.1\n   Compiling foldhash v0.2.0\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling hashbrown v0.17.1\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling thiserror v1.0.69\n   Compiling memchr v2.8.0\n   Compiling itoa v1.0.18\n   Compiling ed25519-dalek v3.0.0\n   Compiling hashlink v0.12.2\n   Compiling proc-macro-crate v3.5.0\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling fallible-iterator v0.3.0\n   Compiling sponge-cursor v0.1.0\n   Compiling once_cell v1.21.4\n   Compiling anyhow v1.0.103\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling smallvec v1.15.1\n   Compiling rusqlite v0.41.1\n   Compiling borsh-derive v1.8.1\n   Compiling shake v0.1.0\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling ml-dsa v0.1.1\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n   Compiling linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 10m 51s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/002-selected-unit-build/stdout.raw",
+        "observed_bytes": 116347,
+        "tail_offset": 115323,
+        "tail_bytes": 1024,
+        "tail_sha256": "5a0fa92880c6a1b0fd0250df2d01287bf49b841dcba3d8d50dda123d8bfb75e1",
+        "tail": "2483adaaa.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"lib\"],\"crate_types\":[\"lib\"],\"name\":\"trnm_pon_node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":true},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+          "target": {
+            "kind": [
+              "lib"
+            ],
+            "crate_types": [
+              "lib"
+            ],
+            "name": "trnm_pon_node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": true,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": true
+          },
+          "exists": true,
+          "bytes": 160307968,
+          "mtime_ns": 1798028051698842198,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/003-selected-integration-build",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-integration-build",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--no-run",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "returncode": 0,
+        "seconds": 310.148459544871,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/003-selected-integration-build/stderr.raw",
+        "observed_bytes": 4235,
+        "tail_offset": 139,
+        "tail_bytes": 4096,
+        "tail_sha256": "cd81d6f0b9288b82015eb1a94fe8f4d77f75c8cdd483ada8764f105b7c35a466",
+        "tail": "roc-macro2 v1.0.106\n   Compiling unicode-ident v1.0.24\n   Compiling quote v1.0.45\n   Compiling find-msvc-tools v0.1.9\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n   Compiling cmov v0.5.4\n   Compiling ctutils v0.4.6\n   Compiling zeroize v1.9.1\n   Compiling hybrid-array v0.4.15\n   Compiling cpufeatures v0.2.17\n   Compiling block-buffer v0.12.1\n   Compiling crypto-common v0.2.2\n   Compiling syn v2.0.117\n   Compiling digest v0.11.3\n   Compiling syn v3.0.9\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n   Compiling crypto-common v0.1.7\n   Compiling block-buffer v0.10.4\n   Compiling pkg-config v0.3.32\n   Compiling vcpkg v0.2.15\n   Compiling cfg_aliases v0.2.2\n   Compiling digest v0.10.7\n   Compiling curve25519-dalek v5.1.0\n   Compiling libsqlite3-sys v0.39.1\n   Compiling signature v3.0.0\n   Compiling hashbrown v0.16.1\n   Compiling bitflags v2.11.0\n   Compiling cpufeatures v0.3.1\n   Compiling zmij v1.0.21\n   Compiling equivalent v1.0.2\n   Compiling libc v0.2.184\n   Compiling winnow v1.0.4\n   Compiling autocfg v1.5.1\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling num-traits v0.2.19\n   Compiling indexmap v2.13.1\n   Compiling sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n   Compiling serde v1.0.229\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling serde_json v1.0.149\n   Compiling foldhash v0.2.0\n   Compiling subtle v2.6.1\n   Compiling hashbrown v0.17.1\n   Compiling toml_edit v0.25.13+spec-1.1.0\n   Compiling sha2 v0.11.1\n   Compiling ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n   Compiling thiserror v1.0.69\n   Compiling itoa v1.0.18\n   Compiling memchr v2.8.0\n   Compiling ed25519-dalek v3.0.0\n   Compiling proc-macro-crate v3.5.0\n   Compiling hashlink v0.12.2\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n   Compiling keccak v0.2.2\n   Compiling once_cell v1.21.4\n   Compiling smallvec v1.15.1\n   Compiling fallible-iterator v0.3.0\n   Compiling anyhow v1.0.103\n   Compiling sponge-cursor v0.1.0\n   Compiling fallible-streaming-iterator v0.1.9\n   Compiling shake v0.1.0\n   Compiling rusqlite v0.41.1\n   Compiling borsh-derive v1.8.1\n   Compiling module-lattice v0.2.3\n   Compiling hex v0.4.3\n   Compiling trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n   Compiling ml-dsa v0.1.1\n   Compiling rustix v1.1.6\n   Compiling trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n   Compiling linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n   Compiling trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 5m 10s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/003-selected-integration-build/stdout.raw",
+        "observed_bytes": 119953,
+        "tail_offset": 118929,
+        "tail_bytes": 1024,
+        "tail_sha256": "7591790c6208502984dd9ca4f4a7570e999a045d39d622c532633778cdc6b405",
+        "tail": "/selected/integration/debug/deps/native_node-b0210049697f91f6\",\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+          "target": {
+            "kind": [
+              "test"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "native_node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+            "edition": "2021",
+            "doc": false,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": true
+          },
+          "exists": true,
+          "bytes": 14564880,
+          "mtime_ns": 1798028356280323420,
+          "elf_magic": true
+        },
+        {
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/trnm-pon-node",
+          "target": {
+            "kind": [
+              "bin"
+            ],
+            "crate_types": [
+              "bin"
+            ],
+            "name": "trnm-pon-node",
+            "src_path": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs",
+            "edition": "2021",
+            "doc": true,
+            "doctest": false,
+            "test": true
+          },
+          "profile": {
+            "opt_level": "3",
+            "debuginfo": 0,
+            "debug_assertions": true,
+            "overflow_checks": true,
+            "test": false
+          },
+          "exists": true,
+          "bytes": 22519264,
+          "mtime_ns": 1798028364242074478,
+          "elf_magic": true
+        }
+      ],
+      "cargo_build_finished_records": [
+        {
+          "reason": "build-finished",
+          "success": true
+        }
+      ]
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/004-selected-unit-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "store::init_marker_tests::",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.008209288120269775,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/004-selected-unit-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/004-selected-unit-roster/stdout.raw",
+        "observed_bytes": 477,
+        "tail_offset": 0,
+        "tail_bytes": 477,
+        "tail_sha256": "a6cb5d6813722803fac046e7f2d949409edda2b84b3088fc8f47561cc6e97b13",
+        "tail": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors: test\nstore::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors: test\nstore::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state: test\nstore::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution: test\nstore::init_marker_tests::initialization_marker_special_file_child: test\n\n5 tests, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/005-selected-ignored-child-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-ignored-child-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--ignored",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_special_file_child",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.00811632489785552,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stdout.raw",
+        "observed_bytes": 95,
+        "tail_offset": 0,
+        "tail_bytes": 95,
+        "tail_sha256": "89ced34f15bfdc607cc8c0404a02ac628c335bcf556915b6e28af99c6eda9848",
+        "tail": "store::init_marker_tests::initialization_marker_special_file_child: test\n\n1 test, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/006-selected-integration-roster",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-integration-roster",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--list"
+        ],
+        "returncode": 0,
+        "seconds": 0.004193691071122885,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/006-selected-integration-roster/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/006-selected-integration-roster/stdout.raw",
+        "observed_bytes": 92,
+        "tail_offset": 0,
+        "tail_bytes": 92,
+        "tail_sha256": "4c41fad37d7879182b3150caf0a7832b7db7efbf8388cc67c89d94af8390fc2e",
+        "tail": "test_initialization_process_cuts_recover_only_the_owned_context: test\n\n1 test, 0 benchmarks\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/007-selected-unit-test-0",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-test-0",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 0.03227124409750104,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/007-selected-unit-test-0/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/007-selected-unit-test-0/stdout.raw",
+        "observed_bytes": 216,
+        "tail_offset": 0,
+        "tail_bytes": 216,
+        "tail_sha256": "c1b0a91facc20dc788c88b25ac521b8dcffab36d029a3fe3d205b7a82476bc0c",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.03s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/008-selected-unit-test-1",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-test-1",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 12.046128569636494,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/008-selected-unit-test-1/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/008-selected-unit-test-1/stdout.raw",
+        "observed_bytes": 207,
+        "tail_offset": 0,
+        "tail_bytes": 207,
+        "tail_sha256": "fc5daaa2dc13a2286444cf635125e0094fef3f699019327306bef7c1c784454a",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_preserves_exact_context_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 12.00s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/009-selected-unit-test-2",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-test-2",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 1.7693803617730737,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/009-selected-unit-test-2/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/009-selected-unit-test-2/stdout.raw",
+        "observed_bytes": 215,
+        "tail_offset": 0,
+        "tail_bytes": 215,
+        "tail_sha256": "2205ed567cb91e7949fb224bc5b5c115329fc97ee018d7909152281cdb8d370c",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.75s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/010-selected-unit-test-3",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-unit-test-3",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 3.0227724220603704,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/010-selected-unit-test-3/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/010-selected-unit-test-3/stdout.raw",
+        "observed_bytes": 228,
+        "tail_offset": 0,
+        "tail_bytes": 228,
+        "tail_sha256": "fa87a02d66af2598eba83075881303432fca6c80154f0ba2adf9a3c02de4d093",
+        "tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.00s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-initialization-process-cuts",
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "returncode": 0,
+        "seconds": 0.7669628616422415,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stderr.raw",
+        "observed_bytes": 0,
+        "tail_offset": 0,
+        "tail_bytes": 0,
+        "tail_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tail": ""
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stdout.raw",
+        "observed_bytes": 339,
+        "tail_offset": 0,
+        "tail_bytes": 339,
+        "tail_sha256": "7bdd2fb52de683df0a5c236d6d9a01ee50475f84a82fbee2fbb403cd503ae56e",
+        "tail": "\nrunning 1 test\ntest test_initialization_process_cuts_recover_only_the_owned_context ... actual child exit86 at init-intent\nactual child exit86 at init-schema\nactual child exit86 at init-before-commit\nactual child exit86 at init-committed\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.75s\n\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/012-selected-strict-clippy",
+      "command_record_exists": true,
+      "command": {
+        "label": "selected-strict-clippy",
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--bin",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "seconds": 85.34642237937078,
+        "timed_out": false,
+        "launch_error": null
+      },
+      "stderr": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/012-selected-strict-clippy/stderr.raw",
+        "observed_bytes": 4390,
+        "tail_offset": 294,
+        "tail_bytes": 4096,
+        "tail_sha256": "f606230545c34b4c79d06e5b8692ad6c47e449839129e3a9cbd52051bd3dfe02",
+        "tail": "piling quote v1.0.45\n   Compiling unicode-ident v1.0.24\n   Compiling find-msvc-tools v0.1.9\n   Compiling shlex v1.3.0\n   Compiling cc v1.2.59\n    Checking cmov v0.5.4\n    Checking cfg-if v1.0.4\n    Checking ctutils v0.4.6\n    Checking zeroize v1.9.1\n    Checking hybrid-array v0.4.15\n   Compiling syn v3.0.9\n    Checking crypto-common v0.2.2\n    Checking block-buffer v0.12.1\n    Checking digest v0.11.3\n   Compiling syn v2.0.117\n   Compiling sha2-asm v0.6.4\n   Compiling semver v1.0.27\n   Compiling serde_core v1.0.229\n   Compiling rustc_version v0.4.1\n    Checking block-buffer v0.10.4\n    Checking crypto-common v0.1.7\n   Compiling pkg-config v0.3.32\n   Compiling vcpkg v0.2.15\n   Compiling cfg_aliases v0.2.2\n    Checking digest v0.10.7\n   Compiling curve25519-dalek v5.1.0\n   Compiling libsqlite3-sys v0.39.1\n    Checking signature v3.0.0\n   Compiling equivalent v1.0.2\n    Checking cpufeatures v0.2.17\n   Compiling autocfg v1.5.1\n   Compiling hashbrown v0.16.1\n   Compiling winnow v1.0.4\n    Checking bitflags v2.11.0\n   Compiling libc v0.2.184\n   Compiling zmij v1.0.21\n    Checking cpufeatures v0.3.1\n   Compiling toml_parser v1.1.3+spec-1.1.0\n   Compiling indexmap v2.13.1\n   Compiling num-traits v0.2.19\n    Checking sha2 v0.10.9\n   Compiling curve25519-dalek-derive v0.1.1\n    Checking subtle v2.6.1\n   Compiling serde_json v1.0.149\n   Compiling serde v1.0.229\n    Checking foldhash v0.2.0\n   Compiling toml_datetime v1.1.1+spec-1.1.0\n   Compiling toml_edit v0.25.13+spec-1.1.0\n    Checking hashbrown v0.17.1\n    Checking sha2 v0.11.1\n    Checking ed25519 v3.0.0\n   Compiling serde_derive v1.0.229\n    Checking memchr v2.8.0\n   Compiling thiserror v1.0.69\n    Checking itoa v1.0.18\n    Checking ed25519-dalek v3.0.0\n    Checking hashlink v0.12.2\n   Compiling proc-macro-crate v3.5.0\n   Compiling borsh v1.8.1\n   Compiling thiserror-impl v1.0.69\n    Checking keccak v0.2.2\n    Checking fallible-streaming-iterator v0.1.9\n    Checking sponge-cursor v0.1.0\n   Compiling once_cell v1.21.4\n    Checking fallible-iterator v0.3.0\n    Checking smallvec v1.15.1\n   Compiling anyhow v1.0.103\n    Checking rusqlite v0.41.1\n   Compiling borsh-derive v1.8.1\n    Checking shake v0.1.0\n    Checking module-lattice v0.2.3\n    Checking hex v0.4.3\n    Checking trnm-protocol v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-protocol)\n    Checking ml-dsa v0.1.1\n   Compiling rustix v1.1.6\n    Checking trnm-crypto-primitives v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-crypto-primitives)\n   Compiling getrandom v0.4.2\n    Checking linux-raw-sys v0.12.1\n   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-sqlite-io-boundary)\n   Compiling nix v0.30.1\n    Checking trnm-task-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n    Checking getrandom v0.2.17\n    Checking fs2 v0.4.3\n    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n    Checking trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n    Checking trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n    Checking trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n    Checking trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 1m 25s\n"
+      },
+      "stdout": {
+        "exists": true,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/012-selected-strict-clippy/stdout.raw",
+        "observed_bytes": 111021,
+        "tail_offset": 109997,
+        "tail_bytes": 1024,
+        "tail_sha256": "c83e9a602509a899c583b3603db96f509b1c7aebdb9feecfe9f52a5ffda64d08",
+        "tail": "-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/clippy/debug/deps/libnative_node-2e612b3aa5267375.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"compiler-artifact\",\"package_id\":\"path+file:///home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node#0.1.0\",\"manifest_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/clippy/debug/deps/libtrnm_pon_node-e7ebd5ca715edb60.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+      },
+      "compiler_executable_artifacts": [],
+      "cargo_build_finished_records": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a2dca8fa-d253-12ed9\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"52756e6e696e6720707265666c696768743b2065787065637465642074657374733a20300a52756e6e696e672063692d696e67726573733b2065787065637465642074657374733a2031370a52756e6e696e672070726f6a6563742d626f756e646172793b2065787065637465642074657374733a2032380a52756e6e696e6720736f757263652d6e656761746976653b2065787065637465642074657374733a2031300a52756e6e696e67206170706c69636162696c6974793b2065787065637465642074657374733a2034320a52756e6e696e672063757272656e742d766965773b2065787065637465642074657374733a20310a7b22726573756c74223a202250415353222c202274657374735f6578656375746564223a2039382c202265787065637465645f746573745f636f756e74223a2039382c20226f7574707574223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d736f757263652d67617465732d61352d7631222c20226661696c757265223a206e756c6c7d0a\",\n    \"eof\": true,\n    \"next_offset\": 427,\n    \"offset\": 0,\n    \"size\": 427,\n    \"text\": \"Running preflight; expected tests: 0\\nRunning ci-ingress; expected tests: 17\\nRunning project-boundary; expected tests: 28\\nRunning source-negative; expected tests: 10\\nRunning applicability; expected tests: 42\\nRunning current-view; expected tests: 1\\n{\\\"result\\\": \\\"PASS\\\", \\\"tests_executed\\\": 98, \\\"expected_test_count\\\": 98, \\\"output\\\": \\\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1\\\", \\\"failure\\\": null}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

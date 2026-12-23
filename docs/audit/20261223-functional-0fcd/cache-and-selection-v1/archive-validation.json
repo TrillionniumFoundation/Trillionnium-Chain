@@ -1,0 +1,313 @@
+{
+  "archive_readme_identity": {
+    "bytes": 6862,
+    "sha256": "c3f9b31c73baf92986aecc04db9728d3c8a054c55d68bcb961c29fb30f2f6aa5"
+  },
+  "command_stream_reference_checks": 28,
+  "command_stream_references": [
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/000-preflight/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/000-preflight/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/000-preflight/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/000-preflight/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/000-preflight/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/000-preflight/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/001-cargo-version/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/001-cargo-version/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/001-cargo-version/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/001-cargo-version/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/001-cargo-version/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/001-cargo-version/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/003-default-offline-metadata/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/003-default-offline-metadata/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/003-default-offline-metadata/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/003-default-offline-metadata/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/003-default-offline-metadata/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/003-default-offline-metadata/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/004-selected-offline-metadata/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/004-selected-offline-metadata/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/004-selected-offline-metadata/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/commands/004-selected-offline-metadata/command.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/000-preflight/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/000-preflight/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/000-preflight/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/000-preflight/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/001-cargo-version/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/001-cargo-version/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/001-cargo-version/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/001-cargo-version/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/003-default-offline-metadata/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/003-default-offline-metadata/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/003-default-offline-metadata/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/003-default-offline-metadata/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/004-selected-offline-metadata/stdout.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/dependency-cache-restore-v1/commands/004-selected-offline-metadata/stderr.raw",
+      "source": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/command.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/command.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/command.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/command.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "archive_path": "release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw",
+      "source": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    }
+  ],
+  "copied_files_checked": 45,
+  "edits_confined_to": "docs/audit/20261223-functional-0fcd/",
+  "ignored_archived_files": [],
+  "job_streams_match_retained_reads": true,
+  "markdown_whitespace_checks": [
+    {
+      "path": "cache-and-selection-v1/README.md",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "path": "storage-architecture.zh-CN.md",
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "omitted_local_duplicate_count": 3,
+  "original_delivery_manifest_mapping_checked": true,
+  "original_receipts_and_raw_outputs_unchanged": true,
+  "preflight": "PASS before copying; 29 packages; remote_policy_mutated=false",
+  "relative_markdown_links": [
+    {
+      "href": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "href": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw"
+    },
+    {
+      "href": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw"
+    },
+    {
+      "href": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "href": "cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json"
+    },
+    {
+      "href": "cache-and-selection-v1/README.md",
+      "source": "storage-architecture.zh-CN.md",
+      "target": "cache-and-selection-v1/README.md"
+    },
+    {
+      "href": "archive-scope.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/archive-scope.json"
+    },
+    {
+      "href": "remote-manifest.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/remote-manifest.json"
+    },
+    {
+      "href": "retrieval-receipt.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/retrieval-receipt.json"
+    },
+    {
+      "href": "source-delivery-manifest.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/source-delivery-manifest.json"
+    },
+    {
+      "href": "ORIGINAL_DELIVERY_README.md",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/ORIGINAL_DELIVERY_README.md"
+    },
+    {
+      "href": "archive-validation.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/archive-validation.json"
+    },
+    {
+      "href": "dependency-cache-restore-v1/cache-changes.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/cache-changes.json"
+    },
+    {
+      "href": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw"
+    },
+    {
+      "href": "dependency-cache-restore-v1/summary.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json"
+    },
+    {
+      "href": "dependency-cache-restore-v1/source.before.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/source.before.json"
+    },
+    {
+      "href": "dependency-cache-restore-v1/source.after.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/dependency-cache-restore-v1/source.after.json"
+    },
+    {
+      "href": "jobs/1a2a2beb114-d253-12c14/status.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/jobs/1a2a2beb114-d253-12c14/status.json"
+    },
+    {
+      "href": "release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw"
+    },
+    {
+      "href": "release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw"
+    },
+    {
+      "href": "release-selection-original-808-v1/receipt.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json"
+    },
+    {
+      "href": "release-selection-original-808-v1/prior-bep52-receipt.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/release-selection-original-808-v1/prior-bep52-receipt.json"
+    },
+    {
+      "href": "jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json"
+    },
+    {
+      "href": "controllers/restore_locked_cargo_cache_v1.py",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/controllers/restore_locked_cargo_cache_v1.py"
+    },
+    {
+      "href": "controllers/run_release_selection_original_808_v1.py",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "cache-and-selection-v1/controllers/run_release_selection_original_808_v1.py"
+    },
+    {
+      "href": "../storage-architecture.zh-CN.md",
+      "source": "cache-and-selection-v1/README.md",
+      "target": "storage-architecture.zh-CN.md"
+    }
+  ],
+  "relative_markdown_links_checked": 26,
+  "remote_large_exclusion_count": 8,
+  "remote_selected_originals_checked": 29,
+  "runtime_or_tests_executed_during_merge": false,
+  "schema": "cache-and-selection-audit-archive-validation-v1",
+  "status": "PASS",
+  "storage_report_identity": {
+    "bytes": 28051,
+    "sha256": "59c038baab96d68409ad6c8ad9a8051520c514e3b27a82e38eda153c71123d09"
+  }
+}

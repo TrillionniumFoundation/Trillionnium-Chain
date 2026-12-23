@@ -1,0 +1,29 @@
+{
+  "additional_native_elf_timeout_seconds": 300,
+  "additional_native_methods_per_profile": 21,
+  "additional_profile_executions": 42,
+  "existing_qualifier_commands_budgets_and_rosters": "unchanged",
+  "research_tests_executed": false,
+  "stage_count": 18,
+  "stages": [
+    "preflight",
+    "workspace-fmt",
+    "workspace-metadata",
+    "standalone-qualification",
+    "node-initialization-qualification",
+    "default-account-query",
+    "default-readback-final-write",
+    "default-readback-cancellation",
+    "default-readback-roles",
+    "default-error-classification",
+    "default-active-state-integration",
+    "selected-account-query",
+    "selected-readback-final-write",
+    "selected-readback-cancellation",
+    "selected-readback-roles",
+    "selected-error-classification",
+    "selected-active-state-integration",
+    "default-broader-clippy"
+  ],
+  "wrapper_qualifier_timeout": null
+}

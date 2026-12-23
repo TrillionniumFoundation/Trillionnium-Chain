@@ -1,0 +1,276 @@
+{
+  "schema": "trnm-final-readonly-ref-observation-v1",
+  "refs_observed_at_utc": "2026-12-23T12:00:47Z",
+  "refs_observed_at_local": "2026-12-23T07:00:47-05:00",
+  "client_timezone": "America/New_York",
+  "supporting_reads_completed_utc": "2026-12-23 12:02:10 UTC",
+  "scope": "read-only refs, PR metadata, changed-file inventory, four owner source trees, and integration/status documents",
+  "references": {
+    "chain_main": {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches/main",
+      "request_started_utc": "2026-12-23 12:00:46 UTC",
+      "request_finished_utc": "2026-12-23 12:00:47 UTC",
+      "ref": "main",
+      "sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "commit_time": "2026-11-15T15:24:27Z",
+      "commit_subject": "Consolidate audited branch history and current runtime (#847)"
+    },
+    "chain_hia": {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/branches/feature/chain-hia-native",
+      "request_started_utc": "2026-12-23 12:00:46 UTC",
+      "request_finished_utc": "2026-12-23 12:00:47 UTC",
+      "ref": "feature/chain-hia-native",
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "commit_time": "2026-12-23T06:26:58Z",
+      "commit_subject": "feat(hia): integrate native audit format and directory sync"
+    },
+    "chain_pr949": {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/pulls/949",
+      "request_started_utc": "2026-12-23 12:00:46 UTC",
+      "request_finished_utc": "2026-12-23 12:00:47 UTC",
+      "number": 949,
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "updated_at": "2026-12-23T06:51:16Z",
+      "head_ref": "feature/chain-hia-native",
+      "head_sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "base_ref": "main",
+      "base_sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+    },
+    "hepta_main": {
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/branches/main",
+      "request_started_utc": "2026-12-23 12:00:46 UTC",
+      "request_finished_utc": "2026-12-23 12:00:47 UTC",
+      "ref": "main",
+      "sha": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "commit_time": "2026-12-23T11:30:08Z",
+      "commit_subject": "research(ndu): complete conditional planning proof audit scope and cloud failure diagnosis"
+    }
+  },
+  "baseline_comparison": {
+    "chain_main": {
+      "baseline": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "unchanged": true
+    },
+    "chain_hia": {
+      "baseline": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "unchanged": true
+    },
+    "pr949_head": {
+      "baseline": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "unchanged": true
+    },
+    "hepta_main": {
+      "baseline": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "observed": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "status": "ahead",
+      "ahead_by": 1,
+      "behind_by": 0,
+      "total_commits": 1,
+      "changed_file_count": 9,
+      "additions": 625,
+      "deletions": 1,
+      "all_changed_paths_within": "experiments/multimodal_output_portfolio/native_joint_20261223/",
+      "executable_source_files_changed": 0,
+      "compare_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3...8ff72549f6972c29fa4466e1b77be918ad353b83"
+    }
+  },
+  "changed_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/BLOCKERS_ZH.md",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/FINITE_HORIZON_SPLIT_ZH.md",
+      "status": "added",
+      "additions": 160,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+      "status": "modified",
+      "additions": 7,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/README_ZH.md",
+      "status": "added",
+      "additions": 77,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json",
+      "status": "added",
+      "additions": 154,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 1
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/README.md",
+      "status": "modified",
+      "additions": 9,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/parent_reconciliation.json",
+      "status": "added",
+      "additions": 131,
+      "deletions": 0
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/finite_horizon_review.json",
+      "status": "added",
+      "additions": 24,
+      "deletions": 0
+    }
+  ],
+  "owner_source_trees": [
+    {
+      "path": "codex-rs/hepta-agentd/src",
+      "baseline_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "baseline_tree": "363a92b0c8d105f512dfd13bb30b4108ed9d4a3e",
+      "observed_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "observed_tree": "363a92b0c8d105f512dfd13bb30b4108ed9d4a3e",
+      "unchanged": true,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs/hepta-agentd?ref=8ff72549f6972c29fa4466e1b77be918ad353b83"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src",
+      "baseline_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "baseline_tree": "0937e89f84de7283fe8145fff11a7dd9edd1b698",
+      "observed_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "observed_tree": "0937e89f84de7283fe8145fff11a7dd9edd1b698",
+      "unchanged": true,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs/hepta-neuron?ref=8ff72549f6972c29fa4466e1b77be918ad353b83"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src",
+      "baseline_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "baseline_tree": "f3844aae58811c7629a86436027463cfc060c871",
+      "observed_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "observed_tree": "f3844aae58811c7629a86436027463cfc060c871",
+      "unchanged": true,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs/hepta-learning-artifacts?ref=8ff72549f6972c29fa4466e1b77be918ad353b83"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src",
+      "baseline_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "baseline_tree": "7e5b0e506b187783b5eaa0f13f87865d1dfe5deb",
+      "observed_commit": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "observed_tree": "7e5b0e506b187783b5eaa0f13f87865d1dfe5deb",
+      "unchanged": true,
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/contents/codex-rs/hepta-learning-ledger?ref=8ff72549f6972c29fa4466e1b77be918ad353b83"
+    }
+  ],
+  "assessment": {
+    "cell_agentd_owner_current_or_chain_integration_conclusion_changed": false,
+    "source_scope": "The sole new commit changes nine research documents/JSON status records. Four relevant owner source trees are identical to d7b8b2c and the earlier 17568 baseline.",
+    "integration_docs": "The adapter remains a proposed, unimplemented owner integration. Existing action-table accounting is acknowledged without claiming actual MP1 owner or ordinary Agentd production composition.",
+    "retained_boundaries": [
+      "Cell/Neuron and learning coordinator source conclusions remain scoped to existing implementations.",
+      "Ordinary Agentd provider/trust/state-owner assembly remains unclosed.",
+      "Canonical ProductRunner evaluation provenance and independent consumer acceptance remain unclosed.",
+      "Synthetic/DENY_ALL evidence does not activate CURRENT, FinalUse, production dispatch, or a cross-repository Chain evolution loop."
+    ],
+    "docs_read": [
+      {
+        "path": "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+        "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/8ff72549f6972c29fa4466e1b77be918ad353b83/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+        "evidence_path": "final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md"
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json",
+        "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/8ff72549f6972c29fa4466e1b77be918ad353b83/experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json",
+        "evidence_path": "final-ref-observation-evidence/source-8ff/SCOPE.json"
+      },
+      {
+        "path": "experiments/multimodal_output_portfolio/native_joint_20261223/BLOCKERS_ZH.md",
+        "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/8ff72549f6972c29fa4466e1b77be918ad353b83/experiments/multimodal_output_portfolio/native_joint_20261223/BLOCKERS_ZH.md",
+        "evidence_path": "final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md"
+      }
+    ],
+    "theory_proofs_or_research_workflows_reviewed_or_executed": false,
+    "new_head_tests_executed": 0,
+    "prior_67_or_d7_10_tests_relabelled_as_new_head": false,
+    "supplemental_integration_report_required": false
+  },
+  "documentary_cloud_diagnosis_update": {
+    "evidence_class": "New repository-stated diagnostic record; not an independently observed or rerun cloud job.",
+    "source_url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/8ff72549f6972c29fa4466e1b77be918ad353b83/experiments/multimodal_output_portfolio/native_joint_20261223/SCOPE.json",
+    "scientific_subprocess_started": false,
+    "direct_iopub_error": "ValueError: public_resource_contract_mismatch",
+    "cause": "private CPU600 resource contract submitted with private_inputs=null",
+    "following_observation_error": "FileNotFoundError",
+    "runtime_stop_or_release_confirmed": false,
+    "comment": "The prior FileNotFoundError observation is retained; this commit reports an earlier resource-contract refusal. It supplies no successful cloud experiment or ordinary owner integration."
+  },
+  "actions": {
+    "github_get_only": true,
+    "workflow_or_pr_writes": 0,
+    "tests_run": 0,
+    "repository_source_or_plan_files_modified": 0,
+    "remote_jobs_started": 0
+  },
+  "limitations": [
+    "Point-in-time observations; refs can move after the recorded read interval.",
+    "PR merged=false and mergeable_state=blocked do not establish successful hosted checks.",
+    "Local Native V1/V2 execution reported by the parent is outside this remote-ref observation."
+  ],
+  "evidence_files": [
+    {
+      "path": "final-ref-observation-evidence/chain_main.response.json",
+      "bytes": 6127,
+      "sha256": "29cbed6ec842a6d247f9158e2f6e91c676458b48b213923386763f298134ce5a"
+    },
+    {
+      "path": "final-ref-observation-evidence/chain_hia.response.json",
+      "bytes": 4976,
+      "sha256": "e555436c646e9bc40dad9e59227d8dfc7fb36cbb07c3ada88f20ef70d56d7170"
+    },
+    {
+      "path": "final-ref-observation-evidence/chain_pr949.response.json",
+      "bytes": 30964,
+      "sha256": "79ab4d4ea762d33db33f09438e2ce300933ea293ad757bda65192c4447905ab4"
+    },
+    {
+      "path": "final-ref-observation-evidence/hepta_main.response.json",
+      "bytes": 4094,
+      "sha256": "75484d78902322306322a6869712d564d2cc8c1cb662ee4d5006af568aedefbe"
+    },
+    {
+      "path": "final-ref-observation-evidence/hepta-compare.json",
+      "bytes": 3142,
+      "sha256": "3cbf5037fe67992955d67744a0c84d3a07b3293d22e6c0d0b80558849972d909"
+    },
+    {
+      "path": "final-ref-observation-evidence/hepta-owner-trees.json",
+      "bytes": 2025,
+      "sha256": "0925f9003bc9223c674bfc4e5a79490f87444f5e0e7b42e8f96de6f102fb790f"
+    },
+    {
+      "path": "final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md",
+      "bytes": 7153,
+      "sha256": "788f5588c3fd19528d45d50c5ebb2ca2838822dd65d39c849af2510b27919792"
+    },
+    {
+      "path": "final-ref-observation-evidence/source-8ff/SCOPE.json",
+      "bytes": 7807,
+      "sha256": "a40c309933cfa757d6ea00e10b4cfb816fdb88ad15bf464a362d871ca3536f64"
+    },
+    {
+      "path": "final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md",
+      "bytes": 6114,
+      "sha256": "f65c42f5575b0c5ddd6d9531192b7436279e87bdf484542d667ef96cd647a4fc"
+    }
+  ]
+}

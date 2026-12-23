@@ -1,0 +1,429 @@
+{
+  "schema": "source-gates-evidence-transfer-read-v1",
+  "info": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+    "sha256": "cd366306595d653b4bea7a763e320e946f51ebd852c153e509b9b6ccbb00398a",
+    "size": 2942301,
+    "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+  },
+  "chunks": [
+    {
+      "chunk_sha256": "a6e1c4f7145a1502f0ccfbe2d3b7a64f3d9b7ba8087be6816d34f56f642e17a9",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d035fb1de5615dbabb7ae99b2c901beec8bbe912f0de0da70b65521f07063a82",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "4a90f150b9dcd7a3c8f8ad597f288ecf2c17222f3b0e64fd76e57ca8912c2729",
+      "eof": false,
+      "next_offset": 196608,
+      "offset": 131072,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "0f46bd9c6b05348538d015d55a26e681aeb6d1fff2d2567683664973061cfe6a",
+      "eof": false,
+      "next_offset": 262144,
+      "offset": 196608,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "baf0ef7b5aa2695c847a7e509485057d60f9a32f90cf237ca6999602d75f3a72",
+      "eof": false,
+      "next_offset": 327680,
+      "offset": 262144,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "9519b5e76e6328efee8c48efd5620df3e5611f211cdc3b045decdba5dd4c1f26",
+      "eof": false,
+      "next_offset": 393216,
+      "offset": 327680,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d7f1932e4181f5889a769a8993eefbbf80e119ea5b8abae4b07c6c3453256a36",
+      "eof": false,
+      "next_offset": 458752,
+      "offset": 393216,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "db3f0c51e23a71c7ff682a1e14b735ce2205c1eafb8c9f1d9e8524c5bf9fb166",
+      "eof": false,
+      "next_offset": 524288,
+      "offset": 458752,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "6bfe1c517bb40ea3280681904aa17b8e1d805e5756e4df6fac17e0befe1d66dd",
+      "eof": false,
+      "next_offset": 589824,
+      "offset": 524288,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "2567460a93d5c7b75cf1bf6b485c49dc149a9bfd58ae1fac4a664ae058222809",
+      "eof": false,
+      "next_offset": 655360,
+      "offset": 589824,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "461b9239196d28aacf9a61fd5d76493e36e036069d3e7f5bdf7b037846e3d7ea",
+      "eof": false,
+      "next_offset": 720896,
+      "offset": 655360,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "f1117a287589c4cf1704a0b462f318683e637ec27f8c6f79cda32475d261d170",
+      "eof": false,
+      "next_offset": 786432,
+      "offset": 720896,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "a2ab72409d348c5efa1ab3cbd5941e382e5a4314da821905b173be1c13efd3de",
+      "eof": false,
+      "next_offset": 851968,
+      "offset": 786432,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "355f8d70f05287bf8906138bc0726659d7cc76b33402367b6431638c1bd8e365",
+      "eof": false,
+      "next_offset": 917504,
+      "offset": 851968,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "ee565b3a096409efd9f61b8badaa71984180bcc8e1240429a4188b6a55de689c",
+      "eof": false,
+      "next_offset": 983040,
+      "offset": 917504,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "0fb19f24fb2ca89087d7251a5ed949e612913dac531659337f135664f00650dd",
+      "eof": false,
+      "next_offset": 1048576,
+      "offset": 983040,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "eb820a4816fa1d324e2307a13662ecdf35f1567137ebe3fd73300873f6beed30",
+      "eof": false,
+      "next_offset": 1114112,
+      "offset": 1048576,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "765e0121efd26cc71f346bd6eb57de5d62ea6890a3b1b760f34cb73dedd4fa8a",
+      "eof": false,
+      "next_offset": 1179648,
+      "offset": 1114112,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "7f7eaaf0c08136f65a543cbaf84db5dbd630e1cac322a7bf6e7feef78dbee22c",
+      "eof": false,
+      "next_offset": 1245184,
+      "offset": 1179648,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "a1dec19a218cdeaf24adfc9a12c4ba1c48dff030e583703f35ec871155d5b647",
+      "eof": false,
+      "next_offset": 1310720,
+      "offset": 1245184,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "1a340c75a84d0be6bbc8b010353304bd665b084097f7cb666baa72ed747dddca",
+      "eof": false,
+      "next_offset": 1376256,
+      "offset": 1310720,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "77b0ffa3aa04ce09258f2ee58e94cb49fa278f36d5764a6e3c5c435b1da81cbe",
+      "eof": false,
+      "next_offset": 1441792,
+      "offset": 1376256,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "fe77ed7e90543f6f24fc4375d3bcce237bc46b4a176c5fb37674333c88434f58",
+      "eof": false,
+      "next_offset": 1507328,
+      "offset": 1441792,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "8018ad93932ab38a1eb2c133a900d0c27ffa060911d7ac42ed25091530ee86ac",
+      "eof": false,
+      "next_offset": 1572864,
+      "offset": 1507328,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "5aaf6fa008c420b26f609846c10b0f3cf994b7af942542a8b623a07915b137fa",
+      "eof": false,
+      "next_offset": 1638400,
+      "offset": 1572864,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d9677425e6aef3b323ef6304ff7ab00256eedf61f4fa06f824d9decb69473715",
+      "eof": false,
+      "next_offset": 1703936,
+      "offset": 1638400,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "ec4fb2bf32168e7f18a6ee23d3f225e583d08bf6e200521ce4d50444cdf7cb4f",
+      "eof": false,
+      "next_offset": 1769472,
+      "offset": 1703936,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "39baea37f9fd64cd80fff0304867e75e6916c27a63862466fc7df687bd775ea7",
+      "eof": false,
+      "next_offset": 1835008,
+      "offset": 1769472,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "77891530cb8d31825455b58c5b0fa3b775630f9a136622ad6a96ab7cf5c64004",
+      "eof": false,
+      "next_offset": 1900544,
+      "offset": 1835008,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "6936ec0c901ecda59ce24ca6d4e8f4c39c2e38f169017dc0e022a96ab5e31165",
+      "eof": false,
+      "next_offset": 1966080,
+      "offset": 1900544,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "fd8dcad2f67446427ed55c57564daa5c764468fd86a60cf02246d11a406a7817",
+      "eof": false,
+      "next_offset": 2031616,
+      "offset": 1966080,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "9a753ec6480b794a55aeaa191870e77d714fd22d023774f430f8b7c1e6ee4b7c",
+      "eof": false,
+      "next_offset": 2097152,
+      "offset": 2031616,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "9ecb6571861304bb3783f129e8c8654d32901f66858a195f14bdf37657664f6d",
+      "eof": false,
+      "next_offset": 2162688,
+      "offset": 2097152,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "cbd3f6c63fbd2a08436695a7dcfd328667a38d520ce496a50625401f768d9903",
+      "eof": false,
+      "next_offset": 2228224,
+      "offset": 2162688,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "af4424e0665983d49536074e828fb5431304b8d6eea166e6420a1eb07d986c6b",
+      "eof": false,
+      "next_offset": 2293760,
+      "offset": 2228224,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "67748019210e7f37256433d6c6c310e6cc3f710887258dd974fa94eec55caf3f",
+      "eof": false,
+      "next_offset": 2359296,
+      "offset": 2293760,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "43916782e7eed834bf11a031112948a481282dd534bc4bff26337cf1a2148c37",
+      "eof": false,
+      "next_offset": 2424832,
+      "offset": 2359296,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "e107757c7a3336b95c1feff45da055292423f9ae2908cf586d04d08684aea115",
+      "eof": false,
+      "next_offset": 2490368,
+      "offset": 2424832,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "77b0a2b8e12e3f90b46e089423f9906a8ca2dd556d5647246da564f590fe9fa3",
+      "eof": false,
+      "next_offset": 2555904,
+      "offset": 2490368,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "a64e7dbfa9b3f84ea2e9f091275f9423ce61d862ad0fa084af17d032a8296940",
+      "eof": false,
+      "next_offset": 2621440,
+      "offset": 2555904,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d7b7d63face379163a583c0e4d453cff7dbafddb635f46c2491eb36f0051cd59",
+      "eof": false,
+      "next_offset": 2686976,
+      "offset": 2621440,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "c2f44d8d8585fc52fc39ed3436bcf3910d501ee2221e5d5306ad8c16eb7a73a1",
+      "eof": false,
+      "next_offset": 2752512,
+      "offset": 2686976,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "73f8c10ee69ecbca691d004c51a95407b41cc019b374846f3cf7aca365b763dd",
+      "eof": false,
+      "next_offset": 2818048,
+      "offset": 2752512,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d293b73c88b9fe4a40b3ab5cdb7a941d9be23a7d3056b2fb1ff5bc972695549c",
+      "eof": false,
+      "next_offset": 2883584,
+      "offset": 2818048,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    },
+    {
+      "chunk_sha256": "d127212dd19ee6e9068d752ff311b3dae2756eb8693ad4b260d89c482d24339f",
+      "eof": true,
+      "next_offset": 2942301,
+      "offset": 2883584,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1-transfer-hepta-v1.tar.gz",
+      "size": 2942301,
+      "version": "2050:7488633:2942301:1798029648702213950:1798029648702213950"
+    }
+  ],
+  "all_chunks_complete": true,
+  "all_local_chunks_verified": true
+}

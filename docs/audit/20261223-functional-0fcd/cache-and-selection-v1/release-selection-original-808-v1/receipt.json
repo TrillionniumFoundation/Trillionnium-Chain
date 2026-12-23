@@ -1,0 +1,125 @@
+{
+  "binary_source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "candidate_a5_qualification": false,
+  "cargo_invoked": false,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/chain-audit-0fcd639f67e3-target-20261223/debug/deps/trnm_data_availability-021b7cee2923eda4",
+        "cell::residency::release_selection::tests::",
+        "--list"
+      ],
+      "cleanup": [],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium",
+      "env": {
+        "HOME": "/home/qian-qi",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/tmp"
+      },
+      "label": "original-elf-roster",
+      "launch_error": null,
+      "returncode": 0,
+      "seconds": 0.008784986101090908,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 973,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+        "sha256": "3fe4e555b9274becf79ab58d041c5f4c98774b2130761016f1a18a5051739586"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "/home/qian-qi/chain-audit-0fcd639f67e3-target-20261223/debug/deps/trnm_data_availability-021b7cee2923eda4",
+        "cell::residency::release_selection::tests::",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cleanup": [],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium",
+      "env": {
+        "HOME": "/home/qian-qi",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "TMPDIR": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/tmp"
+      },
+      "label": "original-elf-execute",
+      "launch_error": null,
+      "returncode": 0,
+      "seconds": 4.526537216734141,
+      "stderr": {
+        "bytes": 0,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1113,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+        "sha256": "cd58e236d1bab107952b4a6a00139c6385e1530ed71459c6d00d7de38be5a1e3"
+      },
+      "timed_out": false
+    }
+  ],
+  "elf_after": {
+    "bytes": 162619568,
+    "sha256": "7aee7e1778fe2b525b77d121a16d8afff214ac166dfbf1f435a4285bad34cfc0"
+  },
+  "elf_before": {
+    "bytes": 162619568,
+    "sha256": "7aee7e1778fe2b525b77d121a16d8afff214ac166dfbf1f435a4285bad34cfc0"
+  },
+  "elf_unchanged": true,
+  "historical_elf_size_recorded": false,
+  "historical_identity_basis": "Exact full-file SHA-256 from unchanged original receipt",
+  "host_checkout_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "newly_observed_elf_size_bytes": 162619568,
+  "production_activation": false,
+  "recompiled": false,
+  "result": {
+    "failed": 0,
+    "filtered_out": 995,
+    "ignored": 0,
+    "measured": 0,
+    "methods": [
+      "cell::residency::release_selection::tests::cancelled_expired_and_underbudget_switches_preserve_selected_release",
+      "cell::residency::release_selection::tests::complete_release_switch_pins_both_closures_and_reuses_shared_chunks",
+      "cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets",
+      "cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse",
+      "cell::residency::release_selection::tests::incomplete_successor_and_actual_tensor_mismatch_preserve_complete_selection",
+      "cell::residency::release_selection::tests::restart_rehydrates_bytes_without_restoring_selection_or_old_ticket",
+      "cell::residency::release_selection::tests::selected_release_admission_rejects_wrong_complete_pins_and_current_contexts",
+      "cell::residency::release_selection::tests::selected_release_task_cancellation_is_latched_and_old_task_id_refuses"
+    ],
+    "passed": 8
+  },
+  "roster": [
+    "cell::residency::release_selection::tests::cancelled_expired_and_underbudget_switches_preserve_selected_release",
+    "cell::residency::release_selection::tests::complete_release_switch_pins_both_closures_and_reuses_shared_chunks",
+    "cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets",
+    "cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse",
+    "cell::residency::release_selection::tests::incomplete_successor_and_actual_tensor_mismatch_preserve_complete_selection",
+    "cell::residency::release_selection::tests::restart_rehydrates_bytes_without_restoring_selection_or_old_ticket",
+    "cell::residency::release_selection::tests::selected_release_admission_rejects_wrong_complete_pins_and_current_contexts",
+    "cell::residency::release_selection::tests::selected_release_task_cancellation_is_latched_and_old_task_id_refuses"
+  ],
+  "schema": "original-808-release-selection-functional-v1",
+  "status": "PASS",
+  "test_source": {
+    "bytes": 18158,
+    "path": "trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection/tests.rs",
+    "sha256": "23481c0eb1bd3a406beecc3cc97f4f9132b440e80ddc83f49eccba7ed57d2393"
+  },
+  "tests_executed": true,
+  "whole_chain_qualified": false
+}

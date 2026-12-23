@@ -1,0 +1,317 @@
+{
+  "schema": "native-final-v2-compact-docs-delivery-v1",
+  "original_status": "CANCELLED",
+  "source23_unchanged": true,
+  "all_227_original_included_files_retained_in_archive": true,
+  "all_19_original_exclusions_retained_in_manifest": true,
+  "full_unpacked_tree_repeated": false,
+  "copied_count": 61,
+  "copied_bytes": 4657235,
+  "files": {
+    "extraction-verification.json": {
+      "bytes": 51951,
+      "sha256": "70ee2a0791993557c047c07d372d1c4198e257a406b39ef0f5041fd072080510",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/extraction-verification.json"
+    },
+    "native-v2-cancelled.tar.gz": {
+      "bytes": 3979409,
+      "sha256": "77f55fa8ea1f4cae8c55dc76e627458f6dfeaaed119334499cc01c9db540d27d",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/native-v2-cancelled.tar.gz"
+    },
+    "observed-outcome.json": {
+      "bytes": 27211,
+      "sha256": "b8b8ff9472e2359ef737d10e941f1cd43dce2de25094b181cc4d798912f52188",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/observed-outcome.json"
+    },
+    "raw/investigation/cause-details.json": {
+      "bytes": 39952,
+      "sha256": "171dfedb5850b83749ff59387c16630797a609cd00802c3c7cca95a2162d012c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/investigation/cause-details.json"
+    },
+    "raw/investigation/initial-observation.json": {
+      "bytes": 166424,
+      "sha256": "96159918f05e4a3a274edc0d9aa817ffd83c965e13a35c3bbe93a31194dc506f",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/investigation/initial-observation.json"
+    },
+    "raw/qualification/commands/004-node-initialization-qualification/stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/commands/004-node-initialization-qualification/stderr.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/000-default-metadata/command.json": {
+      "bytes": 2573,
+      "sha256": "ec5e973e0583df77e246206fa74fa53315cc3ac9553dbd0ef7360ac72cc3acf8",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/000-default-metadata/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/001-default-ordinary-build/command.json": {
+      "bytes": 2525,
+      "sha256": "ddfe0afd605faa37dce84800df1d269b74553c5436ab3677938f4c0660ec5a80",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/001-default-ordinary-build/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/002-default-unit-build/command.json": {
+      "bytes": 2502,
+      "sha256": "52e609f6843be80c77ec09b6ed97e29f8d72cf0f02bf99934618efe41215335b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/002-default-unit-build/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/003-default-integration-build/command.json": {
+      "bytes": 2551,
+      "sha256": "3d11113d0c67db13a562986d487bd5fc064727d938ead6c3ae95e0c05cf73b9b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/003-default-integration-build/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/004-default-unit-roster/command.json": {
+      "bytes": 2434,
+      "sha256": "f45411254f4c774edb49d753044bf020c5d46b8486d2be0e233fe09667081f9c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/004-default-unit-roster/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/005-default-ignored-child-roster/command.json": {
+      "bytes": 2533,
+      "sha256": "b5e9a0b4ce46e3262462ec3c55b6bab76feed1645abc5234a303d153ba0ab251",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/005-default-ignored-child-roster/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/006-default-integration-roster/command.json": {
+      "bytes": 2514,
+      "sha256": "9574c28f102ff7b256be1ec382edf6c45bc0db5d1632f67fbebb4a75833ef002",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/006-default-integration-roster/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/007-default-unit-test-0/command.json": {
+      "bytes": 2540,
+      "sha256": "1ace4cd3ac3cc50718d664d69b351bf29c5d5fa459faad63e7ab3976eb694d95",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/007-default-unit-test-0/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/007-default-unit-test-0/stdout.raw": {
+      "bytes": 216,
+      "sha256": "eb93b53315b6467c0a835e6a2a0ff0a7575b67a4289dd67dadb7c4b0a0667b23",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/007-default-unit-test-0/stdout.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/008-default-unit-test-1/command.json": {
+      "bytes": 2529,
+      "sha256": "492234b81d6146033cdcdb676ae1593be88de56dfb40b3b8e3d4c5a95c8bdfad",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/008-default-unit-test-1/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/008-default-unit-test-1/stdout.raw": {
+      "bytes": 207,
+      "sha256": "46775e30e08cfd966a0a8efb4a4f4a0c7e6b857d1167d789c8de933e27d3bc91",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/008-default-unit-test-1/stdout.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/009-default-unit-test-2/command.json": {
+      "bytes": 2538,
+      "sha256": "daf4cdd29a67362f2699b58638487e367704c077713af42eb0f8de14a14e35d9",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/009-default-unit-test-2/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/009-default-unit-test-2/stdout.raw": {
+      "bytes": 215,
+      "sha256": "6229f101187afc311b60fb6f1807d8cb828960a8629a78660880b5aa478429b8",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/009-default-unit-test-2/stdout.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/010-default-unit-test-3/command.json": {
+      "bytes": 2551,
+      "sha256": "3b7413529df52ba9d32d737bff476d5a476004528c4976cc9ca2fd417373b3ca",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/010-default-unit-test-3/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/010-default-unit-test-3/stdout.raw": {
+      "bytes": 228,
+      "sha256": "2db13aec2bb1796c72fb5b4476627883de6e78125c883d6e33c2b1bce8a86773",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/010-default-unit-test-3/stdout.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/command.json": {
+      "bytes": 2569,
+      "sha256": "44ecd48a48266663437b3d3bd256e3b249b56ced5987ea14f090a39ccbba1b08",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stdout.raw": {
+      "bytes": 339,
+      "sha256": "c86f59c5dcef96b07243bdfc151721f41057eaea449500d4646b7ef47c83e47f",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stdout.raw"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/012-default-strict-clippy/command.json": {
+      "bytes": 2602,
+      "sha256": "2795cfa5ef0440428c5ca091aa3a3ea59fc9525aa44232d00e9fdd432051cb32",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/012-default-strict-clippy/command.json"
+    },
+    "raw/qualification/node-initialization/default-commands/commands/012-default-strict-clippy/stderr.raw": {
+      "bytes": 4390,
+      "sha256": "26eda7d1e68f06c776d43f9dc3a6fcbac59ac52d28a4dba50dca98526131cd28",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/default-commands/commands/012-default-strict-clippy/stderr.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/000-selected-metadata/command.json": {
+      "bytes": 2688,
+      "sha256": "30e9469a2a3b9d42a4090428bd99f5befd86538f119a77d3db477aacfeec635a",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/000-selected-metadata/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/001-selected-ordinary-build/command.json": {
+      "bytes": 2626,
+      "sha256": "05e181fbc3320eee9e4f17451a0db2553224a6a6e7d8919cb0750352d4705511",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/001-selected-ordinary-build/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/002-selected-unit-build/command.json": {
+      "bytes": 2603,
+      "sha256": "f14547e35c899e5c732c67096c26ff92c8a31abd56090da88c04686fad6a280c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/002-selected-unit-build/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/003-selected-integration-build/command.json": {
+      "bytes": 2650,
+      "sha256": "441147b4018eac9ec0e5ecb598a614e3413d66db96180df4c8c1b9d8975997ff",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/003-selected-integration-build/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/004-selected-unit-roster/command.json": {
+      "bytes": 2488,
+      "sha256": "ba937dc5de929b4c2fa2c629e4413a1a35673e278db763ffcc4d27e81c2a83d1",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/004-selected-unit-roster/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/command.json": {
+      "bytes": 2585,
+      "sha256": "fcc845adb21f7d7ce011898cacd93fc3d423908d0f70ad6075eeb55d83b9987c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/006-selected-integration-roster/command.json": {
+      "bytes": 2567,
+      "sha256": "71977ccd42be785d6dc8204575b81be9a9e06d8b9ceb9182a87a5500786e3d1b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/006-selected-integration-roster/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/command.json": {
+      "bytes": 2593,
+      "sha256": "5d4fcbff3116c503e7beeb0484c0f5a685ebe3f93f5711744e6fcb2652c05276",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/stdout.raw": {
+      "bytes": 216,
+      "sha256": "c1b0a91facc20dc788c88b25ac521b8dcffab36d029a3fe3d205b7a82476bc0c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/stdout.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/command.json": {
+      "bytes": 2582,
+      "sha256": "c8d5f98ffb386260a15ba3824195136b66cc082dfe4ffb44052a777eaa5173dc",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/stdout.raw": {
+      "bytes": 207,
+      "sha256": "fc5daaa2dc13a2286444cf635125e0094fef3f699019327306bef7c1c784454a",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/stdout.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/command.json": {
+      "bytes": 2591,
+      "sha256": "cba077d5dedc0eea49b7f8a4973b880d79640a7f03205268d584f152a07a876b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/stdout.raw": {
+      "bytes": 215,
+      "sha256": "2205ed567cb91e7949fb224bc5b5c115329fc97ee018d7909152281cdb8d370c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/stdout.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/command.json": {
+      "bytes": 2604,
+      "sha256": "a8caf141c4acf488dd2a788799a6fa201126277ffd8a2460122400f79448e907",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/stdout.raw": {
+      "bytes": 228,
+      "sha256": "fa87a02d66af2598eba83075881303432fca6c80154f0ba2adf9a3c02de4d093",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/stdout.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/command.json": {
+      "bytes": 2622,
+      "sha256": "40e827ce2fd0641ba673b64a7deb096989aea923261d9e8c823323bc66c96992",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stdout.raw": {
+      "bytes": 339,
+      "sha256": "7bdd2fb52de683df0a5c236d6d9a01ee50475f84a82fbee2fbb403cd503ae56e",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stdout.raw"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/command.json": {
+      "bytes": 2703,
+      "sha256": "259cc02d9c9104b11022c044c42449990fe14022cc6947ee8e452a7a64cf9fcf",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/command.json"
+    },
+    "raw/qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/stderr.raw": {
+      "bytes": 4390,
+      "sha256": "2cc5092e2bbc43743cd576643f1067838df623bc7aaa6b63167a7f1bf8da6791",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/stderr.raw"
+    },
+    "raw/qualification/stages/preflight.json": {
+      "bytes": 2672,
+      "sha256": "eb70c1e1ef8e3f24fd55cc6d72713ffd9c68a97ad9e952b1e2e4523faa3765d2",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/stages/preflight.json"
+    },
+    "raw/qualification/stages/standalone-qualification.json": {
+      "bytes": 3609,
+      "sha256": "7da7ff48dde2f2e21f13e0c36787e3d1dd042161f3c1aaa464a989553ca8c4af",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/stages/standalone-qualification.json"
+    },
+    "raw/qualification/stages/workspace-fmt.json": {
+      "bytes": 2871,
+      "sha256": "3ac600d79aa49973beee248d9d54a6ea47a985a5ee45d9aef27367757c96275b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/stages/workspace-fmt.json"
+    },
+    "raw/qualification/stages/workspace-metadata.json": {
+      "bytes": 2983,
+      "sha256": "5ce7a12814ae9556a9df94c0b4615bfd7852e467d910a66dbe75d0485b16f498",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/stages/workspace-metadata.json"
+    },
+    "raw/qualification/standalone/report.json": {
+      "bytes": 10393,
+      "sha256": "52b5b706aa138caa245a53b735de33ecf13acf5e8d098f0072c0fd16b356d802",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/qualification/standalone/report.json"
+    },
+    "raw/runtime-job/cancel-request.json": {
+      "bytes": 118,
+      "sha256": "ff7202ddd199e55a4da88fa37e9ee842334eafd530f9b3f38ace2fa19d24981e",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/cancel-request.json"
+    },
+    "raw/runtime-job/child.json": {
+      "bytes": 118,
+      "sha256": "60d423f278c72e59c895df961c8974ca4c4f8115fb681d846f776e01983aa848",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/child.json"
+    },
+    "raw/runtime-job/exit.json": {
+      "bytes": 500,
+      "sha256": "b086a579d26cc01426da73d30edf17203f56e6b70021d81aae41985cf5a2e509",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/exit.json"
+    },
+    "raw/runtime-job/exit.witness.json": {
+      "bytes": 208,
+      "sha256": "0f91a99738ffbda00fddcee5df3e879eb8c84795054d310835a0a2041c9aa12b",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/exit.witness.json"
+    },
+    "raw/runtime-job/launch.json": {
+      "bytes": 97,
+      "sha256": "dd0edf34d936f542ff76859a400c13c573640e69ea0b82c59b069c949da13faf",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/launch.json"
+    },
+    "raw/runtime-job/owner-intent.json": {
+      "bytes": 333,
+      "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/owner-intent.json"
+    },
+    "raw/runtime-job/request.json": {
+      "bytes": 1205,
+      "sha256": "6713b59f2de137af93c7da5da1c456b196b8387d5f2746fda384062aaebf91a8",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/request.json"
+    },
+    "raw/runtime-job/started.json": {
+      "bytes": 333,
+      "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/started.json"
+    },
+    "raw/runtime-job/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/stderr.log"
+    },
+    "raw/runtime-job/stdout.log": {
+      "bytes": 601,
+      "sha256": "db6cd3c68d911ca0e3ec37c96ee1b338120b72a8f0ec15bc16d1647a4c7bd58a",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/runtime-job/stdout.log"
+    },
+    "raw/transfer-manifest.json": {
+      "bytes": 100147,
+      "sha256": "1cc982a63353aa6a65c0d33967a802c7c8725b0f5ac8304b05165bc39f5ead31",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/raw/transfer-manifest.json"
+    },
+    "transport-receipt.json": {
+      "bytes": 188047,
+      "sha256": "c30af50cf78cc8cad2a4e1147495ba556e1a803fea4b538966f4819a8b89a88c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/final-native-v2/transport-receipt.json"
+    }
+  }
+}

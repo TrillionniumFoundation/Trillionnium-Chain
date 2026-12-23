@@ -1,0 +1,194 @@
+{
+  "compact_scope": "All command raw outputs, receipts, source/lock/config identities, cache package deltas, archive inventories, and eight-method evidence.",
+  "created_unix": 1798027351.754648,
+  "excluded_scope": "Six complete semantic Git index byte dumps and two full existing registry-source file inventories remain intact on the desktop; their exact identities are listed here.",
+  "files": {
+    "dependency-cache-restore-v1/after-default-metadata.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-fetch.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-preflight.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-selected-metadata.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/before.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/cache-archives.after.json": {
+      "bytes": 302111,
+      "included": true,
+      "sha256": "64db649e53c0534df042783703c0622cf89c5d80f5ea5ce9307571d62352b93e"
+    },
+    "dependency-cache-restore-v1/cache-archives.before.json": {
+      "bytes": 299097,
+      "included": true,
+      "sha256": "8e959cc4d81576b5e203779c8c34199b7cc74c8086b74f2023fe87a82ef92143"
+    },
+    "dependency-cache-restore-v1/cache-changes.json": {
+      "bytes": 12389,
+      "included": true,
+      "sha256": "f31861ce00711a5932163d2d52ab87e92e0ad5a63df6164598cf26bd9423f338"
+    },
+    "dependency-cache-restore-v1/commands/000-preflight/command.json": {
+      "bytes": 2160,
+      "included": true,
+      "sha256": "ebd681ae2232c27c2b0aa54d3615e03f28a3005a1fc2ea8f5360062ad0b5d3d1"
+    },
+    "dependency-cache-restore-v1/commands/000-preflight/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency-cache-restore-v1/commands/000-preflight/stdout.raw": {
+      "bytes": 171,
+      "included": true,
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "dependency-cache-restore-v1/commands/001-cargo-version/command.json": {
+      "bytes": 2231,
+      "included": true,
+      "sha256": "4196fc99d321236ef1c4282cfaee143ba055433701b770f03d4d6abd6fc5ab85"
+    },
+    "dependency-cache-restore-v1/commands/001-cargo-version/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency-cache-restore-v1/commands/001-cargo-version/stdout.raw": {
+      "bytes": 336,
+      "included": true,
+      "sha256": "bfd735e736b354adabe72cea24bc1b393488223889b6ab95e974fd8fb963552e"
+    },
+    "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/command.json": {
+      "bytes": 2340,
+      "included": true,
+      "sha256": "5b4d1f5d541a5c9cd4a1a8c233fb7f2540b249588acae997571821d60c8afe6e"
+    },
+    "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw": {
+      "bytes": 585,
+      "included": true,
+      "sha256": "67f4e20847909baa67adf0ff2607c12370e8e4b939685363f801a005468f1929"
+    },
+    "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stdout.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency-cache-restore-v1/commands/003-default-offline-metadata/command.json": {
+      "bytes": 2474,
+      "included": true,
+      "sha256": "1413a04a116af7e14a12b32f5c8b1f223c41ea91f9fc6c21480027339dc2d641"
+    },
+    "dependency-cache-restore-v1/commands/003-default-offline-metadata/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency-cache-restore-v1/commands/003-default-offline-metadata/stdout.raw": {
+      "bytes": 695641,
+      "included": true,
+      "sha256": "b52218c47384c9e5d1674d16e5264a32e31dc5de0e66aa3ee617286d0f760c9f"
+    },
+    "dependency-cache-restore-v1/commands/004-selected-offline-metadata/command.json": {
+      "bytes": 2587,
+      "included": true,
+      "sha256": "cc11dc4cfc1672574ef936ca2c1b3098713f9172d0f71a2ca8a9c2cb29b10855"
+    },
+    "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "dependency-cache-restore-v1/commands/004-selected-offline-metadata/stdout.raw": {
+      "bytes": 695695,
+      "included": true,
+      "sha256": "6681796bc2122e6f03dca106f12c2741a6927ee7ef1798f768c6e32ab577a156"
+    },
+    "dependency-cache-restore-v1/registry-source-files.after.json.gz": {
+      "bytes": 5190983,
+      "included": false,
+      "sha256": "5ad8d12ed9b44a9e32b429826eb6bf28db97f69066a02b88d42036ec99761a64"
+    },
+    "dependency-cache-restore-v1/registry-source-files.before.json.gz": {
+      "bytes": 5190984,
+      "included": false,
+      "sha256": "43c4287d805b4e36f9aa04ea140a3ccb24b6115cb4a770716baf49ae05177c81"
+    },
+    "dependency-cache-restore-v1/source.after.json": {
+      "bytes": 10780,
+      "included": true,
+      "sha256": "4f152981279b2b47a94361dbecd0d42da93a6ef8fabd7533daf2d9d355425809"
+    },
+    "dependency-cache-restore-v1/source.before.json": {
+      "bytes": 11674,
+      "included": true,
+      "sha256": "d2ab8fc09c5bb38326a6a11a2aaca7352b45c3a76ee16987173e6e43ce990454"
+    },
+    "dependency-cache-restore-v1/summary.json": {
+      "bytes": 14954,
+      "included": true,
+      "sha256": "43214b85ff04ef07c25555b5908f7d8505593aba9c06a1e81ee6d8d1867362e3"
+    },
+    "release-selection-original-808-v1/commands/000-original-elf-roster/command.json": {
+      "bytes": 1388,
+      "included": true,
+      "sha256": "a8b7e4e3fc8186aada75a81617e20f2fe498be03868fa9418ff70d03b5a9a24f"
+    },
+    "release-selection-original-808-v1/commands/000-original-elf-roster/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw": {
+      "bytes": 973,
+      "included": true,
+      "sha256": "3fe4e555b9274becf79ab58d041c5f4c98774b2130761016f1a18a5051739586"
+    },
+    "release-selection-original-808-v1/commands/001-original-elf-execute/command.json": {
+      "bytes": 1418,
+      "included": true,
+      "sha256": "1a36b3ad57c97651ec09ac1fdf9c0e3988e187bc7b46286131f870bc15ca6105"
+    },
+    "release-selection-original-808-v1/commands/001-original-elf-execute/stderr.raw": {
+      "bytes": 0,
+      "included": true,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw": {
+      "bytes": 1113,
+      "included": true,
+      "sha256": "cd58e236d1bab107952b4a6a00139c6385e1530ed71459c6d00d7de38be5a1e3"
+    },
+    "release-selection-original-808-v1/prior-bep52-receipt.json": {
+      "bytes": 5830,
+      "included": true,
+      "sha256": "1938fe968c0d5031b9829fce28867f1e52856259e406332ac5156b2f603f6a4e"
+    },
+    "release-selection-original-808-v1/receipt.json": {
+      "bytes": 6274,
+      "included": true,
+      "sha256": "6180ad2e97b538f3563fb8080d52c5d27b25da5c60f89c8d285eead3ec09f196"
+    }
+  },
+  "remote_parent": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "schema": "storage-followup-compact-transfer-v1"
+}

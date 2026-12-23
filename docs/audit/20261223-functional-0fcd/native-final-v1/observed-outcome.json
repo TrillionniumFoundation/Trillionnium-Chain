@@ -1,0 +1,42 @@
+{
+  "schema": "trnm-final-native-v1-observed-outcome-v1",
+  "original_qualification_status": "FAIL",
+  "retrieval_verification_status": "PASS",
+  "code_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "code_commit_status": "COMMITTED_NOT_NATIVE_QUALIFIED",
+  "source_files_in_commit": 23,
+  "audit_files_in_commit": 230,
+  "pushed_at_code_commit_stage": false,
+  "controller_recorded_stages": 5,
+  "controller_planned_stages": 18,
+  "successful_standalone_test_counts": {
+    "rust": 8,
+    "current_source": 14,
+    "historical_source": 2
+  },
+  "node_initialization_mode_failures": {
+    "default": {
+      "returncode": 101,
+      "stderr": "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "reason": "clap_lex v1.1.0 not locally available with --offline"
+    },
+    "selected": {
+      "returncode": 101,
+      "stderr": "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "reason": "clap_lex v1.1.0 not locally available with --offline"
+    }
+  },
+  "six_node_elf_phase_started": false,
+  "subsequent_controller_stages_started": false,
+  "source_identities_unchanged": {
+    "count": 2254,
+    "before_field": "files",
+    "after_field": "sources"
+  },
+  "git_tools_external_inputs_unchanged": true,
+  "whole_chain_qualified": false,
+  "production_activation": false,
+  "research_targets_executed_during_controller": 0,
+  "native_or_research_execution_during_retrieval": false,
+  "v2_outputs_accessed_during_retrieval": false
+}

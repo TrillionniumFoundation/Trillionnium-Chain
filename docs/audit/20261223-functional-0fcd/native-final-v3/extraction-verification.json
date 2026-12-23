@@ -1,0 +1,56 @@
+{
+  "schema": "native-v3-cloud-extraction-verification-v1",
+  "status": "PASS",
+  "scope": "Transport and evidence identities only; no new compiler, test or native execution",
+  "source_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "archive_identity": {
+    "bytes": 4425903,
+    "sha256": "172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a"
+  },
+  "archive_chunks": 68,
+  "archive_version": "2050:7759970:4425903:1798029765694124310:1798029765694124310",
+  "archive_members": 283,
+  "included_original_files": 282,
+  "excluded_original_files": 20,
+  "included_bytes": 25423870,
+  "excluded_bytes": 459405863,
+  "included_identities_and_modes_verified": true,
+  "excluded_files_not_downloaded": true,
+  "transfer_manifest_identity": {
+    "bytes": 120253,
+    "sha256": "87ff4bbca149476aa7e3fdd8a56b505ef64cfa74bd6d8e601533ed33750e80ea"
+  },
+  "runtime_exit_witness_and_log_lengths_verified": true,
+  "runtime_exit_identity": {
+    "bytes": 501,
+    "sha256": "ac8ef32064524c26866669a7f7a4fd7c49bde47347d3ba068fbac7c30ec4fc66"
+  },
+  "runtime_exit_witness_identity": {
+    "bytes": 208,
+    "sha256": "120debb084caeee45e396a55a921ae17e7599fc79496cf6c3b04c2d7ca4bf6f5"
+  },
+  "pack_exit_witness_and_complete_read_verified": true,
+  "summary_identity": {
+    "bytes": 67470,
+    "sha256": "f17d6fa90fe2cf5c62b002aaa53801a82c4637c2fcbd9a41803b732064f56277"
+  },
+  "source_before_identity": {
+    "bytes": 574487,
+    "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+  },
+  "source_after_identity": {
+    "bytes": 572080,
+    "sha256": "368d37d1be81288fdd5c5c3cce58d2a7b8d4f0bd6e87d95161a7038dea21ad33"
+  },
+  "source_2254_identities_equal": true,
+  "manifest_files": 23,
+  "git_tools_external_inputs_equal": true,
+  "raw_indexes_excluded_but_exact_equal_identities": true,
+  "all_18_stages_returned_zero_and_passed": true,
+  "node_original_report_and_six_verified_elf_identity_pairs_match": true,
+  "large_binaries_retained_on_desktop": true,
+  "whole_node_qualified": false,
+  "whole_chain_qualified": false,
+  "production_activation": false,
+  "research_targets_executed": 0
+}

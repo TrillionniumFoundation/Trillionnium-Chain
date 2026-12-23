@@ -1,0 +1,226 @@
+{
+  "schema": "chain-bep52-unchanged-source-diagnostic-v1",
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "started_unix": 1798022657.6836507,
+  "isolation": "libtest thread count only; no claim of exclusive host",
+  "checked_source_paths": [
+    "trillionnium/Cargo.toml",
+    "trillionnium/Cargo.lock",
+    "rust-toolchain.toml",
+    "trillionnium/crates/trnm-data-availability/Cargo.toml",
+    "trillionnium/crates/trnm-data-availability/src",
+    "trillionnium/crates/trnm-protocol/Cargo.toml",
+    "trillionnium/crates/trnm-protocol/src",
+    "trillionnium/crates/trnm-crypto-primitives/Cargo.toml",
+    "trillionnium/crates/trnm-crypto-primitives/src"
+  ],
+  "root": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "output_prefix": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01",
+  "head": {
+    "exit_code": 0,
+    "stdout": "8089632b9307882fdade69e20d951bcdcf6d3d15\n",
+    "stderr": ""
+  },
+  "source_before": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "preflight": {
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 29, \"branch\": \"fix/chain-functional-audit-20261223-0fcd\", \"remote_policy_mutated\": false}\n",
+    "stderr": ""
+  },
+  "toolchain": {
+    "exit_code": 0,
+    "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+    "stderr": ""
+  },
+  "host_before": {
+    "captured_unix": 1798022658.36402,
+    "cpu_count": 48,
+    "allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "loadavg": "22.38 21.21 20.27 12/4391 3428622\n",
+    "pressure/cpu": "some avg10=0.02 avg60=0.62 avg300=0.34 total=48413648022\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+    "pressure/io": "some avg10=8.58 avg60=6.63 avg300=6.58 total=233811464287\nfull avg10=8.10 avg60=6.09 avg300=6.12 total=218566820831\n",
+    "pressure/memory": "some avg10=0.00 avg60=0.05 avg300=0.12 total=9106631223\nfull avg10=0.00 avg60=0.05 avg300=0.12 total=8893962393\n",
+    "visible_cargo_rustc_trnm_processes": []
+  },
+  "cmd": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52",
+    "--",
+    "--show-output",
+    "--test-threads=1"
+  ],
+  "env": {
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-audit-0fcd639f67e3-target-20261223",
+    "CARGO_BUILD_JOBS": "2",
+    "RUST_TEST_THREADS": null,
+    "RUSTFLAGS": null,
+    "CARGO_ENCODED_RUSTFLAGS": null
+  },
+  "timed_out": false,
+  "exit_code": 0,
+  "wall_seconds": 100.11546763172373,
+  "child_cpu_seconds": {
+    "user": 12.869088,
+    "system": 2.4641859999999998
+  },
+  "child_peak_rss_kib": 49400,
+  "host_after": {
+    "captured_unix": 1798022758.8025982,
+    "cpu_count": 48,
+    "allowed_cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47
+    ],
+    "loadavg": "20.46 21.04 20.32 21/4371 3432323\n",
+    "pressure/cpu": "some avg10=0.00 avg60=0.11 avg300=0.23 total=48413858290\nfull avg10=0.00 avg60=0.00 avg300=0.00 total=0\n",
+    "pressure/io": "some avg10=5.70 avg60=10.01 avg300=8.15 total=233824198947\nfull avg10=5.61 avg60=9.42 avg300=7.61 total=218578760650\n",
+    "pressure/memory": "some avg10=0.00 avg60=0.00 avg300=0.07 total=9106657960\nfull avg10=0.00 avg60=0.00 avg300=0.07 total=8893989032\n",
+    "visible_cargo_rustc_trnm_processes": []
+  },
+  "source_after": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "test_summary": [
+    "test result: ok. 147 passed; 0 failed; 0 ignored; 0 measured; 856 filtered out; finished in 99.40s"
+  ],
+  "failed_tests": [],
+  "observations": [
+    {
+      "completion_ns": 271201468,
+      "first_good_request_ns": 148226343,
+      "original_deadline_ns": 2000000000,
+      "qualification": "HOLD_NO_GO",
+      "request_timeout_ns": 200000000,
+      "schema": "trnm-bep52-setup-observation-v2",
+      "setup_mode": "nonblocking_interleaved",
+      "slow_handshake_received_ns": 144632902,
+      "verified_completion": true
+    }
+  ],
+  "log_files": {
+    "stdout": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01.stdout",
+      "bytes": 34993,
+      "sha256": "9be21c7d706733e2a034aa40939d4f3d6296cce7ead6b94eac40fb7c86b93191"
+    },
+    "stderr": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01.stderr",
+      "bytes": 215,
+      "sha256": "8828d6d5be580ab5a329a92161d9d67b9af6a2e76eb935abd31cff4ac920d564"
+    }
+  },
+  "test_binaries": [
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-target-20261223/debug/deps/trnm_data_availability-021b7cee2923eda4",
+      "sha256": "7aee7e1778fe2b525b77d121a16d8afff214ac166dfbf1f435a4285bad34cfc0"
+    }
+  ],
+  "finished_unix": 1798022760.1834836,
+  "state": "COMPLETED"
+}

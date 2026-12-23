@@ -1,0 +1,10 @@
+
+running 1 test
+test test_initialization_process_cuts_recover_only_the_owned_context ... actual child exit86 at init-intent
+actual child exit86 at init-schema
+actual child exit86 at init-before-commit
+actual child exit86 at init-committed
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.61s
+

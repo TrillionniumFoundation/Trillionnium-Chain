@@ -1,0 +1,619 @@
+{
+  "schema": "native-v2-cancelled-observed-outcome-v1",
+  "original_status": "CANCELLED",
+  "exit_code": -15,
+  "cancelled": true,
+  "timed_out": false,
+  "configured_timeout_seconds": 14400,
+  "cancellation_requested_at_unix_ms": 1798028491381,
+  "cancel_request_keys": [
+    "at_unix_ms",
+    "job_id",
+    "launch_nonce"
+  ],
+  "cancellation_actor_and_reason": "UNKNOWN_NOT_RECORDED_IN_CANCEL_REQUEST",
+  "permission_or_safety_rejection_observed": false,
+  "runtime_stdout_bytes": 601,
+  "runtime_stderr_bytes": 0,
+  "remaining_processes_observed_at": "2026-12-23T12:26:57.400655+00:00",
+  "remaining_matching_processes": [],
+  "process_check_preceded_V3": true,
+  "standalone_counts": {
+    "rust": 8,
+    "current_source": 14,
+    "historical_source": 2
+  },
+  "mode_commands": {
+    "default": [
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/000-default-metadata",
+        "command_record_exists": true,
+        "label": "default-metadata",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu"
+        ],
+        "seconds": 0.6165926163084805,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/001-default-ordinary-build",
+        "command_record_exists": true,
+        "label": "default-ordinary-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--bin",
+          "trnm-pon-node",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 121.76049253810197,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/002-default-unit-build",
+        "command_record_exists": true,
+        "label": "default-unit-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--no-run",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 651.3437374290079,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/003-default-integration-build",
+        "command_record_exists": true,
+        "label": "default-integration-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--no-run",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 308.90296550886706,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/004-default-unit-roster",
+        "command_record_exists": true,
+        "label": "default-unit-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "store::init_marker_tests::",
+          "--list"
+        ],
+        "seconds": 0.00841474998742342,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/005-default-ignored-child-roster",
+        "command_record_exists": true,
+        "label": "default-ignored-child-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--ignored",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_special_file_child",
+          "--list"
+        ],
+        "seconds": 0.008312146179378033,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/006-default-integration-roster",
+        "command_record_exists": true,
+        "label": "default-integration-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--list"
+        ],
+        "seconds": 0.004032836761325598,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/007-default-unit-test-0",
+        "command_record_exists": true,
+        "label": "default-unit-test-0",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 0.06454885005950928,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.05s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/008-default-unit-test-1",
+        "command_record_exists": true,
+        "label": "default-unit-test-1",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 13.512180884368718,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 13.49s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/009-default-unit-test-2",
+        "command_record_exists": true,
+        "label": "default-unit-test-2",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 1.8200146681629121,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.78s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/010-default-unit-test-3",
+        "command_record_exists": true,
+        "label": "default-unit-test-3",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 3.0727944653481245,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.04s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/011-default-initialization-process-cuts",
+        "command_record_exists": true,
+        "label": "default-initialization-process-cuts",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 0.8670639619231224,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.83s"
+        ],
+        "exact_test_name": "test_initialization_process_cuts_recover_only_the_owned_context",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/012-default-strict-clippy",
+        "command_record_exists": true,
+        "label": "default-strict-clippy",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--bin",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--message-format=json-render-diagnostics",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "seconds": 85.57126011373475,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      }
+    ],
+    "selected": [
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/000-selected-metadata",
+        "command_record_exists": true,
+        "label": "selected-metadata",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "metadata",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "--format-version",
+          "1",
+          "--filter-platform",
+          "x86_64-unknown-linux-gnu",
+          "--features",
+          "trnm-pon-node/hia-node-init-io-native"
+        ],
+        "seconds": 0.6769160209223628,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/001-selected-ordinary-build",
+        "command_record_exists": true,
+        "label": "selected-ordinary-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--bin",
+          "trnm-pon-node",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 121.63230580976233,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/002-selected-unit-build",
+        "command_record_exists": true,
+        "label": "selected-unit-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--no-run",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 651.1327043161727,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/003-selected-integration-build",
+        "command_record_exists": true,
+        "label": "selected-integration-build",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "test",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--no-run",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics"
+        ],
+        "seconds": 310.148459544871,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/004-selected-unit-roster",
+        "command_record_exists": true,
+        "label": "selected-unit-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "store::init_marker_tests::",
+          "--list"
+        ],
+        "seconds": 0.008209288120269775,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/005-selected-ignored-child-roster",
+        "command_record_exists": true,
+        "label": "selected-ignored-child-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--ignored",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_special_file_child",
+          "--list"
+        ],
+        "seconds": 0.00811632489785552,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/006-selected-integration-roster",
+        "command_record_exists": true,
+        "label": "selected-integration-roster",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--list"
+        ],
+        "seconds": 0.004193691071122885,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/007-selected-unit-test-0",
+        "command_record_exists": true,
+        "label": "selected-unit-test-0",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 0.03227124409750104,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.03s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/008-selected-unit-test-1",
+        "command_record_exists": true,
+        "label": "selected-unit-test-1",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 12.046128569636494,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 12.00s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/009-selected-unit-test-2",
+        "command_record_exists": true,
+        "label": "selected-unit-test-2",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 1.7693803617730737,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.75s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/010-selected-unit-test-3",
+        "command_record_exists": true,
+        "label": "selected-unit-test-3",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+          "--exact",
+          "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 3.0227724220603704,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.00s"
+        ],
+        "exact_test_name": "store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts",
+        "command_record_exists": true,
+        "label": "selected-initialization-process-cuts",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+          "--exact",
+          "test_initialization_process_cuts_recover_only_the_owned_context",
+          "--nocapture",
+          "--test-threads=1"
+        ],
+        "seconds": 0.7669628616422415,
+        "timed_out": false,
+        "rust_test_result_lines": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.75s"
+        ],
+        "exact_test_name": "test_initialization_process_cuts_recover_only_the_owned_context",
+        "one_test_pass_observed": true
+      },
+      {
+        "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/012-selected-strict-clippy",
+        "command_record_exists": true,
+        "label": "selected-strict-clippy",
+        "returncode": 0,
+        "argv": [
+          "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+          "clippy",
+          "--manifest-path",
+          "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/Cargo.toml",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--lib",
+          "--bin",
+          "trnm-pon-node",
+          "--test",
+          "native_node",
+          "--features",
+          "hia-node-init-io-native",
+          "--message-format=json-render-diagnostics",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "seconds": 85.34642237937078,
+        "timed_out": false,
+        "rust_test_result_lines": []
+      }
+    ]
+  },
+  "six_elf_identities": {
+    "default/ordinary": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+      "bytes": 43180280,
+      "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    },
+    "default/unit": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+      "bytes": 160170552,
+      "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    },
+    "default/integration": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+      "bytes": 14426496,
+      "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    },
+    "selected/ordinary": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+      "bytes": 43318312,
+      "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    },
+    "selected/unit": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+      "bytes": 160307968,
+      "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    },
+    "selected/integration": {
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+      "bytes": 14564880,
+      "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96",
+      "mode": 448,
+      "reason": "Large ELF identified by magic retained on desktop; exact binary identity recorded"
+    }
+  },
+  "missing_final_results": [
+    "summary.json",
+    "sources.after.json",
+    "node-initialization/result.json",
+    "commands/004-node-initialization-qualification/command.json"
+  ],
+  "native_initialization_final_qualification": "NOT_CLOSED",
+  "whole_controller_qualified": false,
+  "V3_outputs_accessed": false,
+  "source_gate_job_interfered": false,
+  "no_source_index_or_cache_changes_by_investigation": true
+}

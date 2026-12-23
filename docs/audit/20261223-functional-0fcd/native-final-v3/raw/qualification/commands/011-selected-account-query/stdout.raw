@@ -1,0 +1,34 @@
+
+running 15 tests
+test store::native_account_query_tests::native_account_query_cancel_after_write_keeps_original_error_and_rollback ... ok
+test store::native_account_query_tests::native_account_query_cancellation_preserves_error_snapshot_and_exact_retry_bytes ... ok
+test store::native_account_query_tests::native_account_query_dimensions_precede_any_snapshot_or_state_read ... ok
+test store::native_account_query_tests::native_account_query_final_callback_write_is_rejected_and_rolled_back ... ok
+test store::native_account_query_tests::native_account_query_reads_real_nodes_and_rolls_back_callback_mutations ... ok
+test store::native_account_query_tests::native_account_query_write_then_restore_still_has_no_commit_authority ... ok
+test store::native_account_query_tests::native_active_read_epoch_preserves_readonly_and_typed_cancellation ... ok
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit ... native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"foreign-connection-commit","returned_success":false}
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"foreign-connection-commit","returned_success":false}
+ok
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore ... native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"same-connection-generation-restore","returned_success":false}
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"same-connection-generation-restore","returned_success":false}
+ok
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write ... native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"same-connection-row-write","returned_success":false}
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"same-connection-row-write","returned_success":false}
+ok
+test store::native_account_query_tests::native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules ... ok
+test store::native_account_query_tests::native_nonce_batch_complete_call_observation_preserves_reference_results ... native_nonce_batch_observation_v1 {"authenticated":false,"batched":false,"elapsed_ns":30057574,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":0,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":false,"batched":true,"elapsed_ns":6627661,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":1,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":false,"batched":true,"elapsed_ns":6072744,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":2,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":false,"batched":false,"elapsed_ns":19629460,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":3,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":true,"batched":false,"elapsed_ns":45364315,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":0,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":true,"batched":true,"elapsed_ns":9598243,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":1,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":true,"batched":true,"elapsed_ns":9854610,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":2,"saturated_tps_measured":false,"senders":4}
+native_nonce_batch_observation_v1 {"authenticated":true,"batched":false,"elapsed_ns":38992615,"full_state_checks_preserved":true,"independent_operator":false,"nonces":[1,1,1,1],"repetitions":16,"round":3,"saturated_tps_measured":false,"senders":4}
+ok
+test store::native_account_query_tests::native_nonce_batch_dimensions_precede_database_and_preserve_single_reads ... ok
+test store::native_account_query_tests::native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache ... ok
+test store::native_account_query_tests::native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 1566 filtered out; finished in 4.77s
+

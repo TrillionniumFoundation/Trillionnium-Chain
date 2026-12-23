@@ -1,0 +1,910 @@
+{
+  "schema": "chain-audit-push-workflow-review-v1",
+  "reviewed_base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "branch": "fix/chain-functional-audit-20261223-0fcd",
+  "all_tracked_workflows_present": true,
+  "workflow_count": 77,
+  "matching_push_workflows": [],
+  "scope": "Existing committed workflow event filters only. No workflow changed, no workflow dispatch, no PR; external integrations and repository rules are not inferred.",
+  "files": [
+    {
+      "path": ".github/workflows/cell-chb1-native-receiver-diagnostic.yml",
+      "bytes": 5492,
+      "sha256": "b8ccad71c4a42d384bb9eb6763227b6a720407644c5a512bf3f5f59e674cb8c4",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/cell-learning-business-readback.yml",
+      "bytes": 3424,
+      "sha256": "2d949cb562ce3358a24a0cfda90602a703eed6c9972b2413efe42a965ab924d8",
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-learning-business-closure-20261109-1a404f66"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/cell-learning-local-decision-readback.yml",
+      "bytes": 3133,
+      "sha256": "49cd83d42f7405ad3f79e63ca9345f662db61fecd0003d182517fb44575d8a10",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/chain-hepta-closure-candidate.yml",
+      "bytes": 3683,
+      "sha256": "fb8e01c3b954ab75a3dddcbcc129b7536750ce36e5157d10abe8a76cd86e552e",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/codeql-analysis-export.yml",
+      "bytes": 5778,
+      "sha256": "a0cdb1cf9e8d42e59d2ea62cce64144e68c3183d2f6785cee61978601cee0502",
+      "events": [
+        "pull_request",
+        "workflow_run",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/codeql-real-exact-source.yml",
+      "bytes": 10546,
+      "sha256": "9d65b79ee632c3490a84bb55e7015a78d468b6b5ff6ed74d01f2179831c00c32",
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "push": {
+        "branches": [
+          "main",
+          "fix/chain-six-axis-performance-20261103",
+          "fix/chain-native-codeql-source-scan-20261106-gpt6"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/cpq1-full-content.yml",
+      "bytes": 8818,
+      "sha256": "164569e52ab81a1d2b86341fa7b77de5c28c972935ae2013ebfc3e9f6511044a",
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-cpq1-content-commitments-20261108"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-checked-bulk-consumer-v37.yml",
+      "bytes": 11417,
+      "sha256": "f43fea77179dd7eb03156202bcd1ce953ab8688caf32ac5f5c0678e27de61143",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-checkpoint-v22.yml",
+      "bytes": 8549,
+      "sha256": "0eb688f47cd3c8acdb88cfa25b66e4920351617a2c05a14a59dff6c06194b70c",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-current-consumers-v40.yml",
+      "bytes": 8631,
+      "sha256": "7a1adc7b523b6fde47b1365a23e716d184463c57513bde8b4a80533dc4c66ee9",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-current-consumers-v41.yml",
+      "bytes": 15647,
+      "sha256": "502033378e3d998988418b7f5399da78b76e6f8ddfa4c7f63d4e5a61f241b11a",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-current-consumers-v42.yml",
+      "bytes": 11423,
+      "sha256": "ece85f6542f0756a081ca8093eb2d2bb219c356e569bb44a12e7687063427f19",
+      "events": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-dispatch-consumer-v40.yml",
+      "bytes": 8683,
+      "sha256": "9e58ca8813838c1bafdd182f2c4f20f4e029407f658f3a0839eea235e6628bf7",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-native-current-v14.yml",
+      "bytes": 6951,
+      "sha256": "6895c03027d06bacaa8432997fb004a834f777be374eccd475aceaeec88fb483",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-native-mutation-v29.yml",
+      "bytes": 8821,
+      "sha256": "c4ad4134334400fab0b1329a17523a15bc9a3961c3005da6c458a35826750da5",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-optimized-native-mutation-v31.yml",
+      "bytes": 10432,
+      "sha256": "1d1d3937493fba1f49182fe019916c76ad5bae3b8432892393bebea2b4ef98fb",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-physical-result-v23.yml",
+      "bytes": 7022,
+      "sha256": "44680963ffe32871efb2593cf3e954feb71dbe4307ec8f5078f0d561a165d11f",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-recovery-digests-v47.yml",
+      "bytes": 12022,
+      "sha256": "ab5303392adbaf813fcbad06b8b927043e0526ecfcde2985da15077422b9e904",
+      "events": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-fenced-prepare-v21.yml",
+      "bytes": 7097,
+      "sha256": "f63d58a0cf34d51593869911209821e379451b215c0466c8d308d4decaacf3c8",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml",
+      "bytes": 8691,
+      "sha256": "ccf8cf2e6259754e04fac2337d0dc93ecc960a08c85ca2621aa7653ed7863f3d",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml",
+      "bytes": 7228,
+      "sha256": "a1540aa6e678b95e2535f4f692cd79531228272ba35a77247a010e4c5182b1b6",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-streaming-bulk-fold-v34.yml",
+      "bytes": 8688,
+      "sha256": "0235be7aa2bf86440b869cf7bb98b6c0c30cefabcbc4d5288b46e87d74b31a68",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-streaming-local-mutation-v33.yml",
+      "bytes": 11618,
+      "sha256": "9779474719451c2bd421498da433380e8936c9db5cce615cfb80d5f7b8b9e5d4",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-streaming-prepare-v32.yml",
+      "bytes": 10934,
+      "sha256": "321bb5ca77a6bacad11826e03f1a8c5c958e2389dec4d4b9bdab84000de454fb",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-verify-consumer-v39.yml",
+      "bytes": 11320,
+      "sha256": "6e36700d877d9d88c62d0f83c5dbbc9e0582c36790fb7a3e8fa0535ecdb268d8",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-binding-v15.yml",
+      "bytes": 6933,
+      "sha256": "44bdce10587423404d647c24a95d30b3363352219a6115de481bcb70942709ec",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-constructor-v17.yml",
+      "bytes": 8605,
+      "sha256": "86d63c33196b792d9cb1cc0aea3522a0fcbb2e54dbc412706d6a9d844e75306c",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-linux-io-v26.yml",
+      "bytes": 8589,
+      "sha256": "a94d51a0970923a9cc800391193a33b059f5bff44dc3583698cf5e1781867497",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-native-stack-v27.yml",
+      "bytes": 9848,
+      "sha256": "53136c7538b61fe1c92ef21846259fc5212d644fdbc7b7b1fc3e353398289325",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-optimized-native-stack-v30.yml",
+      "bytes": 11120,
+      "sha256": "5dbc78060f18cdc918e5d356a450ad2e4b96f3350ffaeb350602b7e9acb2062a",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-owned-transport-current-v2.yml",
+      "bytes": 9473,
+      "sha256": "674958a16393033b927f303b01a71930262329e821bb8fe17d51102465728f6f",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-owned-transport-v25.yml",
+      "bytes": 9085,
+      "sha256": "388361235036da6da4adec368a9114c48599d860afa55dc816d93edf2ae5dc8c",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/generation-witness-request-v16.yml",
+      "bytes": 7628,
+      "sha256": "ad61f2f746c0e482cf0c2a4d4376c81b4785702d0f53afdf21303eee971edc7d",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-arm64-abr1-borrowed.yml",
+      "bytes": 3715,
+      "sha256": "1a11419dcfdb0bcbb78a990bedc209e6b31ef39f584070de96d9daed3b6d716b",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-arm64-bench-fixed4.yml",
+      "bytes": 4301,
+      "sha256": "514d15c3e60739f0226622c9c6b0cb595d6be6dcc9b59c261bbb42aab917dc76",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-arm64-cache-capacity.yml",
+      "bytes": 7381,
+      "sha256": "0f57cbc9ec8bd04be0814b31c92831d1f72dd5ce3edfca9aa2431282f2fdf8c0",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-arm64-rac1.yml",
+      "bytes": 4252,
+      "sha256": "f99b23af276b94bde62426ed26d276530d65b1e4a5211c2147140ce33bbef519",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-bench-corrected-evidence.yml",
+      "bytes": 4553,
+      "sha256": "eb3f5256679faf1280c3185efbd2289bfd90970cb09e75c4eee15cc24b9ca079",
+      "events": [
+        "pull_request",
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-control-guard-cli.yml",
+      "bytes": 3758,
+      "sha256": "ecdd86026d3506a60f033fef2a2392670b4d55bfa36a25ea1fe5ed7cc36e3315",
+      "events": [
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ],
+        "paths": [
+          ".github/workflows/hia-control-guard-cli.yml",
+          "hia/platform/control_guard_cli/**",
+          "hia/platform/build.py",
+          "hia/platform/linux_adapter_emitter.hepta",
+          "hia/platform/probe_policy.hepta",
+          "hia/platform/abi.json",
+          "hia/platform/README.md",
+          "hia/src/control_plane/**",
+          "hia/src/crypto/**",
+          "hia/components.json",
+          "hia/tests/**",
+          "hia/tools/**",
+          "hia/toolchain.lock.json",
+          "hia/qualification/compiler-*.json*",
+          "trillionnium/**",
+          "rust-toolchain.toml",
+          "scripts/ci/bootstrap_native_hia_compiler.sh",
+          "scripts/ci/project_boundary.py",
+          "scripts/ci/verify_ci_source.py",
+          "scripts/project-preflight.sh"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-current-profiles-v42.yml",
+      "bytes": 169240,
+      "sha256": "515601e1eeee9dbc39763bcced5573afbe66dfab8fd89dad31b3fdba55e7422d",
+      "events": [
+        "workflow_dispatch",
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/hia-native-migration.yml",
+      "bytes": 489946,
+      "sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "push": {
+        "branches": [
+          "feature/chain-hia-native"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-baseline-diagnostic-readback.yml",
+      "bytes": 27339,
+      "sha256": "199bc330a54af2732f87a9ba6417fd7485336c12784540880750fce2a33b6e31",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-branch-encoding-acceptance.yml",
+      "bytes": 16626,
+      "sha256": "db649d7854a6142a344ed11f55a51714f4051da88d02f8c6ba279ac6dcd03244",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-budget-controls.yml",
+      "bytes": 3902,
+      "sha256": "a1de1e923ab3cf5742ec25025be929c339400c421c7c9583c2922dfe546a25c6",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-cloud-build-inputs.yml",
+      "bytes": 3991,
+      "sha256": "71f7770ee8433aca8ac00f809a978d5813601e42ce128357377d9b58d6b9fc23",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-credit-envelope.yml",
+      "bytes": 5669,
+      "sha256": "a4e9debdf960431ce37e4799543aa658e3b10faa16d083a8e1989911d0e3a55c",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-fixed-host-root-f0.yml",
+      "bytes": 16082,
+      "sha256": "bcc790adee96acb233385c37c5391e3f18244cce95292fd89e57860d253b199d",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-history-stage-diagnostic.yml",
+      "bytes": 4214,
+      "sha256": "bf88e21b12c120f73b09bd1daca562c41b20d8223392430f95950b62f70c71b7",
+      "events": [
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-six-axis-performance-20261103"
+        ],
+        "paths": [
+          ".github/workflows/pon-history-stage-diagnostic.yml",
+          "scripts/ci/run_history_diagnostic.py",
+          "scripts/ci/test_history_stage_diagnostic.py",
+          "trillionnium/crates/trnm-pon-node/tests/history_stage_diagnostic.rs",
+          "trillionnium/crates/trnm-pon-node/src/store.rs",
+          "trillionnium/crates/trnm-pon-node/src/store/**",
+          "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+          "trillionnium/crates/trnm-pon-node/src/ingress/**",
+          "trillionnium/crates/trnm-pon-node/src/host_kernel_parent.rs",
+          "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+          "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+          "trillionnium/crates/trnm-protocol/src/pon_state.rs",
+          "trillionnium/crates/trnm-protocol/src/pon_wire.rs",
+          "trillionnium/crates/trnm-protocol/src/pon_wire/state_root_arithmetic.rs",
+          "trillionnium/crates/trnm-pon-node/tests/ancestry_long_sync.rs",
+          "scripts/ci/run_from_zero_host.py",
+          "scripts/ci/public_host_ci_observation.py",
+          "scripts/ci/public_fixture_host_lease.py",
+          "config/systemd/trnmponpublic.slice"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-learning-outcome-composition.yml",
+      "bytes": 3431,
+      "sha256": "9d9b9cb19054cf6801ffafc14d4ed9da00f44026bb9bb7c80f62af1f988156a2",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-legacy-reorg-cost-20261104.yml",
+      "bytes": 31897,
+      "sha256": "a9094dde87bf0e9369263cc786691b0075e2894868f8b029225fc75479996acb",
+      "events": [
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-legacy-reorg-cost-20261104"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-model-parent-acceptance.yml",
+      "bytes": 3948,
+      "sha256": "a2fb71f718810d4365df5c877fd84432553d2788f50f32762a90a08c571f6fea",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-native-campaign-qualification.yml",
+      "bytes": 22404,
+      "sha256": "65ae89b813cfadda98cc7fedececb1ad5aa05d6d34d660fa2746a10281b1658d",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-native-fullpath.yml",
+      "bytes": 5677,
+      "sha256": "8f5dc92659cb6c731a4d53e09b439179e5537851af1572e7db44d51174ca7ec6",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-next-architecture-security.yml",
+      "bytes": 30885,
+      "sha256": "0bab9026c4498fb2a361edeece98ef8c88b1d8d5ff31e8b340d8906deeb146b2",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-original-large-state-cpu.yml",
+      "bytes": 11401,
+      "sha256": "b24118d008c44a7c1bafc84683943ef57a39588f674ab3c8687f0369d52a34c2",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-original-quarter-core-feasibility.yml",
+      "bytes": 2415,
+      "sha256": "f36624c4cd832f066dc31091f7325852a28ea544182a15c9b3b389293c8ea9c9",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-original-workspace-large-state-cpu.yml",
+      "bytes": 31189,
+      "sha256": "b322dea4ec58175981b1d856d82abb7ea121fb23009e00c44d75f70b92fe646d",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-owned-process-cleanup.yml",
+      "bytes": 12058,
+      "sha256": "49d3cb349eb1f0a34f7a5be0142f06f08d327dcc7822a7a8d45b377f343e9347",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-pq-system-continuation.yml",
+      "bytes": 56845,
+      "sha256": "3009911835fc76bcffcbb3eac1231e105e9a9c36befea858a366d31494130915",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-priority-acceptance.yml",
+      "bytes": 24989,
+      "sha256": "6a7eeb14bc2fe1a005d0ee7403e1c6d2e5ba41e941c51892baf35002ecdd62fb",
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-six-axis-performance-20261103"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-recent-batch-acceptance.yml",
+      "bytes": 38332,
+      "sha256": "5931c2b70af67fd7f26669366d912e67880e420c5319a442e1ec3b396a52de35",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-smollm-hosted-once.yml",
+      "bytes": 1988,
+      "sha256": "f9bd0275cfae5cd0e644b3a2142ba60b049f8da4ade1432c13f39890bb8215ff",
+      "events": [
+        "push"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-model-owner-hosted-once-20261105"
+        ],
+        "paths": [
+          "config/pon/hosted-model-intents-v1/*.json"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-throughput-evidence.yml",
+      "bytes": 11776,
+      "sha256": "279772bdd8db2a979878a85155bf13aab4610fd53e9c14f22b3d9df1cdf7bba3",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-closure.yml",
+      "bytes": 22579,
+      "sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-implementation.yml",
+      "bytes": 70342,
+      "sha256": "8863db7c7c997cf8f5aa2cfc382bc27ac4b97ba31f56e7c1b1a6b10cbab7d38a",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-w1-qrom-proof-chain.yml",
+      "bytes": 18199,
+      "sha256": "028b76e835ef3e381e0c4bc9e04a753584f4e783bf6a26f6fe2aeacbfcf1759c",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-w1-transparent-profile.yml",
+      "bytes": 36890,
+      "sha256": "71d85b406625bb49f5cb6df6fe486b53733aebf9434fe94f4d62c7aa9bce2581",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-w1-work-security.yml",
+      "bytes": 41374,
+      "sha256": "b78dbac12aaa350b134c85832eb77a83294428a6c0b84489694df5101e692887",
+      "events": [
+        "push",
+        "pull_request"
+      ],
+      "push": {
+        "branches": [
+          "fix/chain-six-axis-performance-20261103"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pon-work-time-contract-v1.yml",
+      "bytes": 3515,
+      "sha256": "46ef9667b09d695d0dd247c39c3fc0a6411a70abecbe6c757b7162ddd102570e",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/pq-sign-matrix-cache-v24.yml",
+      "bytes": 8686,
+      "sha256": "556a2ae5048aacad15a754885b013743a030da99b7c96eda2aef609cbb278ee1",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/release-finality-reference.yml",
+      "bytes": 9375,
+      "sha256": "5a6557916152305febe25d83d3927d9e7a5920ecc6d2213cfc85577505794b0f",
+      "events": [
+        "pull_request"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/release-unsigned-current-graph-v5.yml",
+      "bytes": 10469,
+      "sha256": "df921006ab3bba5b4875297fb5cdf5106ec5d28c08d8cd0f0fe725f7a374f3fe",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/release-unsigned-source-pair-v3.yml",
+      "bytes": 8618,
+      "sha256": "5df65c184968a02fd980cb9fd293e1fc796285910ab1fc3343836a16bca0f588",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/trnm-required-baseline.yml",
+      "bytes": 39581,
+      "sha256": "af63406b5d8f4059f40e739c35f8d86e89a1b1206eea8f0b2b6b8ea44185cf05",
+      "events": [
+        "pull_request",
+        "push",
+        "workflow_dispatch"
+      ],
+      "push": {
+        "branches": [
+          "main"
+        ]
+      },
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/worker-current-graph-v11.yml",
+      "bytes": 8939,
+      "sha256": "9b214ebe546ec6fef2d49895a52eea7dd67e4e2172ca500c3d523087408502f1",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/worker-original-owner-diagnostic.yml",
+      "bytes": 13211,
+      "sha256": "1144ff0907d7beb18258ac53513e11228dc6185aa4f671177e7f38c5360a415e",
+      "events": [
+        "pull_request",
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    },
+    {
+      "path": ".github/workflows/worker-persisted-v9-qualification.yml",
+      "bytes": 14587,
+      "sha256": "74ae0b0d32b4f146a44665c5dc96ef412941fbb755c11565757404c6051f07dd",
+      "events": [
+        "workflow_dispatch"
+      ],
+      "push": null,
+      "branch_matches": false
+    }
+  ]
+}

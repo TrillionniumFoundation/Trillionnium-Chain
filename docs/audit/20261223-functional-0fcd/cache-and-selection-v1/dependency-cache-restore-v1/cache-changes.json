@@ -1,0 +1,304 @@
+{
+  "archive_changes": {
+    "added": {
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/clap_lex-1.1.0.crate": {
+        "bytes": 13470,
+        "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/id-arena-2.3.0.crate": {
+        "bytes": 12883,
+        "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/leb128fmt-0.1.0.crate": {
+        "bytes": 14138,
+        "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/rsqlite-vfs-0.1.1.crate": {
+        "bytes": 20095,
+        "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/shell-escape-0.1.5.crate": {
+        "bytes": 6847,
+        "sha256": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/socket2-0.6.1.crate": {
+        "bytes": 58486,
+        "sha256": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/sqlite-wasm-rs-0.5.5.crate": {
+        "bytes": 5954429,
+        "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate": {
+        "bytes": 123354,
+        "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wasm-encoder-0.244.0.crate": {
+        "bytes": 85804,
+        "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wasm-metadata-0.244.0.crate": {
+        "bytes": 21500,
+        "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wasmparser-0.244.0.crate": {
+        "bytes": 265607,
+        "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.51.0.crate": {
+        "bytes": 35048,
+        "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-0.51.0.crate": {
+        "bytes": 57051,
+        "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-macro-0.51.0.crate": {
+        "bytes": 14283,
+        "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-component-0.244.0.crate": {
+        "bytes": 256882,
+        "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+      },
+      "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-parser-0.244.0.crate": {
+        "bytes": 159371,
+        "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+      }
+    },
+    "changed": {},
+    "removed": {}
+  },
+  "attribution": "Observed existing shared cache interval; download transcript retained separately.",
+  "new_or_changed_archive_lock_bindings": [
+    {
+      "bytes": 13470,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/clap_lex-1.1.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9",
+          "name": "clap_lex",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "1.1.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
+    },
+    {
+      "bytes": 12883,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/id-arena-2.3.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954",
+          "name": "id-arena",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "2.3.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "3d3067d79b975e8844ca9eb072e16b31c3c1c36928edf9c6789548c524d0d954"
+    },
+    {
+      "bytes": 14138,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/leb128fmt-0.1.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2",
+          "name": "leb128fmt",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+    },
+    {
+      "bytes": 20095,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/rsqlite-vfs-0.1.1.crate",
+      "lock_candidates": [
+        {
+          "checksum": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c",
+          "name": "rsqlite-vfs",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.1"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "c51c9ae4df8a7fba42103df5c621fa3c37eccf3a3c650879e90fc48b11cc192c"
+    },
+    {
+      "bytes": 6847,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/shell-escape-0.1.5.crate",
+      "lock_candidates": [
+        {
+          "checksum": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f",
+          "name": "shell-escape",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.1.5"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "45bb67a18fa91266cc7807181f62f9178a6873bfad7dc788c42e6430db40184f"
+    },
+    {
+      "bytes": 58486,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/socket2-0.6.1.crate",
+      "lock_candidates": [
+        {
+          "checksum": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881",
+          "name": "socket2",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.6.1"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "17129e116933cf371d018bb80ae557e889637989d8638274fb25622827b03881"
+    },
+    {
+      "bytes": 5954429,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/sqlite-wasm-rs-0.5.5.crate",
+      "lock_candidates": [
+        {
+          "checksum": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75",
+          "name": "sqlite-wasm-rs",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.5.5"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "dc3efc0da82635d7e1ced0053bbbfa8c7ab9645d0bf36ceb4f7127bb85315d75"
+    },
+    {
+      "bytes": 123354,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06.crate",
+      "lock_candidates": [
+        {
+          "checksum": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5",
+          "name": "wasip3",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.4.0+wasi-0.3.0-rc-2026-01-06"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "5428f8bf88ea5ddc08faddef2ac4a67e390b88186c703ce6dbd955e1c145aca5"
+    },
+    {
+      "bytes": 85804,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wasm-encoder-0.244.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319",
+          "name": "wasm-encoder",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.244.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "990065f2fe63003fe337b932cfb5e3b80e0b4d0f5ff650e6985b1048f62c8319"
+    },
+    {
+      "bytes": 21500,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wasm-metadata-0.244.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909",
+          "name": "wasm-metadata",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.244.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "bb0e353e6a2fbdc176932bbaab493762eb1255a7900fe0fea1a2f96c296cc909"
+    },
+    {
+      "bytes": 265607,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wasmparser-0.244.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe",
+          "name": "wasmparser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.244.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "47b807c72e1bac69382b3a6fb3dbe8ea4c0ed87ff5629b8685ae6b9a611028fe"
+    },
+    {
+      "bytes": 35048,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.51.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc",
+          "name": "wit-bindgen-core",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.51.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "ea61de684c3ea68cb082b7a88508a8b27fcc8b797d738bfc99a82facf1d752dc"
+    },
+    {
+      "bytes": 57051,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-0.51.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21",
+          "name": "wit-bindgen-rust",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.51.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "b7c566e0f4b284dd6561c786d9cb0142da491f46a9fbed79ea69cdad5db17f21"
+    },
+    {
+      "bytes": 14283,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-macro-0.51.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a",
+          "name": "wit-bindgen-rust-macro",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.51.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "0c0f9bfd77e6a48eccf51359e3ae77140a7f50b1e2ebfe62422d8afdaffab17a"
+    },
+    {
+      "bytes": 256882,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-component-0.244.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2",
+          "name": "wit-component",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.244.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "9d66ea20e9553b30172b5e831994e35fbde2d165325bec84fc43dbf6f4eb9cb2"
+    },
+    {
+      "bytes": 159371,
+      "cache_path": "registry/cache/index.crates.io-1949cf8c6b5b557f/wit-parser-0.244.0.crate",
+      "lock_candidates": [
+        {
+          "checksum": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736",
+          "name": "wit-parser",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "version": "0.244.0"
+        }
+      ],
+      "matches_current_lock_checksum": true,
+      "sha256": "ecc8ac4bc1dc3381b7f59c34f00b67e18f910c2c0f50015669dde7def656a736"
+    }
+  ],
+  "source_package_changes": {
+    "added": {},
+    "changed": {},
+    "removed": {}
+  }
+}

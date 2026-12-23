@@ -1,0 +1,711 @@
+{
+  "schema": "native-v3-cloud-transport-receipt-v1",
+  "status": "COMPLETE_VERIFIED",
+  "runtime_job": "1a2a2df55b6-d253-12f1b",
+  "runtime_exit": {
+    "at_unix_ms": 1798029169227,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a2df55b6-d253-12f1b",
+    "launch_nonce": "45f8ab0528670c9c94b1f16cade4dd90",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 7376,
+        "stored": 7376
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "runtime_exit_witness": {
+    "exit_sha256": "ac8ef32064524c26866669a7f7a4fd7c49bde47347d3ba068fbac7c30ec4fc66",
+    "job_id": "1a2a2df55b6-d253-12f1b",
+    "launch_nonce": "45f8ab0528670c9c94b1f16cade4dd90",
+    "terminal_publication_protocol": 1
+  },
+  "archive_original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+  "archive_identity": {
+    "bytes": 4425903,
+    "sha256": "172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a"
+  },
+  "original_summary_identity": {
+    "bytes": 67470,
+    "sha256": "f17d6fa90fe2cf5c62b002aaa53801a82c4637c2fcbd9a41803b732064f56277"
+  },
+  "pack_runtime_job": "1a2a2ecd4df-d253-13073",
+  "pack_runtime_exit": {
+    "at_unix_ms": 1798029767264,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2a2ecd4df-d253-13073",
+    "launch_nonce": "c32d049133775f7cc077870b6ab46092",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1104,
+        "stored": 1104
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "pack_runtime_exit_witness": {
+    "exit_sha256": "8aef779f2bd1f585e05cfba5b44947dfff56b38be22dc1a9df4753fb95ebc61e",
+    "job_id": "1a2a2ecd4df-d253-13073",
+    "launch_nonce": "c32d049133775f7cc077870b6ab46092",
+    "terminal_publication_protocol": 1
+  },
+  "pack_stdout_read_complete": true,
+  "pack_stderr_read_complete": true,
+  "chunk_receipts": [
+    {
+      "chunk_sha256": "65175056496290bbe7be6001906b73c471547845058ab54edcc3459d0cb97be4",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "aebc1a1c8bccb750c3a5d2ae11c782f9d31ffb4abd111c24fb64cf5c2074372e",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "fda3605ca40c970ccb9e501c863d278521d7279611e74f88a2f2285457aba9bb",
+      "eof": false,
+      "next_offset": 196608,
+      "offset": 131072,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "3936e5eac1aaf5a8486d778a73c58946487d424d3bd5371e17fb205a0ec46800",
+      "eof": false,
+      "next_offset": 262144,
+      "offset": 196608,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "ea41e2edd07591590ca86e26e889c825334ffb9836221fe4d2a77d47cb0d6b56",
+      "eof": false,
+      "next_offset": 327680,
+      "offset": 262144,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "58872b5bf19f41b21f287ec2cd9ea3d8ef76282894d94893f00449c7f63bc5ae",
+      "eof": false,
+      "next_offset": 393216,
+      "offset": 327680,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "14e88b05f9f337892be45173468eee26a4b61519f3ceb52044b3dd0431ae39f4",
+      "eof": false,
+      "next_offset": 458752,
+      "offset": 393216,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "add577206e950dae19f3bf606dcb472205e926b343bac6e4ec935e2ec615d4a7",
+      "eof": false,
+      "next_offset": 524288,
+      "offset": 458752,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "e3257416138c1919c7634be3aaecc50ce7ee1b79817535f04fe6ce815d745517",
+      "eof": false,
+      "next_offset": 589824,
+      "offset": 524288,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "0f35335e4ca3ff2369190706d209bd9e1ddee207f35f0134cfac0b39fab8f959",
+      "eof": false,
+      "next_offset": 655360,
+      "offset": 589824,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "b09f82e3fe61a29cf6c43ce48798bfe582d3d6c7bb33a89960c99d215309ec24",
+      "eof": false,
+      "next_offset": 720896,
+      "offset": 655360,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "86a3af2e2c412ca49ca4b645af70956c60c0e9ecef3292ce678486e2b4fb3b7e",
+      "eof": false,
+      "next_offset": 786432,
+      "offset": 720896,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "2f73a8f7a4259c2e06afdee23f73b4d5b69193a8899c404f0787583e08249609",
+      "eof": false,
+      "next_offset": 851968,
+      "offset": 786432,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "ce2d5f6a54a765b8b66cba9ba9a38e175d9107e5469e26dea6ac1a2302bb5c56",
+      "eof": false,
+      "next_offset": 917504,
+      "offset": 851968,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "9f3c25967ac5729f0479e5af743740c75c3ae1eac87eaff1f8db986114288a17",
+      "eof": false,
+      "next_offset": 983040,
+      "offset": 917504,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "c48c23bfde63243820ffb2423e5c10ad92de829671b96e145aac4be491195cef",
+      "eof": false,
+      "next_offset": 1048576,
+      "offset": 983040,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "edc4dd05e7ff490a73347cc5ff30f2fddf308f0c3b0d5a6d4972b0aaa4b8db05",
+      "eof": false,
+      "next_offset": 1114112,
+      "offset": 1048576,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "ea94417e09373f908d5427062ab0c9cb4b251df9f3a9cabcb7ef7ff5c66696bb",
+      "eof": false,
+      "next_offset": 1179648,
+      "offset": 1114112,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "2c24f831a34ae3558320b9063ff72a8d7e7552dfba6832759ed6869018afa42b",
+      "eof": false,
+      "next_offset": 1245184,
+      "offset": 1179648,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "a85f81fd5a8cd283726b34016f9090be0000e92f3ca3144530526c51c7031a5c",
+      "eof": false,
+      "next_offset": 1310720,
+      "offset": 1245184,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "8740a5060ee36f219df62612f129d9ebff70704bdeaeafff86575ef43a536115",
+      "eof": false,
+      "next_offset": 1376256,
+      "offset": 1310720,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "151086c88afdfd0b70bd654cdfab382526f45ee6ec9acbf03d90fbd53d7fd2d6",
+      "eof": false,
+      "next_offset": 1441792,
+      "offset": 1376256,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "70329c8a8118cfbc11c56a5ddb32f1dabdf50434865032514e4690aa0dfc6889",
+      "eof": false,
+      "next_offset": 1507328,
+      "offset": 1441792,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "f709f7467e30b7b6a7203f91a0eb1003924fb7078fd3956169a6c3b291254fc6",
+      "eof": false,
+      "next_offset": 1572864,
+      "offset": 1507328,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "47e0444d0764b12396a18c58d6b4fa19391e29ab13180564dd73e2e061b72c0c",
+      "eof": false,
+      "next_offset": 1638400,
+      "offset": 1572864,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "81515dce313b168c062e15662decceedd16fe13cc790b8a7e80a21be6d5d9cc3",
+      "eof": false,
+      "next_offset": 1703936,
+      "offset": 1638400,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "a466fb90275ddeaecbbf01ef48b6ec8d281f41abce06e351cb90323df759743d",
+      "eof": false,
+      "next_offset": 1769472,
+      "offset": 1703936,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "5d339934fc82e38467facbb61dd7e37cd5c158824c0223dfbd3324d4e9ffb3f8",
+      "eof": false,
+      "next_offset": 1835008,
+      "offset": 1769472,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "e7a2f43688e216787112a6ea7e2cdc73af95fed3dda583efedf5c148c5775c89",
+      "eof": false,
+      "next_offset": 1900544,
+      "offset": 1835008,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "4cfdb58118eb7be198bf06190a133fa6dc3c03d799970085033bc89143b0516e",
+      "eof": false,
+      "next_offset": 1966080,
+      "offset": 1900544,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "dec64807bb5deae2351a8820e3657455f915729e543f3fb166b0ff1ea46f268e",
+      "eof": false,
+      "next_offset": 2031616,
+      "offset": 1966080,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "953db25ff17e41bdf41f2ab5051fdc3fd6071cee43e00220ebb1804986f54eca",
+      "eof": false,
+      "next_offset": 2097152,
+      "offset": 2031616,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "f3d6aa733ce1cbd17d9f9a129d7ce4266a3362904c0a19eb127c69e8b65bbeb0",
+      "eof": false,
+      "next_offset": 2162688,
+      "offset": 2097152,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "1cca80e91af2f8c8c338259c843eb597aa94024f7b9cbc17dae58da95b25cd92",
+      "eof": false,
+      "next_offset": 2228224,
+      "offset": 2162688,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "233e1b31762f989ac92c96a593d9f785bef6b5c226e747c2654ed493901ac8ac",
+      "eof": false,
+      "next_offset": 2293760,
+      "offset": 2228224,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "3602ca7a0ed4c1b208405cd7ed3c168596a1802d1e3a2ff852d00257a5a531d2",
+      "eof": false,
+      "next_offset": 2359296,
+      "offset": 2293760,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "a103205c190bd8480fec1a94716be42d4dc85fa95650d18b72e81c94ecff1798",
+      "eof": false,
+      "next_offset": 2424832,
+      "offset": 2359296,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "209443eb069bd386c1ee90fd52e0b38c74bcb9b37fb60837f654387e84e96fa4",
+      "eof": false,
+      "next_offset": 2490368,
+      "offset": 2424832,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "0e5d13d7cd9aab8f1e28159caa0cbe8ab642a5118f1ae840d982d27e53acdebf",
+      "eof": false,
+      "next_offset": 2555904,
+      "offset": 2490368,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "dc31a77ef996b3f754b521d2ad5ab1e9c640b1ec281c1ae6d4c74b253d985874",
+      "eof": false,
+      "next_offset": 2621440,
+      "offset": 2555904,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "05893c665e6975186782fc6a34b209fe11dfb1b3fbaab860ef400884f6d0575b",
+      "eof": false,
+      "next_offset": 2686976,
+      "offset": 2621440,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "966dffe8c37d834141aa27eac8542c5892b98100176529b21fa58720fb3a9753",
+      "eof": false,
+      "next_offset": 2752512,
+      "offset": 2686976,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "584dd6710a45cf551a25343d60b10391f27fcd9b62acf1b4c97e313d15c72999",
+      "eof": false,
+      "next_offset": 2818048,
+      "offset": 2752512,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "60685ad46b5d0c53d2dcf88098d52b70a903a337f9fd8fd45eb14abcfb5d691f",
+      "eof": false,
+      "next_offset": 2883584,
+      "offset": 2818048,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "0cfcfa441e09ad466e4fc2f1f1097ee1b6fb899edc269d2dc51fda985573b264",
+      "eof": false,
+      "next_offset": 2949120,
+      "offset": 2883584,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "b0a8015a23f8f89844d92508318447badd905271cf761c6fba639a388deb98db",
+      "eof": false,
+      "next_offset": 3014656,
+      "offset": 2949120,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "5cc9e41425aafcde9cbcbb3dee23c302ec9a444c50c7a2fb6fe553387075cd36",
+      "eof": false,
+      "next_offset": 3080192,
+      "offset": 3014656,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "4d38fc050695b8ab8080d7a7563a936dc56e92beae3eae1be0aa632f665c85d9",
+      "eof": false,
+      "next_offset": 3145728,
+      "offset": 3080192,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "5f42362b653e5a63a89ceae5f3e0cb1726b1699626813b9decd4bd7524581ab2",
+      "eof": false,
+      "next_offset": 3211264,
+      "offset": 3145728,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "28c20c2276b7a0f9236dd5291652d25d439cd19ef11d9dd375019cf8adb5efd0",
+      "eof": false,
+      "next_offset": 3276800,
+      "offset": 3211264,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "1cdc998f72bcefc1420c36b95c1205263e1cb16224669eeec345ecf3f853952d",
+      "eof": false,
+      "next_offset": 3342336,
+      "offset": 3276800,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "8d959114fdfb85e2cc7fffcd8f8d77a9baa0366aea6642a92a3e9ee4eddd3197",
+      "eof": false,
+      "next_offset": 3407872,
+      "offset": 3342336,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "a177c4b9f4591f74318b6d06ee4ea41ba136c3698bc39207f0baceb21efe415c",
+      "eof": false,
+      "next_offset": 3473408,
+      "offset": 3407872,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "7e72b9e09339e44d6927e44e8d24e9c7cb2304577470dd5dc75fde245a9f7465",
+      "eof": false,
+      "next_offset": 3538944,
+      "offset": 3473408,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "abe8ee91f0f979646c6cbea2e8576081acd3c05033bb80f4349f9c34200cedbb",
+      "eof": false,
+      "next_offset": 3604480,
+      "offset": 3538944,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "1d3b0e7de8168a84bfe9fe49c22a4ab0070c9024510ba6d5285740d003ff69e2",
+      "eof": false,
+      "next_offset": 3670016,
+      "offset": 3604480,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "2d609ed02d4b941ff192c7d221bde469ea6205bc8a5dd9058ffd353d2ac656fd",
+      "eof": false,
+      "next_offset": 3735552,
+      "offset": 3670016,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "3668bd2311d20faa7ca6e97fee0761c92697a48163b119d8802168885efa03f4",
+      "eof": false,
+      "next_offset": 3801088,
+      "offset": 3735552,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "d812948648916eceb4d60e52d4aaefbf10067ce8dbf989b687f61638950f6056",
+      "eof": false,
+      "next_offset": 3866624,
+      "offset": 3801088,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "9640b187d6fd125059de6f58a8230dd776873c12a625d2b0fd605bcb24af0b42",
+      "eof": false,
+      "next_offset": 3932160,
+      "offset": 3866624,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "ad7ea2919929c7f57c8c6bd49ec5f674572e790026c41f97ad5c32f34ac61d7e",
+      "eof": false,
+      "next_offset": 3997696,
+      "offset": 3932160,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "f6730b08b8b8ccf255a8242399e01386a9bf0d78e909a4a4087ab83da3d60ba9",
+      "eof": false,
+      "next_offset": 4063232,
+      "offset": 3997696,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "fea03d7c388f4124cfadc86f4a30e0772e89a36cee7c176ecce2ca0b3b7a424e",
+      "eof": false,
+      "next_offset": 4128768,
+      "offset": 4063232,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "311ef0707e6fdecacc25d702679e434e93871e6b45af5c430f7450e54745d01e",
+      "eof": false,
+      "next_offset": 4194304,
+      "offset": 4128768,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "5b5dd409e6a674e85a84bb27b7ef17fc130df35f4979a76df7a48031d3c53b57",
+      "eof": false,
+      "next_offset": 4259840,
+      "offset": 4194304,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "f439fcfdaa396e989d68451d1f8f5bc8fa1e84fb4a562e47cd7ac369dd3b805e",
+      "eof": false,
+      "next_offset": 4325376,
+      "offset": 4259840,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "db74d52c12e4500a5fd93110996b003d38c58a348d130ccd624d7b9eaf7b19a5",
+      "eof": false,
+      "next_offset": 4390912,
+      "offset": 4325376,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    },
+    {
+      "chunk_sha256": "e5d4e4552d6b054262866b66d297206d26cfa7fc4263c3c9af4a566e0ee22e52",
+      "eof": true,
+      "next_offset": 4425903,
+      "offset": 4390912,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+      "size": 4425903,
+      "version": "2050:7759970:4425903:1798029765694124310:1798029765694124310"
+    }
+  ],
+  "source_or_cache_changes": false,
+  "no_new_native_or_research_execution": true
+}

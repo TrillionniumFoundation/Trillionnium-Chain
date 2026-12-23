@@ -1,0 +1,10 @@
+cell::residency::release_selection::tests::cancelled_expired_and_underbudget_switches_preserve_selected_release: test
+cell::residency::release_selection::tests::complete_release_switch_pins_both_closures_and_reuses_shared_chunks: test
+cell::residency::release_selection::tests::complete_release_switch_rejects_stale_aba_and_foreign_tickets: test
+cell::residency::release_selection::tests::complete_release_upgrade_is_explicit_and_legacy_selected_paths_refuse: test
+cell::residency::release_selection::tests::incomplete_successor_and_actual_tensor_mismatch_preserve_complete_selection: test
+cell::residency::release_selection::tests::restart_rehydrates_bytes_without_restoring_selection_or_old_ticket: test
+cell::residency::release_selection::tests::selected_release_admission_rejects_wrong_complete_pins_and_current_contexts: test
+cell::residency::release_selection::tests::selected_release_task_cancellation_is_latched_and_old_task_id_refuses: test
+
+8 tests, 0 benchmarks

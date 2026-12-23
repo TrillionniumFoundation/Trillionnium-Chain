@@ -1,0 +1,4 @@
+{"stage": "preflight", "passed": true, "validation": {}}
+{"stage": "workspace-fmt", "passed": true, "validation": {}}
+{"stage": "workspace-metadata", "passed": true, "validation": {"workspace_packages": 29}}
+{"stage": "standalone-qualification", "passed": true, "validation": {"rust_tests_passed": 8, "current_source_tests_passed": 14, "historical_source_tests_passed": 2, "report": {"path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/standalone/report.json", "bytes": 10393, "sha256": "52b5b706aa138caa245a53b735de33ecf13acf5e8d098f0072c0fd16b356d802"}}}

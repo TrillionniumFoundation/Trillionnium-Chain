@@ -144,7 +144,7 @@ BitTorrent 的 metadata、piece、多源上传和内容寻址正适合不可变 
 
 ## 六、已有测试证据如何解读
 
-源码中可见 release session 的 7 个直接单元测试，覆盖九个实际 TCP members 共享 reservation、失败最终回读持续计费、版本 pins、缺少/重复/外来成员、V1 八连接限额不变、源准备失败计费和 cached continuation 不延长原 deadline。DHT lookup 的 12 个直接测试覆盖第二跳、XOR 排序、循环去重、node-id correlation、拒绝数据后的继续、public endpoint policy、累计 peer 上限、原预算、transaction reuse、取消、第二跳 deadline 与 IPv4 profile。完整 selection 的 8 个直接测试覆盖完整双 closure 切换、ABA/foreign tickets、缺环境与 tensor mismatch、预算/取消、显式升级、错误上下文、任务取消及重启不恢复 selection。初稿对上述用例进行了源码审阅。随后本轮固定 `8089632` 的 `cell::bep52` 串行复验实际覆盖其中 7 个 release tests 和 12 个 iterative lookup tests，均通过；上述 8 个 local selection tests 不在该 147 项选择中，本轮未重跑。原默认并发失败和完整串行对照保留于文末及原始日志。
+源码中可见 release session 的 7 个直接单元测试，覆盖九个实际 TCP members 共享 reservation、失败最终回读持续计费、版本 pins、缺少/重复/外来成员、V1 八连接限额不变、源准备失败计费和 cached continuation 不延长原 deadline。DHT lookup 的 12 个直接测试覆盖第二跳、XOR 排序、循环去重、node-id correlation、拒绝数据后的继续、public endpoint policy、累计 peer 上限、原预算、transaction reuse、取消、第二跳 deadline 与 IPv4 profile。完整 selection 的 8 个直接测试覆盖完整双 closure 切换、ABA/foreign tickets、缺环境与 tensor mismatch、预算/取消、显式升级、错误上下文、任务取消及重启不恢复 selection。初稿对上述用例进行了源码审阅。随后本轮固定 `8089632` 的 `cell::bep52` 串行复验实际覆盖其中 7 个 release tests 和 12 个 iterative lookup tests，均通过；另以保留的同一旧源码 ELF 单独列名单并执行上述 8 个 local selection tests，结果为 8 pass / 0 fail / 0 ignored，4.48 s。两次选择分别执行，原默认并发失败和完整串行对照继续保留；旧 ELF 身份、精确方法名单及补证边界见文末和[8 项执行收据](cache-and-selection-v1/release-selection-original-808-v1/receipt.json)。
 
 仓库还记录历史本地研究操作 `bf34a669...`：固定 runtime `031d442...` 运输 30 members、279,627,268 bytes、95 chunks，原 grouped M12/CGJ3 和恢复路径后完成两次 forward；外部进程观察为 77.268108463 秒。该记录说明比“仅 mock 字节”更进一步，但仍是该历史固定源的一次受控本地模型观察，不是当前 `8089632` 的复验、WAN SLA、持续学习质量或 TPS。[BT owner convergence 记录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md)。
 
@@ -170,3 +170,17 @@ BitTorrent 的 metadata、piece、多源上传和内容寻址正适合不可变 
 2026-12-23，在固定 8089632 Rust 1.95.0 debug 构建下，原默认并发 `cell::bep52` 实际结果为 147 项中 140 pass / 7 fail；保留原始 stdout/stderr/JSON。等待同宿主节点编译退出后，保持源码、所有 deadline 和断言不变，以 `--test-threads=1 --show-output` 完整执行同名 147 项：147 pass / 0 fail / 0 ignored，99.40 s。关键源码前后无 diff、preflight PASS；原 7 个失败均对应 ok。测试内部的多 peer 线程和真实 TCP/UDP 对照仍执行。
 
 这是本轮追加的实际 native 功能证据，不是整仓所有测试通过，也不覆盖默认并发负载、WAN、独立管理域、72 h 或生产性能资格。串行 observation 的 qualification 仍为 HOLD_NO_GO。没有因此修改或放宽运行时 deadline。详见同目录 `storage-evidence/bep52_failure_investigation.md`、`storage-evidence/bep52-comparison.json` 及六份原始/串行日志。
+
+## 续作：旧 `8089632` ELF 的完整版本切换补证
+
+2026-12-23，作业 `1a2a2c56fa3-d253-12c93` 先核对原 147 项串行执行收据中的完整 ELF SHA-256，再从该保留 ELF 列出 `cell::residency::release_selection::tests::` 的精确 8 方法名单，并直接以 `--nocapture --test-threads=1` 执行。实际输出为 **8 passed、0 failed、0 ignored、0 measured、995 filtered out，4.48 s**。本次没有调用 Cargo，没有重编译或替换 ELF。完整[名单输出](cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw)、[测试输出](cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw)、[原始执行收据](cache-and-selection-v1/release-selection-original-808-v1/receipt.json)与[权威作业终态](cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json)均已归档。
+
+该 ELF 的来源仍为 `8089632b9307882fdade69e20d951bcdcf6d3d15`。其完整 SHA-256 与原串行收据相同，执行前后未变：
+
+```text
+7aee7e1778fe2b525b77d121a16d8afff214ac166dfbf1f435a4285bad34cfc0
+```
+
+本次前后实测文件长度均为 **162,619,568 bytes**。原历史收据只记录了完整 SHA-256，没有单独记录 ELF 长度；新收据如实保留 `historical_elf_size_recorded=false`，以历史全文件 SHA-256 绑定旧产物，不补造历史长度测量。执行时宿主 checkout 已是 `a5c88c2d22a23b5a613ad8369684fb3bd09b8362`，本结果仍标记为旧 `8089632` 二进制的功能补证，不代表 a5 新构建或全部 native profile 已取得资格。
+
+这 8 项实际执行补齐了前文完整快照切换测试的证据，覆盖双 closure、共享内容复用、ABA/foreign tickets、缺成员或实际 tensor 不符、预算与取消、显式升级、上下文 pins、旧 task id 和重启行为。重启测试验证的是“缓存字节恢复不会恢复 selection 权限”；持久 Hepta CURRENT、撤销与下一任务实际消费的产品接线仍需独立完成。此次没有改变 deadline、测试断言或原失败记录。该证据与后续 Node 资格流程所需的锁定 Cargo 缓存准备分别归档，完整范围见[补证归档说明](cache-and-selection-v1/README.md)。

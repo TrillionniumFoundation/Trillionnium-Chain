@@ -1,0 +1,71 @@
+{
+  "absent_paths": 39691,
+  "all_materialized_paths_recorded_committed_blob_match": true,
+  "all_repository_source_bytes_archived": false,
+  "archive_operation_git_metadata_unchanged": true,
+  "checked_utc": "2026-12-23T12:45:28.034077+00:00",
+  "code_head": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "code_tree": "ba0f33cb15bb347fa19d8e2b4cefe8409589153f",
+  "committed_paths": 54245,
+  "desktop_HEAD_or_index_changed_by_archival": false,
+  "exact_input_bytes": 2781807,
+  "exact_input_count": 58,
+  "excluded_original_files": {
+    "committed-tree.raw": {
+      "bytes": 7934557,
+      "reason": "Retained unchanged on desktop; equivalent complete committed path/blob metadata is archived in original/source-inputs.json.",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-a5-v1/committed-tree.raw",
+      "sha256": "7faa22a19287d00f4cebaed92db88d7abc0ca3cde3c01387d76b88aca58539c1"
+    }
+  },
+  "full_snapshot_storage": {
+    "archive": "original-transfer.tar.gz",
+    "expanded_duplicate_retained": false,
+    "member": "original/source-inputs.json"
+  },
+  "full_tracked_path_identity_snapshot": {
+    "bytes": 14545051,
+    "sha256": "d805193f219548099c3cbaf15e9c886b2f936f047d170e4fa7633d8e79ebe679"
+  },
+  "limitations": [
+    "The full source-inputs.json is a complete tracked-path identity snapshot, not a tarball of all repository file contents. The exact bytes of all 58 reviewed inputs are archived.",
+    "39691 committed paths were explicitly recorded absent in the original sparse checkout. This run is not whole-repository materialization or whole-project native qualification.",
+    "The raw committed-tree file remains unchanged at its recorded desktop path with bytes/SHA256; no original-run physical .git/index snapshot was produced.",
+    "No native, HIA, hosted-CI, production or cryptographic acceptance is claimed by these source gates.",
+    "The archive verifies source stability as recorded by the original runner and exact current copies of its 58 input files; it does not rerun that runner."
+  ],
+  "materialized_paths": 14554,
+  "original_failed": 0,
+  "original_finished_utc": "2026-12-23T12:28:56.656549+00:00",
+  "original_job_id": "1a2a2dca8fa-d253-12ed9",
+  "original_nonzero_exit_stages": [],
+  "original_not_run_stages": [],
+  "original_passed": 98,
+  "original_receipt_count": 23,
+  "original_run_physical_git_index_snapshot_available": false,
+  "original_skipped": 0,
+  "original_started_utc": "2026-12-23T12:25:00.713077+00:00",
+  "original_tests_executed": 98,
+  "result": "ARCHIVE_VERIFIED_ORIGINAL_RUN_PASS",
+  "reviewed_input_bytes_and_committed_blob_ids_match": true,
+  "runner": {
+    "bytes": 30722,
+    "git_blob": "c80191ea6b74b1e79173e1f97e9a3116412408f0",
+    "sha256": "1cc5a1e1a52d816873000e9da4733e4445cf2c3243d87d701e3e07ca47f95221"
+  },
+  "runtime_original_stdout_stderr": {
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 427,
+      "sha256": "bcf82bb45af172f8e64110417cc595702cfee51598382a9333c566b6d190d9e7"
+    }
+  },
+  "schema": "source-gates-archive-verification-v1",
+  "source_files_changed_by_archival": false,
+  "source_snapshot_digest_identical_after_all_six_stages": true,
+  "tests_executed_during_archival": 0,
+  "verified_transfer_payload_files": 82
+}

@@ -1,0 +1,611 @@
+{
+  "schema": "trnm-final-native-v1-exact-retrieval-v1",
+  "status": "ARCHIVED_ORIGINAL_FAILURE",
+  "archive": {
+    "schema": "trnm-final-native-v1-pack-receipt-v1",
+    "status": "ARCHIVED_ORIGINAL_FAILURE",
+    "archive": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+    "archive_identity": {
+      "bytes": 2310024,
+      "sha256": "2b8314902e1dc65e5e4509678144e95e968f500809e2b7cc4bcdb0a13d16ba11"
+    },
+    "included_count": 138,
+    "excluded_count": 14,
+    "included_bytes": 10261100,
+    "excluded_bytes": 23437375,
+    "source_interval_unchanged": true,
+    "original_native_job_outcome": "FAIL",
+    "no_repository_or_cache_changes": true,
+    "no_native_execution_during_retrieval": true,
+    "exclusions": {
+      "final-native-qualification-v1/git.before.index.raw": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/git.before.index.raw",
+        "bytes": 7771822,
+        "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926",
+        "mode": 384,
+        "reason": "Original Git index raw bytes retained on desktop; explicitly excluded from compact transfer"
+      },
+      "final-native-qualification-v1/git.after.index.raw": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/git.after.index.raw",
+        "bytes": 7771822,
+        "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926",
+        "mode": 384,
+        "reason": "Original Git index raw bytes retained on desktop; explicitly excluded from compact transfer"
+      },
+      "final-native-qualification-v1/standalone/rust-boundary-tests": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/rust-boundary-tests",
+        "bytes": 7383008,
+        "sha256": "45df27d7b4e340e4e19aeaccf4d350568e6d9e26b376070638e4183d621eba68",
+        "mode": 448,
+        "reason": "Large ELF identified by magic (at least 1 MiB); original native binary retained on desktop"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py",
+        "bytes": 4231,
+        "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py",
+        "bytes": 1605,
+        "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py",
+        "bytes": 18950,
+        "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json",
+        "bytes": 3708,
+        "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py",
+        "bytes": 28225,
+        "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py",
+        "bytes": 39024,
+        "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py",
+        "bytes": 3154,
+        "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json",
+        "bytes": 863,
+        "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py",
+        "bytes": 1490,
+        "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json",
+        "bytes": 12442,
+        "sha256": "a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      },
+      "final-native-qualification-v1/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs",
+        "bytes": 397031,
+        "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073",
+        "mode": 384,
+        "reason": "Materialized historical source tree retained on desktop; source identity receipts remain included"
+      }
+    }
+  },
+  "chunks": [
+    {
+      "chunk_sha256": "1bcfc63ab6026dad563d7c1a21d463d991fc1c80f3c04feb75e0c6a762751773",
+      "eof": false,
+      "next_offset": 65536,
+      "offset": 0,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000000000.b64"
+    },
+    {
+      "chunk_sha256": "ba7440f12a176b2d8835b4aecff2a0ceb5f97ac9beef77a64d47d6ca4697e236",
+      "eof": false,
+      "next_offset": 131072,
+      "offset": 65536,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000065536.b64"
+    },
+    {
+      "chunk_sha256": "6603d02e656587fb7d7eebc1113739a516b9cff94fb076cf8d2f7af56c6b15a1",
+      "eof": false,
+      "next_offset": 196608,
+      "offset": 131072,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000131072.b64"
+    },
+    {
+      "chunk_sha256": "f2b8d6c829189fcf4ab5a51833dba4d371d1c7bced2a94734d6dda4cbfea76c9",
+      "eof": false,
+      "next_offset": 262144,
+      "offset": 196608,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000196608.b64"
+    },
+    {
+      "chunk_sha256": "4f0adb3e4d1d44f4642dbcc0eae97c5a4619785469fdd6e3c3d7b425d2fd45a7",
+      "eof": false,
+      "next_offset": 327680,
+      "offset": 262144,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000262144.b64"
+    },
+    {
+      "chunk_sha256": "d17f1b78cc20bc46c004a96e8b8a10ed8badc7e8c743f1b3e3854d5b6b5a10a6",
+      "eof": false,
+      "next_offset": 393216,
+      "offset": 327680,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000327680.b64"
+    },
+    {
+      "chunk_sha256": "88c5fb10150d61f76444a69f31972ee0bfa949f5fdf75d21fb5465408b0f4ef0",
+      "eof": false,
+      "next_offset": 458752,
+      "offset": 393216,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000393216.b64"
+    },
+    {
+      "chunk_sha256": "bb076a241c07ceab0540fd586e4ef8b35c622e01989123de176b76601f23ac2b",
+      "eof": false,
+      "next_offset": 524288,
+      "offset": 458752,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000458752.b64"
+    },
+    {
+      "chunk_sha256": "6008dc19406f42807367379a5de74ab3cd238ed8ce319b0ad7e9533a887e77ae",
+      "eof": false,
+      "next_offset": 589824,
+      "offset": 524288,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000524288.b64"
+    },
+    {
+      "chunk_sha256": "3b79053dac00771cbb93eff43fc26e73475ee634cea197c026860dff58d0885b",
+      "eof": false,
+      "next_offset": 655360,
+      "offset": 589824,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000589824.b64"
+    },
+    {
+      "chunk_sha256": "81513ac09dbe71fa46973b83283fb64d023b5d1b6b94838d5939267a4e38055e",
+      "eof": false,
+      "next_offset": 720896,
+      "offset": 655360,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000655360.b64"
+    },
+    {
+      "chunk_sha256": "4aeba277b38ccecfd4617860fcbab29696d33c1bc687958f0412d7881e19a0b5",
+      "eof": false,
+      "next_offset": 786432,
+      "offset": 720896,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000720896.b64"
+    },
+    {
+      "chunk_sha256": "3ae035dd985e9fdad16d83a3daa0de4d4201a6bef5b8624dae5ad7fa273e3660",
+      "eof": false,
+      "next_offset": 851968,
+      "offset": 786432,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000786432.b64"
+    },
+    {
+      "chunk_sha256": "d5cbc90277f0c8b1da6e2591a14caa885a71ceb89f203bba8cbd9326cec876dc",
+      "eof": false,
+      "next_offset": 917504,
+      "offset": 851968,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000851968.b64"
+    },
+    {
+      "chunk_sha256": "44bffb259d4634e1c598051a1b3a1e6e3fe07c06e6e8473c179ce7f685ee3712",
+      "eof": false,
+      "next_offset": 983040,
+      "offset": 917504,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000917504.b64"
+    },
+    {
+      "chunk_sha256": "86ac936ef88776909be38dc500440d4ab1b55f225a25023c84d8a3e1b692fda9",
+      "eof": false,
+      "next_offset": 1048576,
+      "offset": 983040,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "000983040.b64"
+    },
+    {
+      "chunk_sha256": "0518d481d431c402ddf87300ff4675d9315c5cb3241c10ae15213c59ef0b35e6",
+      "eof": false,
+      "next_offset": 1114112,
+      "offset": 1048576,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001048576.b64"
+    },
+    {
+      "chunk_sha256": "a88a38eb15b50c9f47a09b98514a15022f1e31e3333489fb04fcfbebf46e8541",
+      "eof": false,
+      "next_offset": 1179648,
+      "offset": 1114112,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001114112.b64"
+    },
+    {
+      "chunk_sha256": "cb882feb84a6fff945679f6423dac0ed75d9d85b8ebbf92085f29d813419aa33",
+      "eof": false,
+      "next_offset": 1245184,
+      "offset": 1179648,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001179648.b64"
+    },
+    {
+      "chunk_sha256": "3b6419b3861eccd658210c301eb064797ff6890b9d2c48c81eb13178fade3150",
+      "eof": false,
+      "next_offset": 1310720,
+      "offset": 1245184,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001245184.b64"
+    },
+    {
+      "chunk_sha256": "ce46bfbc25da62367b442e208a4f2ce743e0b0f49ff891df4f17115258165afe",
+      "eof": false,
+      "next_offset": 1376256,
+      "offset": 1310720,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001310720.b64"
+    },
+    {
+      "chunk_sha256": "81c3f02ce0d5cb7d762ba2666c007bce3c8a81cbd4cb86cfba643cddbd4f391b",
+      "eof": false,
+      "next_offset": 1441792,
+      "offset": 1376256,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001376256.b64"
+    },
+    {
+      "chunk_sha256": "821a0930b03aa1cc647aa5a2daa5f7a80d3e7f648544bbc8b765e90ca1595bd6",
+      "eof": false,
+      "next_offset": 1507328,
+      "offset": 1441792,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001441792.b64"
+    },
+    {
+      "chunk_sha256": "3b0aac94daadfd48724db0cb74f6cc4dfc1659c4607ade6b396c84aa6841300e",
+      "eof": false,
+      "next_offset": 1572864,
+      "offset": 1507328,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001507328.b64"
+    },
+    {
+      "chunk_sha256": "6d5980a8fec170d9014695de80c5a89ca7fd602306f17972b56e0c174af87e71",
+      "eof": false,
+      "next_offset": 1638400,
+      "offset": 1572864,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001572864.b64"
+    },
+    {
+      "chunk_sha256": "61bfa63000765f2bf3d6b5d87e8660d9c6feda3b91a51be9b3398e81173b41a8",
+      "eof": false,
+      "next_offset": 1703936,
+      "offset": 1638400,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001638400.b64"
+    },
+    {
+      "chunk_sha256": "0bb2004324df30079c4a42961cf2a81bb6cb22d2691c4578704c465ac01356d8",
+      "eof": false,
+      "next_offset": 1769472,
+      "offset": 1703936,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001703936.b64"
+    },
+    {
+      "chunk_sha256": "589683f34e2bc373bdd679d1de8a914a678a6b84db6c980754dbbedc74074fbc",
+      "eof": false,
+      "next_offset": 1835008,
+      "offset": 1769472,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001769472.b64"
+    },
+    {
+      "chunk_sha256": "c84e1cbef79ff3d835d26adfd966eb7d5259f2e560f434c06f109be392c7cdd7",
+      "eof": false,
+      "next_offset": 1900544,
+      "offset": 1835008,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001835008.b64"
+    },
+    {
+      "chunk_sha256": "97cba085f6c92ee0a376c92544d54f1ab8452c6c65242b43bee7d89d73bddf9f",
+      "eof": false,
+      "next_offset": 1966080,
+      "offset": 1900544,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001900544.b64"
+    },
+    {
+      "chunk_sha256": "da1b47d20bb7b467ca71a0e64c0f877f6ba3ea83bd48e1b50192eef6f5d0d24b",
+      "eof": false,
+      "next_offset": 2031616,
+      "offset": 1966080,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "001966080.b64"
+    },
+    {
+      "chunk_sha256": "bfa51b3d4dc567217175426d38a7d17fd1a8bfb416ed544a3b4835ccadbbeb3b",
+      "eof": false,
+      "next_offset": 2097152,
+      "offset": 2031616,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "002031616.b64"
+    },
+    {
+      "chunk_sha256": "44fbb9423f2ad7c662fe0744f99de70ba8c96b7d9c06ea524261b5ea4bc9383a",
+      "eof": false,
+      "next_offset": 2162688,
+      "offset": 2097152,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "002097152.b64"
+    },
+    {
+      "chunk_sha256": "cb777a3eb971c85826797aa54b9d8fd7abd3d67a2571eb18d456b309da526c19",
+      "eof": false,
+      "next_offset": 2228224,
+      "offset": 2162688,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "002162688.b64"
+    },
+    {
+      "chunk_sha256": "3890c243b440bc35e48c58dd18afa31481b2cad99ed4db0cdf1fdb2fb8d282bf",
+      "eof": false,
+      "next_offset": 2293760,
+      "offset": 2228224,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "002228224.b64"
+    },
+    {
+      "chunk_sha256": "2ce65aee4ec499e25be2f4856aab9e86d906b385f9e56d513cd97f98b8a08ec5",
+      "eof": true,
+      "next_offset": 2310024,
+      "offset": 2293760,
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz",
+      "size": 2310024,
+      "version": "2050:8048284:2310024:1798026696534902604:1798026696534902604",
+      "chunk_file": "002293760.b64"
+    }
+  ],
+  "original_job": {
+    "status": {
+      "at_unix_ms": 1798026409549,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 1,
+      "job_id": "1a2a2b8aeda-d253-12b5d",
+      "launch_nonce": "637a75f53f5a9d6aa2f07dad4fd92ee7",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 838,
+          "stored": 838
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "failed",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a2a2b8aeda-d253-12b5d",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b227374616765223a2022707265666c69676874222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a7b227374616765223a2022776f726b73706163652d666d74222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a7b227374616765223a2022776f726b73706163652d6d65746164617461222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b22776f726b73706163655f7061636b61676573223a2032397d7d0a7b227374616765223a20227374616e64616c6f6e652d7175616c696669636174696f6e222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b22727573745f74657374735f706173736564223a20382c202263757272656e745f736f757263655f74657374735f706173736564223a2031342c2022686973746f726963616c5f736f757263655f74657374735f706173736564223a20322c20227265706f7274223a207b2270617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f7265706f72742e6a736f6e222c20226279746573223a2031303339332c2022736861323536223a202265316331373261373134393234376431376162353864343866653736656165343739636332653265333333323533346236316635303237616331333535386238227d7d7d0a7b227374616765223a20226e6f64652d696e697469616c697a6174696f6e2d7175616c696669636174696f6e222c2022706173736564223a2066616c73652c202276616c69646174696f6e223a207b7d7d0a7b22737461747573223a20224641494c222c20227374616765735f7265636f72646564223a20352c202273756d6d617279223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f73756d6d6172792e6a736f6e227d0a",
+        "eof": true,
+        "next_offset": 838,
+        "offset": 0,
+        "size": 838,
+        "text": "{\"stage\": \"preflight\", \"passed\": true, \"validation\": {}}\n{\"stage\": \"workspace-fmt\", \"passed\": true, \"validation\": {}}\n{\"stage\": \"workspace-metadata\", \"passed\": true, \"validation\": {\"workspace_packages\": 29}}\n{\"stage\": \"standalone-qualification\", \"passed\": true, \"validation\": {\"rust_tests_passed\": 8, \"current_source_tests_passed\": 14, \"historical_source_tests_passed\": 2, \"report\": {\"path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/report.json\", \"bytes\": 10393, \"sha256\": \"e1c172a7149247d17ab58d48fe76eae479cc2e2e3332534b61f5027ac13558b8\"}}}\n{\"stage\": \"node-initialization-qualification\", \"passed\": false, \"validation\": {}}\n{\"status\": \"FAIL\", \"stages_recorded\": 5, \"summary\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/summary.json\"}\n"
+      }
+    },
+    "stdout_complete": true,
+    "stderr_complete": true
+  },
+  "pack_job": {
+    "status": {
+      "at_unix_ms": 1798026696682,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a2a2be1220-d253-12bf9",
+      "launch_nonce": "7838e266d1074042a299e917e87c67c3",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 8453,
+          "stored": 8453
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "read": {
+      "audit_recorded": true,
+      "job_id": "1a2a2be1220-d253-12bf9",
+      "stderr": {
+        "bytes_hex": "",
+        "eof": true,
+        "next_offset": 0,
+        "offset": 0,
+        "size": 0,
+        "text": ""
+      },
+      "stdout": {
+        "bytes_hex": "7b0a202022736368656d61223a202274726e6d2d66696e616c2d6e61746976652d76312d7061636b2d726563656970742d7631222c0a202022737461747573223a202241524348495645445f4f524947494e414c5f4641494c555245222c0a20202261726368697665223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d76312d7472616e736665722f66696e616c2d6e61746976652d76312e7461722e677a222c0a202022617263686976655f6964656e74697479223a207b0a20202020226279746573223a20323331303032342c0a2020202022736861323536223a202232623833313439303265316463363565356534353039363738313434653935653936386635303038303965326237636334626364623061313364313662613131220a20207d2c0a202022696e636c756465645f636f756e74223a203133382c0a2020226578636c756465645f636f756e74223a2031342c0a202022696e636c756465645f6279746573223a2031303236313130302c0a2020226578636c756465645f6279746573223a2032333433373337352c0a202022736f757263655f696e74657276616c5f756e6368616e676564223a20747275652c0a2020226f726967696e616c5f6e61746976655f6a6f625f6f7574636f6d65223a20224641494c222c0a2020226e6f5f7265706f7369746f72795f6f725f63616368655f6368616e676573223a20747275652c0a2020226e6f5f6e61746976655f657865637574696f6e5f647572696e675f72657472696576616c223a20747275652c0a2020226578636c7573696f6e73223a207b0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f6769742e6265666f72652e696e6465782e726177223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f6769742e6265666f72652e696e6465782e726177222c0a202020202020226279746573223a20373737313832322c0a20202020202022736861323536223a202263666638633634353364643166633564316362343234356133633633646365343230396637356563626562396233646632646537323665346332333535393236222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224f726967696e616c2047697420696e646578207261772062797465732072657461696e6564206f6e206465736b746f703b206578706c696369746c79206578636c756465642066726f6d20636f6d70616374207472616e73666572220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f6769742e61667465722e696e6465782e726177223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f6769742e61667465722e696e6465782e726177222c0a202020202020226279746573223a20373737313832322c0a20202020202022736861323536223a202263666638633634353364643166633564316362343234356133633633646365343230396637356563626562396233646632646537323665346332333535393236222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224f726967696e616c2047697420696e646578207261772062797465732072657461696e6564206f6e206465736b746f703b206578706c696369746c79206578636c756465642066726f6d20636f6d70616374207472616e73666572220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f727573742d626f756e646172792d7465737473223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f727573742d626f756e646172792d7465737473222c0a202020202020226279746573223a20373338333030382c0a20202020202022736861323536223a202234356466323764376234653334306534653139616561636366346433353035363865366439653236623337363037303633386534313833643632316562613638222c0a202020202020226d6f6465223a203434382c0a20202020202022726561736f6e223a20224c6172676520454c46206964656e746966696564206279206d6167696320286174206c656173742031204d6942293b206f726967696e616c206e61746976652062696e6172792072657461696e6564206f6e206465736b746f70220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f74657374732f746573745f6e6f64655f696e69745f636c65616e75705f6f726967696e616c2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f74657374732f746573745f6e6f64655f696e69745f636c65616e75705f6f726967696e616c2e7079222c0a202020202020226279746573223a20343233312c0a20202020202022736861323536223a202236393939383338653031636434376364636231656430363639383932303461356239346634323230663035613266386164373637663238313230363635303630222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f74657374732f746573745f6e6f64655f6469726563746f72795f73796e635f6f726967696e616c2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f74657374732f746573745f6e6f64655f6469726563746f72795f73796e635f6f726967696e616c2e7079222c0a202020202020226279746573223a20313630352c0a20202020202022736861323536223a202263666632636530343937363237653937633138316636626235383638323362353338393032636335616234303263636132336462653162393762653265653838222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f6e6f64655f696e69745f656c662e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f6e6f64655f696e69745f656c662e7079222c0a202020202020226279746573223a2031383935302c0a20202020202022736861323536223a202237633462313263386532643639613166383538373637646639393664303632396462303739393530336435333237386637653232363238343734353136626239222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f73746f72655f696e76657273652e6a736f6e223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f73746f72655f696e76657273652e6a736f6e222c0a202020202020226279746573223a20333730382c0a20202020202022736861323536223a202261636566356638336462616632363030623734343164323637323564313462363963313461343665646535643664393030303361663337653734656233343235222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f696e7374616c6c5f7075626c69636174696f6e2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f696e7374616c6c5f7075626c69636174696f6e2e7079222c0a202020202020226279746573223a2032383232352c0a20202020202022736861323536223a202232616334643737613463366662316331333437386163393332656639353930303633643564366138373136333037623961663163343363643532336332366338222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f7175616c696669636174696f6e5f636f6d6d6f6e2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f7175616c696669636174696f6e5f636f6d6d6f6e2e7079222c0a202020202020226279746573223a2033393032342c0a20202020202022736861323536223a202262333233323766626364616433323434353366646261656137336464326233613237633135383262373430326261326630333836646262663065306330363066222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f73746f72655f6f726967696e616c2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f636c65616e75705f76312f73746f72655f6f726967696e616c2e7079222c0a202020202020226279746573223a20333135342c0a20202020202022736861323536223a202236393137306639646265333334613166393238353662613830383437366539313763653233303664663761393330336564373661326263316132623565393632222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f6469726563746f72795f73796e635f76312f73746f72655f696e76657273652e6a736f6e223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f6469726563746f72795f73796e635f76312f73746f72655f696e76657273652e6a736f6e222c0a202020202020226279746573223a203836332c0a20202020202022736861323536223a202234313931663136613436386231653634333035323932643130346138396639366362393661613961346265346636336530356530613439393464653330623835222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f6469726563746f72795f73796e635f76312f73746f72655f6f726967696e616c2e7079223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f6469726563746f72795f73796e635f76312f73746f72655f6f726967696e616c2e7079222c0a202020202020226279746573223a20313439302c0a20202020202022736861323536223a202230663032643266646535386466323333663135303334613262313734303965313136363963636161363966316234303539613066326631646665626538663166222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f696f5f76312f73746f72655f696e76657273652e6a736f6e223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f6869612f706c6174666f726d2f6e6f64655f696e69745f696f5f76312f73746f72655f696e76657273652e6a736f6e222c0a202020202020226279746573223a2031323434322c0a20202020202022736861323536223a202261373162613339303830323135303966386562356561363136643936393137633561646430333934393336366232353430313235373132613363636630353866222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d2c0a202020202266696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f7472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f73746f72652e7273223a207b0a202020202020226f726967696e616c5f70617468223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d6e61746976652d7175616c696669636174696f6e2d76312f7374616e64616c6f6e652f686973746f726963616c2d6f726967696e616c2d736f757263652d726f6f742f7472696c6c696f6e6e69756d2f6372617465732f74726e6d2d706f6e2d6e6f64652f7372632f73746f72652e7273222c0a202020202020226279746573223a203339373033312c0a20202020202022736861323536223a202236333739393366356166376236323564373534633230376564613530303065643233306435323662623039613566313334383563353332396139636136303733222c0a202020202020226d6f6465223a203338342c0a20202020202022726561736f6e223a20224d6174657269616c697a656420686973746f726963616c20736f7572636520747265652072657461696e6564206f6e206465736b746f703b20736f75726365206964656e746974792072656365697074732072656d61696e20696e636c75646564220a202020207d0a20207d0a7d0a",
+        "eof": true,
+        "next_offset": 8453,
+        "offset": 0,
+        "size": 8453,
+        "text": "{\n  \"schema\": \"trnm-final-native-v1-pack-receipt-v1\",\n  \"status\": \"ARCHIVED_ORIGINAL_FAILURE\",\n  \"archive\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v1-transfer/final-native-v1.tar.gz\",\n  \"archive_identity\": {\n    \"bytes\": 2310024,\n    \"sha256\": \"2b8314902e1dc65e5e4509678144e95e968f500809e2b7cc4bcdb0a13d16ba11\"\n  },\n  \"included_count\": 138,\n  \"excluded_count\": 14,\n  \"included_bytes\": 10261100,\n  \"excluded_bytes\": 23437375,\n  \"source_interval_unchanged\": true,\n  \"original_native_job_outcome\": \"FAIL\",\n  \"no_repository_or_cache_changes\": true,\n  \"no_native_execution_during_retrieval\": true,\n  \"exclusions\": {\n    \"final-native-qualification-v1/git.before.index.raw\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/git.before.index.raw\",\n      \"bytes\": 7771822,\n      \"sha256\": \"cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926\",\n      \"mode\": 384,\n      \"reason\": \"Original Git index raw bytes retained on desktop; explicitly excluded from compact transfer\"\n    },\n    \"final-native-qualification-v1/git.after.index.raw\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/git.after.index.raw\",\n      \"bytes\": 7771822,\n      \"sha256\": \"cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926\",\n      \"mode\": 384,\n      \"reason\": \"Original Git index raw bytes retained on desktop; explicitly excluded from compact transfer\"\n    },\n    \"final-native-qualification-v1/standalone/rust-boundary-tests\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/rust-boundary-tests\",\n      \"bytes\": 7383008,\n      \"sha256\": \"45df27d7b4e340e4e19aeaccf4d350568e6d9e26b376070638e4183d621eba68\",\n      \"mode\": 448,\n      \"reason\": \"Large ELF identified by magic (at least 1 MiB); original native binary retained on desktop\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py\",\n      \"bytes\": 4231,\n      \"sha256\": \"6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py\",\n      \"bytes\": 1605,\n      \"sha256\": \"cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py\",\n      \"bytes\": 18950,\n      \"sha256\": \"7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json\",\n      \"bytes\": 3708,\n      \"sha256\": \"acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py\",\n      \"bytes\": 28225,\n      \"sha256\": \"2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py\",\n      \"bytes\": 39024,\n      \"sha256\": \"b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py\",\n      \"bytes\": 3154,\n      \"sha256\": \"69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json\",\n      \"bytes\": 863,\n      \"sha256\": \"4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py\",\n      \"bytes\": 1490,\n      \"sha256\": \"0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json\",\n      \"bytes\": 12442,\n      \"sha256\": \"a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    },\n    \"final-native-qualification-v1/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs\": {\n      \"original_path\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v1/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs\",\n      \"bytes\": 397031,\n      \"sha256\": \"637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073\",\n      \"mode\": 384,\n      \"reason\": \"Materialized historical source tree retained on desktop; source identity receipts remain included\"\n    }\n  }\n}\n"
+      }
+    },
+    "stdout_complete": true,
+    "stderr_complete": true
+  },
+  "scope": {
+    "repository_changes": false,
+    "cache_changes": false,
+    "native_execution": false,
+    "v2_outputs_accessed": false
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/publication-delivery-v1/publication-a5-v1.tar.gz",
+  "bytes": 201742,
+  "sha256": "9e02ff75ac47811c36972a09d063dead2376fec040fe8ca0e46bd4b26833c055",
+  "included": 63,
+  "excluded": 2,
+  "version": "2050:7759979:201742:1798030076632485542:1798030076632485542",
+  "chunks": [
+    {
+      "offset": 0,
+      "next_offset": 65536,
+      "chunk_sha256": "c0328d03c219f9303c17e3721b5573e61c43c21e9a03b7bd8c7d3ae1d374aab6"
+    },
+    {
+      "offset": 65536,
+      "next_offset": 131072,
+      "chunk_sha256": "7e7064a8fe8fd15143f14ea8d9d802b50caed4dcc73f21fafff790bee493bc5e"
+    },
+    {
+      "offset": 131072,
+      "next_offset": 196608,
+      "chunk_sha256": "8d55fd03b3b115578993729c22fb941a83d09d77aec84aad44e3f16fdbf7609d"
+    },
+    {
+      "offset": 196608,
+      "next_offset": 201742,
+      "chunk_sha256": "6bf08590e4483731ea4bd9eb2a2d36593573854bb8710f7bcfebd665153b7def"
+    }
+  ]
+}

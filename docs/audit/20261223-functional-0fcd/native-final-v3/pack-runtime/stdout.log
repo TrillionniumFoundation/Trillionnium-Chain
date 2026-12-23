@@ -1,0 +1,27 @@
+{
+  "schema": "native-v3-final-pack-receipt-v1",
+  "status": "ARCHIVED_FINAL_FUNCTIONAL_PASS",
+  "whole_chain_qualified": false,
+  "source_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "archive": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+  "archive_identity": {
+    "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-v3-transfer/native-v3-final.tar.gz",
+    "bytes": 4425903,
+    "sha256": "172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a",
+    "mode": 384
+  },
+  "included_count": 282,
+  "excluded_count": 20,
+  "included_bytes": 25423870,
+  "excluded_bytes": 459405863,
+  "raw_evidence_unchanged_during_pack": true,
+  "six_original_and_copied_ELFs_match": true,
+  "source2254_and_manifest23_verified": true,
+  "original_runtime_job": "1a2a2df55b6-d253-12f1b",
+  "original_runtime_exit_code": 0,
+  "summary_identity": {
+    "bytes": 67470,
+    "sha256": "f17d6fa90fe2cf5c62b002aaa53801a82c4637c2fcbd9a41803b732064f56277"
+  },
+  "no_compiler_test_or_source_mutation": true
+}

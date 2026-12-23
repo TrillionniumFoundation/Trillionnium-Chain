@@ -1,0 +1,261 @@
+{
+  "actual_tests": {
+    "entries": [
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_activation_and_preservation_policy_are_not_relaxed",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_activation_and_preservation_policy_are_not_relaxed",
+        "short_name": "test_activation_and_preservation_policy_are_not_relaxed",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_canonical_push_target_does_not_rescue_foreign_origin",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_canonical_push_target_does_not_rescue_foreign_origin",
+        "short_name": "test_canonical_push_target_does_not_rescue_foreign_origin",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_checker_does_not_modify_refs_config_or_tracked_files",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_checker_does_not_modify_refs_config_or_tracked_files",
+        "short_name": "test_checker_does_not_modify_refs_config_or_tracked_files",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_checkout_https_without_suffix_audits_detached_head",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_checkout_https_without_suffix_audits_detached_head",
+        "short_name": "test_checkout_https_without_suffix_audits_detached_head",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_detached_source_is_audit_only",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_detached_source_is_audit_only",
+        "short_name": "test_detached_source_is_audit_only",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_exact_repository_spellings_allow_audit_and_dev",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_exact_repository_spellings_allow_audit_and_dev",
+        "short_name": "test_exact_repository_spellings_allow_audit_and_dev",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_foreign_or_decorated_origins_are_not_normalized",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_foreign_or_decorated_origins_are_not_normalized",
+        "short_name": "test_foreign_or_decorated_origins_are_not_normalized",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_malformed_and_mixed_unchecked_push_updates_reject",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_malformed_and_mixed_unchecked_push_updates_reject",
+        "short_name": "test_malformed_and_mixed_unchecked_push_updates_reject",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_missing_updates_deletion_and_unchecked_sha_reject",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_missing_updates_deletion_and_unchecked_sha_reject",
+        "short_name": "test_missing_updates_deletion_and_unchecked_sha_reject",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_new_branch_must_be_the_checked_out_continuation",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_new_branch_must_be_the_checked_out_continuation",
+        "short_name": "test_new_branch_must_be_the_checked_out_continuation",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_non_fast_forward_update_is_rejected",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_non_fast_forward_update_is_rejected",
+        "short_name": "test_non_fast_forward_update_is_rejected",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob",
+        "short_name": "test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_rejects_exact_stale_staged_and_push_blobs",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_rejects_exact_stale_staged_and_push_blobs",
+        "short_name": "test_pool_preflight_rejects_exact_stale_staged_and_push_blobs",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pq_manifest_rejects_ambiguous_and_invalid_source_pins",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pq_manifest_rejects_ambiguous_and_invalid_source_pins",
+        "short_name": "test_pq_manifest_rejects_ambiguous_and_invalid_source_pins",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pq_missing_linked_and_unmerged_sources_are_rejected",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pq_missing_linked_and_unmerged_sources_are_rejected",
+        "short_name": "test_pq_missing_linked_and_unmerged_sources_are_rejected",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pq_pins_use_index_and_pushed_commit_not_worktree_repair",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pq_pins_use_index_and_pushed_commit_not_worktree_repair",
+        "short_name": "test_pq_pins_use_index_and_pushed_commit_not_worktree_repair",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_pq_push_rejects_missing_and_linked_committed_sources",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_pq_push_rejects_missing_and_linked_committed_sources",
+        "short_name": "test_pq_push_rejects_missing_and_linked_committed_sources",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_protected_branch_cannot_become_a_development_branch",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_protected_branch_cannot_become_a_development_branch",
+        "short_name": "test_protected_branch_cannot_become_a_development_branch",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_protected_remote_branch_and_mixed_updates_reject",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_protected_remote_branch_and_mixed_updates_reject",
+        "short_name": "test_protected_remote_branch_and_mixed_updates_reject",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_push_hook_accepts_only_canonical_repository_spellings",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_push_hook_accepts_only_canonical_repository_spellings",
+        "short_name": "test_push_hook_accepts_only_canonical_repository_spellings",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_push_remote_name_and_destination_still_reject",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_push_remote_name_and_destination_still_reject",
+        "short_name": "test_push_remote_name_and_destination_still_reject",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_source_inventory_and_external_path_dependency_still_reject",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_source_inventory_and_external_path_dependency_still_reject",
+        "short_name": "test_source_inventory_and_external_path_dependency_still_reject",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_staged_and_push_modes_read_their_own_source",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_staged_and_push_modes_read_their_own_source",
+        "short_name": "test_staged_and_push_modes_read_their_own_source",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_checks_index_and_head_not_the_worktree",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_checks_index_and_head_not_the_worktree",
+        "short_name": "test_workflow_cap_checks_index_and_head_not_the_worktree",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_does_not_apply_to_unrelated_workflows",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_does_not_apply_to_unrelated_workflows",
+        "short_name": "test_workflow_cap_does_not_apply_to_unrelated_workflows",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_refuses_unmerged_index_entry",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_refuses_unmerged_index_entry",
+        "short_name": "test_workflow_guard_refuses_unmerged_index_entry",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_empty_and_invalid_utf8",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_empty_and_invalid_utf8",
+        "short_name": "test_workflow_guard_rejects_empty_and_invalid_utf8",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_missing_and_nonregular_git_entries",
+        "id": "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_missing_and_nonregular_git_entries",
+        "short_name": "test_workflow_guard_rejects_missing_and_nonregular_git_entries",
+        "status": "ok"
+      }
+    ],
+    "failure_headers": [],
+    "reported_counts": [
+      28
+    ],
+    "terminal_ok": true
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_project_boundary.py",
+    "-v"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {},
+  "exit_code": 0,
+  "expected_count": 28,
+  "expected_test_ids": [
+    "test_project_boundary.ProjectBoundaryTests.test_activation_and_preservation_policy_are_not_relaxed",
+    "test_project_boundary.ProjectBoundaryTests.test_canonical_push_target_does_not_rescue_foreign_origin",
+    "test_project_boundary.ProjectBoundaryTests.test_checker_does_not_modify_refs_config_or_tracked_files",
+    "test_project_boundary.ProjectBoundaryTests.test_checkout_https_without_suffix_audits_detached_head",
+    "test_project_boundary.ProjectBoundaryTests.test_detached_source_is_audit_only",
+    "test_project_boundary.ProjectBoundaryTests.test_exact_repository_spellings_allow_audit_and_dev",
+    "test_project_boundary.ProjectBoundaryTests.test_foreign_or_decorated_origins_are_not_normalized",
+    "test_project_boundary.ProjectBoundaryTests.test_malformed_and_mixed_unchecked_push_updates_reject",
+    "test_project_boundary.ProjectBoundaryTests.test_missing_updates_deletion_and_unchecked_sha_reject",
+    "test_project_boundary.ProjectBoundaryTests.test_new_branch_must_be_the_checked_out_continuation",
+    "test_project_boundary.ProjectBoundaryTests.test_non_fast_forward_update_is_rejected",
+    "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_accepts_untouched_functions_and_rejects_linked_blob",
+    "test_project_boundary.ProjectBoundaryTests.test_pool_preflight_rejects_exact_stale_staged_and_push_blobs",
+    "test_project_boundary.ProjectBoundaryTests.test_pq_manifest_rejects_ambiguous_and_invalid_source_pins",
+    "test_project_boundary.ProjectBoundaryTests.test_pq_missing_linked_and_unmerged_sources_are_rejected",
+    "test_project_boundary.ProjectBoundaryTests.test_pq_pins_use_index_and_pushed_commit_not_worktree_repair",
+    "test_project_boundary.ProjectBoundaryTests.test_pq_push_rejects_missing_and_linked_committed_sources",
+    "test_project_boundary.ProjectBoundaryTests.test_protected_branch_cannot_become_a_development_branch",
+    "test_project_boundary.ProjectBoundaryTests.test_protected_remote_branch_and_mixed_updates_reject",
+    "test_project_boundary.ProjectBoundaryTests.test_push_hook_accepts_only_canonical_repository_spellings",
+    "test_project_boundary.ProjectBoundaryTests.test_push_remote_name_and_destination_still_reject",
+    "test_project_boundary.ProjectBoundaryTests.test_source_inventory_and_external_path_dependency_still_reject",
+    "test_project_boundary.ProjectBoundaryTests.test_staged_and_push_modes_read_their_own_source",
+    "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_checks_index_and_head_not_the_worktree",
+    "test_project_boundary.ProjectBoundaryTests.test_workflow_cap_does_not_apply_to_unrelated_workflows",
+    "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_refuses_unmerged_index_entry",
+    "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_empty_and_invalid_utf8",
+    "test_project_boundary.ProjectBoundaryTests.test_workflow_guard_rejects_missing_and_nonregular_git_entries"
+  ],
+  "finished_utc": "2026-12-23T12:26:17.691952+00:00",
+  "historical_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_project_boundary.py",
+    "-v"
+  ],
+  "historical_environment": {},
+  "historical_log": "docs/audit/20261223-functional-0fcd/evidence/project-boundary.stderr",
+  "launch_error": null,
+  "name": "project-boundary",
+  "receipt_path": "docs/audit/20261223-functional-0fcd/evidence/project-boundary.json",
+  "result": "PASS",
+  "source_manifest_sha256_after": "d805193f219548099c3cbaf15e9c886b2f936f047d170e4fa7633d8e79ebe679",
+  "started_utc": "2026-12-23T12:26:01.437268+00:00",
+  "stderr": "project-boundary.stderr",
+  "stderr_identity": {
+    "bytes": 4658,
+    "git_blob": "5184e88b897ee1da58b97a9525c68e6e9eb1813a",
+    "sha256": "cc3a48f45c6b88630c45ebeb535af916b73e78e183d004cc73abf313cb7a7869"
+  },
+  "stdout": "project-boundary.stdout",
+  "stdout_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 16.254717643838376
+}

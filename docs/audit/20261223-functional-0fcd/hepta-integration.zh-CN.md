@@ -12,7 +12,7 @@ Trillionnium-Chain 已有可复用的 Hepta 接收边界、Cell 模型/环境分
 | --- | --- | --- |
 | Chain 开发前沿 | `feature/chain-hia-native@8089632b9307882fdade69e20d951bcdcf6d3d15` | 当前接收 ABI、只读 join、原 fixture 与数据面契约 |
 | Chain 默认 main | `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88` | 区分旧 main 与真实开发分支 |
-| Hepta main | `17568f4011b1947a3731dbc764689244b6ef0ac5` | 当前 DecisionCell、artifact、Agentd 与学习 owner |
+| Hepta 原源码审阅基线 | `17568f4011b1947a3731dbc764689244b6ef0ac5` | 该固定版本的 DecisionCell、artifact、Agentd 与学习 owner |
 | Hepta 独立 HIA 候选 | `rewrite/hia-native@0f3d844e0a8caa475af0a57076681a194d5a02e7` | 只确认候选分支存在及 HIA 顶层清单；未据此推断全产品已迁移 |
 | 本轮测试 | Chain 上述 SHA 的 12 个逐字节校验脚本、62 个逐字节校验历史 fixture | 67 个不同原有 Python 功能测试通过；不表示最新 Hepta 原生执行通过 |
 
@@ -136,7 +136,7 @@ Chain 仓内有历史原生导出与真实小模型实验；本轮的两个 fixt
 - 实际执行日志：`evidence/python_functional_tests.log`、`evidence/python_native_fixture_tests.log`。
 - 源码身份：`evidence/test_source_manifest.json`、`evidence/hepta_source_manifest.json`。
 - 原 fixture 清单：`evidence/fixture_inventory.json`。
-- 源码与文档只读提取：`chain/`、`hepta_main/`。
+- 源码复核：引用节中的固定 SHA 链接和上述字节身份清单。临时提取工作目录为 `/tmp/chain-audit-0fcd639f67e3/hepta/chain` 与 `/tmp/chain-audit-0fcd639f67e3/hepta/hepta_main`。
 
 本报告不包含密码分析或攻击算法研究；仅涉及原接口使用、业务语义、功能正确性、标准组件集成边界和工程验证。
 
@@ -167,6 +167,16 @@ Chain 仓内有历史原生导出与真实小模型实验；本轮的两个 fixt
 
 需要补入已实现清单的是：有界的 outcome/next-state 联合经验模型、固定正风险系数和 continuation 的 entropic 估值，以及最多 64 个候选动作的完整估值表和整表结构预算。它们保留 `DENY_ALL`，数值与总体误差界字段仍为空；结构工作量也不包含全部 clone、provenance、hash 和真实延迟。新文档中的 MP1/普通 Agentd owner 适配仍未实现。整表预算原语的完成不能代替实际选择、执行确认、模型安装或 FinalUse 接线。[当前映射](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md)；[接线边界](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md)。
 
-验证必须分层：仓库新增限定 Rust 测试日志报告 65/65，本轮未重跑；本轮在固定新 SHA 的 checker 源码上实际运行 10 项功能自测，10/10 通过，未执行 producer、未读取完整实验包，也未作 Cargo 或全仓 CI 验证。原 67 项测试继续归属于旧审计来源，绝不计为新 HEAD 执行。合成完整结果来自本地 fallback，两个完整本地执行使用同一组种子，不能叠加为独立重复；checker 冻结也明确是非盲检查。Colab 保留回执仅确认创建/绑定/派发，之后观察为 unknown，科学完成和产物未确认。这些材料没有形成独立现实 evaluator/consumer 或完整跨仓学习交易的验收证据。[实验范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md)；[checker 冻结记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json)。
+验证必须分层：仓库新增限定 Rust 测试日志报告 65/65，本轮未重跑；本轮在固定 `d7b8b2c…` 的 checker 源码上实际运行 10 项功能自测，10/10 通过，未执行 producer、未读取完整实验包，也未作 Cargo 或全仓 CI 验证。原 67 项测试继续归属于旧审计来源，绝不计为新 HEAD 执行。合成完整结果来自本地 fallback，两个完整本地执行使用同一组种子，不能叠加为独立重复；checker 冻结也明确是非盲检查。Colab 保留回执仅确认创建/绑定/派发，之后观察为 unknown，科学完成和产物未确认。这些材料没有形成独立现实 evaluator/consumer 或完整跨仓学习交易的验收证据。[实验范围](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md)；[checker 冻结记录](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json)。
 
-对新 SHA 的本次 GitHub Actions 只读检查显示两条主要 CI 为 cancelled，另一个 dynamic 任务 queued；没有新 HEAD 全 CI 成功结论。本补充没有触发 workflow，也没有更改已冻结源码或原测试证据。[blocking-ci](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51320471480)；[postmerge-ci](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51320471486)。
+对固定 `d7b8b2c…` 的该次 GitHub Actions 只读检查显示两条主要 CI 为 cancelled，另一个 dynamic 任务 queued；没有新 HEAD 全 CI 成功结论。本补充没有触发 workflow，也没有更改已冻结源码或原测试证据。[blocking-ci](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51320471480)；[postmerge-ci](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/51320471486)。
+
+## 远端引用收尾观察（2026-12-23 12:00:47 UTC）
+
+本时点（纽约时间 07:00:47）只读确认：Chain `main` 仍为 `59bd6ae…`，`feature/chain-hia-native` 与 PR 949 的 head 仍为 `8089632…`；PR 保持 open/draft、未合并，`mergeable_state=blocked`。这些远端状态不代表本地候选提交已推送或 hosted checks 已通过。[引用观察与证据清单](hepta-final-ref/final-ref-observation.json)。
+
+Hepta main 已到 `8ff72549f6972c29fa4466e1b77be918ad353b83`（提交时间 11:30:08 UTC），相对前述 `d7b8b2c…` 新增 1 个提交，9 个变化文件、+625/−1，全部是 `native_joint_20261223` 下的研究文档与 JSON 范围／状态记录，没有可执行源码变化。Agentd、Neuron、learning-artifacts、learning-ledger 四个 `src` Git tree 与 d7 及原 17568 基线相同；新增文档继续明确实际生成 owner 接线、普通 Agentd 装配和独立消费验收尚未完成。因此，原 Cell、学习协调器、来源独立性、CURRENT/FinalUse 与 Chain 跨仓闭环的边界结论保持不变。[变化文件清单](hepta-final-ref/final-ref-observation-evidence/hepta-compare.json)；[源码目录身份](hepta-final-ref/final-ref-observation-evidence/hepta-owner-trees.json)；[接线文档原件](hepta-final-ref/final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md)。
+
+**本次收尾观察未运行测试。** 原 67 项仍属于原审计来源，前一节的 checker 10/10 仍属于固定 d7 源码，仓库记录的 Rust 65/65 仍属于其原执行快照；三者均不能改称在 8ff 上重新执行，更不能提升为完整产品、native/HIA 或 hosted CI 验收。新范围记录另披露 Colab 科学子进程启动前的 `public_resource_contract_mismatch`，保留后续 `FileNotFoundError`，停止／释放仍未确认；这是仓库新增诊断，本轮未独立复验云端状态。[范围记录原件](hepta-final-ref/final-ref-observation-evidence/source-8ff/SCOPE.json)；[未闭合出口原件](hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md)。
+
+归档保持已取回原件及其字节身份，不扩充为全部研究文档镜像；原件中未归档的相对引用仍以观察 JSON 所列固定 SHA 上游 URL 为准。这是上述时间点的引用观察，后续移动的 ref 需要新的记录。

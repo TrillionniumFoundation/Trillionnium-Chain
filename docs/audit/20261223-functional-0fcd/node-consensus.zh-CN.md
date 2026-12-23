@@ -90,9 +90,9 @@
 
 固定本仓路径的 **4/4 纯来源控制测试通过**，包括完整旧层恢复、当前源或两个新增区域变化拒绝、父源/部分逆换/重复/额外字节拒绝、inverse 合同变化拒绝；正式 gate 不接受环境变量把它重定向到另一份 adapter。该四项属于新增来源检查，不能计作原生执行或独立验收。原始记录在 `consensus_evidence/hia_inverse_compatibility/epoch_outer_integrated.*` 和同目录 `report.md`。
 
-当前发布接线由 Hepta 分工维护，本分工独立检查确认 refresh 和 Node qualifier 以显式两步恢复比较固定 `cdd51efb...` 原树；新 account-query 文件完整身份和保留的 19,189 字节原始前缀均被固定；fresh emission 来源列表包含三个新文件与完整当前测试。对 `qualify_node.py` 的 AST 比较显示只有 `main` 恢复调用变化，六个旧执行/ELF/链接/roster 函数保持不变，九个抽查的冻结 helper/测试文件逐字等于 parent808。详见 `current_wrapper_independent_review.json`。
+当前发布接线由 Hepta 分工维护，本分工独立检查确认 refresh 和 Node qualifier 以显式两步恢复比较固定 `cdd51efb...` 原树；新 account-query 文件完整身份和保留的 19,189 字节原始前缀均被固定；fresh emission 来源列表包含三个新文件与完整当前测试。对 `qualify_node.py` 的 AST 比较显示只有 `main` 恢复调用变化，六个旧执行/ELF/链接/roster 函数保持不变，九个抽查的冻结 helper/测试文件逐字等于 parent808。详见 `consensus_evidence/hia_inverse_compatibility/current_wrapper_independent_review.json`。
 
-独立复核还发现 standalone `node_directory_sync_v1/qualify.py` 仍把真实当前源直接交给旧 `test_node_directory_sync_original`。本轮精确执行该原有两项纯来源测试，结果 **1 PASS / 1 ERROR**；完整恢复例拒绝当前源，前后文件相同。错误记录在 `directory_original_current.*`。随后 Hepta 分工加入明确的当前外层；本分工调用其真实物化函数，在 11 文件的精确历史 tree 中实际执行未改的旧测试文件，**2/2 PASS**，全部物化文件与当前 qualifier 前后相同。原 `run`、`symbol` 和 `verify_elf` 等五个函数 AST 未变；当前 14 项来源控制另在真实当前 root 执行，Rust 编译也继续使用真实当前 root。此源码入口兼容问题已闭合，原失败仍保留。独立证据在 `standalone_source_review/review.json` 和 `original-tests.stderr.txt`。随后主代理在固定原工具链实际完成 fresh emission 和 install：19 个源码输入、14 项当前来源控制通过，Node15/Node16 来源闭包分别为 498/31，两份旧 archive hex 逐字未变，状态仍为 `INSTALLED_NOT_EXECUTED`。本分工完整取回 176 个小型 emission 输出及 4 个 publication 文件，经 cloud preflight 后仅同步这四个 manifest/binding；19 个输入、两份 hex、HEAD、分支和真实索引保持不变，逐项复核两条来源闭包。当前为 23 文件候选 ready，仍须在固定最终 HEAD 上完成 6 个真实 ELF 和原初始化资格重跑。紧凑原始收据在 `hia_inverse_compatibility/fresh_emission/`，完整精确传输包在 `/tmp/chain-audit-0fcd639f67e3/hia-emission-v1/emission-bundle.tar.gz`。
+独立复核还发现 standalone `node_directory_sync_v1/qualify.py` 仍把真实当前源直接交给旧 `test_node_directory_sync_original`。本轮精确执行该原有两项纯来源测试，结果 **1 PASS / 1 ERROR**；完整恢复例拒绝当前源，前后文件相同。错误记录在 `consensus_evidence/hia_inverse_compatibility/directory_original_current.*`。随后 Hepta 分工加入明确的当前外层；本分工调用其真实物化函数，在 11 文件的精确历史 tree 中实际执行未改的旧测试文件，**2/2 PASS**，全部物化文件与当前 qualifier 前后相同。原 `run`、`symbol` 和 `verify_elf` 等五个函数 AST 未变；当前 14 项来源控制另在真实当前 root 执行，Rust 编译也继续使用真实当前 root。此源码入口兼容问题已闭合，原失败仍保留。独立证据在 `consensus_evidence/hia_inverse_compatibility/standalone_source_review/review.json` 和 `consensus_evidence/hia_inverse_compatibility/standalone_source_review/original-tests.stderr.txt`。随后主代理在固定原工具链实际完成 fresh emission 和 install：19 个源码输入、14 项当前来源控制通过，Node15/Node16 来源闭包分别为 498/31，两份旧 archive hex 逐字未变，状态仍为 `INSTALLED_NOT_EXECUTED`。本分工完整取回 176 个小型 emission 输出及 4 个 publication 文件，经 cloud preflight 后仅同步这四个 manifest/binding；19 个输入、两份 hex、HEAD、分支和真实索引保持不变，逐项复核两条来源闭包。该 emission 阶段形成 23 文件候选 ready，当时仍须在固定最终 HEAD 上完成 6 个真实 ELF 和原初始化资格重跑；随后完成的 V3 实际结果见第 10.2 节。紧凑原始收据在 `consensus_evidence/hia_inverse_compatibility/fresh_emission/`，完整精确传输包随最终 Library 证据 ZIP 单独收录，原取回路径为 `/tmp/chain-audit-0fcd639f67e3/hia-emission-v1/emission-bundle.tar.gz`。
 
 ## 5. 吞吐瓶颈有源码依据，但没有新的 TPS 测量
 
@@ -163,6 +163,51 @@ Growth 路径依据：[实际原生确认实现](https://github.com/Trillionnium
 
 ## 9. 建议实施次序
 
-当前读取一致性 baseline、最小候选及 21 项原生回归已完成，HIA 当前来源发布已实际完成，下一步在固定最终 HEAD 上完成 Clippy、真实原资格复验及新 standalone 来源外层的真实原生执行；核验 profile 导航补齐后，再冻结跨仓端到端业务验收。该验收应包括实际作业、NoUpdate、贡献入库、独立评价、同源聚合、已资助奖励、完整 Cell release 获取、真实 Hepta loader、普通 inference、重组期间新作用停发与冷恢复。
+当前读取一致性 baseline、最小候选、HIA 当前来源发布及固定提交 A 的原生资格 V3 均已完成；V3 的准确方法数、配置和证据见第 10.2 节。该结果闭合本轮普通读取一致性及来源发布的工程复验，没有闭合跨仓端到端业务验收。下一步应冻结实际作业、NoUpdate、贡献入库、独立评价、同源聚合、已资助奖励、完整 Cell release 获取、真实 Hepta loader、普通 inference、重组期间新作用停发与冷恢复的真实通路及验收输入。
 
 性能工作优先建立 State/History/热点/网络大小的分离曲线，随后在保持原契约的前提下改状态访问、并行准备和有界提交。独立运营者故障实验、完整模型未来窗口收益、资金/物理容量和可持续服务仍必须提供各自真实证据。任何一项缺失都不能由多跑源码检查、更多本地进程或改状态字段补齐。
+
+## 10. 固定提交后的原生资格 V1、V2 与 V3
+
+本节记录第 9 节之后的实际执行增量；此前 baseline、候选回归与失败原件各自保持原适用范围。desktop 专用分支已形成提交 `a5c88c2d22a23b5a613ad8369684fb3bd09b8362`，包含 23 个源码文件和 230 个审计文件。提交阶段原摘要为 `COMMITTED_NOT_NATIVE_QUALIFIED`、`pushed=false`，不能仅凭提交完成宣称最终原生资格通过。来源：[code-commit 原摘要](native-final-v1/raw/code-commit-v1/summary.json)。
+
+第一次固定提交原生 controller job `1a2a2b8aeda-d253-12b5d` 已实际终止为 **FAIL，exit 1**。计划 18 阶段，记录了 5 阶段：preflight、workspace fmt、带 `--no-deps` 的 workspace metadata（29 packages）及 standalone qualifier 通过，随后 Node initialization qualifier 失败。Standalone 实际通过 **8 项 Rust、14 项当前来源控制、2 项历史来源测试**；这些测试属于 standalone 阶段，不替代第 4 节的 21 项候选回归，也不代表最终 Node 或整链资格通过。来源：[V1 原摘要](native-final-v1/raw/final-native-qualification-v1/summary.json)、[standalone 原报告](native-final-v1/raw/final-native-qualification-v1/standalone/report.json)。
+
+失败位置是 default 与 selected 两种模式的完整离线 Cargo metadata：两者均返回 101，原 stderr 明确报告本地缺少 `clap_lex v1.1.0`，且 `--offline` 禁止下载。两种 mode 的命令清单均只到 metadata；**六个 Node ELF 尚未开始构建，后续 controller 阶段未执行**。原始 `status=FAIL`、`complete=false`、`all_passed=false` 与 `whole_chain_qualified=false` 全部保留。来源：[default 原 stderr](native-final-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw)、[selected 原 stderr](native-final-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw)、[阶段事实复核](native-final-v1/observed-outcome.json)。
+
+V1 原件已通过固定文件版本的 36 个分块取回，完整 tar 为 **2,310,024 字节**、SHA-256 `2b8314902e1dc65e5e4509678144e95e968f500809e2b7cc4bcdb0a13d16ba11`。其中包含 138 个原始文件及一份 transfer manifest；每个包含文件均复核大小、摘要和 mode。按要求排除的 14 项原件包括两个原始索引、一份以 ELF magic 确认的大型 standalone ELF 及 11 个历史来源物化文件，全部原路径、大小、摘要和原因保留在完整 manifest，原件继续留在 desktop。交付目录只展开原摘要和关键日志，完整 10 MB 展开树不重复提交。来源：[V1 紧凑交付说明](native-final-v1/README.md)、[完整归档](native-final-v1/final-native-v1.tar.gz)、[transfer manifest](native-final-v1/raw/transfer-manifest.json)。
+
+V1 的前后快照使用不同字段名：before 的 `files` 与 after 的 `sources` 两个映射包含相同的 2,254 项源码身份，Git、工具和外部输入共享字段也相等。原 job 的输出 complete、durable、terminal publication confirmed，stdout 为 838 字节、stderr 为 0 字节且无截断；子命令 stderr 单独保留。因此归档完整性通过与原资格失败是两个独立事实。来源：[传输及运行读取凭据](native-final-v1/transport-receipt.json)、[解包身份复核](native-final-v1/extraction-verification.json)。
+
+依赖缓存缺口随后已在保持原锁文件的条件下精确修复：新增 16 个 crate archives，全部匹配 lockfile；无已有 archive 修改或删除，源码、Git、Cargo 配置和锁文件不变。default/selected 完整 offline metadata 已各自通过；这次缓存准备没有运行构建或测试。来源：[缓存修复原摘要](cache-and-selection-v1/dependency-cache-restore-v1/summary.json)。
+
+截至本分工 **2026-12-23 12:09:39 UTC（纽约时间 07:09:39）**的一次只读观察，V2 job `1a2a2c5fd37-d253-12c9f` 的权威状态仍为 **running**。default 与 selected 最新目录分别为 `002-default-unit-build` 和 `002-selected-unit-build`，两处尚无完成命令记录，stderr 末尾均正在编译 `trnm-pon-node`。该片段只证明当时构建进度，**当时 V2 终态与最终资格仍待定**，其后取消终态见第 10.1 节；本分工未启动 compiler/test，也未循环监控。来源：[V2 实时快照说明](native-final-v2-live/README.md)、[原始快照](native-final-v2-live/snapshot.raw.json)、[单次读取运行凭据](native-final-v2-live/runtime-receipt.json)。
+
+### 10.1 V2 取消终态与已完成子步骤
+
+上述实时快照之后，V2 job `1a2a2c5fd37-d253-12c9f` 已终止为 **CANCELLED / exit -15**，`cancelled=true`、`timed_out=false`。原配置为 14,400 秒超时；匹配 job/nonce 的 `cancel-request.json` 只有时间、job ID 和 nonce 三个字段，不含取消原因、操作者或审批字段。本轮未观察到权限或安全审查拒绝原因，不能将未知归因猜成某个会话或资源管理行为。完整 stdout 601 字节、stderr 0 字节，均无截断且已持久发布。来源：[原取消请求](native-final-v2/raw/runtime-job/cancel-request.json)、[原 exit](native-final-v2/raw/runtime-job/exit.json)、[原 request](native-final-v2/raw/runtime-job/request.json)。
+
+V2 的两个模式分别保留了 13 条返回 0 的子命令：metadata、ordinary/unit/integration 三类构建、三份 roster、4 项初始化单测、1 项初始化 integration，以及各自 strict Clippy。十条 exact 测试原始 stdout 均实际记录 `1 passed; 0 failed`。六个 Node ELF 均已实际生成，逐项大小、ELF magic 和完整 SHA-256 已核对；它们仍不能替代完整资格结果。总 `summary.json`、`sources.after.json`、Node initialization `result.json` 以及外层 stage 004 的 `command.json` 均缺失，因此**不能把部分完成改写成最终初始化资格或整轮 PASS**，也没有补造 V2 的来源后快照。来源：[已完成步骤与六个 ELF 身份](native-final-v2/observed-outcome.json)、[V2 紧凑交付说明](native-final-v2/README.md)。
+
+在 V3 启动前，对原 V2 cgroup、原进程后代/session/process-group 及专用 native target 匹配进行了一次只读检查，匹配残留进程为 0；未发送任何停止信号。该观察的时刻和范围保留在 [initial-observation.json](native-final-v2/raw/investigation/initial-observation.json)，不能扩展为后续 V3 运行期间的进程状态。
+
+V2 完整紧凑 tar 为 **3,979,409 字节**、SHA-256 `77f55fa8ea1f4cae8c55dc76e627458f6dfeaaed119334499cc01c9db540d27d`，含 227 个保留原文件和完整 manifest；19 项大二进制/索引/历史物化来源原件逐项登记并继续保留在 desktop。所有保留文件在云端逐字核验，取消状态不变。[完整归档](native-final-v2/native-v2-cancelled.tar.gz)、[包含与排除清单](native-final-v2/raw/transfer-manifest.json)、[传输凭据](native-final-v2/transport-receipt.json)和[解包核验](native-final-v2/extraction-verification.json)均已交付。V2 归档时 V3 的终态尚待独立核对；随后完成的最终核对见第 10.2 节，不改写 V1 的 FAIL 或 V2 的 CANCELLED。
+
+### 10.2 V3 最终通过及其明确范围
+
+在上述 V2 残留检查完成后，主代理以相同控制器、提交 A 和冻结来源输入启动 V3 job `1a2a2df55b6-d253-12f1b`。本次权威 runtime 终态为 **succeeded / exit 0**，`cancelled=false`、`timed_out=false`。完整 controller summary 实际记录 **18/18 阶段 PASS**、`complete=true`、`all_passed=true`；其原始文件为 67,470 字节、SHA-256 `f17d6fa90fe2cf5c62b002aaa53801a82c4637c2fcbd9a41803b732064f56277`。stdout 7,376 字节、stderr 0 字节，输出完整持久且无截断，独立 exit witness 精确匹配 job、nonce 和原 exit 字节摘要。来源：[V3 原摘要](native-final-v3/raw/qualification/summary.json)、[原 exit](native-final-v3/raw/runtime-job/exit.json)、[原 witness](native-final-v3/raw/runtime-job/exit.witness.json)、[原 stdout](native-final-v3/raw/runtime-job/stdout.log)。
+
+| 已实际完成部分 | 数量和范围 |
+|---|---|
+| Standalone qualifier | 8 项 Rust 测试、14 项当前来源控制、2 项精确历史来源测试 |
+| Node initialization qualifier | default / selected 各 ordinary、unit、integration，共 6 个真实 Cargo ELF；8 次真实 CLI 调用；每种模式 5 项原初始化测试 |
+| 附加回归 | 每种模式 15 项 account-query（含新增 4 项）、4 项旧库测试、2 项旧 integration，合计 21 项；两种模式共 42 次执行 |
+| 检查工具 | workspace fmt、29-package metadata、两种模式原 strict Clippy，以及最后 default `--lib --tests -- -D warnings` |
+
+42 是两种模式的执行次数，不是 42 个不同测试方法；来源测试也没有被计作 Rust 测试。实际 Cargo 命令允许使用同一专用 target 的缓存，因此这里确认的是六份实际 artifact 及它们的真实执行，没有声称六份二进制都从零重编。Node initialization 原报告的 `directory_sync_qualified` 和 `node_initialization_qualified` 为 true；原报告保持 `whole_node_qualified=false`，controller 保持 `whole_chain_qualified=false`，两者都保留 `production_activation=false`、`research_targets_executed=0`。来源：[原 standalone report](native-final-v3/raw/qualification/standalone/report.json)、[只读结果复核](native-final-v3/observed-outcome.json)、[原 ELF 身份表](native-final-v3/raw/qualification/original-elf-identities.json)。完整 Node initialization 原报告位于下述 tar 的 `qualification/node-initialization/result.json`，为 1,126,866 字节，SHA-256 `713ce89e3cedca616ebecc65588d43e9f6fae48da5f45ae5ff4ee8c82cac3bf5`。
+
+本分工在终态之后只读核对控制器跟踪的 **2,254 项来源身份和 23 项冻结修改输入**，并核对每阶段的前后来源、Git 和外部输入结果。完整 `sources.before.json` 的 `files` 与 `sources.after.json` 的 `sources` 映射相等；共享 Git、工具及外部输入字段也相等，两份原始 Git index 逐字一致。六个 qualifier ELF 及六个原 Cargo artifact 均实际读取完整字节并验证大小和 SHA-256，分别与原 qualifier 记录一致。这里只覆盖控制器明确跟踪的来源范围，不把来源快照称为全部仓库文件内容。来源：[六份 ELF 与原 Cargo 身份配对](native-final-v3/elf-identities.json)、[传输与运行核验](native-final-v3/transport-receipt.json)、[云端解包核验](native-final-v3/extraction-verification.json)。
+
+V3 完整 tar 为 **4,425,903 字节**、SHA-256 `172e335bac18a189a7c66a31c2db954738e622acac20589a7ca724a2143f2b0a`，通过 68 个固定文件版本分块取回。它包含 282 个文件及完整 manifest；文件中包括一份本次生成的只读复核记录，其余为原运行输出及 runtime 原件。全部包含文件的字节数、SHA-256 和 mode 均已验证。20 项排除的大型 ELF、原始索引及历史物化文件均保留在 desktop，并逐项登记原路径、大小、摘要和原因。紧凑目录只展开关键小原件，完整 25,423,870 字节展开树没有重复提交。来源：[V3 交付说明](native-final-v3/README.md)、[完整归档](native-final-v3/native-v3-final.tar.gz)、[完整包含与排除清单](native-final-v3/raw/transfer-manifest.json)。
+
+这次通过闭合了本轮 active-read epoch 最小修复、当前 HIA 来源发布、精确历史逆换兼容及指定原生回归的验证链。它没有新增公开共识、真实长期模型进化、独立运营者、已锁定资金、分布式可用性或吞吐验收；第 2、5、6、9 节的这些范围限制继续成立。

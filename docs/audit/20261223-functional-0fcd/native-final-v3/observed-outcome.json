@@ -1,0 +1,377 @@
+{
+  "schema": "native-v3-final-evidence-verification-v1",
+  "source_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "controller_status": "PASS",
+  "stage_count": 18,
+  "all_stages_passed": true,
+  "source_count": 2254,
+  "manifest_files": 23,
+  "source_git_tools_external_inputs_unchanged": true,
+  "raw_indexes_equal": true,
+  "runtime_exit_code": 0,
+  "runtime_cancelled": false,
+  "runtime_timed_out": false,
+  "runtime_exit_witness_matched": true,
+  "runtime_log_bytes": {
+    "stderr": {
+      "seen": 0,
+      "stored": 0
+    },
+    "stdout": {
+      "seen": 7376,
+      "stored": 7376
+    }
+  },
+  "summary_identity": {
+    "bytes": 67470,
+    "sha256": "f17d6fa90fe2cf5c62b002aaa53801a82c4637c2fcbd9a41803b732064f56277"
+  },
+  "standalone_counts": {
+    "rust": 8,
+    "current_source": 14,
+    "historical_source": 2
+  },
+  "initialization_tests_per_mode": 5,
+  "initialization_cli_invocations": 8,
+  "additional_native_methods_per_mode": 21,
+  "additional_profile_executions": 42,
+  "broader_clippy": "PASS",
+  "directory_sync_qualified": true,
+  "node_initialization_qualified": true,
+  "whole_node_qualified": false,
+  "whole_chain_qualified": false,
+  "production_activation": false,
+  "research_targets_executed": 0,
+  "six_original_and_copied_elf_identities": {
+    "default/integration": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/integration.elf",
+        "bytes": 14426496,
+        "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+        "bytes": 14426496,
+        "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992",
+        "mode": 448
+      }
+    },
+    "default/ordinary": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/ordinary.elf",
+        "bytes": 43180280,
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node",
+        "bytes": 43180280,
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+        "mode": 448
+      }
+    },
+    "default/unit": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/unit.elf",
+        "bytes": 160170552,
+        "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+        "bytes": 160170552,
+        "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee",
+        "mode": 448
+      }
+    },
+    "selected/integration": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/integration.elf",
+        "bytes": 14564880,
+        "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+        "bytes": 14564880,
+        "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96",
+        "mode": 448
+      }
+    },
+    "selected/ordinary": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/ordinary.elf",
+        "bytes": 43318312,
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node",
+        "bytes": 43318312,
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+        "mode": 448
+      }
+    },
+    "selected/unit": {
+      "path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/unit.elf",
+        "bytes": 160307968,
+        "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3",
+        "mode": 448
+      },
+      "cargo_path": {
+        "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+        "bytes": 160307968,
+        "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3",
+        "mode": 448
+      }
+    }
+  },
+  "stages": [
+    {
+      "stage": "preflight",
+      "passed": true,
+      "returncode": 0,
+      "validation": {}
+    },
+    {
+      "stage": "workspace-fmt",
+      "passed": true,
+      "returncode": 0,
+      "validation": {}
+    },
+    {
+      "stage": "workspace-metadata",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "workspace_packages": 29
+      }
+    },
+    {
+      "stage": "standalone-qualification",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "current_source_tests_passed": 14,
+        "historical_source_tests_passed": 2,
+        "report": {
+          "bytes": 10393,
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/standalone/report.json",
+          "sha256": "bdad15bcd3c27582e4f9958318a8b92f8a3d316f9e8a30f88ef129a3ff58accc"
+        },
+        "rust_tests_passed": 8
+      }
+    },
+    {
+      "stage": "node-initialization-qualification",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "actual_cargo_artifacts": 6,
+        "actual_cli_invocations": 8,
+        "original_tests_per_profile": 5,
+        "profiles": 2,
+        "report": {
+          "bytes": 1126866,
+          "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/result.json",
+          "sha256": "713ce89e3cedca616ebecc65588d43e9f6fae48da5f45ae5ff4ee8c82cac3bf5"
+        }
+      }
+    },
+    {
+      "stage": "default-account-query",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_account_query_tests::native_account_query_cancel_after_write_keeps_original_error_and_rollback",
+          "store::native_account_query_tests::native_account_query_cancellation_preserves_error_snapshot_and_exact_retry_bytes",
+          "store::native_account_query_tests::native_account_query_dimensions_precede_any_snapshot_or_state_read",
+          "store::native_account_query_tests::native_account_query_final_callback_write_is_rejected_and_rolled_back",
+          "store::native_account_query_tests::native_account_query_reads_real_nodes_and_rolls_back_callback_mutations",
+          "store::native_account_query_tests::native_account_query_write_then_restore_still_has_no_commit_authority",
+          "store::native_account_query_tests::native_active_read_epoch_preserves_readonly_and_typed_cancellation",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write",
+          "store::native_account_query_tests::native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules",
+          "store::native_account_query_tests::native_nonce_batch_complete_call_observation_preserves_reference_results",
+          "store::native_account_query_tests::native_nonce_batch_dimensions_precede_database_and_preserve_single_reads",
+          "store::native_account_query_tests::native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache",
+          "store::native_account_query_tests::native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen"
+        ],
+        "tests_passed": 15
+      }
+    },
+    {
+      "stage": "default-readback-final-write",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::consumed_active_reader_refuses_a_last_callback_write"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "default-readback-cancellation",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::original_cancellation_before_and_after_a_match_is_preserved"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "default-readback-roles",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::fences::four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "default-error-classification",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::error_boundary_tests::persisted_state_bytes_and_root_are_local_but_progress_errors_keep_their_identity"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "default-active-state-integration",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "test_active_state_cancellation_does_not_publish_a_commitment_or_change_generation",
+          "test_active_state_rechecks_generation_before_publishing_a_derived_snapshot"
+        ],
+        "tests_passed": 2
+      }
+    },
+    {
+      "stage": "selected-account-query",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_account_query_tests::native_account_query_cancel_after_write_keeps_original_error_and_rollback",
+          "store::native_account_query_tests::native_account_query_cancellation_preserves_error_snapshot_and_exact_retry_bytes",
+          "store::native_account_query_tests::native_account_query_dimensions_precede_any_snapshot_or_state_read",
+          "store::native_account_query_tests::native_account_query_final_callback_write_is_rejected_and_rolled_back",
+          "store::native_account_query_tests::native_account_query_reads_real_nodes_and_rolls_back_callback_mutations",
+          "store::native_account_query_tests::native_account_query_write_then_restore_still_has_no_commit_authority",
+          "store::native_account_query_tests::native_active_read_epoch_preserves_readonly_and_typed_cancellation",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore",
+          "store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write",
+          "store::native_account_query_tests::native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules",
+          "store::native_account_query_tests::native_nonce_batch_complete_call_observation_preserves_reference_results",
+          "store::native_account_query_tests::native_nonce_batch_dimensions_precede_database_and_preserve_single_reads",
+          "store::native_account_query_tests::native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache",
+          "store::native_account_query_tests::native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen"
+        ],
+        "tests_passed": 15
+      }
+    },
+    {
+      "stage": "selected-readback-final-write",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::consumed_active_reader_refuses_a_last_callback_write"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "selected-readback-cancellation",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::original_cancellation_before_and_after_a_match_is_preserved"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "selected-readback-roles",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::native_authenticated::post_write_readback::tests::fences::four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "selected-error-classification",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "store::error_boundary_tests::persisted_state_bytes_and_root_are_local_but_progress_errors_keep_their_identity"
+        ],
+        "tests_passed": 1
+      }
+    },
+    {
+      "stage": "selected-active-state-integration",
+      "passed": true,
+      "returncode": 0,
+      "validation": {
+        "failed": 0,
+        "ignored": 0,
+        "methods": [
+          "test_active_state_cancellation_does_not_publish_a_commitment_or_change_generation",
+          "test_active_state_rechecks_generation_before_publishing_a_derived_snapshot"
+        ],
+        "tests_passed": 2
+      }
+    },
+    {
+      "stage": "default-broader-clippy",
+      "passed": true,
+      "returncode": 0,
+      "validation": {}
+    }
+  ],
+  "scope": "Read-only validation and archival of final V3 only; no new compiler/tests, source/index/cache changes or source-gate access"
+}

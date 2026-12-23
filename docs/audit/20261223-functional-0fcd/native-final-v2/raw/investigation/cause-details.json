@@ -1,0 +1,508 @@
+{
+  "schema": "native-v2-cancellation-cause-details-v1",
+  "events": {
+    "cancel-request.json": {
+      "identity": {
+        "bytes": 118,
+        "sha256": "ff7202ddd199e55a4da88fa37e9ee842334eafd530f9b3f38ace2fa19d24981e"
+      },
+      "json": {
+        "at_unix_ms": 1798028491381,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf"
+      }
+    },
+    "child.json": {
+      "identity": {
+        "bytes": 118,
+        "sha256": "60d423f278c72e59c895df961c8974ca4c4f8115fb681d846f776e01983aa848"
+      },
+      "json": {
+        "identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:337730959"
+        },
+        "pid": 3659662
+      }
+    },
+    "exit.json": {
+      "identity": {
+        "bytes": 500,
+        "sha256": "b086a579d26cc01426da73d30edf17203f56e6b70021d81aae41985cf5a2e509"
+      },
+      "json": {
+        "at_unix_ms": 1798028491477,
+        "cancelled": true,
+        "exit_code": -15,
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 601,
+            "stored": 601
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      }
+    },
+    "exit.witness.json": {
+      "identity": {
+        "bytes": 208,
+        "sha256": "0f91a99738ffbda00fddcee5df3e879eb8c84795054d310835a0a2041c9aa12b"
+      },
+      "json": {
+        "exit_sha256": "b086a579d26cc01426da73d30edf17203f56e6b70021d81aae41985cf5a2e509",
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "terminal_publication_protocol": 1
+      }
+    },
+    "launch.json": {
+      "identity": {
+        "bytes": 97,
+        "sha256": "dd0edf34d936f542ff76859a400c13c573640e69ea0b82c59b069c949da13faf"
+      },
+      "json": {
+        "backend": "systemd",
+        "launcher_pid": null,
+        "unit": "hepta-runtime-job-1a2a2c5fd37-d253-12c9f"
+      }
+    },
+    "owner-intent.json": {
+      "identity": {
+        "bytes": 333,
+        "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40"
+      },
+      "json": {
+        "at_unix_ms": 1798027214830,
+        "invocation_id": "b485cbf29166401791ec0ff25deab0ae",
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:337730949"
+        },
+        "supervisor_pid": 3659661,
+        "supervisor_uid": 1000
+      }
+    },
+    "started.json": {
+      "identity": {
+        "bytes": 333,
+        "sha256": "ba2c1bd55faace2d63f0b01d667949c6099c8bd01cc7ea23307e7b0106789d40"
+      },
+      "json": {
+        "at_unix_ms": 1798027214830,
+        "invocation_id": "b485cbf29166401791ec0ff25deab0ae",
+        "job_id": "1a2a2c5fd37-d253-12c9f",
+        "launch_nonce": "fb6926bc3b259472600e952b70a650bf",
+        "supervisor_identity": {
+          "kind": "proc_start_ticks",
+          "value": "8c55b477-233a-4771-995a-6f666f6299b3:337730949"
+        },
+        "supervisor_pid": 3659661,
+        "supervisor_uid": 1000
+      }
+    },
+    "request_fields": {
+      "args": [
+        "-B",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/run_final_native_controller.py",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-manifest.json",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-settings.json"
+      ],
+      "cpu_quota_percent": null,
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "executable": "/usr/bin/python3",
+      "job_id": "1a2a2c5fd37-d253-12c9f",
+      "memory_max_bytes": null,
+      "nice": 0,
+      "timeout_seconds": 14400
+    },
+    "request_keys": [
+      "allow_detached_fallback",
+      "allow_job_network",
+      "args",
+      "cpu_quota_percent",
+      "cwd",
+      "default_cwd",
+      "env",
+      "executable",
+      "execution_mode",
+      "job_dir",
+      "job_id",
+      "launch_nonce",
+      "memory_max_bytes",
+      "nice",
+      "platform",
+      "request_digest",
+      "request_fingerprint",
+      "terminal_publication_protocol",
+      "timeout_seconds",
+      "unit"
+    ],
+    "request_env_keys": []
+  },
+  "systemd_show": {
+    "argv": [
+      "/usr/bin/systemctl",
+      "--user",
+      "show",
+      "hepta-runtime-job-1a2a2c5fd37-d253-12c9f",
+      "--property=Id,LoadState,ActiveState,SubState,Result,MainPID,ExecMainPID,ExecMainCode,ExecMainStatus,ControlGroup,KillMode,KillSignal,SendSIGKILL,TimeoutStopUSec,ExecMainStartTimestamp,ExecMainExitTimestamp"
+    ],
+    "returncode": 0,
+    "stdout": "TimeoutStopUSec=1min 30s\nMainPID=0\nResult=success\nExecMainStartTimestamp=\nExecMainExitTimestamp=\nExecMainPID=0\nExecMainCode=0\nExecMainStatus=0\nControlGroup=\nKillMode=control-group\nKillSignal=15\nSendSIGKILL=yes\nId=hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service\nLoadState=not-found\nActiveState=inactive\nSubState=dead\n",
+    "stderr": ""
+  },
+  "journal": {
+    "argv": [
+      "/usr/bin/journalctl",
+      "--user",
+      "--unit=hepta-runtime-job-1a2a2c5fd37-d253-12c9f",
+      "--no-pager",
+      "-n",
+      "40",
+      "--output=short-iso"
+    ],
+    "returncode": 0,
+    "stdout": "2026-12-23T07:00:14-05:00 qian-qi systemd[2356]: Started hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service - Hepta Runtime job 1a2a2c5fd37-d253-12c9f fb6926bc3b259472600e952b70a650bf.\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Main process exited, code=exited, status=1/FAILURE\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Failed with result 'exit-code'.\n2026-12-23T07:21:31-05:00 qian-qi systemd[2356]: hepta-runtime-job-1a2a2c5fd37-d253-12c9f.service: Consumed 1h 10min 45.349s CPU time, 7.3G memory peak, 0B memory swap peak.\n",
+    "stderr": ""
+  },
+  "remaining_matching_processes_observed_at": "2026-12-23T12:26:57.400655+00:00",
+  "remaining_matching_processes": [],
+  "mode_commands": [
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/000-default-metadata",
+      "command_record_exists": true,
+      "label": "default-metadata",
+      "returncode": 0,
+      "stderr_bytes": 104,
+      "stderr_tail": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n",
+      "stdout_tail": "[]}],\"root\":null},\"target_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/default\",\"build_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/default\",\"version\":1,\"workspace_root\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium\",\"metadata\":{\"trnm\":{\"lane\":\"chain-protocol\",\"development_target\":\"pon-nakamoto-v1\",\"implementation_status\":\"native-development-profiles-not-publicly-qualified\",\"production_consensus_activation\":false}}}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/001-default-ordinary-build",
+      "command_record_exists": true,
+      "label": "default-ordinary-build",
+      "returncode": 0,
+      "stderr_bytes": 4286,
+      "stderr_tail": "ask-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling tempfile v3.27.0\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 2m 01s\n",
+      "stdout_tail": "rnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/002-default-unit-build",
+      "command_record_exists": true,
+      "label": "default-unit-build",
+      "returncode": 0,
+      "stderr_bytes": 4392,
+      "stderr_tail": "k-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 10m 51s\n",
+      "stdout_tail": "ian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":true},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/003-default-integration-build",
+      "command_record_exists": true,
+      "label": "default-integration-build",
+      "returncode": 0,
+      "stderr_bytes": 4235,
+      "stderr_tail": "sk-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 5m 08s\n",
+      "stdout_tail": "n-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/004-default-unit-roster",
+      "command_record_exists": true,
+      "label": "default-unit-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors: test\nstore::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors: test\nstore::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state: test\nstore::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution: test\nstore::init_marker_tests::initialization_marker_special_file_child: test\n\n5 tests, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/005-default-ignored-child-roster",
+      "command_record_exists": true,
+      "label": "default-ignored-child-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "store::init_marker_tests::initialization_marker_special_file_child: test\n\n1 test, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/006-default-integration-roster",
+      "command_record_exists": true,
+      "label": "default-integration-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "test_initialization_process_cuts_recover_only_the_owned_context: test\n\n1 test, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/007-default-unit-test-0",
+      "command_record_exists": true,
+      "label": "default-unit-test-0",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.05s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/008-default-unit-test-1",
+      "command_record_exists": true,
+      "label": "default-unit-test-1",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_preserves_exact_context_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 13.49s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/009-default-unit-test-2",
+      "command_record_exists": true,
+      "label": "default-unit-test-2",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.78s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/010-default-unit-test-3",
+      "command_record_exists": true,
+      "label": "default-unit-test-3",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.04s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/011-default-initialization-process-cuts",
+      "command_record_exists": true,
+      "label": "default-initialization-process-cuts",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest test_initialization_process_cuts_recover_only_the_owned_context ... actual child exit86 at init-intent\nactual child exit86 at init-schema\nactual child exit86 at init-before-commit\nactual child exit86 at init-committed\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.83s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default-commands/commands/012-default-strict-clippy",
+      "command_record_exists": true,
+      "label": "default-strict-clippy",
+      "returncode": 0,
+      "stderr_bytes": 4390,
+      "stderr_tail": "ask-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n    Checking fs2 v0.4.3\n    Checking getrandom v0.2.17\n    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n    Checking trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n    Checking trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n    Checking trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n    Checking trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 1m 25s\n",
+      "stdout_tail": "ode/Cargo.toml\",\"target\":{\"kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/clippy/debug/deps/libtrnm_pon_node-c44eab8931ebe191.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/000-selected-metadata",
+      "command_record_exists": true,
+      "label": "selected-metadata",
+      "returncode": 0,
+      "stderr_bytes": 156,
+      "stderr_tail": "    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n    Blocking waiting for file lock on package cache\n",
+      "stdout_tail": "}],\"root\":null},\"target_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/selected\",\"build_directory\":\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/targets/selected\",\"version\":1,\"workspace_root\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium\",\"metadata\":{\"trnm\":{\"lane\":\"chain-protocol\",\"development_target\":\"pon-nakamoto-v1\",\"implementation_status\":\"native-development-profiles-not-publicly-qualified\",\"production_consensus_activation\":false}}}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/001-selected-ordinary-build",
+      "command_record_exists": true,
+      "label": "selected-ordinary-build",
+      "returncode": 0,
+      "stderr_bytes": 4286,
+      "stderr_tail": "ask-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 2m 01s\n",
+      "stdout_tail": "ome/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/002-selected-unit-build",
+      "command_record_exists": true,
+      "label": "selected-unit-build",
+      "returncode": 0,
+      "stderr_bytes": 4392,
+      "stderr_tail": "k-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling getrandom v0.2.17\n   Compiling fs2 v0.4.3\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 10m 51s\n",
+      "stdout_tail": "7e3-20261223/trillionnium/crates/trnm-pon-node/src/lib.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":true,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":true},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/003-selected-integration-build",
+      "command_record_exists": true,
+      "label": "selected-integration-build",
+      "returncode": 0,
+      "stderr_bytes": 4235,
+      "stderr_tail": "sk-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n   Compiling fs2 v0.4.3\n   Compiling getrandom v0.2.17\n   Compiling trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n   Compiling fastrand v2.3.0\n   Compiling tempfile v3.27.0\n   Compiling trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n   Compiling trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n   Compiling trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n   Compiling trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n   Compiling trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n   Compiling trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `test` profile [unoptimized] target(s) in 5m 10s\n",
+      "stdout_tail": "an-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"3\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/trnm-pon-node\"],\"executable\":\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/trnm-pon-node\",\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/004-selected-unit-roster",
+      "command_record_exists": true,
+      "label": "selected-unit-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "store::init_marker_tests::initialization_marker_preserves_exact_context_errors: test\nstore::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors: test\nstore::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state: test\nstore::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution: test\nstore::init_marker_tests::initialization_marker_special_file_child: test\n\n5 tests, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/005-selected-ignored-child-roster",
+      "command_record_exists": true,
+      "label": "selected-ignored-child-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "store::init_marker_tests::initialization_marker_special_file_child: test\n\n1 test, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/006-selected-integration-roster",
+      "command_record_exists": true,
+      "label": "selected-integration-roster",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "test_initialization_process_cuts_recover_only_the_owned_context: test\n\n1 test, 0 benchmarks\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/007-selected-unit-test-0",
+      "command_record_exists": true,
+      "label": "selected-unit-test-0",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_read_is_bounded_and_propagates_io_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 0.03s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/008-selected-unit-test-1",
+      "command_record_exists": true,
+      "label": "selected-unit-test-1",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_preserves_exact_context_errors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 12.00s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/009-selected-unit-test-2",
+      "command_record_exists": true,
+      "label": "selected-unit-test-2",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 1.75s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/010-selected-unit-test-3",
+      "command_record_exists": true,
+      "label": "selected-unit-test-3",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest store::init_marker_tests::initialization_marker_rejects_special_files_and_post_precheck_substitution ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1580 filtered out; finished in 3.00s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts",
+      "command_record_exists": true,
+      "label": "selected-initialization-process-cuts",
+      "returncode": 0,
+      "stderr_bytes": 0,
+      "stderr_tail": "",
+      "stdout_tail": "\nrunning 1 test\ntest test_initialization_process_cuts_recover_only_the_owned_context ... actual child exit86 at init-intent\nactual child exit86 at init-schema\nactual child exit86 at init-before-commit\nactual child exit86 at init-committed\nok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.75s\n\n"
+    },
+    {
+      "directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected-commands/commands/012-selected-strict-clippy",
+      "command_record_exists": true,
+      "label": "selected-strict-clippy",
+      "returncode": 0,
+      "stderr_bytes": 4390,
+      "stderr_tail": "ask-kernel v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-task-kernel)\n    Checking getrandom v0.2.17\n    Checking fs2 v0.4.3\n    Checking trnm-verification-profiles v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-verification-profiles)\n    Checking fastrand v2.3.0\n    Checking tempfile v3.27.0\n    Checking trnm-mvcc-fee v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mvcc-fee)\n    Checking trnm-data-availability v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-data-availability)\n    Checking trnm-service-settlement v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-service-settlement)\n    Checking trnm-release-bundle v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-release-bundle)\n    Checking trnm-transport v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-transport)\n    Checking trnm-mempool v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-mempool)\n    Checking trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)\n    Finished `dev` profile [unoptimized] target(s) in 1m 25s\n",
+      "stdout_tail": "kind\":[\"bin\"],\"crate_types\":[\"bin\"],\"name\":\"trnm-pon-node\",\"src_path\":\"/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node/src/main.rs\",\"edition\":\"2021\",\"doc\":true,\"doctest\":false,\"test\":true},\"profile\":{\"opt_level\":\"0\",\"debuginfo\":0,\"debug_assertions\":true,\"overflow_checks\":true,\"test\":false},\"features\":[\"default\",\"hia-node-init-io-native\"],\"filenames\":[\"/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/clippy/debug/deps/libtrnm_pon_node-e7ebd5ca715edb60.rmeta\"],\"executable\":null,\"fresh\":false}\n{\"reason\":\"build-finished\",\"success\":true}\n"
+    }
+  ],
+  "six_copied_elfs": {
+    "default/ordinary": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/ordinary.elf",
+      "exists": true,
+      "bytes": 43180280,
+      "mtime_ns": 1798027400402874204,
+      "elf_magic": true
+    },
+    "default/unit": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/unit.elf",
+      "exists": true,
+      "bytes": 160170552,
+      "mtime_ns": 1798028053191795567,
+      "elf_magic": true
+    },
+    "default/integration": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/default/integration.elf",
+      "exists": true,
+      "bytes": 14426496,
+      "mtime_ns": 1798028362832118563,
+      "elf_magic": true
+    },
+    "selected/ordinary": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/ordinary.elf",
+      "exists": true,
+      "bytes": 43318312,
+      "mtime_ns": 1798027400506770854,
+      "elf_magic": true
+    },
+    "selected/unit": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/unit.elf",
+      "exists": true,
+      "bytes": 160307968,
+      "mtime_ns": 1798028053302868725,
+      "elf_magic": true
+    },
+    "selected/integration": {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v2/node-initialization/selected/integration.elf",
+      "exists": true,
+      "bytes": 14564880,
+      "mtime_ns": 1798028364602764101,
+      "elf_magic": true
+    }
+  },
+  "output_tree_top": [
+    "commands",
+    "git.before.index.raw",
+    "input-settings.json",
+    "input-source-manifest.json",
+    "node-initialization",
+    "plan.json",
+    "sources.before.json",
+    "stages",
+    "standalone",
+    "targets",
+    "tmp"
+  ],
+  "node_mode_files": {
+    "default": [
+      "cargo-metadata.json",
+      "integration",
+      "integration.elf",
+      "ordinary",
+      "ordinary.elf",
+      "unit",
+      "unit.elf"
+    ],
+    "selected": [
+      "cargo-metadata.json",
+      "integration",
+      "integration.elf",
+      "ordinary",
+      "ordinary.elf",
+      "unit",
+      "unit.elf"
+    ]
+  }
+}

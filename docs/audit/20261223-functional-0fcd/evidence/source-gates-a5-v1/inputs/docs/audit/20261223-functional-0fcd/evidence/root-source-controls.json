@@ -1,0 +1,14 @@
+{
+  "source_sha256": {
+    "scripts/ci/test_node_authenticated_ingress_ci.py": "3fb27f0e2de3fa351eafdf56d54575316647dd8332a26669301dee3fbcb9ba92",
+    "scripts/ci/project_boundary.py": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c",
+    "scripts/ci/test_project_boundary.py": "69717cf5e55737a7e911ef84352d8fcac17d4063c61482dd4b7ddb19fe432efc",
+    "scripts/ci/check_pq_research_integration.py": "8de4b1bb199610c4544eb945fd45311e272c71545b6eda6f1b1ccc723f2c1d7f",
+    "scripts/ci/test_pq_research_integration.py": "2af428456f3df9a514e22431350ba1b84be5dd9ef9c7f2d8a9a20bcb4ce226ea"
+  },
+  "node_ingress_tests": 17,
+  "project_boundary_tests": 28,
+  "source_negative_tests": 10,
+  "scope": "functional publication/source controls only",
+  "hosted_ci_claimed": false
+}

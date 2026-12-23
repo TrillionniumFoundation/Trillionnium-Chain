@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_directory_sync_v1/qualify_node.py", line 327, in <module>
+    main()
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_directory_sync_v1/qualify_node.py", line 251, in main
+    report["modes"][mode] = futures[mode].result()
+                            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_directory_sync_v1/qualify_node.py", line 119, in execute_mode
+    raw = commands.run(mode + "-metadata", common.cargo_argv(root, settings["rust_bin"], mode, "metadata"), env)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_init_cleanup_v1/qualification_common.py", line 708, in run
+    require(returncode == 0, "command returned nonzero: " + label)
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/hia/platform/node_init_cleanup_v1/node_init_elf.py", line 32, in require
+    raise ValueError(diagnostic)
+ValueError: command returned nonzero: default-metadata

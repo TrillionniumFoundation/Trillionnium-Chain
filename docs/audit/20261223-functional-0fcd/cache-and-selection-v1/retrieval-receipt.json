@@ -1,0 +1,80 @@
+{
+  "all_included_files_match": true,
+  "all_new_archives_match_lock": true,
+  "archive": {
+    "bytes": 300682,
+    "sha256": "6be386f4012b9633aa17edad7a57e4abe6bbe74c9b13e64260f7dd8b78d9bfc7"
+  },
+  "cache_added_archives": 16,
+  "cache_ready": true,
+  "candidate_source_count": 23,
+  "current_elf_interval_identity": {
+    "bytes": 162619568,
+    "sha256": "7aee7e1778fe2b525b77d121a16d8afff214ac166dfbf1f435a4285bad34cfc0"
+  },
+  "excluded_full_inventory_files_retained_remotely": {
+    "dependency-cache-restore-v1/after-default-metadata.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-fetch.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-preflight.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after-selected-metadata.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/after.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/before.index.raw": {
+      "bytes": 7771822,
+      "included": false,
+      "sha256": "cff8c6453dd1fc5d1cb4245a3c63dce4209f75ecbeb9b3df2de726e4c2355926"
+    },
+    "dependency-cache-restore-v1/registry-source-files.after.json.gz": {
+      "bytes": 5190983,
+      "included": false,
+      "sha256": "5ad8d12ed9b44a9e32b429826eb6bf28db97f69066a02b88d42036ec99761a64"
+    },
+    "dependency-cache-restore-v1/registry-source-files.before.json.gz": {
+      "bytes": 5190984,
+      "included": false,
+      "sha256": "43c4287d805b4e36f9aa04ea140a3ccb24b6115cb4a770716baf49ae05177c81"
+    }
+  },
+  "historical_elf_size_recorded": false,
+  "included_original_files": 29,
+  "jobs": {
+    "1a2a2beb114-d253-12c14": {
+      "exit_code": 0,
+      "output_complete": true,
+      "state": "succeeded"
+    },
+    "1a2a2c56fa3-d253-12c93": {
+      "exit_code": 0,
+      "output_complete": true,
+      "state": "succeeded"
+    }
+  },
+  "no_claim_of_candidate_a5_binary_qualification": true,
+  "package_manifest_count": 29,
+  "release_selection_passed": 8,
+  "release_selection_source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "remote_originals_unchanged_during_archive": true,
+  "remote_parent": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "schema": "cache-and-selection-local-retrieval-v1",
+  "source_identity_count": 57,
+  "source_lock_git_configs_unchanged": true
+}
