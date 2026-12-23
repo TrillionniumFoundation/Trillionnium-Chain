@@ -21529,3 +21529,11 @@ V50 是新增的三 profile、五 native job 路由。原 V49 catalog/adapters/l
 上述新增入口须在真实已提交候选上重新准备 inputs、核验完整来源/图/锁、执行原名单、严格 Clippy/格式与前后区间。来源控制或合成负例通过不能提前写成 Worker/Release 完整通过，整链九项 OPEN、PN3 连续三轮、PN5 独立管理域/72小时、默认启用与旧栈退役仍按原合同验收。
 
 具体已观察结果、来源域说明与最新正式研究见 [现有系统工程审计的晚间增量](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md#evening-execution-and-explicit-source-domains)。
+
+## 2026-12-22：选中 Worker journal 与完整当前源码绑定
+
+联合候选 `1994a3f90e04977e4ab1f862b11199c8e632a39d` 的 97 项新源码控制、193 项保留控制、96 项测试/16 条实际 Cargo metadata 命令及完整 Markdown 阶段已分别通过。随后完整 Worker V14 门禁发现真实遗漏：当前 Rust 对照的 407+5+5 项全部通过，候选已编译并列出 472 个 Worker 测试，但原名单要求 475 个；三个目录同步回归缺失，候选测试未开始。原失败、源码前后检查及 482763291 B 完整归档保留。
+
+本次最小修复把选中 journal 明确绑定为完整当前源码加原有三处 native cfg 变换，并在 migrate 与 inverse 两条生产路径复核。任务编号写入、释放锁后目录同步、错误传播和三个原测试全部与当前原文一致；七项 originals、其余22个选中文件、原902项完整义务及原期限不改。新增五项源码控制保持旧66项测试 AST 不变；新完整源码门禁预期为 11+71+20=102 加原193项，必须在本次实际提交上执行。14项迁移控制、真实 donor 转换和 generated journal rustfmt 的提案通过，仅说明该提案的来源与生成检查通过。
+
+1994 的独立 Release V4 作业实际完整通过：fresh inputs 1221.063707秒、V8原生门禁260.351517秒，after与归档通过且在原240分钟内；full_cold_qualification仍为false。此结果不转给本次后继提交或其他两条Release作业。后继的两条Worker和三条Release仍分别重新准备原输入、执行原名单、格式/严格Clippy、前后来源区间和归档。完整说明见 [当前 journal 修复与原生观察](specs/pon/SYSTEM_ENGINEERING_AUDIT_20261222.md#complete-current-journal-and-original-native-observations)。

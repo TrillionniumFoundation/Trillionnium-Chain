@@ -291,3 +291,97 @@ state, worker count, token budget and model quality together. Their reported
 improvements are not Trillionnium or Hepta throughput measurements, and their
 training synchronization does not supply chain authority, version publication
 or next-use authorization.
+
+## Complete-current journal and original native observations
+
+The exact 1994 combined commit passed 97 new and 193 retained source controls,
+the separate 96-test/16-command locked Cargo metadata run, and the complete
+committed-tree Markdown phase. These observations did not reveal the stale
+selected journal. The subsequent full Worker V14 run
+`1a2a0b36833-d253-e6d3` failed at the actual candidate test-name guard.
+The current 1994 Rust reference passed all 407 Worker unit tests and both
+five-test integration suites, formatting and strict Clippy. Candidate build,
+link inspection and test listing succeeded, but the genuine generated commit
+`504caacbe86340007a89bbb53a4cab0408a05d5d` listed 472 of the required 475
+Worker tests. Candidate unit/integration execution and its final format/Clippy
+stages had not begun. The required roster was correct and is preserved.
+
+The three omitted names are the existing
+`worker_journal::task_identity_directory_sync_tests` regressions for a later
+identity completing during a prior directory sync, propagation of the prior
+sync error, and a rename error preserving the target and releasing the guard.
+The compiled native-ingress route selected the 11,429-byte historical journal,
+although the 17,316-byte current journal was present in the checkout. Thus both
+the current task-ID implementation and its three tests were missing from the
+selected module. Counting declared tests or checking a payload identity alone
+was insufficient to preserve the complete current implementation.
+
+This successor corrects the unpublished V14 source migration and adds
+`bind_current_journal` to both production migration and inverse paths. The
+whole selected file must equal the actual current journal with exactly the
+retained Serialize-import, encode and replace cfg transformations. Reversing
+these three edits recovers the complete current bytes. The resulting selected
+journal is 17,487 bytes, SHA-256
+`7072310dd0e8dfabf3326b5c270787b5605d038bb9b44b9403b57ad2e67c48d3`.
+All task-ID functions and original directory-sync tests are byte-identical to
+current source. The seven original-role identities, other 22 selected files,
+full 902-test obligation and original deadlines remain unchanged. Three
+current V50 component identities are updated with the actual changed files.
+
+All prior 66 V14 test-method ASTs remain unchanged. Five new source controls
+check the complete-current relation, actual module route and original test
+names, missing helpers/tests, both branches reverting to the old write,
+lock retention during directory sync, stale source and a rebound payload
+identity. The isolated proposal actually passed all 14 migration controls,
+the genuine donor subprocess transform, complete seven-current-original
+inverse and Rust 1.95 rustfmt. Independent review recomputed the complete
+selected file from the real current file and checked the exact three-file
+diff. This is source-generation evidence; complete native execution on the
+successor is required. Its full source gate expects 102 new controls
+(11 + 71 + 20) and the unchanged 193 retained controls. The 1994 receipts retain
+their original 97/193 counts.
+
+The 1994 Worker failure has a complete 482,763,291-byte original archive,
+SHA-256 `1a96ca2dc2f29afcf3e34d069c77231cc3bbfb5c74a5277a209a34e54e81da0f`,
+with successful after checks and an independently verified second copy.
+The failed run is not converted to a pass by the source correction.
+
+Separately, the 1994 V50 Release V4 job `1a2a0befbb4-d253-e88b` completed
+successfully. Its original fresh-input phase took 1221.063707 seconds and the
+complete V8 native phase took 260.351517 seconds; source-after and archive
+stages passed within the original 240-minute job limit. Its original workflow
+receipt is 12,505 bytes, SHA-256
+`72bf42031260042b9474dec2f36c9072b25e95e157167ee325fab02836f19925`.
+The full archive is 272,102,606 bytes, SHA-256
+`79032df822904f7b1841c34f53be688bc64573aa950d42a37c8fc4aee9f4f362`.
+This is one actual local Release obligation on 1994. Its
+`full_cold_qualification` and activation remain false. It does not qualify the
+other Release routes, the successor commit, public operation or useful model
+evolution. The separate original preparation timeouts remain failures.
+
+## Engineering limits of the newer training results
+
+Follow-up reading covers the official Factored Gossip DiLoCo PDF, the official
+MuLoCo PDF, and the available proceedings/OpenReview DES-LOC text, including
+relevant engineering appendices. No training experiment or full convergence
+proof was reproduced. The earlier abstract-only observation remains its own
+historical reading scope.
+
+Factored Gossip DiLoCo overlaps one parameter-mixing operation with local work
+and blocks on the delta agreement operation; the overlapped work must finish
+before the outer update. Its low-bandwidth utilization and failure-rate
+comparisons include a simulator. They do not establish measured public-WAN
+throughput or Hepta Cell compatibility. DES-LOC separates parameter and
+optimizer-state periods; its 170-fold figure is a communication-volume ratio.
+The restricted-bandwidth DDP timing is projected, and its analytical timing
+model omits overlap. MuLoCo combines Muon and AdamW inner parameter groups
+with a DiLoCo outer update. Its 3.1B experiment reports comparable step time
+while improving quality; fitted sequential-FLOP savings are not universal
+cluster wall-time speedups. See the three primary proceedings links above.
+
+For Hepta, these findings motivate one typed training checkpoint contract
+covering optimizer state, step/schedule, data/RNG state, fixed predecessor and
+parameter layout, separate from the immutable inference release. Compare
+identical total compute and time to frozen quality, actual bytes, recovery and
+ordinary next-task use. Synchronization, chain ordering, release publication
+and actual adoption retain distinct owners and acceptance conditions.

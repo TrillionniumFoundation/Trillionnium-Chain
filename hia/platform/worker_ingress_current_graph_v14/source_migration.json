@@ -319,8 +319,8 @@
       "sha256": "f3eef1d0b14d459d5bc8d79c55b7fa3563849bee5b8fd9cdf0ac78ffcf3c5552"
     },
     "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs": {
-      "bytes": 11429,
-      "sha256": "f941168af7df1473f98ea0fbab4bf26cdb58a942f6778d4789b0a54169b75f79"
+      "bytes": 17487,
+      "sha256": "7072310dd0e8dfabf3326b5c270787b5605d038bb9b44b9403b57ad2e67c48d3"
     }
   },
   "genuine_donor_catalogue": {
@@ -4987,7 +4987,39 @@
       }
     ],
     "trillionnium/crates/trnm-worker-agent/src/native_ingress_flush_update.rs": [],
-    "trillionnium/crates/trnm-worker-agent/src/native_task_lock.rs": []
+    "trillionnium/crates/trnm-worker-agent/src/native_task_lock.rs": [],
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs": [
+      {
+        "after": "// Only task identities use this split. Generic journal replacement remains unchanged.\n// File data, rename, named-inode validation and the parent descriptor are prepared\n// while the snapshot lock is held. A successful ID still requires its own final\n// directory sync. The private callback gives tests a controlled completion point.\nfn write_task_identity_snapshot<F>(\n    path: &Path,\n    bytes: &[u8],\n    guard: File,\n    sync_directory: F,\n) -> Result<()>\nwhere\n    F: FnOnce(&File) -> std::io::Result<()>,\n{\n    let base = path\n        .file_name()\n        .ok_or_else(|| anyhow!(\"journal filename required\"))?;\n    let mut random = [0_u8; 16];\n    getrandom::fill(&mut random).map_err(|error| anyhow!(\"snapshot entropy: {error}\"))?;\n    let mut temporary_name = std::ffi::OsString::from(\".\");\n    temporary_name.push(base);\n    temporary_name.push(format!(\".{}.tmp\", hex::encode(random)));\n    let temporary = parent(path).join(temporary_name);\n    let mut options = OpenOptions::new();\n    options.write(true).create_new(true);\n    #[cfg(unix)]\n    {\n        use std::os::unix::fs::OpenOptionsExt;\n        options\n            .mode(0o600)\n            .custom_flags(rustix::fs::OFlags::NOFOLLOW.bits() as i32);\n    }\n    let mut file = options.open(&temporary)?;\n    let mut renamed = false;\n    let prepared = (|| -> Result<File> {\n        file.write_all(bytes)?;\n        file.sync_all()?;\n        check_named_file(&temporary, &file)?;\n        fs::rename(&temporary, path)?;\n        renamed = true;\n        check_named_file(path, &file)?;\n        Ok(File::open(parent(path))?)\n    })();\n    match prepared {\n        Ok(directory) => {\n            drop(guard);\n            sync_directory(&directory).map_err(anyhow::Error::from)\n        }\n        Err(error) => {\n            // Only an unrenamed temporary path is still ours to clean up.\n            if !renamed {\n                let _ = fs::remove_file(&temporary);\n            }\n            Err(error)\n        }\n    }\n}\n\n",
+        "after_offset": 9514,
+        "before": "",
+        "before_offset": 9514
+      },
+      {
+        "after": "    next_task_id_with_directory_sync(path, File::sync_all)\n}\n\nfn next_task_id_with_directory_sync<F>(path: &Path, sync_directory: F) -> Result<u64>\nwhere\n    F: FnOnce(&File) -> std::io::Result<()>,\n{\n    let guard = lock_snapshot(path)?;\n",
+        "after_offset": 11552,
+        "before": "    let _guard = lock_snapshot(path)?;\n",
+        "before_offset": 9571
+      },
+      {
+        "after": "        write_task_identity_snapshot(path, advanced.json(), guard, sync_directory)?;\n",
+        "after_offset": 13126,
+        "before": "        atomic_write(path, advanced.json())?;\n",
+        "before_offset": 10945
+      },
+      {
+        "after": "        write_task_identity_snapshot(path, &bytes, guard, sync_directory)?;\n",
+        "after_offset": 13573,
+        "before": "        atomic_write(path, &bytes)?;\n",
+        "before_offset": 11353
+      },
+      {
+        "after": "\n#[cfg(test)]\nmod task_identity_directory_sync_tests {\n    use super::*;\n    use std::sync::mpsc;\n    use std::time::Duration;\n\n    fn interleaved_completion_case(inject_sync_error: bool) {\n        let temporary = tempfile::tempdir().unwrap();\n        let path = temporary.path().join(\"state.json\");\n        let first_path = path.clone();\n        let (entered_tx, entered_rx) = mpsc::channel();\n        let (release_tx, release_rx) = mpsc::channel();\n        let (finished_tx, finished_rx) = mpsc::channel();\n        let first = std::thread::spawn(move || {\n            let result = next_task_id_with_directory_sync(&first_path, |directory| {\n                entered_tx\n                    .send(())\n                    .map_err(|error| std::io::Error::other(error.to_string()))?;\n                release_rx\n                    .recv_timeout(Duration::from_secs(10))\n                    .map_err(|error| std::io::Error::other(error.to_string()))?;\n                if inject_sync_error {\n                    Err(std::io::Error::other(\"injected task-directory sync error\"))\n                } else {\n                    directory.sync_all()\n                }\n            });\n            let _ = finished_tx.send(result.as_ref().copied().map_err(ToString::to_string));\n            result\n        });\n\n        let entered = entered_rx.recv_timeout(Duration::from_secs(10));\n        let second = entered.as_ref().ok().map(|_| next_task_id(&path));\n        let finished_before_release = finished_rx.try_recv();\n        // Always release and join before making assertions, including on a\n        // failing implementation, so this test cannot strand its own waiter.\n        let _ = release_tx.send(());\n        let first_result = first.join().expect(\"first allocator panicked\");\n        assert!(\n            entered.is_ok(),\n            \"first directory-sync point was not reached\"\n        );\n        assert!(\n            matches!(finished_before_release, Err(mpsc::TryRecvError::Empty)),\n            \"the first allocation returned before its own sync completion\"\n        );\n        assert_eq!(\n            second\n                .expect(\"second allocation was not attempted\")\n                .unwrap(),\n            1002\n        );\n        if inject_sync_error {\n            assert_eq!(\n                first_result.unwrap_err().to_string(),\n                \"injected task-directory sync error\"\n            );\n        } else {\n            assert_eq!(first_result.unwrap(), 1001);\n        }\n        assert_eq!(next_task_id(&path).unwrap(), 1003);\n        let stored: crate::WorkerState = serde_json::from_slice(&fs::read(&path).unwrap()).unwrap();\n        assert_eq!(stored.last_task_id, 1003);\n    }\n\n    #[test]\n    fn later_identity_finishes_while_prior_directory_sync_is_pending() {\n        interleaved_completion_case(false);\n    }\n\n    #[test]\n    fn prior_directory_sync_error_propagates_after_later_success() {\n        interleaved_completion_case(true);\n    }\n\n    #[test]\n    fn rename_error_keeps_the_original_target_and_releases_the_guard() {\n        let temporary = tempfile::tempdir().unwrap();\n        let path = temporary.path().join(\"blocked.json\");\n        fs::create_dir(&path).unwrap();\n        let guard = lock_snapshot(&path).unwrap();\n        let sync_called = std::cell::Cell::new(false);\n        let result = write_task_identity_snapshot(&path, b\"task-state\", guard, |_| {\n            sync_called.set(true);\n            Ok(())\n        });\n        assert!(result.is_err());\n        assert!(!sync_called.get());\n        assert!(path.is_dir());\n        assert!(fs::read_dir(temporary.path()).unwrap().all(|entry| !entry\n            .unwrap()\n            .file_name()\n            .to_string_lossy()\n            .ends_with(\".tmp\")));\n        assert!(lock_snapshot(&path).is_ok());\n    }\n}\n",
+        "after_offset": 13688,
+        "before": "",
+        "before_offset": 11429
+      }
+    ]
   },
   "worker_types_entries": {
     "current": {

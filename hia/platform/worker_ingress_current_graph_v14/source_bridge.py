@@ -16,10 +16,27 @@ from hia.platform.worker_ingress_consumer_v9 import transform
 HERE = Path(__file__).resolve().parent
 PINS = {
     "legacy_payload.json.xz": (103156, "aa8a59fdd5061a02ede603da2cb4d080a6fb09444a75cd0e504f7f3d08028b20"),
-    "source_migration.json": (503164, "e11982cdbe63ad04368df822cec2c2f87b2cafcbf43313664bbff0a36c600d2b"),
+    "source_migration.json": (510351, "9cd3d73070cc9cb5dc5e74653977a5088aaecf3a728d383bf79127adc1d45239"),
     "test_names.json": (148692, "e7f21c48070c5ae0070efed0f015ac078c859362331d32af43234f1ef631b21b"),
 }
 PREFIXES = ("trillionnium/crates/trnm-worker-agent/", "trillionnium/crates/trnm-types/")
+
+# This selected module has its own complete current-source relation. Its task-ID
+# implementation and tests cannot be inherited from the historical journal.
+JOURNAL_CURRENT = "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+JOURNAL_SELECTED = "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs"
+JOURNAL_NATIVE_EDITS = (
+    (b"use serde::{de::DeserializeOwned, Serialize};\n",
+     b"use serde::de::DeserializeOwned;\n"
+     b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+     b"use serde::Serialize;\n"),
+    (b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n",
+     b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+     b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n"),
+    (b"pub(crate) fn replace<T: Serialize>(\n",
+     b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+     b"pub(crate) fn replace<T: Serialize>(\n"),
+)
 
 
 def require(condition, message):
@@ -91,6 +108,35 @@ def payload_binding(payload, side):
     return expected
 
 
+def bind_current_journal(selected, producer):
+    """Require the whole selected journal to preserve the actual current file.
+
+    Only the three retained native ingress cfg edits are admitted. This includes
+    every task-ID helper, both task-state branches and all original tests, rather
+    than relying on the expected test-name catalogue to notice a stale module.
+    """
+    pins = document("source_migration.json")
+    current = read_source(Path(producer), JOURNAL_CURRENT)
+    require(identity(current) == pins["worker_types_sources"]["current"][JOURNAL_CURRENT],
+            "actual current journal source differs")
+    derived = current
+    for before, after in JOURNAL_NATIVE_EDITS:
+        require(derived.count(before) == 1, "ambiguous current journal native cfg edit")
+        derived = derived.replace(before, after, 1)
+    restored = derived
+    for before, after in reversed(JOURNAL_NATIVE_EDITS):
+        require(restored.count(after) == 1, "ambiguous selected journal native cfg inverse")
+        restored = restored.replace(after, before, 1)
+    require(restored == current, "selected journal native cfg inverse differs from current")
+    require(identity(derived) == pins["current_candidate_sources"][JOURNAL_SELECTED],
+            "selected journal identity does not preserve complete current source")
+    require(type(selected) is dict and selected.get(JOURNAL_SELECTED) == derived,
+            "selected journal differs from complete current source plus native cfg edits")
+    return {"schema": "trnm.worker-current-journal-native-cfg-binding.v1",
+            "current": identity(current), "selected": identity(derived),
+            "whole_current_source_preserved": True, "native_execution_qualified": False}
+
+
 def current_originals(legacy_payload, donor, producer):
     """Run the retained inverse on donor bytes, then the explicit original delta."""
     pins = document("source_migration.json")
@@ -120,6 +166,7 @@ def migrate(legacy_payload, donor, producer):
     selected = {name: splice(raw, pins["selected_edits"].get(name, []))
                 for name, raw in legacy_payload.items()}
     payload_binding(selected, "current")
+    bind_current_journal(selected, producer)
     recovered = {name: splice(raw, pins["selected_edits"].get(name, []), inverse=True)
                  for name, raw in selected.items()}
     require(recovered == legacy_payload, "complete selected migration is not reversible")
@@ -129,6 +176,7 @@ def migrate(legacy_payload, donor, producer):
 def inverse(selected, donor, producer):
     pins = document("source_migration.json")
     payload_binding(selected, "current")
+    bind_current_journal(selected, producer)
     old = {name: splice(raw, pins["selected_edits"].get(name, []), inverse=True)
            for name, raw in selected.items()}
     payload_binding(old, "legacy")

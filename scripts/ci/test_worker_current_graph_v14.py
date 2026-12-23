@@ -692,6 +692,143 @@ class SourceMigrationControls(unittest.TestCase):
         self.assertIn("subprocess.run", observed)
 
 
+    def test_selected_journal_is_whole_current_source_with_only_three_native_cfg_edits(self):
+        current = (ROOT / bridge.JOURNAL_CURRENT).read_bytes()
+        selected = self.selected[bridge.JOURNAL_SELECTED]
+        cfg = b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+        edits = (
+            (b"use serde::{de::DeserializeOwned, Serialize};\n",
+             b"use serde::de::DeserializeOwned;\n" + cfg + b"use serde::Serialize;\n"),
+            (b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n",
+             cfg + b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n"),
+            (b"pub(crate) fn replace<T: Serialize>(\n",
+             cfg + b"pub(crate) fn replace<T: Serialize>(\n"),
+        )
+        expected = current
+        for before, after in edits:
+            self.assertEqual(expected.count(before), 1)
+            expected = expected.replace(before, after, 1)
+        self.assertEqual(selected, expected)
+        for before, after in reversed(edits):
+            self.assertEqual(expected.count(after), 1)
+            expected = expected.replace(after, before, 1)
+        self.assertEqual(expected, current)
+        marker = b"// Only task identities use this split."
+        self.assertEqual(selected[selected.index(marker):], current[current.index(marker):])
+        self.assertEqual(bridge.bind_current_journal(self.selected, ROOT), {
+            "schema": "trnm.worker-current-journal-native-cfg-binding.v1",
+            "current": bridge.identity(current), "selected": bridge.identity(selected),
+            "whole_current_source_preserved": True, "native_execution_qualified": False,
+        })
+
+    def test_selected_runtime_route_carries_all_three_original_directory_sync_tests(self):
+        selected_main = self.selected[c.transform.WORKER + "src/main.rs"]
+        route = (b"#[cfg(not(worker_ingress_replace_v2_hia))]\nmod worker_journal;\n"
+                 b"#[cfg(worker_ingress_replace_v2_hia)]\n"
+                 b'#[path = "worker_journal_cas_v2.rs"]\nmod worker_journal;\n')
+        self.assertEqual(selected_main.count(route), 1)
+        self.assertEqual(selected_main.count(
+            b"pub(crate) fn next_task_id(state: &Path) -> Result<u64> {\n"
+            b"    worker_journal::next_task_id(state)\n}\n"), 1)
+        current = (ROOT / bridge.JOURNAL_CURRENT).read_bytes()
+        selected = self.selected[bridge.JOURNAL_SELECTED]
+        test_marker = b"#[cfg(test)]\nmod task_identity_directory_sync_tests {\n"
+        self.assertEqual(selected[selected.index(test_marker):], current[current.index(test_marker):])
+        names = (
+            "later_identity_finishes_while_prior_directory_sync_is_pending",
+            "prior_directory_sync_error_propagates_after_later_success",
+            "rename_error_keeps_the_original_target_and_releases_the_guard",
+        )
+        for name in names:
+            self.assertEqual(selected.count(("    #[test]\n    fn " + name + "() {").encode()), 1)
+            full = "worker_journal::task_identity_directory_sync_tests::" + name
+            for role in ("reference", "candidate"):
+                self.assertIn(full, bridge.required_roster(role, "trnm-worker-agent"))
+
+    def journal_regressions(self):
+        raw = self.selected[bridge.JOURNAL_SELECTED]
+        start = raw.index(b"// Only task identities use this split.")
+        end = raw.index(b"pub(crate) fn next_task_id(", start)
+        changes = {"legacy_selected": self.payload[bridge.JOURNAL_SELECTED],
+                   "missing_production_helper": raw[:start] + raw[end:]}
+        for name, before, after in (
+            ("native_task_state_atomic_write",
+             b"write_task_identity_snapshot(path, advanced.json(), guard, sync_directory)?;",
+             b"atomic_write(path, advanced.json())?;"),
+            ("rust_task_state_atomic_write",
+             b"write_task_identity_snapshot(path, &bytes, guard, sync_directory)?;",
+             b"atomic_write(path, &bytes)?;"),
+            ("lock_held_during_directory_sync",
+             b"            drop(guard);\n            sync_directory(&directory).map_err(anyhow::Error::from)",
+             b"            let result = sync_directory(&directory).map_err(anyhow::Error::from);\n"
+             b"            drop(guard);\n            result"),
+        ):
+            self.assertEqual(raw.count(before), 1)
+            changes[name] = raw.replace(before, after, 1)
+        names = (
+            "later_identity_finishes_while_prior_directory_sync_is_pending",
+            "prior_directory_sync_error_propagates_after_later_success",
+            "rename_error_keeps_the_original_target_and_releases_the_guard",
+        )
+        for name in names:
+            marker = ("    #[test]\n    fn " + name + "() {").encode()
+            start = raw.index(marker)
+            end = raw.find(b"    #[test]\n", start + len(marker))
+            if end == -1:
+                end = raw.rindex(b"\n}")
+            changes["missing_" + name] = raw[:start] + raw[end:]
+        return changes
+
+    def test_selected_journal_regressions_refuse_even_if_payload_identity_is_rebound(self):
+        document = bridge.document
+        for fault, raw in self.journal_regressions().items():
+            altered = {**self.selected, bridge.JOURNAL_SELECTED: raw}
+            with self.subTest(fault=fault), self.assertRaisesRegex(ValueError, "selected journal"):
+                bridge.bind_current_journal(altered, ROOT)
+            forged = copy.deepcopy(self.pins)
+            forged["current_candidate_sources"][bridge.JOURNAL_SELECTED] = bridge.identity(raw)
+
+            def read(name):
+                return forged if name == "source_migration.json" else document(name)
+
+            with self.subTest(fault=fault, digest_rebound=True), patch.object(bridge, "document", side_effect=read):
+                # The existing payload-digest predicate accepts this negative
+                # fixture; the independent complete-current relation must refuse.
+                bridge.payload_binding(altered, "current")
+                with self.assertRaisesRegex(ValueError, "selected journal"):
+                    bridge.inverse(altered, self.donor, ROOT)
+
+    def test_migration_refuses_a_legacy_journal_even_with_matching_legacy_digest(self):
+        forged = copy.deepcopy(self.pins)
+        forged["selected_edits"][bridge.JOURNAL_SELECTED] = []
+        forged["current_candidate_sources"][bridge.JOURNAL_SELECTED] = bridge.identity(
+            self.payload[bridge.JOURNAL_SELECTED])
+        document = bridge.document
+
+        def read(name):
+            return forged if name == "source_migration.json" else document(name)
+
+        with patch.object(bridge, "document", side_effect=read):
+            with self.assertRaisesRegex(ValueError, "selected journal"):
+                bridge.migrate(self.payload, self.donor, ROOT)
+
+    def test_current_journal_binding_refuses_donor_or_modified_current_bytes(self):
+        current = (ROOT / bridge.JOURNAL_CURRENT).read_bytes()
+        old = self.payload[bridge.JOURNAL_SELECTED]
+        for before, after in reversed(bridge.JOURNAL_NATIVE_EDITS):
+            self.assertEqual(old.count(after), 1)
+            old = old.replace(after, before, 1)
+        self.assertNotEqual(bridge.identity(old), bridge.identity(current))
+        read_source = bridge.read_source
+        for bad in (old, current + b"\n"):
+            def read(root, name):
+                return bad if name == bridge.JOURNAL_CURRENT else read_source(root, name)
+
+            with self.subTest(source=bridge.identity(bad)), patch.object(bridge, "read_source", side_effect=read):
+                with self.assertRaisesRegex(ValueError, "actual current journal source differs"):
+                    bridge.bind_current_journal(self.selected, ROOT)
+
+
 class OriginalSourceRoleControls(unittest.TestCase):
     """Source fixtures test admission and rendering, never native acceptance."""
 
