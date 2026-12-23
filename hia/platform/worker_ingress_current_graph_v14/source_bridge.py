@@ -16,7 +16,7 @@ from hia.platform.worker_ingress_consumer_v9 import transform
 HERE = Path(__file__).resolve().parent
 PINS = {
     "legacy_payload.json.xz": (103156, "aa8a59fdd5061a02ede603da2cb4d080a6fb09444a75cd0e504f7f3d08028b20"),
-    "source_migration.json": (510351, "9cd3d73070cc9cb5dc5e74653977a5088aaecf3a728d383bf79127adc1d45239"),
+    "source_migration.json": (510526, "bdacabeb5b4c09f39d7507bab9dc170b459d670e88a6d53021f003822e1a5efa"),
     "test_names.json": (148692, "e7f21c48070c5ae0070efed0f015ac078c859362331d32af43234f1ef631b21b"),
 }
 PREFIXES = ("trillionnium/crates/trnm-worker-agent/", "trillionnium/crates/trnm-types/")
@@ -25,7 +25,7 @@ PREFIXES = ("trillionnium/crates/trnm-worker-agent/", "trillionnium/crates/trnm-
 # implementation and tests cannot be inherited from the historical journal.
 JOURNAL_CURRENT = "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
 JOURNAL_SELECTED = "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs"
-JOURNAL_NATIVE_EDITS = (
+JOURNAL_RETAINED_NATIVE_EDITS = (
     (b"use serde::{de::DeserializeOwned, Serialize};\n",
      b"use serde::de::DeserializeOwned;\n"
      b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
@@ -36,6 +36,13 @@ JOURNAL_NATIVE_EDITS = (
     (b"pub(crate) fn replace<T: Serialize>(\n",
      b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
      b"pub(crate) fn replace<T: Serialize>(\n"),
+)
+# The selected test build still uses the retained Rust replacement as an oracle.
+# Its private write helper must have the same cfg as its only caller.
+JOURNAL_NATIVE_EDITS = JOURNAL_RETAINED_NATIVE_EDITS + (
+    (b"fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {\n",
+     b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+     b"fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {\n"),
 )
 
 
@@ -111,9 +118,9 @@ def payload_binding(payload, side):
 def bind_current_journal(selected, producer):
     """Require the whole selected journal to preserve the actual current file.
 
-    Only the three retained native ingress cfg edits are admitted. This includes
-    every task-ID helper, both task-state branches and all original tests, rather
-    than relying on the expected test-name catalogue to notice a stale module.
+    The three retained native ingress cfg edits and the matching private-helper
+    cfg are the only changes. Every task-ID helper, both task-state branches and
+    all original tests remain bound to the complete actual current file.
     """
     pins = document("source_migration.json")
     current = read_source(Path(producer), JOURNAL_CURRENT)

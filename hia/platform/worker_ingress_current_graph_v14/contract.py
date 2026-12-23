@@ -709,8 +709,8 @@ def compare_current_rosters(reference, candidate, added):
                 and set(new) == set(old) | set(extra) and not set(old) & set(extra),
                 "Complete original and persisted-value test-name relation differs: " + name)
         if name == "trnm-worker-agent":
-            require(set(RETAINED_LOG_TESTS) <= set(old) & set(new)
-                    and not set(RETAINED_LOG_TESTS) & set(extra),
+            require(set(retained.RETAINED_LOG_TESTS) <= set(old) & set(new)
+                    and not set(retained.RETAINED_LOG_TESTS) & set(extra),
                     "The seven original Log tests are absent from the actual baseline")
         first, second = left["execution"], right["execution"]
         complete = first["complete_roster_executed"] and second["complete_roster_executed"]

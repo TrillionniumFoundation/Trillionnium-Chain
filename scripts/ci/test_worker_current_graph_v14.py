@@ -692,7 +692,7 @@ class SourceMigrationControls(unittest.TestCase):
         self.assertIn("subprocess.run", observed)
 
 
-    def test_selected_journal_is_whole_current_source_with_only_three_native_cfg_edits(self):
+    def test_selected_journal_is_whole_current_source_with_only_four_native_cfg_edits(self):
         current = (ROOT / bridge.JOURNAL_CURRENT).read_bytes()
         selected = self.selected[bridge.JOURNAL_SELECTED]
         cfg = b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
@@ -703,6 +703,8 @@ class SourceMigrationControls(unittest.TestCase):
              cfg + b"fn encode<T: Serialize>(records: &[T]) -> Result<Vec<u8>> {\n"),
             (b"pub(crate) fn replace<T: Serialize>(\n",
              cfg + b"pub(crate) fn replace<T: Serialize>(\n"),
+            (b"fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {\n",
+             cfg + b"fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {\n"),
         )
         expected = current
         for before, after in edits:
@@ -751,6 +753,14 @@ class SourceMigrationControls(unittest.TestCase):
         end = raw.index(b"pub(crate) fn next_task_id(", start)
         changes = {"legacy_selected": self.payload[bridge.JOURNAL_SELECTED],
                    "missing_production_helper": raw[:start] + raw[end:]}
+        cfg = b"#[cfg(any(test, not(worker_ingress_replace_v2_hia)))]\n"
+        helper = b"fn atomic_write(path: &Path, bytes: &[u8]) -> Result<()> {\n"
+        self.assertEqual(raw.count(cfg + helper), 1)
+        changes["missing_atomic_write_cfg"] = raw.replace(cfg + helper, helper, 1)
+        changes["atomic_write_removed_from_test_build"] = raw.replace(
+            cfg + helper, b"#[cfg(not(worker_ingress_replace_v2_hia))]\n" + helper, 1)
+        changes["atomic_write_lint_exception"] = raw.replace(
+            cfg + helper, cfg + b"#[allow(dead_code)]\n" + helper, 1)
         for name, before, after in (
             ("native_task_state_atomic_write",
              b"write_task_identity_snapshot(path, advanced.json(), guard, sync_directory)?;",
@@ -815,7 +825,7 @@ class SourceMigrationControls(unittest.TestCase):
     def test_current_journal_binding_refuses_donor_or_modified_current_bytes(self):
         current = (ROOT / bridge.JOURNAL_CURRENT).read_bytes()
         old = self.payload[bridge.JOURNAL_SELECTED]
-        for before, after in reversed(bridge.JOURNAL_NATIVE_EDITS):
+        for before, after in reversed(bridge.JOURNAL_RETAINED_NATIVE_EDITS):
             self.assertEqual(old.count(after), 1)
             old = old.replace(after, before, 1)
         self.assertNotEqual(bridge.identity(old), bridge.identity(current))
@@ -1223,6 +1233,103 @@ class CheckoutControls(unittest.TestCase):
                 self.close_fixture(source_change=change)
             with self.subTest(side="destination", variation=index), self.assertRaises(ValueError):
                 self.close_fixture(destination_change=change)
+
+
+
+class FinalComparisonControls(unittest.TestCase):
+    """Complete frozen rosters exercise the real comparator; fixtures are not native evidence."""
+
+    def phase(self, role):
+        value = IntervalControls.report(self, role)
+        value["status"] = "PASS"
+        for suite in value["suites"].values():
+            suite["execution"] = {
+                "status": "PASS", "exit_code": 0, "timed_out": False,
+                "complete_roster_executed": True, "passed": len(suite["roster"]),
+                "failed": 0, "failed_names": [],
+            }
+        return value
+
+    def pair(self):
+        return {role: self.phase(role) for role in ("reference", "candidate")}
+
+    def added(self):
+        return bridge.document("test_names.json")["legacy_candidate_additions"]
+
+    def test_final_compare_accepts_complete_frozen_current_control_rosters(self):
+        phases = self.pair()
+        self.assertIs(c.retained, retained.retained)
+        self.assertEqual(len(c.retained.RETAINED_LOG_TESTS), 7)
+        result = c.compare(phases["reference"], phases["candidate"], self.added())
+        self.assertIs(result["full_worker_accepted"], True)
+        self.assertIs(result["complete_current_test_names_verified"], True)
+        self.assertIs(result["current_v49_metadata_intervals_verified"], True)
+        self.assertEqual(result["current_required_counts"], {
+            "reference": dict(zip(c.SUITES, (407, 5, 5))),
+            "candidate": dict(zip(c.SUITES, (475, 5, 5))),
+        })
+        self.assertFalse(result["equal_failures_are_acceptance"])
+        self.assertFalse(result["older_source_pair_results_reused"])
+        for name, left, right in zip(c.SUITES, (407, 5, 5), (475, 5, 5)):
+            self.assertEqual(result["suites"][name]["original_count"], left)
+            self.assertEqual(result["suites"][name]["candidate_count"], right)
+            self.assertIs(result["suites"][name]["both_complete_suites_passed"], True)
+
+    def test_final_compare_rejects_missing_duplicate_extra_and_same_count_wrong_names(self):
+        for role in ("reference", "candidate"):
+            for suite in c.SUITES:
+                roster = bridge.required_roster(role, suite)
+                for wrong in (roster[:-1], roster + [roster[-1]],
+                              sorted(roster + ["unreviewed::extra"]),
+                              sorted(roster[:-1] + ["unreviewed::same_count"])):
+                    phases = self.pair()
+                    phases[role]["suites"][suite]["roster"] = wrong
+                    with self.subTest(role=role, suite=suite, roster=wrong[-2:]):
+                        with self.assertRaises(ValueError):
+                            c.compare(phases["reference"], phases["candidate"], self.added())
+
+    def test_retained_log_guard_rejects_same_size_common_substitution(self):
+        original = tuple(c.retained.RETAINED_LOG_TESTS)
+        for missing in original:
+            phases = self.pair()
+            for role in ("reference", "candidate"):
+                row = phases[role]["suites"]["trnm-worker-agent"]
+                self.assertIn(missing, row["roster"])
+                row["roster"] = sorted("unreviewed::retained_log_substitute"
+                                       if name == missing else name for name in row["roster"])
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "seven original Log"):
+                c.compare_current_rosters(phases["reference"], phases["candidate"], self.added())
+        self.assertEqual(tuple(c.retained.RETAINED_LOG_TESTS), original)
+
+    def test_final_compare_preserves_phase_failure_and_incomplete_or_failed_execution(self):
+        # In the observed failure, all 902 tests passed but selected strict Clippy
+        # failed. The unchanged phase FAIL must remain a failed qualification.
+        for role in ("reference", "candidate"):
+            phases = self.pair()
+            phases[role]["status"] = "FAIL"
+            result = c.compare(phases["reference"], phases["candidate"], self.added())
+            with self.subTest(phase_failed=role):
+                self.assertIs(result["full_worker_accepted"], False)
+        for role in ("reference", "candidate"):
+            for suite in c.SUITES:
+                for changes in ({"exit_code": 1}, {"timed_out": True},
+                                {"complete_roster_executed": False}, {"passed": 0},
+                                {"status": "FAIL", "failed": 1,
+                                 "failed_names": [bridge.required_roster(role, suite)[0]]}):
+                    phases = self.pair()
+                    phases[role]["suites"][suite]["execution"].update(changes)
+                    result = c.compare(phases["reference"], phases["candidate"], self.added())
+                    with self.subTest(role=role, suite=suite, changed=changes):
+                        self.assertIs(result["full_worker_accepted"], False)
+        phases = self.pair()
+        shared = phases["reference"]["suites"]["trnm-worker-agent"]["roster"][0]
+        for role in ("reference", "candidate"):
+            execution = phases[role]["suites"]["trnm-worker-agent"]["execution"]
+            execution.update(status="FAIL", failed=1, failed_names=[shared],
+                             passed=execution["passed"] - 1)
+        result = c.compare(phases["reference"], phases["candidate"], self.added())
+        self.assertIs(result["suites"]["trnm-worker-agent"]["original_outcomes_equal"], True)
+        self.assertIs(result["full_worker_accepted"], False)
 
 
 if __name__ == "__main__":
