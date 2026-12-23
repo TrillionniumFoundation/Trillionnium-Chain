@@ -1,0 +1,43 @@
+{
+  "argv": [
+    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "clippy",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+    "-p",
+    "trnm-worker-agent",
+    "--target-dir",
+    "/home/qq/chain-hia-c9ac-worker-default-target",
+    "--all-targets",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+  "directory": "075-default-strict-clippy",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "default-strict-clippy",
+  "seconds": 0.16417226288467646,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 60,
+    "sha256": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 240,
+  "tool_after": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  },
+  "tool_before": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  }
+}

@@ -1,0 +1,17 @@
+cargo::rustc-check-cfg=cfg(worker_task_state_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_TASK_STATE_PROFILE
+cargo::rerun-if-changed=build.rs
+cargo::rerun-if-changed=../../../hia/src/worker_agent/task_state_advance.hepta
+cargo::rerun-if-changed=native/selfhost.hex
+cargo::rustc-check-cfg=cfg(worker_payload_digest_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_PAYLOAD_DIGEST_PROFILE
+cargo::rerun-if-changed=../../../hia/src/worker_agent/execute_payload_digest.hepta
+cargo::rerun-if-changed=../../../hia/src/crypto/sha256_stream.hepta
+cargo::rerun-if-changed=native/payload_selfhost.hex
+cargo::rerun-if-changed=../../../hia/toolchain.lock.json
+cargo::rustc-check-cfg=cfg(worker_clock_hia)
+cargo::rerun-if-env-changed=TRNM_WORKER_DECISIONS_PROFILE
+cargo::rerun-if-changed=clock_build.rs
+cargo::rerun-if-changed=native/worker_clock_binding.rs
+cargo::rerun-if-changed=native/worker_clock_source.json
+cargo::rerun-if-changed=native/worker_clock_selfhost.hex

@@ -5,19 +5,6 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
-    "platform/node-init-io-v1": [
-      "hia/platform/node_init_cleanup_v1/static_build.py",
-      "hia/platform/node_init_cleanup_v1/install_publication.py",
-      "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
-      "hia/tests/test_node_init_cleanup_publication.py",
-      "hia/platform/node_init_cleanup_v1/qualify.py",
-      "hia/platform/node_init_cleanup_v1/qualification_common.py",
-      "hia/platform/node_init_cleanup_v1/node_init_elf.py",
-      "hia/platform/node_init_cleanup_v1/qualification_controller.py",
-      "hia/platform/node_init_cleanup_v1/store_inverse.json",
-      "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
-      "hia/tests/test_node_init_cleanup_qualification.py"
-    ],
     "platform/sqlite-node-init-marker-encode": [
       "hia/platform/node_init_io_v1/static_build.py",
       "hia/platform/node_init_io_v1/install_publication.py",
@@ -464,6 +451,26 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
+    ],
+    "worker-agent/audit-path-format": [
+      "hia/platform/worker_decisions/README.md",
+      "hia/platform/worker_decisions/qualify.py",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/src/worker_agent/audit_path_format.md",
+      "hia/tests/rust_worker_audit_path_format_boundary.rs",
+      "hia/tests/test_worker_audit_index_original.py",
+      "hia/tests/test_worker_audit_index_validation_original.py",
+      "hia/tests/test_worker_audit_jsonl_original.py",
+      "hia/tests/test_worker_audit_lookup_original.py",
+      "hia/tests/test_worker_audit_original.py",
+      "hia/tests/test_worker_audit_path_format_boundary.py",
+      "hia/tests/test_worker_audit_path_format_original.py",
+      "hia/tests/test_worker_audit_provenance_original.py",
+      "hia/tests/test_worker_audit_query_offsets_original.py",
+      "hia/tests/test_worker_audit_query_original.py",
+      "hia/tests/worker_audit_original.py",
+      "hia/tests/worker_audit_thirteenth_parent_original.py",
+      "hia/tests/worker_audit_verified_thirteenth_parent.py"
     ]
   },
   "native_foundations": [
@@ -2524,7 +2531,18 @@
         "hia/tests/test_node_init_io_qualification.py",
         "hia/tests/test_node_init_io_publication.py",
         "hia/tests/node_init_io_step_vectors.py",
-        "hia/tests/test_node_init_io_step.py"
+        "hia/tests/test_node_init_io_step.py",
+        "hia/platform/node_init_cleanup_v1/static_build.py",
+        "hia/platform/node_init_cleanup_v1/install_publication.py",
+        "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+        "hia/tests/test_node_init_cleanup_publication.py",
+        "hia/platform/node_init_cleanup_v1/qualify.py",
+        "hia/platform/node_init_cleanup_v1/qualification_common.py",
+        "hia/platform/node_init_cleanup_v1/node_init_elf.py",
+        "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+        "hia/platform/node_init_cleanup_v1/store_inverse.json",
+        "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+        "hia/tests/test_node_init_cleanup_qualification.py"
       ]
     },
     {
@@ -2555,6 +2573,32 @@
         "hia/platform/node_init_cleanup_v1/store_inverse.json",
         "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
         "hia/tests/test_node_init_cleanup_qualification.py"
+      ]
+    },
+    {
+      "id": "platform/node-directory-sync-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node directory synchronization under hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost. The NDS1 HIA step owns complete raw Unix path validation, openat with the original read-only and close-on-exec flags, unlimited EINTR retry for open and fsync, preservation of the primary errno, and one close whose result is ignored. A minimal syscall transport has no retry or completion policy. The new source-bound two-member archive reuses the existing cleanup helpers; the preceding five-member initialization archive remains byte-identical. The ordinary sync_dir selected call uses this owner, while its original default File::open/sync_all body and the existing cleanup ordering remain retained. Allocation failure timing, whole-node completion, service-budget acceptance and cross-target qualification retain separate requirements.",
+      "sources": [
+        "hia/platform/node_directory_sync_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_directory_sync_v1/linux_x64.S",
+        "hia/platform/node_directory_sync_v1/node_directory_sync.h",
+        "hia/platform/node_directory_sync_v1/CONTRACT.md",
+        "hia/platform/node_directory_sync_v1/static_build.py",
+        "hia/platform/node_directory_sync_v1/install_publication.py",
+        "hia/platform/node_directory_sync_v1/store_original.py",
+        "hia/platform/node_directory_sync_v1/store_inverse.json",
+        "hia/platform/node_directory_sync_v1/qualify.py",
+        "hia/tests/node_directory_sync_vectors.py",
+        "hia/tests/rust_node_directory_sync_boundary.rs",
+        "hia/tests/test_node_directory_sync_original.py",
+        "hia/tests/test_node_directory_sync_step.py",
+        "hia/platform/node_directory_sync_v1/refresh_predecessor.py",
+        "hia/platform/node_directory_sync_v1/qualify_node.py",
+        "hia/tests/test_node_directory_sync_qualification.py"
       ]
     }
   ],

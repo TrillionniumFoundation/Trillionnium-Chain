@@ -1,0 +1,13 @@
+
+running 8 tests
+test directories_files_links_and_non_utf8_preserve_std_behavior_and_identity ... ok
+test empty_missing_non_directory_symlink_loop_and_permission_errors_match_std ... ok
+test fsync_error_is_retained_and_every_acquired_descriptor_is_closed ... ok
+test full_raw_path_nul_and_wide_path_errors_have_no_new_native_cap ... ok
+test native::framing_tests::all_frame_and_guard_mutations_are_detected ... ok
+test native::framing_tests::checked_geometry_preserves_full_usize_without_a_path_cap ... ok
+test native::framing_tests::frame_retains_empty_non_utf8_and_interior_nul_paths ... ok
+test native::framing_tests::full_width_status_preserves_errno_and_rejects_reserved_values ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+

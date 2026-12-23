@@ -1,0 +1,19 @@
+
+running 5 tests
+test fifo_replay_is_rejected_without_waiting_for_a_writer ... ok
+test real_commit_timeout_stops_without_retry_or_reveal ... ok
+test real_reveal_timeout_stops_without_retry_or_acknowledgement ... ok
+test real_transaction_adapter_output_limit_is_enforced ... ok
+test replay_byte_and_record_limits_precede_adapter_effects ... ok
+
+successes:
+
+successes:
+    fifo_replay_is_rejected_without_waiting_for_a_writer
+    real_commit_timeout_stops_without_retry_or_reveal
+    real_reveal_timeout_stops_without_retry_or_acknowledgement
+    real_transaction_adapter_output_limit_is_enforced
+    replay_byte_and_record_limits_precede_adapter_effects
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.94s
+

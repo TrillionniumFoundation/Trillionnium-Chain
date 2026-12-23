@@ -1,8 +1,8 @@
 # Ordinary Worker HIA decisions
 
-This component publishes fourteen HIA value entries in an explicitly selected
+This component publishes thirty HIA value entries in an explicitly selected
 Selfhost archive for the ordinary `trnm-worker-agent`. The ordinary product
-requires thirteen entries; the retained scalar retry policy remains required by the
+requires twenty-nine entries; the retained scalar retry policy remains required by the
 unit-test ELF.
 The actual `StandardProofAdapter::verify`, `assigned_skip_reason`, transaction
 transition, audit export, and LLM retry callers select the native functions.
@@ -27,6 +27,14 @@ output classifier.
 | Audit table tokens | `trnm_worker_audit_table_tokens_hia_v1` | Complete 18-column header, separators, row framing and full-width task ID |
 | Audit text cell fragments | `trnm_worker_audit_cell_fragment_hia_v1` | None, empty text and byte-exact CR/LF/pipe escaping over arbitrarily many fragments |
 | Audit numeric fragments | `trnm_worker_audit_reputation_fragment_hia_v1` | Six optional signed/unsigned fields, all presence masks and full numeric domains |
+
+The additional audit entries cover selection, display labels, three index
+construction/serialization entries, two JSONL entries, provenance, four query
+formatting entries, generic index validation, opaque lookup normalization,
+query-offset selection and raw Unix path-format classification. The last entry
+now reaches the ordinary export handler at its original format-selection point.
+See [audit path format](../../src/worker_agent/audit_path_format.md) for raw-path,
+Selfhost u32 ABI and original-caller verification.
 
 The output classifier borrows the existing UTF-8 string without copying it.
 The eligibility boundary constructs one checked frame containing the three
@@ -55,7 +63,7 @@ reject unknown profiles, missing feature selection, a different target, missing
 verified dependency metadata, changed bound sources or changed archive bytes.
 A malformed native result is an explicit contract error in the selected caller.
 
-The archive contains fourteen independently emitted objects from the repository's
+The archive contains thirty independently emitted objects from the repository's
 pinned Selfhost compiler. Only their public `f0` symbols are renamed; the build
 compares the complete original and renamed `.text` sections byte for byte.
 The source manifest binds each actual composition dependency, the component
@@ -92,7 +100,7 @@ emits `worker_decisions_source.json`, `worker_decisions_binding.rs`, and
 those files.
 
 The ordinary consumer qualification runs complete default and selected Worker
-tests, compares their exact test rosters, checks all thirteen additional native
+tests, compares their exact test rosters, checks all declared native
 paired tests and the four retry comparisons present in both profiles, and
 inspects both the executable and unit-test ELF. It also runs eight actual audit
 CLI exports per profile, comparing complete JSONL, Markdown and both index

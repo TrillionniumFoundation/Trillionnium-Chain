@@ -1004,7 +1004,7 @@ fn sync_dir(path: &Path) -> Result<()> {
 
 #[cfg(feature = "hia-node-init-io-native")]
 fn sync_dir(path: &Path) -> Result<()> {
-    trnm_sqlite_io_boundary::node_init_io::sync(&File::open(path)?)?;
+    trnm_sqlite_io_boundary::node_directory_sync::sync(path)?;
     Ok(())
 }
 #[derive(Clone)]

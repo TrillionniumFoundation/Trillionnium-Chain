@@ -7,6 +7,9 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
 };
+mod directory_sync {
+    include!("build_node_directory_sync.rs");
+}
 mod binding {
     include!("native/node_init_io_binding.rs");
 }
@@ -251,6 +254,7 @@ pub fn configure() {
     );
     println!("cargo:rustc-link-search=native={}", output.display());
     println!("cargo:rustc-link-lib=static={library}");
+    directory_sync::configure(root, &directory, &output);
     println!("cargo:metadata=node_init_io=selfhost");
     println!("cargo:rustc-cfg=node_init_io_hia");
 }

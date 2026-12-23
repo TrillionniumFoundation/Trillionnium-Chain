@@ -45797,7 +45797,27 @@
       }
     ],
     "platform/node_init_io_v1/step.hepta": [],
-    "platform/node_init_cleanup_v1/step.hepta": []
+    "platform/node_init_cleanup_v1/step.hepta": [],
+    "platform/node_directory_sync_v1/step.hepta": [
+      {
+        "functions": [
+          "nc_decide",
+          "nc_after_unlink",
+          "nc_after_open",
+          "nc_after_sync",
+          "nc_open",
+          "nc_sync",
+          "nc_done",
+          "nc_errno",
+          "nc_has_nul",
+          "nc_publish",
+          "nc_read",
+          "nc_state_read",
+          "nc_write"
+        ],
+        "source": "platform/node_init_cleanup_v1/step.hepta"
+      }
+    ]
   },
   "schema": "trnm.hia.component-includes.v1"
 }

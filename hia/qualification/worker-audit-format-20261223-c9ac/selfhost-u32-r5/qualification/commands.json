@@ -1,0 +1,5064 @@
+[
+  {
+    "argv": [
+      "/usr/bin/bash",
+      "/home/qq/chain-hia-c9ac-20261223/scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "000-project-preflight",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "project-preflight",
+    "seconds": 0.03201213199645281,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 175,
+      "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "tool_after": {
+      "bytes": 1540520,
+      "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+    },
+    "tool_before": {
+      "bytes": 1540520,
+      "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "-Vv"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "001-rust-toolchain",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "rust-toolchain",
+    "seconds": 0.007489318959414959,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 196,
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "tool_after": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "tool_before": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "--print",
+      "sysroot"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "002-rust-toolchain",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "rust-toolchain",
+    "seconds": 0.007536597549915314,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 60,
+      "sha256": "b2c86c3163ef9532125d4eafaeb5fa8fa62887e0a740bf6dd8900434003f725b"
+    },
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "tool_after": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "tool_before": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "--version"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "003-rust-toolchain",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "rust-toolchain",
+    "seconds": 0.0036122677847743034,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 36,
+      "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+    },
+    "timed_out": false,
+    "timeout_seconds": 10,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/python3.14",
+      "-B",
+      "-m",
+      "unittest",
+      "hia.tests.test_worker_audit_path_format_boundary",
+      "-v"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "004-audit-path-format-selfhost-u32-mock",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "audit-path-format-selfhost-u32-mock",
+    "seconds": 0.1141981678083539,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 316,
+      "sha256": "66c91c835bba1deea00ddf23cb9445ab57f93219e9ff4ebdcb0e74db4b3de897"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 120,
+    "tool_after": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    },
+    "tool_before": {
+      "bytes": 7477160,
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+    }
+  },
+  {
+    "argv": [
+      "/usr/bin/x86_64-linux-gnu-gcc-15",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-shared",
+      "-Wl,-z,noexecstack",
+      "/home/qq/chain-hia-c9ac-20261223/hia/platform/worker_clock/qualification/ordinary_clock_fixture.c",
+      "-o",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/clock-fixture/ordinary-clock-fixture.so"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "005-clock-fixture-compile",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "clock-fixture-compile",
+    "seconds": 0.06400193553417921,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 1305304,
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+    },
+    "tool_before": {
+      "bytes": 1305304,
+      "sha256": "b5f1b773a7c733738352000c92a077dc5852a1a2fc6d836b1e411be1e9ec5f88"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "metadata",
+      "--locked",
+      "--offline",
+      "--format-version=1",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "006-default-locked-metadata",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-locked-metadata",
+    "seconds": 0.5647636465728283,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 859864,
+      "sha256": "8518a67578eb224f7b2b97c230b69605b871a1c70103f3c13a6922dc614c0c34"
+    },
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-default-target",
+      "--message-format=json",
+      "--bin",
+      "trnm-worker-agent"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "007-default-ordinary-worker-build",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-ordinary-worker-build",
+    "seconds": 0.11407378036528826,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 60,
+      "sha256": "3fe980a0f9709b0a2d093ea2a65202e1e589d4893ac71be4272c165923b9e527"
+    },
+    "stdout": {
+      "bytes": 63079,
+      "sha256": "bbcf4ad323c397d7ea4ba90f48f202d02008c6208801df7047b516b639ee42a7"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-default-target",
+      "--message-format=json",
+      "--no-run"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "008-default-complete-tests-build",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-complete-tests-build",
+    "seconds": 0.06405714247375727,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 61,
+      "sha256": "ab719a3bf8e43ddb53edfb30837b0e0daee4ca0db891353697a4a5564d2e8662"
+    },
+    "stdout": {
+      "bytes": 68005,
+      "sha256": "7913d65b702c163bbbb33893dd8342d1566de6d94262651edbcbc047e99fec46"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "009-default-trnm-worker-agent-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-trnm-worker-agent-list",
+    "seconds": 0.001602410338819027,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 40502,
+      "sha256": "ecbbd3dbb281b3da84e3e2b958ec0a4c215f2f4d8fd83443acebfe29b62d372e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "010-default-trnm-worker-agent-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-trnm-worker-agent-full-suite",
+    "seconds": 6.925318558700383,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 94497,
+      "sha256": "f50948efa83432b9dd4f376132f394cecedc9eb4b8f6df070d6202a2108c45d7"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "011-default-flush_bounded_runtime-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-flush_bounded_runtime-list",
+    "seconds": 0.001556791365146637,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 296,
+      "sha256": "80c8903bad6b99b0b640f30bb58af6222b5121bd99f2005e43f821776cf24c19"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 1315752,
+      "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+    },
+    "tool_before": {
+      "bytes": 1315752,
+      "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/flush_bounded_runtime-aa245a1c21e1c062",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "012-default-flush_bounded_runtime-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-flush_bounded_runtime-full-suite",
+    "seconds": 0.7147906441241503,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 749,
+      "sha256": "5264a2e4d68312af7124716575bcdc9dd38a80d78542ff79553690c694641dad"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 1315752,
+      "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+    },
+    "tool_before": {
+      "bytes": 1315752,
+      "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "013-default-private_submit_stdio-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-private_submit_stdio-list",
+    "seconds": 0.001592949964106083,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 363,
+      "sha256": "a98a9bdeb506f35e0530848a4495f8382109ec1ecc22c02322c80408387c3f2f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 1632728,
+      "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+    },
+    "tool_before": {
+      "bytes": 1632728,
+      "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "014-default-private_submit_stdio-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-private_submit_stdio-full-suite",
+    "seconds": 0.3142037792131305,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 883,
+      "sha256": "4c373afcad0689029bd87f9edfb31b7c4fb4f8c33eec8d09507d2f37c441c206"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 1632728,
+      "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+    },
+    "tool_before": {
+      "bytes": 1632728,
+      "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "015-default-clock-observe-0",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-0",
+    "seconds": 0.0015030326321721077,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "016-default-clock-observe-1",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-1",
+    "seconds": 0.0014295056462287903,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "017-default-clock-observe-2",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-2",
+    "seconds": 0.0014016861096024513,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "018-default-clock-observe-3",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-3",
+    "seconds": 0.0013469373807311058,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "019-default-clock-observe-4",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-4",
+    "seconds": 0.0013870671391487122,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "020-default-clock-observe-5",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-5",
+    "seconds": 0.0013721883296966553,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "021-default-clock-observe-6",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-6",
+    "seconds": 0.0013693682849407196,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "022-default-clock-observe-7",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-7",
+    "seconds": 0.007576865144073963,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "023-default-clock-observe-8",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-8",
+    "seconds": 0.0012849299237132072,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "024-default-clock-observe-9",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-9",
+    "seconds": 0.0013778172433376312,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "ea9218938eadd242dcd6ea304e91f7537a5868f28cea1260f743192d199e89ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "025-default-clock-observe-10",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-10",
+    "seconds": 0.0013742279261350632,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "dae7ffe704d61ce0091b365589a2b720ee6cebc6b489563b56701c243db81556"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "026-default-clock-observe-11",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-11",
+    "seconds": 0.0013740770518779755,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 245,
+      "sha256": "727c7271ac3be5079702e1553d395473fbfeb859626a5ec075b7bc3e2481ab2e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "027-default-clock-observe-12",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-12",
+    "seconds": 0.0013724174350500107,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "fe77bf48489346a8762d7690fee6d307cb0ac87ee6466e2e4e441c7da41ca0f3"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "028-default-clock-observe-13",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-13",
+    "seconds": 0.0013809772208333015,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "fe77bf48489346a8762d7690fee6d307cb0ac87ee6466e2e4e441c7da41ca0f3"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "029-default-clock-observe-14",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-14",
+    "seconds": 0.0013699065893888474,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "24d4e2a05f0089ac44f8b5293d2b8ce1cfd8bda3e75663ff3e294abda9f6f8b8"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "030-default-clock-observe-15",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-15",
+    "seconds": 0.0013660881668329239,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "4bb2bd1bdfe68434a1fe023a4189c2af281a13d518ee371e7573844706b00a72"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "031-default-clock-observe-16",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-16",
+    "seconds": 0.0013619977980852127,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "3258e5e51837ec7e514e6b3ac7936b7edde36690d1ba898a12570eac4c2c72ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "032-default-clock-observe-17",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-17",
+    "seconds": 0.0013973573222756386,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "3258e5e51837ec7e514e6b3ac7936b7edde36690d1ba898a12570eac4c2c72ce"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "033-default-clock-observe-18",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-18",
+    "seconds": 0.0013803979381918907,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "4d4883d390737c0e6f47e021ca2c28d3b65866493029d9094f85230b44f6275b"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "034-default-clock-observe-19",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-19",
+    "seconds": 0.0013774270191788673,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "edc90d48d0cf12be2546f423904c592593e99031dc82612989f802b213f6e69a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "035-default-clock-observe-20",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-20",
+    "seconds": 0.0013733580708503723,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "ca8e28a280430ad4c526d6188048bf4e683ac103e6560f1d5c5ddda70d1a570e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "036-default-clock-observe-21",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-21",
+    "seconds": 0.0013747084885835648,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "ca8e28a280430ad4c526d6188048bf4e683ac103e6560f1d5c5ddda70d1a570e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "037-default-clock-observe-22",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-22",
+    "seconds": 0.001431056298315525,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "7a6b33c6a94083d2316b7f737d56137a5af85fbcc0861f520d8818862a5cfd3d"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "038-default-clock-observe-23",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-23",
+    "seconds": 0.0014919033274054527,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "b20848ff4f2d1d7006f14ec8daff06ab172097f1cb73b440189c549116c50acd"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "039-default-clock-observe-24",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-24",
+    "seconds": 0.0015163030475378036,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "148a16205501a889849d6c938b8b3eeb6339a45a2878533c44a3615a45b64e51"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "040-default-clock-observe-25",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-25",
+    "seconds": 0.001536872237920761,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "148a16205501a889849d6c938b8b3eeb6339a45a2878533c44a3615a45b64e51"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "041-default-clock-observe-26",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-26",
+    "seconds": 0.0014386046677827835,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "8600338bb4ab930ac9f3132fcf27cc0c256af5ce5f002afdf32133b521093a35"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "042-default-clock-observe-27",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-27",
+    "seconds": 0.0014994023367762566,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "b155c86beff95738ab3ae3fd3fb5d109bf55df5115154be110ed7d38067d9f88"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "043-default-clock-observe-28",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-28",
+    "seconds": 0.0014294059947133064,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "ecbc9785bb3900b781514273da06a35d0003f32ba266b272e26bceca6828dcf9"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "044-default-clock-observe-29",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-29",
+    "seconds": 0.0014223651960492134,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "ecbc9785bb3900b781514273da06a35d0003f32ba266b272e26bceca6828dcf9"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "045-default-clock-observe-30",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-30",
+    "seconds": 0.0014905324205756187,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "0bbf4bd03824cdb1b5c50730a3c8b4cc72f6229d484c60b89e33ec58e5571e91"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "046-default-clock-observe-31",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-31",
+    "seconds": 0.0015242928639054298,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "f7b1a632a104f1faba79bae5b9825cacebd6b39c7d6fb69674607aff575a4519"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "047-default-clock-observe-32",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-32",
+    "seconds": 0.0013742772862315178,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "b2996b687d7bb967c9f4933d48ae329dc680e50bdb4caa6bfde75134b943955f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "048-default-clock-observe-33",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-33",
+    "seconds": 0.0013001197949051857,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "b2996b687d7bb967c9f4933d48ae329dc680e50bdb4caa6bfde75134b943955f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "049-default-clock-observe-34",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-34",
+    "seconds": 0.0012727007269859314,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "acd9a8f1eb17db36a5c2708a4b0e1bd75433bfc31a76fcf7416d651ac2c46737"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "050-default-clock-observe-35",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-35",
+    "seconds": 0.0013140393421053886,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "4d5fd543c0b741c4714a4f69ba28b6dd758ec6c3198befd541b254c2cbb08ee6"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "051-default-clock-observe-36",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-36",
+    "seconds": 0.0014186948537826538,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "3d32713caaa7b074114097a9d44ed5ca2689f306dae135ef393912393bcc3250"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "052-default-clock-observe-37",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-37",
+    "seconds": 0.001382647082209587,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "3d32713caaa7b074114097a9d44ed5ca2689f306dae135ef393912393bcc3250"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "053-default-clock-observe-38",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-38",
+    "seconds": 0.0013644378632307053,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "2edec488f096c762170f9730d1dd94f6bf633afa88dfff4117d6c7e24bd1072d"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "054-default-clock-observe-39",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-39",
+    "seconds": 0.0013733375817537308,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "f816461d4fc73c99e9897888a76dcbfdd44435dbc823813bc5aafbc7255dac61"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "055-default-clock-observe-40",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-40",
+    "seconds": 0.00139553751796484,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "41ad5bd7334def6b987ffdc28f08c948b96839878a42bd2ff1026cffd6b939fc"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "056-default-clock-observe-41",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-41",
+    "seconds": 0.0013816067948937416,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "41ad5bd7334def6b987ffdc28f08c948b96839878a42bd2ff1026cffd6b939fc"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "057-default-clock-observe-42",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-42",
+    "seconds": 0.0013684770092368126,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "464f951cf3dd9107932632e7ce79886730da179c540a4cb27aac80b33913cac1"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "058-default-clock-observe-43",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-43",
+    "seconds": 0.0013981657102704048,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "ed10068b329d387b751962172e6a9a8daaac63f2cd00decc84ff442cd1c5fa94"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "059-default-clock-observe-44",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-44",
+    "seconds": 0.001379227265715599,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 387,
+      "sha256": "1f1a91341af791e1ef19818d88f00aea0caa07913a6323480d3ed5772b8bfba2"
+    },
+    "stdout": {
+      "bytes": 345,
+      "sha256": "e688c7e48144530d1af04554ef5c76decefbdf84c51ebf4182cb0a0eb816eda5"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "060-default-clock-observe-45",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-45",
+    "seconds": 0.0013658879324793816,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 406,
+      "sha256": "65364e2fe4fb64303aecc4687bb411b9a5f395300ed20a1cf83f388133fe1f11"
+    },
+    "stdout": {
+      "bytes": 364,
+      "sha256": "7973b8adf1fee7295b1a5ca02fd84447241df3f6b6852163576196118a666b98"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "061-default-clock-observe-46",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-46",
+    "seconds": 0.001375746913254261,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 398,
+      "sha256": "f64b7be0f09263c1f9c68eea1ffbf3bfac4b1959f524b70c5673b792f16b1e06"
+    },
+    "stdout": {
+      "bytes": 356,
+      "sha256": "31c007d64a990d499fb65aa13c3f71dad0fafd7448d8fbaecfefe696e78a1c95"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "062-default-clock-observe-47",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-47",
+    "seconds": 0.001369738020002842,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 401,
+      "sha256": "8d4be28ae4089af082786184b7e6be68785d6f81c89a1a1fa633aa2ab138c217"
+    },
+    "stdout": {
+      "bytes": 359,
+      "sha256": "122a6cb5dd927ec4d5cd35d81b9090e205fc25d966b849256233e4acdd079474"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "063-default-clock-observe-48",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-48",
+    "seconds": 0.00139564648270607,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 396,
+      "sha256": "68ae7c128948a05d4976837fe14a5156a07e19eddf7aeeddc78b3390d5d4aec9"
+    },
+    "stdout": {
+      "bytes": 354,
+      "sha256": "d81748787a94ffc90bfba95374fdfe374a4f107904136dd50545d8de274d541d"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "064-default-clock-observe-49",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-49",
+    "seconds": 0.0014544539153575897,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 397,
+      "sha256": "8516add6c48d7858caaa3126a976d111b14079543156e4a953923f5093272d46"
+    },
+    "stdout": {
+      "bytes": 355,
+      "sha256": "a1df01a5f388e8c3c54f210cea0e5fe6d1b89f57e0b3d645edc055b423350d02"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "065-default-clock-observe-50",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-50",
+    "seconds": 0.0013622576370835304,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 415,
+      "sha256": "bb4362fdf61bee07b6da718bcbc795e0751b1c0e9b13bf74e4a5beb717353d8b"
+    },
+    "stdout": {
+      "bytes": 373,
+      "sha256": "bb5111b911acb9b8ba0398f4d53e1ff9887211777fae628a052c7f4aa69382a7"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/trnm_worker_agent-e90cad848710b7c5",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "066-default-clock-observe-51",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-clock-observe-51",
+    "seconds": 0.0013782670721411705,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 413,
+      "sha256": "920bc55e0f6e9f2efdfa73707dec52ce56013578f6302ca57c80bb7c082045c2"
+    },
+    "stdout": {
+      "bytes": 371,
+      "sha256": "1472cf5d1bcdcd378f6c4bd19dcb2dee65107f532e33ec48c490d63744f0a302"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    },
+    "tool_before": {
+      "bytes": 6245424,
+      "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed",
+    "directory": "067-default-audit-mixed-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-mixed-jsonl",
+    "seconds": 0.007512835785746574,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 265,
+      "sha256": "792684b94ef3e37c573c75de0a0f901bc2abe0469d6c7ca99c79e6605ae54b04"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/mixed",
+    "directory": "068-default-audit-mixed-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-mixed-md",
+    "seconds": 0.00747738778591156,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "67fbf33e2381e49e868b0ba93acdb2fc51bcd80f92ef9b28df0b76148fa807ff"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded",
+    "directory": "069-default-audit-all-excluded-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-all-excluded-jsonl",
+    "seconds": 0.003483192063868046,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 277,
+      "sha256": "820cd0b4c02d379246d9f0cb4b267886e8c11324b0a904fc75aa8004764ce7ed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/all-excluded",
+    "directory": "070-default-audit-all-excluded-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-all-excluded-md",
+    "seconds": 0.001330818049609661,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 274,
+      "sha256": "7cdaaa56d2b233db39de1ea21aae40fd7e8521d26245e7bc7ab12212ec08e4d8"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty",
+    "directory": "071-default-audit-empty-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-empty-jsonl",
+    "seconds": 0.0014243163168430328,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 263,
+      "sha256": "9abd3b4b042fe6c1457afb3a9a4f56b1d3d5285db9676bd3caef6f1463ba7e76"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/empty",
+    "directory": "072-default-audit-empty-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-empty-md",
+    "seconds": 0.0014029256999492645,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 260,
+      "sha256": "6e68037df336f5e3955ed0320bff20b99ef85f717b407e8543cbc27f14080fed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized",
+    "directory": "073-default-audit-oversized-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-oversized-jsonl",
+    "seconds": 0.06382756493985653,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 271,
+      "sha256": "83bfb05edb3f24db101595866a6d17112f1a6b77a5c7033829931b4f6bdbb43c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-default-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/audit-cli/oversized",
+    "directory": "074-default-audit-oversized-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-audit-oversized-md",
+    "seconds": 0.06404047925025225,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 268,
+      "sha256": "528eed54ce996f6541e421d6e638c3a9be14e32faf38d8cda99cabf954c19516"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    },
+    "tool_before": {
+      "bytes": 5276640,
+      "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-default-target",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "075-default-strict-clippy",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "default-strict-clippy",
+    "seconds": 0.16417226288467646,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 60,
+      "sha256": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "metadata",
+      "--locked",
+      "--offline",
+      "--format-version=1",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "--features",
+      "trnm-worker-agent/worker-decisions-candidate"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "076-selfhost-locked-metadata",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-locked-metadata",
+    "seconds": 0.11413883045315742,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 860216,
+      "sha256": "699b5155b18fced685337b3738ab7058322495913b93786c8c23268318ea0efb"
+    },
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "build",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-selected-target",
+      "--message-format=json",
+      "--bin",
+      "trnm-worker-agent",
+      "--features",
+      "worker-decisions-candidate"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "077-selfhost-ordinary-worker-build",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-ordinary-worker-build",
+    "seconds": 2.467952812090516,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 310,
+      "sha256": "53977eb26a1916c3347323a30eea0118a4d8825d1983bd98481088aabd9d1cce"
+    },
+    "stdout": {
+      "bytes": 70673,
+      "sha256": "fb0f0e2f03ce24ff2ebf022923a8809562737c4e203bba2f126fc7276b4662ad"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-selected-target",
+      "--message-format=json",
+      "--no-run",
+      "--features",
+      "worker-decisions-candidate"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "078-selfhost-complete-tests-build",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-complete-tests-build",
+    "seconds": 3.519903608597815,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 311,
+      "sha256": "7f0ca313a9c01e1421014587738a0a1cc778a01b91674fa975b1ebc8e0fd58b0"
+    },
+    "stdout": {
+      "bytes": 75698,
+      "sha256": "2b92aa9bcde9294f383a0013ca11dedc6e8463714ad3a8e3a8b98d2378e4dc89"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "079-selfhost-trnm-worker-agent-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-trnm-worker-agent-list",
+    "seconds": 0.0016210703179240227,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 46496,
+      "sha256": "3b7fcab8b591cafaef66d9abf4fcd75986861acab7500c4b5f2a497d38c642df"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "080-selfhost-trnm-worker-agent-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-trnm-worker-agent-full-suite",
+    "seconds": 29.057614831253886,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 120587,
+      "sha256": "91f6ecb4464162d9237e49c279bbd5e5f3185fc8b4ec4631c4e605b2b1fc79ac"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/flush_bounded_runtime-b4a6bb3d8a8b508e",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "081-selfhost-flush_bounded_runtime-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-flush_bounded_runtime-list",
+    "seconds": 0.001656077802181244,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 296,
+      "sha256": "80c8903bad6b99b0b640f30bb58af6222b5121bd99f2005e43f821776cf24c19"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 1315752,
+      "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+    },
+    "tool_before": {
+      "bytes": 1315752,
+      "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/flush_bounded_runtime-b4a6bb3d8a8b508e",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "082-selfhost-flush_bounded_runtime-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-flush_bounded_runtime-full-suite",
+    "seconds": 0.965350897051394,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 749,
+      "sha256": "12776f59eae3ec8fa7d25ca019ab7433d94fa8910447884b492bd430cc8e9d1c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 1315752,
+      "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+    },
+    "tool_before": {
+      "bytes": 1315752,
+      "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/private_submit_stdio-858d3d1a761c0105",
+      "--list",
+      "--format",
+      "terse"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "083-selfhost-private_submit_stdio-list",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-private_submit_stdio-list",
+    "seconds": 0.0014827148988842964,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 363,
+      "sha256": "a98a9bdeb506f35e0530848a4495f8382109ec1ecc22c02322c80408387c3f2f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 1632616,
+      "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+    },
+    "tool_before": {
+      "bytes": 1632616,
+      "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/private_submit_stdio-858d3d1a761c0105",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+    "directory": "084-selfhost-private_submit_stdio-full-suite",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-private_submit_stdio-full-suite",
+    "seconds": 0.3141463175415993,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 883,
+      "sha256": "bc6d4ba5edf91e5dfb2a3200780879ebe27deed064eb6c0d5582ef891e56eb5e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 1632616,
+      "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+    },
+    "tool_before": {
+      "bytes": 1632616,
+      "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "085-selfhost-clock-observe-0",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-0",
+    "seconds": 0.0014231447130441666,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "086-selfhost-clock-observe-1",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-1",
+    "seconds": 0.0014381250366568565,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "087-selfhost-clock-observe-2",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-2",
+    "seconds": 0.0013654064387083054,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "088-selfhost-clock-observe-3",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-3",
+    "seconds": 0.0013984963297843933,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "089-selfhost-clock-observe-4",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-4",
+    "seconds": 0.00135788694024086,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "090-selfhost-clock-observe-5",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-5",
+    "seconds": 0.0013698171824216843,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "091-selfhost-clock-observe-6",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-6",
+    "seconds": 0.001392936334013939,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "092-selfhost-clock-observe-7",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-7",
+    "seconds": 0.001359807327389717,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "093-selfhost-clock-observe-8",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-8",
+    "seconds": 0.001331348903477192,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "094-selfhost-clock-observe-9",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-9",
+    "seconds": 0.0013816868886351585,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "9de593c71e8e56412a2c9ec47a1169e0e8fb578510d94a1b3b430ac522615d63"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "095-selfhost-clock-observe-10",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-10",
+    "seconds": 0.0013947859406471252,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 243,
+      "sha256": "0af912a448b3437cac7b2f03a628ab4fe5926f611292d176939a629ec36f4261"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "096-selfhost-clock-observe-11",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-11",
+    "seconds": 0.0014237044379115105,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 245,
+      "sha256": "7696775f61e5a9ec98c86831b1a58a38600d675ad12417aa99c524af89cb565f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "097-selfhost-clock-observe-12",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-12",
+    "seconds": 0.0013869665563106537,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "3fa1cde0a27a0551a8afaeb35e80e1e36926836289a7e725b27b2e4f2a912ae5"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "098-selfhost-clock-observe-13",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-13",
+    "seconds": 0.0013744868338108063,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "3fa1cde0a27a0551a8afaeb35e80e1e36926836289a7e725b27b2e4f2a912ae5"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "099-selfhost-clock-observe-14",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-14",
+    "seconds": 0.0013779262080788612,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "7943722b572e83f38f412ae2dc169025fa16e8cf9ed17e7723386bb50be7cc4c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "100-selfhost-clock-observe-15",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-15",
+    "seconds": 0.0013597682118415833,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 246,
+      "sha256": "72acc73b04ecd6c469455bfa0a9d8666fa4b532f0902705b19c107cb2fdeff88"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "101-selfhost-clock-observe-16",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-16",
+    "seconds": 0.0014246460050344467,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "c425e5e377093cca5d78bce4602bd80a8add0f0ad6b214c901a7f2d32b61967b"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "102-selfhost-clock-observe-17",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-17",
+    "seconds": 0.0014619342982769012,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "c425e5e377093cca5d78bce4602bd80a8add0f0ad6b214c901a7f2d32b61967b"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "103-selfhost-clock-observe-18",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-18",
+    "seconds": 0.0014297151938080788,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "7c32bdaf3eeb8da5ad4a295f5322b837f7edd6d7f059b573bace3ff67c4243a1"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "104-selfhost-clock-observe-19",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-19",
+    "seconds": 0.0014167753979563713,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "e859e9b5bf1413dd63ebe399f3d43fec5aba8861da6465fd2ecb56c89f494325"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "105-selfhost-clock-observe-20",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-20",
+    "seconds": 0.001402215100824833,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "b4e1158908c2642b0841e12eb3ec0e661bc75b6e6c87dd24c7d4ea0b823b3125"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "106-selfhost-clock-observe-21",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-21",
+    "seconds": 0.00138032715767622,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "b4e1158908c2642b0841e12eb3ec0e661bc75b6e6c87dd24c7d4ea0b823b3125"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "107-selfhost-clock-observe-22",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-22",
+    "seconds": 0.0013684267178177834,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "c4f79fe9f985ddeb7bbdc13bc60f2735441317f823ce08e0c69a4004e61acc64"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "108-selfhost-clock-observe-23",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-23",
+    "seconds": 0.0013950159773230553,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "0f3a6f0b501fa4d7f2e95c58ea3242c362742341d34917a97056e5099b987613"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "109-selfhost-clock-observe-24",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-24",
+    "seconds": 0.0013318480923771858,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "11fc9ef7b95bca2933b9cee3cd95526fc2ba2b0215fdfa5c3c310f263f5ecc57"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "110-selfhost-clock-observe-25",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-25",
+    "seconds": 0.001435915008187294,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "11fc9ef7b95bca2933b9cee3cd95526fc2ba2b0215fdfa5c3c310f263f5ecc57"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "111-selfhost-clock-observe-26",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-26",
+    "seconds": 0.0013806270435452461,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "0d4463731702037b332756b757eefc1e9855b33616eab4328cfb4797f670ebbc"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "112-selfhost-clock-observe-27",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-27",
+    "seconds": 0.0014797830954194069,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "b55d0953080608e3b0cca42cabf2f060af95c359ce2fd8bd366ec5ca402cb287"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "113-selfhost-clock-observe-28",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-28",
+    "seconds": 0.0014862632378935814,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "1273db4f73b77940855ef990f76937e0b3ab358bcf5689e0ab72909228b82fa8"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "114-selfhost-clock-observe-29",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-29",
+    "seconds": 0.0014589037746191025,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "1273db4f73b77940855ef990f76937e0b3ab358bcf5689e0ab72909228b82fa8"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "115-selfhost-clock-observe-30",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-30",
+    "seconds": 0.0014386354014277458,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "2db24f8226442916f2f4098f86d69c12b46e43a8f8cb51e620b762e6956ce23a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "116-selfhost-clock-observe-31",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-31",
+    "seconds": 0.0014558946713805199,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 255,
+      "sha256": "05e9052d1ce70ea1d659790218a4f140b6389c35a5e6e2d1bf9c026ee55e7eed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "117-selfhost-clock-observe-32",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-32",
+    "seconds": 0.0014242259785532951,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "d3192e3b537809730c2ea80477a1fa8afe9d17cb1df7464b70590dd97451be26"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "118-selfhost-clock-observe-33",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-33",
+    "seconds": 0.0014266548678278923,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "d3192e3b537809730c2ea80477a1fa8afe9d17cb1df7464b70590dd97451be26"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "119-selfhost-clock-observe-34",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-34",
+    "seconds": 0.0035099489614367485,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "8298f7bcb8928739f46b4913d2ee59e85984fa811c6aa64cf543e7a3621a274c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "120-selfhost-clock-observe-35",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-35",
+    "seconds": 0.0038185399025678635,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "08b97083789862a99f4d42e1becd142d434d9d21b2a9a1bc381741d7b75972d7"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "121-selfhost-clock-observe-36",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-36",
+    "seconds": 0.0015389714390039444,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "83c6b7f2dfd0e4b000cfcb16c8fb3ab28c61efd5082c420a416beff7c1d03c78"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "122-selfhost-clock-observe-37",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-37",
+    "seconds": 0.0014406349509954453,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "83c6b7f2dfd0e4b000cfcb16c8fb3ab28c61efd5082c420a416beff7c1d03c78"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "123-selfhost-clock-observe-38",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-38",
+    "seconds": 0.0014323657378554344,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "8a1f820761b4089500782948030a97ed04f5f369febc24dce899ad73201f3790"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "124-selfhost-clock-observe-39",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-39",
+    "seconds": 0.0014842739328742027,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "5b5906f296464ea30c69ccf366020d01bcdf3339bf08025293957489fbd0208f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "125-selfhost-clock-observe-40",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-40",
+    "seconds": 0.0015232320874929428,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "b91d35e519fbc75c71ae7343a563900ab5f8f4715ee50afdc777559da00e2101"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "126-selfhost-clock-observe-41",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-41",
+    "seconds": 0.0014294348657131195,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "b91d35e519fbc75c71ae7343a563900ab5f8f4715ee50afdc777559da00e2101"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "127-selfhost-clock-observe-42",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-42",
+    "seconds": 0.0014152443036437035,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "dc9a1c4e90aeda4244f15345058bf7a5930beb14cb52f311ed6e424d4e3ea540"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "128-selfhost-clock-observe-43",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-43",
+    "seconds": 0.0014179758727550507,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 26,
+      "sha256": "7ea1dc82628a406ed285bcd8a3fb26fc825ef09d83f7fb14da77f4249eca0f80"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "c116e38efd63896aacbc8d0c4343cb105232f2c9a3c5360063da91c3d1993f21"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "129-selfhost-clock-observe-44",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-44",
+    "seconds": 0.0013933265581727028,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 353,
+      "sha256": "5bc44d2607775d8a59bd58ccc91a1d4e5e638a62bdd959ff4d7b502baa04b412"
+    },
+    "stdout": {
+      "bytes": 345,
+      "sha256": "440e61d399791ee0bd59cde3269b95659de9bc67048a04b5db1cd7e4ddde4d9e"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "130-selfhost-clock-observe-45",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-45",
+    "seconds": 0.0013481173664331436,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 372,
+      "sha256": "a3e373da8daada5be15d10eb34edc7ab64e9030a93b240e1e59102c1744e343f"
+    },
+    "stdout": {
+      "bytes": 364,
+      "sha256": "0e71936c9bcb3bd4e7ebce6e9703269b6b64f3dec1796d65a93b6e46dced32a4"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "131-selfhost-clock-observe-46",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-46",
+    "seconds": 0.001397666521370411,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 364,
+      "sha256": "bd09ab036759ff893a235552f641de86a7b21da1897a194d29b2b01333ce64c5"
+    },
+    "stdout": {
+      "bytes": 356,
+      "sha256": "32ab258c1de76d85f31d94ab6b7d70ba4d71781d5e1480ee9d8716e3964ce416"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "132-selfhost-clock-observe-47",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-47",
+    "seconds": 0.0013872375711798668,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 367,
+      "sha256": "8d84512d000b8f5c576a47f7146fbf2b87bd2d0ec3bb9ead605c228c89eb566a"
+    },
+    "stdout": {
+      "bytes": 359,
+      "sha256": "c5bdb45e86b55c21f7ba47ca5ede7fdecc20f43020657cc81314c90b9cdc18f2"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "133-selfhost-clock-observe-48",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-48",
+    "seconds": 0.001371537335216999,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 362,
+      "sha256": "96f372ee5dc60bcb23533d7048315eb448b3c228d8a255557c11e38f7e6a1c5d"
+    },
+    "stdout": {
+      "bytes": 354,
+      "sha256": "18ae7812f257dfd2e82f04c6d08b6b12a1861188d13c10b9951eecd9bd4a42a3"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "134-selfhost-clock-observe-49",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-49",
+    "seconds": 0.0014050258323550224,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 363,
+      "sha256": "58d56d0363dab92845baed96da1bacab4952336e9994cd2b66628ed902b06092"
+    },
+    "stdout": {
+      "bytes": 355,
+      "sha256": "243e2e768b04e17f71a6c315b91701639b861f44e7ae51eb4742b44aa0f77bf2"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "135-selfhost-clock-observe-50",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-50",
+    "seconds": 0.0015578614547848701,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 381,
+      "sha256": "0832eb206c77c6a806c378a24b93f6b575a9520eb79e671e3d68b8e5edaca91a"
+    },
+    "stdout": {
+      "bytes": 373,
+      "sha256": "302fbcd5b7c64bc3cdd043fb8641855bd528169429c17ba24f22982407a4bc2b"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--exact",
+      "tests_clock::active_clock_preserves_original_observation",
+      "--test-threads=1",
+      "--nocapture"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223",
+    "directory": "136-selfhost-clock-observe-51",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-clock-observe-51",
+    "seconds": 0.0014581140130758286,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 379,
+      "sha256": "e7a68eca3f7d3048fecac72d54c51c689c583a9c2bd00b2c4579bc66f2efcec0"
+    },
+    "stdout": {
+      "bytes": 371,
+      "sha256": "8660c8397f61849c33b8302015ee3d2c57281e78e7366a9e145a674fb60378ed"
+    },
+    "timed_out": false,
+    "timeout_seconds": 15,
+    "tool_after": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    },
+    "tool_before": {
+      "bytes": 8929136,
+      "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed",
+    "directory": "137-selfhost-audit-mixed-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-mixed-jsonl",
+    "seconds": 0.015722205862402916,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 267,
+      "sha256": "d678149d7179b610a9ef9f7dd21579aafe91977b85578a0be1dfb776460a20ef"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/mixed",
+    "directory": "138-selfhost-audit-mixed-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-mixed-md",
+    "seconds": 0.0076234107837080956,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 264,
+      "sha256": "f61cf3c5af90b524b9c36fcc9cc4ad9882f0dcf87196262cf70d928fac451677"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded",
+    "directory": "139-selfhost-audit-all-excluded-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-all-excluded-jsonl",
+    "seconds": 0.001420765183866024,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 279,
+      "sha256": "56a11078efd3022a60b7733796fc9bdcd48268c31f024e43371922e3760ea60f"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/all-excluded",
+    "directory": "140-selfhost-audit-all-excluded-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-all-excluded-md",
+    "seconds": 0.00140367541462183,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 276,
+      "sha256": "91b98910a683a627bdfc78ce4531dbf2e383c6c01a9dbecff560c6e5788aa3fc"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty",
+    "directory": "141-selfhost-audit-empty-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-empty-jsonl",
+    "seconds": 0.0034990403801202774,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 265,
+      "sha256": "97bb5790d4c2314dc01a28654cee9cf54381b0c0adc5fe26f6d1e3def2f7ab49"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/empty",
+    "directory": "142-selfhost-audit-empty-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-empty-md",
+    "seconds": 0.0013968562707304955,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 262,
+      "sha256": "1711e7f31400d81f7de229eb0e4d88d323165ea94a208c24c8aa9c81ec9f0a42"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized/export.jsonl"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized",
+    "directory": "143-selfhost-audit-oversized-jsonl",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-oversized-jsonl",
+    "seconds": 0.21410531736910343,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 273,
+      "sha256": "f67a43d70b3fd916455aa9461e881d75a78ece3e9e579ab1e015208904469edf"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/trnm-worker-agent",
+      "export-audit",
+      "--ingress-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized/ingress.jsonl",
+      "--output-file",
+      "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized/export.md"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/audit-cli/oversized",
+    "directory": "144-selfhost-audit-oversized-md",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-audit-oversized-md",
+    "seconds": 0.11424870137125254,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 270,
+      "sha256": "3da972e91962efa9a2d575a7b18941db93775f8791476b28fd85b78b11a5c43a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 30,
+    "tool_after": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    },
+    "tool_before": {
+      "bytes": 6675392,
+      "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--target-dir",
+      "/home/qq/chain-hia-c9ac-worker-selected-target",
+      "--all-targets",
+      "--features",
+      "worker-decisions-candidate",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "145-selfhost-strict-clippy",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "selfhost-strict-clippy",
+    "seconds": 3.719866892322898,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 310,
+      "sha256": "24a8fa6c0e2a8752cd2137fa925d1c9a6e4e11359f6a516e1e8931c5879bdc8a"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  },
+  {
+    "argv": [
+      "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "fmt",
+      "--manifest-path",
+      "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+    "directory": "146-workspace-rustfmt",
+    "exit_code": 0,
+    "launch_error": null,
+    "name": "workspace-rustfmt",
+    "seconds": 8.279058173298836,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 60,
+    "tool_after": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "tool_before": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    }
+  }
+]

@@ -37,13 +37,16 @@ from hia.platform.worker_clock import ordinary_qualify as clock_observer
 ROOT = native.ROOT
 WORKSPACE = ROOT / "trillionnium"
 AGENT = WORKSPACE / "crates/trnm-worker-agent"
-SCHEMA = "trnm.worker-decisions-complete-retry-markdown-selection-display-index-jsonl-provenance-query-index-validation-lookup-query-offsets-audit-consumer-qualification.v14"
+SCHEMA = "trnm.worker-decisions-complete-retry-markdown-selection-display-index-jsonl-provenance-query-index-validation-lookup-query-offsets-path-format-selfhost-u32-audit-consumer-qualification.v16"
 PROFILE = "TRNM_WORKER_DECISIONS_PROFILE"
 FEATURE = "worker-decisions-candidate"
 MODES = ("default", "selfhost")
 SUITES = ("trnm-worker-agent", "flush_bounded_runtime", "private_submit_stdio")
 PACKAGES = ("trnm-worker-agent", "trnm-worker-task-state-boundary", "trnm-types")
 ADDED_TESTS = frozenset({
+    "audit::native_audit_path_format_tests::selected_audit_path_format_preserves_raw_unix_extension_semantics",
+    "audit::native_audit_path_format_tests::selected_audit_path_format_preserves_wide_paths_without_a_transport_cap",
+    "audit::native_audit_path_format_tests::selected_audit_path_format_reaches_actual_export_before_index_publication",
     "assigned::tests::native_assigned_decision_matches_original_precedence_and_exact_workers",
     "proof_adapter::native_worker_decision_tests::native_model_output_matches_unchanged_original_and_receipt_adapters",
     "proof_adapter::native_worker_decision_tests::native_model_output_borrows_more_than_one_mebibyte",
@@ -723,6 +726,19 @@ def qualify(output, target, native_directory, clock_directory, selected_target=N
         temporary.mkdir()
         runtime["TMPDIR"] = str(temporary)
         save(output / "runtime-locale.json", {key: runtime[key] for key in ("LC_ALL", "LANG", "LANGUAGE")})
+        boundary_check = commands.run(
+            "audit-path-format-selfhost-u32-mock",
+            [sys.executable, "-B", "-m", "unittest",
+             "hia.tests.test_worker_audit_path_format_boundary", "-v"], env=env, timeout=120)
+        boundary_output = boundary_check.stdout + boundary_check.stderr
+        require(b"Ran 1 test in " in boundary_output and b"\nOK\n" in boundary_output,
+                "The Selfhost u32 refusal fixture did not execute its actual nonempty test roster")
+        result["audit_path_format_boundary_mock"] = {
+            "status": "PASS", "fixture_kind": "mock-native-selfhost-u32-boundary",
+            "native_hia_executed": False, "tests": 1, "calls": 10,
+            "return_contract": "Selfhost f0(readbuf,mutbuf,mutbuf)->u32",
+            "command_directory": commands.records[-1]["directory"],
+        }
         clock_fixture = clock_observer.prepare(commands, output / "clock-fixture")
         modes = {}
         for mode in MODES:

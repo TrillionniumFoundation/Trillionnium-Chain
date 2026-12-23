@@ -74,6 +74,8 @@ ENTRIES = (
      "trnm_worker_audit_lookup_hia_v1"),
     ("audit_query_offsets", "hia/src/worker_agent/audit_query_offsets.hepta",
      "trnm_worker_audit_query_offsets_hia_v1"),
+    ("audit_path_format", "hia/src/worker_agent/audit_path_format.hepta",
+     "trnm_worker_audit_path_format_hia_v1"),
 )
 TEST_ONLY_POLICY = "trnm_worker_adapter_retry_policy_hia_v1"
 ARTIFACT_ROLES = ("ordinary", "unit-test")
@@ -114,6 +116,7 @@ CALLERS = (
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_index_validation.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_lookup.rs",
     "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_query_offsets.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs",
 )
 
 
@@ -220,6 +223,13 @@ def source_map():
                   ROOT / "hia/tests/test_worker_audit_query_offsets_cli.py",
                   ROOT / "hia/platform/worker_decisions/audit_query_offsets_cli.py",
                   ROOT / "hia/src/worker_agent/audit_query_offsets.md",
+                  ROOT / "hia/tests/worker_audit_thirteenth_parent_original.py",
+                  ROOT / "hia/tests/worker_audit_verified_thirteenth_parent.py",
+                  ROOT / "hia/tests/test_worker_audit_path_format_original.py",
+                  ROOT / "hia/tests/test_worker_audit_path_format.py",
+                  ROOT / "hia/tests/test_worker_audit_path_format_boundary.py",
+                  ROOT / "hia/tests/rust_worker_audit_path_format_boundary.rs",
+                  ROOT / "hia/src/worker_agent/audit_path_format.md",
                   ROOT / "hia/tests/test_worker_llm_attempt_transition.py",
                   ROOT / "hia/tests/test_worker_retry_main_original.py",
                   ROOT / "hia/src/worker_agent/llm_attempt_transition.md"))

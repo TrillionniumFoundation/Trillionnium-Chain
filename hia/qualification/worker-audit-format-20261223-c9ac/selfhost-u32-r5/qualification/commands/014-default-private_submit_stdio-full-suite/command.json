@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-default-target/debug/deps/private_submit_stdio-13e4cac9c0f505f2",
+    "--test-threads=1",
+    "--format=pretty",
+    "--show-output"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+  "directory": "014-default-private_submit_stdio-full-suite",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "default-private_submit_stdio-full-suite",
+  "seconds": 0.3142037792131305,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 883,
+    "sha256": "4c373afcad0689029bd87f9edfb31b7c4fb4f8c33eec8d09507d2f37c441c206"
+  },
+  "timed_out": false,
+  "timeout_seconds": 240,
+  "tool_after": {
+    "bytes": 1632728,
+    "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+  },
+  "tool_before": {
+    "bytes": 1632728,
+    "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+  }
+}

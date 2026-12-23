@@ -21390,3 +21390,20 @@ See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/R
 ## 2026-12-19：第九项接入的任务编号日志前置修复
 
 任务编号快照在持锁期间完成写入、文件同步、重命名和父目录句柄获取，随后释放锁并同步父目录；仅在本次目录同步成功后返回编号。新增三个回归覆盖并发目录同步、同步错误传播与重命名失败。原有八线程并发测试和 500 毫秒锁期限保持原文，所有旧辅助函数的 9343 字节前缀不变。默认与真实 HIA 状态路径的独立候选回归已完成 832 项；第九项完整回归按 841 项、后续时钟状态组合按 425 项单独执行并记录。完整旧日志源码由严格逆向投影恢复，纯判定和时钟原生对象保持字节一致，源码绑定随当前源码重新生成。此前四次正式失败及其产物完整保留，服务预算仍为 OPEN。
+
+
+## 2026-12-23：普通 Worker 审计格式与 Node 目录同步接入 HIA
+
+本轮沿 `cdd51efb50d261195ba36755d28acd9bb4045483` 的现有 HIA 整合分支继续实现真实消费者。Worker 的 `detect_audit_export_format` 在显式选定配置中调用现有 `audit_path_format.hepta`，借用完整 Unix 路径字节，由 HIA 决定文件名、扩展名和 ASCII 大小写匹配；原始 Rust 函数继续作为默认路径和完整历史对照。新增消费者回归包含非 UTF-8、嵌入 NUL、点路径、超过一 MiB 的输入，以及真实导出文件和索引写入。
+
+Node 的 `sync_dir` 在选定配置中改为把完整原始路径交给新增 `node_directory_sync_v1`。HIA 执行路径 NUL 检查、只读 openat、open/fsync 的 EINTR 重试、主错误保存和一次 close；Rust 边界负责受检分配、不可变帧与返回状态检查。保持原 `File::open(path)?.sync_all()` 的路径行为，包括可打开普通文件、符号链接跟随及关闭错误不覆盖主结果。NDS1 的公开 u64 状态是该传输层自己的合同；其私有 step 分别遵循 Direct 和固定 Selfhost 的实际生成器约定。
+
+本轮同时重新核对固定 Selfhost 的真实 ABI：其 byte 入口是 `f0(readbuf, mutbuf, mutbuf) -> u32`。对 29 个已有决策对象、两个可选入口和新增格式对象共 32 份完整导出包装器的检查表明，Direct 的高位 ABI 状态协议不能套用到这些 Selfhost 对象。保留原有正确的 u32 声明；此前按 packed 协议提出的 29 入口修改不进入发布。新格式边界、说明和模拟测试使用实际 Selfhost 合同，模拟破坏与真实 HIA 执行分别记录。
+
+Node 独立验证已执行 8,949 次 Direct 与 8,951 次 Selfhost 调用，以及 8 项真实 Rust/std 文件系统对照；Direct 的两个超一 MiB 用例沿用原包装器能力限制并单列。普通 Node 两种配置保留原始测试名单、初始化切点、严格 Clippy、实际 ELF 全段读回和 CLI 结果对照。Worker 完整普通验证保留原有默认和选定配置测试、两个集成名单、严格 Clippy、格式与十项配置选择/拒绝检查，新增格式源码及模拟边界控制单独保留。最终发布以纠正说明和来源绑定后的冻结源码报告为准，初始失败、早期成功及重新执行的报告分别保存。
+
+原有 29 个 Worker 决策对象与两个时钟对象保持完整对象字节；新增格式对象独立追加。Node 原五成员归档保持原字节，新目录同步使用独立两成员归档。完整机器代码及重定位调用均在实际 ELF 的只读可执行加载段中核验。稀疏检出遗漏的原始夹具和通用进程模块按当前 Git 对象恢复；仓库边界、源码完整性及推送检查的 84 项原测试通过。修正增量迁移清单中既有 node-init-io 注册位置，仅把 11 条原路径原序移动到其所属增量基础单元，冻结基线清单和原检查器保持不变。
+
+当前清单记录 1,115 个 HIA 源文件、558 个内核单元和 257 个基础单元；26 个旧包全部保留，退役数仍为零。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research 和 retirement 九项全局门槛继续开放。下一项具体消费者是 Worker shell 程序分类；Node 的 marker 打开、元数据验证及 owner lock 生命周期仍需继续迁移。本批不改变默认激活和整栈删除条件。
+
+实现及真实执行证据见 [Worker 格式入口](../../hia/qualification/worker-audit-format-20261223-c9ac/README.md)、[Node 目录同步](../../hia/qualification/node-directory-sync-20261223-c9ac/README.md) 和 [仓库集成检查](../../hia/qualification/chain-native-integration-20261223-c9ac/README.md)。

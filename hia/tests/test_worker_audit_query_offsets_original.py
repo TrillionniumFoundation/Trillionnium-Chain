@@ -535,3 +535,9 @@ class AuditQueryOffsetsRecovery(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def load_tests(loader, standard_tests, pattern):
+    """Run the exact 9 query_offsets guards through the verified thirteenth parent."""
+    from hia.tests.worker_audit_verified_thirteenth_parent import verified_thirteenth_suite
+    return verified_thirteenth_suite(loader, Path(__file__), kind="query_offsets")

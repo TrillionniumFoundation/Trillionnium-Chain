@@ -1,0 +1,6 @@
+
+thread 'main' (2578895) panicked at crates/trnm-worker-task-state-boundary/build.rs:140:5:
+assertion `left == right` failed: Worker decisions archive identity differs
+  left: "f4d6641574615ae5a968d82144ff9ff38c9f9db3559daa754098cef518decf48"
+ right: "39cc8bec377c3c9bf5a6f9750313821c52ccbb05ee8a064b62f2ad105d8b6fba"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,24 @@
+{
+  "chain_toolchain_adapter": {
+    "bytes": 14370,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "direct_borrowed_byte_return": "packed Core u32 and ABI guard status",
+  "direct_primary": {
+    "bytes": 6602,
+    "path": "/home/qq/chain-hia-toolchain-f33-cf8c-20261219/hepta/hia_native_byte_abi.py",
+    "sha256": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39"
+  },
+  "prior_objects_changed": false,
+  "private_selfhost_core_return": "u32",
+  "public_handwritten_return": "u64",
+  "public_rust_declaration_changed": false,
+  "schema": "trnm.node-directory-sync.return-contract-inspection.v1",
+  "selfhost_codegen_observation": "full return slot is loaded into RAX at offset 0x45; ret at 0x4d",
+  "selfhost_wrapper_bytes": {
+    "bytes": 78,
+    "sha256": "a88230429addb82750741c6d89181ef7469052a0cb6c82064101912f7055ca65"
+  },
+  "selfhost_wrapper_hex": "554889e54883ec404889bdc0ffffff4889b5c8ffffff488995d0ffffff48898dd8ffffff4c8985e0ffffff4c898de8ffffff488dbdc0ffffff488db5f8ffffffe809000000488b85f8ffffffc9c3",
+  "transport_check": "complete bound machine result must equal zero; no Selfhost upper ABI field"
+}

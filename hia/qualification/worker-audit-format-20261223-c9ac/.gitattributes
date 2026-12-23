@@ -1,0 +1,5 @@
+# Preserve exact captured process-output bytes; source files retain normal checks.
+**/*.raw -text -whitespace
+**/*.log -text -whitespace
+**/*.stdout -text -whitespace
+**/*.stderr -text -whitespace

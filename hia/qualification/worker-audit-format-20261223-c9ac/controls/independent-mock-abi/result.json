@@ -1,0 +1,37 @@
+{
+  "scope": "Rust boundary return/status fixture; fake native entry; no HIA execution claimed",
+  "source": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs",
+  "source_sha256_before": "47126c507fcdf54aced7891169eb8fc0453f0ffbb13f52e20a9588e44b60fdab",
+  "source_sha256_after": "47126c507fcdf54aced7891169eb8fc0453f0ffbb13f52e20a9588e44b60fdab",
+  "source_stable": true,
+  "valid_results": 2,
+  "invalid_low_results": 4,
+  "nonzero_high_results": 20,
+  "guard_mutations": 4,
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/home/qq/chain-hia-c9ac-validation-abi-r1/packed_status_fixture.rs",
+        "-o",
+        "/home/qq/chain-hia-c9ac-validation-abi-r1/packed_status_fixture"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.5656061172485352
+    },
+    {
+      "name": "run",
+      "argv": [
+        "/home/qq/chain-hia-c9ac-validation-abi-r1/packed_status_fixture",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.0013287067413330078
+    }
+  ],
+  "pass": true
+}

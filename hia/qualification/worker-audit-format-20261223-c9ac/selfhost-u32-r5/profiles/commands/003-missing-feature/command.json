@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/inputs/build-script-build"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/tmp/missing-feature-e13zdmfo/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "directory": "003-missing-feature",
+  "exit_code": 101,
+  "launch_error": null,
+  "name": "missing-feature",
+  "seconds": 0.0016127675771713257,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 251,
+    "sha256": "a2ea8e12b022cf02662dc62808e1914ba756c3560ec2e92af00c5fedeb284b41"
+  },
+  "stdout": {
+    "bytes": 952,
+    "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "tool_after": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  },
+  "tool_before": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  }
+}

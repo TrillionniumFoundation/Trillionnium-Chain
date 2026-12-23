@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/inputs/build-script-build"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/tmp/unknown-profile-o9k84v7r/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "directory": "004-unknown-profile",
+  "exit_code": 101,
+  "launch_error": null,
+  "name": "unknown-profile",
+  "seconds": 0.001537400297820568,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 288,
+    "sha256": "69d599934a973ff121bff235a9d7f99a9fc841cf40fa38353b0dd10173124569"
+  },
+  "stdout": {
+    "bytes": 952,
+    "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "tool_after": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  },
+  "tool_before": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  }
+}

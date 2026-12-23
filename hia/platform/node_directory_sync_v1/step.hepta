@@ -1,0 +1,113 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_directory_sync_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  frame_ok:bool = call(i) {"function":"nd_geometry"}
+  branch frame_ok state_capacity(i,o,s) invalid()
+block state_capacity(state_capacity__ci:readbuf,state_capacity__co:mutbuf,state_capacity__cs:mutbuf)
+  state_capacity__state_length:usize = buffer.len(state_capacity__cs)
+  state_capacity__state_needed:usize = const() {"value":32}
+  state_capacity__state_fits:bool = compare.ge(state_capacity__state_length,state_capacity__state_needed)
+  branch state_capacity__state_fits validate(state_capacity__ci,state_capacity__co,state_capacity__cs) short()
+block validate(validate__vi:readbuf,validate__vo:mutbuf,validate__vs:mutbuf)
+  validate__no:bool = const() {"value":false}
+  validate__checked:u32 = call(validate__vi,validate__vo,validate__vs,validate__no) {"function":"nd_decide"}
+  validate__good:u32 = const() {"value":0}
+  validate__valid:bool = compare.eq(validate__checked,validate__good)
+  branch validate__valid output_capacity(validate__vi,validate__vo,validate__vs) invalid()
+block output_capacity(output_capacity__oi:readbuf,output_capacity__oo:mutbuf,output_capacity__os:mutbuf)
+  output_capacity__output_length:usize = buffer.len(output_capacity__oo)
+  output_capacity__output_needed:usize = const() {"value":64}
+  output_capacity__output_fits:bool = compare.ge(output_capacity__output_length,output_capacity__output_needed)
+  branch output_capacity__output_fits emit(output_capacity__oi,output_capacity__oo,output_capacity__os) short()
+block emit(emit__ei:readbuf,emit__eo:mutbuf,emit__es:mutbuf)
+  emit__yes:bool = const() {"value":true}
+  emit__answer:u32 = call(emit__ei,emit__eo,emit__es,emit__yes) {"function":"nd_decide"}
+  ret(emit__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+block short()
+  short__small:u32 = const() {"value":4294967294}
+  ret(short__small)
+end
+
+fn nd_geometry(i:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  n:usize = buffer.len(i)
+  minimum:usize = const() {"value":26}
+  enough:bool = compare.ge(n,minimum)
+  branch enough header(i,n) bad()
+block header(hi:readbuf,hn:usize)
+  a0:usize = const() {"value":0}
+  a4:usize = const() {"value":4}
+  a8:usize = const() {"value":8}
+  a16:usize = const() {"value":16}
+  magic:u64 = call(hi,a0,a4) {"function":"nc_read"}
+  reserved:u64 = call(hi,a4,a4) {"function":"nc_read"}
+  unused:u64 = call(hi,a8,a8) {"function":"nc_read"}
+  size:u64 = call(hi,a16,a8) {"function":"nc_read"}
+  wanted:u64 = const() {"value":827540558}
+  zero:u64 = const() {"value":0}
+  overhead:u64 = const() {"value":26}
+  total:u64 = int.cast(hn) {"mode":"wrap"}
+  available:u64 = int.sub.wrap(total,overhead)
+  magic_ok:bool = compare.eq(magic,wanted)
+  reserved_ok:bool = compare.eq(reserved,zero)
+  unused_ok:bool = compare.eq(unused,zero)
+  exact:bool = compare.eq(size,available)
+  a:bool = bool.and(magic_ok,reserved_ok)
+  b:bool = bool.and(unused_ok,exact)
+  valid:bool = bool.and(a,b)
+  branch valid terminators(hi,hn) bad()
+block terminators(ti:readbuf,tn:usize)
+  marker:usize = const() {"value":24}
+  one:usize = const() {"value":1}
+  last:usize = int.sub.wrap(tn,one)
+  before:u8 = buffer.load(ti,marker)
+  after:u8 = buffer.load(ti,last)
+  nul:u8 = const() {"value":0}
+  first_ok:bool = compare.eq(before,nul)
+  last_ok:bool = compare.eq(after,nul)
+  both:bool = bool.and(first_ok,last_ok)
+  ret(both)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn nd_decide(i:readbuf,o:mutbuf,s:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf,emit:bool)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  phase:u64 = call(s,at0,at8) {"function":"nc_state_read"}
+  zero:u64 = const() {"value":0}
+  initial:bool = compare.eq(phase,zero)
+  branch initial start(i,o,s,emit) later(i,o,s,emit,phase)
+block start(si:readbuf,so:mutbuf,ss:mutbuf,se:bool)
+  a8:usize = const() {"value":8}
+  a16:usize = const() {"value":16}
+  a24:usize = const() {"value":24}
+  raw:u64 = call(ss,a8,a8) {"function":"nc_state_read"}
+  fd:u64 = call(ss,a16,a8) {"function":"nc_state_read"}
+  saved:u64 = call(ss,a24,a8) {"function":"nc_state_read"}
+  start_zero:u64 = const() {"value":0}
+  raw_ok:bool = compare.eq(raw,start_zero)
+  fd_ok:bool = compare.eq(fd,start_zero)
+  saved_ok:bool = compare.eq(saved,start_zero)
+  a:bool = bool.and(raw_ok,fd_ok)
+  valid:bool = bool.and(a,saved_ok)
+  branch valid directory(si,so,ss,se,start_zero) bad()
+block directory(di:readbuf,do_:mutbuf,ds:mutbuf,de:bool,dz:u64)
+  result:u32 = call(di,do_,ds,de,dz,dz,dz) {"function":"nc_after_unlink"}
+  ret(result)
+block later(li:readbuf,lo:mutbuf,ls:mutbuf,le:bool,lp:u64)
+  two:u64 = const() {"value":2}
+  supported:bool = compare.ge(lp,two)
+  branch supported shared(li,lo,ls,le) bad()
+block shared(ci:readbuf,co:mutbuf,cs:mutbuf,ce:bool)
+  shared_result:u32 = call(ci,co,cs,ce) {"function":"nc_decide"}
+  ret(shared_result)
+block bad()
+  invalid:u32 = const() {"value":4294967295}
+  ret(invalid)
+end

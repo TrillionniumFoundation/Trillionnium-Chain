@@ -720,6 +720,27 @@ pub(crate) enum AuditExportFormat {
 }
 
 pub(crate) fn detect_audit_export_format(path: &Path) -> AuditExportFormat {
+    #[cfg(not(worker_decisions_hia))]
+    {
+        detect_audit_export_format_original(path)
+    }
+    #[cfg(worker_decisions_hia)]
+    {
+        use std::os::unix::ffi::OsStrExt;
+        if trnm_worker_task_state_boundary::audit_path_format::is_markdown(
+            path.as_os_str().as_bytes(),
+        )
+        .expect("native audit path format contract")
+        {
+            AuditExportFormat::Markdown
+        } else {
+            AuditExportFormat::Jsonl
+        }
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn detect_audit_export_format_original(path: &Path) -> AuditExportFormat {
     if path
         .extension()
         .and_then(|ext| ext.to_str())
@@ -3894,6 +3915,112 @@ mod native_audit_query_offsets_tests {
                 assert!(row["timestamp"].is_null());
                 assert_eq!(row["settlement_status"], row["status"]);
             }
+        }
+    }
+}
+
+#[cfg(all(test, worker_decisions_hia))]
+mod native_audit_path_format_tests {
+    use super::*;
+    use std::ffi::OsStr;
+    use std::os::unix::ffi::OsStrExt;
+
+    fn compare(raw: &[u8]) -> AuditExportFormat {
+        let path = Path::new(OsStr::from_bytes(raw));
+        let expected = detect_audit_export_format_original(path);
+        assert_eq!(detect_audit_export_format(path), expected, "{:?}", path);
+        expected
+    }
+
+    #[test]
+    fn selected_audit_path_format_preserves_raw_unix_extension_semantics() {
+        for path in [
+            b"a.md".as_slice(),
+            b"/report.Md",
+            b"x.MarKDoWn",
+            b".hidden.md",
+            b"..md",
+            b"x.MD///././",
+            b"parent//.//report.markdown/",
+            b"\xff.md",
+            b"a\x00.md",
+            b"folder.md/.",
+            b"dir.md/../keep.MD",
+            b"foo\\bar.md",
+        ] {
+            assert_eq!(compare(path), AuditExportFormat::Markdown);
+        }
+        for path in [
+            b"".as_slice(),
+            b".",
+            b"..",
+            b"///",
+            b"///.///",
+            b".md",
+            b".markdown",
+            b"a.md/..",
+            b"a.md/../.",
+            b"a.md/.hidden",
+            b"a.md.bak",
+            b"a.",
+            b"a",
+            b"a.JSONL",
+            b"a.m\xffd",
+            b"a.\xc5\xbfD",
+            b"a.mD\x00",
+            b"a.md/child",
+            b"a.md\\child",
+            b"...",
+            b"./.markdown/./.",
+            b"folder.md/.//..//.",
+        ] {
+            assert_eq!(compare(path), AuditExportFormat::Jsonl);
+        }
+        for byte in 0..=u8::MAX {
+            compare(&[byte, b'.', b'M', b'd']);
+            compare(&[b'a', b'.', byte, b'd']);
+            compare(&[b'a', b'.', b'm', byte]);
+        }
+    }
+
+    #[test]
+    fn selected_audit_path_format_preserves_wide_paths_without_a_transport_cap() {
+        let mut prefix = vec![b'x'; 1_048_577];
+        prefix.extend_from_slice(b".mArKdOwN");
+        assert_eq!(compare(&prefix), AuditExportFormat::Markdown);
+        prefix.extend_from_slice(b"/..");
+        assert_eq!(compare(&prefix), AuditExportFormat::Jsonl);
+        let mut suffix = b"wide.MD".to_vec();
+        for _ in 0..524_289 {
+            suffix.extend_from_slice(b"/.");
+        }
+        assert_eq!(compare(&suffix), AuditExportFormat::Markdown);
+        let mut opaque = vec![0xff; 1_048_577];
+        opaque.extend_from_slice(b".md");
+        assert_eq!(compare(&opaque), AuditExportFormat::Markdown);
+    }
+
+    #[test]
+    fn selected_audit_path_format_reaches_actual_export_before_index_publication() {
+        let temporary = tempfile::tempdir().unwrap();
+        let ingress = temporary.path().join("empty.jsonl");
+        fs::write(&ingress, b"").unwrap();
+        let markdown = render_enterprise_audit_markdown_original(&[]);
+        let index = serde_json::to_string_pretty(&build_audit_export_index(&[])).unwrap();
+        for (name, expected) in [
+            ("report.MARKDOWN", markdown.as_bytes()),
+            (".hidden.Md", markdown.as_bytes()),
+            (".md", b"".as_slice()),
+            ("report.md.bak", b"".as_slice()),
+            ("report.jsonl", b"".as_slice()),
+        ] {
+            let output = temporary.path().join(name);
+            handle_export_audit(ingress.clone(), output.clone()).unwrap();
+            assert_eq!(fs::read(&output).unwrap(), expected);
+            assert_eq!(
+                fs::read(audit_export_index_path(&output)).unwrap(),
+                index.as_bytes()
+            );
         }
     }
 }

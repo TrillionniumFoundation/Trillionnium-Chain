@@ -1,0 +1,9 @@
+{
+  "exit_code": -15,
+  "format_observation_job": "1a2a161e590-d253-1029f",
+  "original_parent_identity_unchanged": true,
+  "qualification_job": "1a2a1619df4-d253-10293",
+  "reason": "Pinned rustfmt requires audit_path_format before audit_query_offsets. The incomplete r1 run is retained and is not a passing qualification.",
+  "status": "CANCELLED_WITH_KNOWN_FORMAT_FAILURE",
+  "updated_lib_sha256": "c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1"
+}

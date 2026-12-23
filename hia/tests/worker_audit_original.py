@@ -1,6 +1,7 @@
 """Recover the exact active audit oracle through its declared native selection.
 
-The query offsets inverse first recovers the exact final twelfth parent.
+The path format inverse first recovers the exact final thirteenth parent.
+The query offsets inverse then recovers the exact final twelfth parent.
 The lookup inverse then recovers the exact final eleventh parent.
 The index validation inverse then recovers the exact final tenth parent.
 The query inverse first recovers the exact final ninth parent.
@@ -1113,6 +1114,9 @@ def recover_markdown_parent(raw):
 
 def recover_original_audit(raw):
     if not any(exact(raw, length, identity)
+               for length, identity in PATH_FORMAT_HISTORICAL_FILES):
+        raw = recover_path_format_parent(raw)
+    if not any(exact(raw, length, identity)
                for length, identity in QUERY_OFFSETS_HISTORICAL_FILES):
         raw = recover_query_offsets_parent(raw)
     if not any(exact(raw, length, identity)
@@ -1169,16 +1173,17 @@ def read_original_audit(path=None):
     require(path.is_file() and path.stat().st_nlink == 1
             and not any(part.is_symlink() for part in (path, *path.parents)),
             "Original audit source is missing or aliased")
-    # A file presented by a current extractor must be active thirteen. Earlier
+    # A file presented by a current extractor must be active fourteen. Earlier
     # guards receive their exact readers only inside explicit parent suites.
-    return recover_original_audit(recover_query_offsets_parent(path.read_bytes()))
+    return recover_original_audit(recover_path_format_parent(path.read_bytes()))
 
 
 def original_audit_binding(root=ROOT):
     path = Path(root) / AUDIT
     read_original_audit(path)
     active = path.read_bytes()
-    query_offsets_parent = recover_query_offsets_parent(active)
+    path_format_parent = recover_path_format_parent(active)
+    query_offsets_parent = recover_query_offsets_parent(path_format_parent)
     lookup_parent = recover_lookup_parent(query_offsets_parent)
     index_validation_parent = recover_index_validation_parent(lookup_parent)
     query_parent = recover_query_parent(index_validation_parent)
@@ -1189,12 +1194,17 @@ def original_audit_binding(root=ROOT):
             and not any(part.is_symlink() for part in (lib_path, *lib_path.parents)),
             "Selected audit query offsets lib source is missing or aliased")
     active_lib = lib_path.read_bytes()
-    lookup_active_lib = recover_query_offsets_lib_parent(active_lib)
+    query_offsets_active_lib = recover_path_format_lib_parent(active_lib)
+    lookup_active_lib = recover_query_offsets_lib_parent(query_offsets_active_lib)
     index_validation_active_lib = recover_lookup_lib_parent(lookup_active_lib)
     query_active_lib = recover_index_validation_lib_parent(index_validation_active_lib)
     provenance_active_lib = recover_query_lib_parent(query_active_lib)
     jsonl_active_lib = recover_provenance_lib_parent(provenance_active_lib)
     recover_jsonl_lib_parent(jsonl_active_lib)
+    read_path_format_source(root, PATH_FORMAT_BOUNDARY, PATH_FORMAT_BOUNDARY_BYTES,
+                            PATH_FORMAT_BOUNDARY_SHA256, "boundary")
+    read_path_format_source(root, PATH_FORMAT_NATIVE, PATH_FORMAT_NATIVE_BYTES,
+                            PATH_FORMAT_NATIVE_SHA256, "native")
     read_query_offsets_source(root, QUERY_OFFSETS_BOUNDARY, QUERY_OFFSETS_BOUNDARY_BYTES,
                               QUERY_OFFSETS_BOUNDARY_SHA256, "boundary")
     read_query_offsets_source(root, QUERY_OFFSETS_NATIVE, QUERY_OFFSETS_NATIVE_BYTES,
@@ -1429,9 +1439,9 @@ def original_audit_binding(root=ROOT):
         "query_offsets_original_fingerprint_sha256": QUERY_OFFSETS_FINGERPRINT_ORIGINAL_SHA256,
         "query_offsets_selected_tests_bytes": QUERY_OFFSETS_TESTS_BYTES,
         "query_offsets_selected_tests_sha256": QUERY_OFFSETS_TESTS_SHA256,
-        "query_offsets_selected_source": "active_file",
-        "query_offsets_lib_file_bytes": len(active_lib),
-        "query_offsets_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "query_offsets_selected_source": "verified_path_format_parent",
+        "query_offsets_lib_file_bytes": len(query_offsets_active_lib),
+        "query_offsets_lib_file_sha256": sha256(query_offsets_active_lib).hexdigest(),
         "query_offsets_parent_lib_bytes": len(lookup_active_lib),
         "query_offsets_parent_lib_sha256": sha256(lookup_active_lib).hexdigest(),
         "query_offsets_module_declaration_bytes": len(QUERY_OFFSETS_LIB_ADDITION),
@@ -1442,5 +1452,119 @@ def original_audit_binding(root=ROOT):
         "query_offsets_native_file": QUERY_OFFSETS_NATIVE,
         "query_offsets_native_bytes": QUERY_OFFSETS_NATIVE_BYTES,
         "query_offsets_native_sha256": QUERY_OFFSETS_NATIVE_SHA256,
+        "path_format_projection_applied": True,
+        "path_format_parent_file_bytes": len(path_format_parent),
+        "path_format_parent_file_sha256": sha256(path_format_parent).hexdigest(),
+        "path_format_selected_region_bytes": PATH_FORMAT_REGION_BYTES,
+        "path_format_selected_region_sha256": PATH_FORMAT_REGION_SHA256,
+        "path_format_original_function_bytes": PATH_FORMAT_ORIGINAL_BYTES,
+        "path_format_original_function_sha256": PATH_FORMAT_ORIGINAL_SHA256,
+        "path_format_selected_tests_bytes": PATH_FORMAT_TESTS_BYTES,
+        "path_format_selected_tests_sha256": PATH_FORMAT_TESTS_SHA256,
+        "path_format_selected_source": "active_file",
+        "path_format_lib_file_bytes": len(active_lib),
+        "path_format_lib_file_sha256": sha256(active_lib).hexdigest(),
+        "path_format_parent_lib_bytes": len(query_offsets_active_lib),
+        "path_format_parent_lib_sha256": sha256(query_offsets_active_lib).hexdigest(),
+        "path_format_boundary_file": PATH_FORMAT_BOUNDARY,
+        "path_format_boundary_bytes": PATH_FORMAT_BOUNDARY_BYTES,
+        "path_format_boundary_sha256": PATH_FORMAT_BOUNDARY_SHA256,
+        "path_format_native_file": PATH_FORMAT_NATIVE,
+        "path_format_native_bytes": PATH_FORMAT_NATIVE_BYTES,
+        "path_format_native_sha256": PATH_FORMAT_NATIVE_SHA256,
         "reader_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
     }
+
+
+# Additive active-fourteen format routing; every prior identity remains unchanged.
+PATH_FORMAT_ACTIVE_BYTES = 158708
+PATH_FORMAT_ACTIVE_SHA256 = "271d82088fa1fd2f48fe6adb6258699311ea1d8f8d4b7a47007d252bdd5d5051"
+PATH_FORMAT_PARENT_BYTES = 154511
+PATH_FORMAT_PARENT_SHA256 = "8be5f923075a53d5efaf1f3b28f890fdf471b23341d632f839c7355cc7d225ce"
+PATH_FORMAT_REGION_BYTES = 966
+PATH_FORMAT_REGION_SHA256 = "893909838c633cb5d5ea754909b8c441445a7d26f7229d192a9ca3964be5b336"
+PATH_FORMAT_ORIGINAL_BYTES = 361
+PATH_FORMAT_ORIGINAL_SHA256 = "e2faf9c73aaef8ff17c14b56d8fbf2c39d3e9a476b6dc9423dc3b74bd2d36db6"
+PATH_FORMAT_RETAINED_BYTES = 359
+PATH_FORMAT_RETAINED_SHA256 = "eb9f53fccd6bb930795bd07621bff6b42d85821fcb2f04681852b01ff5c926b3"
+PATH_FORMAT_TESTS_BYTES = 3593
+PATH_FORMAT_TESTS_SHA256 = "e9e9cdbf8287b5ec52329f7a842cfe295ad0fdf3c1c67fd31a266ebb8ad91fde"
+PATH_FORMAT_LIB_ACTIVE_BYTES = 5567
+PATH_FORMAT_LIB_ACTIVE_SHA256 = "c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1"
+PATH_FORMAT_LIB_PARENT_BYTES = 5511
+PATH_FORMAT_LIB_PARENT_SHA256 = "730265833972cd8e2596ef1266337dde91e3354e1321d3ab650a2e1761568957"
+PATH_FORMAT_BOUNDARY_BYTES = 1818
+PATH_FORMAT_BOUNDARY_SHA256 = "db20372e857b5893f8603fd7dce58a0aca6a871e983ac4d1826eb9eb78896b37"
+PATH_FORMAT_NATIVE_BYTES = 3880
+PATH_FORMAT_NATIVE_SHA256 = "c43d3c6b327d5b33113f561720faef6a5919f0e0098b5e1cb797eb5237c34919"
+PATH_FORMAT_DECLARATION = b'pub(crate) fn detect_audit_export_format('
+PATH_FORMAT_RETAINED_DECLARATION = b'fn detect_audit_export_format_original('
+PATH_FORMAT_REGION_END = b'#[cfg(any(not(worker_decisions_hia), test))]\npub(crate) fn markdown_escape('
+PATH_FORMAT_TESTS_START = b'\n#[cfg(all(test, worker_decisions_hia))]\nmod native_audit_path_format_tests {\n'
+PATH_FORMAT_LIB_ADDITION = b'#[cfg(worker_decisions_hia)]\npub mod audit_path_format;\n'
+PATH_FORMAT_BOUNDARY = 'trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs'
+PATH_FORMAT_NATIVE = 'hia/src/worker_agent/audit_path_format.hepta'
+PATH_FORMAT_HISTORICAL_FILES = ((QUERY_OFFSETS_ACTIVE_BYTES, QUERY_OFFSETS_ACTIVE_SHA256), *QUERY_OFFSETS_HISTORICAL_FILES)
+
+
+def path_format_selected_region(raw):
+    require(raw.count(PATH_FORMAT_DECLARATION) == 1
+            and raw.count(PATH_FORMAT_RETAINED_DECLARATION) == 1
+            and raw.count(CFG + PATH_FORMAT_RETAINED_DECLARATION) == 1
+            and raw.count(PATH_FORMAT_REGION_END) == 1,
+            "Selected audit path format region boundary differs")
+    start, end = raw.index(PATH_FORMAT_DECLARATION), raw.index(PATH_FORMAT_REGION_END)
+    require(start < end and exact(raw[start:end], PATH_FORMAT_REGION_BYTES,
+                                  PATH_FORMAT_REGION_SHA256),
+            "Selected audit path format region bytes differ")
+    return start, end
+
+
+def path_format_tests_region(raw):
+    require(raw.count(PATH_FORMAT_TESTS_START) == 1,
+            "Selected audit path format tests boundary differs")
+    start = raw.index(PATH_FORMAT_TESTS_START)
+    require(exact(raw[start:], PATH_FORMAT_TESTS_BYTES, PATH_FORMAT_TESTS_SHA256),
+            "Selected audit path format tests bytes differ")
+    return start, len(raw)
+
+
+def recover_path_format_parent(raw):
+    start, end = path_format_selected_region(raw)
+    tests_start, tests_end = path_format_tests_region(raw)
+    require(start < end <= tests_start < tests_end,
+            "Selected audit path format region order differs")
+    retained = converter_block(raw[start:end], PATH_FORMAT_RETAINED_DECLARATION)
+    require(exact(retained, PATH_FORMAT_RETAINED_BYTES, PATH_FORMAT_RETAINED_SHA256),
+            "Retained original audit path format changed")
+    original = retained.replace(PATH_FORMAT_RETAINED_DECLARATION, PATH_FORMAT_DECLARATION, 1)
+    require(exact(original, PATH_FORMAT_ORIGINAL_BYTES, PATH_FORMAT_ORIGINAL_SHA256),
+            "Original audit path format identity differs")
+    parent = raw[:start] + original + b"\n" + raw[end:tests_start]
+    require(exact(parent, PATH_FORMAT_PARENT_BYTES, PATH_FORMAT_PARENT_SHA256),
+            "Retained thirteenth-selected audit parent changed")
+    require(exact(raw, PATH_FORMAT_ACTIVE_BYTES, PATH_FORMAT_ACTIVE_SHA256),
+            "Selected audit path format module changed")
+    return parent
+
+
+def recover_path_format_lib_parent(raw):
+    require(exact(raw, PATH_FORMAT_LIB_ACTIVE_BYTES, PATH_FORMAT_LIB_ACTIVE_SHA256),
+            "Selected audit path format lib identity differs")
+    require(raw.count(PATH_FORMAT_LIB_ADDITION) == 1,
+            "Selected audit path format module declaration differs")
+    parent = raw.replace(PATH_FORMAT_LIB_ADDITION, b"", 1)
+    require(exact(parent, PATH_FORMAT_LIB_PARENT_BYTES, PATH_FORMAT_LIB_PARENT_SHA256),
+            "Retained thirteenth lib changed")
+    return parent
+
+
+def read_path_format_source(root, relative, length, identity, label):
+    path = Path(root) / relative
+    require(path.is_file() and path.stat().st_nlink == 1
+            and not any(part.is_symlink() for part in (path, *path.parents)),
+            "Selected audit path format " + label + " source is missing or aliased")
+    raw = path.read_bytes()
+    require(exact(raw, length, identity),
+            "Selected audit path format " + label + " source identity differs")
+    return raw

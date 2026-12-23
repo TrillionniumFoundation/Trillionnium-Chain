@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_worker_audit_path_format_boundary",
+    "-v"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223",
+  "directory": "004-audit-path-format-packed-abi-mock",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "audit-path-format-packed-abi-mock",
+  "seconds": 0.4643877102062106,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 312,
+    "sha256": "c2c774fdb86cf9a5e0222eb394cc758924998bc7a26b77f40b1d36949ef7fb8a"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "tool_after": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "tool_before": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-selected-target/debug/deps/flush_bounded_runtime-b4a6bb3d8a8b508e",
+    "--test-threads=1",
+    "--format=pretty",
+    "--show-output"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-agent",
+  "directory": "082-selfhost-flush_bounded_runtime-full-suite",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "selfhost-flush_bounded_runtime-full-suite",
+  "seconds": 0.9653840726241469,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 749,
+    "sha256": "7927e1a8acff4c4e7d6240f15f5371970c1604f4cd54c98cdbf93f9d3445e9ec"
+  },
+  "timed_out": false,
+  "timeout_seconds": 240,
+  "tool_after": {
+    "bytes": 1315752,
+    "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+  },
+  "tool_before": {
+    "bytes": 1315752,
+    "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+  }
+}

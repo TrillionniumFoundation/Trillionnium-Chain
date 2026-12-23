@@ -1,0 +1,6 @@
+
+thread 'main' (2732658) panicked at crates/trnm-worker-task-state-boundary/build.rs:140:5:
+assertion `left == right` failed: Worker clock manifest identity differs
+  left: "53847a69d0a182997e034915305abe86946184d6dc967f9a75b21f654adb8185"
+ right: "e66b053900134facf25a44db67a2e7c43bf7d6ced984136420e68b9c2a3494cd"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

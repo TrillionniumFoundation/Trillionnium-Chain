@@ -9,6 +9,7 @@ import unittest
 
 from hia.tests.native_support import NativeModule
 from hia.tests.test_worker_audit_active_scope import active_block
+from hia.tests.worker_audit_original import read_original_audit
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKER = ROOT / "trillionnium/crates/trnm-worker-agent/src"
@@ -24,8 +25,8 @@ def rust_reference(directory):
                              text=True, timeout=10).stdout.split()
     if version[:2] != ["rustc", pin]:
         raise ValueError("Original Worker oracle requires pinned rustc")
-    active = (WORKER / "audit_export_format.rs").read_bytes()
-    dispatch = (WORKER / "dispatch_audit.rs").read_bytes()
+    active = read_original_audit(WORKER / "audit.rs")
+    dispatch = (WORKER / "dispatch.rs").read_bytes()
     if (b"match detect_audit_export_format(&output_file)" not in active
             or b"handle_export_audit(ingress_file, output_file)" not in dispatch):
         raise ValueError("Original Worker export path changed")

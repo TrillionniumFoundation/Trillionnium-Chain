@@ -1,0 +1,19 @@
+
+running 5 tests
+test automatic_commit_flush_dry_run_redacts_private_salt_in_real_cli_output ... ok
+test automatic_submit_keeps_reveal_secret_only_in_private_journal ... ok
+test explicit_manual_submit_hides_reveal_template_but_retains_chosen_salt ... ok
+test explicit_non_submit_workflow_keeps_existing_manual_reveal_output ... ok
+test manual_commit_flush_dry_run_redacts_chosen_salt_in_real_cli_output ... ok
+
+successes:
+
+successes:
+    automatic_commit_flush_dry_run_redacts_private_salt_in_real_cli_output
+    automatic_submit_keeps_reveal_secret_only_in_private_journal
+    explicit_manual_submit_hides_reveal_template_but_retains_chosen_salt
+    explicit_non_submit_workflow_keeps_existing_manual_reveal_output
+    manual_commit_flush_dry_run_redacts_chosen_salt_in_real_cli_output
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+

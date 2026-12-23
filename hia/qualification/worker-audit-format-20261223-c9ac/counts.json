@@ -1,0 +1,41 @@
+{
+  "mock_calls": {
+    "classification": "controlled mock native entry; no HIA executed",
+    "count_basis": "Rust fixture asserts exact CALLS=30; the recorded Python wrapper refuses an empty Rust roster and checks one Rust test passed.",
+    "fixture_identity": {
+      "bytes": 2447,
+      "sha256": "b48c8b6c2b82f9dcff604e7ea8083392275fb170460da4a76069ec367abeefa9"
+    },
+    "invalid_low32": 4,
+    "mutable_guard_changes": 4,
+    "nonzero_high32": 20,
+    "total": 30,
+    "valid": 2
+  },
+  "native_calls": {
+    "backends": [
+      "selfhost",
+      "direct"
+    ],
+    "classification": "real native direct and pinned Selfhost parity",
+    "count_basis": "Frozen executed test loops; raw unittest log records two passing methods, not a per-call trace.",
+    "negative": 22,
+    "per_backend": 549,
+    "positive": 12,
+    "seeded": 512,
+    "test_source_identity": {
+      "bytes": 5399,
+      "sha256": "0f3e20c9a9ee2445ede61faa22c54b3e473570de48770ac4bbfc660cc1dcbdbb"
+    },
+    "total": 1098,
+    "wide": 3
+  },
+  "qualification_commands": 147,
+  "source_controls": {
+    "mock_wrapper": 1,
+    "new_source_controls": 8,
+    "preserved_original": 91,
+    "total": 100
+  },
+  "unfiltered_full_tests": 886
+}
