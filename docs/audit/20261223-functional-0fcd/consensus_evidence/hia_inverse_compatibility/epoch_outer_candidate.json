@@ -1,0 +1,56 @@
+{
+  "schema": "trnm-epoch-outer-source-inverse-execution-v1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_active_read_epoch_original"
+  ],
+  "cwd": "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate",
+  "scope": "Four pure source inverse controls; no native execution, no publication refresh, no qualification grant",
+  "exit_code": 0,
+  "elapsed_seconds": 0.23533166300012454,
+  "source_before": {
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/test_active_read_epoch_original.py": {
+      "bytes": 4677,
+      "sha256": "2bce276c6b2892eaa6b16cfbbd19619dba3cdc73dd59e0fb57d49dff8acba14f"
+    },
+    "/workspace/scratch/0fcd639f67e3/chain/trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "source_after": {
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "/workspace/scratch/0fcd639f67e3/hia_epoch_compat_candidate/test_active_read_epoch_original.py": {
+      "bytes": 4677,
+      "sha256": "2bce276c6b2892eaa6b16cfbbd19619dba3cdc73dd59e0fb57d49dff8acba14f"
+    },
+    "/workspace/scratch/0fcd639f67e3/chain/trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "source_unchanged": true,
+  "historical_inputs_preserved": true,
+  "current_binary_source_unmodified": true,
+  "integrated_into_current_qualifier": false,
+  "production_activation": false
+}

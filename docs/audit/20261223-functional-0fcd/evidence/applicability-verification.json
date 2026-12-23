@@ -1,0 +1,113 @@
+{
+  "result": "PASS",
+  "previous_24_records_unchanged": true,
+  "existing_applicability_test_methods_before_after": [
+    42,
+    42
+  ],
+  "profiles": [
+    {
+      "id": "model-composition-v6",
+      "configuration": "config/pon/model-composition-v6.json",
+      "revision": 17,
+      "configured_profile": "linear-source-composition-dev-v6",
+      "owner": "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs",
+      "entrypoint": {
+        "path": "trillionnium/crates/trnm-pon-node/src/main.rs",
+        "symbol": "run"
+      },
+      "selectors": [
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_aggregation_preserves_nonzero_parent_and_split_permutations",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_counterfactual_out_of_range_is_insufficient_not_zero_utility",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::cancelling_components_are_aggregated_before_any_positive_part",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_floor_cap_and_refund_do_not_redistribute_capped_rewards",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::internal_partition_pays_the_whole_source_entitlement_exactly",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::wide_budget_math_and_identity_bind_frozen_caps_and_full_signed_delta",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::claims_require_matching_native_record_owner_and_fixed_marker",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::resealed_inconsistent_payouts_duplicate_leaves_caps_or_totals_still_reject",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::stored_record_bounds_four_sources_and_four_extreme_width_claims",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::source_quorum_replays_two_generations_with_the_actual_nonzero_parent",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::same_full_source_split_alias_and_permutation_preserve_native_entitlements",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::native_source_release_reorg_reopen_and_duplicate_claim_are_atomic",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::signed_source_marker_and_packaging_failures_preserve_the_parent",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::retained_v6_profiles_have_distinct_installed_contexts"
+      ],
+      "qualification_flags": {
+        "production_activation": false,
+        "prospective_accepted": false,
+        "independent_accepted": false,
+        "public_reward_eligible": false,
+        "shapley_fairness_accepted": false
+      },
+      "evidence_class": "source-binding",
+      "receipt": null
+    },
+    {
+      "id": "model-source-composition-v6",
+      "configuration": "config/pon/model-source-composition-v6.json",
+      "revision": 18,
+      "configured_profile": "linear-factor-source-composition-dev-v6",
+      "owner": "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs",
+      "entrypoint": {
+        "path": "trillionnium/crates/trnm-pon-node/src/main.rs",
+        "symbol": "run"
+      },
+      "selectors": [
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::source_aggregation_counts_nonzero_parent_once_for_every_partition",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::unexecutable_ablation_and_incomplete_evaluation_are_never_zero_scores",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::whole_source_and_legal_split_have_identical_aggregates_and_ablations",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::separate_record_and_fully_claimed_release_fit_with_headroom_and_live_references_survive",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::source_aggregation_keeps_original_and_split_gross_reservations_and_dust_identical",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::old_component_omission_weights_wrong_payee_and_missing_source_representative_refuse_atomically",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::v6_release_and_claim_refuse_v4_hash_domains_without_allocating_money",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::duplicate_claim_and_expiry_conserve_source_money_and_refund_only_remaining_dust",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::ordinary_node_admit_activate_and_cold_reopen_retain_v6_contribution_state",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::retained_v6_profiles_have_distinct_installed_contexts",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs::two_native_generations_bind_nonzero_parent_claims_and_application_refund"
+      ],
+      "qualification_flags": {
+        "production_activation": false,
+        "prospective_accepted": false,
+        "independent_accepted": false,
+        "public_reward_eligible": false,
+        "shapley_fairness_accepted": false
+      },
+      "evidence_class": "source-binding",
+      "receipt": null
+    }
+  ],
+  "new_selector_references": 25,
+  "new_distinct_test_selectors": 24,
+  "source_checker": {
+    "result": "PASS",
+    "procedures": 39,
+    "profiles": 26,
+    "tests_executed_by_this_checker": false,
+    "acceptance_granted": false,
+    "generated_current_view": "PASS"
+  },
+  "regressions": [
+    {
+      "command": "python3 -B scripts/ci/test_applicability.py",
+      "tests": 42,
+      "exit_code": 0,
+      "log": "test_applicability.log"
+    },
+    {
+      "command": "PYTHONPATH=scripts/ci python3 -B -m unittest -v test_ci_contract.CiContractTests.test_summary_is_derived_and_cannot_promote_a_manual_claim",
+      "tests": 1,
+      "exit_code": 0,
+      "log": "test_current_view.log"
+    }
+  ],
+  "preflight": {
+    "result": "PASS",
+    "mode": "--dev",
+    "project": "trillionnium-chain",
+    "packages": 29,
+    "branch": "feature/chain-hia-native",
+    "remote_policy_mutated": false
+  },
+  "native_tests_executed": false,
+  "production_acceptance_granted": false
+}

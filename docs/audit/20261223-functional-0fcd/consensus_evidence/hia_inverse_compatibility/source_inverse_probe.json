@@ -1,0 +1,62 @@
+{
+  "schema": "trnm-hia-source-inverse-probe-v1",
+  "baseline_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "scope": "Pure source identity and inverse execution only; no Rust/native/crypto-hardness execution",
+  "inputs": {
+    "parent808": {
+      "bytes": 397031,
+      "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073"
+    },
+    "candidate": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "probes": [
+    {
+      "platform": "node_init_cleanup_v1",
+      "input": "parent808",
+      "status": "REFUSED",
+      "exception": "ValueError",
+      "error": "Current cleanup store identity differs"
+    },
+    {
+      "platform": "node_init_cleanup_v1",
+      "input": "candidate",
+      "status": "REFUSED",
+      "exception": "ValueError",
+      "error": "Current cleanup store identity differs"
+    },
+    {
+      "platform": "node_directory_sync_v1",
+      "input": "parent808",
+      "status": "PASS",
+      "recovered": {
+        "bytes": 397038,
+        "sha256": "e329bb588b7b95c162fa58b501d2321ec96afa56647fcc6997ed6b61ca9d86a0"
+      }
+    },
+    {
+      "platform": "node_directory_sync_v1",
+      "input": "candidate",
+      "status": "REFUSED",
+      "exception": "ValueError",
+      "error": "current directory sync store identity differs"
+    }
+  ],
+  "cleanup_original_tests": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_node_init_cleanup_original"
+    ],
+    "exit_code": 1,
+    "elapsed_seconds": 0.09149601599983725,
+    "stdout": "cleanup_original_candidate.stdout.txt",
+    "stderr": "cleanup_original_candidate.stderr.txt"
+  },
+  "source_unchanged": true
+}

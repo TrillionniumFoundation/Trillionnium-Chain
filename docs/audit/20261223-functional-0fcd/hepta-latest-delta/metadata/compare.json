@@ -1,0 +1,470 @@
+{
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "base": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "head": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+  "status": "ahead",
+  "ahead_by": 9,
+  "behind_by": 0,
+  "total_commits": 9,
+  "too_large": null,
+  "base_commit": {
+    "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17568f4011b1947a3731dbc764689244b6ef0ac5"
+  },
+  "merge_base_commit": {
+    "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17568f4011b1947a3731dbc764689244b6ef0ac5"
+  },
+  "files": [
+    {
+      "filename": "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md",
+      "status": "modified",
+      "additions": 62,
+      "deletions": 0,
+      "changes": 62,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/dataset_bound.rs",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs",
+      "status": "modified",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_action_table.rs",
+      "status": "added",
+      "additions": 159,
+      "deletions": 0,
+      "changes": 159,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs",
+      "status": "added",
+      "additions": 275,
+      "deletions": 0,
+      "changes": 275,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "status": "added",
+      "additions": 320,
+      "deletions": 0,
+      "changes": 320,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "status": "added",
+      "additions": 338,
+      "deletions": 0,
+      "changes": 338,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "status": "added",
+      "additions": 290,
+      "deletions": 0,
+      "changes": 290,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "status": "added",
+      "additions": 239,
+      "deletions": 0,
+      "changes": 239,
+      "previous_filename": null
+    },
+    {
+      "filename": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "status": "modified",
+      "additions": 19,
+      "deletions": 0,
+      "changes": 19,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+      "status": "added",
+      "additions": 75,
+      "deletions": 0,
+      "changes": 75,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md",
+      "status": "added",
+      "additions": 231,
+      "deletions": 0,
+      "changes": 231,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/README.md",
+      "status": "added",
+      "additions": 85,
+      "deletions": 0,
+      "changes": 85,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md",
+      "status": "added",
+      "additions": 134,
+      "deletions": 0,
+      "changes": 134,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/cleanup_receipt.json",
+      "status": "added",
+      "additions": 144,
+      "deletions": 0,
+      "changes": 144,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/engineering_to_frozen.diff",
+      "status": "added",
+      "additions": 76,
+      "deletions": 0,
+      "changes": 76,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/experiment.py",
+      "status": "added",
+      "additions": 541,
+      "deletions": 0,
+      "changes": 541,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/config.json",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/context_metrics.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/experiment.py",
+      "status": "added",
+      "additions": 541,
+      "deletions": 0,
+      "changes": 541,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/experiment_bundle.zip",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/numerical_validation.json",
+      "status": "added",
+      "additions": 130,
+      "deletions": 0,
+      "changes": 130,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/results_summary.json",
+      "status": "added",
+      "additions": 1481,
+      "deletions": 0,
+      "changes": 1481,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/root_distributions.json.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/run_manifest.json",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/seeds.json",
+      "status": "added",
+      "additions": 2105,
+      "deletions": 0,
+      "changes": 2105,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/training_counts.csv.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json",
+      "status": "added",
+      "additions": 412,
+      "deletions": 0,
+      "changes": 412,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/preflight/config.json",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/preflight/run_manifest.json",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/preflight_frozen/config.json",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/preflight_frozen/run_manifest.json",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/validation_local/config.json",
+      "status": "added",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/validation_local/experiment.py",
+      "status": "added",
+      "additions": 527,
+      "deletions": 0,
+      "changes": 527,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/validation_local/run_manifest.json",
+      "status": "added",
+      "additions": 57,
+      "deletions": 0,
+      "changes": 57,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/validation_receipt.json",
+      "status": "added",
+      "additions": 316,
+      "deletions": 0,
+      "changes": 316,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/figures/figure_manifest.json",
+      "status": "added",
+      "additions": 9,
+      "deletions": 0,
+      "changes": 9,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/figures/joint_law_control.pdf",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/figures/joint_law_control.png",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/README.md",
+      "status": "added",
+      "additions": 54,
+      "deletions": 0,
+      "changes": 54,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment.py",
+      "status": "added",
+      "additions": 491,
+      "deletions": 0,
+      "changes": 491,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment_tests.py",
+      "status": "added",
+      "additions": 207,
+      "deletions": 0,
+      "changes": 207,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json",
+      "status": "added",
+      "additions": 39,
+      "deletions": 0,
+      "changes": 39,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/audit_summary.json",
+      "status": "added",
+      "additions": 276,
+      "deletions": 0,
+      "changes": 276,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/recomputed_context_metrics.json",
+      "status": "added",
+      "additions": 14762,
+      "deletions": 0,
+      "changes": 14762,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/recomputed_per_seed.csv.gz",
+      "status": "added",
+      "additions": 0,
+      "deletions": 0,
+      "changes": 0,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/recomputed_summary.json",
+      "status": "added",
+      "additions": 1481,
+      "deletions": 0,
+      "changes": 1481,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/independent/qualification_summary.json",
+      "status": "added",
+      "additions": 26,
+      "deletions": 0,
+      "changes": 26,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/plot_results.py",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0,
+      "changes": 101,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/github_actions_observation.json",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage1_clippy.log",
+      "status": "added",
+      "additions": 43,
+      "deletions": 0,
+      "changes": 43,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage1_test.log",
+      "status": "added",
+      "additions": 61,
+      "deletions": 0,
+      "changes": 61,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage2_clippy.log",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage2_test.log",
+      "status": "added",
+      "additions": 71,
+      "deletions": 0,
+      "changes": 71,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_clippy.log",
+      "status": "added",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_test.log",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0,
+      "changes": 78,
+      "previous_filename": null
+    }
+  ]
+}

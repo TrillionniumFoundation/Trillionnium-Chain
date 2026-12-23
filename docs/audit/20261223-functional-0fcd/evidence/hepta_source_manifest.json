@@ -1,0 +1,101 @@
+{
+  "source_commit": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md",
+      "git_blob_sha": "1c4f3c7c663ef8a68660d4f6618d72d956a91be2",
+      "sha256": "3807c75490ef7fdda85ab112e8584f5f0b7cd43f27f0d387be343b1581d87d47",
+      "bytes": 8428
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "git_blob_sha": "4874812018a376e582a6644accd0a3924ccd7c43",
+      "sha256": "aeafc6a7f6a2d1444d09fb99c0896f9b53cab1d8e8f39e53b93a23bc0882f4e4",
+      "bytes": 10136
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "git_blob_sha": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "sha256": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "bytes": 24990
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git_blob_sha": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "sha256": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "bytes": 19217
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "git_blob_sha": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "sha256": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+      "bytes": 19595
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "git_blob_sha": "bcd18a4618af0702b7e1ea456fa0b849b8f9ee01",
+      "sha256": "cf664e9a28b7cb538fa7b45de696d4c132dfad5c49da10ec51491c1a2290ea44",
+      "bytes": 6455
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/admission_v3.rs",
+      "git_blob_sha": "b15e17032b4c3db58e7dc0ebd66ec4ae8a502b30",
+      "sha256": "4e174a2d8e2da6852adeeb8f7a239902ae28286c5f7a58c5f11d38a97602512e",
+      "bytes": 10395
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shard_storage.rs",
+      "git_blob_sha": "708e12c30bce73c9f6ca69c0c1d87f9a89572a82",
+      "sha256": "33afca306a8380a60c789a89b98e007888beeb0d52767831bde0930e089b1710",
+      "bytes": 14193
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+      "git_blob_sha": "0d85e9f710ca1d6f7f1244eb573aebee4f4b9c1c",
+      "sha256": "49f0d5cf9919d5830a18774f840697eb1399f7200d4b655663f3fa9bd9ecf2d0",
+      "bytes": 11544
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "git_blob_sha": "3d1386a8eeacd7580a955bf365c3e01b5df90792",
+      "sha256": "00307d1ea8f3a4b524e80cdb602f4c171c6d54591056b1e3f7d78b02a699e6c3",
+      "bytes": 14810
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+      "git_blob_sha": "4a2363d5f3e28ae59952dddb9c7d9d07e11ec8d1",
+      "sha256": "93295c21e57917b0ca7e39ec2e352b5f1085d19d643dc10049813dca0491cacd",
+      "bytes": 18030
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+      "git_blob_sha": "64c7018f44b1365d7e2fb51926209758cef00468",
+      "sha256": "73aa1067d49ed19d58266be4c2ea2052aa760bd6a56a2294be712c7fc0a52769",
+      "bytes": 10758
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "git_blob_sha": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df",
+      "bytes": 8124
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "git_blob_sha": "98450a43ac2306f79dfe309628be23108f020094",
+      "sha256": "046d541e513435ed010194920a25cba8919d1862562361776ce2eacb7dd1349a",
+      "bytes": 5895
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "git_blob_sha": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "bytes": 12226
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "git_blob_sha": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "bytes": 8921
+    }
+  ]
+}

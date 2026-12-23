@@ -1,0 +1,52 @@
+{
+  "source_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+  "scope": "fixed-source deterministic checker tests only",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "audit_experiment_tests"
+  ],
+  "cwd": "/tmp/chain-audit-0fcd639f67e3/hepta/latest-delta/source-d7/experiments/multimodal_output_portfolio/native_joint_20261223/independent",
+  "returncode": 0,
+  "elapsed_seconds": 0.12150162599937175,
+  "python_version": "3.12.16",
+  "tests_run": 10,
+  "passed": true,
+  "source_before": {
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment.py": {
+      "bytes": 30056,
+      "sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment_tests.py": {
+      "bytes": 11588,
+      "sha256": "558aee81c904c21cbbb6f6fa879dad56dcff3927f350c17bd49b11cf384256a3"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/experiment.py": {
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d"
+    }
+  },
+  "source_after": {
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment.py": {
+      "bytes": 30056,
+      "sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment_tests.py": {
+      "bytes": 11588,
+      "sha256": "558aee81c904c21cbbb6f6fa879dad56dcff3927f350c17bd49b11cf384256a3"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/experiment.py": {
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d"
+    }
+  },
+  "published_qualification_summary_unchanged": true,
+  "full_experiment_bundle_read": false,
+  "producer_imported_or_executed": false,
+  "rust_or_cargo_tests_executed": false,
+  "full_repository_preflight_or_ci_claimed": false,
+  "old_67_tests_reused_as_new_head_execution": false
+}

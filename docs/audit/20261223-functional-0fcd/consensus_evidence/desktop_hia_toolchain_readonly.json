@@ -1,0 +1,338 @@
+{
+  "schema": "trnm-audit-desktop-hia-readonly-probe-v1",
+  "source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "host": "desktop",
+  "scope": "Read-only identities and exact listed paths; no compiler execution, fetch, build, configuration mutation, credential access, or repository qualification.",
+  "probes": {
+    "toolchain": {
+      "job_id": "1a2a296dc4d-d253-1274d",
+      "status": {
+        "at_unix_ms": 1798024126845,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a296dc4d-d253-1274d",
+        "launch_nonce": "7df0f259fc9031f4731b894052ae8cf9",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1156,
+            "stored": 1156
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "scope": "read-only file identities and version queries; no compiler emission, Cargo build, native qualifier, or file write",
+        "compiler_path": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "source_root": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "rust_bin": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
+        "compiler": {
+          "bytes": 673903,
+          "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "regular": true,
+          "symlink": false,
+          "executable": true,
+          "elf_magic": "7f454c46",
+          "elf_class": 2,
+          "elf_machine": 62
+        },
+        "source_head": {
+          "exit_code": 0,
+          "stdout": "f33d8da316de8fdf27b504371f1a5310997ff548\n",
+          "stderr": ""
+        },
+        "source_status": {
+          "exit_code": 0,
+          "tracked_change_count": 0,
+          "stderr": ""
+        },
+        "rustc_version": {
+          "exit_code": 0,
+          "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+          "stderr": ""
+        },
+        "cargo_version": {
+          "exit_code": 0,
+          "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+          "stderr": ""
+        }
+      },
+      "stderr": ""
+    },
+    "git_configuration_and_objects": {
+      "job_id": "1a2a297f0c7-d253-12768",
+      "status": {
+        "at_unix_ms": 1798024196897,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a297f0c7-d253-12768",
+        "launch_nonce": "24b7918037e2235eb3cb265a66456b62",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1744,
+            "stored": 1744
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "scope": "read-only selected Git metadata keys and object existence; lazy fetching explicitly disabled",
+        "repository": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "queries": {
+          "extensions.partialClone": {
+            "argv": [
+              "git",
+              "config",
+              "--local",
+              "--get",
+              "extensions.partialClone"
+            ],
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "remote.origin.promisor": {
+            "argv": [
+              "git",
+              "config",
+              "--local",
+              "--get",
+              "remote.origin.promisor"
+            ],
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "remote.origin.partialclonefilter": {
+            "argv": [
+              "git",
+              "config",
+              "--local",
+              "--get",
+              "remote.origin.partialclonefilter"
+            ],
+            "exit_code": 1,
+            "stdout": "",
+            "stderr": ""
+          },
+          "core.repositoryformatversion": {
+            "argv": [
+              "git",
+              "config",
+              "--local",
+              "--get",
+              "core.repositoryformatversion"
+            ],
+            "exit_code": 0,
+            "stdout": "0\n",
+            "stderr": ""
+          },
+          "shallow": {
+            "argv": [
+              "git",
+              "rev-parse",
+              "--is-shallow-repository"
+            ],
+            "exit_code": 0,
+            "stdout": "false\n",
+            "stderr": ""
+          },
+          "head": {
+            "argv": [
+              "git",
+              "rev-parse",
+              "HEAD"
+            ],
+            "exit_code": 0,
+            "stdout": "8089632b9307882fdade69e20d951bcdcf6d3d15\n",
+            "stderr": ""
+          },
+          "cdd_predecessor_type": {
+            "argv": [
+              "git",
+              "cat-file",
+              "-t",
+              "cdd51efb50d261195ba36755d28acd9bb4045483"
+            ],
+            "exit_code": 0,
+            "stdout": "commit\n",
+            "stderr": ""
+          },
+          "manifest_oid": {
+            "argv": [
+              "git",
+              "rev-parse",
+              "--verify",
+              "HEAD:evidence/pon-v1/manifest.json"
+            ],
+            "exit_code": 0,
+            "stdout": "1b2dba58b6a5f5ebdeb06dd55304443612d91d2f\n",
+            "stderr": ""
+          },
+          "manifest_blob_size": {
+            "argv": [
+              "git",
+              "cat-file",
+              "-s",
+              "1b2dba58b6a5f5ebdeb06dd55304443612d91d2f"
+            ],
+            "exit_code": 0,
+            "stdout": "109837\n",
+            "stderr": ""
+          },
+          "pack_directory": {
+            "argv": [
+              "git",
+              "rev-parse",
+              "--git-path",
+              "objects/pack"
+            ],
+            "exit_code": 0,
+            "stdout": ".git/objects/pack\n",
+            "stderr": ""
+          }
+        },
+        "promisor_pack_count": 0,
+        "pack_index_count": 0
+      },
+      "stderr": ""
+    },
+    "five_historical_blobs": {
+      "job_id": "1a2a298a68f-d253-1277f",
+      "status": {
+        "at_unix_ms": 1798024243481,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a298a68f-d253-1277f",
+        "launch_nonce": "0efe0e07284608759ff56307694414c1",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1150,
+            "stored": 1150
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": {
+        "scope": "read-only five exact cdd predecessor blobs; no lazy fetch or publication",
+        "commit": "cdd51efb50d261195ba36755d28acd9bb4045483",
+        "rows": [
+          {
+            "path": "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+            "oid_exit": 0,
+            "oid": "1e86b5c2a43681b360d372dc1fd3557996b689f3",
+            "error": "",
+            "blob_exit": 0,
+            "blob_bytes": "207417",
+            "blob_error": ""
+          },
+          {
+            "path": "hia/platform/node_init_cleanup_v1/install_publication.py",
+            "oid_exit": 0,
+            "oid": "27b9b5429599cbd983b8f0dcc86aa87002acee12",
+            "error": "",
+            "blob_exit": 0,
+            "blob_bytes": "28225",
+            "blob_error": ""
+          },
+          {
+            "path": "hia/components.json",
+            "oid_exit": 0,
+            "oid": "5aba9bb6293688ca36cc54bdcad17022d97a23e2",
+            "error": "",
+            "blob_exit": 0,
+            "blob_bytes": "1099916",
+            "blob_error": ""
+          },
+          {
+            "path": "config/hia-migration-additions-v2.json",
+            "oid_exit": 0,
+            "oid": "9c30f71c6e6b5661ecdad9f03a44b4474e2d5151",
+            "error": "",
+            "blob_exit": 0,
+            "blob_bytes": "197727",
+            "blob_error": ""
+          },
+          {
+            "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+            "oid_exit": 0,
+            "oid": "34d9df8feb4fe74308fd65c052ff4b160733aef1",
+            "error": "",
+            "blob_exit": 0,
+            "blob_bytes": "397038",
+            "blob_error": ""
+          }
+        ]
+      },
+      "stderr": ""
+    }
+  }
+}

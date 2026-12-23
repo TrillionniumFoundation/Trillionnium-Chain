@@ -1,0 +1,68 @@
+{
+  "schema": "trnm-current-hia-wrapper-readonly-review-v1",
+  "base_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "qualifier_ast_unchanged_functions": [
+    "check_new_binding",
+    "checked_predecessor_binding",
+    "execute_mode",
+    "frozen_qualifier",
+    "module",
+    "reviewed_link_searches"
+  ],
+  "qualifier_ast_changed_functions": [
+    "main"
+  ],
+  "qualifier_added_functions": [],
+  "frozen_sources": {
+    "hia/platform/node_init_cleanup_v1/store_original.py": {
+      "unchanged": true,
+      "bytes": 3154,
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "unchanged": true,
+      "bytes": 3708,
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "unchanged": true,
+      "bytes": 39024,
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "unchanged": true,
+      "bytes": 28225,
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "hia/platform/node_init_cleanup_v1/qualify.py": {
+      "unchanged": true,
+      "bytes": 26036,
+      "sha256": "2a67df0d19c7c2ae396a85b9dd26bbd783b390c0971115f2db83478f896acb3c"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "unchanged": true,
+      "bytes": 18950,
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "hia/platform/node_directory_sync_v1/store_original.py": {
+      "unchanged": true,
+      "bytes": 1490,
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "hia/platform/node_directory_sync_v1/store_inverse.json": {
+      "unchanged": true,
+      "bytes": 863,
+      "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85"
+    },
+    "hia/tests/test_node_directory_sync_original.py": {
+      "unchanged": true,
+      "bytes": 1605,
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    }
+  },
+  "source_review_conclusion": "Current refresh, builder and Node qualifier bind the exact current store and full fifteen-test account-query source; historical source recovery is additive and old source hashes remain intact.",
+  "remaining_standalone_entry": "qualify.py still selects the frozen directory original tests against current source; actual two-case run has one error. Current-wrapper adaptation is being coordinated separately.",
+  "native_executed": false,
+  "whole_node_qualified": false,
+  "production_activation": false
+}

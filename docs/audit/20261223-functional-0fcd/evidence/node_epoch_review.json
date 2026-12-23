@@ -1,0 +1,100 @@
+{
+  "schema": "chain-node-active-read-epoch-source-review-v1",
+  "reviewer": "hepta_integration",
+  "mode": "independent-read-only-source-review",
+  "baseline_head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "decision": "NO_BLOCKING_SOURCE_FINDING",
+  "changed_file_identities": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6",
+      "git_blob": "8c2c900852ef2c58ab46a8bfa550949c82d7783f",
+      "baseline_git_blob": "e16f2b808741fde51d2b82cb09aebb622f48abe8"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs",
+      "bytes": 28237,
+      "sha256": "aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079",
+      "git_blob": "7d4451b25dc4701aa30cb24b74a53f4d02ab12c0",
+      "baseline_git_blob": "c8567475a36cf449d9fd2b33363a545fbd4704ab"
+    }
+  ],
+  "supporting_unchanged_files": [
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs",
+      "sha256": "48ef6eea4a08a8fd30c0391b8b6a4741e4fef30a3a1bd057f5b4ca3b56161397",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/native_authenticated/post_write_readback.rs",
+      "sha256": "0300641717d460097a5e6172184b0129db6b0d734967d409de623d8fe7eb9605",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/append_readback_tests.rs",
+      "sha256": "93054fdbb3f32e2df9ee76fb0f8adbfe5812383d9b99121739e99f1f651d9930",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store/reorg_readback_tests.rs",
+      "sha256": "78b8541e0d1da0d04239b72137cd99543a0f0882d552e545f3e9fea01bc931d8",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/native_ancestry_commit_tests.rs",
+      "sha256": "4753e28e3ca9cb5c4a6ad6852bb624d58a2ef00fa6187e7feed84abe33475557",
+      "unchanged_from_baseline": true
+    }
+  ],
+  "static_structure_checks": {
+    "store_equals_baseline_plus_only_two_epoch_observations_and_comment": true,
+    "all_original_test_file_bytes_retained_as_prefix": true,
+    "original_test_count": 11,
+    "candidate_test_count": 15,
+    "new_tests": [
+      "native_active_read_epoch_refuses_final_same_connection_row_write",
+      "native_active_read_epoch_refuses_final_generation_restore",
+      "native_active_read_epoch_refuses_final_foreign_commit",
+      "native_active_read_epoch_preserves_readonly_and_typed_cancellation"
+    ]
+  },
+  "findings": [
+    {
+      "subject": "normal_read_path",
+      "result": "consistent_with_existing_readonly_contract",
+      "reason": "The observation starts after the initial successful progress callback. Namespace, active, slot, complete KV/canonical/dimension checks, continuity, record/root checks and authenticated graph verification remain. Their normal read path and in-memory caches add no intended SQL row writes. Completed earlier writes are included in the starting total_changes baseline; stable reads and ordinary post-write readback remain eligible."
+    },
+    {
+      "subject": "post_write_error_precedence",
+      "result": "preserved_for_original_readback_refusals",
+      "reason": "The original active/slot check and PostWriteReadback.validate_consumed still run before the new tail epoch comparison. A consumed readback hit invalidated by a later write keeps its original NATIVE_POST_WRITE_CHANGED local-integrity refusal rather than being replaced with STALE_VIEW. Earlier validation errors return through the same question-mark paths."
+    },
+    {
+      "subject": "typed_cancellation",
+      "result": "preserved_by_source_order",
+      "reason": "All original progress calls remain. A callback returning PublicRequestCancelled or PublicMutationCpuBudget exits before the added tail observation; the new fourth test checks the exact typed error, requires_owner_stop=false, logical rows, autocommit, retry and cold reopen."
+    },
+    {
+      "subject": "publication_fence",
+      "result": "retained_and_extended",
+      "reason": "publish_commitment is still after every original successful check and now after the epoch equality check. An observed late row write or foreign connection data commit cannot publish a newly validated commitment through this success path."
+    },
+    {
+      "subject": "new_test_scope",
+      "result": "defensive_local_epoch_controls_only",
+      "reason": "Three refusal controls inject a final callback same-connection row write, generation write/restore, or separate-connection committed generation write/restore. The foreign-commit case explicitly checks autocommit and actual data_version change. All four tests run both legacy and authenticated backends and retain logical state/reopen checks. These are direct local fault injections, not evidence of a remotely reachable SQL mutation or remote exploit."
+    }
+  ],
+  "blocking_findings": [],
+  "limits": [
+    "Source review only. No Cargo, Rust test, Clippy, build or native experiment was run by this reviewer; parent validation remains separate and pending at review creation.",
+    "The epoch is database-wide and intentionally conservative: an observed row write/foreign commit can reject even when logical rows are restored. This is not a promise of success under concurrent writers or a substitute for the original Node owner exclusion.",
+    "The two existing SQLite observations do not authenticate arbitrary filesystem tampering, all DDL/transaction changes, real-world source independence or general concurrency safety. Original PostWriteReadback transaction-scope protections remain authoritative.",
+    "An added initial PRAGMA observation can itself fail before namespace validation; on the successful read path the original namespace/root/active checks are mandatory and are not bypassed. No global guarantee that every database I/O failure retains an identical first diagnostic is claimed."
+  ],
+  "cargo_executed_by_reviewer": false,
+  "native_tests_executed_by_reviewer": false,
+  "remote_exploit_established": false,
+  "production_acceptance_granted": false
+}

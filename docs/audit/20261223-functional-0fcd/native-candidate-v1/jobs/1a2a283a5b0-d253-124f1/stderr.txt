@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['python3', '/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/run_native_epoch_validation.py', '/home/qian-qi/chain-audit-0fcd639f67e3-20261223', '/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/node-epoch-candidate-v1']' returned non-zero exit status 1.

@@ -1,0 +1,20 @@
+{
+  "purpose": "Confirm regression input changes PRAGMA data_version; not native Node result",
+  "sqlite_version": "3.55.0",
+  "observations": [
+    {
+      "input": "foreign-noop-update",
+      "before": 2,
+      "after": 2,
+      "reader_generation": 0,
+      "other_in_transaction": false
+    },
+    {
+      "input": "foreign-write-restore-two-commits",
+      "before": 2,
+      "after": 3,
+      "reader_generation": 0,
+      "other_in_transaction": false
+    }
+  ]
+}

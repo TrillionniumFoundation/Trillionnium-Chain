@@ -1,0 +1,36 @@
+test_cached_intent_default_operations_and_commit_cut_order_remain (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_cached_intent_default_operations_and_commit_cut_order_remain) ... ok
+test_exact_whole_store_recovers_frozen_node14_parent (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_exact_whole_store_recovers_frozen_node14_parent) ... ERROR
+test_existing_initialization_tests_remain_byte_exact (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_existing_initialization_tests_remain_byte_exact) ... ERROR
+test_mutation_outside_selected_region_or_in_original_test_is_refused (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_mutation_outside_selected_region_or_in_original_test_is_refused) ... ok
+test_path_boundary_has_no_host_nul_utf8_trim_or_filesystem_fallback (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_path_boundary_has_no_host_nul_utf8_trim_or_filesystem_fallback) ... ok
+test_selected_cfg_or_call_mutation_and_rollback_cannot_impersonate_current (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_selected_cfg_or_call_mutation_and_rollback_cannot_impersonate_current) ... ok
+
+======================================================================
+ERROR: test_exact_whole_store_recovers_frozen_node14_parent (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_exact_whole_store_recovers_frozen_node14_parent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/tests/test_node_init_cleanup_original.py", line 18, in test_exact_whole_store_recovers_frozen_node14_parent
+    parent = original.read_original_store(ROOT)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/platform/node_init_cleanup_v1/store_original.py", line 45, in read_original_store
+    return recover_store((Path(root)/"trillionnium/crates/trnm-pon-node/src/store.rs").read_bytes())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/platform/node_init_cleanup_v1/store_original.py", line 25, in recover_store
+    raise ValueError("Current cleanup store identity differs")
+ValueError: Current cleanup store identity differs
+
+======================================================================
+ERROR: test_existing_initialization_tests_remain_byte_exact (hia.tests.test_node_init_cleanup_original.NodeInitCleanupOriginalTests.test_existing_initialization_tests_remain_byte_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/tests/test_node_init_cleanup_original.py", line 22, in test_existing_initialization_tests_remain_byte_exact
+    parent = original.recover_store(self.raw)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/platform/node_init_cleanup_v1/store_original.py", line 25, in recover_store
+    raise ValueError("Current cleanup store identity differs")
+ValueError: Current cleanup store identity differs
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+FAILED (errors=2)

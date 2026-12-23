@@ -1,0 +1,144 @@
+{
+  "schema": "synthetic-joint-cleanup-receipt-v1",
+  "scope": "only this task generated preflight, preflight_frozen and validation_local files",
+  "removed_files": [
+    {
+      "path": "preflight/results_summary.json",
+      "bytes": 51468,
+      "sha256": "a73106c5928cdfed10f8cf199bdd31932577f9bbd85df1738742bbcfc77ae94c"
+    },
+    {
+      "path": "preflight/experiment.py",
+      "bytes": 25813,
+      "sha256": "0b7cb11b0336f42e3e429c275c6cf1a3c9f5b3bb4a4bbaefbc8c5480b3b6e302"
+    },
+    {
+      "path": "preflight/numerical_validation.json",
+      "bytes": 4048,
+      "sha256": "573f8cf463c67e2a4f21cbd5473ec5e4d83e75b9b5204ae7d713f79ee692e932"
+    },
+    {
+      "path": "preflight/root_distributions.json",
+      "bytes": 6606,
+      "sha256": "51874bcebeba95706cbcae8fe4a34761e30df5ead54da91b4d644cd8d2b94f96"
+    },
+    {
+      "path": "preflight/seeds.json",
+      "bytes": 903,
+      "sha256": "74d7445a04f9ad79cafb3cc973fa08303fa1f8961bf0b19515de6d765486a88f"
+    },
+    {
+      "path": "preflight/experiment_bundle.zip",
+      "bytes": 49208,
+      "sha256": "6df5d0051ce5fe7db82098ac424e5158d33b49e3beea3192736d297d3ccb585b"
+    },
+    {
+      "path": "preflight/context_metrics.json",
+      "bytes": 294033,
+      "sha256": "5cbd6d75ddd07e27a0ed0fb20eb4a099607606989e4f7b1eb7f09b15718c031f"
+    },
+    {
+      "path": "preflight/training_counts.csv.gz",
+      "bytes": 3071,
+      "sha256": "41ea1840689021bbe6958984dc809b3e9219fd00aa3b757ed3b7640e74a3c516"
+    },
+    {
+      "path": "preflight_frozen/results_summary.json",
+      "bytes": 51468,
+      "sha256": "a73106c5928cdfed10f8cf199bdd31932577f9bbd85df1738742bbcfc77ae94c"
+    },
+    {
+      "path": "preflight_frozen/experiment.py",
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d"
+    },
+    {
+      "path": "preflight_frozen/numerical_validation.json",
+      "bytes": 4048,
+      "sha256": "573f8cf463c67e2a4f21cbd5473ec5e4d83e75b9b5204ae7d713f79ee692e932"
+    },
+    {
+      "path": "preflight_frozen/root_distributions.json.gz",
+      "bytes": 1444,
+      "sha256": "1e50fbd40144e79d243617d48d7056357d2b1aa14c78555ac67fc22555261ad1"
+    },
+    {
+      "path": "preflight_frozen/seeds.json",
+      "bytes": 903,
+      "sha256": "74d7445a04f9ad79cafb3cc973fa08303fa1f8961bf0b19515de6d765486a88f"
+    },
+    {
+      "path": "preflight_frozen/experiment_bundle.zip",
+      "bytes": 49463,
+      "sha256": "8571a417ced17ca941736b9da3666391f45052e61f19e1754d71242dcc3e59b7"
+    },
+    {
+      "path": "preflight_frozen/context_metrics.json",
+      "bytes": 294033,
+      "sha256": "5cbd6d75ddd07e27a0ed0fb20eb4a099607606989e4f7b1eb7f09b15718c031f"
+    },
+    {
+      "path": "preflight_frozen/training_counts.csv.gz",
+      "bytes": 3071,
+      "sha256": "41ea1840689021bbe6958984dc809b3e9219fd00aa3b757ed3b7640e74a3c516"
+    },
+    {
+      "path": "validation_local/results_summary.json",
+      "bytes": 51761,
+      "sha256": "b5988e0e4c52f141f28d70483fc555aaf623e243e6e5b979ec8e3fb7fcba4715"
+    },
+    {
+      "path": "validation_local/numerical_validation.json",
+      "bytes": 4048,
+      "sha256": "573f8cf463c67e2a4f21cbd5473ec5e4d83e75b9b5204ae7d713f79ee692e932"
+    },
+    {
+      "path": "validation_local/root_distributions.json.gz",
+      "bytes": 659132,
+      "sha256": "bb93c17f80f02af130cddd0a8d716d9564a2f121d495ee3c3a5a545743cbd0bb"
+    },
+    {
+      "path": "validation_local/seeds.json",
+      "bytes": 30833,
+      "sha256": "1e38f32ce3be4803b7bd03c76efb5ece9de9323628f502c74aeba65012cb1c00"
+    },
+    {
+      "path": "validation_local/experiment_bundle.zip",
+      "bytes": 3323428,
+      "sha256": "ebd462da4f05392dfa8efe34ea7d6f781bea7740cecae689a595a4cde174a82d"
+    },
+    {
+      "path": "validation_local/context_metrics.json",
+      "bytes": 315548,
+      "sha256": "b45fe4927e3eac1bddec3d787996df4089730c96efcc48f5ab9a7f23e49104eb"
+    },
+    {
+      "path": "validation_local/training_counts.csv.gz",
+      "bytes": 2803966,
+      "sha256": "b80f17e5bf784fb5f62d03dc39a04f4fdcdf79ea30151969c3d994599efb2b99"
+    }
+  ],
+  "removed_bytes": 8055009,
+  "unexpected_files_preserved": [],
+  "retained_diagnostic_files": {
+    "preflight": [
+      "config.json",
+      "run_manifest.json"
+    ],
+    "preflight_frozen": [
+      "config.json",
+      "run_manifest.json"
+    ],
+    "validation_local": [
+      "config.json",
+      "experiment.py",
+      "run_manifest.json"
+    ]
+  },
+  "final_archive_path": "local_fallback/experiment_bundle.zip",
+  "final_archive_sha256_before_and_after": "31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3",
+  "final_source_sha256_before_and_after": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+  "old_engineering_source_sha256_before_and_after": "3cd5f6d4e0e9b4fdb2a5231fdf15743590f0f59227368dc880ac52459f76e3eb",
+  "local_fallback_directory_untouched": true,
+  "reason_for_retaining_final_extracted_files": "Parent and independent checker are actively consuming the final scientific run; only earlier-run duplicate datasets and archives were removed."
+}

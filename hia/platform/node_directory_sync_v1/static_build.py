@@ -24,16 +24,19 @@ MEMBERS = ("node_directory_sync_step.o", "node_directory_sync_transport.o")
 SOURCES = tuple(PREFIX + name for name in (
     "step.hepta", "linux_x64.S", "node_directory_sync.h", "CONTRACT.md", "static_build.py",
     "install_publication.py", "store_original.py", "store_inverse.json",
-    "qualify.py", "qualify_node.py", "refresh_predecessor.py"
+    "qualify.py", "qualify_node.py", "refresh_predecessor.py",
+    "active_read_epoch_original.py", "active_read_epoch_inverse.json"
 )) + ("hia/platform/node_init_cleanup_v1/step.hepta", UTILS,
        "config/hia-migration-additions-v2.json",
        "hia/tests/node_directory_sync_vectors.py",
        "hia/tests/test_node_directory_sync_step.py",
        "hia/tests/test_node_directory_sync_original.py",
        "hia/tests/rust_node_directory_sync_boundary.rs",
-       "hia/tests/test_node_directory_sync_qualification.py")
+       "hia/tests/test_node_directory_sync_qualification.py",
+       "hia/tests/test_active_read_epoch_original.py")
 REQUIRED_CALLERS = (
     "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
     "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",

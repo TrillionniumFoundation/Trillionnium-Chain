@@ -3692,6 +3692,7 @@ impl Node {
                 .observe(native_authenticated::HistoryStage::ReadActive)
         });
         progress()?;
+        let epoch = self.admission_state_epoch()?;
         self.namespace()?;
         let (tip, generation) = self.active()?;
         let slot = self.slot()?;
@@ -3731,6 +3732,9 @@ impl Node {
         if let Some(scope) = readback {
             scope.validate_consumed(&self.db)?;
         }
+        // Head/slot equality can miss row writes restored by a callback or a
+        // foreign data commit. Keep the readback owner's integrity refusal above.
+        ensure(self.admission_state_epoch()? == epoch, "STALE_VIEW")?;
         self.publish_commitment(tip, generation, slot, prepared);
         Ok((tip, generation, state))
     }

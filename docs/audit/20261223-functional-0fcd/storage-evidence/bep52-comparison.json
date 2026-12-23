@@ -1,0 +1,50 @@
+{
+  "schema": "chain-bep52-diagnostic-comparison-v1",
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "baseline_tests": 147,
+  "serial_tests": 147,
+  "test_names_identical": true,
+  "removed_tests": [],
+  "added_tests": [],
+  "baseline_failures": [
+    "cell::bep52_peer::tests::tcp_slow_fragmented_handshake_does_not_renew_original_deadline",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_metadata_and_keepalives_cannot_renew_the_metadata_request_timer",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_handshake_write_retains_exact_original_send_allowance",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_setup_rejects_wrong_identity_metadata_and_correlation_before_any_chunk",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier"
+  ],
+  "serial_status_of_each_baseline_failure": {
+    "cell::bep52_peer::tests::tcp_slow_fragmented_handshake_does_not_renew_original_deadline": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_ready_supplier_finishes_before_stalled_setup_consumes_original_deadline": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_metadata_and_keepalives_cannot_renew_the_metadata_request_timer": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_partial_handshake_write_retains_exact_original_send_allowance": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_controls::parallel_slow_setup_observation_keeps_original_deadline_and_verified_payload": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_setup_rejects_wrong_identity_metadata_and_correlation_before_any_chunk": "ok",
+    "cell::bep52_storage::peer::tests::window::parallel_setup_controls::parallel_stalled_first_handshake_does_not_hide_the_ready_second_supplier": "ok"
+  },
+  "serial_passes": 147,
+  "serial_failures": 0,
+  "remote_copy_validation": {
+    "storage-bep52-serial-unchanged-01.stdout": {
+      "bytes": 34993,
+      "sha256": "9be21c7d706733e2a034aa40939d4f3d6296cce7ead6b94eac40fb7c86b93191",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01.stdout",
+      "local_copy_identical": true
+    },
+    "storage-bep52-serial-unchanged-01.stderr": {
+      "bytes": 215,
+      "sha256": "8828d6d5be580ab5a329a92161d9d67b9af6a2e76eb935abd31cff4ac920d564",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01.stderr",
+      "local_copy_identical": true
+    },
+    "storage-bep52-serial-unchanged-01.json": {
+      "bytes": 5830,
+      "sha256": "1938fe968c0d5031b9829fce28867f1e52856259e406332ac5156b2f603f6a4e",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/storage-bep52-serial-unchanged-01.json",
+      "local_copy_identical": true
+    }
+  },
+  "interpretation": "Serial unchanged-source functional execution passes. Original default-parallel failure remains retained. No causal isolation of all host resources and no throughput or production qualification claim."
+}

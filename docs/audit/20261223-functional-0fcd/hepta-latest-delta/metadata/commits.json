@@ -1,0 +1,822 @@
+[
+  {
+    "sha": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+    "node_id": "C_kwDOTrgxoNoAKGQ3YjhiMmM5ZjViZjM2MDFiZWNmY2Y4ZDdkMzc5NjdhYmQ3ZGJlYjM",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:25:33Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:25:33Z"
+      },
+      "message": "research(ndu): publish result figures and scoped verification logs",
+      "tree": {
+        "sha": "b76cf5db99d029a8a64a69c5ff4470af2956e57a",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b76cf5db99d029a8a64a69c5ff4470af2956e57a"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/52eaffcde506eb07c23733f0af179b07ed3a0ae4"
+      }
+    ]
+  },
+  {
+    "sha": "52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+    "node_id": "C_kwDOTrgxoNoAKDUyZWFmZmNkZTUwNmViMDdjMjM3MzNmMGFmMTc5YjA3ZWQzYTBhZTQ",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:17:12Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:17:12Z"
+      },
+      "message": "research(ndu): preserve full synthetic counts independent audit and execution chronology",
+      "tree": {
+        "sha": "d8e4fa69a9e17497c7dc7432188280503e46b64e",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d8e4fa69a9e17497c7dc7432188280503e46b64e"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/52eaffcde506eb07c23733f0af179b07ed3a0ae4/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "379cf946f195d3a46fca7a08138da6b699d47deb",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/379cf946f195d3a46fca7a08138da6b699d47deb",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/379cf946f195d3a46fca7a08138da6b699d47deb"
+      }
+    ]
+  },
+  {
+    "sha": "379cf946f195d3a46fca7a08138da6b699d47deb",
+    "node_id": "C_kwDOTrgxoNoAKDM3OWNmOTQ2ZjE5NWQzYTQ2ZmNhN2EwODEzOGRhNmI2OTlkNDdkZWI",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:15:29Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:15:29Z"
+      },
+      "message": "test(ndu): qualify independent checker and preserve nonblind freeze chronology",
+      "tree": {
+        "sha": "796c0a8760b01d64bc69d83d589d97014a8f92a4",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/796c0a8760b01d64bc69d83d589d97014a8f92a4"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/379cf946f195d3a46fca7a08138da6b699d47deb",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/379cf946f195d3a46fca7a08138da6b699d47deb",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/379cf946f195d3a46fca7a08138da6b699d47deb",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/379cf946f195d3a46fca7a08138da6b699d47deb/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/42ced2b751184c5ace0ed76bd50f43f79af1a4b5"
+      }
+    ]
+  },
+  {
+    "sha": "42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+    "node_id": "C_kwDOTrgxoNoAKDQyY2VkMmI3NTExODRjNWFjZTBlZDc2YmQ1MGY0M2Y3OWFmMWE0YjU",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:13:52Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:13:52Z"
+      },
+      "message": "research(ndu): independently reconstruct paired-law decisions and root utility",
+      "tree": {
+        "sha": "bfd651eb05fe1b08a8704c5cda7df5d007c2d076",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/bfd651eb05fe1b08a8704c5cda7df5d007c2d076"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/42ced2b751184c5ace0ed76bd50f43f79af1a4b5",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/42ced2b751184c5ace0ed76bd50f43f79af1a4b5/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/278b96d6bf95685d1d81f27013cc38b9857c6a7d"
+      }
+    ]
+  },
+  {
+    "sha": "278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+    "node_id": "C_kwDOTrgxoNoAKDI3OGI5NmQ2YmY5NTY4NWQxZDgxZjI3MDEzY2MzOGI5ODU3YzZhN2Q",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:12:54Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:12:54Z"
+      },
+      "message": "research(ndu): retain frozen paired-law control experiment and measured results",
+      "tree": {
+        "sha": "c1b61e94552bc904189130345853b8347724fcfa",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c1b61e94552bc904189130345853b8347724fcfa"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/278b96d6bf95685d1d81f27013cc38b9857c6a7d",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/278b96d6bf95685d1d81f27013cc38b9857c6a7d/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "868c650335f0adfbe83f6b260da9f18fc5ed4557",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/868c650335f0adfbe83f6b260da9f18fc5ed4557",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/868c650335f0adfbe83f6b260da9f18fc5ed4557"
+      }
+    ]
+  },
+  {
+    "sha": "868c650335f0adfbe83f6b260da9f18fc5ed4557",
+    "node_id": "C_kwDOTrgxoNoAKDg2OGM2NTAzMzVmMGFkZmJlODNmNmIyNjBkYTlmMThmYzVlZDQ1NTc",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:11:44Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T11:11:44Z"
+      },
+      "message": "feat(bellman): evaluate complete joint candidate tables within aggregate budgets",
+      "tree": {
+        "sha": "a8eda9103674d7f46af070cdc48bbbc4d9efa4c8",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a8eda9103674d7f46af070cdc48bbbc4d9efa4c8"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/868c650335f0adfbe83f6b260da9f18fc5ed4557",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/868c650335f0adfbe83f6b260da9f18fc5ed4557",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/868c650335f0adfbe83f6b260da9f18fc5ed4557",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/868c650335f0adfbe83f6b260da9f18fc5ed4557/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6a2f35d4ae7a89732aeeffea12bfd8e0de093981"
+      }
+    ]
+  },
+  {
+    "sha": "6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+    "node_id": "C_kwDOTrgxoNoAKDZhMmYzNWQ0YWU3YTg5NzMyYWVlZmZlYTEyYmZkOGUwZGUwOTM5ODE",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:51:14Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:51:14Z"
+      },
+      "message": "docs(ndu): specify joint generation control assumptions and integration seams",
+      "tree": {
+        "sha": "dfa059f1f0f29582e45c4d68418bc23a26068241",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/dfa059f1f0f29582e45c4d68418bc23a26068241"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6a2f35d4ae7a89732aeeffea12bfd8e0de093981",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/6a2f35d4ae7a89732aeeffea12bfd8e0de093981/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fdf5fe1738fc9adc81e34357f9913c5a6a77e485"
+      }
+    ]
+  },
+  {
+    "sha": "fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+    "node_id": "C_kwDOTrgxoNoAKGZkZjVmZTE3MzhmYzlhZGM4MWUzNDM1N2Y5OTEzYzVhNmE3N2U0ODU",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:39:46Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:39:46Z"
+      },
+      "message": "feat(bellman): add frozen joint entropic backups and verified fitting\n\nPort the bounded fixed-eta empirical backup from research/ndu-portfolio-native-20261219-1786. Add continuation-gradient and pairing-sensitive choice regressions and reuse frozen dataset evidence membership. Validated with 58 scoped tests, clippy fix, and formatting; no production policy or general NDU solver is claimed.",
+      "tree": {
+        "sha": "60343d6fbac3a6f7c2b841634506a98f0322783c",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/60343d6fbac3a6f7c2b841634506a98f0322783c"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/fdf5fe1738fc9adc81e34357f9913c5a6a77e485",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/fdf5fe1738fc9adc81e34357f9913c5a6a77e485/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "5b8a332fd508204fccb837e7bda1567e57e135d2",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/5b8a332fd508204fccb837e7bda1567e57e135d2",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5b8a332fd508204fccb837e7bda1567e57e135d2"
+      }
+    ]
+  },
+  {
+    "sha": "5b8a332fd508204fccb837e7bda1567e57e135d2",
+    "node_id": "C_kwDOTrgxoNoAKDViOGEzMzJmZDUwODIwNGZjY2I4MzdlN2JkYTE1NjdlNTdlMTM1ZDI",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:37:22Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T10:37:22Z"
+      },
+      "message": "feat(bellman): preserve paired empirical outcome and next-state laws\n\nIntegrate the bounded research implementation from 0da0c244 without changing the marginal compatibility API. All 49 crate tests pass before scoped Clippy and formatting; production observation ownership remains separate.",
+      "tree": {
+        "sha": "7420e83e705158bf1f0629f864f784558ef480df",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7420e83e705158bf1f0629f864f784558ef480df"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/5b8a332fd508204fccb837e7bda1567e57e135d2",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/5b8a332fd508204fccb837e7bda1567e57e135d2",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/5b8a332fd508204fccb837e7bda1567e57e135d2",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/5b8a332fd508204fccb837e7bda1567e57e135d2/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/17568f4011b1947a3731dbc764689244b6ef0ac5",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17568f4011b1947a3731dbc764689244b6ef0ac5"
+      }
+    ]
+  },
+  {
+    "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "node_id": "C_kwDOTrgxoNoAKDE3NTY4ZjQwMTFiMTk0N2EzNzMxZGJjNzY0Njg5MjQ0YjZlZjBhYzU",
+    "commit": {
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T05:35:08Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-23T05:35:08Z"
+      },
+      "message": "Seal independent moving-feature audit before the first real executions\n\nFreeze archive, initialization, shared-clock boundary, head algebra, baseline and timing checks. Require each independently rounded normal residual to satisfy the original strict 1e-10 solver gate. Preserve the prior seed47 precision rationale and declare the retained x/v trajectory scope explicitly.",
+      "tree": {
+        "sha": "abf7a3bbc5561138901591b044398a838a62d576",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/abf7a3bbc5561138901591b044398a838a62d576"
+      },
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17568f4011b1947a3731dbc764689244b6ef0ac5",
+    "comments_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/17568f4011b1947a3731dbc764689244b6ef0ac5/comments",
+    "author": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "ProfHepta",
+      "id": 102159240,
+      "node_id": "U_kgDOBhbTiA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/ProfHepta",
+      "html_url": "https://github.com/ProfHepta",
+      "followers_url": "https://api.github.com/users/ProfHepta/followers",
+      "following_url": "https://api.github.com/users/ProfHepta/following{/other_user}",
+      "gists_url": "https://api.github.com/users/ProfHepta/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/ProfHepta/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/ProfHepta/subscriptions",
+      "organizations_url": "https://api.github.com/users/ProfHepta/orgs",
+      "repos_url": "https://api.github.com/users/ProfHepta/repos",
+      "events_url": "https://api.github.com/users/ProfHepta/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/ProfHepta/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "3a62facdc40a401a4d86200bfba09d6d000fc133",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/3a62facdc40a401a4d86200bfba09d6d000fc133",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3a62facdc40a401a4d86200bfba09d6d000fc133"
+      }
+    ]
+  }
+]

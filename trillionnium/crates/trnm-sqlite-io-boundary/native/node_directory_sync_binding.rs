@@ -1,9 +1,9 @@
 // Generated from the complete emitted source interval; no execution claim.
 pub const COMPILER_SHA256: &str =
     "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
-pub const MANIFEST_BYTES: usize = 8911;
+pub const MANIFEST_BYTES: usize = 9682;
 pub const MANIFEST_SHA256: &str =
-    "fc80f83a2db93807ffe246fcdb2b4d2ae4a639516041c9659de454fd88bd77f4";
+    "f41e5e2c9e9abc76e596023cd2b5826ea6c8e898eb5bd79177333f038fab91f1";
 pub const ARCHIVE_BYTES: usize = 27848;
 pub const ARCHIVE_SHA256: &str = "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365";
 pub const ARCHIVE_HEX_BYTES: usize = 55697;
@@ -26,6 +26,16 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "8bce58e97f59eeda9648905a9603137568e64dbfce7d4275221203464e9c8293",
     ),
     (
+        "hia/platform/node_directory_sync_v1/active_read_epoch_inverse.json",
+        4194,
+        "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9",
+    ),
+    (
+        "hia/platform/node_directory_sync_v1/active_read_epoch_original.py",
+        2552,
+        "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908",
+    ),
+    (
         "hia/platform/node_directory_sync_v1/install_publication.py",
         4375,
         "ee5f8f74909d7dd64afa652b116567cadb5a750aea072c10728f5c7aba5a06c9",
@@ -42,23 +52,23 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/platform/node_directory_sync_v1/qualify.py",
-        7294,
-        "92c2487777833145681c508204f723a180ace6669593a8d42db419a8e853aea8",
+        9870,
+        "a955171f1d14932a2d62b76df8f6fc631713767db86082cc01f6d3099edc37ad",
     ),
     (
         "hia/platform/node_directory_sync_v1/qualify_node.py",
-        20414,
-        "6ade7a1d75b47d8da3f4b4453da198dbaad34a7ec3edd81eb4a9a97e30c188e8",
+        20425,
+        "93557b9bf217792268ecc04a6ebe341228c4ca53e05a65ad81998f34608f3e4b",
     ),
     (
         "hia/platform/node_directory_sync_v1/refresh_predecessor.py",
-        10401,
-        "41e7366aaa05a4513c5c9bc5d78743e3749af0560d109bf210022bcd7b03ad52",
+        12226,
+        "2a441a206d824c3d9a221a84e5ec443f6eb09e71586c55d00aa6eea77522a944",
     ),
     (
         "hia/platform/node_directory_sync_v1/static_build.py",
-        8797,
-        "22abafe9b00e7b89728a54fa44c66b30be9c87b4c86f5b150beb170d1368b3fb",
+        8998,
+        "041f20cecd629b8d9825a31f6ea27b668b876f006e82e6c0d7832dff54be8269",
     ),
     (
         "hia/platform/node_directory_sync_v1/step.hepta",
@@ -96,14 +106,19 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da",
     ),
     (
+        "hia/tests/test_active_read_epoch_original.py",
+        4557,
+        "ac9c539df3ddc7b1eb2b410ce54627f3b57f0490168a0d822bc49a02cfc99e1f",
+    ),
+    (
         "hia/tests/test_node_directory_sync_original.py",
         1605,
         "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88",
     ),
     (
         "hia/tests/test_node_directory_sync_qualification.py",
-        3151,
-        "699f51e72ecc31a3572ef9c811fcc81168617d2e633d1bf049d0ccf1357a2fe6",
+        6897,
+        "da67ee74012188f79576543252e7a68ae02e63669171da7439ad92aefdea607c",
     ),
     (
         "hia/tests/test_node_directory_sync_step.py",
@@ -121,9 +136,14 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
         "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
     ),
     (
+        "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs",
+        28237,
+        "aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079",
+    ),
+    (
         "trillionnium/crates/trnm-pon-node/src/store.rs",
-        397031,
-        "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073",
+        397314,
+        "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6",
     ),
     (
         "trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs",

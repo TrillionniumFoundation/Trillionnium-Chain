@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_node_directory_sync_original"
+  ],
+  "returncode": 1,
+  "source_before": {
+    "hia/tests/test_node_directory_sync_original.py": {
+      "bytes": 1605,
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    },
+    "hia/platform/node_directory_sync_v1/store_original.py": {
+      "bytes": 1490,
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "hia/platform/node_directory_sync_v1/qualify.py": {
+      "bytes": 7294,
+      "sha256": "92c2487777833145681c508204f723a180ace6669593a8d42db419a8e853aea8"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "source_after": {
+    "hia/tests/test_node_directory_sync_original.py": {
+      "bytes": 1605,
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    },
+    "hia/platform/node_directory_sync_v1/store_original.py": {
+      "bytes": 1490,
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "hia/platform/node_directory_sync_v1/qualify.py": {
+      "bytes": 7294,
+      "sha256": "92c2487777833145681c508204f723a180ace6669593a8d42db419a8e853aea8"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "native_executed": false,
+  "whole_node_qualified": false,
+  "production_activation": false
+}

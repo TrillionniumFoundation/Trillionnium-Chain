@@ -15,6 +15,10 @@ import subprocess
 import sys
 import time
 import static_build
+import active_read_epoch_original
+
+STORE = "trillionnium/crates/trnm-pon-node/src/store.rs"
+ORIGINAL_TEST = "hia/tests/test_node_directory_sync_original.py"
 
 def identity(raw):
     return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
@@ -31,6 +35,28 @@ def run(output,name,argv,root,env,timeout=120):
     if result.returncode:
         raise ValueError("qualification command failed: "+name)
     return result
+def original_source_root(root,output):
+    # This private tree is only for the unchanged historical source tests.
+    # Native compilation below always uses the actual current root.
+    active_read_epoch_original.verify_historical_sources(root)
+    pins=active_read_epoch_original.contract()["historical_sources"]
+    original=output/"historical-original-source-root"
+    original.mkdir(mode=0o700)
+    files={}
+    for name,expected in pins.items():
+        raw=(root/name).read_bytes()
+        if identity(raw)!=expected:raise ValueError("historical source changed while copying: "+name)
+        path=original/name;path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(raw);files[name]=identity(raw)
+    raw=active_read_epoch_original.recover_store((root/STORE).read_bytes())
+    path=original/STORE;path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_bytes(raw);files[STORE]=identity(raw)
+    record={"scope":"exact historical 808 source tests only",
+            "reference_commit":"8089632b9307882fdade69e20d951bcdcf6d3d15",
+            "root":str(original),"files":files,
+            "source_recovery_only":True,"native_executed":False}
+    save(output/"historical-original-source.json",record)
+    return original,record
 def symbol(path,name):
     result=subprocess.run(["nm","--defined-only",str(path)],capture_output=True,check=True,text=True)
     rows=[line.split() for line in result.stdout.splitlines() if line.split()[-1:]==[name]]
@@ -98,13 +124,24 @@ def main():
         "hia/tests/rust_node_directory_sync_boundary.rs",
         "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs",
     ]
+    source_paths=sorted(set(source_paths)|set(static_build.SOURCES)|set(static_build.REQUIRED_CALLERS)
+                        |set(active_read_epoch_original.contract()["historical_sources"]))
     base=static_build.utilities(root);before=base.capture(root,source_paths)
     run(output,"preflight",["bash","scripts/project-preflight.sh"],root,env)
     version=run(output,"rustc-version",[args.rustc,"--version","--verbose"],root,env).stdout.decode()
     if "release: 1.95.0\n" not in version:raise ValueError("original Rust 1.95.0 profile required")
+    original,source_record=original_source_root(root,output)
+    historical=run(output,"historical-original-tests",[
+        sys.executable,"-B",original/ORIGINAL_TEST,"-v"],original,env)
+    if not re.search(rb"(?m)^Ran 2 tests in [^\n]+\n\nOK\n\Z",historical.stderr):
+        raise ValueError("complete historical source test roster differs")
     pure=run(output,"pure",[
-        sys.executable,"-B","-m","unittest","-v","hia.tests.test_node_directory_sync_step",
-        "hia.tests.test_node_directory_sync_original"],root,env)
+        sys.executable,"-B","-m","unittest","-v","hia.tests.test_node_directory_sync_step"],root,env)
+    controls=run(output,"current-source-controls",[
+        sys.executable,"-B","-m","unittest","-v","hia.tests.test_active_read_epoch_original",
+        "hia.tests.test_node_directory_sync_qualification"],root,env)
+    if not re.search(rb"(?m)^Ran 14 tests in [^\n]+\n\nOK\n\Z",controls.stderr):
+        raise ValueError("complete current source control roster differs")
     elf=output/"rust-boundary-tests"
     run(output,"rust-build",[
         args.rustc,"--edition","2021","--test","-C","opt-level=0","-C","debuginfo=2",
@@ -117,11 +154,15 @@ def main():
         raise ValueError("complete standalone Rust test roster differs")
     after=base.capture(root,source_paths)
     if after!=before:raise ValueError("source changed during qualification")
+    if base.capture(original,source_record["files"])!=source_record["files"]:
+        raise ValueError("historical source changed during qualification")
     sys.path.insert(0,str(root))
     from hia.tests.node_directory_sync_vectors import vectors
     rows=vectors();wide=sum(len(row["arguments"][0])>(1<<20) for row in rows)
     report={"schema":"trnm.node-directory-sync.qualification.v1","status":"PASS",
             "sources":before,"source_interval_unchanged":True,
+            "historical_source_tests":{"tests_passed":2,**source_record},
+            "current_source_controls":{"tests_passed":14,"native_executed":False},
             "direct_pure_calls":len(rows)-wide,"selfhost_pure_calls":len(rows),
             "rust_tests_passed":8,"rust_profile":{"release":"1.95.0","opt_level":0,
             "debuginfo":2,"debug_assertions":True,"overflow_checks":True},

@@ -1,0 +1,23 @@
+{
+  "name": "source-negative",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.0723350048065186,
+  "scope": "original publication/source-integrity functional controls; no cryptanalysis or cryptographic qualification"
+}

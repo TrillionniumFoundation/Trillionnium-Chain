@@ -1,0 +1,169 @@
+{
+  "source_commit": "d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3",
+  "source_kind": "fixed-SHA GitHub API UTF-8 extraction",
+  "not_full_repository_checkout": true,
+  "files": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/AGENTS.md"
+    },
+    "codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md": {
+      "bytes": 15109,
+      "sha256": "c19084364217826befa5505836f7af6c2773b661332fefe2926c24fc955235fd",
+      "git_blob": "6932f455c4931fb383b63706b68dcaa8e7481a80",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md"
+    },
+    "codex-rs/hepta-bellman-operator/src/dataset_bound.rs": {
+      "bytes": 6045,
+      "sha256": "1bc6898c1e09befcf099ead8797bbc46af1c6a259cdb1e0259ab7c5f5d0f9c37",
+      "git_blob": "ce380a85020d14da0bc0a5e0ac133f167dddc6ef",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/dataset_bound.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs": {
+      "bytes": 7638,
+      "sha256": "c915394434b784223ff52a0a3744fde05b4611c189055a675ec134365fd4b6cb",
+      "git_blob": "bf1555fc52fc37a394532d31dd7b94dff5ecc553",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_action_table.rs": {
+      "bytes": 5404,
+      "sha256": "d4fb5c7e78c1680adb80bbde307210c19cb9878a4d0025a222d6d4ed53327c16",
+      "git_blob": "17acd6a685cb78b9a304fcee34b5c446b8e9de1c",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_action_table.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs": {
+      "bytes": 7893,
+      "sha256": "8bfcd0893316afe6623d199f3518b842707521100c2d9a12ae69d447b7dfb460",
+      "git_blob": "8ee69b57b23568d90c3d08461ec2c620ee2b1ab9",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_action_table_tests.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_entropic.rs": {
+      "bytes": 11877,
+      "sha256": "0fdad4530183906fb251080e5b1435f301988f108c67946204c04995f8d25d75",
+      "git_blob": "95c1739f70cd8a1baeb2be15a8c8cd9574be668c",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_entropic.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs": {
+      "bytes": 12234,
+      "sha256": "288d9942ba13f4fb634ce789c3bcd83fe35f69e89202f158552813b750be4637",
+      "git_blob": "2ce0eb3e80f0a2ce154bdf83511e72b13c2d8986",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_world_model.rs": {
+      "bytes": 10425,
+      "sha256": "880360613c7cd3400f8cdb7747b0d55f0ffad828d03157dafb7a6e62967a34b0",
+      "git_blob": "3b2712484c257e5ae2d61fb57fa523c6669e0cd3",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_world_model.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs": {
+      "bytes": 8330,
+      "sha256": "fbfb8c0ceb5be7d9214383e8afe4341ba6e47986f017785fe6b363d620755e0f",
+      "git_blob": "b1dc978db0a9f90607565e3803b20dfc47609e0a",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"
+    },
+    "codex-rs/hepta-bellman-operator/src/lib.rs": {
+      "bytes": 13096,
+      "sha256": "06bdf371c75e0bce3b441a8f19b5d971821a2a708a63dca93f0dd7134540b0e9",
+      "git_blob": "bafde6cf2ecb064d8b77835411fb64ed54f7c1af",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/codex-rs/hepta-bellman-operator/src/lib.rs"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md": {
+      "bytes": 6657,
+      "sha256": "d2704210b3e0edff83ff00df5a2d45077034a6388d5ad6b16cba24b15fa11039",
+      "git_blob": "e24993f2124d6bc3bd0bebf5b06725cd43f5cae3",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md": {
+      "bytes": 15905,
+      "sha256": "4bfb59b58c12523c02e8c0bc95a68ddfb481bbce6ecc0c415a6ef7f9893af902",
+      "git_blob": "34d2382675f13293772c3dbc443668ee0da1293d",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md": {
+      "bytes": 8917,
+      "sha256": "04065b0a78c3d95286da9495e619cb92ce17fbee86cf5f423b11dcaeb2f76d07",
+      "git_blob": "a97f692ea5fa840fecc86dd53d385f318784f7f9",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/cleanup_receipt.json": {
+      "bytes": 5089,
+      "sha256": "b9713ff8ba146e07956890143ce17d386c07458adeaacd206733e3c1db0c8873",
+      "git_blob": "387359020dd6b1c3ac3dc04b5d87d6889826bf1c",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/cleanup_receipt.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/experiment.py": {
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+      "git_blob": "c3a4c37776c11aa0301f12d060cbe24ae5fb69a7",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/experiment.py"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/run_manifest.json": {
+      "bytes": 1802,
+      "sha256": "426c89a932591984698476050d5bffa103c714ce4d9e3e31da661666cffe7d80",
+      "git_blob": "494a628d244e849c9bb7a12ca58b3c412e88e65c",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/run_manifest.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json": {
+      "bytes": 15556,
+      "sha256": "77b7784f53b30a25253e8bdba5656a230b4180df0ed3873fcd13045c008ac06a",
+      "git_blob": "d2b3f1692c6835ad69dab58c0e84f4a660b0ef5d",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/platform_receipt.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/README.md": {
+      "bytes": 3232,
+      "sha256": "a729f32a4660b35e69c42937e71b7cd935e59e908528d407e531a5c460e85c67",
+      "git_blob": "5dd0385363bafa123635774db3f1a593e2175066",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/README.md"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment.py": {
+      "bytes": 30056,
+      "sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16",
+      "git_blob": "c6fe07702803cf2bcf724b04a93679769bf3f98b",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment.py"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment_tests.py": {
+      "bytes": 11588,
+      "sha256": "558aee81c904c21cbbb6f6fa879dad56dcff3927f350c17bd49b11cf384256a3",
+      "git_blob": "4a25b68b3950a19f0d4dd3904494dc8946be6d29",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/audit_experiment_tests.py"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json": {
+      "bytes": 1962,
+      "sha256": "60bfaed23c9f3c050dce47992ad9d42b75eedd44fe82d2754328a5b73cd4cde9",
+      "git_blob": "81ec1eee248f705af7bec25c8ddb577ff7c47a1a",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/audit_summary.json": {
+      "bytes": 11939,
+      "sha256": "da76ad18c33db23bbbcad919164ceca5eb02981876ae000cb3fe4818a4f1b1db",
+      "git_blob": "4462fe57037c0d2799f715dfdd1b77862ced9a21",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/full_local_fallback_audit/audit_summary.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/independent/qualification_summary.json": {
+      "bytes": 875,
+      "sha256": "d8bca23d72b4d51a2aac98d3a6338b1091068c638123ba954016b223b186af98",
+      "git_blob": "3f7746cb0cd3ad30bcf3ba2cfbd9993286e1bc48",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/independent/qualification_summary.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/verification/github_actions_observation.json": {
+      "bytes": 1022,
+      "sha256": "ae0eb558c284737b352a4323a8431b58aefbe8bbc6ee744dc8b21b66937e6994",
+      "git_blob": "847dc380858cf954e64157e8c0f5d092b2909485",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/verification/github_actions_observation.json"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_clippy.log": {
+      "bytes": 724,
+      "sha256": "91f5cb6c1b43ac55f9106b6f5c23c8cc3b2e46dce96283feb466a0f56c106f59",
+      "git_blob": "001265c005606223a138177919a3059e8d653853",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_clippy.log"
+    },
+    "experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_test.log": {
+      "bytes": 10025,
+      "sha256": "703d9b0ddbf579e8e17ebbebcdf8dde6c09d4e83cbb444e8a44c3562196ef134",
+      "git_blob": "78b18a7948be930f705891e5aa74925647fd0cba",
+      "source_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/d7b8b2c9f5bf3601becfcf8d7d37967abd7dbeb3/experiments/multimodal_output_portfolio/native_joint_20261223/verification/stage4_test.log"
+    }
+  }
+}

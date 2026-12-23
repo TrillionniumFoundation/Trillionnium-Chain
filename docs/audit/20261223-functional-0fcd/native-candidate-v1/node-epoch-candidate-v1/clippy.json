@@ -1,0 +1,22 @@
+{
+  "stage": "clippy",
+  "command": [
+    "cargo",
+    "clippy",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "--tests",
+    "--",
+    "-D",
+    "warnings"
+  ],
+  "exit_code": 101,
+  "wall_seconds": 183.6081850528717,
+  "expected_tests": null,
+  "source_unchanged": true,
+  "passed": false
+}

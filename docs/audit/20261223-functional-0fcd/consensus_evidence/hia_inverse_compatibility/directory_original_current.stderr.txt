@@ -1,0 +1,18 @@
+test_changed_prefix_selected_call_and_suffix_are_refused (hia.tests.test_node_directory_sync_original.NodeDirectorySyncOriginalTests.test_changed_prefix_selected_call_and_suffix_are_refused) ... ok
+test_complete_inverse_retains_both_original_layers (hia.tests.test_node_directory_sync_original.NodeDirectorySyncOriginalTests.test_complete_inverse_retains_both_original_layers) ... ERROR
+
+======================================================================
+ERROR: test_complete_inverse_retains_both_original_layers (hia.tests.test_node_directory_sync_original.NodeDirectorySyncOriginalTests.test_complete_inverse_retains_both_original_layers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/tests/test_node_directory_sync_original.py", line 16, in test_complete_inverse_retains_both_original_layers
+    recovered=CURRENT.recover_store(raw)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/0fcd639f67e3/chain/hia/platform/node_directory_sync_v1/store_original.py", line 14, in recover_store
+    raise ValueError("current directory sync store identity differs")
+ValueError: current directory sync store identity differs
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (errors=1)

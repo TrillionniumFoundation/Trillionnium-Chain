@@ -273,6 +273,7 @@ def validate(root: Path = ROOT) -> dict:
             'history-state-resource-bounds', 'internal-error-identity', 'model-composition-v4',
             'account-archive-research-v1', 'model-window-history-v1', NATIVE_STORAGE_PROFILE,
             EVALUATION_QUORUM_PROFILE, MODEL_EVOLUTION_PROFILE, MODEL_TASK_WINDOWS_PROFILE,
+            'model-composition-v6', 'model-source-composition-v6',
             CELL_P2P_PROFILE, *NATIVE_CONTINUATION_PROFILES},
             'applicability profile coverage')
     for profile in profiles:

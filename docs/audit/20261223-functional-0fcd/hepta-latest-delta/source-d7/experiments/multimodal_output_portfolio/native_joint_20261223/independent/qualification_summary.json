@@ -1,0 +1,26 @@
+{
+  "scope": "deterministic local checker qualification, not an experiment run",
+  "started_at_utc": "2026-12-23T10:58:39.965379+00:00",
+  "finished_at_utc": "2026-12-23T10:58:40.003678+00:00",
+  "tests_run": 10,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "counterexamples": [
+    "same marginals with different joint pairing",
+    "negative or wrong-N counts",
+    "wrong seed or record identity",
+    "missing/duplicate/extra rows",
+    "unsupported endpoint count",
+    "wrong policy bits",
+    "root/conditional metric substitution",
+    "seed mixture replaced by arithmetic mean",
+    "aggregate mutation",
+    "manifest hash/size/source/member mismatch",
+    "ZIP traversal/duplicate/missing/symlink/oversize",
+    "nested gzip expansion",
+    "duplicate JSON keys/nonfinite values"
+  ],
+  "full_bundle_read": false,
+  "producer_imported_or_executed": false
+}

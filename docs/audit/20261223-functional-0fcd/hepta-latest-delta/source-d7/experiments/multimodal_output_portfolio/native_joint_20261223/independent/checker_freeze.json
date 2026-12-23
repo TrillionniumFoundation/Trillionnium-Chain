@@ -1,0 +1,39 @@
+{
+  "schema": "independent-checker-local-freeze-v1",
+  "frozen_at_utc": "2026-12-23T10:59:18.354964+00:00",
+  "checker_sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16",
+  "qualification_sha256": "558aee81c904c21cbbb6f6fa879dad56dcff3927f350c17bd49b11cf384256a3",
+  "qualification_result_sha256": "d8bca23d72b4d51a2aac98d3a6338b1091068c638123ba954016b223b186af98",
+  "qualification_tests_passed": 10,
+  "qualification_finished_at_utc": "2026-12-23T10:58:40.003678+00:00",
+  "expected_producer_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+  "target_bundle": "../cloud/local_fallback/experiment_bundle.zip",
+  "not_blind_preregistration": true,
+  "local_clock_not_external_attestation": true,
+  "producer_source_read_before_freeze": true,
+  "full_bundle_content_opened_by_checker_author_before_freeze": false,
+  "existing_target_path_and_completion_known_before_freeze": true,
+  "aggregate_results_disclosed_by_parent_before_freeze": {
+    "sample_size": 512,
+    "root_ce_mean": {
+      "empirical_joint": -0.16192054187177013,
+      "oracle_joint": -0.16095964862373666,
+      "marginal_product": -0.20995170744545655,
+      "risk_neutral": -0.24022901391655502
+    },
+    "empirical_joint_minus_marginal_product_approximate": 0.04803116557,
+    "fixed_always_stop": -0.2
+  },
+  "chronology": [
+    "Producer source and experiment design were reviewed before checker construction.",
+    "Parent disclosed the completed local fallback bundle and aggregate outcomes before freeze.",
+    "Deterministic qualification completed before freeze; the target bundle contents had not been opened by this checker author.",
+    "The first full target-bundle audit is to run after this local freeze."
+  ],
+  "numerical_tolerance": {
+    "absolute": 1e-11,
+    "relative": 0.0,
+    "discrete": "exact"
+  },
+  "scope": "synthetic known-law audit; no RNG replay, real multimodal qualification or cloud identity claim"
+}

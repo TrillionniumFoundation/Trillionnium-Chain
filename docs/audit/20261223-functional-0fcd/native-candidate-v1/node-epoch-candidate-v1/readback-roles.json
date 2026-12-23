@@ -1,0 +1,28 @@
+{
+  "stage": "readback-roles",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 3.068378448486328,
+  "expected_tests": 1,
+  "source_unchanged": true,
+  "summaries": [
+    [
+      "1",
+      "0",
+      "0"
+    ]
+  ],
+  "passed": true
+}

@@ -10,6 +10,7 @@ from pathlib import Path
 import subprocess
 import static_build
 import store_original
+import active_read_epoch_original
 BASE_COMMIT="cdd51efb50d261195ba36755d28acd9bb4045483"
 NATIVE="trillionnium/crates/trnm-sqlite-io-boundary/native/"
 PUBLISHER="hia/platform/node_init_cleanup_v1/install_publication.py"
@@ -17,11 +18,14 @@ MANIFEST=NATIVE+"node_init_io_selfhost.manifest.json"
 BINDING=NATIVE+"node_init_io_binding.rs"
 HEX=NATIVE+"node_init_io_selfhost.hex"
 NODE="trillionnium/crates/trnm-pon-node/src/store.rs"
+ACCOUNT_TESTS="trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs"
+ACCOUNT_TESTS_CURRENT={"bytes":28237,"sha256":"aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079"}
+ACCOUNT_TESTS_PARENT={"bytes":19189,"sha256":"95b60a3fdc3992a6efc03b01a1882088b0ef1c828c0ed22d88fd0d76c6cb9ddf"}
 LIB="trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
 BUILD="trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs"
 REGISTRY="hia/components.json"
 MIGRATION="config/hia-migration-additions-v2.json"
-CHANGED={NODE,LIB,BUILD,REGISTRY,MIGRATION}
+CHANGED={NODE,ACCOUNT_TESTS,LIB,BUILD,REGISTRY,MIGRATION}
 LIB_ADD=b'#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]\npub mod node_directory_sync;\n'
 BUILD_ADD=b'mod directory_sync {\n    include!("build_node_directory_sync.rs");\n}\n'
 BUILD_CALL=b'    directory_sync::configure(root, &directory, &output);\n'
@@ -37,6 +41,20 @@ def load(root):
 def inverse(raw,region):
     if raw.count(region)!=1:raise ValueError("versioned caller region differs")
     return raw.replace(region,b"",1)
+def recover_predecessor_store(root,raw):
+    # Historical source comparison only. Fresh Cargo builds always consume the
+    # actual epoch-protected store, never these recovered predecessor bytes.
+    active_read_epoch_original.verify_historical_sources(root)
+    return store_original.recover_store(active_read_epoch_original.recover_store(raw))
+def recover_account_tests(raw):
+    # The reviewed addition retains all eleven original tests byte-for-byte.
+    # Pin the complete fifteen-test source too; arbitrary appends are refused.
+    if static_build.identity(raw)!=ACCOUNT_TESTS_CURRENT:
+        raise ValueError("current account-query test source identity differs")
+    original=raw[:ACCOUNT_TESTS_PARENT["bytes"]]
+    if static_build.identity(original)!=ACCOUNT_TESTS_PARENT:
+        raise ValueError("original account-query test prefix identity differs")
+    return original
 def merged(manifest):
     result={}
     for group in ("source_files","support_files","tooling_files","caller_sources"):
@@ -53,7 +71,9 @@ def verify(root,parent,old):
         if name not in CHANGED and current[name]!=prior[name]:
             raise ValueError("unreviewed source changed: "+name)
     old.validate_registration(prior)
-    if store_original.recover_store(current[NODE])!=prior[NODE]:raise ValueError("Node inverse differs")
+    if recover_predecessor_store(root,current[NODE])!=prior[NODE]:raise ValueError("Node inverse differs")
+    if recover_account_tests(current[ACCOUNT_TESTS])!=prior[ACCOUNT_TESTS]:
+        raise ValueError("account-query test inverse differs")
     if inverse(current[LIB],LIB_ADD)!=prior[LIB]:raise ValueError("module inverse differs")
     if inverse(inverse(current[BUILD],BUILD_ADD),BUILD_CALL)!=prior[BUILD]:
         raise ValueError("build selection inverse differs")
@@ -98,6 +118,13 @@ def verify(root,parent,old):
     return {"predecessor_source_count":len(pins),
             "changed_sources":{n:{"previous":old.identity(prior[n]),"current":old.identity(current[n])}
                                for n in sorted(CHANGED)},
+            "active_read_epoch_source_recovery":{
+                "current_store":active_read_epoch_original.CURRENT,
+                "directory_sync_store":active_read_epoch_original.PARENT,
+                "node15_store":store_original.PARENT,
+                "current_account_tests":ACCOUNT_TESTS_CURRENT,
+                "original_account_tests":ACCOUNT_TESTS_PARENT,
+                "source_recovery_only":True,"native_executed":False},
             "additional_components":sorted(set(now["includes"])-set(before["includes"])),
             "additional_foundations":[row["id"] for row in additions],
             "original_registration_accepted":True,"exact_extension_relocations":relocated}

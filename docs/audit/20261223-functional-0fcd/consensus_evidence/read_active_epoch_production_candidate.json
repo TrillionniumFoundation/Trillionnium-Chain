@@ -1,0 +1,13 @@
+{
+  "schema": "trnm-active-state-epoch-candidate-v1",
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "production_applied": true,
+  "source_file": "trillionnium/crates/trnm-pon-node/src/store.rs",
+  "baseline_git_blob": "e16f2b808741fde51d2b82cb09aebb622f48abe8",
+  "candidate_git_blob": "8c2c900852ef2c58ab46a8bfa550949c82d7783f",
+  "patch_sha256": "9fc4baa817fbf0191648901e03c30326641aaaaf9d4cf53a1d17a9e0885ffa4e",
+  "patch_bytes": 870,
+  "source_semantics": "Observe SQLite row-change/foreign-data-commit epoch after initial progress and after original readback check, before derived cache publication; no protocol/schema/crypto changes",
+  "validation_status": "Corrected native test-only baseline executed by root: 1 passed, 3 failed; candidate native execution pending",
+  "production_applied_location": "cloud local isolated checkout only; remote application owned by root"
+}

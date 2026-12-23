@@ -75,6 +75,14 @@
       "bytes": 6481,
       "sha256": "8bce58e97f59eeda9648905a9603137568e64dbfce7d4275221203464e9c8293"
     },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
     "hia/platform/node_directory_sync_v1/install_publication.py": {
       "bytes": 4375,
       "sha256": "ee5f8f74909d7dd64afa652b116567cadb5a750aea072c10728f5c7aba5a06c9"
@@ -88,20 +96,20 @@
       "sha256": "0c2e744d06abbbc6944bfa5d49d39ce9abf4076c53d93a701b3f469e0f4b2a17"
     },
     "hia/platform/node_directory_sync_v1/qualify.py": {
-      "bytes": 7294,
-      "sha256": "92c2487777833145681c508204f723a180ace6669593a8d42db419a8e853aea8"
+      "bytes": 9870,
+      "sha256": "a955171f1d14932a2d62b76df8f6fc631713767db86082cc01f6d3099edc37ad"
     },
     "hia/platform/node_directory_sync_v1/qualify_node.py": {
-      "bytes": 20414,
-      "sha256": "6ade7a1d75b47d8da3f4b4453da198dbaad34a7ec3edd81eb4a9a97e30c188e8"
+      "bytes": 20425,
+      "sha256": "93557b9bf217792268ecc04a6ebe341228c4ca53e05a65ad81998f34608f3e4b"
     },
     "hia/platform/node_directory_sync_v1/refresh_predecessor.py": {
-      "bytes": 10401,
-      "sha256": "41e7366aaa05a4513c5c9bc5d78743e3749af0560d109bf210022bcd7b03ad52"
+      "bytes": 12226,
+      "sha256": "2a441a206d824c3d9a221a84e5ec443f6eb09e71586c55d00aa6eea77522a944"
     },
     "hia/platform/node_directory_sync_v1/static_build.py": {
-      "bytes": 8797,
-      "sha256": "22abafe9b00e7b89728a54fa44c66b30be9c87b4c86f5b150beb170d1368b3fb"
+      "bytes": 8998,
+      "sha256": "041f20cecd629b8d9825a31f6ea27b668b876f006e82e6c0d7832dff54be8269"
     },
     "hia/platform/node_directory_sync_v1/step.hepta": {
       "bytes": 5177,
@@ -131,13 +139,17 @@
       "bytes": 4532,
       "sha256": "db0c8d3881136bb5fa5e36adf070a04d3cee6ff96f61e7eb7a92f26485e756da"
     },
+    "hia/tests/test_active_read_epoch_original.py": {
+      "bytes": 4557,
+      "sha256": "ac9c539df3ddc7b1eb2b410ce54627f3b57f0490168a0d822bc49a02cfc99e1f"
+    },
     "hia/tests/test_node_directory_sync_original.py": {
       "bytes": 1605,
       "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
     },
     "hia/tests/test_node_directory_sync_qualification.py": {
-      "bytes": 3151,
-      "sha256": "699f51e72ecc31a3572ef9c811fcc81168617d2e633d1bf049d0ccf1357a2fe6"
+      "bytes": 6897,
+      "sha256": "da67ee74012188f79576543252e7a68ae02e63669171da7439ad92aefdea607c"
     },
     "hia/tests/test_node_directory_sync_step.py": {
       "bytes": 1685,
@@ -151,9 +163,13 @@
       "bytes": 14370,
       "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
     },
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs": {
+      "bytes": 28237,
+      "sha256": "aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079"
+    },
     "trillionnium/crates/trnm-pon-node/src/store.rs": {
-      "bytes": 397031,
-      "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073"
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
     },
     "trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs": {
       "bytes": 3450,
@@ -217,7 +233,7 @@
     "kind": "object",
     "object_sha256": "0bbcaaaf5fe2811af6c031522e8a6ec53abc5c74ef341d21a3951ff43729a635",
     "ok": true,
-    "output": "/home/qq/chain-hia-c9ac-node-directory-build-r6/node_directory_sync_step.original.o",
+    "output": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node16/node_directory_sync_step.original.o",
     "output_profile_selection": "selfhost_elf",
     "schema": "trnm.hia.selfhost-build.v1",
     "status": "native_emitted_not_executed"

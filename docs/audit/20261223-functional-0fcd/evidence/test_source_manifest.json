@@ -1,0 +1,78 @@
+{
+  "source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "source_type": "exact_git_blob_extraction",
+  "files": [
+    {
+      "path": "scripts/capture_cell_learning_completion.py",
+      "git_blob_sha": "cc5d2dd2b50b7b8646db47839b8c08727687ee58",
+      "sha256": "5eb06b45493b3b0667c028faae29e5aa4e6bb70bbf3d376f5fbca9a7be719f31",
+      "bytes": 9978
+    },
+    {
+      "path": "scripts/cell_adoption_readback.py",
+      "git_blob_sha": "73d0b637bd4877a14588b9bc6f7575712cd1611d",
+      "sha256": "883226d303ee23613b7580e3549653db160175c473c51a49b3e49409426bdf17",
+      "bytes": 30156
+    },
+    {
+      "path": "scripts/cell_learning_business_economics.py",
+      "git_blob_sha": "19cc044d40d121ecc42b9d6a19c2eba81ca91a44",
+      "sha256": "b7cb87ce511bc5d87a379c7b2eae4036e81bedd0222f18d252869ebb900cb507",
+      "bytes": 17691
+    },
+    {
+      "path": "scripts/cell_learning_business_join.py",
+      "git_blob_sha": "af10d6c07894e4fb7158a5ef91e9f67cbaf2fba0",
+      "sha256": "81ab688b91012c1996cf54d0bba1517bbc25c470b4792e1b3222f1b24751fb49",
+      "bytes": 20877
+    },
+    {
+      "path": "scripts/cell_learning_completion_join.py",
+      "git_blob_sha": "b7b359a5bcb71fca7a355182e0317e28d7af932f",
+      "sha256": "8343d5bada4f1a4188201f7e9a252919449f96644ca9ab4515c8e2424c542f09",
+      "bytes": 7573
+    },
+    {
+      "path": "scripts/cell_learning_iteration_join.py",
+      "git_blob_sha": "17a89ecc7d99d6a703854e5944c55db0ca86bfd5",
+      "sha256": "dae48842510ff454b7a8bcdef71576ec7e6d0d6d22e31cb819ea300fa608e230",
+      "bytes": 26802
+    },
+    {
+      "path": "scripts/project-preflight.sh",
+      "git_blob_sha": "cfd4f58405ca7620ad267f6aa42b240be038797c",
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f",
+      "bytes": 242
+    },
+    {
+      "path": "scripts/test_cell_adoption_readback.py",
+      "git_blob_sha": "e560f35de0d6896a0abc8d62506074cba7efddfb",
+      "sha256": "0cb9c8d37c924b54af2497ebf4571c1e3c63bfa00f7987206d1232a1b6e643f2",
+      "bytes": 19436
+    },
+    {
+      "path": "scripts/test_cell_learning_business_economics.py",
+      "git_blob_sha": "85b3a330dbdcd0d0262a9ec112bc7613e259a7e0",
+      "sha256": "a962805044ba372384d5e6856fd54ee2fb53cf430f60ce374b62d8264b40965c",
+      "bytes": 19961
+    },
+    {
+      "path": "scripts/test_cell_learning_business_join.py",
+      "git_blob_sha": "7ac90bf7789f13523c2cb253af25ae0870308cc0",
+      "sha256": "9968c970da6b1790140a2718c3feaf33d3898181ec834a836dba71833a72c6b6",
+      "bytes": 24385
+    },
+    {
+      "path": "scripts/test_cell_learning_completion_join.py",
+      "git_blob_sha": "149064d957c90d5e7b29eeec99afb5c9599bd6e7",
+      "sha256": "2198a79f062a5852cebd5a19d64421b08a43ba7e69096f282721dc7ddc407b2b",
+      "bytes": 13136
+    },
+    {
+      "path": "scripts/test_cell_learning_iteration_join.py",
+      "git_blob_sha": "1e2ea3f221b304c8a296f666059e4718dda9d053",
+      "sha256": "64980f42a4e4b4115097c653cb66f42f7e3010d6f7eb9da5140bd0a6d0c36666",
+      "bytes": 29404
+    }
+  ]
+}

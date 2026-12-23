@@ -761,6 +761,73 @@
       "receipt": null
     },
     {
+      "id": "model-composition-v6",
+      "modules": [
+        "M06",
+        "M10",
+        "M11",
+        "M15"
+      ],
+      "configuration": "config/pon/model-composition-v6.json",
+      "revision_pointer": "consensus_revision",
+      "consensus_revision": 17,
+      "document": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "entrypoint": {
+        "path": "trillionnium/crates/trnm-pon-node/src/main.rs",
+        "symbol": "run"
+      },
+      "tests": [
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_aggregation_preserves_nonzero_parent_and_split_permutations",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_counterfactual_out_of_range_is_insufficient_not_zero_utility",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::cancelling_components_are_aggregated_before_any_positive_part",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::source_floor_cap_and_refund_do_not_redistribute_capped_rewards",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::internal_partition_pays_the_whole_source_entitlement_exactly",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::wide_budget_math_and_identity_bind_frozen_caps_and_full_signed_delta",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::claims_require_matching_native_record_owner_and_fixed_marker",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::resealed_inconsistent_payouts_duplicate_leaves_caps_or_totals_still_reject",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_composition_v6.rs::stored_record_bounds_four_sources_and_four_extreme_width_claims",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::source_quorum_replays_two_generations_with_the_actual_nonzero_parent",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::same_full_source_split_alias_and_permutation_preserve_native_entitlements",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::native_source_release_reorg_reopen_and_duplicate_claim_are_atomic",
+        "trillionnium/crates/trnm-pon-node/tests/model_composition_v6.rs::signed_source_marker_and_packaging_failures_preserve_the_parent",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::retained_v6_profiles_have_distinct_installed_contexts"
+      ],
+      "evidence_class": "source-binding",
+      "receipt": null
+    },
+    {
+      "id": "model-source-composition-v6",
+      "modules": [
+        "M06",
+        "M10",
+        "M11",
+        "M15"
+      ],
+      "configuration": "config/pon/model-source-composition-v6.json",
+      "revision_pointer": "consensus_revision",
+      "consensus_revision": 18,
+      "document": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "entrypoint": {
+        "path": "trillionnium/crates/trnm-pon-node/src/main.rs",
+        "symbol": "run"
+      },
+      "tests": [
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::source_aggregation_counts_nonzero_parent_once_for_every_partition",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::unexecutable_ablation_and_incomplete_evaluation_are_never_zero_scores",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::whole_source_and_legal_split_have_identical_aggregates_and_ablations",
+        "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs::separate_record_and_fully_claimed_release_fit_with_headroom_and_live_references_survive",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::source_aggregation_keeps_original_and_split_gross_reservations_and_dust_identical",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::old_component_omission_weights_wrong_payee_and_missing_source_representative_refuse_atomically",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::v6_release_and_claim_refuse_v4_hash_domains_without_allocating_money",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::duplicate_claim_and_expiry_conserve_source_money_and_refund_only_remaining_dust",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::ordinary_node_admit_activate_and_cold_reopen_retain_v6_contribution_state",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6.rs::retained_v6_profiles_have_distinct_installed_contexts",
+        "trillionnium/crates/trnm-pon-node/tests/model_source_composition_v6/two_generations.rs::two_native_generations_bind_nonzero_parent_claims_and_application_refund"
+      ],
+      "evidence_class": "source-binding",
+      "receipt": null
+    },
+    {
       "id": "cell-p2p-v1",
       "modules": [
         "M09"

@@ -156,15 +156,42 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
         self.assertEqual(set(validate_workflow(self.text)) & {PREFIX + s for s in STAGES},
                          {PREFIX + s for s in STAGES})
 
+    def node_workflow_fixture(self):
+        # Keep this rejection fixture independent of unrelated workflow growth.
+        # The complete published workflow is checked above and its byte limit
+        # is exercised separately below. These exact retained job bodies are
+        # only parsed here; this synthetic fixture is never executed.
+        roster = jobs(self.text)
+        names = ("source-and-archive", *(PREFIX + stage for stage in STAGES))
+        text = (self.text.split("\njobs:\n", 1)[0] + "\njobs:\n"
+                + "".join(roster[name] for name in names))
+        validate_workflow(text)
+        return text
+
     def test_runner_and_step_contexts_are_refused_before_job_start(self):
+        text = self.node_workflow_fixture()
         for stage in STAGES:
-            body = jobs(self.text)[PREFIX + stage]
+            body = jobs(text)[PREFIX + stage]
             for context in ("runner.temp", "steps.setup.outputs.path", "job.status", "env.PATH"):
                 changed = body.replace("    env:\n",
                     "    env:\n      TRNM_CI_RECEIPT_DIR: " + expression(context) + "\n", 1)
+                candidate = text.replace(body, changed, 1)
+                self.assertLessEqual(len(candidate.encode()), 490_000)
                 with self.subTest(stage=stage, context=context), self.assertRaisesRegex(
                         ValueError, "job-level environment context"):
-                    validate_workflow(self.text.replace(body, changed, 1))
+                    validate_workflow(candidate)
+
+    def test_workflow_byte_limit_keeps_exact_boundary(self):
+        text = self.node_workflow_fixture()
+        remaining = 490_000 - len(text.encode())
+        self.assertGreaterEqual(remaining, 3)
+        self.assertTrue(text.endswith("\n"))
+        # A UTF-8 comment makes the boundary a byte count, not a character count.
+        at_limit = text + "#\u00e9" + " " * (remaining - 3)
+        self.assertEqual(len(at_limit.encode()), 490_000)
+        validate_workflow(at_limit)
+        with self.assertRaisesRegex(ValueError, "hosted workflow byte limit"):
+            validate_workflow(at_limit + " ")
 
     def test_missing_default_producer_is_refused(self):
         body = jobs(self.text)[PREFIX + "default"]

@@ -1,0 +1,412 @@
+{
+  "schema": "synthetic-joint-platform-receipt-v1",
+  "delivered_result_origin": "local_cpu_full_fallback",
+  "cloud_provider": "Google Colab",
+  "resource_profile": "private-ml-cpu600-as16g-art96m-v1",
+  "resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625",
+  "scientific_job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+  "frozen_source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+  "payload_sha256": "2f22633e29d495cbd3a284b75010f5e736ba313c2e26615749e7fbe0e09a97ee",
+  "requested_scientific_wall_seconds": 180,
+  "confirmed": {
+    "runtime_created": true,
+    "dedicated_kernel_bound": true,
+    "adapter_queue_submission": true,
+    "dispatch_recorded_once": true,
+    "cloud_scientific_terminal": false,
+    "cloud_scientific_artifact": false
+  },
+  "latest_cloud_observation_at_utc": "2026-12-23T10:53:58.700Z",
+  "precise_blocker": {
+    "stage": "post_dispatch_result_observation_and_refresh",
+    "raw_error_code": "FileNotFoundError",
+    "raw_refresh_error": "FileNotFoundError",
+    "raw_state": "unknown",
+    "raw_cloud_observation": "unavailable",
+    "raw_cloud_receipt": null,
+    "raw_artifacts": {},
+    "missing_filename_disclosed": false,
+    "note": "Runtime creation, kernel binding and adapter queuing succeeded. One dispatch was recorded. Subsequent observation/refresh returned only the exception class, without a filename or traceback. This does not prove whether the scientific process started, failed, finished or stopped."
+  },
+  "observation_semantics": {
+    "controller_exit_zero_is_not_cloud_scientific_completion": true,
+    "retained_job_identity_not_replaced": true,
+    "scientific_submission_not_replayed": true,
+    "source_not_modified_after_queue_submission": true
+  },
+  "resource_disposition": {
+    "original_job_and_ledger_retained": true,
+    "cancellation_requested": false,
+    "release_requested": false,
+    "remote_stop_confirmed": false,
+    "runtime_release_confirmed": false,
+    "note": "Original cloud identity retained for parent reconciliation. No cancellation or release was inferred from the 180-second requested workload bound."
+  },
+  "no_paid_subscription_created": true,
+  "no_gpu_requested": true,
+  "cloud_events": [
+    {
+      "stage": "create",
+      "controller_job_id": "1a2a280a619-d253-1249d",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "phase": "runtime_ready",
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "requested_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "created_at": "2026-12-23T10:44:38.297303+00:00",
+        "updated_at": "2026-12-23T10:44:42.554719+00:00",
+        "owned_kernel": false,
+        "owned_runtime": true,
+        "runtime_submit_attempts": 1,
+        "kernel_submit_attempts": 0,
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        }
+      }
+    },
+    {
+      "stage": "bind",
+      "controller_job_id": "1a2a28288f9-d253-124cb",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "phase": "bound",
+        "actual_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "requested_spec": {
+          "accelerator": "NONE",
+          "shape": "STANDARD",
+          "variant": "DEFAULT"
+        },
+        "created_at": "2026-12-23T10:44:38.297303+00:00",
+        "updated_at": "2026-12-23T10:46:46.413492+00:00",
+        "owned_kernel": true,
+        "owned_runtime": true,
+        "runtime_submit_attempts": 1,
+        "kernel_submit_attempts": 1,
+        "jobs_ledger_initialized_before_kernel": true,
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        },
+        "profile_hash": "faa604a293f01b5f416bb5466fa7c272bf9856075458746c73b7a781870f6bb8",
+        "bound_resource_contract_sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+      }
+    },
+    {
+      "stage": "submit",
+      "controller_job_id": "1a2a2841e8e-d253-12500",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "state": "queued",
+        "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+        "code_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+        "payload_sha256": "2f22633e29d495cbd3a284b75010f5e736ba313c2e26615749e7fbe0e09a97ee",
+        "created_at": 1798022898.4488628,
+        "dispatched_at": null,
+        "updated_at": 1798022898.4488628,
+        "error_code": null,
+        "cloud_receipt": null,
+        "submit_attempts": 0,
+        "cloud_execution_stopped": false,
+        "cancel_requested_at": null,
+        "local_only_cancel": false,
+        "artifacts": {},
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        }
+      }
+    },
+    {
+      "stage": "execute",
+      "controller_job_id": "1a2a284ed84-d253-1251a",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "state": "unknown",
+        "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+        "code_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+        "payload_sha256": "2f22633e29d495cbd3a284b75010f5e736ba313c2e26615749e7fbe0e09a97ee",
+        "created_at": 1798022898.4488628,
+        "dispatched_at": 1798022953.2083893,
+        "updated_at": 1798022968.9958901,
+        "error_code": "FileNotFoundError",
+        "refresh_error": "FileNotFoundError",
+        "cloud_observation": "unavailable",
+        "cloud_receipt": null,
+        "submit_attempts": 1,
+        "cloud_execution_stopped": false,
+        "cancel_requested_at": null,
+        "local_only_cancel": false,
+        "artifacts": {},
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        }
+      }
+    },
+    {
+      "stage": "observe_original",
+      "controller_job_id": "1a2a28665e2-d253-1254e",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "state": "unknown",
+        "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+        "code_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+        "payload_sha256": "2f22633e29d495cbd3a284b75010f5e736ba313c2e26615749e7fbe0e09a97ee",
+        "created_at": 1798022898.4488628,
+        "dispatched_at": 1798022953.2083893,
+        "updated_at": 1798023052.0700707,
+        "error_code": "FileNotFoundError",
+        "refresh_error": "FileNotFoundError",
+        "cloud_observation": "unavailable",
+        "cloud_receipt": null,
+        "submit_attempts": 1,
+        "cloud_execution_stopped": false,
+        "cancel_requested_at": null,
+        "local_only_cancel": false,
+        "artifacts": {},
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        }
+      }
+    },
+    {
+      "stage": "final_bounded_observation",
+      "controller_job_id": "1a2a2894462-d253-125a2",
+      "controller_terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "output_complete": true,
+        "terminal_publication_confirmed": true
+      },
+      "stdout_complete": true,
+      "stderr_empty": true,
+      "adapter_receipt": {
+        "state": "unknown",
+        "job_id": "564cd1c8-92f1-4f2e-9bb7-67ba0ba1a6f1",
+        "code_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+        "payload_sha256": "2f22633e29d495cbd3a284b75010f5e736ba313c2e26615749e7fbe0e09a97ee",
+        "created_at": 1798022898.4488628,
+        "dispatched_at": 1798022953.2083893,
+        "updated_at": 1798023238.7001681,
+        "error_code": "FileNotFoundError",
+        "refresh_error": "FileNotFoundError",
+        "cloud_observation": "unavailable",
+        "cloud_receipt": null,
+        "submit_attempts": 1,
+        "cloud_execution_stopped": false,
+        "cancel_requested_at": null,
+        "local_only_cancel": false,
+        "artifacts": {},
+        "resource_contract": {
+          "limits": {
+            "max_artifact_bytes": 100663296,
+            "max_output_bytes": 8388608,
+            "max_wall_seconds": 600,
+            "max_work_file_bytes": 4194304
+          },
+          "name": "private-ml-cpu600-as16g-art96m-v1",
+          "schema": "hepta-colab-resource-private-v1",
+          "sha256": "5262a4deef15c0351b85daf87ff8afea07fc8582ce7f865f4adcae45cf7bf625"
+        }
+      }
+    }
+  ],
+  "local_execution_chronology": [
+    {
+      "kind": "smoke",
+      "directory": "preflight",
+      "replications": 2,
+      "source_sha256": "0b7cb11b0336f42e3e429c275c6cf1a3c9f5b3bb4a4bbaefbc8c5480b3b6e302",
+      "started_at_utc": "2026-12-23T10:44:03.977715+00:00",
+      "finished_at_utc": "2026-12-23T10:44:04.029436+00:00",
+      "wall_seconds": 0.05169339200006107,
+      "smoke_run": true
+    },
+    {
+      "kind": "complete_engineering_prerun",
+      "directory": "validation_local",
+      "replications": 2048,
+      "source_sha256": "3cd5f6d4e0e9b4fdb2a5231fdf15743590f0f59227368dc880ac52459f76e3eb",
+      "started_at_utc": "2026-12-23T10:46:34.417318+00:00",
+      "finished_at_utc": "2026-12-23T10:46:54.601825+00:00",
+      "wall_seconds": 20.184512879000067,
+      "smoke_run": false
+    },
+    {
+      "kind": "smoke",
+      "directory": "preflight_frozen",
+      "replications": 2,
+      "source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+      "started_at_utc": "2026-12-23T10:47:47.823947+00:00",
+      "finished_at_utc": "2026-12-23T10:47:47.885330+00:00",
+      "wall_seconds": 0.06138235200000963,
+      "smoke_run": true
+    },
+    {
+      "kind": "complete_frozen_local_fallback",
+      "directory": "local_fallback",
+      "replications": 2048,
+      "source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+      "started_at_utc": "2026-12-23T10:49:59.328724+00:00",
+      "finished_at_utc": "2026-12-23T10:50:21.310920+00:00",
+      "wall_seconds": 21.982213139000123,
+      "smoke_run": false
+    }
+  ],
+  "full_local_execution_count": 2,
+  "independent_training_replications_per_sample_size": 2048,
+  "repeated_execution_is_not_additional_independent_sampling": true,
+  "not_a_first_blind_run": true,
+  "engineering_to_final": {
+    "scientific_config_byte_identical": true,
+    "non_source_artifacts": {
+      "config.json": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "seeds.json": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "context_metrics.json": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "training_counts.csv.gz": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "numerical_validation.json": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "results_summary.json": {
+        "same_sha256": true,
+        "same_bytes": true
+      },
+      "root_distributions.json.gz": {
+        "same_sha256": true,
+        "same_bytes": true
+      }
+    },
+    "source_changes": "Output existence guard, exclusive file/archive creation and source-copy identity protection only; no sampling, policy, evaluation or scientific configuration changes.",
+    "old_source_sha256": "3cd5f6d4e0e9b4fdb2a5231fdf15743590f0f59227368dc880ac52459f76e3eb",
+    "final_source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+    "source_diff_path": "engineering_to_frozen.diff",
+    "source_diff_sha256": "5b349305edb2219c1053a40ca81dd5a816d441bfb9acb3b11db6c0f51f14d429",
+    "retained_old_source": "validation_local/experiment.py",
+    "retained_old_config": "validation_local/config.json",
+    "retained_old_manifest": "validation_local/run_manifest.json"
+  },
+  "scientific_archive": {
+    "path": "local_fallback/experiment_bundle.zip",
+    "sha256": "31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3",
+    "bytes": 3323615,
+    "smoke_run": false,
+    "training_dataset_count": 335872,
+    "sampled_transitions": 57098240,
+    "manifest_path": "local_fallback/run_manifest.json",
+    "summary_path": "local_fallback/results_summary.json"
+  },
+  "sanitization": {
+    "account_identities_removed": true,
+    "private_host_paths_removed": true,
+    "ssh_destinations_removed": true,
+    "runtime_proxy_endpoints_removed": true,
+    "session_and_kernel_identifiers_removed": true,
+    "credential_contents_not_read_or_published": true,
+    "original_error_codes_preserved": true
+  },
+  "scope": {
+    "one_stage_synthetic_control": true,
+    "real_multimodal_training": false,
+    "encoder_forward_repeated": false,
+    "original_media_accessed": false,
+    "shared_source_outside_cloud_modified": false,
+    "git_commit_or_push_performed": false
+  }
+}

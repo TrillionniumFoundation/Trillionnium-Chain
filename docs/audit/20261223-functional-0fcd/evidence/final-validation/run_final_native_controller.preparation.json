@@ -1,0 +1,32 @@
+{
+  "schema": "final-native-controller-preparation-v1",
+  "controller": {
+    "path": "/workspace/scratch/0fcd639f67e3/audit_evidence/run_final_native_controller.py",
+    "bytes": 26159,
+    "sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e",
+    "lines": 441
+  },
+  "py_compile": {
+    "command": [
+      "python3",
+      "-m",
+      "py_compile",
+      "/workspace/scratch/0fcd639f67e3/audit_evidence/run_final_native_controller.py"
+    ],
+    "exit_code": 0
+  },
+  "static_account_roster_review": {
+    "expected": 15,
+    "source_methods": 15,
+    "names_equal": true
+  },
+  "planned_controller_stages": 18,
+  "additional_native_methods_per_mode": 21,
+  "additional_mode_executions": 42,
+  "harness_executed": false,
+  "native_tests_executed": false,
+  "qualifiers_executed": false,
+  "cargo_executed": false,
+  "repository_files_modified": false,
+  "requires_final_emission_and_committed_code_before_invocation": true
+}

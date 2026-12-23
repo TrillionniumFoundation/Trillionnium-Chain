@@ -1,0 +1,19 @@
+{
+  "stage": "metadata",
+  "command": [
+    "cargo",
+    "metadata",
+    "--locked",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--format-version",
+    "1",
+    "--no-deps"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.07970523834228516,
+  "expected_tests": null,
+  "source_unchanged": true,
+  "workspace_packages": 29,
+  "passed": true
+}

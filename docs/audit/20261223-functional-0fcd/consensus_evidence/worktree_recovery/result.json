@@ -1,0 +1,56 @@
+{
+  "schema": "trnm-dedicated-checkout-missing-files-recovery-v1",
+  "status": "PASS",
+  "root": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "evidence": "/home/qian-qi/chain-audit-0fcd639f67e3-worktree-recovery-20261223",
+  "source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "branch": "fix/chain-functional-audit-20261223-0fcd",
+  "restored_deleted_paths": 8611,
+  "raw_head_blob_and_mode_verified": 8611,
+  "restored_file_bytes": 239870311,
+  "fetched_unique_blobs": 7744,
+  "missing_unique_blobs_after": 0,
+  "remaining_diff": [
+    [
+      "M",
+      "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs"
+    ],
+    [
+      "M",
+      "trillionnium/crates/trnm-pon-node/src/store.rs"
+    ]
+  ],
+  "staged_diff_bytes": 0,
+  "index_before": {
+    "bytes": 8653952,
+    "sha256": "70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b"
+  },
+  "index_after": {
+    "bytes": 8653952,
+    "sha256": "70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b"
+  },
+  "exact_real_index_bytes_unchanged": true,
+  "index_semantic_entries_and_flags_unchanged": true,
+  "readonly_diff_method": "Default git diff on a byte-identical private copy of the real index, against the actual current worktree. Only private stat cache may refresh; entries and flags remain identical to the real index. Raw contents/modes of every restored path were independently checked against HEAD.",
+  "protected_modified_files": {
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    },
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs": {
+      "bytes": 28237,
+      "sha256": "aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079"
+    }
+  },
+  "protected_files_unchanged": true,
+  "local_promisor_metadata": {
+    "remote.origin.promisor": "true",
+    "remote.origin.partialclonefilter": "blob:none"
+  },
+  "origin_unchanged": true,
+  "tls_policy_unchanged": true,
+  "preflight_exit_code": 0,
+  "native_executed": false,
+  "research_tests_executed": false,
+  "initial_refusals_retained": "Git restore and default git diff refresh index stat metadata. Strict raw-byte checks caught this; semantic entries and flags stayed unchanged. The exact original real index was restored under its lock. Disabling auto-refresh produces stat-only names, so final inspection uses an exact private index copy and preserves the real index byte-for-byte."
+}

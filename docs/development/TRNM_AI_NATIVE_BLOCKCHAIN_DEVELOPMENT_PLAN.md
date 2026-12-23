@@ -21407,3 +21407,19 @@ Node 独立验证已执行 8,949 次 Direct 与 8,951 次 Selfhost 调用，以�
 当前清单记录 1,115 个 HIA 源文件、558 个内核单元和 257 个基础单元；26 个旧包全部保留，退役数仍为零。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research 和 retirement 九项全局门槛继续开放。下一项具体消费者是 Worker shell 程序分类；Node 的 marker 打开、元数据验证及 owner lock 生命周期仍需继续迁移。本批不改变默认激活和整栈删除条件。
 
 实现及真实执行证据见 [Worker 格式入口](../../hia/qualification/worker-audit-format-20261223-c9ac/README.md)、[Node 目录同步](../../hia/qualification/node-directory-sync-20261223-c9ac/README.md) 和 [仓库集成检查](../../hia/qualification/chain-native-integration-20261223-c9ac/README.md)。
+
+## 2026-12-23：系统功能审计、读取 epoch 与能力导航修复
+
+本轮固定开发源 `8089632b9307882fdade69e20d951bcdcf6d3d15`、Hepta main `17568f4011b1947a3731dbc764689244b6ef0ac5`，分别核查实际共识状态、持久读取、模型交接、完整 Cell 分发、运行预算、标准密码库工程及当前 CI。综合结论、源码来源、分项报告和原始失败统一放在 [本轮审计](../audit/20261223-functional-0fcd/audit.zh-CN.md)，作为本计划的验证附件，不另立开发计划。
+
+Active State 读取复用既有 admission_state_epoch，在首次 progress 成功后固定数据 epoch，在原 head/slot 和 PostWriteReadback 完整性检查之后、派生缓存发布之前拒绝变化。三个新 mutation case 与一个正常读取/取消保真 case 都覆盖 Legacy/Auth。原实现对最终逻辑行已经恢复的三类变化仍返回成功，因此这是补齐读取一致性合同的防御强化，不是远程写权限或 State 内容损坏证明，也不宣称吞吐改进。持久 schema、wire、工作原语和签名算法保持现有版本。原 readback 的 owner-stop 错误优先级必须保留。
+
+HIA 当前调用方来源随本次 Node 修复重新绑定：新外层 inverse 只接受本轮完整 store 字节，精确恢复到 808 源码后继续使用原目录同步、清理与初始化还原链；新增四项账户测试必须完整保留原十一项的逐字前缀。冻结的历史校验器、对象及收据不变，当前 Node16 wrapper 记录新来源，再由固定编译器真实发射两个原生归档、生成当前 manifest/binding，并沿用原六个 ELF、初始化切点、严格 Clippy 和 CLI 验收。源码还原通过只证明来源一致性；当前调用方资格和全局 Node 资格分别以附件真实执行结果及原发布门槛判定。
+
+两个现有原生开发 profile `model-composition-v6`（revision 17）和 `model-source-composition-v6`（revision 18）登记进唯一 applicability 来源，派生两份架构视图。原 24 条记录和 delivery 字段保持不变，新记录仍为 source-binding、receipt=null。BEP52 说明补充现有 window/parallel、complete release V2、bounded iterative DHT 与普通 TCQ CLI 的区别；库实现不代替普通产品接线或长期网络验收。
+
+Node ingress 的非法 job context 回归改用实际 job bodies 的有界解析样例，完整原 workflow 继续单独验证；新增 UTF-8 字节上限边界。原 validator 和 490000-byte 限制不变，实际 workflow 仍为 489946 bytes，后续工作流增长还需通过既有生成/拆分设计处理。所有来源 pin 仅绑定本轮审阅的当前字节，原有不激活与未验收字段不变。
+
+实际执行结果在附件按 baseline、candidate、串行对照与 exact-source 分开记录：必须保留新测试在旧实现上的观察、原取消/完整性/缓存发布控制、完整 147 项 BEP52 的同 roster 对照、源码负向检查、锁定 Cargo 图、fmt 和严格 Clippy。编译输入中的 applicability/corpus 也须与最终候选一致，源码检查不替代原生执行，局部测试不提升全链资格。
+
+接续工作仍优先贯通普通 Hepta 任务、真实训练/编辑、独立评价及 NoUpdate、原资金/资源 owner、P2P 完整 release、原 CURRENT/FinalUse 与下一任务；性能按状态后端、历史长度、冲突、网络和模型大小分离。独立管理域、72 小时保管/修复、公开网络、持续经济与整栈退役仍按原合同验收。所有九项全局门槛保持独立记录。

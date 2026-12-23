@@ -1,0 +1,15 @@
+   Compiling trnm-pon-node v0.1.0 (/home/qian-qi/chain-audit-0fcd639f67e3-20261223/trillionnium/crates/trnm-pon-node)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12m 52s
+     Running unittests src/lib.rs (/home/qian-qi/chain-audit-0fcd639f67e3-target-20261223/debug/deps/trnm_pon_node-bc7f5f1beb646607)
+
+thread 'store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write' (3427203) panicked at crates/trnm-pon-node/src/native_account_query_tests.rs:562:5:
+active State read accepted a final callback write: [false, true]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore' (3427202) panicked at crates/trnm-pon-node/src/native_account_query_tests.rs:607:5:
+active State read accepted a final callback write/restore: [false, true]
+
+thread 'store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit' (3427201) panicked at crates/trnm-pon-node/src/native_account_query_tests.rs:659:5:
+active State read accepted a final callback foreign commit: [false, true]
+error: test failed, to rerun pass `-p trnm-pon-node --lib`
+

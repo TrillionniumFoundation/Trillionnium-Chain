@@ -1,0 +1,21 @@
+{
+  "name": "after",
+  "exit_code": 0,
+  "wall_seconds": 0.22865581512451172,
+  "workflow_bytes": 489946,
+  "workflow_sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+  "stdout": "node_ingress_ci_after.stdout",
+  "stderr": "node_ingress_ci_after.stderr",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_node_authenticated_ingress_ci.py",
+    "-v"
+  ]
+}

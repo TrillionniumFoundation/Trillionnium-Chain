@@ -1,0 +1,17 @@
+{
+  "stage": "fmt",
+  "command": [
+    "cargo",
+    "fmt",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 25.338765144348145,
+  "expected_tests": null,
+  "source_unchanged": true,
+  "passed": true
+}

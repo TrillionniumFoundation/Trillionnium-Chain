@@ -1,0 +1,19 @@
+{
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "test_only_patch": true,
+  "test_patch_version": 2,
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-pon-node",
+    "--lib",
+    "native_active_read_epoch_",
+    "--",
+    "--nocapture"
+  ],
+  "exit_code": 101,
+  "wall_seconds": 774.8756096363068
+}
+

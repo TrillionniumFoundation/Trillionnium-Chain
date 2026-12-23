@@ -1,0 +1,73 @@
+diff --git a/docs/development/specs/pon/CELL_BEP52_PEER_V1.md b/docs/development/specs/pon/CELL_BEP52_PEER_V1.md
+index b83e92b8..412fd2d1 100644
+--- a/docs/development/specs/pon/CELL_BEP52_PEER_V1.md
++++ b/docs/development/specs/pon/CELL_BEP52_PEER_V1.md
+@@ -222,3 +222,68 @@ client captures, the original resource/service contracts, failures in the
+ denominator and current owner/export admission. Public discovery remains an
+ explicit open gate: the one-hop UDP query does not establish a routing network,
+ independent operators or resistance to DHT eclipse/Sybil attacks.
++
++## Explicit continuations and entrypoint map
++
++The wire, limits and one-hop query specified above belong to the original V1
++entrypoints. The current source also provides the separately selected library
++continuations below. A later profile is not an automatic upgrade of V1, and
++library availability does not establish ordinary CLI or Hepta integration.
++
++| Selected profile or API | Source and entrypoint | Current boundary |
++| --- | --- | --- |
++| `cell-bep52-binding-v1` | [Offline binding](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52.rs): `CellBep52BindingV1` | Pinned descriptor, magnet and companion-proof construction; no network owner. |
++| `cell-bep52-pinned-tcp-v1` | [Original peer](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer.rs): `fetch_cell_bep52`, `fetch_cell_bep52_with_content`, `CellBep52SeedV1` | The original 16 KiB-piece, 256 MiB single-member profile and session reservation remain in force. |
++| `cell-bep52-storage-binding-v2` / `cell-bep52-storage-native-wire-v2` | [Storage mapping](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs) and [peer](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs): `CellBep52StorageBindingV2`, `fetch_cell_bep52_storage_v2` | BEP52 16 KiB leaves map to independently checked TCM1 storage chunks. The caller's original session budgets still limit the transfer. |
++| Explicit windowed / parallel storage fetch | [Request window](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs) and [parallel data phase](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs): `fetch_cell_bep52_storage_windowed_v2`, `fetch_cell_bep52_storage_parallel_v1` | Window at most 64; at most eight parallel peers. Original-chunk staging is bounded by eight times 4 MiB; socket/frame/metadata buffers and SQLite are additional resources. Unix setup is interleaved; other targets retain bounded serial setup. |
++| `cell-bep52-complete-release-tcp-v2` | [Complete release](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs): `CellBep52ReleasePlanV2`, `CellBep52ReleaseSessionV2` | One exact TCV1 model/environment union, at most 16 GiB and 4096 storage chunks. Members, retries, discovery and complete readbacks retain shared original reservations. |
++| `cell-bep52-release-parallel-data-v1` | [Release parallel selector](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/parallel.rs): `CellBep52ReleaseParallelPeersV1` | Explicit per-member parallel acquisition under that complete-release owner; no new release authority or replenished budget. |
++| One-hop query / bounded iterative lookup | [BEP5 query](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht.rs) and [lookup](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs) | Separate read-only IPv4 APIs; their exact difference is specified below. Neither starts a public DHT service or automatically dials returned peers. |
++| Ordinary `trnm-cell` CLI | [Command table and usage](../../../../trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs) | Exposes `single-request-v1`, `persistent-v2` and `persistent-rarest-v3` TCQ transports. It does not currently expose these BEP52 fetch/seed/lookup APIs as CLI commands. |
++
++These are source-level capability and limit descriptions, not new execution
++receipts. In particular, the complete-release 16 GiB bound applies to its whole
++declared model/environment payload; it is neither a per-cell allowance nor the
++total capacity of a decentralized storage network. Smaller caller reservations
++continue to apply. Increasing a limit or selecting a transport does not supply
++missing model dependencies, a new tensor codec or actual loader compatibility.
++
++### One-hop query and opt-in bounded iterative lookup
++
++`query_cell_bep52_dht_peers` and `query_cell_bep52_storage_dht_peers` each query
++one caller-approved endpoint. They return bounded hints without following the
++advertised nodes, preserving the one-hop contract above.
++
++`lookup_cell_bep52_dht_peers` and `lookup_cell_bep52_storage_dht_peers` are
++explicit continuations that can follow admitted `nodes` advertisements. Each
++lookup makes at most eight queries and collects at most 32 peer candidates.
++The owner selects the conservative public-IPv4 policy or an exact allowlist of
++1..64 IPv4 endpoints. Bootstrap endpoints are checked before socket activity;
++bootstrap queries precede discovered nodes, which are ordered by XOR distance.
++The lookup deduplicates node IDs and endpoints and correlates each queried
++advertisement with the returned node ID. These correlations grant no provider
++identity, independence, custody or model-use authority.
++
++The caller supplies fresh, unpredictable, nonzero transaction IDs, each consumed
++at most once within the original session. All UDP queries and subsequent explicit TCP
++acquisition share its attempt, byte/message, absolute-deadline and cancellation
++state. A complete-release owner exposes this continuation through
++`CellBep52ReleaseSessionV2::lookup_member_dht`; its original version, mapping and
++loader pins remain independently supplied. A new member or lookup does not
++reset earlier costs or failures.
++
++The iterative helper remains a finite read-only client: it sends no
++`announce_peer`, persists no routing table, implements no IPv6 lookup and
++starts no long-running swarm or serving owner. Returned endpoints still need
++the enclosing owner's export and endpoint policy before acquisition. The
++original one-hop API is not silently redirected through the iterative helper.
++
++The [lookup controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup/tests.rs)
++include admitted second-hop traversal, query limits, cyclic advertisements,
++endpoint policy, transaction reuse, cancellation and the original deadline.
++The [release controls](../../../../trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/tests.rs)
++cover complete membership and shared reservations across real TCP members and
++failed readbacks. Test source is distinct from an execution result on a pinned
++build. Independent-client interoperability, ordinary Hepta owner composition
++and the [complete-version network acceptance](CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md)
++remain separate qualification exits.

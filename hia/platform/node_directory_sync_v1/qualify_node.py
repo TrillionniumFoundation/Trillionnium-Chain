@@ -205,7 +205,7 @@ def main():
     try:
         parent = json.loads(refresh.git_bytes(root, refresh.MANIFEST))
         report["outer_source_validation"] = refresh.verify(root, parent, publisher)
-        recovered = store_original.recover_store((root / refresh.NODE).read_bytes())
+        recovered = refresh.recover_predecessor_store(root, (root / refresh.NODE).read_bytes())
         original = common.recover_original_store(recovered, json.loads((root / common.PLATFORM / "store_inverse.json").read_bytes()))
         report["exact_original_store"] = static_build.identity(original)
         five_manifest = json.loads((root / refresh.MANIFEST).read_bytes())

@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.ndu.observed-ci.v1",
+  "observed_at_utc": "2026-12-23 11:18:47 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "runs": [
+    {
+      "commit": "868c650335f0adfbe83f6b260da9f18fc5ed4557",
+      "id": 51317842200,
+      "name": "postmerge-ci",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "commit": "868c650335f0adfbe83f6b260da9f18fc5ed4557",
+      "id": 51317842275,
+      "name": "blocking-ci",
+      "status": "completed",
+      "conclusion": "cancelled"
+    },
+    {
+      "commit": "52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+      "id": 51318893730,
+      "name": "postmerge-ci",
+      "status": "queued",
+      "conclusion": null
+    },
+    {
+      "commit": "52eaffcde506eb07c23733f0af179b07ed3a0ae4",
+      "id": 51318893714,
+      "name": "blocking-ci",
+      "status": "queued",
+      "conclusion": null
+    }
+  ],
+  "success_claimed": false,
+  "local_scoped_results": "65/65 tests, Clippy fix and fmt; independent from GitHub Actions"
+}

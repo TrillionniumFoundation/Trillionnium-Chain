@@ -1,0 +1,14 @@
+{
+  "cmd": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--lib",
+    "cell::bep52"
+  ],
+  "source": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "exit_code": 101,
+  "wall_seconds": 230.68142127990723
+}

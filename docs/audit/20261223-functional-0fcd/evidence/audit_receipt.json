@@ -1,0 +1,20 @@
+{
+  "report": "/tmp/chain-audit-0fcd639f67e3/hepta/hepta_integration_audit.md",
+  "source_chain": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "source_hepta": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+  "unique_tests": 67,
+  "total_test_executions": 71,
+  "test_groups": {
+    "business_economics": 29,
+    "iteration_join": 25,
+    "completion_join": 13
+  },
+  "full_repo_preflight_passed": false,
+  "full_native_integration_verified": false,
+  "remote_mutations": false,
+  "logs": [
+    "python_functional_tests.log",
+    "python_native_fixture_tests.log"
+  ],
+  "report_sha256": "7617d3521e67580bde75878f4d83e45dab58986a357ce47e1cd489b67b21e3bd"
+}

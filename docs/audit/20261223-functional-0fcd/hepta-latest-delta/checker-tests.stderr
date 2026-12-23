@@ -1,0 +1,15 @@
+test_archive_paths_duplicates_types_and_size_rejected (audit_experiment_tests.IndependentAuditQualification.test_archive_paths_duplicates_types_and_size_rejected) ... ok
+test_bad_counts_seed_identity_and_support_rejected (audit_experiment_tests.IndependentAuditQualification.test_bad_counts_seed_identity_and_support_rejected) ... ok
+test_closed_form_root_and_distinct_seed_mixture (audit_experiment_tests.IndependentAuditQualification.test_closed_form_root_and_distinct_seed_mixture) ... ok
+test_incomplete_duplicate_and_extra_record_sets_rejected (audit_experiment_tests.IndependentAuditQualification.test_incomplete_duplicate_and_extra_record_sets_rejected) ... ok
+test_manifest_hash_size_source_and_membership_rejected (audit_experiment_tests.IndependentAuditQualification.test_manifest_hash_size_source_and_membership_rejected) ... ok
+test_mixture_definition_and_summary_corruption_rejected (audit_experiment_tests.IndependentAuditQualification.test_mixture_definition_and_summary_corruption_rejected) ... ok
+test_nested_gzip_expansion_bound (audit_experiment_tests.IndependentAuditQualification.test_nested_gzip_expansion_bound) ... ok
+test_policy_bit_and_root_conditional_swaps_rejected (audit_experiment_tests.IndependentAuditQualification.test_policy_bit_and_root_conditional_swaps_rejected) ... ok
+test_same_marginals_opposite_joint_decisions (audit_experiment_tests.IndependentAuditQualification.test_same_marginals_opposite_joint_decisions) ... ok
+test_seed_schedule_and_nonfinite_json_rejected (audit_experiment_tests.IndependentAuditQualification.test_seed_schedule_and_nonfinite_json_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.031s
+
+OK

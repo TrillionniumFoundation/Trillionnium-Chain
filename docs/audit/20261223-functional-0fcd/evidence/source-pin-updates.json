@@ -1,0 +1,40 @@
+{
+  "updates": [
+    {
+      "path": "config/pon/applicability-v1.json",
+      "old": "3a4eab9a7693c9e0553d7d43463772005ee061f3",
+      "new": "94e9c568b301345d859304be65cb2a2065e4026d"
+    },
+    {
+      "path": "docs/architecture/CURRENT_IMPLEMENTATION.md",
+      "old": "26b680e7ee176e6ba6c2c1662721d0c3581bfe4d",
+      "new": "6482a55dcbe15696e0c60b561b8c263995450346"
+    },
+    {
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "old": "b2ae015e25125378a2da3e72b5720b4f13aeb5a9",
+      "new": "4c0d99f1a1352f9325165058e45bd4e4447d0601"
+    },
+    {
+      "path": "docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+      "old": "b83e92b8b31b217337ff3685668290a9e03d3a3b",
+      "new": "412fd2d11fa2fe8d67369772893caa4ffada77c2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "old": "e16f2b808741fde51d2b82cb09aebb622f48abe8",
+      "new": "8c2c900852ef2c58ab46a8bfa550949c82d7783f"
+    }
+  ],
+  "assertions": {
+    "allow_legacy_fallback": false,
+    "hepta_final_use_integrated": false,
+    "independent_accepted": false,
+    "native_pq_node_integrated": false,
+    "physical_rollback_resistant": false,
+    "production_activation": false,
+    "public_wan_accepted": false,
+    "quantum_pon_hardness_qualified": false
+  },
+  "other_manifest_fields_unchanged": true
+}

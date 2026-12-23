@@ -1,0 +1,211 @@
+diff --git a/trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs b/trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs
+index c8567475..87635fe6 100644
+--- a/trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs
++++ b/trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs
+@@ -495,3 +495,206 @@ fn native_nonce_batch_complete_call_observation_preserves_reference_results() {
+         }
+     }
+ }
++
++fn active_read_callback_count(node: &Node) -> usize {
++    let expected = node.read_active().unwrap();
++    let mut calls = 0;
++    let actual = node
++        .read_active_with_progress(&mut || {
++            calls += 1;
++            Ok(())
++        })
++        .unwrap();
++    assert_eq!(actual, expected);
++    assert!(calls > 1);
++    calls
++}
++
++fn same_value_active_row_write(db: &Connection) -> Result<()> {
++    let changed = db.execute(
++        "UPDATE kv SET value=value WHERE slot=(SELECT state_slot FROM active WHERE singleton=1)
++         AND key=(SELECT key FROM kv WHERE slot=(SELECT state_slot FROM active WHERE singleton=1)
++                  ORDER BY key LIMIT 1)",
++        [],
++    )?;
++    assert_eq!(changed, 1);
++    Ok(())
++}
++
++#[test]
++fn native_active_read_epoch_refuses_final_same_connection_row_write() {
++    let mut unexpected_success = Vec::new();
++    for authenticated in [false, true] {
++        let directory = tempfile::tempdir().unwrap();
++        let settings = Settings::development(Some(1)).unwrap();
++        let node = open(directory.path(), settings.clone(), authenticated);
++        let callbacks = active_read_callback_count(&node);
++        let expected = node.read_active().unwrap();
++        let before = logical_rows(&node.db);
++        let mut calls = 0;
++        let mut wrote = false;
++        let result = node.read_active_with_progress(&mut || {
++            calls += 1;
++            if calls == callbacks {
++                same_value_active_row_write(&node.db)?;
++                wrote = true;
++            }
++            Ok(())
++        });
++        assert!(wrote);
++        assert_eq!(calls, callbacks);
++        println!(
++            "native_active_read_epoch_observation_v1 {}",
++            serde_json::json!({"authenticated":authenticated,"mutation":"same-connection-row-write",
++                "returned_success":result.is_ok(),"callbacks":calls})
++        );
++        match result {
++            Ok(_) => unexpected_success.push(authenticated),
++            Err(error) => assert_eq!(error.to_string(), "STALE_VIEW"),
++        }
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++        drop(node);
++        let node = open(directory.path(), settings, authenticated);
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++    }
++    assert!(
++        unexpected_success.is_empty(),
++        "active State read accepted a final callback write: {unexpected_success:?}"
++    );
++}
++
++#[test]
++fn native_active_read_epoch_refuses_final_generation_restore() {
++    let mut unexpected_success = Vec::new();
++    for authenticated in [false, true] {
++        let directory = tempfile::tempdir().unwrap();
++        let settings = Settings::development(Some(1)).unwrap();
++        let node = open(directory.path(), settings.clone(), authenticated);
++        let callbacks = active_read_callback_count(&node);
++        let expected = node.read_active().unwrap();
++        let before = logical_rows(&node.db);
++        let mut calls = 0;
++        let mut wrote = false;
++        let result = node.read_active_with_progress(&mut || {
++            calls += 1;
++            if calls == callbacks {
++                assert_eq!(node.db.execute("UPDATE active SET generation=generation+1 WHERE singleton=1", [])?, 1);
++                assert_eq!(node.db.execute("UPDATE active SET generation=generation-1 WHERE singleton=1", [])?, 1);
++                wrote = true;
++            }
++            Ok(())
++        });
++        assert!(wrote);
++        assert_eq!(calls, callbacks);
++        println!(
++            "native_active_read_epoch_observation_v1 {}",
++            serde_json::json!({"authenticated":authenticated,"mutation":"same-connection-generation-restore",
++                "returned_success":result.is_ok(),"callbacks":calls})
++        );
++        match result {
++            Ok(_) => unexpected_success.push(authenticated),
++            Err(error) => assert_eq!(error.to_string(), "STALE_VIEW"),
++        }
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++        drop(node);
++        let node = open(directory.path(), settings, authenticated);
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++    }
++    assert!(
++        unexpected_success.is_empty(),
++        "active State read accepted a final callback write/restore: {unexpected_success:?}"
++    );
++}
++
++#[test]
++fn native_active_read_epoch_refuses_final_foreign_commit() {
++    let mut unexpected_success = Vec::new();
++    for authenticated in [false, true] {
++        let directory = tempfile::tempdir().unwrap();
++        let settings = Settings::development(Some(1)).unwrap();
++        let node = open(directory.path(), settings.clone(), authenticated);
++        let callbacks = active_read_callback_count(&node);
++        let expected = node.read_active().unwrap();
++        let before = logical_rows(&node.db);
++        let other = Connection::open(node.directory.join("native.sqlite")).unwrap();
++        let mut calls = 0;
++        let mut wrote = false;
++        let result = node.read_active_with_progress(&mut || {
++            calls += 1;
++            if calls == callbacks {
++                let before: i64 = node.db.query_row("PRAGMA data_version", [], |row| row.get(0))?;
++                assert_eq!(other.execute("UPDATE active SET generation=generation+1 WHERE singleton=1", [])?, 1);
++                assert!(other.is_autocommit());
++                assert_eq!(other.execute("UPDATE active SET generation=generation-1 WHERE singleton=1", [])?, 1);
++                assert!(other.is_autocommit());
++                let after: i64 = node.db.query_row("PRAGMA data_version", [], |row| row.get(0))?;
++                assert_ne!(before, after);
++                wrote = true;
++            }
++            Ok(())
++        });
++        assert!(wrote);
++        assert_eq!(calls, callbacks);
++        println!(
++            "native_active_read_epoch_observation_v1 {}",
++            serde_json::json!({"authenticated":authenticated,"mutation":"foreign-connection-commit",
++                "returned_success":result.is_ok(),"callbacks":calls})
++        );
++        match result {
++            Ok(_) => unexpected_success.push(authenticated),
++            Err(error) => assert_eq!(error.to_string(), "STALE_VIEW"),
++        }
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++        drop(other);
++        drop(node);
++        let node = open(directory.path(), settings, authenticated);
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++    }
++    assert!(
++        unexpected_success.is_empty(),
++        "active State read accepted a final callback foreign commit: {unexpected_success:?}"
++    );
++}
++
++#[test]
++fn native_active_read_epoch_preserves_readonly_and_typed_cancellation() {
++    for authenticated in [false, true] {
++        let directory = tempfile::tempdir().unwrap();
++        let settings = Settings::development(Some(1)).unwrap();
++        let node = open(directory.path(), settings.clone(), authenticated);
++        let callbacks = active_read_callback_count(&node);
++        let expected = node.read_active().unwrap();
++        let before = logical_rows(&node.db);
++        for code in [ErrorCode::PublicRequestCancelled, ErrorCode::PublicMutationCpuBudget] {
++            let mut calls = 0;
++            let error = node
++                .read_active_with_progress(&mut || {
++                    calls += 1;
++                    if calls == callbacks {
++                        same_value_active_row_write(&node.db)?;
++                        Err(Error::new(code))
++                    } else {
++                        Ok(())
++                    }
++                })
++                .unwrap_err();
++            assert_eq!(calls, callbacks);
++            assert!(error.is(code));
++            assert!(!error.requires_owner_stop());
++            assert_eq!(logical_rows(&node.db), before);
++        }
++        assert_eq!(active_read_callback_count(&node), callbacks);
++        assert_eq!(node.read_active().unwrap(), expected);
++        assert!(node.db.is_autocommit());
++        drop(node);
++        let node = open(directory.path(), settings, authenticated);
++        assert_eq!(logical_rows(&node.db), before);
++        assert_eq!(node.read_active().unwrap(), expected);
++    }
++}

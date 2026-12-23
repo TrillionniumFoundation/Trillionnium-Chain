@@ -1,0 +1,231 @@
+{
+  "schema": "trnm-worktree-recovery-runtime-receipt-v1",
+  "scope": "Restore missing tracked HEAD bytes in the dedicated checkout; preserve modified candidate sources, index contents, HEAD and branch. No native or research tests.",
+  "jobs": [
+    {
+      "phase": "inventory",
+      "job_id": "1a2a2a3c569-d253-1289d",
+      "idempotency_key": "chain-audit-0fcd-worktree-recovery-inventory-20261223-v1",
+      "status": {
+        "at_unix_ms": 1798024975292,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a2a3c569-d253-1289d",
+        "launch_nonce": "77c10b7a0ef7c97dae08899dd1278f14",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 1895,
+            "stored": 1895
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\n  \"evidence\": \"/home/qian-qi/chain-audit-0fcd639f67e3-worktree-recovery-20261223\",\n  \"head\": \"8089632b9307882fdade69e20d951bcdcf6d3d15\",\n  \"branch\": \"fix/chain-functional-audit-20261223-0fcd\",\n  \"index\": {\n    \"bytes\": 8653952,\n    \"sha256\": \"70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b\"\n  },\n  \"preflight_exit_code\": 0,\n  \"diff_status_counts\": {\n    \"D\": 8611,\n    \"M\": 2\n  },\n  \"staged_diff_bytes\": 0,\n  \"deleted_count\": 8611,\n  \"modified_paths\": [\n    \"trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs\",\n    \"trillionnium/crates/trnm-pon-node/src/store.rs\"\n  ],\n  \"unreviewed_statuses\": [],\n  \"protected_modified_files\": {\n    \"trillionnium/crates/trnm-pon-node/src/store.rs\": {\n      \"bytes\": 397314,\n      \"sha256\": \"c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6\"\n    },\n    \"trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs\": {\n      \"bytes\": 28237,\n      \"sha256\": \"aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079\"\n    }\n  },\n  \"unique_deleted_blobs\": 7744,\n  \"missing_unique_blobs\": 7744,\n  \"missing_path_count\": 8611,\n  \"present_deleted_bytes\": 0,\n  \"configuration\": {\n    \"extensions.partialClone\": {\n      \"returncode\": 1,\n      \"value\": null\n    },\n    \"remote.origin.promisor\": {\n      \"returncode\": 1,\n      \"value\": null\n    },\n    \"remote.origin.partialclonefilter\": {\n      \"returncode\": 1,\n      \"value\": null\n    },\n    \"core.repositoryformatversion\": {\n      \"returncode\": 0,\n      \"value\": \"0\"\n    },\n    \"origin_url_shape\": {\n      \"scheme\": \"https\",\n      \"hostname\": \"github.com\",\n      \"path\": \"/TrillionniumFoundation/Trillionnium-Chain.git\",\n      \"userinfo_present\": false\n    }\n  },\n  \"shallow\": \"false\",\n  \"index_after_readonly\": {\n    \"bytes\": 8653952,\n    \"sha256\": \"70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b\"\n  },\n  \"index_unchanged\": true\n}\n",
+      "stderr": ""
+    },
+    {
+      "phase": "fetch_and_worktree_restore",
+      "job_id": "1a2a2a49ed8-d253-128b6",
+      "idempotency_key": "chain-audit-0fcd-worktree-recovery-fetch-restore-20261223-v1",
+      "status": {
+        "at_unix_ms": 1798025146511,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2a2a49ed8-d253-128b6",
+        "launch_nonce": "2bd33c10c675cc836876a1f860d84965",
+        "log_bytes": {
+          "stderr": {
+            "seen": 133,
+            "stored": 133
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 56, in <module>\nRuntimeError: worktree recovery changed exact index bytes\n"
+    },
+    {
+      "phase": "first_index_restore_check",
+      "job_id": "1a2a2a7a63c-d253-12913",
+      "idempotency_key": "chain-audit-0fcd-worktree-recovery-exact-index-final-20261223-v1",
+      "status": {
+        "at_unix_ms": 1798025237183,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2a2a7a63c-d253-12913",
+        "launch_nonce": "7c9a65952fbaecc804e3cabfaba1f8f3",
+        "log_bytes": {
+          "stderr": {
+            "seen": 126,
+            "stored": 126
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 78, in <module>\nRuntimeError: final read-only checks changed index\n"
+    },
+    {
+      "phase": "disabled_refresh_diagnostic",
+      "job_id": "1a2a2a983f2-d253-1295f",
+      "idempotency_key": "chain-audit-0fcd-worktree-recovery-finalize-20261223-v1",
+      "status": {
+        "at_unix_ms": 1798025359837,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a2a2a983f2-d253-1295f",
+        "launch_nonce": "f8633b82e4877478aebe80db599c5252",
+        "log_bytes": {
+          "stderr": {
+            "seen": 139,
+            "stored": 139
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 83, in <module>\nRuntimeError: final differences are not exactly two protected M\n"
+    },
+    {
+      "phase": "final_readonly_verification",
+      "job_id": "1a2a2aafb72-d253-1299e",
+      "idempotency_key": "chain-audit-0fcd-worktree-recovery-readonly-final-20261223-v1",
+      "status": {
+        "at_unix_ms": 1798025456707,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a2a2aafb72-d253-1299e",
+        "launch_nonce": "5d067ea84f0cc88ab81c5985296f6c2d",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2515,
+            "stored": 2515
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\n  \"schema\": \"trnm-dedicated-checkout-missing-files-recovery-v1\",\n  \"status\": \"PASS\",\n  \"root\": \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n  \"evidence\": \"/home/qian-qi/chain-audit-0fcd639f67e3-worktree-recovery-20261223\",\n  \"source_commit\": \"8089632b9307882fdade69e20d951bcdcf6d3d15\",\n  \"branch\": \"fix/chain-functional-audit-20261223-0fcd\",\n  \"restored_deleted_paths\": 8611,\n  \"raw_head_blob_and_mode_verified\": 8611,\n  \"restored_file_bytes\": 239870311,\n  \"fetched_unique_blobs\": 7744,\n  \"missing_unique_blobs_after\": 0,\n  \"remaining_diff\": [\n    [\n      \"M\",\n      \"trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs\"\n    ],\n    [\n      \"M\",\n      \"trillionnium/crates/trnm-pon-node/src/store.rs\"\n    ]\n  ],\n  \"staged_diff_bytes\": 0,\n  \"index_before\": {\n    \"bytes\": 8653952,\n    \"sha256\": \"70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b\"\n  },\n  \"index_after\": {\n    \"bytes\": 8653952,\n    \"sha256\": \"70d7485b05712814d32701052ced1c3d64c2a81885723ced4912f1cb4e95f45b\"\n  },\n  \"exact_real_index_bytes_unchanged\": true,\n  \"index_semantic_entries_and_flags_unchanged\": true,\n  \"readonly_diff_method\": \"Default git diff on a byte-identical private copy of the real index, against the actual current worktree. Only private stat cache may refresh; entries and flags remain identical to the real index. Raw contents/modes of every restored path were independently checked against HEAD.\",\n  \"protected_modified_files\": {\n    \"trillionnium/crates/trnm-pon-node/src/store.rs\": {\n      \"bytes\": 397314,\n      \"sha256\": \"c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6\"\n    },\n    \"trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs\": {\n      \"bytes\": 28237,\n      \"sha256\": \"aeb461799e6595963e772dca9b7fb89a8d65e2cb0e63ccad856cb5b78b204079\"\n    }\n  },\n  \"protected_files_unchanged\": true,\n  \"local_promisor_metadata\": {\n    \"remote.origin.promisor\": \"true\",\n    \"remote.origin.partialclonefilter\": \"blob:none\"\n  },\n  \"origin_unchanged\": true,\n  \"tls_policy_unchanged\": true,\n  \"preflight_exit_code\": 0,\n  \"native_executed\": false,\n  \"research_tests_executed\": false,\n  \"initial_refusals_retained\": \"Git restore and default git diff refresh index stat metadata. Strict raw-byte checks caught this; semantic entries and flags stayed unchanged. The exact original real index was restored under its lock. Disabling auto-refresh produces stat-only names, so final inspection uses an exact private index copy and preserves the real index byte-for-byte.\"\n}\n",
+      "stderr": ""
+    }
+  ],
+  "optional_progress_probe": {
+    "job_id": "1a2a2a64f17-d253-128ee",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n  File \"/usr/lib/python3.12/pathlib.py\", line 1029, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nPermissionError: [Errno 13] Permission denied: '/proc/3547004/io'\n",
+    "scope": "Optional process-I/O observation was refused by /proc permissions; no permission override or retry against protected process I/O was used."
+  }
+}

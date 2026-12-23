@@ -1,0 +1,57 @@
+{
+  "schema": "synthetic-joint-run-manifest-v1",
+  "started_at_utc": "2026-12-23T10:49:59.328724+00:00",
+  "finished_at_utc": "2026-12-23T10:50:21.310920+00:00",
+  "wall_seconds": 21.982213139000123,
+  "cpu_seconds": 21.904285534000003,
+  "python_version": "3.12.16",
+  "system": "Linux",
+  "machine": "x86_64",
+  "logical_cpu_count": 9,
+  "source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+  "smoke_run": false,
+  "numerical_validation_passed": true,
+  "cloud_execution_requires_separate_provider_receipt": true,
+  "files": [
+    {
+      "path": "experiment.py",
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d"
+    },
+    {
+      "path": "config.json",
+      "bytes": 776,
+      "sha256": "521bbebb343eaa8d95adbe23d9a3b9d893db3c5c72da872d178fde9bfc5add8d"
+    },
+    {
+      "path": "seeds.json",
+      "bytes": 30833,
+      "sha256": "1e38f32ce3be4803b7bd03c76efb5ece9de9323628f502c74aeba65012cb1c00"
+    },
+    {
+      "path": "numerical_validation.json",
+      "bytes": 4048,
+      "sha256": "573f8cf463c67e2a4f21cbd5473ec5e4d83e75b9b5204ae7d713f79ee692e932"
+    },
+    {
+      "path": "context_metrics.json",
+      "bytes": 315548,
+      "sha256": "b45fe4927e3eac1bddec3d787996df4089730c96efcc48f5ab9a7f23e49104eb"
+    },
+    {
+      "path": "root_distributions.json.gz",
+      "bytes": 659132,
+      "sha256": "bb93c17f80f02af130cddd0a8d716d9564a2f121d495ee3c3a5a545743cbd0bb"
+    },
+    {
+      "path": "results_summary.json",
+      "bytes": 51761,
+      "sha256": "b5988e0e4c52f141f28d70483fc555aaf623e243e6e5b979ec8e3fb7fcba4715"
+    },
+    {
+      "path": "training_counts.csv.gz",
+      "bytes": 2803966,
+      "sha256": "b80f17e5bf784fb5f62d03dc39a04f4fdcdf79ea30151969c3d994599efb2b99"
+    }
+  ]
+}

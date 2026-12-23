@@ -1,0 +1,14 @@
+{
+  "scope": "static interface and path review only; no runtime execution",
+  "controller_sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e",
+  "reviewers": [
+    "root",
+    "storage_architecture"
+  ],
+  "environment_and_target_paths_match": true,
+  "qualification_report_contracts_match": true,
+  "committed_stage0_source_checks_reviewed": true,
+  "exact_test_roster_and_nocapture_parsing_reviewed": true,
+  "stage_count": 18,
+  "native_executed": false
+}

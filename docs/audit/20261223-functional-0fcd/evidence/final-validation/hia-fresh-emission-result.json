@@ -1,0 +1,160 @@
+{
+  "schema": "chain-audit-active-epoch-fresh-publication-v1",
+  "status": "INSTALLED_NOT_EXECUTED",
+  "stages": [
+    {
+      "stage": "preflight",
+      "command": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.12042234977707267,
+      "passed": true
+    },
+    {
+      "stage": "source-controls",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_active_read_epoch_original",
+        "hia.tests.test_node_directory_sync_qualification"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.3340321541763842,
+      "expected_tests": 14,
+      "observed_counts": [
+        "14"
+      ],
+      "passed": true
+    },
+    {
+      "stage": "fresh-node15",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "hia/platform/node_directory_sync_v1/refresh_predecessor.py",
+        "--source-root",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "--output-dir",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node15",
+        "--compiler",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.5261189308948815,
+      "passed": true
+    },
+    {
+      "stage": "fresh-node16",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "hia/platform/node_directory_sync_v1/static_build.py",
+        "--source-root",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "--output-dir",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node16",
+        "--compiler",
+        "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "--caller-source",
+        "trillionnium/crates/trnm-pon-node/src/store.rs",
+        "--caller-source",
+        "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs",
+        "--caller-source",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_directory_sync.rs",
+        "--caller-source",
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+        "--caller-source",
+        "trillionnium/crates/trnm-sqlite-io-boundary/build_node_init_io.rs",
+        "--caller-source",
+        "trillionnium/crates/trnm-sqlite-io-boundary/build_node_directory_sync.rs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.8196700047701597,
+      "passed": true
+    },
+    {
+      "stage": "install-node16",
+      "command": [
+        "/usr/bin/python3",
+        "-B",
+        "hia/platform/node_directory_sync_v1/install_publication.py",
+        "--source-root",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "--build-dir",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/hia-epoch-emission-v1/fresh-node16"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.25225583277642727,
+      "passed": true
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "toolchain_head": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "files_before": {
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json": {
+      "bytes": 214002,
+      "sha256": "c07dfd06c88a75c079a284e7d65c71b60aa3905726d9852126c593b52d8d523b"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs": {
+      "bytes": 91799,
+      "sha256": "8ad4292ab5093e6ea9b64812449f7c5d588be613e18fbc15a375c9cb062fc07a"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex": {
+      "bytes": 94853,
+      "sha256": "2c25852b9f2c6115f80a984b3e646a0b77c9766e59584fa87fee78aedb6d6237"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json": {
+      "bytes": 8911,
+      "sha256": "fc80f83a2db93807ffe246fcdb2b4d2ae4a639516041c9659de454fd88bd77f4"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs": {
+      "bytes": 5076,
+      "sha256": "74f2f8f3a7208fd07e9e270f644938846aa950468ac2a0ea586b9d1f4e0b2e5c"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    }
+  },
+  "files_after": {
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json": {
+      "bytes": 215317,
+      "sha256": "a243bcdc6a819a513b1b72c8a17458ab5dfb0934655d9768802e1d37d12c6cc4"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs": {
+      "bytes": 92319,
+      "sha256": "539b5fd5c8d993a40b35652fc6803808d0ed851d2529e1210995a5826c0917e8"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex": {
+      "bytes": 94853,
+      "sha256": "2c25852b9f2c6115f80a984b3e646a0b77c9766e59584fa87fee78aedb6d6237"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json": {
+      "bytes": 9682,
+      "sha256": "f41e5e2c9e9abc76e596023cd2b5826ea6c8e898eb5bd79177333f038fab91f1"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs": {
+      "bytes": 5779,
+      "sha256": "1500ea04e68c99147626998f3dc5ad0a15d9030d3a168448c6162c4f944f67e2"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    }
+  },
+  "predecessor_source_count": 498,
+  "directory_source_count": 31,
+  "both_archive_hex_files_unchanged": true,
+  "source_interval_unchanged_after_emission": true,
+  "native_executed": false,
+  "whole_node_qualified": false,
+  "production_activation": false
+}

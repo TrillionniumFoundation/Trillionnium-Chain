@@ -1,0 +1,238 @@
+{
+  "schema": "trnm-consensus-audit-evidence-index-v1",
+  "source_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "report": "../node-consensus.zh-CN.md",
+  "source_native_implementation_modified": true,
+  "selected_existing_python_cases": 33,
+  "native_baseline_status": "corrected test-only native baseline executed by root: 4 tests, 1 passed, 3 failed",
+  "native_candidate_status": "Preliminary 21 native cases passed; original missing binary fixtures were restored; final committed-source native qualification pending.",
+  "hosted_ci_or_independent_acceptance": false,
+  "files": [
+    {
+      "file": "native_domain_python_receipt.json",
+      "bytes": 3724,
+      "sha256": "16c172563506a3bf89a6bc94a0a11d9fa16d478f580ac4f614eef964d184dbae",
+      "scope": "10 existing native-domain Python arithmetic/time cases"
+    },
+    {
+      "file": "reward_budget_python_receipt.json",
+      "bytes": 4299,
+      "sha256": "2aea7ce8ed00341272efd9b17c77fa017599aa260eba5958398e41ca5c76c812",
+      "scope": "23 existing five-lane budget reference cases"
+    },
+    {
+      "file": "sqlite_regression_input_probe.json",
+      "bytes": 472,
+      "sha256": "d4c520eeaf46c3a13d7aed834f8ba59a6efcbae6e3873e661028437244b2239a",
+      "scope": "SQLite input probe; not native Node regression"
+    },
+    {
+      "file": "active_epoch_readonly_review.md",
+      "bytes": 2805,
+      "sha256": "551578e33713ae20191ec0e32cb23c00c0bb438bbc7a2563a9d0fa2e41ee4280",
+      "scope": "Static peer review; not executable acceptance"
+    },
+    {
+      "file": "read_active_epoch_tests.patch",
+      "bytes": 9074,
+      "sha256": "315eabe6f7153eadac07a32032939ebdf500442af4e30c2073f1cce360200743",
+      "scope": "Corrected test-only patch; production baseline unchanged when generated"
+    },
+    {
+      "file": "read_active_epoch_production_candidate.patch",
+      "bytes": 870,
+      "sha256": "9fc4baa817fbf0191648901e03c30326641aaaaf9d4cf53a1d17a9e0885ffa4e",
+      "scope": "4-line production candidate applied; root confirmed 21 native regression cases pass; final source/native qualification remains separate"
+    },
+    {
+      "file": "read_active_epoch_production_candidate.json",
+      "bytes": 892,
+      "sha256": "84ce4cb8bb3bad8d691702c2fec27c304aeb535f0c16b1dcf10afced04769a14",
+      "scope": "Candidate metadata and exact before/after source blob identities"
+    },
+    {
+      "file": "active_epoch_validation_commands.md",
+      "bytes": 3335,
+      "sha256": "cdad46065657a41c427d81348db2d45a5e57ea1dd648e471f8febf3c2aa7a0fe",
+      "scope": "Exact commands for 4 new, 4 existing library, 2 existing integration cases"
+    },
+    {
+      "file": "native_epoch_baseline_corrected.stdout.txt",
+      "bytes": 1745,
+      "sha256": "81364ff6b41489dd868d0a2c9aa878e13ac86dd57d5bb515a2499c3aab2afa30",
+      "scope": "Actual corrected native baseline raw evidence copied by root"
+    },
+    {
+      "file": "native_epoch_baseline_corrected.stderr.txt",
+      "bytes": 1240,
+      "sha256": "134eae58cfee8188a43aba811e6afc515a31277ffb9666c623617b3074bacaa7",
+      "scope": "Actual corrected native baseline raw evidence copied by root"
+    },
+    {
+      "file": "native_epoch_baseline_corrected.json",
+      "bytes": 337,
+      "sha256": "cebe6075af3ce49757bdcc1f739ef2d067d72e92f9134d02ddf482a9a77d2191",
+      "scope": "Actual corrected native baseline raw evidence copied by root"
+    },
+    {
+      "file": "hia_inverse_compatibility/source_inverse_probe.json",
+      "bytes": 1752,
+      "sha256": "6fe695bfa1367359960e6bb7668778bffc0258a47da319607435c83f4e1d5389",
+      "scope": "Actual original/current inverse execution probe"
+    },
+    {
+      "file": "hia_inverse_compatibility/epoch_outer_integrated.json",
+      "bytes": 2157,
+      "sha256": "e5aa67d6920da7186e1893c2c1b37126fe807709cd96ee5fd3e6c0005dad496c",
+      "scope": "Four local-source inverse tests; no native qualification"
+    },
+    {
+      "file": "hia_inverse_compatibility/report.md",
+      "bytes": 6671,
+      "sha256": "13d18c542d8df0b4c132b3791b14008427084161616c11344a7cb566500bdde7",
+      "scope": "Source compatibility findings and remaining publication boundary"
+    },
+    {
+      "file": "desktop_hia_toolchain_readonly.json",
+      "bytes": 10009,
+      "sha256": "130c09c3b80481579bd55271d20770f21b1f4aa628ad235bf1d2f2c22ec9005d",
+      "scope": "Read-only exact toolchain and selected Git object identities; no compiler/native execution"
+    },
+    {
+      "file": "hia_inverse_compatibility/current_wrapper_independent_review.json",
+      "bytes": 2748,
+      "sha256": "18b6d73209423de9a96eaadf9c5653c06cdcb8d9b74fcf352a1fd60fbd29f3f8",
+      "scope": "AST and frozen-source review; actual remaining standalone source refusal documented"
+    },
+    {
+      "file": "hia_inverse_compatibility/directory_original_current.json",
+      "bytes": 1714,
+      "sha256": "c209ab2d154650bf2028bfeb50fbb4a13751ab5fd859a1064bee9476e9ab1721",
+      "scope": "Actual two original source tests against current store: one passes, one errors"
+    },
+    {
+      "file": "hia_inverse_compatibility/directory_original_current.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Actual source-only test stdout"
+    },
+    {
+      "file": "hia_inverse_compatibility/directory_original_current.stderr.txt",
+      "bytes": 1360,
+      "sha256": "7a4c7140b3a31381e3a3d86a799c4d1b9af8aca0de0c727d99c828a110af92e4",
+      "scope": "Actual source-only test stderr"
+    },
+    {
+      "file": "hia_inverse_compatibility/standalone_source_review/review.json",
+      "bytes": 3347,
+      "sha256": "1acbd50fa6a25e9995a0f416d7b852642e603b12dd94fcbe2b254441f854d9e5",
+      "scope": "Independent current standalone source wrapper; exact two original tests pass, no native execution"
+    },
+    {
+      "file": "hia_inverse_compatibility/standalone_source_review/historical-original-source.json",
+      "bytes": 2238,
+      "sha256": "ab24fd7780787a5bba11a8a223853bd06d6e97cc4e66a760d19bed79e3c3683c",
+      "scope": "Exact eleven-file historical source materialization identity receipt"
+    },
+    {
+      "file": "hia_inverse_compatibility/standalone_source_review/original-tests.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Original historical source test stdout"
+    },
+    {
+      "file": "hia_inverse_compatibility/standalone_source_review/original-tests.stderr.txt",
+      "bytes": 412,
+      "sha256": "45af94f072c682f4f05d2b9f7bbf1eac980762e43fb8dc52a5f9207ecf52e4f3",
+      "scope": "Original historical source test stderr; two tests pass"
+    },
+    {
+      "file": "worktree_recovery/README.md",
+      "bytes": 3516,
+      "sha256": "5b98944ae98c128d6c8039970c5c875fb33a0fb9fa3a12211485dd2b6f1b1732",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/before.json",
+      "bytes": 1895,
+      "sha256": "9884f906ba22ef62110e5e588f4ec3077d8c1d2a0eedd1814ff67179ee0ddb28",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/diagnose_index_refresh.py",
+      "bytes": 7766,
+      "sha256": "a08cfafc7b83879a97b064f16cd36d7497072a0d199f6eb8be80b04cba0f51b8",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/final_readonly_verification.py",
+      "bytes": 6005,
+      "sha256": "3ea0f8468d286485765987d3a734a58270ce3af49f6b30e3744662a8b184c322",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/inventory.py",
+      "bytes": 5751,
+      "sha256": "b1e468084edce040a63ccdc96712e98eee8568f0592729c78648a42df6f6e579",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/recover_missing_tracked_files.py",
+      "bytes": 6288,
+      "sha256": "425c16a74ac4001f37f0556edab3de669e4ab218214cade19b866f144211b03d",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/result.json",
+      "bytes": 2515,
+      "sha256": "4adb6c67910873988a63e833affad6f996645911541b1a32688a504f65b66351",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/runtime_receipt.json",
+      "bytes": 12167,
+      "sha256": "db2ad1f6e876e3c885a7056c1d3b63b5ea46573121043e2e98683f97eba10041",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "worktree_recovery/verify_and_restore_index.py",
+      "bytes": 6976,
+      "sha256": "abcaa8dead5f93b4432876158e237a4aa8183363ce623469bef03447fb575185",
+      "scope": "Dedicated checkout recovery: tracked HEAD bytes and protected candidate identities; no native/research execution"
+    },
+    {
+      "file": "hia_inverse_compatibility/fresh_emission/cloud-publication-sync.json",
+      "bytes": 2678,
+      "sha256": "316a304629855e003c77384e643dc61057db2408a4e62fa9433da998acb00f0b",
+      "scope": "Actual fresh emission and exact cloud publication transfer; 19 inputs unchanged, 23-file candidate; native execution remains false"
+    },
+    {
+      "file": "hia_inverse_compatibility/fresh_emission/extraction-verification.json",
+      "bytes": 1461,
+      "sha256": "06de8ea504bfb60b3c5b1fdaeb0c18515ed2cc108f94f571a6f8c07ae8b05c3e",
+      "scope": "Actual fresh emission and exact cloud publication transfer; 19 inputs unchanged, 23-file candidate; native execution remains false"
+    },
+    {
+      "file": "hia_inverse_compatibility/fresh_emission/transfer-receipt.json",
+      "bytes": 9755,
+      "sha256": "1f5cae5a594122f5d8f19e2317dafaa049ffc320ec6e993316d702e2a5893fc9",
+      "scope": "Actual fresh emission and exact cloud publication transfer; 19 inputs unchanged, 23-file candidate; native execution remains false"
+    }
+  ],
+  "limitations": [
+    "No cryptanalytic or work-hardness assessment",
+    "No full repository/native/performance qualification",
+    "Original no-op foreign-commit test input was corrected; retain earlier run logs separately",
+    "All final-epoch test mutations preserve final logical rows; no returned-state corruption or remote exploit is claimed"
+  ],
+  "native_baseline_raw_archive_pending": false,
+  "native_baseline_expected_artifacts": [
+    "native_epoch_baseline_corrected.stdout.txt",
+    "native_epoch_baseline_corrected.stderr.txt",
+    "native_epoch_baseline_corrected.json"
+  ],
+  "hia_source_inverse_status": "Three additive controls applied (4/4 source tests); current wrapper integrated; independently executed exact historical source materialization (2/2 original tests); fresh publication/native qualification remains root-owned",
+  "archive_report": "../node-consensus.zh-CN.md",
+  "dedicated_checkout_recovery_status": "PASS: 8611 exact HEAD files restored; 7744 missing blobs recovered; only two protected M remain; real index bytes and staged content preserved",
+  "hia_fresh_emission_status": "Actual fresh Node15/16 emission and install passed; complete 176-file output plus 4 publication files transferred; 498/31 source closures verified; 23-file candidate ready; native execution remains false"
+}

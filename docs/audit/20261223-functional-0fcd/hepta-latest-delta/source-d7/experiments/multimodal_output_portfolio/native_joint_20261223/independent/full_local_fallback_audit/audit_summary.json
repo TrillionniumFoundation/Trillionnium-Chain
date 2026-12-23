@@ -1,0 +1,276 @@
+{
+  "schema": "independent-synthetic-joint-audit-v1",
+  "status": "passed",
+  "started_at_utc": "2026-12-23T10:59:22.548728+00:00",
+  "finished_at_utc": "2026-12-23T10:59:27.944915+00:00",
+  "scope": "synthetic known-law arithmetic and artifact consistency audit",
+  "real_multimodal_or_training_validated": false,
+  "cloud_execution_validated": false,
+  "platform_receipts": "separate; not authenticated by this checker",
+  "random_draws_replayed": 0,
+  "counts_generation_from_declared_rng_seeds_reproduced": false,
+  "producer_numerical_validation": "hash-bound receipt and passed flag checked; its separate logsumexp/gradient battery was not replayed",
+  "producer_declared_platform": {
+    "python_version": "3.12.16",
+    "system": "Linux",
+    "machine": "x86_64",
+    "logical_cpu_count": 9
+  },
+  "bundle": {
+    "path": "/workspace/scratch/39335413dcff/hepta-private-ci/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/local_fallback/experiment_bundle.zip",
+    "bytes": 3323615,
+    "sha256": "31eb8d369a3d6ae4f976e7c8401ce341ca46260b9e7f3e18a0e96e74da3f21d3"
+  },
+  "source_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+  "file_receipts": {
+    "config.json": {
+      "bytes": 776,
+      "sha256": "521bbebb343eaa8d95adbe23d9a3b9d893db3c5c72da872d178fde9bfc5add8d"
+    },
+    "context_metrics.json": {
+      "bytes": 315548,
+      "sha256": "b45fe4927e3eac1bddec3d787996df4089730c96efcc48f5ab9a7f23e49104eb"
+    },
+    "experiment.py": {
+      "bytes": 26713,
+      "sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d"
+    },
+    "numerical_validation.json": {
+      "bytes": 4048,
+      "sha256": "573f8cf463c67e2a4f21cbd5473ec5e4d83e75b9b5204ae7d713f79ee692e932"
+    },
+    "results_summary.json": {
+      "bytes": 51761,
+      "sha256": "b5988e0e4c52f141f28d70483fc555aaf623e243e6e5b979ec8e3fb7fcba4715"
+    },
+    "root_distributions.json.gz": {
+      "bytes": 659132,
+      "sha256": "bb93c17f80f02af130cddd0a8d716d9564a2f121d495ee3c3a5a545743cbd0bb"
+    },
+    "run_manifest.json": {
+      "bytes": 1802,
+      "sha256": "426c89a932591984698476050d5bffa103c714ce4d9e3e31da661666cffe7d80"
+    },
+    "seeds.json": {
+      "bytes": 30833,
+      "sha256": "1e38f32ce3be4803b7bd03c76efb5ece9de9323628f502c74aeba65012cb1c00"
+    },
+    "training_counts.csv.gz": {
+      "bytes": 2803966,
+      "sha256": "b80f17e5bf784fb5f62d03dc39a04f4fdcdf79ea30151969c3d994599efb2b99"
+    }
+  },
+  "manifest_receipts_verified": 8,
+  "archive_members_verified": 9,
+  "manifest_self_receipt": "manifest is not self-listed; its hash and size are recorded here",
+  "counts_rows_verified": 335872,
+  "samples_accounted_for": 57098240,
+  "per_seed_method_records_verified": 32768,
+  "policy_bits_verified": 1343488,
+  "context_records_verified": 656,
+  "record_identity": "exact canonical N/replicate/context order, complete set, no duplicates; exact seed formula and nonnegative integer counts summing to N",
+  "numerics": {
+    "absolute_tolerance": 1e-11,
+    "relative_tolerance": 0.0,
+    "discrete_fields": "exact",
+    "calculation": "direct bounded exponential moments; no producer import or execution",
+    "numeric_comparisons": 171712,
+    "maximum_absolute_difference": 1.7763568394002505e-15,
+    "maximum_difference_location": "contexts[84].continue_ce_estimator_rmse"
+  },
+  "statistical_conventions": "sample standard deviation, linear interpolated quantiles, normal 95% Monte Carlo mean intervals, Wilson action-rate intervals; these are descriptive/approximate intervals",
+  "zip_limits": {
+    "archive_bytes": 33554432,
+    "expanded_zip_total_bytes": 33554432,
+    "member_bytes": {
+      "experiment.py": 65536,
+      "config.json": 16384,
+      "seeds.json": 131072,
+      "numerical_validation.json": 131072,
+      "context_metrics.json": 1048576,
+      "root_distributions.json.gz": 8388608,
+      "results_summary.json": 524288,
+      "training_counts.csv.gz": 16777216,
+      "run_manifest.json": 16384
+    },
+    "nested_counts_bytes": 33554432,
+    "nested_roots_bytes": 16777216,
+    "extraction": "none"
+  },
+  "freeze": {
+    "path": "/workspace/scratch/39335413dcff/hepta-private-ci/experiments/multimodal_output_portfolio/native_joint_20261223/independent/checker_freeze.json",
+    "sha256": "60bfaed23c9f3c050dce47992ad9d42b75eedd44fe82d2754328a5b73cd4cde9",
+    "record": {
+      "schema": "independent-checker-local-freeze-v1",
+      "frozen_at_utc": "2026-12-23T10:59:18.354964+00:00",
+      "checker_sha256": "9b4b87972be2007fe943ebdaf67249b9549db65e0061fff1d87d6df51c12bc16",
+      "qualification_sha256": "558aee81c904c21cbbb6f6fa879dad56dcff3927f350c17bd49b11cf384256a3",
+      "qualification_result_sha256": "d8bca23d72b4d51a2aac98d3a6338b1091068c638123ba954016b223b186af98",
+      "qualification_tests_passed": 10,
+      "qualification_finished_at_utc": "2026-12-23T10:58:40.003678+00:00",
+      "expected_producer_sha256": "7543e1af197752a61ef3a8b3addf3c0db521b2cdd8795d3994836821832f302d",
+      "target_bundle": "../cloud/local_fallback/experiment_bundle.zip",
+      "not_blind_preregistration": true,
+      "local_clock_not_external_attestation": true,
+      "producer_source_read_before_freeze": true,
+      "full_bundle_content_opened_by_checker_author_before_freeze": false,
+      "existing_target_path_and_completion_known_before_freeze": true,
+      "aggregate_results_disclosed_by_parent_before_freeze": {
+        "sample_size": 512,
+        "root_ce_mean": {
+          "empirical_joint": -0.16192054187177013,
+          "oracle_joint": -0.16095964862373666,
+          "marginal_product": -0.20995170744545655,
+          "risk_neutral": -0.24022901391655502
+        },
+        "empirical_joint_minus_marginal_product_approximate": 0.04803116557,
+        "fixed_always_stop": -0.2
+      },
+      "chronology": [
+        "Producer source and experiment design were reviewed before checker construction.",
+        "Parent disclosed the completed local fallback bundle and aggregate outcomes before freeze.",
+        "Deterministic qualification completed before freeze; the target bundle contents had not been opened by this checker author.",
+        "The first full target-bundle audit is to run after this local freeze."
+      ],
+      "numerical_tolerance": {
+        "absolute": 1e-11,
+        "relative": 0.0,
+        "discrete": "exact"
+      },
+      "scope": "synthetic known-law audit; no RNG replay, real multimodal qualification or cloud identity claim"
+    }
+  },
+  "fixed_always_stop": {
+    "root_ce": -0.2,
+    "mean_conditional_ce": -0.2,
+    "training_seed_mixture_root_ce": -0.2,
+    "added_as_audit_comparison_only": true
+  },
+  "results_by_sample_size": {
+    "8": {
+      "oracle_joint": {
+        "root_ce_mean": -0.16095964862373666,
+        "mean_conditional_ce_mean": -0.15907845329822123,
+        "training_seed_mixture_root_ce": -0.16095964862373666,
+        "root_regret_mean": 0.0,
+        "mean_root_ce_minus_fixed_always_stop": 0.039040351376263355
+      },
+      "empirical_joint": {
+        "root_ce_mean": -0.18819140019428468,
+        "mean_conditional_ce_mean": -0.1842633394722936,
+        "training_seed_mixture_root_ce": -0.18822540998435852,
+        "root_regret_mean": 0.027231751570548034,
+        "mean_root_ce_minus_fixed_always_stop": 0.01180859980571533
+      },
+      "marginal_product": {
+        "root_ce_mean": -0.21858873812294488,
+        "mean_conditional_ce_mean": -0.2152705860444503,
+        "training_seed_mixture_root_ce": -0.218640673428285,
+        "root_regret_mean": 0.057629089499208225,
+        "mean_root_ce_minus_fixed_always_stop": -0.01858873812294487
+      },
+      "risk_neutral": {
+        "root_ce_mean": -0.21995318863466126,
+        "mean_conditional_ce_mean": -0.2132955062469706,
+        "training_seed_mixture_root_ce": -0.21998915188951668,
+        "root_regret_mean": 0.05899354001092461,
+        "mean_root_ce_minus_fixed_always_stop": -0.01995318863466125
+      }
+    },
+    "32": {
+      "oracle_joint": {
+        "root_ce_mean": -0.16095964862373666,
+        "mean_conditional_ce_mean": -0.15907845329822123,
+        "training_seed_mixture_root_ce": -0.16095964862373666,
+        "root_regret_mean": 0.0,
+        "mean_root_ce_minus_fixed_always_stop": 0.039040351376263355
+      },
+      "empirical_joint": {
+        "root_ce_mean": -0.17641320951201087,
+        "mean_conditional_ce_mean": -0.17343366769119725,
+        "training_seed_mixture_root_ce": -0.1764339742999146,
+        "root_regret_mean": 0.0154535608882742,
+        "mean_root_ce_minus_fixed_always_stop": 0.023586790487989145
+      },
+      "marginal_product": {
+        "root_ce_mean": -0.22248927526700915,
+        "mean_conditional_ce_mean": -0.2198957816405856,
+        "training_seed_mixture_root_ce": -0.2225358484324865,
+        "root_regret_mean": 0.06152962664327249,
+        "mean_root_ce_minus_fixed_always_stop": -0.02248927526700914
+      },
+      "risk_neutral": {
+        "root_ce_mean": -0.23291533585730193,
+        "mean_conditional_ce_mean": -0.22521261773126122,
+        "training_seed_mixture_root_ce": -0.23293026747354967,
+        "root_regret_mean": 0.07195568723356525,
+        "mean_root_ce_minus_fixed_always_stop": -0.032915335857301914
+      }
+    },
+    "128": {
+      "oracle_joint": {
+        "root_ce_mean": -0.16095964862373666,
+        "mean_conditional_ce_mean": -0.15907845329822123,
+        "training_seed_mixture_root_ce": -0.16095964862373666,
+        "root_regret_mean": 0.0,
+        "mean_root_ce_minus_fixed_always_stop": 0.039040351376263355
+      },
+      "empirical_joint": {
+        "root_ce_mean": -0.16508836794249637,
+        "mean_conditional_ce_mean": -0.16297971443275883,
+        "training_seed_mixture_root_ce": -0.16509187332613334,
+        "root_regret_mean": 0.00412871931875971,
+        "mean_root_ce_minus_fixed_always_stop": 0.03491163205750364
+      },
+      "marginal_product": {
+        "root_ce_mean": -0.21988294472451722,
+        "mean_conditional_ce_mean": -0.21808845018020695,
+        "training_seed_mixture_root_ce": -0.21992058858712757,
+        "root_regret_mean": 0.05892329610078057,
+        "mean_root_ce_minus_fixed_always_stop": -0.01988294472451721
+      },
+      "risk_neutral": {
+        "root_ce_mean": -0.23970129612635235,
+        "mean_conditional_ce_mean": -0.23163454834923441,
+        "training_seed_mixture_root_ce": -0.23970257181198731,
+        "root_regret_mean": 0.0787416475026157,
+        "mean_root_ce_minus_fixed_always_stop": -0.03970129612635234
+      }
+    },
+    "512": {
+      "oracle_joint": {
+        "root_ce_mean": -0.16095964862373666,
+        "mean_conditional_ce_mean": -0.15907845329822123,
+        "training_seed_mixture_root_ce": -0.16095964862373666,
+        "root_regret_mean": 0.0,
+        "mean_root_ce_minus_fixed_always_stop": 0.039040351376263355
+      },
+      "empirical_joint": {
+        "root_ce_mean": -0.16192054187177016,
+        "mean_conditional_ce_mean": -0.15999852295851544,
+        "training_seed_mixture_root_ce": -0.16192088182472472,
+        "root_regret_mean": 0.0009608932480334891,
+        "mean_root_ce_minus_fixed_always_stop": 0.038079458128229854
+      },
+      "marginal_product": {
+        "root_ce_mean": -0.20995170744545655,
+        "mean_conditional_ce_mean": -0.2091490259824508,
+        "training_seed_mixture_root_ce": -0.2099716572347759,
+        "root_regret_mean": 0.0489920588217199,
+        "mean_root_ce_minus_fixed_always_stop": -0.009951707445456537
+      },
+      "risk_neutral": {
+        "root_ce_mean": -0.24022901391655502,
+        "mean_conditional_ce_mean": -0.23213097428868695,
+        "training_seed_mixture_root_ce": -0.24022901391655502,
+        "root_regret_mean": 0.07926936529281836,
+        "mean_root_ce_minus_fixed_always_stop": -0.040229013916555006
+      }
+    }
+  },
+  "exports": [
+    "recomputed_summary.json",
+    "recomputed_context_metrics.json",
+    "recomputed_per_seed.csv.gz"
+  ]
+}

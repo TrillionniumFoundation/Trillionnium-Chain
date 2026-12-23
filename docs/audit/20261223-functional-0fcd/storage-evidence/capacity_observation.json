@@ -1,0 +1,211 @@
+{
+  "schema": "trnm.audit.storage.capacity.observation.v1",
+  "kind": "source_identity_and_arithmetic_only_not_runtime_benchmark",
+  "source_sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "source_hash_checks": [
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs",
+      "file": "manifest.rs",
+      "expected_git_blob": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+      "actual_git_blob": "ccbd170297584e9ee7e86edacb2ddd9547985088",
+      "byte_length": 11176,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "file": "version.rs",
+      "expected_git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "actual_git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a",
+      "byte_length": 10863,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "file": "bep52_peer__release.rs",
+      "expected_git_blob": "b770f43cfdc0b28c9059694b53e3f6f5366fa71d",
+      "actual_git_blob": "b770f43cfdc0b28c9059694b53e3f6f5366fa71d",
+      "byte_length": 15794,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+      "file": "bep52_peer__dht__lookup.rs",
+      "expected_git_blob": "3d11964f8c0329bd99fcbed39467b9c67ae8fc24",
+      "actual_git_blob": "3d11964f8c0329bd99fcbed39467b9c67ae8fc24",
+      "byte_length": 12549,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "file": "bep52_storage__peer__parallel.rs",
+      "expected_git_blob": "19280ce19da03dbe137e0e3695faddf3fd771770",
+      "actual_git_blob": "19280ce19da03dbe137e0e3695faddf3fd771770",
+      "byte_length": 13160,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/window.rs",
+      "file": "bep52_storage__peer__window.rs",
+      "expected_git_blob": "d19f0b0041345fda5de3b13e74ce8806e182ba55",
+      "actual_git_blob": "d19f0b0041345fda5de3b13e74ce8806e182ba55",
+      "byte_length": 4718,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs",
+      "file": "tensor.rs",
+      "expected_git_blob": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
+      "actual_git_blob": "0b2c451b15782c196973c8627cdfb5eeb9c71d3c",
+      "byte_length": 27789,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs",
+      "file": "residency__release_selection.rs",
+      "expected_git_blob": "edd420279869307695822b3a4dc77933715ffbd0",
+      "actual_git_blob": "edd420279869307695822b3a4dc77933715ffbd0",
+      "byte_length": 7339,
+      "matches_remote_blob": true
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "file": "trnm-cell.rs",
+      "expected_git_blob": "c0926385d14c823929c9549999dd4b8c8e15d66d",
+      "actual_git_blob": "c0926385d14c823929c9549999dd4b8c8e15d66d",
+      "byte_length": 38450,
+      "matches_remote_blob": true
+    }
+  ],
+  "constants": {
+    "complete_release_bytes": 17179869184,
+    "complete_release_chunks": 4096,
+    "max_storage_chunk_bytes": 4194304,
+    "max_BEP52_request_window": 64,
+    "max_BEP52_parallel_peers": 8,
+    "private_chunk_staging_max_bytes": 33554432
+  },
+  "model_capacity_scenarios": [
+    {
+      "parameter_count": 7000000000,
+      "hypothetical_dtype": "BF16",
+      "weight_bytes_excluding_metadata": 14000000000,
+      "weight_GiB": 13.0385160446167,
+      "fits_complete_release_payload_cap": true,
+      "hypothetical_cold_wire_lower_bound_seconds_1Gbps": 112.0
+    },
+    {
+      "parameter_count": 8000000000,
+      "hypothetical_dtype": "BF16",
+      "weight_bytes_excluding_metadata": 16000000000,
+      "weight_GiB": 14.901161193847656,
+      "fits_complete_release_payload_cap": true,
+      "hypothetical_cold_wire_lower_bound_seconds_1Gbps": 128.0
+    },
+    {
+      "parameter_count": 70000000000,
+      "hypothetical_dtype": "BF16",
+      "weight_bytes_excluding_metadata": 140000000000,
+      "weight_GiB": 130.385160446167,
+      "fits_complete_release_payload_cap": false,
+      "hypothetical_cold_wire_lower_bound_seconds_1Gbps": 1120.0
+    }
+  ],
+  "ideal_BDP_scenarios": [
+    {
+      "requests_per_peer": 1,
+      "peers": 1,
+      "RTT_seconds": 0.02,
+      "ideal_request_window_MiB_per_second": 0.78125
+    },
+    {
+      "requests_per_peer": 1,
+      "peers": 1,
+      "RTT_seconds": 0.1,
+      "ideal_request_window_MiB_per_second": 0.15625
+    },
+    {
+      "requests_per_peer": 1,
+      "peers": 1,
+      "RTT_seconds": 0.2,
+      "ideal_request_window_MiB_per_second": 0.078125
+    },
+    {
+      "requests_per_peer": 1,
+      "peers": 8,
+      "RTT_seconds": 0.02,
+      "ideal_request_window_MiB_per_second": 6.25
+    },
+    {
+      "requests_per_peer": 1,
+      "peers": 8,
+      "RTT_seconds": 0.1,
+      "ideal_request_window_MiB_per_second": 1.25
+    },
+    {
+      "requests_per_peer": 1,
+      "peers": 8,
+      "RTT_seconds": 0.2,
+      "ideal_request_window_MiB_per_second": 0.625
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 1,
+      "RTT_seconds": 0.02,
+      "ideal_request_window_MiB_per_second": 50.0
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 1,
+      "RTT_seconds": 0.1,
+      "ideal_request_window_MiB_per_second": 10.0
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 1,
+      "RTT_seconds": 0.2,
+      "ideal_request_window_MiB_per_second": 5.0
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 8,
+      "RTT_seconds": 0.02,
+      "ideal_request_window_MiB_per_second": 400.0
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 8,
+      "RTT_seconds": 0.1,
+      "ideal_request_window_MiB_per_second": 80.0
+    },
+    {
+      "requests_per_peer": 64,
+      "peers": 8,
+      "RTT_seconds": 0.2,
+      "ideal_request_window_MiB_per_second": 40.0
+    }
+  ],
+  "limitations": [
+    "No Cargo build or native tests executed by this subagent.",
+    "Theoretical transfer lower bounds omit metadata, protocol overhead, queueing, loss, disk writes, complete verification, CPU/GPU allocation and inference.",
+    "The request-window model assumes sufficient distinct pieces, homogeneous RTT and continuously available providers; it is not a measured throughput claim.",
+    "These limits apply to this explicitly selected BEP52 complete-release V2 profile, not to the entire decentralized storage network."
+  ]
+}

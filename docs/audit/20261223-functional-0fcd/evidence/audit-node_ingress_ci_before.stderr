@@ -1,0 +1,77 @@
+test_actual_cargo_config_files_and_dangling_links_refuse (original_node_ingress_test.NodeIngressReceiptGuards.test_actual_cargo_config_files_and_dangling_links_refuse) ... ok
+test_changed_bytes_and_missing_or_extra_files_refuse (original_node_ingress_test.NodeIngressReceiptGuards.test_changed_bytes_and_missing_or_extra_files_refuse) ... ok
+test_complete_regular_fixture_only_exercises_receipt_parser (original_node_ingress_test.NodeIngressReceiptGuards.test_complete_regular_fixture_only_exercises_receipt_parser) ... ok
+test_fixed_image_matches_actual_embedded_admission (original_node_ingress_test.NodeIngressReceiptGuards.test_fixed_image_matches_actual_embedded_admission) ... ok
+test_inherited_compilation_overrides_even_empty_refuse (original_node_ingress_test.NodeIngressReceiptGuards.test_inherited_compilation_overrides_even_empty_refuse) ... ok
+test_profile_role_cannot_be_substituted (original_node_ingress_test.NodeIngressReceiptGuards.test_profile_role_cannot_be_substituted) ... ok
+test_retained_ignored_and_zero_match_summaries_refuse (original_node_ingress_test.NodeIngressReceiptGuards.test_retained_ignored_and_zero_match_summaries_refuse) ... ok
+test_symlink_and_duplicate_json_fields_refuse (original_node_ingress_test.NodeIngressReceiptGuards.test_symlink_and_duplicate_json_fields_refuse) ... ok
+test_actual_mandatory_four_stage_contract (original_node_ingress_test.NodeIngressWorkflowGuards.test_actual_mandatory_four_stage_contract) ... ok
+test_changed_download_lineage_is_refused (original_node_ingress_test.NodeIngressWorkflowGuards.test_changed_download_lineage_is_refused) ... ok
+test_failure_logs_cannot_be_success_only (original_node_ingress_test.NodeIngressWorkflowGuards.test_failure_logs_cannot_be_success_only) ... ok
+test_helper_keeps_exact_source_branch_and_actual_compiler (original_node_ingress_test.NodeIngressWorkflowGuards.test_helper_keeps_exact_source_branch_and_actual_compiler) ... ok
+test_missing_default_producer_is_refused (original_node_ingress_test.NodeIngressWorkflowGuards.test_missing_default_producer_is_refused) ... ok
+test_relaxed_limits_and_optional_execution_are_refused (original_node_ingress_test.NodeIngressWorkflowGuards.test_relaxed_limits_and_optional_execution_are_refused) ... ok
+test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) ... 
+  test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='original', context='steps.setup.outputs.path') ... FAIL
+  test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='default', context='steps.setup.outputs.path') ... FAIL
+  test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='native', context='steps.setup.outputs.path') ... FAIL
+  test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='compare', context='steps.setup.outputs.path') ... FAIL
+test_unknown_stage_refuses_before_preparation (original_node_ingress_test.NodeIngressWorkflowGuards.test_unknown_stage_refuses_before_preparation) ... ok
+
+======================================================================
+FAIL: test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='original', context='steps.setup.outputs.path')
+----------------------------------------------------------------------
+ValueError: hosted workflow byte limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/scripts/ci/test_node_authenticated_ingress_ci.py", line 165, in test_runner_and_step_contexts_are_refused_before_job_start
+    names = ("source-and-archive", *(PREFIX + stage for stage in STAGES))
+                                                             ^^^^^^^^^^^^
+AssertionError: "job-level environment context" does not match "hosted workflow byte limit"
+
+======================================================================
+FAIL: test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='default', context='steps.setup.outputs.path')
+----------------------------------------------------------------------
+ValueError: hosted workflow byte limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/scripts/ci/test_node_authenticated_ingress_ci.py", line 165, in test_runner_and_step_contexts_are_refused_before_job_start
+    names = ("source-and-archive", *(PREFIX + stage for stage in STAGES))
+                                                             ^^^^^^^^^^^^
+AssertionError: "job-level environment context" does not match "hosted workflow byte limit"
+
+======================================================================
+FAIL: test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='native', context='steps.setup.outputs.path')
+----------------------------------------------------------------------
+ValueError: hosted workflow byte limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/scripts/ci/test_node_authenticated_ingress_ci.py", line 165, in test_runner_and_step_contexts_are_refused_before_job_start
+    names = ("source-and-archive", *(PREFIX + stage for stage in STAGES))
+                                                             ^^^^^^^^^^^^
+AssertionError: "job-level environment context" does not match "hosted workflow byte limit"
+
+======================================================================
+FAIL: test_runner_and_step_contexts_are_refused_before_job_start (original_node_ingress_test.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start) (stage='compare', context='steps.setup.outputs.path')
+----------------------------------------------------------------------
+ValueError: hosted workflow byte limit
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/0fcd639f67e3/chain/scripts/ci/test_node_authenticated_ingress_ci.py", line 165, in test_runner_and_step_contexts_are_refused_before_job_start
+    names = ("source-and-archive", *(PREFIX + stage for stage in STAGES))
+                                                             ^^^^^^^^^^^^
+AssertionError: "job-level environment context" does not match "hosted workflow byte limit"
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.180s
+
+FAILED (failures=4)

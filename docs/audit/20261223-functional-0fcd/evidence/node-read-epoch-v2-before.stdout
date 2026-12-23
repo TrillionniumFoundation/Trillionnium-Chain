@@ -1,0 +1,23 @@
+
+running 4 tests
+native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"same-connection-row-write","returned_success":true}
+native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"same-connection-generation-restore","returned_success":true}
+native_active_read_epoch_observation_v1 {"authenticated":false,"callbacks":6,"mutation":"foreign-connection-commit","returned_success":true}
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"same-connection-row-write","returned_success":true}
+test store::native_account_query_tests::native_active_read_epoch_preserves_readonly_and_typed_cancellation ... ok
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"same-connection-generation-restore","returned_success":true}
+native_active_read_epoch_observation_v1 {"authenticated":true,"callbacks":18,"mutation":"foreign-connection-commit","returned_success":true}
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write ... FAILED
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore ... FAILED
+test store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit ... FAILED
+
+failures:
+
+failures:
+    store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit
+    store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore
+    store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 1577 filtered out; finished in 1.07s
+
+

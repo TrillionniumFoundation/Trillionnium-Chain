@@ -1,0 +1,15 @@
+{
+  "name": "before",
+  "exit_code": 1,
+  "wall_seconds": 0.28805994987487793,
+  "workflow_bytes": 489946,
+  "workflow_sha256": "48351c6d2f2cbc767a7773bb15a28f7cdd597d4be90bf87c2129b664a9cece42",
+  "stdout": "node_ingress_ci_before.stdout",
+  "stderr": "node_ingress_ci_before.stderr",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-c",
+    "import subprocess,sys,types,unittest\nfrom pathlib import Path\nroot=Path.cwd()\nsys.path.insert(0,str(root))\nsys.path.insert(0,str(root/'scripts/ci'))\np=root/'scripts/ci/test_node_authenticated_ingress_ci.py'\ncode=subprocess.check_output(['git','show','8089632b9307882fdade69e20d951bcdcf6d3d15:scripts/ci/test_node_authenticated_ingress_ci.py'],text=True)\nmodule=types.ModuleType('original_node_ingress_test');module.__file__=str(p)\nsys.modules[module.__name__]=module\nexec(compile(code,str(p),'exec'),module.__dict__)\nsuite=unittest.defaultTestLoader.loadTestsFromModule(module)\nresult=unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(0 if result.wasSuccessful() and result.testsRun else 1)\n"
+  ]
+}

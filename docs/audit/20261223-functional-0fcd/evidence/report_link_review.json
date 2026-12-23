@@ -1,0 +1,772 @@
+{
+  "files": {
+    "hepta-integration.zh-CN.md": "7617d3521e67580bde75878f4d83e45dab58986a357ce47e1cd489b67b21e3bd",
+    "node-consensus.zh-CN.md": "2a7ae84faddd36cdb89004eda4dc97a1ef792f1367a79ca00f0ca131b4ade541",
+    "audit.zh-CN.md": "fe4faf6acce63da298bb698da2e0e3cd34f4fb354557964eb6a291934e0007f6",
+    "storage-architecture.zh-CN.md": "e97589d58e140743667c68bb8e4cfb08ac4b97e301f5e025b21b1c64b38ee0fa"
+  },
+  "counts": {
+    "external_github": 1,
+    "external_web": 24,
+    "fixed_chain_blob": 45,
+    "fixed_chain_tree": 1,
+    "fixed_hepta": 16,
+    "relative": 3
+  },
+  "results": [
+    {
+      "file": "audit.zh-CN.md",
+      "line": 22,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/consensus-mainline.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/consensus-mainline.json"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 22,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 38,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/pon/module-maturity-v1.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/pon/module-maturity-v1.json"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 52,
+      "url": "hepta-integration.zh-CN.md",
+      "kind": "relative",
+      "exists": true,
+      "inside_repository": true
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 52,
+      "url": "node-consensus.zh-CN.md",
+      "kind": "relative",
+      "exists": true,
+      "inside_repository": true
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 88,
+      "url": "https://www.bittorrent.org/beps/bep_0052.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 88,
+      "url": "https://docs.ipfs.tech/concepts/persistence/",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 88,
+      "url": "https://aclanthology.org/2023.acl-demo.54/",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 88,
+      "url": "https://proceedings.mlr.press/v202/ryabinin23a.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 88,
+      "url": "storage-architecture.zh-CN.md",
+      "kind": "relative",
+      "exists": true,
+      "inside_repository": true
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 107,
+      "url": "https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eyal",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 107,
+      "url": "https://www.usenix.org/conference/atc20/presentation/li-chenxing",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 107,
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10172331/",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 107,
+      "url": "https://www.ndss-symposium.org/ndss-paper/mysticeti-reaching-the-latency-limits-with-uncertified-dags/",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 124,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 124,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-protocol/src/pq_frame.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-protocol/src/pq_frame.rs"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 124,
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 124,
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 124,
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "kind": "external_web"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 153,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md"
+    },
+    {
+      "file": "audit.zh-CN.md",
+      "line": 153,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 145,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/details/HEPTA_HANDOFF.md"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 146,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/NEXT_HEPTA_OWNER_BINDINGS_V1.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/NEXT_HEPTA_OWNER_BINDINGS_V1.md"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 147,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 148,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/scripts/cell_learning_iteration_join.py",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "scripts/cell_learning_iteration_join.py"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 149,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/scripts/cell_learning_completion_join.py",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "scripts/cell_learning_completion_join.py"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 150,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/scripts/cell_learning_business_join.py",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "scripts/cell_learning_business_join.py"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 151,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/adoption_boundary.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/adoption_boundary.rs"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 152,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/host_handoff.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/host_handoff.rs"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 153,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 154,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/docs/DEVELOPMENT.md",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "docs/DEVELOPMENT.md",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 154,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/docs/STATUS.md",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "docs/STATUS.md",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 155,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 155,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-agentd/src/config.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 155,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 156,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-neuron/src/cell_types.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 156,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-neuron/src/cell_binding.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 157,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_bundle.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 158,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 158,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/cell_parameter_bundle_owner.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 159,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-neuron/src/cell_update.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-neuron/src/cell_update.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 160,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 160,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 161,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 162,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shards.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "hepta-integration.zh-CN.md",
+      "line": 162,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/17568f4011b1947a3731dbc764689244b6ef0ac5/codex-rs/hepta-learning-artifacts/src/pft_parameter_shard_storage.rs",
+      "kind": "fixed_hepta",
+      "sha": "17568f4011b1947a3731dbc764689244b6ef0ac5",
+      "path": "codex-rs/hepta-learning-artifacts/src/pft_parameter_shard_storage.rs",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 15,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/consensus-mainline.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/consensus-mainline.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 16,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/architecture/CURRENT_IMPLEMENTATION.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 17,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/pon/module-maturity-v1.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/pon/module-maturity-v1.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 31,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/README.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/README.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 32,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/CONSENSUS.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/CONSENSUS.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 33,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-pon-node/src/release_finality.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-pon-node/src/release_finality.rs"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 55,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-pon-node/src/consensus.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-pon-node/src/consensus.rs"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 56,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-pon-node/src/store.rs"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 57,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/details/STATE_RECOVERY.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/details/STATE_RECOVERY.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 58,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/RECOVERY_MIGRATION.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/RECOVERY_MIGRATION.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 95,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 114,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/ECONOMICS.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/protocol/pon-nakamoto-v1/ECONOMICS.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 115,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-pon-node/src/store/native_budget.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-pon-node/src/store/native_budget.rs"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 116,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/REWARD_BUDGETS_V1.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/REWARD_BUDGETS_V1.md"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 117,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/pon/model-composition-v6.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/pon/model-composition-v6.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 118,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/config/pon/model-source-composition-v6.json",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "config/pon/model-source-composition-v6.json"
+    },
+    {
+      "file": "node-consensus.zh-CN.md",
+      "line": 119,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-mvcc-fee/src/model_source_composition_v6.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 16,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell",
+      "kind": "fixed_chain_tree",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 16,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/architecture/CURRENT_IMPLEMENTATION.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 16,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/RELEASE_READINESS.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "RELEASE_READINESS.md"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/manifest.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/manifest.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/tensor.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer/parallel.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/dht/lookup.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 41,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/residency/release_selection.rs"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 88,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 92,
+      "url": "https://www.bittorrent.org/beps/bep_0052.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 92,
+      "url": "https://www.bittorrent.org/beps/bep_0009.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 92,
+      "url": "https://www.bittorrent.org/beps/bep_0005.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 96,
+      "url": "https://docs.ipfs.tech/concepts/persistence/",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 96,
+      "url": "https://specs.ipfs.tech/bitswap-protocol/",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 98,
+      "url": "https://github.com/libp2p/go-libp2p/blob/master/p2p/host/resource-manager/README.md",
+      "kind": "external_github",
+      "exists": true,
+      "verification": "GitHub plugin fetched actual contents"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 129,
+      "url": "https://aclanthology.org/2023.acl-demo.54/",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 129,
+      "url": "https://proceedings.mlr.press/v202/ryabinin23a.html",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eyal",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://doi.org/10.1145/3319535.3363213",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://www.usenix.org/conference/atc20/presentation/li-chenxing",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10172331/",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://research-explorer.ista.ac.at/record/12229",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 141,
+      "url": "https://www.ndss-symposium.org/ndss-paper/mysticeti-reaching-the-latency-limits-with-uncertified-dags/",
+      "kind": "external_web"
+    },
+    {
+      "file": "storage-architecture.zh-CN.md",
+      "line": 149,
+      "url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md",
+      "kind": "fixed_chain_blob",
+      "exists": true,
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "path": "docs/development/specs/pon/CELL_BT_OWNER_CONVERGENCE_V1.md"
+    }
+  ],
+  "failures": [],
+  "checked_repository_and_relative_reference_occurrences": 66,
+  "checked_unique_repository_and_relative_urls": 61,
+  "external_web_link_scope": "24 reference occurrences outside this repository-path review; no claim of a fresh check here"
+}

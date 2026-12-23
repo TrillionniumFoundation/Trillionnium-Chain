@@ -1,0 +1,59 @@
+{
+  "schema": "trnm-epoch-outer-source-inverse-execution-v1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_active_read_epoch_original"
+  ],
+  "cwd": "/workspace/scratch/0fcd639f67e3/chain",
+  "scope": "Four fixed-local-root source inverse controls, no native execution or qualification",
+  "exit_code": 0,
+  "elapsed_seconds": 0.3959708209999917,
+  "source_before": {
+    "hia/platform/node_directory_sync_v1/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "hia/tests/test_active_read_epoch_original.py": {
+      "bytes": 4557,
+      "sha256": "ac9c539df3ddc7b1eb2b410ce54627f3b57f0490168a0d822bc49a02cfc99e1f"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "source_after": {
+    "hia/platform/node_directory_sync_v1/active_read_epoch_original.py": {
+      "bytes": 2552,
+      "sha256": "60c3ed08c49040f330bc87bd0af11094e43efa51457017844cfb908122140908"
+    },
+    "hia/platform/node_directory_sync_v1/active_read_epoch_inverse.json": {
+      "bytes": 4194,
+      "sha256": "62133beed45b58f115aa0374f158b7a6af24006f205bc54b91c8e72abd6eecd9"
+    },
+    "hia/tests/test_active_read_epoch_original.py": {
+      "bytes": 4557,
+      "sha256": "ac9c539df3ddc7b1eb2b410ce54627f3b57f0490168a0d822bc49a02cfc99e1f"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397314,
+      "sha256": "c92f8d986ea65f2e193213b8faeb24fd4939d17876e42b09bef2d63a6da45aa6"
+    }
+  },
+  "source_unchanged": true,
+  "ignored_external_test_overrides": {
+    "TRNM_EPOCH_REVIEW_SOURCE_ROOT": "/not/a/source",
+    "TRNM_EPOCH_REVIEW_ADAPTER": "/not/an/adapter"
+  },
+  "historical_inputs_preserved": true,
+  "qualification_call_sites_integrated": false,
+  "production_activation": false
+}

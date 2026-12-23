@@ -1,0 +1,12 @@
+{
+  "stage": "preflight",
+  "command": [
+    "bash",
+    "scripts/project-preflight.sh"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 0.09972882270812988,
+  "expected_tests": null,
+  "source_unchanged": true,
+  "passed": true
+}
