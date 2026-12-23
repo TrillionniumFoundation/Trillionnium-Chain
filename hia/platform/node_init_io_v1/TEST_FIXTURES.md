@@ -42,3 +42,18 @@ The existing real-ELF static tests still inspect the explicitly supplied selecte
 ELF and complete native member text. No Cargo, Node, or native fixture is run by
 these pure regressions. Node15 pins and its original capsule remain unchanged by
 this Node14-only candidate.
+
+
+## Node15 continuation of the artifact guards
+
+The preceding Node14 section records that parent step. Node15 now adds the same
+three independent artifact isolation cases to its cleanup qualification entry.
+The shared guards admit the two declared versions and load each version's pinned
+runner and planner. Parent Node14 pins follow the accepted seven-file correction;
+Node15 pins name its own corrected runner, planner, and mechanically updated
+parent source identities. Every original capsule remains byte-exact.
+
+The complete current suite roster is derived from the four original capsules,
+the declared added classes, and the unchanged fixture/include case names. An
+inert command-fixture result is reported separately from a complete current
+selected-ELF run and from actual Cargo/Node qualification.

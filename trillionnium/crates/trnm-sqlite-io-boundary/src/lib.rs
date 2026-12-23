@@ -16,6 +16,8 @@
 #[cfg(all(feature = "hia-node-init-io-native", not(node_init_io_hia)))]
 compile_error!("Node initialization HIA I/O requires the source-qualified selfhost build profile");
 #[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_cleanup;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
 pub mod node_init_io;
 
 mod ledger;

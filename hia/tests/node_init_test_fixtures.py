@@ -87,8 +87,8 @@ PINS = json.loads(r'''{
     "15": {
       "install_publication": {
         "identity": {
-          "bytes": 28174,
-          "sha256": "9995f37346db02089ebece8076e065af13b7f4bb616a4647c1bc9fcf619d5fcb"
+          "bytes": 28225,
+          "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
         },
         "path": "hia/platform/node_init_cleanup_v1/install_publication.py"
       },
@@ -101,22 +101,22 @@ PINS = json.loads(r'''{
       },
       "qualification_common": {
         "identity": {
-          "bytes": 39023,
-          "sha256": "ab24588674e8648415d581480828c40a2aef4cf89f32d14268e6df700baac251"
+          "bytes": 39024,
+          "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
         },
         "path": "hia/platform/node_init_cleanup_v1/qualification_common.py"
       },
       "qualification_controller": {
         "identity": {
-          "bytes": 8412,
-          "sha256": "7e3fb63f48929442274daa68e57f6a523a33eb71f3b5720d648a9617306fd794"
+          "bytes": 8633,
+          "sha256": "790885be93195703c40dc03f0bc140f4bb8893ca37d00bfb057fbe1455d637d1"
         },
         "path": "hia/platform/node_init_cleanup_v1/qualification_controller.py"
       },
       "qualify": {
         "identity": {
-          "bytes": 25145,
-          "sha256": "e93cff72bc0c5e97dfdeebcf0f83b18e53975437dacb67eacfa6721d5fdbc01a"
+          "bytes": 26036,
+          "sha256": "2a67df0d19c7c2ae396a85b9dd26bbd783b390c0971115f2db83478f896acb3c"
         },
         "path": "hia/platform/node_init_cleanup_v1/qualify.py"
       },
@@ -184,6 +184,13 @@ PINS = json.loads(r'''{
       "version": 15
     },
     "cleanup-qualification": {
+      "additional_methods": {
+        "NodeArtifactOutputIsolationTests": [
+          "test_action_environments_match_plan_without_expanding_scope",
+          "test_artifact_from_another_build_role_is_refused",
+          "test_original_and_copied_artifacts_survive_integration_implicit_bin"
+        ]
+      },
       "capsule": "hia/tests/node_init_cleanup_qualification_original.py",
       "capsule_identity": {
         "bytes": 27496,
@@ -191,8 +198,8 @@ PINS = json.loads(r'''{
       },
       "entry": "hia/tests/test_node_init_cleanup_qualification.py",
       "entry_identity": {
-        "bytes": 257,
-        "sha256": "8b38513fa06594bffbda7255e0e0581c9e28d1b1b8efe3cfc420055b1a9e19f9"
+        "bytes": 905,
+        "sha256": "e86b18d7cda00703ce68de39ce16ab611118e2aa067f917ff13368219b6b5ef9"
       },
       "kind": "qualification",
       "methods": {
@@ -767,7 +774,7 @@ def install_test_module(namespace, suite):
 def assert_artifact_role_environments(case, root, version):
     """Check the actual planner and runner without creating or executing products."""
     from unittest.mock import patch
-    case.assertEqual(version, 14)
+    case.assertIn(version, (14, 15))
     helpers = private_modules(root, version)
     common = helpers["qualification_common"]
     controller = helpers["qualification_controller"]
@@ -811,7 +818,7 @@ def _artifact_output_fixture(case, root, version, output, mode, shared):
     """Model Cargo's integration implicit binary overwrite with inert bytes only."""
     from contextlib import nullcontext
     from unittest.mock import patch
-    case.assertEqual(version, 14)
+    case.assertIn(version, (14, 15))
     helpers = private_modules(root, version)
     common = helpers["qualification_common"]
     controller = helpers["qualification_controller"]

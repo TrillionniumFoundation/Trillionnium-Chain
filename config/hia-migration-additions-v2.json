@@ -5,6 +5,19 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "platform/node-init-io-v1": [
+      "hia/platform/node_init_cleanup_v1/static_build.py",
+      "hia/platform/node_init_cleanup_v1/install_publication.py",
+      "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+      "hia/tests/test_node_init_cleanup_publication.py",
+      "hia/platform/node_init_cleanup_v1/qualify.py",
+      "hia/platform/node_init_cleanup_v1/qualification_common.py",
+      "hia/platform/node_init_cleanup_v1/node_init_elf.py",
+      "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+      "hia/platform/node_init_cleanup_v1/store_inverse.json",
+      "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+      "hia/tests/test_node_init_cleanup_qualification.py"
+    ],
     "platform/sqlite-node-init-marker-encode": [
       "hia/platform/node_init_io_v1/static_build.py",
       "hia/platform/node_init_io_v1/install_publication.py",
@@ -17,7 +30,18 @@
       "hia/platform/node_init_io_v1/QUALIFICATION.md",
       "hia/tests/rust_node_init_io_boundary.rs",
       "hia/tests/test_node_init_io_qualification.py",
-      "hia/tests/test_node_init_io_publication.py"
+      "hia/tests/test_node_init_io_publication.py",
+      "hia/platform/node_init_cleanup_v1/static_build.py",
+      "hia/platform/node_init_cleanup_v1/install_publication.py",
+      "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+      "hia/tests/test_node_init_cleanup_publication.py",
+      "hia/platform/node_init_cleanup_v1/qualify.py",
+      "hia/platform/node_init_cleanup_v1/qualification_common.py",
+      "hia/platform/node_init_cleanup_v1/node_init_elf.py",
+      "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+      "hia/platform/node_init_cleanup_v1/store_inverse.json",
+      "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+      "hia/tests/test_node_init_cleanup_qualification.py"
     ],
     "platform/worker-clock": [
       "hia/platform/worker_clock/README.md",
@@ -2501,6 +2525,36 @@
         "hia/tests/test_node_init_io_publication.py",
         "hia/tests/node_init_io_step_vectors.py",
         "hia/tests/test_node_init_io_step.py"
+      ]
+    },
+    {
+      "id": "platform/node-init-cleanup-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node post-commit initialization marker cleanup under the existing hia-node-init-io-native feature and TRNM_NODE_INIT_IO_PROFILE=selfhost selection. The NCL1 HIA step owns complete raw Unix path validation order, one unlink attempt, unlimited EINTR retry for open and fsync, saved primary errno and one ignored-result close. A minimal transport returns every raw syscall result to HIA and contains no retry, phase or error policy. Marker NUL precedes unlink; directory NUL follows successful unlink. The existing three initialization I/O objects are retained byte-for-byte in a five-member source-bound archive. The original intent condition, commit and four initialization cuts, SQLite ownership and original default bodies remain in their existing owners. Combined frame allocation failure timing is not claimed identical to separate std path allocation. Standalone I/O comparison, emission/publication and limited ordinary Node qualification are separate evidence scopes. No full Node test roster, physical power-loss guarantee, whole-chain completion, cross-target activation, retirement or production activation is asserted.",
+      "sources": [
+        "hia/platform/node_init_cleanup_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_init_cleanup_v1/linux_x64.S",
+        "hia/platform/node_init_cleanup_v1/node_init_cleanup.h",
+        "hia/platform/node_init_cleanup_v1/CONTRACT.md",
+        "hia/platform/node_init_cleanup_v1/store_original.py",
+        "hia/platform/node_init_cleanup_v1/static_build.py",
+        "hia/platform/node_init_cleanup_v1/install_publication.py",
+        "hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+        "hia/tests/node_init_cleanup_vectors.py",
+        "hia/tests/test_node_init_cleanup_step.py",
+        "hia/tests/test_node_init_cleanup_original.py",
+        "hia/tests/rust_node_init_cleanup_boundary.rs",
+        "hia/tests/test_node_init_cleanup_publication.py",
+        "hia/platform/node_init_cleanup_v1/qualify.py",
+        "hia/platform/node_init_cleanup_v1/qualification_common.py",
+        "hia/platform/node_init_cleanup_v1/node_init_elf.py",
+        "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+        "hia/platform/node_init_cleanup_v1/store_inverse.json",
+        "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+        "hia/tests/test_node_init_cleanup_qualification.py"
       ]
     }
   ],

@@ -1,5 +1,5 @@
 // Generated from the pinned Selfhost build; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "07642534860dfdf89cf79834538faf1816248f1dd99a29d11d2deda80c7a0a27";
+pub const MANIFEST_SHA256: &str = "56e4677190fd05e0d3d41cfb7732b6fc05048ab6393e660216d3f0469820ef68";
 pub const MANIFEST_BYTES: usize = 47778;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
@@ -7,7 +7,7 @@ pub const ARCHIVE_BYTES: usize = 1073070;
 pub const ARCHIVE_HEX_BYTES: usize = 2168496;
 pub const ARCHIVE_SHA256: &str = "6c2a736f95031aabeb1c8a94fadf99017ecd03df938960657868d0facf6c7139";
 pub const SOURCES: &[(&str, usize, &str)] = &[
-    ("hia/components.json", 1099864, "306068261cf5c1a4c79e8e9671310058da18f4c8165a0c67874ff64e9f87b4f5"),
+    ("hia/components.json", 1099916, "0612d72c25bbb5f02a53083c3628e5cbc53a66cd3b6365be12096174fa5ea98b"),
     ("hia/platform/worker_decisions/audit_display_cli.py", 26144, "337a7e56a677d09c4521af36eec0e9d84cf0f30b081814790e4fee14a35caa94"),
     ("hia/platform/worker_decisions/audit_index_cli.py", 27244, "8126d6b0fbb8b3969117d13e0ca71daeecba53de32d9eb4d3a8bb0ded0a7b146"),
     ("hia/platform/worker_decisions/audit_index_validation_cli.py", 25130, "e6ed4db9dc268694ff7aaa497078e6031b6db3bceeb1a44a6271ef4b07d67b8b"),

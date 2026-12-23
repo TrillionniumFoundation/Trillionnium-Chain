@@ -1,0 +1,462 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_init_cleanup_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  frame_ok:bool = call(i) {"function":"nc_geometry"}
+  branch frame_ok state_capacity(i,o,s) invalid()
+block state_capacity(state_capacity__ci:readbuf,state_capacity__co:mutbuf,state_capacity__cs:mutbuf)
+  state_capacity__state_length:usize = buffer.len(state_capacity__cs)
+  state_capacity__state_needed:usize = const() {"value":32}
+  state_capacity__state_fits:bool = compare.ge(state_capacity__state_length,state_capacity__state_needed)
+  branch state_capacity__state_fits validate(state_capacity__ci,state_capacity__co,state_capacity__cs) short()
+block validate(validate__vi:readbuf,validate__vo:mutbuf,validate__vs:mutbuf)
+  validate__no:bool = const() {"value":false}
+  validate__checked:u32 = call(validate__vi,validate__vo,validate__vs,validate__no) {"function":"nc_decide"}
+  validate__good:u32 = const() {"value":0}
+  validate__valid:bool = compare.eq(validate__checked,validate__good)
+  branch validate__valid output_capacity(validate__vi,validate__vo,validate__vs) invalid()
+block output_capacity(output_capacity__oi:readbuf,output_capacity__oo:mutbuf,output_capacity__os:mutbuf)
+  output_capacity__output_length:usize = buffer.len(output_capacity__oo)
+  output_capacity__output_needed:usize = const() {"value":64}
+  output_capacity__output_fits:bool = compare.ge(output_capacity__output_length,output_capacity__output_needed)
+  branch output_capacity__output_fits emit(output_capacity__oi,output_capacity__oo,output_capacity__os) short()
+block emit(emit__ei:readbuf,emit__eo:mutbuf,emit__es:mutbuf)
+  emit__yes:bool = const() {"value":true}
+  emit__answer:u32 = call(emit__ei,emit__eo,emit__es,emit__yes) {"function":"nc_decide"}
+  ret(emit__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+block short()
+  short__small:u32 = const() {"value":4294967294}
+  ret(short__small)
+end
+
+fn nc_geometry(i:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  length:usize = buffer.len(i)
+  minimum:usize = const() {"value":26}
+  enough:bool = compare.ge(length,minimum)
+  branch enough header(i,length) bad()
+block header(header__hi:readbuf,header__hn:usize)
+  header__at0:usize = const() {"value":0}
+  header__at4:usize = const() {"value":4}
+  header__at8:usize = const() {"value":8}
+  header__at16:usize = const() {"value":16}
+  header__magic:u64 = call(header__hi,header__at0,header__at4) {"function":"nc_read"}
+  header__reserve:u64 = call(header__hi,header__at4,header__at4) {"function":"nc_read"}
+  header__marker:u64 = call(header__hi,header__at8,header__at8) {"function":"nc_read"}
+  header__directory:u64 = call(header__hi,header__at16,header__at8) {"function":"nc_read"}
+  header__wanted:u64 = const() {"value":827081550}
+  header__zero:u64 = const() {"value":0}
+  header__magic_ok:bool = compare.eq(header__magic,header__wanted)
+  header__reserve_ok:bool = compare.eq(header__reserve,header__zero)
+  header__header_ok:bool = bool.and(header__magic_ok,header__reserve_ok)
+  header__whole:u64 = int.cast(header__hn) {"mode":"wrap"}
+  header__overhead:u64 = const() {"value":26}
+  header__available:u64 = int.sub.wrap(header__whole,header__overhead)
+  header__marker_fits:bool = compare.le(header__marker,header__available)
+  header__possible:bool = bool.and(header__header_ok,header__marker_fits)
+  branch header__possible extent(header__hi,header__hn,header__marker,header__directory,header__available) bad()
+block extent(extent__ei:readbuf,extent__en:usize,extent__em:u64,extent__ed:u64,extent__ea:u64)
+  extent__remaining:u64 = int.sub.wrap(extent__ea,extent__em)
+  extent__exact:bool = compare.eq(extent__ed,extent__remaining)
+  branch extent__exact terminators(extent__ei,extent__en,extent__em) bad()
+block terminators(terminators__ti:readbuf,terminators__tn:usize,terminators__tm:u64)
+  terminators__header_size:usize = const() {"value":24}
+  terminators__marker_size:usize = int.cast(terminators__tm) {"mode":"wrap"}
+  terminators__marker_end:usize = int.add.wrap(terminators__header_size,terminators__marker_size)
+  terminators__one:usize = const() {"value":1}
+  terminators__final:usize = int.sub.wrap(terminators__tn,terminators__one)
+  terminators__marker_zero:u8 = buffer.load(terminators__ti,terminators__marker_end)
+  terminators__directory_zero:u8 = buffer.load(terminators__ti,terminators__final)
+  terminators__nul:u8 = const() {"value":0}
+  terminators__first_ok:bool = compare.eq(terminators__marker_zero,terminators__nul)
+  terminators__last_ok:bool = compare.eq(terminators__directory_zero,terminators__nul)
+  terminators__both:bool = bool.and(terminators__first_ok,terminators__last_ok)
+  ret(terminators__both)
+block bad()
+  bad__no:bool = const() {"value":false}
+  ret(bad__no)
+end
+
+fn nc_decide(i:readbuf,o:mutbuf,s:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf,emit:bool)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  phase:u64 = call(s,at0,at8) {"function":"nc_state_read"}
+  raw:u64 = call(s,at8,at8) {"function":"nc_state_read"}
+  fd:u64 = call(s,at16,at8) {"function":"nc_state_read"}
+  saved:u64 = call(s,at24,at8) {"function":"nc_state_read"}
+  zero:u64 = const() {"value":0}
+  initial:bool = compare.eq(phase,zero)
+  branch initial initial_state(i,o,s,emit,raw,fd,saved) later(i,o,s,emit,phase,raw,fd,saved)
+block initial_state(initial_state__ii:readbuf,initial_state__io:mutbuf,initial_state__is:mutbuf,initial_state__ie:bool,initial_state__ir:u64,initial_state__ifd:u64,initial_state__ier:u64)
+  initial_state__iz:u64 = const() {"value":0}
+  initial_state__no_raw:bool = compare.eq(initial_state__ir,initial_state__iz)
+  initial_state__no_fd:bool = compare.eq(initial_state__ifd,initial_state__iz)
+  initial_state__no_error:bool = compare.eq(initial_state__ier,initial_state__iz)
+  initial_state__a:bool = bool.and(initial_state__no_raw,initial_state__no_fd)
+  initial_state__b:bool = bool.and(initial_state__a,initial_state__no_error)
+  branch initial_state__b marker_path(initial_state__ii,initial_state__io,initial_state__is,initial_state__ie) invalid()
+block marker_path(marker_path__mi:readbuf,marker_path__mo:mutbuf,marker_path__ms:mutbuf,marker_path__me:bool)
+  marker_path__at:usize = const() {"value":8}
+  marker_path__start:usize = const() {"value":24}
+  marker_path__marker_u64:u64 = call(marker_path__mi,marker_path__at,marker_path__at) {"function":"nc_read"}
+  marker_path__marker_len:usize = int.cast(marker_path__marker_u64) {"mode":"wrap"}
+  marker_path__has_nul:bool = call(marker_path__mi,marker_path__start,marker_path__marker_len) {"function":"nc_has_nul"}
+  branch marker_path__has_nul nul_error(marker_path__mo,marker_path__ms,marker_path__me) unlink_request(marker_path__mo,marker_path__ms,marker_path__me)
+block unlink_request(unlink_request__uo:mutbuf,unlink_request__us:mutbuf,unlink_request__ue:bool)
+  unlink_request__phase1:u64 = const() {"value":1}
+  unlink_request__uz:u64 = const() {"value":0}
+  unlink_request__unlink:u64 = const() {"value":87}
+  unlink_request__offset:u64 = const() {"value":24}
+  unlink_request__answer:u32 = call(unlink_request__uo,unlink_request__us,unlink_request__ue,unlink_request__phase1,unlink_request__uz,unlink_request__uz,unlink_request__unlink,unlink_request__phase1,unlink_request__offset,unlink_request__uz,unlink_request__uz,unlink_request__uz) {"function":"nc_publish"}
+  ret(unlink_request__answer)
+block later(later__li:readbuf,later__lo:mutbuf,later__ls:mutbuf,later__le:bool,later__lp:u64,later__lr:u64,later__lf:u64,later__lerr:u64)
+  later__one:u64 = const() {"value":1}
+  later__unlink_phase:bool = compare.eq(later__lp,later__one)
+  branch later__unlink_phase unlink_result(later__li,later__lo,later__ls,later__le,later__lr,later__lf,later__lerr) open_dispatch(later__li,later__lo,later__ls,later__le,later__lp,later__lr,later__lf,later__lerr)
+block unlink_result(unlink_result__yi:readbuf,unlink_result__yo:mutbuf,unlink_result__ys:mutbuf,unlink_result__ye:bool,unlink_result__yr:u64,unlink_result__yf:u64,unlink_result__yerr:u64)
+  unlink_result__answer:u32 = call(unlink_result__yi,unlink_result__yo,unlink_result__ys,unlink_result__ye,unlink_result__yr,unlink_result__yf,unlink_result__yerr) {"function":"nc_after_unlink"}
+  ret(unlink_result__answer)
+block open_dispatch(open_dispatch__oi:readbuf,open_dispatch__oo:mutbuf,open_dispatch__os:mutbuf,open_dispatch__oe:bool,open_dispatch__op:u64,open_dispatch__oraw:u64,open_dispatch__ofd:u64,open_dispatch__oerr:u64)
+  open_dispatch__two:u64 = const() {"value":2}
+  open_dispatch__open_phase:bool = compare.eq(open_dispatch__op,open_dispatch__two)
+  branch open_dispatch__open_phase open_result(open_dispatch__oi,open_dispatch__oo,open_dispatch__os,open_dispatch__oe,open_dispatch__oraw,open_dispatch__ofd,open_dispatch__oerr) sync_dispatch(open_dispatch__oo,open_dispatch__os,open_dispatch__oe,open_dispatch__op,open_dispatch__oraw,open_dispatch__ofd,open_dispatch__oerr)
+block open_result(open_result__pi:readbuf,open_result__po:mutbuf,open_result__ps:mutbuf,open_result__pe:bool,open_result__pr:u64,open_result__pf:u64,open_result__perr:u64)
+  open_result__answer:u32 = call(open_result__pi,open_result__po,open_result__ps,open_result__pe,open_result__pr,open_result__pf,open_result__perr) {"function":"nc_after_open"}
+  ret(open_result__answer)
+block sync_dispatch(sync_dispatch__so:mutbuf,sync_dispatch__ss:mutbuf,sync_dispatch__se:bool,sync_dispatch__sp:u64,sync_dispatch__sr:u64,sync_dispatch__sf:u64,sync_dispatch__serr:u64)
+  sync_dispatch__three:u64 = const() {"value":3}
+  sync_dispatch__sync_phase:bool = compare.eq(sync_dispatch__sp,sync_dispatch__three)
+  branch sync_dispatch__sync_phase sync_result(sync_dispatch__so,sync_dispatch__ss,sync_dispatch__se,sync_dispatch__sr,sync_dispatch__sf,sync_dispatch__serr) close_dispatch(sync_dispatch__so,sync_dispatch__ss,sync_dispatch__se,sync_dispatch__sp,sync_dispatch__sr,sync_dispatch__sf,sync_dispatch__serr)
+block sync_result(sync_result__fo:mutbuf,sync_result__fs:mutbuf,sync_result__fe:bool,sync_result__fr:u64,sync_result__ff:u64,sync_result__ferr:u64)
+  sync_result__answer:u32 = call(sync_result__fo,sync_result__fs,sync_result__fe,sync_result__fr,sync_result__ff,sync_result__ferr) {"function":"nc_after_sync"}
+  ret(sync_result__answer)
+block close_dispatch(close_dispatch__co:mutbuf,close_dispatch__cs:mutbuf,close_dispatch__ce:bool,close_dispatch__cp:u64,close_dispatch__cr:u64,close_dispatch__cf:u64,close_dispatch__cerr:u64)
+  close_dispatch__four:u64 = const() {"value":4}
+  close_dispatch__close_phase:bool = compare.eq(close_dispatch__cp,close_dispatch__four)
+  branch close_dispatch__close_phase close_result(close_dispatch__co,close_dispatch__cs,close_dispatch__ce,close_dispatch__cf,close_dispatch__cerr) terminal_check(close_dispatch__co,close_dispatch__cs,close_dispatch__ce,close_dispatch__cp,close_dispatch__cr,close_dispatch__cf,close_dispatch__cerr)
+block close_result(close_result__zo:mutbuf,close_result__zs:mutbuf,close_result__ze:bool,close_result__zf:u64,close_result__zerr:u64)
+  close_result__max_fd:u64 = const() {"value":2147483647}
+  close_result__max_error:u64 = const() {"value":4095}
+  close_result__fd_valid:bool = compare.le(close_result__zf,close_result__max_fd)
+  close_result__error_valid:bool = compare.le(close_result__zerr,close_result__max_error)
+  close_result__close_valid:bool = bool.and(close_result__fd_valid,close_result__error_valid)
+  branch close_result__close_valid finish(close_result__zo,close_result__zs,close_result__ze,close_result__zerr) invalid()
+block terminal_check(terminal_check__to:mutbuf,terminal_check__ts:mutbuf,terminal_check__te:bool,terminal_check__tp:u64,terminal_check__tr:u64,terminal_check__tf:u64,terminal_check__terr:u64)
+  terminal_check__five:u64 = const() {"value":5}
+  terminal_check__tz:u64 = const() {"value":0}
+  terminal_check__max_errno:u64 = const() {"value":4095}
+  terminal_check__nul_status:u64 = const() {"value":4294967298}
+  terminal_check__is_done:bool = compare.eq(terminal_check__tp,terminal_check__five)
+  terminal_check__raw_zero:bool = compare.eq(terminal_check__tr,terminal_check__tz)
+  terminal_check__fd_zero:bool = compare.eq(terminal_check__tf,terminal_check__tz)
+  terminal_check__normal_status:bool = compare.le(terminal_check__terr,terminal_check__max_errno)
+  terminal_check__nul_result:bool = compare.eq(terminal_check__terr,terminal_check__nul_status)
+  terminal_check__status_valid:bool = bool.or(terminal_check__normal_status,terminal_check__nul_result)
+  terminal_check__first:bool = bool.and(terminal_check__is_done,terminal_check__raw_zero)
+  terminal_check__second:bool = bool.and(terminal_check__fd_zero,terminal_check__status_valid)
+  terminal_check__terminal_valid:bool = bool.and(terminal_check__first,terminal_check__second)
+  branch terminal_check__terminal_valid finish(terminal_check__to,terminal_check__ts,terminal_check__te,terminal_check__terr) invalid()
+block nul_error(nul_error__no:mutbuf,nul_error__ns:mutbuf,nul_error__ne:bool)
+  nul_error__code:u64 = const() {"value":4294967298}
+  jump finish(nul_error__no,nul_error__ns,nul_error__ne,nul_error__code)
+block finish(finish__do_:mutbuf,finish__ds:mutbuf,finish__de:bool,finish__derr:u64)
+  finish__answer:u32 = call(finish__do_,finish__ds,finish__de,finish__derr) {"function":"nc_done"}
+  ret(finish__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+end
+
+fn nc_after_unlink(i:readbuf,o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64)
+  z:u64 = const() {"value":0}
+  no_fd:bool = compare.eq(fd,z)
+  no_saved:bool = compare.eq(saved,z)
+  valid:bool = bool.and(no_fd,no_saved)
+  branch valid response(i,o,s,emit,raw) invalid()
+block response(response__ri:readbuf,response__ro:mutbuf,response__rs:mutbuf,response__re:bool,response__rr:u64)
+  response__rz:u64 = const() {"value":0}
+  response__succeeded:bool = compare.eq(response__rr,response__rz)
+  branch response__succeeded directory_path(response__ri,response__ro,response__rs,response__re) error(response__ro,response__rs,response__re,response__rr)
+block directory_path(directory_path__di:readbuf,directory_path__do_:mutbuf,directory_path__ds:mutbuf,directory_path__de:bool)
+  directory_path__eight:usize = const() {"value":8}
+  directory_path__sixteen:usize = const() {"value":16}
+  directory_path__marker:u64 = call(directory_path__di,directory_path__eight,directory_path__eight) {"function":"nc_read"}
+  directory_path__directory:u64 = call(directory_path__di,directory_path__sixteen,directory_path__eight) {"function":"nc_read"}
+  directory_path__overhead:u64 = const() {"value":25}
+  directory_path__offset64:u64 = int.add.wrap(directory_path__marker,directory_path__overhead)
+  directory_path__offset:usize = int.cast(directory_path__offset64) {"mode":"wrap"}
+  directory_path__length:usize = int.cast(directory_path__directory) {"mode":"wrap"}
+  directory_path__has_nul:bool = call(directory_path__di,directory_path__offset,directory_path__length) {"function":"nc_has_nul"}
+  branch directory_path__has_nul nul(directory_path__do_,directory_path__ds,directory_path__de) open(directory_path__di,directory_path__do_,directory_path__ds,directory_path__de)
+block nul(nul__no:mutbuf,nul__ns:mutbuf,nul__ne:bool)
+  nul__nul_status:u64 = const() {"value":4294967298}
+  nul__answer:u32 = call(nul__no,nul__ns,nul__ne,nul__nul_status) {"function":"nc_done"}
+  ret(nul__answer)
+block open(open__oi:readbuf,open__oo:mutbuf,open__os:mutbuf,open__oe:bool)
+  open__answer:u32 = call(open__oi,open__oo,open__os,open__oe) {"function":"nc_open"}
+  ret(open__answer)
+block error(error__eo:mutbuf,error__es:mutbuf,error__ee:bool,error__er:u64)
+  error__code:u64 = call(error__er) {"function":"nc_errno"}
+  error__ez:u64 = const() {"value":0}
+  error__valid_error:bool = compare.ne(error__code,error__ez)
+  branch error__valid_error finish(error__eo,error__es,error__ee,error__code) invalid()
+block finish(finish__fo:mutbuf,finish__fs:mutbuf,finish__fe:bool,finish__fc:u64)
+  finish__answer:u32 = call(finish__fo,finish__fs,finish__fe,finish__fc) {"function":"nc_done"}
+  ret(finish__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+end
+
+fn nc_after_open(i:readbuf,o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64)
+  z:u64 = const() {"value":0}
+  no_fd:bool = compare.eq(fd,z)
+  no_saved:bool = compare.eq(saved,z)
+  valid:bool = bool.and(no_fd,no_saved)
+  branch valid response(i,o,s,emit,raw) invalid()
+block response(response__ri:readbuf,response__ro:mutbuf,response__rs:mutbuf,response__re:bool,response__rr:u64)
+  response__max_fd:u64 = const() {"value":2147483647}
+  response__opened:bool = compare.le(response__rr,response__max_fd)
+  branch response__opened sync(response__ro,response__rs,response__re,response__rr) error(response__ri,response__ro,response__rs,response__re,response__rr)
+block sync(sync__so:mutbuf,sync__ss:mutbuf,sync__se:bool,sync__sfd:u64)
+  sync__answer:u32 = call(sync__so,sync__ss,sync__se,sync__sfd) {"function":"nc_sync"}
+  ret(sync__answer)
+block error(error__ei:readbuf,error__eo:mutbuf,error__es:mutbuf,error__ee:bool,error__er:u64)
+  error__code:u64 = call(error__er) {"function":"nc_errno"}
+  error__ez:u64 = const() {"value":0}
+  error__valid_error:bool = compare.ne(error__code,error__ez)
+  branch error__valid_error retry(error__ei,error__eo,error__es,error__ee,error__code) invalid()
+block retry(retry__ti:readbuf,retry__to:mutbuf,retry__ts:mutbuf,retry__te:bool,retry__tc:u64)
+  retry__eintr:u64 = const() {"value":4}
+  retry__interrupted:bool = compare.eq(retry__tc,retry__eintr)
+  branch retry__interrupted open(retry__ti,retry__to,retry__ts,retry__te) finish(retry__to,retry__ts,retry__te,retry__tc)
+block open(open__oi:readbuf,open__oo:mutbuf,open__os:mutbuf,open__oe:bool)
+  open__answer:u32 = call(open__oi,open__oo,open__os,open__oe) {"function":"nc_open"}
+  ret(open__answer)
+block finish(finish__fo:mutbuf,finish__fs:mutbuf,finish__fe:bool,finish__fc:u64)
+  finish__answer:u32 = call(finish__fo,finish__fs,finish__fe,finish__fc) {"function":"nc_done"}
+  ret(finish__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+end
+
+fn nc_after_sync(o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,s:mutbuf,emit:bool,raw:u64,fd:u64,saved:u64)
+  max_fd:u64 = const() {"value":2147483647}
+  z:u64 = const() {"value":0}
+  fd_valid:bool = compare.le(fd,max_fd)
+  no_saved:bool = compare.eq(saved,z)
+  valid:bool = bool.and(fd_valid,no_saved)
+  branch valid response(o,s,emit,raw,fd) invalid()
+block response(response__ro:mutbuf,response__rs:mutbuf,response__re:bool,response__rr:u64,response__rf:u64)
+  response__rz:u64 = const() {"value":0}
+  response__success:bool = compare.eq(response__rr,response__rz)
+  branch response__success close(response__ro,response__rs,response__re,response__rf,response__rz) error(response__ro,response__rs,response__re,response__rr,response__rf)
+block error(error__eo:mutbuf,error__es:mutbuf,error__ee:bool,error__er:u64,error__ef:u64)
+  error__code:u64 = call(error__er) {"function":"nc_errno"}
+  error__ez:u64 = const() {"value":0}
+  error__valid_error:bool = compare.ne(error__code,error__ez)
+  branch error__valid_error retry(error__eo,error__es,error__ee,error__ef,error__code) invalid()
+block retry(retry__to:mutbuf,retry__ts:mutbuf,retry__te:bool,retry__tf:u64,retry__tc:u64)
+  retry__eintr:u64 = const() {"value":4}
+  retry__interrupted:bool = compare.eq(retry__tc,retry__eintr)
+  branch retry__interrupted sync(retry__to,retry__ts,retry__te,retry__tf) close(retry__to,retry__ts,retry__te,retry__tf,retry__tc)
+block sync(sync__yo:mutbuf,sync__ys:mutbuf,sync__ye:bool,sync__yf:u64)
+  sync__answer:u32 = call(sync__yo,sync__ys,sync__ye,sync__yf) {"function":"nc_sync"}
+  ret(sync__answer)
+block close(close__co:mutbuf,close__cs:mutbuf,close__ce:bool,close__cf:u64,close__cc:u64)
+  close__phase:u64 = const() {"value":4}
+  close__zero:u64 = const() {"value":0}
+  close__number:u64 = const() {"value":3}
+  close__answer:u32 = call(close__co,close__cs,close__ce,close__phase,close__cf,close__cc,close__number,close__zero,close__cf,close__zero,close__zero,close__zero) {"function":"nc_publish"}
+  ret(close__answer)
+block invalid()
+  invalid__bad:u32 = const() {"value":4294967295}
+  ret(invalid__bad)
+end
+
+fn nc_open(i:readbuf,o:mutbuf,s:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf,emit:bool)
+  eight:usize = const() {"value":8}
+  marker:u64 = call(i,eight,eight) {"function":"nc_read"}
+  overhead:u64 = const() {"value":25}
+  offset:u64 = int.add.wrap(marker,overhead)
+  phase:u64 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  number:u64 = const() {"value":257}
+  cwd:u64 = const() {"value":18446744073709551516}
+  flags:u64 = const() {"value":524288}
+  mode:u64 = const() {"value":438}
+  answer:u32 = call(o,s,emit,phase,zero,zero,number,phase,cwd,offset,flags,mode) {"function":"nc_publish"}
+  ret(answer)
+end
+
+fn nc_sync(o:mutbuf,s:mutbuf,emit:bool,fd:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,s:mutbuf,emit:bool,fd:u64)
+  phase:u64 = const() {"value":3}
+  zero:u64 = const() {"value":0}
+  number:u64 = const() {"value":74}
+  answer:u32 = call(o,s,emit,phase,fd,zero,number,zero,fd,zero,zero,zero) {"function":"nc_publish"}
+  ret(answer)
+end
+
+fn nc_done(o:mutbuf,s:mutbuf,emit:bool,status:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,s:mutbuf,emit:bool,status:u64)
+  phase:u64 = const() {"value":5}
+  zero:u64 = const() {"value":0}
+  answer:u32 = call(o,s,emit,phase,zero,status,zero,zero,zero,zero,zero,zero) {"function":"nc_publish"}
+  ret(answer)
+end
+
+fn nc_errno(raw:u64) -> (u64) effects(trap) entry(entry)
+block entry(raw:u64)
+  z:u64 = const() {"value":0}
+  code:u64 = int.sub.wrap(z,raw)
+  one:u64 = const() {"value":1}
+  maximum:u64 = const() {"value":4095}
+  positive:bool = compare.ge(code,one)
+  bounded:bool = compare.le(code,maximum)
+  valid:bool = bool.and(positive,bounded)
+  result:u64 = select(valid,code,z)
+  ret(result)
+end
+
+fn nc_has_nul(i:readbuf,at:usize,length:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,length:usize)
+  zero:usize = const() {"value":0}
+  empty:bool = compare.eq(length,zero)
+  branch empty absent() byte(i,at,length)
+block byte(byte__bi:readbuf,byte__ba:usize,byte__bn:usize)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__nul:u8 = const() {"value":0}
+  byte__found:bool = compare.eq(byte__octet,byte__nul)
+  branch byte__found present() next(byte__bi,byte__ba,byte__bn)
+block next(next__ni:readbuf,next__na:usize,next__nn:usize)
+  next__one:usize = const() {"value":1}
+  next__last:bool = compare.eq(next__nn,next__one)
+  next__remaining:usize = int.sub.wrap(next__nn,next__one)
+  next__after:usize = int.add.wrap(next__na,next__one)
+  branch next__last absent() byte(next__ni,next__after,next__remaining)
+block present()
+  present__yes:bool = const() {"value":true}
+  ret(present__yes)
+block absent()
+  absent__no:bool = const() {"value":false}
+  ret(absent__no)
+end
+
+fn nc_publish(o:mutbuf,s:mutbuf,emit:bool,phase:u64,fd:u64,saved:u64,number:u64,mask:u64,a0:u64,a1:u64,a2:u64,a3:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,s:mutbuf,emit:bool,phase:u64,fd:u64,saved:u64,number:u64,mask:u64,a0:u64,a1:u64,a2:u64,a3:u64)
+  branch emit write(o,s,phase,fd,saved,number,mask,a0,a1,a2,a3) done()
+block write(write__wo:mutbuf,write__ws:mutbuf,write__wp:u64,write__wfd:u64,write__wer:u64,write__wn:u64,write__wm:u64,write__wa:u64,write__wb:u64,write__wc:u64,write__wd:u64)
+  write__at0:usize = const() {"value":0}
+  write__at8:usize = const() {"value":8}
+  write__at16:usize = const() {"value":16}
+  write__at24:usize = const() {"value":24}
+  write__at32:usize = const() {"value":32}
+  write__at40:usize = const() {"value":40}
+  write__at48:usize = const() {"value":48}
+  write__at56:usize = const() {"value":56}
+  write__zero:u64 = const() {"value":0}
+  write__one:u64 = const() {"value":1}
+  write__five:u64 = const() {"value":5}
+  write__complete:bool = compare.eq(write__wp,write__five)
+  write__kind:u64 = select(write__complete,write__zero,write__one)
+  write__status:u64 = select(write__complete,write__wer,write__zero)
+  write__r0:u32 = call(write__wo,write__at0,write__kind) {"function":"nc_write"}
+  write__r1:u32 = call(write__wo,write__at8,write__status) {"function":"nc_write"}
+  write__r2:u32 = call(write__wo,write__at16,write__wn) {"function":"nc_write"}
+  write__r3:u32 = call(write__wo,write__at24,write__wm) {"function":"nc_write"}
+  write__r4:u32 = call(write__wo,write__at32,write__wa) {"function":"nc_write"}
+  write__r5:u32 = call(write__wo,write__at40,write__wb) {"function":"nc_write"}
+  write__r6:u32 = call(write__wo,write__at48,write__wc) {"function":"nc_write"}
+  write__r7:u32 = call(write__wo,write__at56,write__wd) {"function":"nc_write"}
+  write__s0:u32 = call(write__ws,write__at0,write__wp) {"function":"nc_write"}
+  write__s1:u32 = call(write__ws,write__at8,write__zero) {"function":"nc_write"}
+  write__s2:u32 = call(write__ws,write__at16,write__wfd) {"function":"nc_write"}
+  write__s3:u32 = call(write__ws,write__at24,write__wer) {"function":"nc_write"}
+  jump done()
+block done()
+  done__success:u32 = const() {"value":0}
+  ret(done__success)
+end
+
+fn nc_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(byte__bi:readbuf,byte__ba:usize,byte__bw:usize,byte__bv:u64,byte__bm:u64)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__value:u64 = int.cast(byte__octet) {"mode":"wrap"}
+  byte__part:u64 = int.mul.wrap(byte__value,byte__bm)
+  byte__next:u64 = int.add.wrap(byte__bv,byte__part)
+  byte__single:usize = const() {"value":1}
+  byte__remaining:usize = int.sub.wrap(byte__bw,byte__single)
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done(byte__next) again(byte__bi,byte__ba,byte__remaining,byte__next,byte__bm)
+block again(again__ai:readbuf,again__aa:usize,again__aw:usize,again__av:u64,again__am:u64)
+  again__step:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__step)
+  again__multiplier:u64 = int.mul.wrap(again__am,again__base)
+  jump byte(again__ai,again__after,again__aw,again__av,again__multiplier)
+block done(done__result:u64)
+  ret(done__result)
+end
+
+
+fn nc_state_read(i:mutbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:mutbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(byte__bi:mutbuf,byte__ba:usize,byte__bw:usize,byte__bv:u64,byte__bm:u64)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__value:u64 = int.cast(byte__octet) {"mode":"wrap"}
+  byte__part:u64 = int.mul.wrap(byte__value,byte__bm)
+  byte__next:u64 = int.add.wrap(byte__bv,byte__part)
+  byte__single:usize = const() {"value":1}
+  byte__remaining:usize = int.sub.wrap(byte__bw,byte__single)
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done(byte__next) again(byte__bi,byte__ba,byte__remaining,byte__next,byte__bm)
+block again(again__ai:mutbuf,again__aa:usize,again__aw:usize,again__av:u64,again__am:u64)
+  again__step:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__step)
+  again__multiplier:u64 = int.mul.wrap(again__am,again__base)
+  jump byte(again__ai,again__after,again__aw,again__av,again__multiplier)
+block done(done__result:u64)
+  ret(done__result)
+end
+
+
+fn nc_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(byte__bo:mutbuf,byte__ba:usize,byte__bv:u64,byte__bw:usize)
+  byte__octet:u8 = int.cast(byte__bv) {"mode":"wrap"}
+  _ = buffer.store(byte__bo,byte__ba,byte__octet)
+  byte__single:usize = const() {"value":1}
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done() again(byte__bo,byte__ba,byte__bv,byte__bw)
+block again(again__ao:mutbuf,again__aa:usize,again__av:u64,again__aw:usize)
+  again__one:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__one)
+  again__rest:u64 = int.div.checked(again__av,again__base)
+  again__remaining:usize = int.sub.wrap(again__aw,again__one)
+  jump byte(again__ao,again__after,again__rest,again__remaining)
+block done()
+  done__success:u32 = const() {"value":0}
+  ret(done__success)
+end

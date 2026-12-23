@@ -2302,8 +2302,12 @@ impl Node {
             cut(&mut hook, "init-committed")?;
         }
         if intent {
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             fs::remove_file(marker)?;
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             sync_dir(&directory)?;
+            #[cfg(feature = "hia-node-init-io-native")]
+            trnm_sqlite_io_boundary::node_init_cleanup::cleanup(&marker, &directory)?;
         }
         let legacy_admission_schema = (state_backend == StateBackend::Legacy
             && !pq_accounts_v2::enabled(&settings.app)
