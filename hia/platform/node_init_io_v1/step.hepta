@@ -1,0 +1,256 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_init_io_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  expected:usize = const() {"value":32}
+  exact:bool = compare.eq(n,expected)
+  branch exact validate(i,o) invalid()
+block validate(vi:readbuf,vo:mutbuf)
+  no:bool = const() {"value":false}
+  check:u32 = call(vi,vo,no) {"function":"ns_decide"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(check,zero)
+  branch valid capacity(vi,vo) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  size:usize = buffer.len(co)
+  needed:usize = const() {"value":48}
+  enough:bool = compare.ge(size,needed)
+  branch enough emit(ci,co) short()
+block emit(ei:readbuf,eo:mutbuf)
+  yes:bool = const() {"value":true}
+  answer:u32 = call(ei,eo,yes) {"function":"ns_decide"}
+  ret(answer)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn ns_decide(i:readbuf,o:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,emit:bool)
+  start:usize = const() {"value":0}
+  four:usize = const() {"value":4}
+  five:usize = const() {"value":5}
+  six:usize = const() {"value":6}
+  seven:usize = const() {"value":7}
+  eight:usize = const() {"value":8}
+  sixteen:usize = const() {"value":16}
+  twentyfour:usize = const() {"value":24}
+  magic:u64 = call(i,start,four) {"function":"ns_read_word"}
+  wanted:u64 = const() {"value":827541838}
+  magic_ok:bool = compare.eq(magic,wanted)
+  mode:u8 = buffer.load(i,four)
+  phase:u8 = buffer.load(i,five)
+  reserve0:u8 = buffer.load(i,six)
+  reserve1:u8 = buffer.load(i,seven)
+  zero:u8 = const() {"value":0}
+  two:u8 = const() {"value":2}
+  mode_ok:bool = compare.le(mode,two)
+  phase_ok:bool = compare.le(phase,two)
+  reserve0_ok:bool = compare.eq(reserve0,zero)
+  reserve1_ok:bool = compare.eq(reserve1,zero)
+  ok0:bool = bool.and(magic_ok,mode_ok)
+  ok1:bool = bool.and(phase_ok,reserve0_ok)
+  ok2:bool = bool.and(ok0,ok1)
+  ok3:bool = bool.and(ok2,reserve1_ok)
+  limit:u64 = call(i,eight,eight) {"function":"ns_read_word"}
+  progress:u64 = call(i,sixteen,eight) {"function":"ns_read_word"}
+  raw:u64 = call(i,twentyfour,eight) {"function":"ns_read_word"}
+  progress_ok:bool = compare.le(progress,limit)
+  shape_ok:bool = bool.and(ok3,progress_ok)
+  branch shape_ok state(o,emit,mode,phase,limit,progress,raw) invalid()
+block state(so:mutbuf,se:bool,sm:u8,sp:u8,sl:u64,sd:u64,sr:u64)
+  answer:u32 = call(so,se,sm,sp,sl,sd,sr) {"function":"ns_state"}
+  ret(answer)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+
+fn ns_state(o:mutbuf,emit:bool,mode:u8,phase:u8,limit:u64,progress:u64,raw:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,mode:u8,phase:u8,limit:u64,progress:u64,raw:u64)
+  two:u8 = const() {"value":2}
+  zero:u64 = const() {"value":0}
+  sync:bool = compare.eq(mode,two)
+  empty:bool = compare.eq(limit,zero)
+  not_sync:bool = bool.not(sync)
+  allowed:bool = bool.or(not_sync,empty)
+  branch allowed dispatch(o,emit,mode,phase,limit,progress,raw) invalid()
+block dispatch(do_:mutbuf,de:bool,dm:u8,dp:u8,dl:u64,dd:u64,dr:u64)
+  p0:u8 = const() {"value":0}
+  initial:bool = compare.eq(dp,p0)
+  branch initial initial_state(do_,de,dm,dl,dd,dr) result_state(do_,de,dm,dp,dl,dd,dr)
+block initial_state(io:mutbuf,ie:bool,im:u8,il:u64,id:u64,ir:u64)
+  iz:u64 = const() {"value":0}
+  d0:bool = compare.eq(id,iz)
+  r0:bool = compare.eq(ir,iz)
+  initial_ok:bool = bool.and(d0,r0)
+  branch initial_ok request(io,ie,im,il,id) invalid()
+block result_state(ro:mutbuf,re:bool,rm:u8,rp:u8,rl:u64,rd:u64,rr:u64)
+  p1:u8 = const() {"value":1}
+  data_result:bool = compare.eq(rp,p1)
+  branch data_result data_check(ro,re,rm,rl,rd,rr) sync_check(ro,re,rm,rl,rd,rr)
+block data_check(co:mutbuf,ce:bool,cm:u8,cl:u64,cd:u64,cr:u64)
+  ctwo:u8 = const() {"value":2}
+  data_mode:bool = compare.lt(cm,ctwo)
+  pending:bool = compare.lt(cd,cl)
+  valid_data:bool = bool.and(data_mode,pending)
+  branch valid_data data_result_kind(co,ce,cm,cl,cd,cr) invalid()
+block data_result_kind(ko:mutbuf,ke:bool,km:u8,kl:u64,kd:u64,kr:u64)
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(kr,sign)
+  branch negative errno(ko,ke,km,kl,kd,kr) data_count(ko,ke,km,kl,kd,kr)
+block data_count(no:mutbuf,ne:bool,nm:u8,nl:u64,nd:u64,nr:u64)
+  remaining:u64 = int.sub.wrap(nl,nd)
+  bounded:bool = compare.le(nr,remaining)
+  branch bounded data_progress(no,ne,nm,nl,nd,nr) invalid()
+block data_progress(po:mutbuf,pe:bool,pm:u8,pl:u64,pd:u64,pr:u64)
+  pzero:u64 = const() {"value":0}
+  no_progress:bool = compare.eq(pr,pzero)
+  branch no_progress zero_result(po,pe,pm,pd) advance(po,pe,pm,pl,pd,pr)
+block zero_result(zo:mutbuf,ze:bool,zm:u8,zd:u64)
+  write_mode:u8 = const() {"value":0}
+  writing:bool = compare.eq(zm,write_mode)
+  write_zero:u64 = const() {"value":4294967296}
+  success:u64 = const() {"value":0}
+  zero_status:u64 = select(writing,write_zero,success)
+  jump done(zo,ze,zd,zero_status)
+block advance(ao:mutbuf,ae:bool,am:u8,al:u64,ad:u64,ar:u64)
+  advanced:u64 = int.add.wrap(ad,ar)
+  jump request(ao,ae,am,al,advanced)
+block sync_check(yo:mutbuf,ye:bool,ym:u8,yl:u64,yd:u64,yr:u64)
+  read_mode:u8 = const() {"value":1}
+  sync_mode:bool = compare.ne(ym,read_mode)
+  exhausted:bool = compare.eq(yd,yl)
+  valid_sync:bool = bool.and(sync_mode,exhausted)
+  branch valid_sync sync_result(yo,ye,ym,yl,yd,yr) invalid()
+block sync_result(fo:mutbuf,fe:bool,fm:u8,fl:u64,fd:u64,fr:u64)
+  fzero:u64 = const() {"value":0}
+  synchronized:bool = compare.eq(fr,fzero)
+  branch synchronized done(fo,fe,fd,fzero) sync_error(fo,fe,fm,fl,fd,fr)
+block sync_error(bo:mutbuf,be:bool,bm:u8,bl:u64,bd:u64,br:u64)
+  bsign:u64 = const() {"value":9223372036854775808}
+  error_result:bool = compare.ge(br,bsign)
+  branch error_result errno(bo,be,bm,bl,bd,br) invalid()
+block errno(eo:mutbuf,ee:bool,em:u8,el:u64,ed:u64,er:u64)
+  ez:u64 = const() {"value":0}
+  error_number:u64 = int.sub.wrap(ez,er)
+  max_error:u64 = const() {"value":4095}
+  valid_error:bool = compare.le(error_number,max_error)
+  branch valid_error retry_check(eo,ee,em,el,ed,error_number) invalid()
+block retry_check(to:mutbuf,te:bool,tm:u8,tl:u64,td:u64,terr:u64)
+  eintr:u64 = const() {"value":4}
+  interrupted:bool = compare.eq(terr,eintr)
+  branch interrupted request(to,te,tm,tl,td) done(to,te,td,terr)
+block request(qo:mutbuf,qe:bool,qm:u8,ql:u64,qd:u64)
+  requested:u32 = call(qo,qe,qm,ql,qd) {"function":"ns_request"}
+  ret(requested)
+block done(oo:mutbuf,oe:bool,od:u64,os:u64)
+  complete:u64 = const() {"value":3}
+  unused:u64 = const() {"value":0}
+  published:u32 = call(oo,oe,complete,os,od,unused,unused,unused) {"function":"ns_publish"}
+  ret(published)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+
+fn ns_request(o:mutbuf,emit:bool,mode:u8,limit:u64,progress:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,mode:u8,limit:u64,progress:u64)
+  at_end:bool = compare.eq(progress,limit)
+  branch at_end exhausted(o,emit,mode,progress) data(o,emit,mode,limit,progress)
+block exhausted(eo:mutbuf,ee:bool,em:u8,ep:u64)
+  read:u8 = const() {"value":1}
+  reading:bool = compare.eq(em,read)
+  branch reading complete(eo,ee,ep) sync(eo,ee,ep)
+block complete(co:mutbuf,ce:bool,cp:u64)
+  done:u64 = const() {"value":3}
+  cz:u64 = const() {"value":0}
+  canswer:u32 = call(co,ce,done,cz,cp,cz,cz,cz) {"function":"ns_publish"}
+  ret(canswer)
+block sync(so:mutbuf,se:bool,sp:u64)
+  sync_phase:u64 = const() {"value":2}
+  sz:u64 = const() {"value":0}
+  fsync:u64 = const() {"value":74}
+  sanswer:u32 = call(so,se,sync_phase,sz,sp,fsync,sz,sz) {"function":"ns_publish"}
+  ret(sanswer)
+block data(do_:mutbuf,de:bool,dm:u8,dl:u64,dp:u64)
+  dwrite:u8 = const() {"value":0}
+  writing:bool = compare.eq(dm,dwrite)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  number:u64 = select(writing,one,zero)
+  count:u64 = int.sub.wrap(dl,dp)
+  danswer:u32 = call(do_,de,one,zero,dp,number,dp,count) {"function":"ns_publish"}
+  ret(danswer)
+end
+
+fn ns_publish(o:mutbuf,emit:bool,phase:u64,status:u64,progress:u64,number:u64,offset:u64,count:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,phase:u64,status:u64,progress:u64,number:u64,offset:u64,count:u64)
+  branch emit write(o,phase,status,progress,number,offset,count) done()
+block write(wo:mutbuf,wp:u64,ws:u64,wd:u64,wn:u64,wa:u64,wc:u64)
+  at0:usize = const() {"value":0}
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  at24:usize = const() {"value":24}
+  at32:usize = const() {"value":32}
+  at40:usize = const() {"value":40}
+  r0:u32 = call(wo,at0,wp) {"function":"ns_write_word"}
+  r1:u32 = call(wo,at8,ws) {"function":"ns_write_word"}
+  r2:u32 = call(wo,at16,wd) {"function":"ns_write_word"}
+  r3:u32 = call(wo,at24,wn) {"function":"ns_write_word"}
+  r4:u32 = call(wo,at32,wa) {"function":"ns_write_word"}
+  r5:u32 = call(wo,at40,wc) {"function":"ns_write_word"}
+  jump done()
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end
+
+fn ns_read_word(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn ns_write_word(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

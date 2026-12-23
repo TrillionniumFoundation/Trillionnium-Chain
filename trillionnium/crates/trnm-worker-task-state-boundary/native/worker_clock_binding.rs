@@ -1,5 +1,5 @@
 // Generated from the pinned full clock owner; reproduce before changing.
-pub const MANIFEST_SHA256: &str = "e5c1896cbdeed0cfb5d97c9cfd42985ad07b44ed185597138f590cfb9d083979";
+pub const MANIFEST_SHA256: &str = "e17decaab7186341666ad8e94f52506550ce344a8e0e26f1bbeecbb68fd334f5";
 pub const MANIFEST_BYTES: usize = 17658;
 pub const COMPILER_SHA256: &str = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54";
 pub const TOOLCHAIN_COMMIT: &str = "f33d8da316de8fdf27b504371f1a5310997ff548";
@@ -11,7 +11,7 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("PROJECT_BOUNDARY.json", 2002, "3ba7894e49ab212718bcf4876affc0db931fa33a0d38d8ba0529c6b164a26ae9"),
     ("PROJECT_ID", 19, "67555b51a147a066d333e4290feac768b851affb9ba970973f1555061b8fc9c9"),
     ("config/portability-inventory-v1.json", 31818, "1240fec3f3f04c71e53f49b867bc9d091ff57ea30dfbb6c3411126a7746f73a9"),
-    ("hia/components.json", 1099817, "ef22cc2f093b2d94ed29c3105d60d47236cf16c211b5a8db324dfbec8006fc84"),
+    ("hia/components.json", 1099864, "306068261cf5c1a4c79e8e9671310058da18f4c8165a0c67874ff64e9f87b4f5"),
     ("hia/platform/build.py", 11808, "b99abc5b06230d186b45dab86af4124246515de4a294531c69d83747e8a05129"),
     ("hia/platform/elf_object_storage.py", 6237, "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"),
     ("hia/platform/qualification_preflight.py", 1904, "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"),
@@ -76,12 +76,12 @@ pub const SOURCES: &[(&str, usize, &str)] = &[
     ("trillionnium/crates/trnm-mvcc-fee/Cargo.toml", 998, "7ff196fc05c1b008998108d4504b359b9ef7e5a43e537e8004eb7053adc8f27b"),
     ("trillionnium/crates/trnm-oracle/Cargo.toml", 251, "550c843e163be4790c8e237a80a8d09f70e846206874e42c81dc7d75f4ca8004"),
     ("trillionnium/crates/trnm-peer-lease/Cargo.toml", 2011, "b7e5569c90986694983fcbdcd7ceb36b792f2111bdf277a07dacacd8ef85344f"),
-    ("trillionnium/crates/trnm-pon-node/Cargo.toml", 3777, "85e1469ad6e5b23c8e31771f16c364202ba054b3d6321081120c07fc9938dddb"),
+    ("trillionnium/crates/trnm-pon-node/Cargo.toml", 3924, "1ca2fdc7b4fa0f0655bef61c062ecdb62ecd6543f09abc4b160ef6069fcfb2d4"),
     ("trillionnium/crates/trnm-protocol/Cargo.toml", 684, "8572aedaaa984786b22725108c5b376cc52664ccff24f0c493042c64acad3ccc"),
     ("trillionnium/crates/trnm-release-bundle/Cargo.toml", 673, "5fde65e85f21d1325b1868004e63f115ec8f48e966495dab6e3fbf9f79205e5e"),
     ("trillionnium/crates/trnm-research-protocol/Cargo.toml", 442, "141e0e26e82b4f655698de913d7f5fbaddff49a1dfeca76f108e38f7b4b91f4b"),
     ("trillionnium/crates/trnm-service-settlement/Cargo.toml", 1692, "d64fb69c78524143aef819b770755027c41b3bf0d63e4eefb80f7a15e46b6589"),
-    ("trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml", 594, "30a55f3a808da3eef0a0f3d73083955edf39fedcb06ebe8ccbc3d483d73cc986"),
+    ("trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml", 648, "ff1bdb718b40269fc13eff69dba98087c64166fb736f62bf9cae7baed7c2ddbd"),
     ("trillionnium/crates/trnm-state-import/Cargo.toml", 408, "202625d6c27e15d30eacdf73590ff84af2d3cbdb21ab387948e0bc649aff3c04"),
     ("trillionnium/crates/trnm-task-kernel/Cargo.toml", 563, "91c4bbe354e2edb578951bdd4aab473fd777d4b88e46dade4e8ae9547e176738"),
     ("trillionnium/crates/trnm-transport/Cargo.toml", 395, "720d1ac4ca279d52da65eb63ecbbea94d9b880f2befc1d873ab2a9b654a71ed7"),

@@ -1,0 +1,127 @@
+{
+  "base": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+  "base_path": "hia/tools/check_commit_links.py",
+  "cache_objects_written": 1,
+  "git_command": {
+    "argv": [
+      "git",
+      "--no-replace-objects",
+      "-c",
+      "gc.auto=0",
+      "-c",
+      "maintenance.auto=false",
+      "-C",
+      "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+      "hash-object",
+      "-w",
+      "--stdin",
+      "--no-filters"
+    ],
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "sha256": "760cbbd8fedc6f0993d42231373bb9962816f64b0fc311f51c04de274fa3f596"
+    }
+  },
+  "network_fetches": 0,
+  "object": {
+    "git_mode": "100644",
+    "git_oid": "11e3363bb88486d388326cbcb6dc5f3893218cc1",
+    "kind": "blob"
+  },
+  "original_source": {
+    "host": "ai395",
+    "identity": {
+      "bytes": 17321,
+      "sha256": "efab714bbb49ad48b70dbc0e5ee4757d5c98ad740984fd7393caeff34183ce9b"
+    },
+    "path": "/home/qq/chain-hia-913b-20261222/hia/tools/check_commit_links.py",
+    "read_version": "66306:67313134:17321:1797927063573778877:1797927063573778877"
+  },
+  "retained_failed_creator": "/home/qian-qi/chain-hia-913b-desktop-publication-creation-c-r1/failure.json",
+  "schema": "trnm.node-init-io.desktop-base-object-cache-recovery.v1",
+  "source_after": {
+    "admin:HEAD": {
+      "bytes": 69,
+      "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+    },
+    "admin:config": {
+      "bytes": 389,
+      "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+    },
+    "admin:config.worktree": {
+      "bytes": 81,
+      "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+    },
+    "admin:index": {
+      "bytes": 8838456,
+      "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+    },
+    "admin:info/sparse-checkout": {
+      "bytes": 303987,
+      "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+    },
+    "branch": {
+      "bytes": 64,
+      "sha256": "70f7f87cc65d51da536e2621f3490ebb9deb18923581b629696bb16e3050b3cb"
+    },
+    "head": {
+      "bytes": 41,
+      "sha256": "2c8292e204a297d47a0c2cd5c2a58674b17cc12dbbfc41daec067c6f1051bb9f"
+    },
+    "index_listing": {
+      "bytes": 7669740,
+      "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+    },
+    "status": {
+      "bytes": 2264,
+      "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+    }
+  },
+  "source_before": {
+    "admin:HEAD": {
+      "bytes": 69,
+      "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+    },
+    "admin:config": {
+      "bytes": 389,
+      "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+    },
+    "admin:config.worktree": {
+      "bytes": 81,
+      "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+    },
+    "admin:index": {
+      "bytes": 8838456,
+      "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+    },
+    "admin:info/sparse-checkout": {
+      "bytes": 303987,
+      "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+    },
+    "branch": {
+      "bytes": 64,
+      "sha256": "70f7f87cc65d51da536e2621f3490ebb9deb18923581b629696bb16e3050b3cb"
+    },
+    "head": {
+      "bytes": 41,
+      "sha256": "2c8292e204a297d47a0c2cd5c2a58674b17cc12dbbfc41daec067c6f1051bb9f"
+    },
+    "index_listing": {
+      "bytes": 7669740,
+      "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+    },
+    "status": {
+      "bytes": 2264,
+      "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+    }
+  },
+  "source_state_equal_before_after": true,
+  "status": "PASS",
+  "verified_input": "/home/qian-qi/chain-hia-913b-check-commit-links-base-5da.py",
+  "worktree_files_written": 0
+}

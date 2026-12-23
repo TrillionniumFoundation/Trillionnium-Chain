@@ -524,6 +524,7 @@ fn plain(path: &Path) -> Result<()> {
         Err(e) => Err(e.into()),
     }
 }
+#[cfg(not(feature = "hia-node-init-io-native"))]
 fn read_initialization_marker(path: &Path, expected_len: usize) -> Result<Vec<u8>> {
     // The earlier pathname check is not authority for the descriptor opened
     // here. Refuse symlink substitution and avoid blocking on a replaced FIFO
@@ -536,6 +537,39 @@ fn read_initialization_marker(path: &Path, expected_len: usize) -> Result<Vec<u8
     ensure(metadata.is_file() && metadata.nlink() == 1, "NAMESPACE")?;
     Ok(bounded_initialization_marker_bytes(file, expected_len)?)
 }
+
+#[cfg(feature = "hia-node-init-io-native")]
+fn read_initialization_marker(path: &Path, expected_len: usize) -> Result<Vec<u8>> {
+    // The earlier pathname check is not authority for the descriptor opened
+    // here. Refuse symlink substitution and avoid blocking on a replaced FIFO
+    // before rechecking the regular-file/single-link requirement on that fd.
+    let file = OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC)
+        .open(path)?;
+    let metadata = file.metadata()?;
+    ensure(metadata.is_file() && metadata.nlink() == 1, "NAMESPACE")?;
+    Ok(bounded_initialization_marker_file_native(
+        file,
+        expected_len,
+    )?)
+}
+
+#[cfg(feature = "hia-node-init-io-native")]
+fn bounded_initialization_marker_file_native(
+    mut file: File,
+    expected_len: usize,
+) -> std::io::Result<Vec<u8>> {
+    // Preserve the original excess-byte limit and File ownership boundary.
+    // The descriptor is closed before the outer Node io::Error conversion.
+    let result = trnm_sqlite_io_boundary::node_init_io::read_prefix(
+        &mut file,
+        (expected_len as u64 + 1) as usize,
+    );
+    drop(file);
+    result
+}
+#[cfg(any(not(feature = "hia-node-init-io-native"), test))]
 fn bounded_initialization_marker_bytes(
     reader: impl Read,
     expected_len: usize,
@@ -962,8 +996,15 @@ mod init_marker_tests {
     }
 }
 
+#[cfg(not(feature = "hia-node-init-io-native"))]
 fn sync_dir(path: &Path) -> Result<()> {
     File::open(path)?.sync_all()?;
+    Ok(())
+}
+
+#[cfg(feature = "hia-node-init-io-native")]
+fn sync_dir(path: &Path) -> Result<()> {
+    trnm_sqlite_io_boundary::node_init_io::sync(&File::open(path)?)?;
     Ok(())
 }
 #[derive(Clone)]
@@ -1996,9 +2037,16 @@ impl Node {
         }
         let ddl = state_backend.ddl();
         let schema_id = state_backend.selected_schema_id(&settings);
+        #[cfg(not(feature = "hia-node-init-io-native"))]
         let expected = canonical(
             &serde_json::json!({"schema":hex::encode(schema_id),"parameters":hex::encode(settings.parameters()),"genesis":hex::encode(settings.genesis())}),
         )?;
+        #[cfg(feature = "hia-node-init-io-native")]
+        let expected = {
+            let parameters = settings.parameters();
+            let genesis = settings.genesis();
+            trnm_sqlite_io_boundary::node_init_io::encode_marker(&genesis, &parameters, &schema_id)?
+        };
         if !existing_owner_only && !dbpath.exists() && !marker.exists() {
             for entry in fs::read_dir(&directory)? {
                 let name = entry?.file_name();
@@ -2015,8 +2063,12 @@ impl Node {
                 .mode(0o600)
                 .custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC)
                 .open(&marker)?;
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             intent.write_all(&expected)?;
+            #[cfg(not(feature = "hia-node-init-io-native"))]
             intent.sync_all()?;
+            #[cfg(feature = "hia-node-init-io-native")]
+            trnm_sqlite_io_boundary::node_init_io::write_all_sync(&mut intent, &expected)?;
             sync_dir(&directory)?;
             cut(&mut hook, "init-intent")?;
         }

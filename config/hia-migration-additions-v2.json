@@ -5,6 +5,20 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "platform/sqlite-node-init-marker-encode": [
+      "hia/platform/node_init_io_v1/static_build.py",
+      "hia/platform/node_init_io_v1/install_publication.py",
+      "hia/platform/node_init_io_v1/PUBLICATION.md",
+      "hia/platform/node_init_io_v1/qualify.py",
+      "hia/platform/node_init_io_v1/qualification_common.py",
+      "hia/platform/node_init_io_v1/node_init_elf.py",
+      "hia/platform/node_init_io_v1/qualification_controller.py",
+      "hia/platform/node_init_io_v1/store_inverse.json",
+      "hia/platform/node_init_io_v1/QUALIFICATION.md",
+      "hia/tests/rust_node_init_io_boundary.rs",
+      "hia/tests/test_node_init_io_qualification.py",
+      "hia/tests/test_node_init_io_publication.py"
+    ],
     "platform/worker-clock": [
       "hia/platform/worker_clock/README.md",
       "hia/platform/worker_clock/preflight.py",
@@ -2459,6 +2473,34 @@
         "hia/tests/worker_audit_verified_eleventh_parent.py",
         "hia/tests/worker_audit_twelfth_parent_original.py",
         "hia/tests/worker_audit_verified_twelfth_parent.py"
+      ]
+    },
+    {
+      "id": "platform/node-init-io-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Optional ordinary Node initialization and cold-recovery File I/O on native Linux x86-64. The HIA NIS1 step owns write-all progress, unlimited EINTR retry, EOF, WriteZero, exact errno completion, read-prefix progress and the completed-write-to-fsync transition. A minimal syscall trampoline only transports the selected action and complete raw result back to HIA; it does not decide progress, retries or completion. The existing separately owned 234-byte marker encoder is reused unchanged. A typed borrowed-File bridge in the existing M15 SQLite boundary retains shared file offsets and never closes or reopens a borrowed descriptor. Ordinary Node routing requires both hia-node-init-io-native and TRNM_NODE_INIT_IO_PROFILE=selfhost, with no fallback. Original path opening, owner.lock, metadata and regular-file/link checks, marker-context checks, SQLite ownership, all four initialization cuts, commit/removal/directory-sync order and original default bodies remain in their existing owner. The publication binds all native, caller, build, source registration and limited-qualification inputs to one exact three-member archive. Native ABI execution, limited ordinary Node qualification and publication are distinct evidence scopes. No entire Node test roster, whole-node completion, physical power-loss proof, service-budget acceptance, cross-target activation, package retirement or production activation is asserted.",
+      "sources": [
+        "hia/platform/node_init_io_v1/step.hepta"
+      ],
+      "tests": [
+        "hia/platform/node_init_io_v1/borrowed_linux_x64.S",
+        "hia/platform/node_init_io_v1/node_init_io.h",
+        "hia/platform/node_init_io_v1/CONTRACT.md",
+        "hia/platform/node_init_io_v1/static_build.py",
+        "hia/platform/node_init_io_v1/install_publication.py",
+        "hia/platform/node_init_io_v1/PUBLICATION.md",
+        "hia/platform/node_init_io_v1/qualify.py",
+        "hia/platform/node_init_io_v1/qualification_common.py",
+        "hia/platform/node_init_io_v1/node_init_elf.py",
+        "hia/platform/node_init_io_v1/qualification_controller.py",
+        "hia/platform/node_init_io_v1/store_inverse.json",
+        "hia/platform/node_init_io_v1/QUALIFICATION.md",
+        "hia/tests/rust_node_init_io_boundary.rs",
+        "hia/tests/test_node_init_io_qualification.py",
+        "hia/tests/test_node_init_io_publication.py",
+        "hia/tests/node_init_io_step_vectors.py",
+        "hia/tests/test_node_init_io_step.py"
       ]
     }
   ],
