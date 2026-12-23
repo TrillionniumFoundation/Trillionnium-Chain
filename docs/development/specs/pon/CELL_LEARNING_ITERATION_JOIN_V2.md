@@ -77,8 +77,8 @@ with the original contract explaining their relationship.
 
 ## Native format and compatibility
 
-The selected native checkpoint uses `HEPLCP02`, with a maximum of 8,192 bytes and
-seven receipts. Its request inserts the 32-byte evaluation-profile digest after
+The reader's original `HEPLCP02` layout allows at most 8,192 bytes and seven
+receipts. Its request inserts the 32-byte evaluation-profile digest after
 `selected_artifact_digest` and before the complete selected bundle. Initial
 commitments use `hepta.learning.iteration-checkpoint.v2\0`. Receipt commitments
 retain the original `hepta.learning.iteration-observation.v1\0` encoding; their
@@ -95,12 +95,22 @@ missing historical pin. Existing records remain under their original source;
 this change neither repairs them in place nor authorizes a new dispatch for an
 uncertain old operation.
 
-The accepted format remains **HEPLCP02 only**. `HEPLCP03` (explicit trainer
-NoUpdate, observation tag 8) and `HEPLCP04` (explicit node-local decision,
-observation tag 9) are refused by this reader and by the completion and scoped
-completion joins that use it. This boundary also applies to the initial
-checkpoint embedded in a scoped Root profile. Replacing a newer header with
-`HEPLCP02` does not make its observation tags valid.
+The bounded decoder accepts `HEPLCP02` and `HEPLCP03`. `HEPLCP03` is the
+explicit trainer-NoUpdate format: observation tag 8 is accepted only with that
+header, and that header requires at least one tag-8 receipt. The zero-receipt
+initial checkpoint, including the one embedded in a scoped Root profile, remains
+`HEPLCP02`; an empty `HEPLCP03` checkpoint cannot satisfy that requirement.
+
+For trainer NoUpdate, `review_native_learning_iteration` also requires the
+separate `root_profile_raw` and independently pinned
+`expected_root_profile_sha256`. The scoped review must bind the profile's initial
+checkpoint to the original frozen request, owner roster and initial head, and
+check its declared scope and update rule. Structural consistency does not
+authenticate original Root custody or verify unchanged quantized weights.
+
+`HEPLCP04` (explicit node-local decision, observation tag 9) is refused by this
+decoder and by the completion and scoped completion joins that use it.
+Replacing its header with `HEPLCP02` or `HEPLCP03` does not make tag 9 valid.
 
 Hepta source `337b2027ded9c196423007a0c00357d160d06de3` introduces
 `LocalDecisionV2` under the separate
@@ -114,13 +124,13 @@ their own receipts and current owner authority. A reader must not skip tag 9,
 relabel it as tag 5, infer adoption from the stage, or convert local retention
 into an upstream NoUpdate result.
 
-The existing joins therefore make no completed-learning claim about these
-newer records. New-format support requires a separately reviewed reader and
-paired exports from the original native codec and use owner. The scope suite's
-new-header and tag-9 cases are explicit hostile mutations of the unchanged
-historical HEPLCP02 corpus, not successful native HEPLCP04 evidence. An opaque
-evidence commitment alone does not verify the new signatures, settlement,
-independent evaluation or current adoption permission.
+The existing joins make no completed-learning or authority claim for either
+accepted checkpoint format. `HEPLCP04` support requires a separately reviewed
+reader and paired exports from the original native codec and use owner. The
+scope suite's new-header and tag-9 cases are explicit hostile mutations of the
+unchanged historical HEPLCP02 corpus, not successful native HEPLCP04 evidence.
+An opaque evidence commitment alone does not verify the new signatures,
+settlement, independent evaluation or current adoption permission.
 
 ## Join and independent expectations
 
