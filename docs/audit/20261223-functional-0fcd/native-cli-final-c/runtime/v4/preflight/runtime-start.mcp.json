@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"scripts/project-preflight.sh\",\n      \"--dev\"\n    ],\n    \"created_unix_ms\": 1798038779981,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/bash\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a376784d-d253-13d1e\",\n    \"idempotency_key\": \"chain-cli-native-384220a-v4-root-preflight\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a376784d-d253-13d1e\",\n    \"request_digest\": \"8f21d33b9d663dd246444dacf865eef151447aca32f34a028531d1a140154759\",\n    \"request_fingerprint\": 10313756874652401106,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a376784d-d253-13d1e\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a376784d-d253-13d1e\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

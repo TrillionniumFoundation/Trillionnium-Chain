@@ -1,0 +1,9 @@
+{
+  "corrected_version_sha256": "4a9c94888306802cc345447f455607ff8871035b8c8e30305d73756a2514a5d4",
+  "first_version_sha256": "c574edf7fffce2556732a83c60bb3ddbd00cc35276f0a329d77b761ec2371ff5",
+  "native_rerun": false,
+  "original_native_or_archiver_failure": false,
+  "project_source_or_receipts_modified": false,
+  "reason": "Original controller intentionally records a full protected_historical_interval admission snapshot before execution, and a six-field checked verdict after execution. Whole-object equality was an added local-reader mistake. Compare the exact original final verdict schema, preserve before binding and all actual source/tool/Git/Cargo checks.",
+  "schema": "local-evidence-verifier-schema-correction-v1"
+}

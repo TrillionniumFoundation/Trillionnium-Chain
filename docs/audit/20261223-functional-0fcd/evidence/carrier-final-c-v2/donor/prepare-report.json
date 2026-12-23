@@ -1,0 +1,146 @@
+{
+  "status": "FAIL",
+  "source_head": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "donor": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+  "donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "build_or_test_executed": false,
+  "original_source_written": false,
+  "error": "AssertionError()",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 27, in <module>\nAssertionError\n",
+  "commands": [
+    {
+      "name": "head-before",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.0035608038306236267
+    },
+    {
+      "name": "index-before",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.06570414127781987
+    },
+    {
+      "name": "original-preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.09888659184798598
+    },
+    {
+      "name": "exact-donor-paths",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/distributed_source_carrier_v3.py",
+        "paths",
+        "--repository",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "--commit",
+        "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "--domain",
+        "frozen_hia_donor"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.41806967789307237
+    },
+    {
+      "name": "clone-independent-donor",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.020044857170432806
+    },
+    {
+      "name": "sparse-init",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "sparse-checkout",
+        "init",
+        "--no-cone"
+      ],
+      "cwd": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.008580057881772518
+    },
+    {
+      "name": "sparse-select",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "--stdin"
+      ],
+      "cwd": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.006312845274806023
+    },
+    {
+      "name": "checkout-exact-donor",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "checkout",
+        "--detach",
+        "d7624f818394c5d365f5d610dbd125396aa3cf7d"
+      ],
+      "cwd": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 2.646313666831702
+    },
+    {
+      "name": "donor-head",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.003138083964586258
+    },
+    {
+      "name": "donor-clean",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+      "returncode": 0,
+      "seconds": 0.3349577160552144
+    }
+  ]
+}

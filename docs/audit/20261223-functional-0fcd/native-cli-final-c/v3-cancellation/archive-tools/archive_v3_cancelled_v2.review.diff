@@ -1,0 +1,176 @@
+--- archive_v3_cancelled.py
++++ archive_v3_cancelled_v2.py
+@@ -2,6 +2,7 @@
+ """Preserve actual cancelled Native C V3. No test, build, repair, or qualification."""
+ from pathlib import Path
+ import argparse
++import errno
+ import gzip
+ import hashlib
+ import importlib.util
+@@ -12,6 +13,51 @@
+ HELPER_SHA = 'f7017ec5676a094f8de5a947a6bac0b076bd6a013819c9f8a0a7fcd51232d900'
+ STATUS_SHA = 'cde2d6338b8ce709f63d5e001adb2765839c0c1eee157a5cec1848c7015df3a7'
+ STDOUT_SHA = '111649e5f4962a66a42f01a00bad54bf899973cb457558c76668fef6de969a2e'
++ARTIFACT_RECEIPT_SHA = '1b75b512b2b7e10733cc339d9f0bbd7376edcd47287eb423070d0e8def8a295e'
++AVAILABILITY_SHA = 'f671b681c1256f5be64fddfd752417696b23be4acf17593647608939b2d7355e'
++
++
++def observe_artifacts(helper, elfs, inventory):
++    require = helper.require
++    require(inventory['source_commit'] == helper.CODE and inventory['original_job'] == helper.JOB
++            and inventory['original_runtime_state'] == 'CANCELLED'
++            and inventory['counts'] == {'available': 6, 'ENOENT': 6, 'other_error': 0}
++            and inventory['path_count'] == 12 and inventory['capture_available_count'] == 6
++            and inventory['cargo_available_count'] == 0 and inventory['cargo_missing_count'] == 6
++            and set(inventory['artifacts']) == set(elfs), 'Exact observed C V3 availability required')
++    actual = {}
++    for role, item in sorted(elfs.items()):
++        copies = {}
++        require(set(inventory['artifacts'][role]) == {'capture', 'cargo'}, 'Exact two receipt paths required')
++        for kind, key, base in (('capture', 'path', helper.OUT), ('cargo', 'cargo_path', helper.TARGET)):
++            expected = inventory['artifacts'][role][kind]
++            path = Path(item[key])
++            require(path.is_relative_to(base) and path.resolve() == path
++                    and expected['path'] == str(path) and expected['expected_identity'] == item['identity'],
++                    'Artifact path or original identity differs: ' + role + '/' + kind)
++            if kind == 'capture':
++                require(expected['state'] == 'available', 'Only the fixed six capture files may be available')
++                before = path.lstat()
++                actual_stat = {name: getattr(before, 'st_' + name) for name in expected['stat']}
++                require(actual_stat == expected['stat'], 'Observed capture metadata changed: ' + role)
++                pin, _ = helper.read_file(path, content=False)
++                require(pin == {name: expected[name] for name in ('bytes', 'sha256', 'mode')}
++                        and {name: pin[name] for name in ('bytes', 'sha256')} == item['identity']
++                        and helper.stable_fields(path.lstat()) == helper.stable_fields(before),
++                        'Available capture differs: ' + role)
++            else:
++                require(expected['state'] == 'ENOENT' and expected['errno'] == errno.ENOENT
++                        and expected['error_type'] == 'FileNotFoundError',
++                        'Only the exact six previously observed Cargo ENOENT paths are accepted')
++                try:
++                    path.lstat()
++                except FileNotFoundError as exc:
++                    require(exc.errno == errno.ENOENT, 'Unexpected missing-path error: ' + role)
++                else:
++                    raise ValueError('Previously absent original Cargo path is now present: ' + role)
++            copies[kind] = expected
++        actual[role] = copies
++    return actual
+ 
+ 
+ def main():
+@@ -21,13 +67,23 @@
+     parser.add_argument('--runtime-stdout', type=Path, required=True)
+     parser.add_argument('--runtime-stderr', type=Path, required=True)
+     args = parser.parse_args()
+-    assert args.helpers.is_absolute() and args.helpers.resolve() == args.helpers
+-    assert hashlib.sha256(args.helpers.read_bytes()).hexdigest() == HELPER_SHA
++    if not (args.helpers.is_absolute() and args.helpers.resolve() == args.helpers):
++        raise ValueError('Canonical reviewed helper required')
++    if hashlib.sha256(args.helpers.read_bytes()).hexdigest() != HELPER_SHA:
++        raise ValueError('Reviewed helper identity differs')
+     spec = importlib.util.spec_from_file_location('_reviewed_archive_helpers', args.helpers)
+     helper = importlib.util.module_from_spec(spec)
+     spec.loader.exec_module(helper)
+     require, read_file = helper.require, helper.read_file
+-    dest = helper.EVIDENCE / 'final-cli-native-384220a-v3-cancelled-transfer'
++    dest = helper.EVIDENCE / 'final-cli-native-384220a-v3-cancelled-transfer-v2'
++    for name, expected_sha in helper.PINS.items():
++        require(read_file(helper.CONTROL / name)[0]['sha256'] == expected_sha,
++                'Frozen controller/input differs: ' + name)
++    availability_path = helper.EVIDENCE / 'final-cli-native-384220a-v3-artifact-observation-v1/inventory.json'
++    availability_pin, availability_raw = read_file(availability_path)
++    require(availability_pin['bytes'] == 8473 and availability_pin['sha256'] == AVAILABILITY_SHA,
++            'Fixed post-cancellation C V3 artifact observation differs')
++    inventory = json.loads(availability_raw)
+     require(not dest.exists() and not dest.is_symlink(), 'Fresh cancelled-evidence directory required')
+     for path in (args.runtime_status, args.runtime_stdout, args.runtime_stderr):
+         require(path.is_relative_to(helper.EVIDENCE), 'Runtime input outside external evidence')
+@@ -85,20 +141,13 @@
+             and node['actual_cli_invocations'] == 8 and node['actual_cargo_artifacts'] == 6
+             and node['whole_node_qualified'] is False and node['production_activation'] is False,
+             'Node initialization scope differs')
+-    elfs = json.loads(read_file(helper.OUT / 'original-elf-identities.json')[1])
++    elf_pin, elf_raw = read_file(helper.OUT / 'original-elf-identities.json')
++    require(elf_pin['bytes'] == 2708 and elf_pin['sha256'] == ARTIFACT_RECEIPT_SHA,
++            'Original C V3 six-role receipt differs')
++    elfs = json.loads(elf_raw)
+     require(set(elfs) == {mode + '/' + role for mode in ('default', 'selected')
+                          for role in ('ordinary', 'unit', 'integration')}, 'Actual six Node ELF roster differs')
+-    artifact_checks = {}
+-    for role, item in sorted(elfs.items()):
+-        copies = {}
+-        for kind, key, base in (('capture', 'path', helper.OUT), ('cargo', 'cargo_path', helper.TARGET)):
+-            path = Path(item[key])
+-            require(path.is_relative_to(base), 'Node artifact outside original V3 namespace')
+-            pin, _ = read_file(path, content=False)
+-            require({key: pin[key] for key in ('bytes', 'sha256')} == item['identity'],
+-                    'Actual Node artifact differs: ' + role + '/' + kind)
+-            copies[kind] = dict(pin, path=str(path))
+-        artifact_checks[role] = copies
++    artifact_checks = observe_artifacts(helper, elfs, inventory)
+     observations = {}
+     for name in ('summary.json', 'sources.after.json', 'cli-elf-identities.json'):
+         path = helper.OUT / name
+@@ -132,7 +181,8 @@
+             else:
+                 included[name], payloads[name] = record, raw
+     for name, path in (('status.json', args.runtime_status), ('stdout.raw', args.runtime_stdout),
+-                       ('stderr.raw', args.runtime_stderr), ('archive_helpers.py', args.helpers),
++                       ('stderr.raw', args.runtime_stderr), ('artifact-availability.json', availability_path),
++                       ('archive_helpers.py', args.helpers),
+                        ('archive_cancelled.py', Path(__file__).resolve())):
+         pin, raw = read_file(path)
+         included['runtime/' + name] = dict(pin, original_path=str(path))
+@@ -141,16 +191,13 @@
+         actual, _ = read_file(Path(record['original_path']), content=False)
+         require(actual == {key: record[key] for key in ('bytes', 'sha256', 'mode')},
+                 'Original evidence changed while preserving: ' + name)
+-    for role, copies in artifact_checks.items():
+-        for kind, record in copies.items():
+-            actual, _ = read_file(Path(record['path']), content=False)
+-            require(actual == {key: record[key] for key in ('bytes', 'sha256', 'mode')},
+-                    'Actual Node artifact changed: ' + role + '/' + kind)
++    require(observe_artifacts(helper, elfs, inventory) == artifact_checks,
++            'Exact available-capture/missing-Cargo observation changed during preservation')
+     git_after = helper.git_state()
+     require(git_after == git_before and helper.sources_now(before['files']) == sources_before,
+             'Source changed during read-only post-cancellation preservation')
+     manifest = {
+-        'schema': 'chain-cli-native-cancelled-evidence-transfer-v1', 'source_commit': helper.CODE,
++        'schema': 'chain-cli-native-cancelled-evidence-transfer-v2', 'source_commit': helper.CODE,
+         'original_job': helper.JOB, 'original_runtime_status': 'CANCELLED', 'original_exit_code': -15,
+         'runtime_cancel_cause_established': False, 'project_cancel_command_sent_by_archiver': False,
+         'original_planned_stage_count': 23, 'completed_stage_count': 10,
+@@ -158,7 +205,14 @@
+         'stages_without_completed_result': plan['stages'][10:],
+         'completed_prefix_command_receipts_checked': True, 'complete_native_qualification': False,
+         'new_cli_qualification_completed': False, 'known_node_initialization_artifacts': artifact_checks,
+-        'current_capture_count_observed': 6, 'current_cargo_count_observed': 6,
++        'current_capture_count_observed': 6, 'current_cargo_count_observed': 0,
++        'current_cargo_paths_missing': 6, 'current_artifact_observation_unchanged': True,
++        'artifact_availability_inventory': dict(availability_pin, original_path=str(availability_path)),
++        'original_c_node_six_role_receipt_retained': True,
++        'original_c_cargo_physical_preservation': False,
++        'physical_availability_cause_established': False,
++        'unavailable_original_paths': {
++            role + '/cargo': copies['cargo'] for role, copies in artifact_checks.items()},
+         'original_final_artifact_observations': observations,
+         'source_count_observed': len(sources_before), 'source_git_before_archival': git_before,
+         'source_git_after_archival': git_after, 'post_cancellation_observation_matches_admitted_C': True,
+@@ -188,11 +242,13 @@
+                     item.mtime = 0
+                     tar.addfile(item, io.BytesIO(raw))
+     archive_pin, _ = read_file(archive, content=False)
+-    result = {'schema': 'chain-cli-native-cancelled-transfer-result-v1',
++    result = {'schema': 'chain-cli-native-cancelled-transfer-result-v2',
+               'archive': dict(archive_pin, remote_path=str(archive)),
+               'manifest': dict(manifest_pin, remote_path=str(dest / 'transfer-manifest.json')),
+               'original_runtime_status': 'CANCELLED', 'completed_stages': 10, 'planned_stages': 23,
+               'full_native_pass': False, 'new_tests_executed': 0,
++              'capture_available_count': 6, 'cargo_available_count': 0, 'cargo_missing_paths': 6,
++              'artifact_observation_unchanged': True,
+               'included_files': len(included), 'excluded_files': len(excluded),
+               'source_and_evidence_unchanged_during_preservation': True}
+     helper.write_json(dest / 'transfer-result.json', result)

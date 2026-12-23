@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a377ac82-d253-13d3a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a2022707265666c69676874222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a7b227374616765223a2022776f726b73706163652d666d74222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a7b227374616765223a2022776f726b73706163652d6d65746164617461222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b22776f726b73706163655f7061636b61676573223a2032397d7d0a\",\n    \"eof\": true,\n    \"next_offset\": 208,\n    \"offset\": 0,\n    \"size\": 208,\n    \"text\": \"{\\\"stage\\\": \\\"preflight\\\", \\\"passed\\\": true, \\\"validation\\\": {}}\\n{\\\"stage\\\": \\\"workspace-fmt\\\", \\\"passed\\\": true, \\\"validation\\\": {}}\\n{\\\"stage\\\": \\\"workspace-metadata\\\", \\\"passed\\\": true, \\\"validation\\\": {\\\"workspace_packages\\\": 29}}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

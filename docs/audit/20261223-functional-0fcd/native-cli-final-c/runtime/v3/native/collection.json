@@ -1,0 +1,40 @@
+{
+  "schema": "complete-original-runtime-output-collection-v1",
+  "job_id": "1a2a34f2276-d253-139e2",
+  "source_status": "cancelled",
+  "stdout_bytes": 3780,
+  "stderr_bytes": 0,
+  "read_cursor_contiguous": true,
+  "observer_records": [
+    "native/poll-001-read",
+    "native/poll-001-status",
+    "native/poll-002-read",
+    "native/poll-002-status",
+    "native/poll-003-read",
+    "native/poll-004-read",
+    "native/poll-005-read",
+    "native/poll-006-read",
+    "native/poll-007-read",
+    "native/poll-008-read",
+    "native/poll-009-read",
+    "native/poll-009-status",
+    "native/poll-010-read",
+    "native/poll-011-read",
+    "native/poll-012-read",
+    "native/poll-013-read",
+    "native/poll-014-read",
+    "native/poll-014-status"
+  ],
+  "final_status_bytes": {
+    "stderr": {
+      "seen": 0,
+      "stored": 0
+    },
+    "stdout": {
+      "seen": 3780,
+      "stored": 3780
+    }
+  },
+  "project_run_restarted": false,
+  "project_cancel_command_sent": false
+}

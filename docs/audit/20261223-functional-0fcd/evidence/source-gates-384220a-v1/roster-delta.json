@@ -1,0 +1,16 @@
+{
+  "original_code": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "current_code": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "original_actual_methods": 98,
+  "current_actual_methods": 102,
+  "all_original_methods_retained": true,
+  "new_actual_methods": [
+    "test_pq_research_integration.CorpusGateTests.test_all_global_acceptance_flags_stay_false",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_changed_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_requires_each_path_and_pin"
+  ],
+  "removed_methods": [],
+  "no_additional_tests_run_by_comparison": true,
+  "original_summary_sha256": "ba1367b9f3d2cd470d8c669646aa1675f978feb5750b705294c10a282517d095"
+}

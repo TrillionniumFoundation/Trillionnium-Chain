@@ -1,0 +1,18 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a2a32db465-d253-136c4",
+  "stderr": {
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "eof": true,
+    "next_offset": 434,
+    "offset": 0,
+    "size": 434,
+    "text": "Running preflight; expected tests: 0\nRunning ci-ingress; expected tests: 17\nRunning project-boundary; expected tests: 28\nRunning source-negative; expected tests: 14\nRunning applicability; expected tests: 42\nRunning current-view; expected tests: 1\n{\"result\": \"PASS\", \"tests_executed\": 102, \"expected_test_count\": 102, \"output\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-source-gates-384220a-v1\", \"failure\": null}\n"
+  }
+}

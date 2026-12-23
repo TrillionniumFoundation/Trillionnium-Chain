@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport hashlib,json,tarfile\nbase=Path('/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223')\nout=base/'final-cli-native-384220a-failures-transfer-v1'\nout.mkdir(mode=0o700)\ndef ident(p):\n raw=p.read_bytes();return {'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}\nrows=[]\nfor version in ('v1','v2'):\n run=base/('final-cli-native-384220a-'+version)\n summary=json.loads((run/'summary.json').read_bytes())\n assert summary['status']=='FAIL' and summary['stages']==[] and len(summary['not_run_stages'])==23\n for p in sorted(run.rglob('*')):\n  if p.is_file():\n   assert not p.is_symlink() and p.resolve()==p\n   rows.append({'remote_path':str(p),'archive_path':version+'/run/'+p.relative_to(run).as_posix(),**ident(p),'transferred':p.name!='git.after.index.raw'})\n controller=base/('final-cli-native-controller-384220a-'+version)\n for name in ('bootstrap.json','final-settings-384220a-'+version+'.json'):\n  p=controller/name\n  rows.append({'remote_path':str(p),'archive_path':version+'/controller/'+name,**ident(p),'transferred':True})\nmanifest={'schema':'chain-cli-native-early-failures-transfer-v1','files':rows,'versions':['v1','v2'],'tests_executed':0,'stages_executed':0,'native_qualified':False,'excluded_originals_retained_on_desktop':True,'index_exclusion_reason':'full raw stage-0 index retained remotely with exact identity'}\n(out/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True)+'\\n')\narchive=out/'early-failures-v1-v2.tar.gz'\nwith tarfile.open(archive,'w:gz') as tar:\n tar.add(out/'manifest.json',arcname='manifest.json',recursive=False)\n for row in rows:\n  if row['transferred']:tar.add(row['remote_path'],arcname=row['archive_path'],recursive=False)\nfor row in rows:assert ident(Path(row['remote_path']))=={k:row[k] for k in ('bytes','sha256')}\nreceipt={'archive':{'remote_path':str(archive),**ident(archive)},'manifest':{'remote_path':str(out/'manifest.json'),**ident(out/'manifest.json')},'transferred_files':sum(r['transferred'] for r in rows),'omitted_files':[r for r in rows if not r['transferred']],'sources_unchanged':True}\n(out/'transfer.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\\n')\nprint(json.dumps(receipt,sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798035231099,
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a340517b-d253-13885",
+    "idempotency_key": "chain-cli-native-384220a-early-failures-transfer-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a340517b-d253-13885",
+    "request_digest": "190a8d490ab2c0035a224be756c3d8c26d9cfe5f4e5f2545a92dcf0488213378",
+    "request_fingerprint": 1804409945566920707,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a340517b-d253-13885"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a340517b-d253-13885"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

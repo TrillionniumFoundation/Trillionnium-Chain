@@ -88,3 +88,41 @@ Petals 和 SWARM 可分别帮助理解分布式执行与训练；它们不是仓
 优先保留现有 typed manifest、版本身份、跨所有 members/retries 的原预算、完整回读和状态 owner。第一条产品接线应以同一个真实 operation 的因果关系追踪普通任务、训练或编辑及独立评价。接受更新的分支按原 owner 约束完成版本确认、需要时的 P2P 获取、CURRENT/FinalUse 与下一任务实际采用；NoUpdate 分支保留原部署 bundle，但仍须完成原 Selection 和实际 NextUse／RetainedModelNextUse，不能在评价阶段直接冒充整轮结束。两条分支的已发生费用、退款和下一任务权限分别遵守原合同与 owner 检查。每个阶段独立记录输入身份、资源和结果，不让一份回执代表全部阶段完成。
 
 先在该闭环上测量控制记录、State/History 长度、热点、网络 RTT、模型大小和冷/热路径，再判断是否需要更换排序结构。BitTorrent 式数据平面、并行准备与有界提交可以逐项比较；PoW 选举/排序分工或 DAG 排序属于另外的协议研究与实施选择。现行仓库的架构边界和生产激活条件继续有效。
+
+## 7. 本轮 CLI 接线对上述推导的影响
+
+代码 C `384220a665ef27bd830a0e873829c550fefea9b0` 将完整 release 的一次性获取接到普通实验性 CLI，保留所有成员、重试、网络流量和最终回读的共享 owner。它让第 1 节的固定版本对象集合与联合预算在一条实际调用中相遇；其成功只证明该次原预算内的完整交付，不证明所有未来节点或期限都可获取，也不增加长期 provider 责任。
+
+当前 CLI 按成员顺序获取并使用显式 endpoints，所以第 4 节对 parallel storage API 的八 peer 窗口估算不能直接当该 CLI 的吞吐。实际标记发布也不是第 3 节的持久 Hepta 采用提交点；CURRENT、撤销、FinalUse 与 NextUse 仍保留原 owner。[CLI 规格](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/docs/development/specs/pon/CELL_BEP52_PEER_V1.md)、[实际验证边界](storage-architecture.zh-CN.md)。
+
+
+### 单次完整回读 reservation 的不变量
+
+从实际 `CellBep52ReleaseSessionV2::verify_complete` 可检查一个有限的不变量。对固定且正的完整 payload 字节量 W、chunk 数 K，令 A 为允许回读次数，B、C 分别为回读字节和 chunk reservation 上限。初始三个累计量均为零；每次实际读取前先检查剩余额度，再同时增加一次、W 字节和 K 个 chunk。读取失败后没有退款或重置该 owner。因此，在该 owner 的有效生命周期内，若已准入 a 次读取，则
+
+\[
+R_{bytes}=aW\le B,\qquad R_{chunks}=aK\le C,\qquad
+0\le s\le a\le\min\!\left(A,\left\lfloor B/W\right\rfloor,\left\lfloor C/K\right\rfloor\right),
+\]
+
+其中 s 是完成次数。证明直接按准入次数归纳：初始成立；下一次仅在新累计量不超过上限时准入；成功只增加完成计数，失败保持已收取的 reservation。该结论以原 plan 不变、私有计数器只能经这些入口修改及原算术上限成立为条件。它约束的是登记的完整回读 allowance，不是全部 SQLite I/O、cache 命中读、CPU 时间、RSS 或 GPU 内存。
+
+当前 CLI 将 A 固定为 1，但每次新调用都构造新的 Session；相同 operation 字节不会从持久存储恢复旧计数器。因此上述不变量属于一次调用，不能推出跨调用累计资源仍受一次 B/C 限制。长生命周期必须接回原 operation/资源 owner，恢复累计负债、截止时间和取消状态；不能通过给现有单次报告改一个名字来宣称已具备该能力。[原回读 owner](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs)、[本轮 CLI 的单次构造与报告](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs)。
+
+## 8. 下一组性能实验的固定测量协议
+
+以下是实施顺序与实验设计，尚未执行，不增加任何当前 PASS 或吞吐数字。先固定源码提交、完整 release、客户端/服务端配置、原资源预算、请求集合与观察窗口；每次只改变已声明因素。原性能验收阈值和拒绝条件继续适用，局部实验不替代整链资格。
+
+| 实验面 | 分开改变的因素 | 必须保持或记录的条件 | 能回答的问题 |
+|---|---|---|---|
+| Node 状态与确认读取 | State 大小、history 长度、batch 大小、热点比例、延伸/重组/冷恢复 | Legacy、AuthenticatedV1 与 Growth 分开；实际读行/字节、事务与索引代价 | 查询和状态更新成本是否随历史放大；不能直接称共识 TPS |
+| 完整权重获取 | release 大小、冷/部分缓存/完整缓存、显式 provider 数、受控延迟、拒绝/失联/恢复 | 每个预先固定大小/target 组内，对比缓存、provider 和调度时保持相同 target；大小曲线使用分别固定的完整 manifests；保留所有失败/重试和原聚合预算 | 完整内容 goodput、提供者出口与消费者接收成本 |
+| 调度实现 | 现有并行 storage API 与当前顺序 CLI 各自的配置 | 两条路径分别报告；比较时保持相同输入、资源和完成语义 | 调度是否改善就绪时间，是否只是移动资源成本 |
+| 模型采用 | 接受更新与 NoUpdate 两条真实普通任务路线 | 同一 operation 因果关系、原 evaluator/Selection/CURRENT/FinalUse/NextUse owner | 被实际采用的更新率、保留原模型的任务表现与总成本 |
+| 持续保管 | churn、保管到期、repair、renewal、重启与故障域失效 | 原至少三个独立管理域、至少 72 小时的契约 | 每个对象是否持续可取、修复是否赶在实际期限内 |
+
+对一次权重请求分别记录 admission、首字节、网络获取结束、完整本地回读结束及完成标记发布时间。持久 CURRENT、FinalUse 与实际 NextUse 是后续独立事件；当前没有接线的事件保持缺失，不能复制完成标记时间来填满链路。完整缓存的请求仍记录实际最终回读及其磁盘成本；没有网络读取时，网络首字节时间记为不适用，不能补成零耗时。各事件须记录时钟域，同域耗时使用单调时钟；跨 owner 时间不能未经校准直接相减，涉及跨域比较时须登记时钟误差界。
+
+每个观察窗口同时给出完成、拒绝、失败、取消与仍未完成的数量，保持原请求集合和墙钟时间分母。已完成请求的延迟分位数须与失败/未完成比例并列；尚未结束请求不能删除后声称总体尾延迟已达标。数据平面分别报告独特有效内容、全部线上字节、元数据/重试字节、发布者出口、消费者接收和本地回读量；并报告 CPU 时间、峰值 RSS、磁盘 I/O、连接/队列峰值，GPU 数据只在真实 loader/执行路径存在时记录。
+
+重复固定输入可以估计运行时间波动；学习效用则需要原评价契约认可的独立任务或数据单位，不能用相同 seed 的多次重跑增加独立样本数。第一阶段寻找真实瓶颈及成本转移，随后才比较优化候选。任何放宽预算、减少最终回读、去除失败样本或替换模型表示的试验都须作为不同配置登记，不能悄悄替代原基线。[原性能验收](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/protocol/pon-nakamoto-v1/details/PERFORMANCE_ACCEPTANCE.md)、[原长期保管验收](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/development/specs/pon/CELL_STORAGE_NETWORK_ACCEPTANCE_V1.md)。

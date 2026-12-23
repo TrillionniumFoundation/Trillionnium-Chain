@@ -1,0 +1,48 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "--printf=%n\\t%F\\t%d\\t%i\\t%f\\t%a\\t%h\\t%s\\t%Y\\t%Z\\n",
+      "--",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/integration.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/ordinary.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/ordinary/debug/trnm-pon-node",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/unit.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/integration.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/ordinary.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/ordinary/debug/trnm-pon-node",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/unit.elf",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6"
+    ],
+    "created_unix_ms": 1798038899821,
+    "cwd": null,
+    "env_keys": [
+      "LANG",
+      "LC_ALL"
+    ],
+    "executable": "/usr/bin/stat",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a3784c6d-d253-13d46",
+    "idempotency_key": "chain-cli-native-384220a-v3-exact-12-elf-stat-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3784c6d-d253-13d46",
+    "request_digest": "58c76a75c3939435f85562f7c1a8a5fb723b3773e5a8ac4b6d91d8c6d89eec46",
+    "request_fingerprint": 6397198849728025653,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a3784c6d-d253-13d46"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a3784c6d-d253-13d46"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

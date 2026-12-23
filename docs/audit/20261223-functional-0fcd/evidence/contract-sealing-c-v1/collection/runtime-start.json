@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-publication-c-collector-v2.py\"\n    ],\n    \"created_unix_ms\": 1798041356091,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a39dc73b-d253-140ed\",\n    \"idempotency_key\": \"chain-C-seal-publication-original-archive-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a39dc73b-d253-140ed\",\n    \"request_digest\": \"a726e7094a08b7be9d3492f2becbb4bb6986e30359dfc2bbfe9f3dcd0ac69f3b\",\n    \"request_fingerprint\": 12044568280531777470,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a39dc73b-d253-140ed\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a39dc73b-d253-140ed\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

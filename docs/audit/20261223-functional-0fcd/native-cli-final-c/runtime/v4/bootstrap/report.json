@@ -1,0 +1,179 @@
+{
+  "archive": {
+    "bytes": 254750,
+    "sha256": "c04e6fff8869f0611436c00f10affedbcf3ce70a57462725fd20e87c160394eb"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/run_final_cli_native_controller.py",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/source-manifest.json",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/final-settings-384220a-v4.json",
+    "--expected-head",
+    "384220a665ef27bd830a0e873829c550fefea9b0",
+    "--audit-additions",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/audit-additions.json",
+    "--integration-base",
+    "4fc999640173c949c2bacf8e6544b8982c9047bb"
+  ],
+  "audit_additions": 30,
+  "cargo_target_root": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target",
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "only_settings_change": "cargo_target_root",
+  "out": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4",
+  "package_files": {
+    "README.zh-CN.md": {
+      "bytes": 16192,
+      "sha256": "43cedf395345dade68374d75d8766f99bd6f54dd7b5795ad18eb38d7f2f9034a"
+    },
+    "cli_native_guards.py": {
+      "bytes": 29846,
+      "sha256": "5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7"
+    },
+    "cli_native_guards.py.diff": {
+      "bytes": 7493,
+      "sha256": "21bc34bb2bd4115264738a9b7f0a63447ff6cf25fefde3eb546ffcb01fbedf61"
+    },
+    "controller-from-a.diff": {
+      "bytes": 25435,
+      "sha256": "6c700d71278b2d20b1da29c06d8fd384ace2b20632fc7ac00a60f51aaaebc07b"
+    },
+    "controller-from-v1.diff": {
+      "bytes": 837,
+      "sha256": "57296fe80c9a4d1f75de11507bf1c03c15afda4c597b559af34327c0ea5706c3"
+    },
+    "delivery-manifest.json": {
+      "bytes": 4767,
+      "sha256": "e6452a58df7fc674da4a5401d15e2dc22e4a805b280e2589553f974ef3c1ce61"
+    },
+    "historical-gap-contract-shape.json": {
+      "bytes": 2346,
+      "sha256": "990308dbe0524e4e2a08be222aa53094a3425012972668f4728663ec4f4ee300"
+    },
+    "preflight-before-audit-admission.json": {
+      "bytes": 278,
+      "sha256": "502b599a4d99707da9ddae4e478659d8b622c334be912ff6a914c3fd45252d9c"
+    },
+    "preflight-before-audit-admission.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-before-audit-admission.stdout": {
+      "bytes": 155,
+      "sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b"
+    },
+    "preparation-receipt.json": {
+      "bytes": 13457,
+      "sha256": "60a64d87d63e70e694c545dd3b55f3a8da190b4a6e9d57bce89817c7a1da2878"
+    },
+    "prepared-inputs/audit-additions.json": {
+      "bytes": 10247,
+      "sha256": "99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9"
+    },
+    "prepared-inputs/source-manifest.json": {
+      "bytes": 7368,
+      "sha256": "52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00"
+    },
+    "reference/a-artifact-inventory.json": {
+      "bytes": 6925,
+      "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"
+    },
+    "reference/a-input-settings.json": {
+      "bytes": 540,
+      "sha256": "167f395d14b83067f6cddf8303d28d5ba3e49ffec4fbe2ea3d0a1263394e825d"
+    },
+    "reference/a-input-source-manifest.json": {
+      "bytes": 6129,
+      "sha256": "32adced9397fd77211f53549c48be0d441fe2966698f5ba0ae96999e5c7299ad"
+    },
+    "reference/a-original-elf-identities.json": {
+      "bytes": 2666,
+      "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+    },
+    "reference/a-sources.before.json": {
+      "bytes": 574487,
+      "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+    },
+    "reference/contract.json": {
+      "bytes": 1648,
+      "sha256": "7786705574165fecbdf2651274799e710505efcf11f0dc94405f28e7f982401d"
+    },
+    "reference/integration-runbook.txt": {
+      "bytes": 6893,
+      "sha256": "fbb508ec778c8713664dac4074026f3228d52b1d2e48c06f228fea9b25d398ce"
+    },
+    "reference/legacy-frozen-source-observation.json": {
+      "bytes": 32304,
+      "sha256": "ef34408969f35f87db18a8f56b217174a470ba671e4d3a292578da38f2872e79"
+    },
+    "reference/observed-source-impact.json": {
+      "bytes": 72964,
+      "sha256": "a2c1037ec7927e7e2a9ae02af8bbcd680150573bc3163dfcf61b4bb3974918a5"
+    },
+    "reference/report.zh-CN.md": {
+      "bytes": 16605,
+      "sha256": "8882a8443c7205b5ffe8a90a8e1f86d819e95daf2d52a911b233e60d2b5e41e0"
+    },
+    "reference/run_final_native_controller.a.py": {
+      "bytes": 26159,
+      "sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e"
+    },
+    "run_final_cli_native_controller.py": {
+      "bytes": 37844,
+      "sha256": "2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348"
+    },
+    "run_final_cli_native_controller.py.diff": {
+      "bytes": 1838,
+      "sha256": "ffe40041c3a1dbe0f983f52879a18c4101d639ae37f55cb20fdb6c4ebbd4063f"
+    },
+    "settings.template.json": {
+      "bytes": 566,
+      "sha256": "6e104e77aa0de8d65d9976b231714bc18eec08eacebbe265095613343c1151ad"
+    },
+    "wrapper-revision.json": {
+      "bytes": 1869,
+      "sha256": "216de70dec17aa2ac0811741ede9556170ecbe84a586934b002c669f2b1f90ab"
+    }
+  },
+  "package_member_count": 28,
+  "planned_stages": 23,
+  "repository_modified": false,
+  "resources_observed": {
+    "free_disk_bytes": 190452015104,
+    "logical_cpus": 48,
+    "mem_total_kib": "131760784"
+  },
+  "schema": "chain-cli-native-controller-bootstrap-v1",
+  "settings": {
+    "bytes": 549,
+    "sha256": "11b3f31aaf9eabd5f31d7b75c8a19667eb8ba8c902134a006cf7d616e3014aa2"
+  },
+  "settings_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/final-settings-384220a-v4.json",
+  "source_files": 28,
+  "source_git_after": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_git_before": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "status": "READY_NOT_EXECUTED",
+  "tests_executed_by_bootstrap": 0
+}

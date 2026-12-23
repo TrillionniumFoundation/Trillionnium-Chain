@@ -1,0 +1,336 @@
+{
+  "base_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "commit": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "created_utc": "2026-12-23T13:10:40Z",
+  "files": {
+    ".hepta-lock-60e717c8ebd5cd9e3e4abbec": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/.hepta-lock-60e717c8ebd5cd9e3e4abbec",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    ".hepta-lock-bbea86a9776fec8e1aa857ba": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/.hepta-lock-bbea86a9776fec8e1aa857ba",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/000-preflight-before/command.json": {
+      "bytes": 244,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/000-preflight-before/command.json",
+      "sha256": "7d33a09b9600aec4c14d2146ccae66a89c23633f09f1280cb47a8dd7f1dc462e"
+    },
+    "commands/000-preflight-before/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/000-preflight-before/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/000-preflight-before/stdout.raw": {
+      "bytes": 171,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/000-preflight-before/stdout.raw",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "commands/001-initial-status/command.json": {
+      "bytes": 296,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/001-initial-status/command.json",
+      "sha256": "d94d8c9ec634535bcf6c2e928ce011cc50219237606f3874763c68392aa05afe"
+    },
+    "commands/001-initial-status/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/001-initial-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/001-initial-status/stdout.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/001-initial-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/002-prestage-index/command.json": {
+      "bytes": 278,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/002-prestage-index/command.json",
+      "sha256": "c359a97ff35838c1877d4b30c70c738e7c39782d6606f3b0bf4e84c38927f07f"
+    },
+    "commands/002-prestage-index/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/002-prestage-index/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/002-prestage-index/stdout.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/002-prestage-index/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/003-prestage-tracked/command.json": {
+      "bytes": 264,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/003-prestage-tracked/command.json",
+      "sha256": "fb887aedc12dbd5ba3ecdeaea60ad429c5a6799bb9d20033b3ce64406b01279d"
+    },
+    "commands/003-prestage-tracked/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/003-prestage-tracked/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/003-prestage-tracked/stdout.raw": {
+      "bytes": 240,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/003-prestage-tracked/stdout.raw",
+      "sha256": "276dc47aaebc161a172f969f3fac9cf9eb1f0fb75032ec5f6c8677542fc88681"
+    },
+    "commands/004-prestage-status/command.json": {
+      "bytes": 297,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/004-prestage-status/command.json",
+      "sha256": "540cb0f0e7b5a9a36109791663b84413137a6cf8c59c2cf731055463e8bc3369"
+    },
+    "commands/004-prestage-status/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/004-prestage-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/004-prestage-status/stdout.raw": {
+      "bytes": 51494,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/004-prestage-status/stdout.raw",
+      "sha256": "4e071f2e9479a05c363fcbdc70545e3aaf4d1e61a7c78d7d12fd5762a37bb326"
+    },
+    "commands/005-explicit-stage/command.json": {
+      "bytes": 383,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/005-explicit-stage/command.json",
+      "sha256": "6578e8a144acaff504399b55d91591044c174d4870ad88e9eb8cef117a1d72c7"
+    },
+    "commands/005-explicit-stage/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/005-explicit-stage/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/005-explicit-stage/stdout.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/005-explicit-stage/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/006-staged-name-status/command.json": {
+      "bytes": 352,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/006-staged-name-status/command.json",
+      "sha256": "097fa2167e1132978897a40e6947485f8897c22aa921a8f9d2c1ffa264f86366"
+    },
+    "commands/006-staged-name-status/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/006-staged-name-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/006-staged-name-status/stdout.raw": {
+      "bytes": 52128,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/006-staged-name-status/stdout.raw",
+      "sha256": "d23c499de32cd75c6e9b9715c0b2d8f1c68c41408f0f84b34c2e9d9e86ae79c6"
+    },
+    "commands/007-staged-stat/command.json": {
+      "bytes": 308,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/007-staged-stat/command.json",
+      "sha256": "01ab2d8d2280e93ca27e0a2fde21bc059f011fe61228f12b3ce6f299975f424c"
+    },
+    "commands/007-staged-stat/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/007-staged-stat/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/007-staged-stat/stdout.raw": {
+      "bytes": 27203,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/007-staged-stat/stdout.raw",
+      "sha256": "a58f4f82b48224d42db7fc5a60c0e19d18a134368787d19fea25581bf155cd10"
+    },
+    "commands/008-preflight-staged/command.json": {
+      "bytes": 247,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/008-preflight-staged/command.json",
+      "sha256": "f9d7968241d77e40a94c5fd1a595a674986195754d11f47f9ca05b32857af900"
+    },
+    "commands/008-preflight-staged/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/008-preflight-staged/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/008-preflight-staged/stdout.raw": {
+      "bytes": 174,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/008-preflight-staged/stdout.raw",
+      "sha256": "f5f6deed9ab1d74468c43e44e3523a6578540d51d59c2535ad18aee860617112"
+    },
+    "commands/009-commit-with-original-hook/command.json": {
+      "bytes": 396,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/009-commit-with-original-hook/command.json",
+      "sha256": "2d3dd33d76d7500e1a022bca42a33e6b642f76e11784f89d2d6c48de5a81ec9b"
+    },
+    "commands/009-commit-with-original-hook/stderr.raw": {
+      "bytes": 174,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/009-commit-with-original-hook/stderr.raw",
+      "sha256": "f5f6deed9ab1d74468c43e44e3523a6578540d51d59c2535ad18aee860617112"
+    },
+    "commands/009-commit-with-original-hook/stdout.raw": {
+      "bytes": 59957,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/009-commit-with-original-hook/stdout.raw",
+      "sha256": "fef178445a16ef34c004b8b825f55430b853bdc8fa00270c4009a7c0c72c2379"
+    },
+    "commands/010-committed-parents/command.json": {
+      "bytes": 325,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/010-committed-parents/command.json",
+      "sha256": "bd691047e09bed8836347dc6c117ff5e2003152ec64fb9ef4339d3e7ba521754"
+    },
+    "commands/010-committed-parents/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/010-committed-parents/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/010-committed-parents/stdout.raw": {
+      "bytes": 82,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/010-committed-parents/stdout.raw",
+      "sha256": "ea5658513f27acc51b42aa4b4878a11ce4d06b1cba45bc4076b9e3771774b23a"
+    },
+    "commands/011-committed-name-status/command.json": {
+      "bytes": 388,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/011-committed-name-status/command.json",
+      "sha256": "8a2174d1b71ec2d66bc03227ae8366e6f1a0e173556f2c177faa6a5baad09a18"
+    },
+    "commands/011-committed-name-status/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/011-committed-name-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/011-committed-name-status/stdout.raw": {
+      "bytes": 52128,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/011-committed-name-status/stdout.raw",
+      "sha256": "d23c499de32cd75c6e9b9715c0b2d8f1c68c41408f0f84b34c2e9d9e86ae79c6"
+    },
+    "commands/012-final-status/command.json": {
+      "bytes": 294,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/012-final-status/command.json",
+      "sha256": "79b652be895b47c5b3befeac16116299eff2acce1d50f871ee16e52f5b0c4286"
+    },
+    "commands/012-final-status/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/012-final-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/012-final-status/stdout.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/012-final-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/013-commit-summary/command.json": {
+      "bytes": 323,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/013-commit-summary/command.json",
+      "sha256": "9f91058861d161c3437f954317a012e77ae2fcd1bc3df8d8446287b54f13664c"
+    },
+    "commands/013-commit-summary/stderr.raw": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/013-commit-summary/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "commands/013-commit-summary/stdout.raw": {
+      "bytes": 613,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commands/013-commit-summary/stdout.raw",
+      "sha256": "55bfd14c4c13b025988fcc449f2f9eed06392189891b6966f25600106fc1210a"
+    },
+    "commit-message.txt": {
+      "bytes": 360,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commit-message.txt",
+      "sha256": "459ef987dbbe4aad6fe54366728db4d4bc0e1e082d9b840c090f7433bf0fb5de"
+    },
+    "commit_docs_delta.py": {
+      "bytes": 20038,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/commit_docs_delta.py",
+      "sha256": "406ac38f127ce5b75f199f5c5c438fcc4debf8386e62183491264fff0ff98cae"
+    },
+    "docs-delta.bundle.tar.gz": {
+      "bytes": 874695,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/docs-delta.bundle.tar.gz",
+      "sha256": "cf85a6c54b2e44b5dbb7929b7a9e81638b47594fc35e25fc364f2ab968fbe55a"
+    },
+    "final-git-metadata.json": {
+      "bytes": 648,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/final-git-metadata.json",
+      "sha256": "bc7acb8381bb5e869acfc10a0fdb6af81618b00fcf17eb298c88d7304efd8dcf"
+    },
+    "initial-index-identity.json": {
+      "bytes": 123,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/initial-index-identity.json",
+      "sha256": "28c22cb89e35a17e4f848e16c8089751980645c410639cd7137ab1371f41f797"
+    },
+    "markdown-links.json": {
+      "bytes": 108826,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/markdown-links.json",
+      "sha256": "59c77bda1836a90fc2600f63d1480e030a4af0235ff572a535f45ed41c62731b"
+    },
+    "old-files/docs/audit/20261223-functional-0fcd/audit.zh-CN.md": {
+      "bytes": 19077,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/old-files/docs/audit/20261223-functional-0fcd/audit.zh-CN.md",
+      "sha256": "4db67804f3020e48627b77027c54060e33b1840cd51ce9ba9951b2c81d88c329"
+    },
+    "old-files/docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md": {
+      "bytes": 24314,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/old-files/docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md",
+      "sha256": "504d0ae29d26d97a9f9956a0e57280a379305dc4a0da4d30542360b4fa62ad9e"
+    },
+    "old-files/docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md": {
+      "bytes": 27236,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/old-files/docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md",
+      "sha256": "f9a63107c273898486d92969d6639812dd3f79039ae98401b5e083344fdd8a2c"
+    },
+    "old-files/docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md": {
+      "bytes": 25571,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/old-files/docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md",
+      "sha256": "8f76c61e65167b9134eb5774f76dc90984bd8f5ce9b0d4fe2d366a9fad7171e5"
+    },
+    "probe.json": {
+      "bytes": 901,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/probe.json",
+      "sha256": "4b0e2ab9be59d8b357b3b957637ba5915b66dc89a3bc9a841d15e0ed992aaa17"
+    },
+    "probe.preflight.stderr": {
+      "bytes": 0,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/probe.preflight.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "probe.preflight.stdout": {
+      "bytes": 171,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/probe.preflight.stdout",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "protected.after-commit.json": {
+      "bytes": 556760,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/protected.after-commit.json",
+      "sha256": "ba9e02f6ad3245c5f770b7bff7f1f7c40e0568cb5c3ae554e6ed5ede34ba89bd"
+    },
+    "protected.after-sync.json": {
+      "bytes": 556760,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/protected.after-sync.json",
+      "sha256": "ba9e02f6ad3245c5f770b7bff7f1f7c40e0568cb5c3ae554e6ed5ede34ba89bd"
+    },
+    "protected.before-commit.json": {
+      "bytes": 556760,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/protected.before-commit.json",
+      "sha256": "ba9e02f6ad3245c5f770b7bff7f1f7c40e0568cb5c3ae554e6ed5ede34ba89bd"
+    },
+    "protected.before.json": {
+      "bytes": 556760,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/protected.before.json",
+      "sha256": "ba9e02f6ad3245c5f770b7bff7f1f7c40e0568cb5c3ae554e6ed5ede34ba89bd"
+    },
+    "report.json": {
+      "bytes": 7069,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/report.json",
+      "sha256": "5bffdea7f6e80e110899ece2e4402f7b5f933fca49647eff2fca436ca1fff793"
+    },
+    "stage-paths.raw": {
+      "bytes": 51242,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/stage-paths.raw",
+      "sha256": "d76b13be5ab5d1267c676c7ca17e8dcdb85de23fa1fe1b463f35f816ebb728cd"
+    },
+    "staged-index-identity.json": {
+      "bytes": 194,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/staged-index-identity.json",
+      "sha256": "cd4ce12d266ee5f6da8fd37380c78bcc806fc5798aefbaddba310c4310662d9c"
+    },
+    "validated-target-plan.json": {
+      "bytes": 1059955,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1/validated-target-plan.json",
+      "sha256": "65be4684750dd070ad3ddf616d03b2e9cc310bec8448934f0d2f22043d4f93af"
+    }
+  },
+  "original_job_id": "1a2a3042fc8-d253-13324",
+  "schema": "docs-only-B-full-log-delivery-v1",
+  "scope": "Complete docs-only local commit records; archive operation does not read or write repository HEAD/index and runs no project tests.",
+  "source_directory": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-delta-v1"
+}

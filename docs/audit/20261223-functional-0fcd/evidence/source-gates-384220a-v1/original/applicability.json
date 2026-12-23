@@ -1,0 +1,341 @@
+{
+  "actual_tests": {
+    "entries": [
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_claimed_ci_pass_rejects",
+        "id": "__main__.ApplicabilityTests.test_claimed_ci_pass_rejects",
+        "short_name": "test_claimed_ci_pass_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_claimed_merge_pass_rejects",
+        "id": "__main__.ApplicabilityTests.test_claimed_merge_pass_rejects",
+        "short_name": "test_claimed_merge_pass_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_commented_or_string_literal_test_is_not_executable",
+        "id": "__main__.ApplicabilityTests.test_commented_or_string_literal_test_is_not_executable",
+        "short_name": "test_commented_or_string_literal_test_is_not_executable",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_compact_rejection_and_storage_python_controls_bind_every_real_test",
+        "id": "__main__.ApplicabilityTests.test_compact_rejection_and_storage_python_controls_bind_every_real_test",
+        "short_name": "test_compact_rejection_and_storage_python_controls_bind_every_real_test",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_current_table_binds_all_procedures_without_execution",
+        "id": "__main__.ApplicabilityTests.test_current_table_binds_all_procedures_without_execution",
+        "short_name": "test_current_table_binds_all_procedures_without_execution",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_duplicate_profile_controls_do_not_count_as_additional_coverage",
+        "id": "__main__.ApplicabilityTests.test_duplicate_profile_controls_do_not_count_as_additional_coverage",
+        "short_name": "test_duplicate_profile_controls_do_not_count_as_additional_coverage",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_duplicate_profile_rejects",
+        "id": "__main__.ApplicabilityTests.test_duplicate_profile_rejects",
+        "short_name": "test_duplicate_profile_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_factor_and_public_queue_bind_real_tests_without_execution",
+        "id": "__main__.ApplicabilityTests.test_factor_and_public_queue_bind_real_tests_without_execution",
+        "short_name": "test_factor_and_public_queue_bind_real_tests_without_execution",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_helper_is_not_a_test_even_when_callable",
+        "id": "__main__.ApplicabilityTests.test_helper_is_not_a_test_even_when_callable",
+        "short_name": "test_helper_is_not_a_test_even_when_callable",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_local_policy_cannot_claim_consensus_revision",
+        "id": "__main__.ApplicabilityTests.test_local_policy_cannot_claim_consensus_revision",
+        "short_name": "test_local_policy_cannot_claim_consensus_revision",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_missing_doc_rejects",
+        "id": "__main__.ApplicabilityTests.test_missing_doc_rejects",
+        "short_name": "test_missing_doc_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_missing_entry_rejects",
+        "id": "__main__.ApplicabilityTests.test_missing_entry_rejects",
+        "short_name": "test_missing_entry_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_missing_profile_rejects",
+        "id": "__main__.ApplicabilityTests.test_missing_profile_rejects",
+        "short_name": "test_missing_profile_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_authenticated_profile_is_explicit_local_source_navigation",
+        "id": "__main__.ApplicabilityTests.test_native_authenticated_profile_is_explicit_local_source_navigation",
+        "short_name": "test_native_authenticated_profile_is_explicit_local_source_navigation",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_m05_reconciliation_is_explicit_not_ordinary_product",
+        "id": "__main__.ApplicabilityTests.test_native_m05_reconciliation_is_explicit_not_ordinary_product",
+        "short_name": "test_native_m05_reconciliation_is_explicit_not_ordinary_product",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_m06_execution_and_delta_name_actual_node_owner",
+        "id": "__main__.ApplicabilityTests.test_native_m06_execution_and_delta_name_actual_node_owner",
+        "short_name": "test_native_m06_execution_and_delta_name_actual_node_owner",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_profile_cannot_reuse_existing_consensus_configuration",
+        "id": "__main__.ApplicabilityTests.test_native_profile_cannot_reuse_existing_consensus_configuration",
+        "short_name": "test_native_profile_cannot_reuse_existing_consensus_configuration",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_standalone_archive_document",
+        "id": "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_standalone_archive_document",
+        "short_name": "test_native_profile_cannot_substitute_standalone_archive_document",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_valid_legacy_opener",
+        "id": "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_valid_legacy_opener",
+        "short_name": "test_native_profile_cannot_substitute_valid_legacy_opener",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_profile_requires_cli_migration_and_independent_storage_controls",
+        "id": "__main__.ApplicabilityTests.test_native_profile_requires_cli_migration_and_independent_storage_controls",
+        "short_name": "test_native_profile_requires_cli_migration_and_independent_storage_controls",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_native_profile_retains_storage_recovery_and_evidence_owners",
+        "id": "__main__.ApplicabilityTests.test_native_profile_retains_storage_recovery_and_evidence_owners",
+        "short_name": "test_native_profile_retains_storage_recovery_and_evidence_owners",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_source_binding_cannot_be_promoted_to_measurement",
+        "id": "__main__.ApplicabilityTests.test_source_binding_cannot_be_promoted_to_measurement",
+        "short_name": "test_source_binding_cannot_be_promoted_to_measurement",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_source_binding_cannot_invent_receipt",
+        "id": "__main__.ApplicabilityTests.test_source_binding_cannot_invent_receipt",
+        "short_name": "test_source_binding_cannot_invent_receipt",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_stale_documented_profile_revision_rejects",
+        "id": "__main__.ApplicabilityTests.test_stale_documented_profile_revision_rejects",
+        "short_name": "test_stale_documented_profile_revision_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_stale_snapshot_package_count_rejects",
+        "id": "__main__.ApplicabilityTests.test_stale_snapshot_package_count_rejects",
+        "short_name": "test_stale_snapshot_package_count_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ApplicabilityTests.test_wrong_profile_revision_rejects",
+        "id": "__main__.ApplicabilityTests.test_wrong_profile_revision_rejects",
+        "short_name": "test_wrong_profile_revision_rejects",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.EvaluationQuorumApplicabilityTests.test_current_quorum_profile_binds_real_native_and_independent_tests",
+        "id": "__main__.EvaluationQuorumApplicabilityTests.test_current_quorum_profile_binds_real_native_and_independent_tests",
+        "short_name": "test_current_quorum_profile_binds_real_native_and_independent_tests",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_drop_any_native_or_reference_control",
+        "id": "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_drop_any_native_or_reference_control",
+        "short_name": "test_quorum_profile_cannot_drop_any_native_or_reference_control",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_reuse_legacy_configuration_or_claim_another_owner",
+        "id": "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_reuse_legacy_configuration_or_claim_another_owner",
+        "short_name": "test_quorum_profile_cannot_reuse_legacy_configuration_or_claim_another_owner",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ModelAndCellApplicabilityTests.test_cell_bytes_cannot_claim_consensus_or_model_installation_owner",
+        "id": "__main__.ModelAndCellApplicabilityTests.test_cell_bytes_cannot_claim_consensus_or_model_installation_owner",
+        "short_name": "test_cell_bytes_cannot_claim_consensus_or_model_installation_owner",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ModelAndCellApplicabilityTests.test_evolution_and_task_windows_cannot_inherit_revision15_or_offline_history",
+        "id": "__main__.ModelAndCellApplicabilityTests.test_evolution_and_task_windows_cannot_inherit_revision15_or_offline_history",
+        "short_name": "test_evolution_and_task_windows_cannot_inherit_revision15_or_offline_history",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ModelAndCellApplicabilityTests.test_explicit_profiles_name_actual_native_and_independent_controls",
+        "id": "__main__.ModelAndCellApplicabilityTests.test_explicit_profiles_name_actual_native_and_independent_controls",
+        "short_name": "test_explicit_profiles_name_actual_native_and_independent_controls",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ModelAndCellApplicabilityTests.test_no_parent_no_gain_owner_pin_or_slow_peer_control_can_be_dropped",
+        "id": "__main__.ModelAndCellApplicabilityTests.test_no_parent_no_gain_owner_pin_or_slow_peer_control_can_be_dropped",
+        "short_name": "test_no_parent_no_gain_owner_pin_or_slow_peer_control_can_be_dropped",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.NativeContinuationApplicabilityTests.test_actual_owners_and_all_native_recovery_controls_are_bound",
+        "id": "__main__.NativeContinuationApplicabilityTests.test_actual_owners_and_all_native_recovery_controls_are_bound",
+        "short_name": "test_actual_owners_and_all_native_recovery_controls_are_bound",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.NativeContinuationApplicabilityTests.test_growth_cannot_reuse_old_profile_or_local_budget_claim_consensus",
+        "id": "__main__.NativeContinuationApplicabilityTests.test_growth_cannot_reuse_old_profile_or_local_budget_claim_consensus",
+        "short_name": "test_growth_cannot_reuse_old_profile_or_local_budget_claim_consensus",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.NativeContinuationApplicabilityTests.test_navigation_cannot_be_promoted_to_an_execution_receipt",
+        "id": "__main__.NativeContinuationApplicabilityTests.test_navigation_cannot_be_promoted_to_an_execution_receipt",
+        "short_name": "test_navigation_cannot_be_promoted_to_an_execution_receipt",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.NativeContinuationApplicabilityTests.test_no_required_native_control_can_disappear",
+        "id": "__main__.NativeContinuationApplicabilityTests.test_no_required_native_control_can_disappear",
+        "short_name": "test_no_required_native_control_can_disappear",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ParserCacheMutationTests.test_python_symbol_results_cannot_pollute_later_calls",
+        "id": "__main__.ParserCacheMutationTests.test_python_symbol_results_cannot_pollute_later_calls",
+        "short_name": "test_python_symbol_results_cannot_pollute_later_calls",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ParserCacheMutationTests.test_warm_parser_cache_keeps_missing_and_escaped_path_checks",
+        "id": "__main__.ParserCacheMutationTests.test_warm_parser_cache_keeps_missing_and_escaped_path_checks",
+        "short_name": "test_warm_parser_cache_keeps_missing_and_escaped_path_checks",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ParserCacheMutationTests.test_warm_python_parser_reads_same_size_same_mtime_changes",
+        "id": "__main__.ParserCacheMutationTests.test_warm_python_parser_reads_same_size_same_mtime_changes",
+        "short_name": "test_warm_python_parser_reads_same_size_same_mtime_changes",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ParserCacheMutationTests.test_warm_rust_parser_reads_same_size_same_mtime_changes",
+        "id": "__main__.ParserCacheMutationTests.test_warm_rust_parser_reads_same_size_same_mtime_changes",
+        "short_name": "test_warm_rust_parser_reads_same_size_same_mtime_changes",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "__main__.ParserCacheMutationTests.test_warm_rust_parser_refuses_comments_strings_and_unattributed_helpers",
+        "id": "__main__.ParserCacheMutationTests.test_warm_rust_parser_refuses_comments_strings_and_unattributed_helpers",
+        "short_name": "test_warm_rust_parser_refuses_comments_strings_and_unattributed_helpers",
+        "status": "ok"
+      }
+    ],
+    "failure_headers": [],
+    "reported_counts": [
+      42
+    ],
+    "terminal_ok": true
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "scripts/ci/test_applicability.py"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {},
+  "exit_code": 0,
+  "expected_count": 42,
+  "expected_test_ids": [
+    "__main__.ApplicabilityTests.test_claimed_ci_pass_rejects",
+    "__main__.ApplicabilityTests.test_claimed_merge_pass_rejects",
+    "__main__.ApplicabilityTests.test_commented_or_string_literal_test_is_not_executable",
+    "__main__.ApplicabilityTests.test_compact_rejection_and_storage_python_controls_bind_every_real_test",
+    "__main__.ApplicabilityTests.test_current_table_binds_all_procedures_without_execution",
+    "__main__.ApplicabilityTests.test_duplicate_profile_controls_do_not_count_as_additional_coverage",
+    "__main__.ApplicabilityTests.test_duplicate_profile_rejects",
+    "__main__.ApplicabilityTests.test_factor_and_public_queue_bind_real_tests_without_execution",
+    "__main__.ApplicabilityTests.test_helper_is_not_a_test_even_when_callable",
+    "__main__.ApplicabilityTests.test_local_policy_cannot_claim_consensus_revision",
+    "__main__.ApplicabilityTests.test_missing_doc_rejects",
+    "__main__.ApplicabilityTests.test_missing_entry_rejects",
+    "__main__.ApplicabilityTests.test_missing_profile_rejects",
+    "__main__.ApplicabilityTests.test_native_authenticated_profile_is_explicit_local_source_navigation",
+    "__main__.ApplicabilityTests.test_native_m05_reconciliation_is_explicit_not_ordinary_product",
+    "__main__.ApplicabilityTests.test_native_m06_execution_and_delta_name_actual_node_owner",
+    "__main__.ApplicabilityTests.test_native_profile_cannot_reuse_existing_consensus_configuration",
+    "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_standalone_archive_document",
+    "__main__.ApplicabilityTests.test_native_profile_cannot_substitute_valid_legacy_opener",
+    "__main__.ApplicabilityTests.test_native_profile_requires_cli_migration_and_independent_storage_controls",
+    "__main__.ApplicabilityTests.test_native_profile_retains_storage_recovery_and_evidence_owners",
+    "__main__.ApplicabilityTests.test_source_binding_cannot_be_promoted_to_measurement",
+    "__main__.ApplicabilityTests.test_source_binding_cannot_invent_receipt",
+    "__main__.ApplicabilityTests.test_stale_documented_profile_revision_rejects",
+    "__main__.ApplicabilityTests.test_stale_snapshot_package_count_rejects",
+    "__main__.ApplicabilityTests.test_wrong_profile_revision_rejects",
+    "__main__.EvaluationQuorumApplicabilityTests.test_current_quorum_profile_binds_real_native_and_independent_tests",
+    "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_drop_any_native_or_reference_control",
+    "__main__.EvaluationQuorumApplicabilityTests.test_quorum_profile_cannot_reuse_legacy_configuration_or_claim_another_owner",
+    "__main__.ModelAndCellApplicabilityTests.test_cell_bytes_cannot_claim_consensus_or_model_installation_owner",
+    "__main__.ModelAndCellApplicabilityTests.test_evolution_and_task_windows_cannot_inherit_revision15_or_offline_history",
+    "__main__.ModelAndCellApplicabilityTests.test_explicit_profiles_name_actual_native_and_independent_controls",
+    "__main__.ModelAndCellApplicabilityTests.test_no_parent_no_gain_owner_pin_or_slow_peer_control_can_be_dropped",
+    "__main__.NativeContinuationApplicabilityTests.test_actual_owners_and_all_native_recovery_controls_are_bound",
+    "__main__.NativeContinuationApplicabilityTests.test_growth_cannot_reuse_old_profile_or_local_budget_claim_consensus",
+    "__main__.NativeContinuationApplicabilityTests.test_navigation_cannot_be_promoted_to_an_execution_receipt",
+    "__main__.NativeContinuationApplicabilityTests.test_no_required_native_control_can_disappear",
+    "__main__.ParserCacheMutationTests.test_python_symbol_results_cannot_pollute_later_calls",
+    "__main__.ParserCacheMutationTests.test_warm_parser_cache_keeps_missing_and_escaped_path_checks",
+    "__main__.ParserCacheMutationTests.test_warm_python_parser_reads_same_size_same_mtime_changes",
+    "__main__.ParserCacheMutationTests.test_warm_rust_parser_reads_same_size_same_mtime_changes",
+    "__main__.ParserCacheMutationTests.test_warm_rust_parser_refuses_comments_strings_and_unattributed_helpers"
+  ],
+  "finished_utc": "2026-12-23T13:56:55.234022+00:00",
+  "historical_command": "python3 -B scripts/ci/test_applicability.py",
+  "historical_environment": {},
+  "historical_log": "docs/audit/20261223-functional-0fcd/evidence/test_applicability.log",
+  "launch_error": null,
+  "name": "applicability",
+  "receipt_path": "docs/audit/20261223-functional-0fcd/evidence/applicability-verification.json",
+  "result": "PASS",
+  "source_manifest_sha256_after": "58db9e73ce4dfaef551f6e669cfd8ea05db710a0a51f760f0088a50a94e4b78f",
+  "started_utc": "2026-12-23T13:55:43.019119+00:00",
+  "stderr": "applicability.stderr",
+  "stderr_identity": {
+    "bytes": 6568,
+    "git_blob": "8de3633c27caf2497ddb1e34a725c79f90e41c83",
+    "sha256": "6201962f01b18300ded3e3681a21360475d6e72da167b3469e4365d26fbdd809"
+  },
+  "stdout": "applicability.stdout",
+  "stdout_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 72.2149315411225
+}

@@ -1,0 +1,105 @@
+{
+  "excluded_originals_retained_on_desktop": true,
+  "files": [
+    {
+      "archive_path": "v1/run/cargo-configurations.after.json",
+      "bytes": 545,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1/cargo-configurations.after.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d",
+      "transferred": true
+    },
+    {
+      "archive_path": "v1/run/cargo-configurations.before.json",
+      "bytes": 545,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1/cargo-configurations.before.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d",
+      "transferred": true
+    },
+    {
+      "archive_path": "v1/run/sources.after.json",
+      "bytes": 570121,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1/sources.after.json",
+      "sha256": "135f4fa0bfaed81610f7aea7c5bac57f6d875c2e152548bf0961996e59ac96c5",
+      "transferred": true
+    },
+    {
+      "archive_path": "v1/run/summary.json",
+      "bytes": 2853,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1/summary.json",
+      "sha256": "e1b7b44c5892b8b8f058a3febd7e4519ca85c488265e90674f095c5740f6267b",
+      "transferred": true
+    },
+    {
+      "archive_path": "v1/controller/bootstrap.json",
+      "bytes": 6071,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/bootstrap.json",
+      "sha256": "b86cfa68f95100a6c582e29edaec2ce50d66e25b45611e3f93018fcb9236ba79",
+      "transferred": true
+    },
+    {
+      "archive_path": "v1/controller/final-settings-384220a-v1.json",
+      "bytes": 549,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/final-settings-384220a-v1.json",
+      "sha256": "6cb8de727c650278cd84bb33e0ecf60b6eda0aaba6c01c98d5b263cb01a30dca",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/run/cargo-configurations.after.json",
+      "bytes": 545,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/cargo-configurations.after.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/run/cargo-configurations.before.json",
+      "bytes": 545,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/cargo-configurations.before.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/run/git.after.index.raw",
+      "bytes": 7849279,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/git.after.index.raw",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e",
+      "transferred": false
+    },
+    {
+      "archive_path": "v2/run/sources.after.json",
+      "bytes": 813929,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/sources.after.json",
+      "sha256": "e5a3378fc7f3b46314bd4d1d50e400ce0b934e0b5c7134d9647470852551c56e",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/run/summary.json",
+      "bytes": 3271,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/summary.json",
+      "sha256": "fbe1ed575ddb13005411729edc0d7a584b496c9c4b25f02adf6bd9b5154f3d31",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/controller/bootstrap.json",
+      "bytes": 6355,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/bootstrap.json",
+      "sha256": "4f14f35f349d1aafd84489a37b5ed771e01a1ba8969147973c3eb4e2b8062ba1",
+      "transferred": true
+    },
+    {
+      "archive_path": "v2/controller/final-settings-384220a-v2.json",
+      "bytes": 549,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/final-settings-384220a-v2.json",
+      "sha256": "e1d5d6bc9ca6b9d485053bb288bc48d726508d526132de326a256d6a9364918a",
+      "transferred": true
+    }
+  ],
+  "index_exclusion_reason": "full raw stage-0 index retained remotely with exact identity",
+  "native_qualified": false,
+  "schema": "chain-cli-native-early-failures-transfer-v1",
+  "stages_executed": 0,
+  "tests_executed": 0,
+  "versions": [
+    "v1",
+    "v2"
+  ]
+}

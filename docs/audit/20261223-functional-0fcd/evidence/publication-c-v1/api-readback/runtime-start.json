@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"api\",\n      \"repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-functional-audit-20261223-0fcd\",\n      \"--jq\",\n      \"{ref:.ref,sha:.object.sha,type:.object.type,url:.url}\"\n    ],\n    \"created_unix_ms\": 1798041016583,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/gh\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a3989907-d253-14065\",\n    \"idempotency_key\": \"chain-C-independent-api-readback-root-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3989907-d253-14065\",\n    \"request_digest\": \"785cb4f9c3d7bac953b66a7d12c8ab10b424aa6402f1a4eb9748fb25ae0a2236\",\n    \"request_fingerprint\": 8673005967234284233,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a3989907-d253-14065\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a3989907-d253-14065\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

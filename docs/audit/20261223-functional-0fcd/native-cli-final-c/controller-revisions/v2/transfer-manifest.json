@@ -1,0 +1,134 @@
+{
+  "archive": {
+    "bytes": 249905,
+    "path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/v2/controller-delivery.tar.gz",
+    "sha256": "2cc49cfa5460a6dace2862fb8012d828804358550d1915a4ea9e80f688df6d80"
+  },
+  "archive_roundtrip_verified": true,
+  "member_count": 24,
+  "members": [
+    {
+      "bytes": 14690,
+      "path": "README.zh-CN.md",
+      "sha256": "79e380fe9a8ed1d45ca573ad7c3894cb3a64017864b0ac17873ce6c786b1305f"
+    },
+    {
+      "bytes": 25973,
+      "path": "cli_native_guards.py",
+      "sha256": "6c71355e3e9e3a988f0347a6a3367afeece52c58887e85175e5f425ee974d6e7"
+    },
+    {
+      "bytes": 24857,
+      "path": "controller-from-a.diff",
+      "sha256": "42daef62a0b2f7cbf662fd648fea96cca4aa322d00a062e66d2a71ffe148f9c1"
+    },
+    {
+      "bytes": 837,
+      "path": "controller-from-v1.diff",
+      "sha256": "57296fe80c9a4d1f75de11507bf1c03c15afda4c597b559af34327c0ea5706c3"
+    },
+    {
+      "bytes": 278,
+      "path": "preflight-before-audit-admission.json",
+      "sha256": "502b599a4d99707da9ddae4e478659d8b622c334be912ff6a914c3fd45252d9c"
+    },
+    {
+      "bytes": 0,
+      "path": "preflight-before-audit-admission.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 155,
+      "path": "preflight-before-audit-admission.stdout",
+      "sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b"
+    },
+    {
+      "bytes": 12137,
+      "path": "preparation-receipt.json",
+      "sha256": "4f3d4e922462eb3fa7b66db81971e319873b445f44e6384677986e146c6056ef"
+    },
+    {
+      "bytes": 10247,
+      "path": "prepared-inputs/audit-additions.json",
+      "sha256": "99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9"
+    },
+    {
+      "bytes": 7368,
+      "path": "prepared-inputs/source-manifest.json",
+      "sha256": "52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00"
+    },
+    {
+      "bytes": 540,
+      "path": "reference/a-input-settings.json",
+      "sha256": "167f395d14b83067f6cddf8303d28d5ba3e49ffec4fbe2ea3d0a1263394e825d"
+    },
+    {
+      "bytes": 6129,
+      "path": "reference/a-input-source-manifest.json",
+      "sha256": "32adced9397fd77211f53549c48be0d441fe2966698f5ba0ae96999e5c7299ad"
+    },
+    {
+      "bytes": 2666,
+      "path": "reference/a-original-elf-identities.json",
+      "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+    },
+    {
+      "bytes": 574487,
+      "path": "reference/a-sources.before.json",
+      "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+    },
+    {
+      "bytes": 1648,
+      "path": "reference/contract.json",
+      "sha256": "7786705574165fecbdf2651274799e710505efcf11f0dc94405f28e7f982401d"
+    },
+    {
+      "bytes": 6893,
+      "path": "reference/integration-runbook.txt",
+      "sha256": "fbb508ec778c8713664dac4074026f3228d52b1d2e48c06f228fea9b25d398ce"
+    },
+    {
+      "bytes": 32304,
+      "path": "reference/legacy-frozen-source-observation.json",
+      "sha256": "ef34408969f35f87db18a8f56b217174a470ba671e4d3a292578da38f2872e79"
+    },
+    {
+      "bytes": 72964,
+      "path": "reference/observed-source-impact.json",
+      "sha256": "a2c1037ec7927e7e2a9ae02af8bbcd680150573bc3163dfcf61b4bb3974918a5"
+    },
+    {
+      "bytes": 16605,
+      "path": "reference/report.zh-CN.md",
+      "sha256": "8882a8443c7205b5ffe8a90a8e1f86d819e95daf2d52a911b233e60d2b5e41e0"
+    },
+    {
+      "bytes": 26159,
+      "path": "reference/run_final_native_controller.a.py",
+      "sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e"
+    },
+    {
+      "bytes": 37267,
+      "path": "run_final_cli_native_controller.py",
+      "sha256": "d8f9269c841028b9c72b91e7a164100bde0f04c0aca4a6b90469b71beb0727bf"
+    },
+    {
+      "bytes": 566,
+      "path": "settings.template.json",
+      "sha256": "6e104e77aa0de8d65d9976b231714bc18eec08eacebbe265095613343c1151ad"
+    },
+    {
+      "bytes": 777,
+      "path": "wrapper-revision.json",
+      "sha256": "e9dea1767fc8d75a2b21bbbe436286437537f5057c799123167f46069de3b6e5"
+    },
+    {
+      "bytes": 4093,
+      "path": "delivery-manifest.json",
+      "sha256": "1c6993f7b91362f429b8482118899bd948d733db4f7a6710fa170b8ec4047d7c"
+    }
+  ],
+  "schema": "chain-final-cli-native-controller-transfer-v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "tests_executed": 0
+}

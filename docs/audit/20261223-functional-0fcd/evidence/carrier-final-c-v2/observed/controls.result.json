@@ -1,0 +1,44 @@
+{
+  "errors": 0,
+  "failed": 0,
+  "methods": [
+    "NativeCarrierTests.test_actual_native_manifest_and_every_payload_byte_and_mode",
+    "NativeCarrierTests.test_binary_embeds_original_bytes_after_input_changes",
+    "NativeCarrierTests.test_existing_destination_is_never_overwritten",
+    "NativeCarrierTests.test_independent_readback_rejects_changed_payload",
+    "NativeCarrierTests.test_independent_readback_rejects_extra_file",
+    "NativeCarrierTests.test_independent_readback_rejects_false_manifest",
+    "NativeCarrierTests.test_independent_readback_rejects_hard_link",
+    "NativeCarrierTests.test_independent_readback_rejects_noncanonical_output_mode",
+    "NativeCarrierTests.test_independent_readback_rejects_symlink",
+    "NativeCarrierTests.test_native_invalid_inventory_is_refused_before_output_creation",
+    "NativeCarrierTests.test_symlink_parent_and_relative_destination_are_refused",
+    "NativeCarrierTests.test_wrong_manifest_fails_before_creating_output",
+    "SourceBindingTests.test_assume_unchanged_does_not_hide_different_actual_bytes",
+    "SourceBindingTests.test_ci_admission_refuses_the_wrong_head_before_tool_install_or_checkout",
+    "SourceBindingTests.test_current_roster_follows_new_git_sources_without_old_manifest_rebinding",
+    "SourceBindingTests.test_dirty_source_and_wrong_commit_are_refused",
+    "SourceBindingTests.test_duplicate_json_and_nonfinite_json_are_refused",
+    "SourceBindingTests.test_failed_command_retains_original_exit_status_and_both_streams",
+    "SourceBindingTests.test_foreign_repository_is_refused",
+    "SourceBindingTests.test_noncanonical_legacy_path_cannot_enter_a_new_carrier",
+    "SourceBindingTests.test_real_legacy_script_keeps_its_original_frozen_identity",
+    "SourceBindingTests.test_source_capture_binds_real_committed_bytes",
+    "SourceBindingTests.test_timed_out_command_retains_partial_raw_output_as_failure",
+    "SourceBindingTests.test_untracked_file_is_refused"
+  ],
+  "passed": 24,
+  "reported_seconds": 4.0,
+  "schema": "trnm.audit.carrier-control-result.v1",
+  "skipped": 0,
+  "source": "scripts/ci/test_distributed_source_carrier_v3.py",
+  "status": "PASS",
+  "stderr": {
+    "bytes": 3549,
+    "sha256": "5245ca063e160af767196403534eff4ccb1a08acef708577ed9a12fd3865ccd6"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

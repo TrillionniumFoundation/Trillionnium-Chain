@@ -1,0 +1,23 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v3/run_final_cli_native_controller.py",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v3/prepared-inputs/source-manifest.json",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v3/final-settings-384220a-v3.json",
+    "--expected-head",
+    "384220a665ef27bd830a0e873829c550fefea9b0",
+    "--audit-additions",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v3/prepared-inputs/audit-additions.json",
+    "--integration-base",
+    "4fc999640173c949c2bacf8e6544b8982c9047bb"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "idempotency_key": "chain-cli-native-384220a-v3-run",
+  "cpu_quota_percent": 400,
+  "memory_max_bytes": 68719476736,
+  "nice": 10
+}

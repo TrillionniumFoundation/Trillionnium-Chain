@@ -1,0 +1,35 @@
+--- verify_archive.first-version.py
++++ verify_archive.py
+@@ -148,8 +148,31 @@
+             and before['git'] == after['git'] == manifest['source_git_before'] == manifest['source_git_after']
+             and before['tools'] == after['tools'] and before['external_inputs'] == after['external_inputs']
+             and before['cargo_configuration_candidates'] == after['cargo_configuration_candidates']
+-            and before['protected_historical_interval'] == after['protected_historical_interval']
+             and after['unchanged_elf_count'] == 8, 'Original source/tool/Git/artifact interval differs')
++    historical_before = before['protected_historical_interval']
++    historical_after = after['protected_historical_interval']
++    require(historical_after == {
++                'available_elf_count': 0, 'hia_toolchain_git_unchanged': True,
++                'historical_a_continuous_physical_preservation': False,
++                'historical_observation_unchanged': True, 'missing_paths': 12,
++                'original_receipts_retained': True},
++            'Original final historical interval verdict differs')
++    require(set(historical_before) == {
++                'available_elf_count', 'hia_toolchain_git', 'historical_a_artifact_observation',
++                'historical_a_continuous_physical_preservation', 'missing_paths', 'original_receipts_retained'}
++            and historical_before['available_elf_count'] == 0
++            and historical_before['historical_a_continuous_physical_preservation'] is False
++            and historical_before['missing_paths'] == 12
++            and historical_before['original_receipts_retained'] is True,
++            'Original full historical admission snapshot differs')
++    historical_observation = historical_before['historical_a_artifact_observation']
++    require(historical_observation['inventory']['sha256'] ==
++                constants['PINS']['reference/a-artifact-inventory.json']
++            and historical_observation['original_receipt']['sha256'] ==
++                constants['PINS']['reference/a-original-elf-identities.json']
++            and historical_before['hia_toolchain_git']['head'] ==
++                'f33d8da316de8fdf27b504371f1a5310997ff548',
++            'Historical admission binding differs')
+     require(len(json.loads(selected['controller/prepared-inputs/source-manifest.json'])['files']) == 28
+             and len(json.loads(selected['controller/prepared-inputs/audit-additions.json'])['files']) == 30
+             and summary['source_changes'] == 8 and summary['total_commit_changes'] == 38

@@ -1,0 +1,23 @@
+{
+  "code_changes": 2,
+  "diff": {
+    "bytes": 837,
+    "sha256": "57296fe80c9a4d1f75de11507bf1c03c15afda4c597b559af34327c0ea5706c3"
+  },
+  "exact_c_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "fresh_v2_output_required": true,
+  "fresh_v2_target_required": true,
+  "helper_unchanged": true,
+  "main": {
+    "bytes": 37267,
+    "sha256": "d8f9269c841028b9c72b91e7a164100bde0f04c0aca4a6b90469b71beb0727bf"
+  },
+  "repository_or_common_changed": false,
+  "schema": "chain-cli-native-wrapper-v2-revision-v1",
+  "source_census_kept_complete": true,
+  "supplemental_closure_roots": "only actual CLI main/module/test",
+  "v1_job": "1a2a331dc88-d253-13747",
+  "v1_stages_executed": 0,
+  "v1_status": "FAIL_DURING_SOURCE_ADMISSION",
+  "v2_status": "PREPARED_NOT_EXECUTED"
+}

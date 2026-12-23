@@ -1,0 +1,23 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/contract-sealing-c-preparation-v1/publish_cli_functional_audit.py",
+    "--expected-head",
+    "384220a665ef27bd830a0e873829c550fefea9b0",
+    "--output-label",
+    "cli-publication-c-v1",
+    "--evidence-contract",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-publication-contract-c-v1/publication-contract.json",
+    "--contract-sha256",
+    "4a877671945fa43537e2d69faab52f11feb7418e795c9628441f69c5764e4998",
+    "--publish"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "idempotency_key": "chain-C-normal-publication-root-v1",
+  "cpu_quota_percent": 200,
+  "memory_max_bytes": 8589934592,
+  "nice": 10
+}

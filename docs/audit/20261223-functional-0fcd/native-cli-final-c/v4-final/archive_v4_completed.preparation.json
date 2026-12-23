@@ -1,0 +1,20 @@
+{
+  "archiver_executed": false,
+  "bytes": 16135,
+  "full_native_pass_asserted": false,
+  "literal_reverse_reconstruction_exact": true,
+  "only_changes": [
+    "V3 -> V4 display labels",
+    "-v3 -> -v4 paths/archive filename",
+    "job 1a2a34f2276-d253-139e2 -> 1a2a377ac82-d253-13d3a"
+  ],
+  "original_path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/archive_v3_completed.py",
+  "original_sha256": "f7017ec5676a094f8de5a947a6bac0b076bd6a013819c9f8a0a7fcd51232d900",
+  "path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/archive_v4_completed.py",
+  "project_code_executed": false,
+  "python_ast_parses": true,
+  "schema": "cli-native-c-v4-completed-archiver-preparation-v1",
+  "sha256": "8ebe8016c62dc4e6c92e2185355c8fac3d801f9d225fbad90128ec9b4d2221a6",
+  "summary_sha_must_be_supplied_after_real_success": true,
+  "tests_executed": 0
+}

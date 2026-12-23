@@ -1,0 +1,31 @@
+{
+  "schema": "chain-functional-audit-primary-research-followup-v1",
+  "date": "2026-12-23",
+  "scope": "Service architecture, provider discovery, scheduling and inference resource allocation",
+  "source_kind": "Official proceedings or conference publication pages",
+  "paper_experiments_reproduced": false,
+  "cryptanalytic_research_performed": false,
+  "records": [
+    {
+      "title": "OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving (Operational Systems)",
+      "venue": "OSDI 2026",
+      "url": "https://www.usenix.org/conference/osdi26/presentation/yao",
+      "retrieval_reference": "turn923849369view0",
+      "material_read": "Official publication page and abstract"
+    },
+    {
+      "title": "PlanetServe: A Decentralized, Scalable, and Privacy-Preserving Overlay for Democratizing Large Language Model Serving",
+      "venue": "NSDI 2026",
+      "url": "https://www.usenix.org/conference/nsdi26/presentation/fang",
+      "retrieval_reference": "turn923849369view2",
+      "material_read": "Official publication page and abstract; architecture scope only"
+    },
+    {
+      "title": "HexGen-3: A Fully Disaggregated LLM Serving Framework with Fine-Grained Heterogeneous Resource Autoscaling",
+      "venue": "ICML 2026",
+      "url": "https://proceedings.mlr.press/v306/jiang26z.html",
+      "retrieval_reference": "turn923849369view1",
+      "material_read": "Official PMLR publication page and abstract"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a2a34f2276-d253-139e2",
+  "stderr": {
+    "bytes_hex": "",
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "bytes_hex": "7b227374616765223a2022707265666c69676874222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a",
+    "eof": true,
+    "next_offset": 57,
+    "offset": 0,
+    "size": 57,
+    "text": "{\"stage\": \"preflight\", \"passed\": true, \"validation\": {}}\n"
+  }
+}

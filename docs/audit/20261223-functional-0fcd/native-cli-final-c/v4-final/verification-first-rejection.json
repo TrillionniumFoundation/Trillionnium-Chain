@@ -1,0 +1,266 @@
+{
+  "comparison": {
+    "cargo_configuration_candidates": {
+      "equal": true
+    },
+    "external_inputs": {
+      "equal": true
+    },
+    "git_equal": true,
+    "protected_historical_interval": {
+      "after": {
+        "available_elf_count": 0,
+        "hia_toolchain_git_unchanged": true,
+        "historical_a_continuous_physical_preservation": false,
+        "historical_observation_unchanged": true,
+        "missing_paths": 12,
+        "original_receipts_retained": true
+      },
+      "before": {
+        "available_elf_count": 0,
+        "hia_toolchain_git": {
+          "head": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "index": {
+            "bytes": 262540,
+            "sha256": "d4608392d85ffd3a977e4327f2c21ea02dd6848eba7f8feccd32f3ffc6c34b07"
+          },
+          "tracked_status": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "historical_a_artifact_observation": {
+          "available_elf_count": 0,
+          "historical_a_continuous_physical_preservation": false,
+          "inventory": {
+            "bytes": 6925,
+            "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-artifact-inventory.json",
+            "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"
+          },
+          "missing_paths": 12,
+          "original_receipt": {
+            "bytes": 2666,
+            "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-original-elf-identities.json",
+            "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+          },
+          "original_receipts_retained": true,
+          "roles": {
+            "default/integration": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/integration.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 14426496,
+                "sha256": "a7fce9569ad3636dc35adcc19a8a0583147e8350d7ebf733feafd685dad00992"
+              }
+            },
+            "default/ordinary": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/ordinary.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/ordinary/debug/trnm-pon-node",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 43180280,
+                "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+              }
+            },
+            "default/unit": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/default/unit.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 160170552,
+                "sha256": "db97f07a563cc8f528a11fb03be53a653ae91d5e2a31693aa791f160b4296eee"
+              }
+            },
+            "selected/integration": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/integration.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 14564880,
+                "sha256": "4d7fa5ced93faeb7dd530a307eec74101d4c8fa5997aa968914d473064b46e96"
+              }
+            },
+            "selected/ordinary": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/ordinary.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/ordinary/debug/trnm-pon-node",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 43318312,
+                "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+              }
+            },
+            "selected/unit": {
+              "available_matching_copies": 0,
+              "copies": {
+                "capture": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-native-qualification-v3/node-initialization/selected/unit.elf",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                },
+                "cargo": {
+                  "bytes": null,
+                  "dev": null,
+                  "exists": false,
+                  "ino": null,
+                  "mode": null,
+                  "nlink": null,
+                  "path": "/home/qian-qi/chain-audit-0fcd639f67e3-hia-target-20261223/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+                  "sha256": null,
+                  "stat_error": "ENOENT",
+                  "type": "absent_at_recorded_path"
+                }
+              },
+              "original_a_receipt_identity": {
+                "bytes": 160307968,
+                "sha256": "a5021fa5b2d3dac2746bbefa58af673dd3b5964b4a8b20805624006a26197ba3"
+              }
+            }
+          }
+        },
+        "historical_a_continuous_physical_preservation": false,
+        "missing_paths": 12,
+        "original_receipts_retained": true
+      },
+      "equal": false
+    },
+    "source_count": 2394,
+    "source_files_equal": true,
+    "tools": {
+      "equal": true
+    },
+    "unchanged_elf_count": 8
+  },
+  "error": "ValueError: Original source/tool/Git/artifact interval differs",
+  "exit_code": 1,
+  "original_verifier_sha256": "c574edf7fffce2556732a83c60bb3ddbd00cc35276f0a329d77b761ec2371ff5",
+  "project_code_executed": false,
+  "scope": "Local evidence-verifier assumption rejection; not Native or archiver failure"
+}

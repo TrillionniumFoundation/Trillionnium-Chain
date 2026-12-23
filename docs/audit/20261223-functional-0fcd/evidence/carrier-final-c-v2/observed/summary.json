@@ -1,0 +1,281 @@
+{
+  "actual_payload_bytes": 211647619,
+  "actual_source_counts": {
+    "current": 9035,
+    "frozen_hia_donor": 2197
+  },
+  "completed_stages": 7,
+  "control_methods_passed": 24,
+  "controller": {
+    "bytes": 33377,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2-controller.py",
+    "sha256": "cfc704727268a0f8580126c69e5791557d67467ec8c8cf795d557ace71ed54d0"
+  },
+  "current_worker_or_node_qualified": false,
+  "donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "errors": [],
+  "expected_method_count": 24,
+  "expected_stage_names": [
+    "01-preflight",
+    "02-current-paths",
+    "03-donor-paths",
+    "04-runtime-format",
+    "05-original-24-controls",
+    "06-native-qualification",
+    "07-runtime-clippy"
+  ],
+  "failure_outputs_preserved": true,
+  "guards": {
+    "all_carrier_source_bytes_modes_and_commits_unchanged": true,
+    "cargo-configurations_unchanged": true,
+    "git_head_semantic_index_flags_clean_unchanged": true,
+    "native_publication_unchanged": true,
+    "tools_unchanged": true
+  },
+  "legacy_files_consumers_migrated": false,
+  "passed_stages": 7,
+  "production_activation": false,
+  "qualifier_result": {
+    "bytes": 991,
+    "path": "qualification/result.json",
+    "sha256": "df330c7162f57742a7726e4792b3908494c3cd1769d118b5a5f48b6ff8bb11c6"
+  },
+  "readback": {
+    "all_bytes_and_modes_checked": true,
+    "bytes": 211647619,
+    "files": 11232,
+    "manifest_sha256": "8c070481a26634eb72241572e19d9022d98f5b734bb7edcf05f4f8c948879af1"
+  },
+  "research_workflow_executed": false,
+  "runtime_edition": 2024,
+  "runtime_metadata": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "schema": "trnm.audit.carrier-final-controller.v1",
+  "settings_input": {
+    "bytes": 342,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2-settings.json",
+    "sha256": "2c96e8f2721cb1627243cb5b024393e7038e3b4449e70995bb49c246da993e89"
+  },
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "stages": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 0.114811,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "01-preflight",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:28Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/01-preflight/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 173,
+        "path": "stages/01-preflight/stdout",
+        "sha256": "f876fffa41cedf681e4db6f4b7cc2c0b310c811e535a0dc844ef8dad193332e0"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/scripts/distributed_source_carrier_v3.py",
+        "paths",
+        "--repository",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+        "--commit",
+        "384220a665ef27bd830a0e873829c550fefea9b0",
+        "--domain",
+        "current"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 0.465831,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "02-current-paths",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:28Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/02-current-paths/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 541325,
+        "path": "stages/02-current-paths/stdout",
+        "sha256": "4b2f5e2df5d268d663053a676c685c2ed1dfb2371ea0182a9b903d94d6755830"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/scripts/distributed_source_carrier_v3.py",
+        "paths",
+        "--repository",
+        "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+        "--commit",
+        "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "--domain",
+        "frozen_hia_donor"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 0.415673,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "03-donor-paths",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:29Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/03-donor-paths/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 155625,
+        "path": "stages/03-donor-paths/stdout",
+        "sha256": "877177a9c03def44b98e73c8320cc8627dcf9979ad77ef97145311ad912f9311"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2024",
+        "--check",
+        "scripts/source_carrier_v3/runtime.rs"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 0.032436,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "04-runtime-format",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:36Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/04-runtime-format/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "stages/04-runtime-format/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "scripts/ci/test_distributed_source_carrier_v3.py",
+        "-v"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 4.125513,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "05-original-24-controls",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:36Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 3549,
+        "path": "stages/05-original-24-controls/stderr",
+        "sha256": "5245ca063e160af767196403534eff4ccb1a08acef708577ed9a12fd3865ccd6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "stages/05-original-24-controls/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 1200
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-20261223/scripts/distributed_source_carrier_v3.py",
+        "qualify",
+        "--expected-head",
+        "384220a665ef27bd830a0e873829c550fefea9b0",
+        "--donor",
+        "/home/qian-qi/chain-source-carrier-donor-0fcd639f67e3-20261223",
+        "--rustc",
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--output",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/qualification"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 142.596746,
+      "environment_sha256": "f7b0e417a9525c6afea17b46e3ddd36eb2ce30b1652b4de7be9ca3444e298126",
+      "name": "06-native-qualification",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:14:45Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/06-native-qualification/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1036,
+        "path": "stages/06-native-qualification/stdout",
+        "sha256": "587484a8aefe2723b094591ef6d33dcdb3355f3ca653f7e52fdb76f5f84adb92"
+      },
+      "timed_out": false,
+      "timeout_seconds": 2400
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+        "--edition=2024",
+        "--crate-name",
+        "trnm_source_carrier_v3",
+        "-D",
+        "warnings",
+        "--emit=metadata",
+        "scripts/source_carrier_v3/runtime.rs",
+        "-o",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/runtime.rmeta"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "duration_seconds": 3.073156,
+      "environment_sha256": "22e253d1ef27b3a3931f65ae5efbddb0f349d3664d77a365bc9ac6665f829dc0",
+      "name": "07-runtime-clippy",
+      "returncode": 0,
+      "started_utc": "2026-12-23T14:17:09Z",
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "stages/07-runtime-clippy/stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "path": "stages/07-runtime-clippy/stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 600
+    }
+  ],
+  "status": "PASS",
+  "whole_chain_native": false
+}

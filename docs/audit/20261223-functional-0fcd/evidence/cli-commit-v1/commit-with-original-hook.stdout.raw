@@ -1,0 +1,34 @@
+[fix/chain-functional-audit-20261223-0fcd 384220a66] feat(cell): add experimental complete-release BEP52 fetch
+ 38 files changed, 10709 insertions(+), 37 deletions(-)
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/README.zh-CN.md
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/candidate.patch
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/source-receipt.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/tested-candidate-manifest.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/binaries.after.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/19-functional-tests/stdout
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/20-strict-clippy/stderr
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stderr
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stdout
+ create mode 100644 docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/summary.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/actual-roster.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/command.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.after.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.before.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source.after.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/check_pq_research_integration.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_chain_claim_guard.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_budget.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_current_v2.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_source_reader.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_chain_claim_guard.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_research_integration.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stderr
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stdout
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/runner.py
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/selected-roster.json
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stderr
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stdout
+ create mode 100644 docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/summary.json
+ create mode 100644 trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs
+ create mode 100644 trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs

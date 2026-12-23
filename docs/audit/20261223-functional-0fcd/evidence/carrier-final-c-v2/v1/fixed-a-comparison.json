@@ -1,0 +1,52 @@
+{
+  "no_tool_or_test_executed": true,
+  "reference": {
+    "bytes": 574487,
+    "path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/reference/a-sources.before.json",
+    "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+  },
+  "schema": "trnm.audit.carrier-tools-a-comparison.v1",
+  "status": "PASS",
+  "tools": {
+    "clippy-driver": {
+      "bytes": 20339280,
+      "device": 2050,
+      "identity_matches_fixed_a": true,
+      "inode": 52078366,
+      "mode": "0o755",
+      "nlink": 2,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/clippy-driver",
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "python": {
+      "bytes": 8014048,
+      "device": 2050,
+      "identity_matches_fixed_a": true,
+      "inode": 36438524,
+      "mode": "0o755",
+      "nlink": 1,
+      "path": "/usr/bin/python3.12",
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "device": 2050,
+      "identity_matches_fixed_a": true,
+      "inode": 53251088,
+      "mode": "0o755",
+      "nlink": 1,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "rustfmt": {
+      "bytes": 5295560,
+      "device": 2050,
+      "identity_matches_fixed_a": true,
+      "inode": 54307008,
+      "mode": "0o755",
+      "nlink": 2,
+      "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    }
+  }
+}

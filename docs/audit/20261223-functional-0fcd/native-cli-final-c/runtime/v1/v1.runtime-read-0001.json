@@ -1,0 +1,20 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a2a331dc88-d253-13747",
+  "stderr": {
+    "bytes_hex": "",
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "bytes_hex": "7b22737461747573223a20224641494c222c20227374616765735f7265636f72646564223a20302c202273756d6d617279223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d636c692d6e61746976652d333834323230612d76312f73756d6d6172792e6a736f6e227d0a",
+    "eof": true,
+    "next_offset": 153,
+    "offset": 0,
+    "size": 153,
+    "text": "{\"status\": \"FAIL\", \"stages_recorded\": 0, \"summary\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1/summary.json\"}\n"
+  }
+}

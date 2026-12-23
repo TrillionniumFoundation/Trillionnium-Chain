@@ -1,0 +1,12 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/gh",
+  "args": [
+    "api",
+    "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-functional-audit-20261223-0fcd",
+    "--jq",
+    "{ref:.ref,sha:.object.sha,type:.object.type,url:.url}"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "idempotency_key": "chain-C-independent-api-readback-root-v1"
+}

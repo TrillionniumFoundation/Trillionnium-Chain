@@ -1,0 +1,17 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v4-completed.py",
+    "--runtime-status",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-384220a-v4-runtime-status.json",
+    "--summary-sha256",
+    "4c2c10d09469a4352f10143bbe4fe1c50b86a0c3680034b5f027f0155d2f9959"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 10,
+  "idempotency_key": "chain-cli-native-c-v4-completed-archive-0fcd-20261223-v1"
+}

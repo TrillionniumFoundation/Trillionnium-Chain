@@ -1,0 +1,43 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/run_final_cli_native_controller.py",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/source-manifest.json",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/final-settings-384220a-v4.json",
+      "--expected-head",
+      "384220a665ef27bd830a0e873829c550fefea9b0",
+      "--audit-additions",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/audit-additions.json",
+      "--integration-base",
+      "4fc999640173c949c2bacf8e6544b8982c9047bb"
+    ],
+    "created_unix_ms": 1798038858882,
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a377ac82-d253-13d3a",
+    "idempotency_key": "chain-cli-native-384220a-v4-root-run",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a377ac82-d253-13d3a",
+    "request_digest": "a4894e00d3c8361af8429393a5a9ac3daf1531dd7489f14f789023afe67bc728",
+    "request_fingerprint": 11856093259489622000,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a377ac82-d253-13d3a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a377ac82-d253-13d3a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

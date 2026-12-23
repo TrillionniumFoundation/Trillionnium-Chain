@@ -1,0 +1,26 @@
+{
+  "schema": "ordinary-bep52-source-controls-proposed-roster.v1",
+  "status": "NOT_EXECUTED",
+  "method_count": 14,
+  "retained_original_source_negative_methods": 10,
+  "retained_original_global_assertion_method": 1,
+  "new_methods": 3,
+  "new_refusal_subcases": 15,
+  "selectors": [
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed",
+    "test_pq_research_integration.CorpusGateTests.test_all_global_acceptance_flags_stay_false",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_requires_each_path_and_pin",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_changed_source_refuses"
+  ],
+  "forbidden_scope": "No unittest discovery, Cargo, native or cryptanalysis/research execution"
+}

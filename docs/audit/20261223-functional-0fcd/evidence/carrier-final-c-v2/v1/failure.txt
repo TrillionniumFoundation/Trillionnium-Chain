@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-controller.py", line 412, in main
+    before_tools = tool_snapshot(rust, env)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-controller.py", line 227, in tool_snapshot
+    rows = {name: {"path": str(path), **file_identity(path)} for name, path in paths.items()}
+                                        ^^^^^^^^^^^^^^^^^^^
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-controller.py", line 114, in file_identity
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
+  File "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-controller.py", line 92, in require
+    raise ValueError(message)
+ValueError: Nonordinary input file: /home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt

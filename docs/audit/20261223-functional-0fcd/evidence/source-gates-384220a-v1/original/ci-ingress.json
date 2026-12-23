@@ -1,0 +1,184 @@
+{
+  "actual_tests": {
+    "entries": [
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_actual_cargo_config_files_and_dangling_links_refuse",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_actual_cargo_config_files_and_dangling_links_refuse",
+        "short_name": "test_actual_cargo_config_files_and_dangling_links_refuse",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_changed_bytes_and_missing_or_extra_files_refuse",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_changed_bytes_and_missing_or_extra_files_refuse",
+        "short_name": "test_changed_bytes_and_missing_or_extra_files_refuse",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_complete_regular_fixture_only_exercises_receipt_parser",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_complete_regular_fixture_only_exercises_receipt_parser",
+        "short_name": "test_complete_regular_fixture_only_exercises_receipt_parser",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_fixed_image_matches_actual_embedded_admission",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_fixed_image_matches_actual_embedded_admission",
+        "short_name": "test_fixed_image_matches_actual_embedded_admission",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_inherited_compilation_overrides_even_empty_refuse",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_inherited_compilation_overrides_even_empty_refuse",
+        "short_name": "test_inherited_compilation_overrides_even_empty_refuse",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_profile_role_cannot_be_substituted",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_profile_role_cannot_be_substituted",
+        "short_name": "test_profile_role_cannot_be_substituted",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_retained_ignored_and_zero_match_summaries_refuse",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_retained_ignored_and_zero_match_summaries_refuse",
+        "short_name": "test_retained_ignored_and_zero_match_summaries_refuse",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_symlink_and_duplicate_json_fields_refuse",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_symlink_and_duplicate_json_fields_refuse",
+        "short_name": "test_symlink_and_duplicate_json_fields_refuse",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_actual_mandatory_four_stage_contract",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_actual_mandatory_four_stage_contract",
+        "short_name": "test_actual_mandatory_four_stage_contract",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_changed_download_lineage_is_refused",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_changed_download_lineage_is_refused",
+        "short_name": "test_changed_download_lineage_is_refused",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_failure_logs_cannot_be_success_only",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_failure_logs_cannot_be_success_only",
+        "short_name": "test_failure_logs_cannot_be_success_only",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_helper_keeps_exact_source_branch_and_actual_compiler",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_helper_keeps_exact_source_branch_and_actual_compiler",
+        "short_name": "test_helper_keeps_exact_source_branch_and_actual_compiler",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_missing_default_producer_is_refused",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_missing_default_producer_is_refused",
+        "short_name": "test_missing_default_producer_is_refused",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_relaxed_limits_and_optional_execution_are_refused",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_relaxed_limits_and_optional_execution_are_refused",
+        "short_name": "test_relaxed_limits_and_optional_execution_are_refused",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start",
+        "short_name": "test_runner_and_step_contexts_are_refused_before_job_start",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_unknown_stage_refuses_before_preparation",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_unknown_stage_refuses_before_preparation",
+        "short_name": "test_unknown_stage_refuses_before_preparation",
+        "status": "ok"
+      },
+      {
+        "displayed_id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_workflow_byte_limit_keeps_exact_boundary",
+        "id": "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_workflow_byte_limit_keeps_exact_boundary",
+        "short_name": "test_workflow_byte_limit_keeps_exact_boundary",
+        "status": "ok"
+      }
+    ],
+    "failure_headers": [],
+    "reported_counts": [
+      17
+    ],
+    "terminal_ok": true
+  },
+  "command": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_node_authenticated_ingress_ci.py",
+    "-v"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "environment": {},
+  "exit_code": 0,
+  "expected_count": 17,
+  "expected_test_ids": [
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_actual_cargo_config_files_and_dangling_links_refuse",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_changed_bytes_and_missing_or_extra_files_refuse",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_complete_regular_fixture_only_exercises_receipt_parser",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_fixed_image_matches_actual_embedded_admission",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_inherited_compilation_overrides_even_empty_refuse",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_profile_role_cannot_be_substituted",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_retained_ignored_and_zero_match_summaries_refuse",
+    "test_node_authenticated_ingress_ci.NodeIngressReceiptGuards.test_symlink_and_duplicate_json_fields_refuse",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_actual_mandatory_four_stage_contract",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_changed_download_lineage_is_refused",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_failure_logs_cannot_be_success_only",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_helper_keeps_exact_source_branch_and_actual_compiler",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_missing_default_producer_is_refused",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_relaxed_limits_and_optional_execution_are_refused",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_runner_and_step_contexts_are_refused_before_job_start",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_unknown_stage_refuses_before_preparation",
+    "test_node_authenticated_ingress_ci.NodeIngressWorkflowGuards.test_workflow_byte_limit_keeps_exact_boundary"
+  ],
+  "finished_utc": "2026-12-23T13:54:20.931958+00:00",
+  "historical_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_node_authenticated_ingress_ci.py",
+    "-v"
+  ],
+  "historical_environment": {},
+  "historical_log": "docs/audit/20261223-functional-0fcd/evidence/audit-node_ingress_ci_after.stderr",
+  "launch_error": null,
+  "name": "ci-ingress",
+  "receipt_path": "docs/audit/20261223-functional-0fcd/evidence/audit-node_ingress_ci_after.json",
+  "result": "PASS",
+  "source_manifest_sha256_after": "58db9e73ce4dfaef551f6e669cfd8ea05db710a0a51f760f0088a50a94e4b78f",
+  "started_utc": "2026-12-23T13:54:20.616110+00:00",
+  "stderr": "ci-ingress.stderr",
+  "stderr_identity": {
+    "bytes": 2971,
+    "git_blob": "365a48e6b24b3b915ce357aeba97aa07f8450fa9",
+    "sha256": "45b499b7c764c6a0a59952103f63fca7a6efe3ebf032aa76c0d90582c11a2175"
+  },
+  "stdout": "ci-ingress.stdout",
+  "stdout_identity": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "validation_errors": [],
+  "wall_seconds": 0.31588090490549803
+}

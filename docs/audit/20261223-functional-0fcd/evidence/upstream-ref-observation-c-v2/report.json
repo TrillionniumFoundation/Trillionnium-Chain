@@ -1,0 +1,74 @@
+{
+  "schema": "chain-functional-upstream-ref-observation-v1",
+  "status": "FAIL",
+  "started_utc": "2026-12-23T15:23:13Z",
+  "github_mutations": 0,
+  "repository_mutations": 0,
+  "tests_run": 0,
+  "error": {
+    "type": "RuntimeError",
+    "message": "chain-pr949 failed; original streams preserved"
+  },
+  "commands": [
+    {
+      "name": "authenticated-account",
+      "argv": [
+        "gh",
+        "api",
+        "user",
+        "--jq",
+        ".login"
+      ],
+      "returncode": 0,
+      "stdout_bytes": 10,
+      "stdout_sha256": "fb88b106e2b46b960c918f6e5607cb876d7978fb7bfe11eb0f401e44e8971981"
+    },
+    {
+      "name": "chain-main",
+      "argv": [
+        "gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/main"
+      ],
+      "returncode": 0,
+      "stdout_bytes": 380,
+      "stdout_sha256": "c260855cbef265d16c771e89fe6d089593e82f2fae3a5d3d32d415fad0f1f222"
+    },
+    {
+      "name": "chain-hia",
+      "argv": [
+        "gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/feature/chain-hia-native"
+      ],
+      "returncode": 0,
+      "stdout_bytes": 449,
+      "stdout_sha256": "827715d37c2cd918588a5b6e224b108a876b1527fd57c930f575959b843e81b1"
+    },
+    {
+      "name": "hepta-main",
+      "argv": [
+        "gh",
+        "api",
+        "repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/main"
+      ],
+      "returncode": 0,
+      "stdout_bytes": 376,
+      "stdout_sha256": "37742fb93c841402583cc025ca4fc3b2e361614eea923b949889ab3d35e422a6"
+    },
+    {
+      "name": "chain-pr949",
+      "argv": [
+        "gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/pulls/949",
+        "--jq",
+        "{number,state,draft,merged,mergeable,mergeable_state,head:{ref:.head.ref,sha:.head.sha},base:{ref:.base.ref,sha:.base.sha},html_url,updated_at}"
+      ],
+      "returncode": 1,
+      "stdout_bytes": 540,
+      "stdout_sha256": "3bb57c815657ac88eefbef0a6012f17f2e39ccc1f140028901e7e2a833b82dc5"
+    }
+  ],
+  "finished_utc": "2026-12-23T15:23:42Z"
+}

@@ -1,0 +1,2280 @@
+{
+  "all_repository_source_bytes_archived": false,
+  "current_artifacts": {
+    "cli/ordinary": {
+      "capture": {
+        "bytes": 7717632,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cli-artifacts/ordinary.elf",
+        "sha256": "825efa4d24cc2bd134ea7b0452d129a8485d198b178d3fe723c6f623d4510ea4"
+      },
+      "cargo": {
+        "bytes": 7717632,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/cli-build/targets/default/debug/trnm-cell",
+        "sha256": "825efa4d24cc2bd134ea7b0452d129a8485d198b178d3fe723c6f623d4510ea4"
+      }
+    },
+    "cli/test": {
+      "capture": {
+        "bytes": 6370296,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cli-artifacts/test.elf",
+        "sha256": "c90609fde7d859966039f93508a6218f8217790f212d6d910d7b0018639f4f2c"
+      },
+      "cargo": {
+        "bytes": 6370296,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/cli-build/targets/default/debug/deps/cell_bep52_release_cli-7c7cac321c3defe4",
+        "sha256": "c90609fde7d859966039f93508a6218f8217790f212d6d910d7b0018639f4f2c"
+      }
+    },
+    "default/integration": {
+      "capture": {
+        "bytes": 14426496,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/integration.elf",
+        "sha256": "bbff525618a3884103ec6b60b4d46bcc93893de074e4eef6abdeeba6efbfe2ed"
+      },
+      "cargo": {
+        "bytes": 14426496,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+        "sha256": "bbff525618a3884103ec6b60b4d46bcc93893de074e4eef6abdeeba6efbfe2ed"
+      }
+    },
+    "default/ordinary": {
+      "capture": {
+        "bytes": 43180280,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/ordinary.elf",
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+      },
+      "cargo": {
+        "bytes": 43180280,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/default/ordinary/debug/trnm-pon-node",
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+      }
+    },
+    "default/unit": {
+      "capture": {
+        "bytes": 160176048,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/unit.elf",
+        "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+      },
+      "cargo": {
+        "bytes": 160176048,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+        "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+      }
+    },
+    "selected/integration": {
+      "capture": {
+        "bytes": 14564880,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/integration.elf",
+        "sha256": "33832e9fe1a3b482d05fcddbd162a384c18c0f01ce0cf02a828a5e1329426b4f"
+      },
+      "cargo": {
+        "bytes": 14564880,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+        "sha256": "33832e9fe1a3b482d05fcddbd162a384c18c0f01ce0cf02a828a5e1329426b4f"
+      }
+    },
+    "selected/ordinary": {
+      "capture": {
+        "bytes": 43318312,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/ordinary.elf",
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+      },
+      "cargo": {
+        "bytes": 43318312,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/selected/ordinary/debug/trnm-pon-node",
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+      }
+    },
+    "selected/unit": {
+      "capture": {
+        "bytes": 160314008,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/unit.elf",
+        "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+      },
+      "cargo": {
+        "bytes": 160314008,
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+        "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+      }
+    }
+  },
+  "current_capture_count": 8,
+  "current_cargo_count": 8,
+  "current_source_count": 2394,
+  "excluded_bytes": 473660241,
+  "excluded_count": 22,
+  "excluded_files": {
+    "qualification/cli-artifacts/ordinary.elf": {
+      "bytes": 7717632,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cli-artifacts/ordinary.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "825efa4d24cc2bd134ea7b0452d129a8485d198b178d3fe723c6f623d4510ea4"
+    },
+    "qualification/cli-artifacts/test.elf": {
+      "bytes": 6370296,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cli-artifacts/test.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "c90609fde7d859966039f93508a6218f8217790f212d6d910d7b0018639f4f2c"
+    },
+    "qualification/git.after.index.raw": {
+      "bytes": 7849279,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/git.after.index.raw",
+      "reason": "Large complete index retained at original desktop path; complete identity recorded",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "qualification/git.before.index.raw": {
+      "bytes": 7849279,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/git.before.index.raw",
+      "reason": "Large complete index retained at original desktop path; complete identity recorded",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "qualification/node-initialization/default/integration.elf": {
+      "bytes": 14426496,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/integration.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "bbff525618a3884103ec6b60b4d46bcc93893de074e4eef6abdeeba6efbfe2ed"
+    },
+    "qualification/node-initialization/default/ordinary.elf": {
+      "bytes": 43180280,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/ordinary.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+    },
+    "qualification/node-initialization/default/unit.elf": {
+      "bytes": 160176048,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/unit.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+    },
+    "qualification/node-initialization/selected/integration.elf": {
+      "bytes": 14564880,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/integration.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "33832e9fe1a3b482d05fcddbd162a384c18c0f01ce0cf02a828a5e1329426b4f"
+    },
+    "qualification/node-initialization/selected/ordinary.elf": {
+      "bytes": 43318312,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/ordinary.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+    },
+    "qualification/node-initialization/selected/unit.elf": {
+      "bytes": 160314008,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/unit.elf",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json": {
+      "bytes": 863,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_inverse.json",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "4191f16a468b1e64305292d104a89f96cb96aa9a4be4f63e05e0a4994de30b85"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py": {
+      "bytes": 1490,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_directory_sync_v1/store_original.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "0f02d2fde58df233f15034a2b17409e11669ccaa69f1b4059a0f2f1dfebe8f1f"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "bytes": 28225,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/install_publication.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "bytes": 18950,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/node_init_elf.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "bytes": 39024,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/qualification_common.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "bytes": 3708,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_inverse.json",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py": {
+      "bytes": 3154,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_cleanup_v1/store_original.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "qualification/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json": {
+      "bytes": 12442,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/platform/node_init_io_v1/store_inverse.json",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "a71ba3908021509f8eb5ea616d96917c5add03949366b2540125712a3ccf058f"
+    },
+    "qualification/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py": {
+      "bytes": 1605,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/tests/test_node_directory_sync_original.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "cff2ce0497627e97c181f6bb586823b538902cc5ab402cca23dbe1b97be2ee88"
+    },
+    "qualification/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py": {
+      "bytes": 4231,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/hia/tests/test_node_init_cleanup_original.py",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+    },
+    "qualification/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397031,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source-root/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "reason": "Exact historical materialization retained on desktop; original identity receipts archived",
+      "sha256": "637993f5af7b625d754c207eda5000ed230d526bb09a5f13485c5329a9ca6073"
+    },
+    "qualification/standalone/rust-boundary-tests": {
+      "bytes": 7383008,
+      "mode": 448,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-boundary-tests",
+      "reason": "Actual native binary retained at original desktop path; complete identity recorded",
+      "sha256": "45df27d7b4e340e4e19aeaccf4d350568e6d9e26b376070638e4183d621eba68"
+    }
+  },
+  "historical_a_available_elf_count": 0,
+  "historical_a_continuous_physical_preservation": false,
+  "historical_a_missing_paths": 12,
+  "included_bytes": 28488358,
+  "included_count": 327,
+  "included_files": {
+    "controller/README.zh-CN.md": {
+      "bytes": 16192,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/README.zh-CN.md",
+      "sha256": "43cedf395345dade68374d75d8766f99bd6f54dd7b5795ad18eb38d7f2f9034a"
+    },
+    "controller/bootstrap.json": {
+      "bytes": 6973,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/bootstrap.json",
+      "sha256": "fdc0e3cd2cf9d80bab6a5f6191ed46ce12ed7269e49fcc17eaec525c95bd0f49"
+    },
+    "controller/cli_native_guards.py": {
+      "bytes": 29846,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/cli_native_guards.py",
+      "sha256": "5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7"
+    },
+    "controller/cli_native_guards.py.diff": {
+      "bytes": 7493,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/cli_native_guards.py.diff",
+      "sha256": "21bc34bb2bd4115264738a9b7f0a63447ff6cf25fefde3eb546ffcb01fbedf61"
+    },
+    "controller/controller-from-a.diff": {
+      "bytes": 25435,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/controller-from-a.diff",
+      "sha256": "6c700d71278b2d20b1da29c06d8fd384ace2b20632fc7ac00a60f51aaaebc07b"
+    },
+    "controller/controller-from-v1.diff": {
+      "bytes": 837,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/controller-from-v1.diff",
+      "sha256": "57296fe80c9a4d1f75de11507bf1c03c15afda4c597b559af34327c0ea5706c3"
+    },
+    "controller/delivery-manifest.json": {
+      "bytes": 4767,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/delivery-manifest.json",
+      "sha256": "e6452a58df7fc674da4a5401d15e2dc22e4a805b280e2589553f974ef3c1ce61"
+    },
+    "controller/final-settings-384220a-v4.json": {
+      "bytes": 549,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/final-settings-384220a-v4.json",
+      "sha256": "11b3f31aaf9eabd5f31d7b75c8a19667eb8ba8c902134a006cf7d616e3014aa2"
+    },
+    "controller/historical-gap-contract-shape.json": {
+      "bytes": 2346,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/historical-gap-contract-shape.json",
+      "sha256": "990308dbe0524e4e2a08be222aa53094a3425012972668f4728663ec4f4ee300"
+    },
+    "controller/preflight-before-audit-admission.json": {
+      "bytes": 278,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/preflight-before-audit-admission.json",
+      "sha256": "502b599a4d99707da9ddae4e478659d8b622c334be912ff6a914c3fd45252d9c"
+    },
+    "controller/preflight-before-audit-admission.stderr": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/preflight-before-audit-admission.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/preflight-before-audit-admission.stdout": {
+      "bytes": 155,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/preflight-before-audit-admission.stdout",
+      "sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b"
+    },
+    "controller/preparation-receipt.json": {
+      "bytes": 13457,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/preparation-receipt.json",
+      "sha256": "60a64d87d63e70e694c545dd3b55f3a8da190b4a6e9d57bce89817c7a1da2878"
+    },
+    "controller/prepared-inputs/audit-additions.json": {
+      "bytes": 10247,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/audit-additions.json",
+      "sha256": "99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9"
+    },
+    "controller/prepared-inputs/source-manifest.json": {
+      "bytes": 7368,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/prepared-inputs/source-manifest.json",
+      "sha256": "52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00"
+    },
+    "controller/reference/a-artifact-inventory.json": {
+      "bytes": 6925,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-artifact-inventory.json",
+      "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"
+    },
+    "controller/reference/a-input-settings.json": {
+      "bytes": 540,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-input-settings.json",
+      "sha256": "167f395d14b83067f6cddf8303d28d5ba3e49ffec4fbe2ea3d0a1263394e825d"
+    },
+    "controller/reference/a-input-source-manifest.json": {
+      "bytes": 6129,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-input-source-manifest.json",
+      "sha256": "32adced9397fd77211f53549c48be0d441fe2966698f5ba0ae96999e5c7299ad"
+    },
+    "controller/reference/a-original-elf-identities.json": {
+      "bytes": 2666,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-original-elf-identities.json",
+      "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+    },
+    "controller/reference/a-sources.before.json": {
+      "bytes": 574487,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/a-sources.before.json",
+      "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+    },
+    "controller/reference/contract.json": {
+      "bytes": 1648,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/contract.json",
+      "sha256": "7786705574165fecbdf2651274799e710505efcf11f0dc94405f28e7f982401d"
+    },
+    "controller/reference/integration-runbook.txt": {
+      "bytes": 6893,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/integration-runbook.txt",
+      "sha256": "fbb508ec778c8713664dac4074026f3228d52b1d2e48c06f228fea9b25d398ce"
+    },
+    "controller/reference/legacy-frozen-source-observation.json": {
+      "bytes": 32304,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/legacy-frozen-source-observation.json",
+      "sha256": "ef34408969f35f87db18a8f56b217174a470ba671e4d3a292578da38f2872e79"
+    },
+    "controller/reference/observed-source-impact.json": {
+      "bytes": 72964,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/observed-source-impact.json",
+      "sha256": "a2c1037ec7927e7e2a9ae02af8bbcd680150573bc3163dfcf61b4bb3974918a5"
+    },
+    "controller/reference/report.zh-CN.md": {
+      "bytes": 16605,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/report.zh-CN.md",
+      "sha256": "8882a8443c7205b5ffe8a90a8e1f86d819e95daf2d52a911b233e60d2b5e41e0"
+    },
+    "controller/reference/run_final_native_controller.a.py": {
+      "bytes": 26159,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/reference/run_final_native_controller.a.py",
+      "sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e"
+    },
+    "controller/run_final_cli_native_controller.py": {
+      "bytes": 37844,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/run_final_cli_native_controller.py",
+      "sha256": "2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348"
+    },
+    "controller/run_final_cli_native_controller.py.diff": {
+      "bytes": 1838,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/run_final_cli_native_controller.py.diff",
+      "sha256": "ffe40041c3a1dbe0f983f52879a18c4101d639ae37f55cb20fdb6c4ebbd4063f"
+    },
+    "controller/settings.template.json": {
+      "bytes": 566,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/settings.template.json",
+      "sha256": "6e104e77aa0de8d65d9976b231714bc18eec08eacebbe265095613343c1151ad"
+    },
+    "controller/wrapper-revision.json": {
+      "bytes": 1869,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v4/wrapper-revision.json",
+      "sha256": "216de70dec17aa2ac0811741ede9556170ecbe84a586934b002c669f2b1f90ab"
+    },
+    "qualification/cargo-configurations.after.json": {
+      "bytes": 545,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cargo-configurations.after.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d"
+    },
+    "qualification/cargo-configurations.before.json": {
+      "bytes": 545,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cargo-configurations.before.json",
+      "sha256": "4d736ce00f598285527cf4bd9f32cb0de2ecadcee803e766fff5758e99d5de4d"
+    },
+    "qualification/cli-elf-identities.json": {
+      "bytes": 858,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/cli-elf-identities.json",
+      "sha256": "d84e394b91551564a8800315e586ece8bd2ef4a04115e90e05c210b4cf451287"
+    },
+    "qualification/commands/000-preflight/command.json": {
+      "bytes": 2160,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/000-preflight/command.json",
+      "sha256": "8da0b6af1e17063d547b9743acd26d9fa6d5fa0495c61e45b62fc4f13ab1d4a3"
+    },
+    "qualification/commands/000-preflight/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/000-preflight/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/000-preflight/stdout.raw": {
+      "bytes": 171,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/000-preflight/stdout.raw",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "qualification/commands/001-workspace-fmt/command.json": {
+      "bytes": 2344,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/001-workspace-fmt/command.json",
+      "sha256": "52137e3e4854dee0c48203347f931c22fa2582e740c4dbd7bae8eb59ca1623da"
+    },
+    "qualification/commands/001-workspace-fmt/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/001-workspace-fmt/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/001-workspace-fmt/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/001-workspace-fmt/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/002-workspace-metadata/command.json": {
+      "bytes": 2416,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/002-workspace-metadata/command.json",
+      "sha256": "bdd4a56c05264d9a3b391b49d4a88f18bdfdc402701d0c831f99b4b0d0f4a8e6"
+    },
+    "qualification/commands/002-workspace-metadata/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/002-workspace-metadata/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/002-workspace-metadata/stdout.raw": {
+      "bytes": 200401,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/002-workspace-metadata/stdout.raw",
+      "sha256": "1fe76f3044cd5779d11accd9d39b1a1012518c0345a816919a63766360fde99d"
+    },
+    "qualification/commands/003-standalone-qualification/command.json": {
+      "bytes": 2695,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/003-standalone-qualification/command.json",
+      "sha256": "73712882132c564c675efb2881452e7cfae1f82c9b44683691908c04cf835145"
+    },
+    "qualification/commands/003-standalone-qualification/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/003-standalone-qualification/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/003-standalone-qualification/stdout.raw": {
+      "bytes": 99,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/003-standalone-qualification/stdout.raw",
+      "sha256": "65b8c0b678253f25950f79699e3ef058caaf9e53adf57a8920b3e9aeff60aa56"
+    },
+    "qualification/commands/004-node-initialization-qualification/command.json": {
+      "bytes": 3118,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/004-node-initialization-qualification/command.json",
+      "sha256": "960425530ceac638e3182c08f49456aaca1a6b0f27c73be29b8cd2b1213151d5"
+    },
+    "qualification/commands/004-node-initialization-qualification/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/004-node-initialization-qualification/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/004-node-initialization-qualification/stdout.raw": {
+      "bytes": 212,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/004-node-initialization-qualification/stdout.raw",
+      "sha256": "1efca929e3ba7633a6d18cec918873fd6a98ab415caa3685c991337ae6a0a53e"
+    },
+    "qualification/commands/005-default-account-query/command.json": {
+      "bytes": 2394,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/005-default-account-query/command.json",
+      "sha256": "308a779110d97e176b5c59d1d6783ad6de8da16066989d55a56bae65de69ee10"
+    },
+    "qualification/commands/005-default-account-query/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/005-default-account-query/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/005-default-account-query/stdout.raw": {
+      "bytes": 4723,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/005-default-account-query/stdout.raw",
+      "sha256": "6f4649fbf9b2305a9525b0de3e03c57d2e6aa6217d897f9885c5ae6e462fd43c"
+    },
+    "qualification/commands/006-default-readback-final-write/command.json": {
+      "bytes": 2503,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/006-default-readback-final-write/command.json",
+      "sha256": "14b391d531f2e20dd0e173f28e6e019f0e8f3772d1995c8322ba265e7e343a45"
+    },
+    "qualification/commands/006-default-readback-final-write/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/006-default-readback-final-write/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/006-default-readback-final-write/stdout.raw": {
+      "bytes": 237,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/006-default-readback-final-write/stdout.raw",
+      "sha256": "f16c54652ed8b4c0a66b6391e6e08eb4066857eba2f3a4b7f26edc446000df67"
+    },
+    "qualification/commands/007-default-readback-cancellation/command.json": {
+      "bytes": 2513,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/007-default-readback-cancellation/command.json",
+      "sha256": "372801b005f56ef67dd483fade0216465f9e9a28cb3cebd9c5067cfd38f001df"
+    },
+    "qualification/commands/007-default-readback-cancellation/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/007-default-readback-cancellation/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/007-default-readback-cancellation/stdout.raw": {
+      "bytes": 244,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/007-default-readback-cancellation/stdout.raw",
+      "sha256": "2ae6e4ffefba39c53f33fa183575e9e6b9b77e3d0b6a7c6c9e90c2e34770aed9"
+    },
+    "qualification/commands/008-default-readback-roles/command.json": {
+      "bytes": 2513,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/008-default-readback-roles/command.json",
+      "sha256": "5781c8715c6b219788ff77b76507584a6145ca67ed268ec80edf5a40d27d3800"
+    },
+    "qualification/commands/008-default-readback-roles/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/008-default-readback-roles/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/008-default-readback-roles/stdout.raw": {
+      "bytes": 265,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/008-default-readback-roles/stdout.raw",
+      "sha256": "90e82b14f06e2c64fa6b2ff32269a539fce46fbedb18c5aeb242ea2f9a2c0d4b"
+    },
+    "qualification/commands/009-default-error-classification/command.json": {
+      "bytes": 2504,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/009-default-error-classification/command.json",
+      "sha256": "23e5fa888598f696cebbe90339b5a0f93efac8007a5713b6a18dd428c0f1d911"
+    },
+    "qualification/commands/009-default-error-classification/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/009-default-error-classification/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/009-default-error-classification/stdout.raw": {
+      "bytes": 237,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/009-default-error-classification/stdout.raw",
+      "sha256": "a010287e636caa6e73012cbf6b038be5b31a76699b19f7dd84cc32b5bf7de319"
+    },
+    "qualification/commands/010-default-active-state-integration/command.json": {
+      "bytes": 2417,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/010-default-active-state-integration/command.json",
+      "sha256": "8e759f8014b379d1f362e0bd3ea396d9317c90d5d726e67241a7359931df6699"
+    },
+    "qualification/commands/010-default-active-state-integration/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/010-default-active-state-integration/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/010-default-active-state-integration/stdout.raw": {
+      "bytes": 295,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/010-default-active-state-integration/stdout.raw",
+      "sha256": "9a96afd2b63ac4ccd39d94b29fa72f33e06b1bacfad6fc3d5d86402018f42c45"
+    },
+    "qualification/commands/011-selected-account-query/command.json": {
+      "bytes": 2444,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/011-selected-account-query/command.json",
+      "sha256": "e272e0de06c118a058228ad2a6084b4f8972bd0db0ad32c7d0674fd85a697885"
+    },
+    "qualification/commands/011-selected-account-query/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/011-selected-account-query/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/011-selected-account-query/stdout.raw": {
+      "bytes": 4722,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/011-selected-account-query/stdout.raw",
+      "sha256": "8889d62a2b439fd1396f6f2bfbe16dfa81b0b23f42e9c2bc822ac78b642e1dd1"
+    },
+    "qualification/commands/012-selected-readback-final-write/command.json": {
+      "bytes": 2554,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/012-selected-readback-final-write/command.json",
+      "sha256": "c1a1ab8495bbdd5e082d4c5fce54f2d805b5af3288f9706ef9fd77c7eac6d21c"
+    },
+    "qualification/commands/012-selected-readback-final-write/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/012-selected-readback-final-write/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/012-selected-readback-final-write/stdout.raw": {
+      "bytes": 237,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/012-selected-readback-final-write/stdout.raw",
+      "sha256": "a3e215fc9d90f140acca9990b827621a8b8c3e10a503b5be3310afcec89155d2"
+    },
+    "qualification/commands/013-selected-readback-cancellation/command.json": {
+      "bytes": 2564,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/013-selected-readback-cancellation/command.json",
+      "sha256": "46a210471df57f6fe4cc10fd97923cbf159f2351f49f3361857a2be7d254ed88"
+    },
+    "qualification/commands/013-selected-readback-cancellation/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/013-selected-readback-cancellation/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/013-selected-readback-cancellation/stdout.raw": {
+      "bytes": 244,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/013-selected-readback-cancellation/stdout.raw",
+      "sha256": "2ae6e4ffefba39c53f33fa183575e9e6b9b77e3d0b6a7c6c9e90c2e34770aed9"
+    },
+    "qualification/commands/014-selected-readback-roles/command.json": {
+      "bytes": 2563,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/014-selected-readback-roles/command.json",
+      "sha256": "dc9c3d66789ff2a125363355fc1792b7088def00fb0a682c6bbd5e8ef2410937"
+    },
+    "qualification/commands/014-selected-readback-roles/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/014-selected-readback-roles/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/014-selected-readback-roles/stdout.raw": {
+      "bytes": 265,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/014-selected-readback-roles/stdout.raw",
+      "sha256": "7fc6bba1e05288341f50706229dd7459c9546dac5df3f49b22aa789bd60f90b7"
+    },
+    "qualification/commands/015-selected-error-classification/command.json": {
+      "bytes": 2554,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/015-selected-error-classification/command.json",
+      "sha256": "eaeb483130c4314c05518f8e9b69089bc93924d51c809bb0d3c337b854e997ce"
+    },
+    "qualification/commands/015-selected-error-classification/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/015-selected-error-classification/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/015-selected-error-classification/stdout.raw": {
+      "bytes": 237,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/015-selected-error-classification/stdout.raw",
+      "sha256": "2f6c9e715aef509ce9ccffa1eab25fdfd5c68a37352fa676669305822a076a8c"
+    },
+    "qualification/commands/016-selected-active-state-integration/command.json": {
+      "bytes": 2467,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/016-selected-active-state-integration/command.json",
+      "sha256": "bc0cbd44ec2de7d344c2e5811bbd296e5d6723fe516cdeda5822f9928905615e"
+    },
+    "qualification/commands/016-selected-active-state-integration/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/016-selected-active-state-integration/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/016-selected-active-state-integration/stdout.raw": {
+      "bytes": 295,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/016-selected-active-state-integration/stdout.raw",
+      "sha256": "17a67452bb8d3ba1bdd5e006d1a8aaa8f79308265d70484791bca1f770b49004"
+    },
+    "qualification/commands/017-default-broader-clippy/command.json": {
+      "bytes": 2439,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/017-default-broader-clippy/command.json",
+      "sha256": "a72fd1f70968144830abbea969933ce2f588d913d03cc3fd634cdc01df081b98"
+    },
+    "qualification/commands/017-default-broader-clippy/stderr.raw": {
+      "bytes": 179,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/017-default-broader-clippy/stderr.raw",
+      "sha256": "4b29c012104a67ce920953cbba384b317c1c8b70a3cf6d312b31c60b8f26a81b"
+    },
+    "qualification/commands/017-default-broader-clippy/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/017-default-broader-clippy/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/018-cli-workspace-metadata/command.json": {
+      "bytes": 2397,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/018-cli-workspace-metadata/command.json",
+      "sha256": "d04adad0c9fe8d50bd080e890364d39410f9c048c7cfaf399abe918374e87270"
+    },
+    "qualification/commands/018-cli-workspace-metadata/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/018-cli-workspace-metadata/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/018-cli-workspace-metadata/stdout.raw": {
+      "bytes": 874745,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/018-cli-workspace-metadata/stdout.raw",
+      "sha256": "5b8ead5a07b924f04da492496f531630e801c05071743fdea1df0fd9534c7ef6"
+    },
+    "qualification/commands/019-cli-build/command.json": {
+      "bytes": 2470,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/019-cli-build/command.json",
+      "sha256": "05bca77fad2ad5bdac781fa1f6b0016d2dbdaff7c85dd294f20ac7b38bf2d1ae"
+    },
+    "qualification/commands/019-cli-build/stderr.raw": {
+      "bytes": 3064,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/019-cli-build/stderr.raw",
+      "sha256": "1b02c2e0ab70e5a68e4140e8a95718b616dba98835374d65bdf23cb4073fed70"
+    },
+    "qualification/commands/019-cli-build/stdout.raw": {
+      "bytes": 105003,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/019-cli-build/stdout.raw",
+      "sha256": "0a2d46b2eaf611591df19426755ee77cfd0e6adb4e2d48a754c68f001ed88817"
+    },
+    "qualification/commands/020-cli-test-roster/command.json": {
+      "bytes": 2237,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/020-cli-test-roster/command.json",
+      "sha256": "2c823be934c2f8118a9d00a7326197a0abc05b127af674eaa3cad27cf2eca4dc"
+    },
+    "qualification/commands/020-cli-test-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/020-cli-test-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/020-cli-test-roster/stdout.raw": {
+      "bytes": 543,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/020-cli-test-roster/stdout.raw",
+      "sha256": "60975080204c6d69403a656a60d94117b29b5bfc52d481d21e53b35d5ec4e7da"
+    },
+    "qualification/commands/021-cli-functional-tests/command.json": {
+      "bytes": 2278,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/021-cli-functional-tests/command.json",
+      "sha256": "65390688231401fd33fbc2403a1a8a69011bfb13824f47817ee3c4e6921017e8"
+    },
+    "qualification/commands/021-cli-functional-tests/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/021-cli-functional-tests/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/commands/021-cli-functional-tests/stdout.raw": {
+      "bytes": 676,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/021-cli-functional-tests/stdout.raw",
+      "sha256": "78b2e0d028dee6d5442e601f35a52b0bc6262ee1839be69fa041dc70c973007e"
+    },
+    "qualification/commands/022-cli-scoped-clippy/command.json": {
+      "bytes": 2495,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/022-cli-scoped-clippy/command.json",
+      "sha256": "e906ca6160d1ed0951040d9a0148183c918d7dc9b773e0fd5c263ebb9d3e3343"
+    },
+    "qualification/commands/022-cli-scoped-clippy/stderr.raw": {
+      "bytes": 3063,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/022-cli-scoped-clippy/stderr.raw",
+      "sha256": "3f16e6e2abf160d9861a5af7c23f5f917031927c3da0d41826aeca5e37ebb922"
+    },
+    "qualification/commands/022-cli-scoped-clippy/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/commands/022-cli-scoped-clippy/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/input-audit-additions.json": {
+      "bytes": 10247,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/input-audit-additions.json",
+      "sha256": "99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9"
+    },
+    "qualification/input-settings.json": {
+      "bytes": 549,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/input-settings.json",
+      "sha256": "11b3f31aaf9eabd5f31d7b75c8a19667eb8ba8c902134a006cf7d616e3014aa2"
+    },
+    "qualification/input-source-manifest.json": {
+      "bytes": 7368,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/input-source-manifest.json",
+      "sha256": "52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/snapshot-0/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/snapshot-0/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/snapshot-0/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/snapshot-0/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/snapshot-1/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/snapshot-1/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/snapshot-1/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/snapshot-1/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/store/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/store/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-default-created/store/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-default-created/store/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/snapshot-0/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/snapshot-0/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/snapshot-0/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/snapshot-0/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/snapshot-1/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/snapshot-1/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/snapshot-1/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/snapshot-1/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/store/native.sqlite": {
+      "bytes": 163840,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/store/native.sqlite",
+      "sha256": "fb8db5771139a07eb90f246e142dfff6f7b49363f9aa85092b143cedc4d8b91e"
+    },
+    "qualification/node-initialization/cli/authenticated-v1-selected-created/store/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/authenticated-v1-selected-created/store/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/snapshot-0/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/snapshot-0/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/snapshot-0/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/snapshot-0/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/snapshot-1/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/snapshot-1/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/snapshot-1/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/snapshot-1/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/store/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/store/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-default-created/store/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-default-created/store/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/snapshot-0/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/snapshot-0/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/snapshot-0/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/snapshot-0/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/snapshot-1/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/snapshot-1/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/snapshot-1/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/snapshot-1/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/store/native.sqlite": {
+      "bytes": 147456,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/store/native.sqlite",
+      "sha256": "9c32988731113cc186172123447b083bf848107ecc1a10c53b7cd07a79ce8042"
+    },
+    "qualification/node-initialization/cli/legacy-v2-selected-created/store/owner.lock": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/cli/legacy-v2-selected-created/store/owner.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/000-before-git-head/command.json": {
+      "bytes": 2293,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/000-before-git-head/command.json",
+      "sha256": "77539a760db9f709f315a929b3cc3603a5fb9e45f5072c8b6a1f3c8062e4e1f1"
+    },
+    "qualification/node-initialization/commands/000-before-git-head/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/000-before-git-head/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/000-before-git-head/stdout.raw": {
+      "bytes": 41,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/000-before-git-head/stdout.raw",
+      "sha256": "2a0bf288ecf8552afe1e2c6378f2c4d537076c5c57565b7b1bdbcbe92b5fe4cd"
+    },
+    "qualification/node-initialization/commands/001-before-git-index/command.json": {
+      "bytes": 2296,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/001-before-git-index/command.json",
+      "sha256": "d02129c41f2c60f6b6e922ebfde143944595a69a3a40c27e547213e502677ffb"
+    },
+    "qualification/node-initialization/commands/001-before-git-index/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/001-before-git-index/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/001-before-git-index/stdout.raw": {
+      "bytes": 7849279,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/001-before-git-index/stdout.raw",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "qualification/node-initialization/commands/002-before-git-tracked-status/command.json": {
+      "bytes": 2340,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/002-before-git-tracked-status/command.json",
+      "sha256": "bf39f02057ece968e6933848dec4dc288aae53046ae1cfae36b6a232ee6664db"
+    },
+    "qualification/node-initialization/commands/002-before-git-tracked-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/002-before-git-tracked-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/002-before-git-tracked-status/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/002-before-git-tracked-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/003-original-project-preflight/command.json": {
+      "bytes": 2303,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/003-original-project-preflight/command.json",
+      "sha256": "3563b084c44c0c9aed70318f16f540ab11fd337410394a13fb5d3a27a5dedf0b"
+    },
+    "qualification/node-initialization/commands/003-original-project-preflight/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/003-original-project-preflight/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/003-original-project-preflight/stdout.raw": {
+      "bytes": 171,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/003-original-project-preflight/stdout.raw",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "qualification/node-initialization/commands/004-rustc-version/command.json": {
+      "bytes": 2289,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/004-rustc-version/command.json",
+      "sha256": "313cc944d64bc0d121de4423c8a39d303b99177bfad6c106e92a0fde124ff9d0"
+    },
+    "qualification/node-initialization/commands/004-rustc-version/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/004-rustc-version/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/004-rustc-version/stdout.raw": {
+      "bytes": 196,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/004-rustc-version/stdout.raw",
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "qualification/node-initialization/commands/005-versioned-binding-regressions/command.json": {
+      "bytes": 2370,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/005-versioned-binding-regressions/command.json",
+      "sha256": "29dac12dc57f2aedc9e1f40a850a4b2f6ba81dfaf3d1e75617f194e82826e9eb"
+    },
+    "qualification/node-initialization/commands/005-versioned-binding-regressions/stderr.raw": {
+      "bytes": 1935,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/005-versioned-binding-regressions/stderr.raw",
+      "sha256": "7668e4f3921ac3842404897234a85046e0700262414235037bbe0515fc49770e"
+    },
+    "qualification/node-initialization/commands/005-versioned-binding-regressions/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/005-versioned-binding-regressions/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/006-scoped-rustfmt/command.json": {
+      "bytes": 4171,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/006-scoped-rustfmt/command.json",
+      "sha256": "79843007ab45381c2ede606dbea8f1fff03be9c944f7db4e5f4d04c2bbf6ccda"
+    },
+    "qualification/node-initialization/commands/006-scoped-rustfmt/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/006-scoped-rustfmt/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/006-scoped-rustfmt/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/006-scoped-rustfmt/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/007-cli-legacy-v2-default-status/command.json": {
+      "bytes": 2707,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/007-cli-legacy-v2-default-status/command.json",
+      "sha256": "271975dc0ab826ca95fb222160dea8bff04478ae4e1ee7d41779f7cb186c3699"
+    },
+    "qualification/node-initialization/commands/007-cli-legacy-v2-default-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/007-cli-legacy-v2-default-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/007-cli-legacy-v2-default-status/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/007-cli-legacy-v2-default-status/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/008-cli-legacy-v2-default-recover/command.json": {
+      "bytes": 2758,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/008-cli-legacy-v2-default-recover/command.json",
+      "sha256": "7a09221580adde4331c51718cc0cab85112c195c286bd438fe587bb84d14de2f"
+    },
+    "qualification/node-initialization/commands/008-cli-legacy-v2-default-recover/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/008-cli-legacy-v2-default-recover/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/008-cli-legacy-v2-default-recover/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/008-cli-legacy-v2-default-recover/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/009-cli-legacy-v2-selected-status/command.json": {
+      "bytes": 2758,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/009-cli-legacy-v2-selected-status/command.json",
+      "sha256": "2a852cbba1822331547d12fd1728633e4bb4f132c8396e9de2a290d6f1d98cd8"
+    },
+    "qualification/node-initialization/commands/009-cli-legacy-v2-selected-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/009-cli-legacy-v2-selected-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/009-cli-legacy-v2-selected-status/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/009-cli-legacy-v2-selected-status/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/010-cli-legacy-v2-selected-recover/command.json": {
+      "bytes": 2715,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/010-cli-legacy-v2-selected-recover/command.json",
+      "sha256": "a996b6f0eb2917eb770f9f2f33c5ed52867e3011497fdeb5144180cc0d5708c9"
+    },
+    "qualification/node-initialization/commands/010-cli-legacy-v2-selected-recover/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/010-cli-legacy-v2-selected-recover/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/010-cli-legacy-v2-selected-recover/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/010-cli-legacy-v2-selected-recover/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/011-cli-authenticated-v1-default-status/command.json": {
+      "bytes": 2741,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/011-cli-authenticated-v1-default-status/command.json",
+      "sha256": "e5fe18482251007217d5cc487ab062495fe3e3116ea354fea2710f4e880cae94"
+    },
+    "qualification/node-initialization/commands/011-cli-authenticated-v1-default-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/011-cli-authenticated-v1-default-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/011-cli-authenticated-v1-default-status/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/011-cli-authenticated-v1-default-status/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/012-cli-authenticated-v1-default-recover/command.json": {
+      "bytes": 2793,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/012-cli-authenticated-v1-default-recover/command.json",
+      "sha256": "936d548f65c44d1b59bb1ea836f8d954aedd6529665d07708ace8450a200b592"
+    },
+    "qualification/node-initialization/commands/012-cli-authenticated-v1-default-recover/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/012-cli-authenticated-v1-default-recover/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/012-cli-authenticated-v1-default-recover/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/012-cli-authenticated-v1-default-recover/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/013-cli-authenticated-v1-selected-status/command.json": {
+      "bytes": 2794,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/013-cli-authenticated-v1-selected-status/command.json",
+      "sha256": "6b607f4baefdfd64c2db13ef2fedc3daa84f7ef683d9c975e64435e0bc52c029"
+    },
+    "qualification/node-initialization/commands/013-cli-authenticated-v1-selected-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/013-cli-authenticated-v1-selected-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/013-cli-authenticated-v1-selected-status/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/013-cli-authenticated-v1-selected-status/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/014-cli-authenticated-v1-selected-recover/command.json": {
+      "bytes": 2749,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/014-cli-authenticated-v1-selected-recover/command.json",
+      "sha256": "77b006b8c2e50cafde1fad5b3827b02def41316f0169508139c9645f232d108a"
+    },
+    "qualification/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stdout.raw": {
+      "bytes": 855,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/014-cli-authenticated-v1-selected-recover/stdout.raw",
+      "sha256": "d0fac563c1748134631a675abf76877620edf964f0d03cbd762358bb7e60f1e5"
+    },
+    "qualification/node-initialization/commands/015-after-git-head/command.json": {
+      "bytes": 2290,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/015-after-git-head/command.json",
+      "sha256": "745cf0f08eab5f0ea1d2f05851035f6af68a525c247218ba10b077a3c732e34d"
+    },
+    "qualification/node-initialization/commands/015-after-git-head/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/015-after-git-head/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/015-after-git-head/stdout.raw": {
+      "bytes": 41,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/015-after-git-head/stdout.raw",
+      "sha256": "2a0bf288ecf8552afe1e2c6378f2c4d537076c5c57565b7b1bdbcbe92b5fe4cd"
+    },
+    "qualification/node-initialization/commands/016-after-git-index/command.json": {
+      "bytes": 2292,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/016-after-git-index/command.json",
+      "sha256": "2aa9c5a694a903fa12f2a3e9b27b2f4ab455c04370f14acd6f60678f18e8ee95"
+    },
+    "qualification/node-initialization/commands/016-after-git-index/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/016-after-git-index/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/016-after-git-index/stdout.raw": {
+      "bytes": 7849279,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/016-after-git-index/stdout.raw",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "qualification/node-initialization/commands/017-after-git-tracked-status/command.json": {
+      "bytes": 2337,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/017-after-git-tracked-status/command.json",
+      "sha256": "9c7876197c6fed17e6c77d13a0bbd91f40d2fd53213a1a0d7b1505ea5829ee82"
+    },
+    "qualification/node-initialization/commands/017-after-git-tracked-status/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/017-after-git-tracked-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/commands/017-after-git-tracked-status/stdout.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/commands/017-after-git-tracked-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/000-default-metadata/command.json": {
+      "bytes": 2565,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/000-default-metadata/command.json",
+      "sha256": "d578e36127e48aee1230fbd254c284c8ea66195c3c98c913229c28bf58a90e47"
+    },
+    "qualification/node-initialization/default-commands/commands/000-default-metadata/stderr.raw": {
+      "bytes": 156,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "sha256": "11fca5a9ed41b89c9405e220a9fd6b471fdc9e7641b3d830bfafc04e615ae753"
+    },
+    "qualification/node-initialization/default-commands/commands/000-default-metadata/stdout.raw": {
+      "bytes": 695946,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/000-default-metadata/stdout.raw",
+      "sha256": "ae844b4c0ef352563c3f69597519b0dbefa4b0a38906e4316df54d8e09f9719c"
+    },
+    "qualification/node-initialization/default-commands/commands/001-default-ordinary-build/command.json": {
+      "bytes": 2539,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/001-default-ordinary-build/command.json",
+      "sha256": "8f98b97b3a0ffa8c0203b716d059383b83e74049fa85fde693cfbc8a5a629fb2"
+    },
+    "qualification/node-initialization/default-commands/commands/001-default-ordinary-build/stderr.raw": {
+      "bytes": 4390,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/001-default-ordinary-build/stderr.raw",
+      "sha256": "c43892b984cd4a50dcf7ca6d22ccbc2abe8c7f13042640632b52853faea82c04"
+    },
+    "qualification/node-initialization/default-commands/commands/001-default-ordinary-build/stdout.raw": {
+      "bytes": 119854,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/001-default-ordinary-build/stdout.raw",
+      "sha256": "e2dc00f7379dd27bad78165ef7662a3842bd44d0ad1d682cf96160b971cdd528"
+    },
+    "qualification/node-initialization/default-commands/commands/002-default-unit-build/command.json": {
+      "bytes": 2516,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/002-default-unit-build/command.json",
+      "sha256": "f042a9855fc0bd16da468d3ea03af5e6e6d56cb96b995176af614095006dd130"
+    },
+    "qualification/node-initialization/default-commands/commands/002-default-unit-build/stderr.raw": {
+      "bytes": 4236,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/002-default-unit-build/stderr.raw",
+      "sha256": "47f8920f56c2662aae7b70217f95e61b967371d48ab3d72f9d9fb52ac9be1fcd"
+    },
+    "qualification/node-initialization/default-commands/commands/002-default-unit-build/stdout.raw": {
+      "bytes": 117968,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/002-default-unit-build/stdout.raw",
+      "sha256": "0158c1a3ef3f046404e9c27a802b7b644c8d8220d6d9e1caf1f01e5e56a64c65"
+    },
+    "qualification/node-initialization/default-commands/commands/003-default-integration-build/command.json": {
+      "bytes": 2564,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/003-default-integration-build/command.json",
+      "sha256": "33f3306bf2a02a1dbb660269e7a79534fa8436e6bbdca10cbcd6b79ec8417276"
+    },
+    "qualification/node-initialization/default-commands/commands/003-default-integration-build/stderr.raw": {
+      "bytes": 4235,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/003-default-integration-build/stderr.raw",
+      "sha256": "8e2bb474defe35160a21a79a5e171f600ffbfd81ed105520f82c2f0cbeda86c2"
+    },
+    "qualification/node-initialization/default-commands/commands/003-default-integration-build/stdout.raw": {
+      "bytes": 121547,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/003-default-integration-build/stdout.raw",
+      "sha256": "7906aa24c5c84788dded977b383eb123bc12c8e08771735d64a662e3555356c8"
+    },
+    "qualification/node-initialization/default-commands/commands/004-default-unit-roster/command.json": {
+      "bytes": 2423,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/004-default-unit-roster/command.json",
+      "sha256": "1e5e9dfa00d70907e1ab7c86269de7c4b7f1cd50634da91e36f4f914d4069d1d"
+    },
+    "qualification/node-initialization/default-commands/commands/004-default-unit-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/004-default-unit-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/004-default-unit-roster/stdout.raw": {
+      "bytes": 477,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/004-default-unit-roster/stdout.raw",
+      "sha256": "a6cb5d6813722803fac046e7f2d949409edda2b84b3088fc8f47561cc6e97b13"
+    },
+    "qualification/node-initialization/default-commands/commands/005-default-ignored-child-roster/command.json": {
+      "bytes": 2523,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/005-default-ignored-child-roster/command.json",
+      "sha256": "ee69f7e0dc297416a118ea39cec93a968ea88c68d7820e009f817265cbf6e550"
+    },
+    "qualification/node-initialization/default-commands/commands/005-default-ignored-child-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/005-default-ignored-child-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/005-default-ignored-child-roster/stdout.raw": {
+      "bytes": 95,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/005-default-ignored-child-roster/stdout.raw",
+      "sha256": "89ced34f15bfdc607cc8c0404a02ac628c335bcf556915b6e28af99c6eda9848"
+    },
+    "qualification/node-initialization/default-commands/commands/006-default-integration-roster/command.json": {
+      "bytes": 2504,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/006-default-integration-roster/command.json",
+      "sha256": "0dba21c685446a692315f9318fa9d680f0761f84338ec8bb87d13056e1f5a447"
+    },
+    "qualification/node-initialization/default-commands/commands/006-default-integration-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/006-default-integration-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/006-default-integration-roster/stdout.raw": {
+      "bytes": 92,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/006-default-integration-roster/stdout.raw",
+      "sha256": "4c41fad37d7879182b3150caf0a7832b7db7efbf8388cc67c89d94af8390fc2e"
+    },
+    "qualification/node-initialization/default-commands/commands/007-default-unit-test-0/command.json": {
+      "bytes": 2529,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/007-default-unit-test-0/command.json",
+      "sha256": "c30cf5be2c00441ee6eabc2b6af6f5394f577372d29e2eb00328302339644f13"
+    },
+    "qualification/node-initialization/default-commands/commands/007-default-unit-test-0/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/007-default-unit-test-0/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/007-default-unit-test-0/stdout.raw": {
+      "bytes": 216,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/007-default-unit-test-0/stdout.raw",
+      "sha256": "f4e7fa00d3dd02db0ca44d07b0fe27ae792ffb21e3cea3c89aeaa185ac2becfa"
+    },
+    "qualification/node-initialization/default-commands/commands/008-default-unit-test-1/command.json": {
+      "bytes": 2518,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/008-default-unit-test-1/command.json",
+      "sha256": "1819fd045e94e07b4ed23235a830b421dc97fd19793a195d73eafad1e6142be0"
+    },
+    "qualification/node-initialization/default-commands/commands/008-default-unit-test-1/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/008-default-unit-test-1/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/008-default-unit-test-1/stdout.raw": {
+      "bytes": 206,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/008-default-unit-test-1/stdout.raw",
+      "sha256": "1e18f1618b3c548081170b91fc2d98c1729eb007ffc0b32cfa7fc6b12a69c060"
+    },
+    "qualification/node-initialization/default-commands/commands/009-default-unit-test-2/command.json": {
+      "bytes": 2527,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/009-default-unit-test-2/command.json",
+      "sha256": "045fc0f432bdec5480cca671241a4d3b37c1e89871cab89b68f5f7cb45bdade9"
+    },
+    "qualification/node-initialization/default-commands/commands/009-default-unit-test-2/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/009-default-unit-test-2/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/009-default-unit-test-2/stdout.raw": {
+      "bytes": 215,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/009-default-unit-test-2/stdout.raw",
+      "sha256": "51fb7cb51605db9a27b03bd9f8848d92211b22a8159f30d8761edf14c6262a9a"
+    },
+    "qualification/node-initialization/default-commands/commands/010-default-unit-test-3/command.json": {
+      "bytes": 2540,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/010-default-unit-test-3/command.json",
+      "sha256": "d7eb1331f7de36359a2f16bfd09e3fd25b29a8b1f39dc754cd658178f8ebd491"
+    },
+    "qualification/node-initialization/default-commands/commands/010-default-unit-test-3/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/010-default-unit-test-3/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/010-default-unit-test-3/stdout.raw": {
+      "bytes": 228,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/010-default-unit-test-3/stdout.raw",
+      "sha256": "525d77c9dc943e664219f793862729774f7310302a8c4d7d0a0cacb0e8fbb42a"
+    },
+    "qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/command.json": {
+      "bytes": 2559,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/011-default-initialization-process-cuts/command.json",
+      "sha256": "8d8e23531bd18c6be8b6f2231c044b6be267a154ccfebca8f6135d81ac371654"
+    },
+    "qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stdout.raw": {
+      "bytes": 339,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/011-default-initialization-process-cuts/stdout.raw",
+      "sha256": "09f7e9c7ca438d6e6844dd81853ef1f4834fdac53b16bd8e1a06439379e89d4c"
+    },
+    "qualification/node-initialization/default-commands/commands/012-default-strict-clippy/command.json": {
+      "bytes": 2616,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/012-default-strict-clippy/command.json",
+      "sha256": "28f52bd0b7b856e369a46dbdf85c3989416fef0be2ad5032e4aeb83b1d85f070"
+    },
+    "qualification/node-initialization/default-commands/commands/012-default-strict-clippy/stderr.raw": {
+      "bytes": 4390,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/012-default-strict-clippy/stderr.raw",
+      "sha256": "8c40b88fb02d95928d6236aa70f71e1639b46d542411c9dad879b38e6ba21cb1"
+    },
+    "qualification/node-initialization/default-commands/commands/012-default-strict-clippy/stdout.raw": {
+      "bytes": 112076,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default-commands/commands/012-default-strict-clippy/stdout.raw",
+      "sha256": "0b5aa07e7fb3571aa1f0270c46c8833d07bc82ff917074133f7259d5ab0feb8e"
+    },
+    "qualification/node-initialization/default/cargo-metadata.json": {
+      "bytes": 1113552,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/cargo-metadata.json",
+      "sha256": "e13a42736c8bdf0f1395da53780f4ae8fa16288e431b31ca30ac501e72a11b87"
+    },
+    "qualification/node-initialization/default/integration/build-script-output.raw": {
+      "bytes": 5538,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/integration/build-script-output.raw",
+      "sha256": "23bd5bee6b9635e1532739eb27352177e147194f6f94b678de9d5ebc0a494bd5"
+    },
+    "qualification/node-initialization/default/ordinary/build-script-output.raw": {
+      "bytes": 5535,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/ordinary/build-script-output.raw",
+      "sha256": "61a52e5757fde2130d594882559e7ff95c4f801934207e2730a68aa5a791d7d5"
+    },
+    "qualification/node-initialization/default/unit/build-script-output.raw": {
+      "bytes": 5531,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/default/unit/build-script-output.raw",
+      "sha256": "e7b7bfb3c31d42527ac6960ce8e02ae4dab7680de12528d0e8c5533495cddaf6"
+    },
+    "qualification/node-initialization/result.json": {
+      "bytes": 1127492,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/result.json",
+      "sha256": "fab5b37cca25492d471bca6f36db25c5a0a322d616d878f95b80e0a41e8a9c3d"
+    },
+    "qualification/node-initialization/selected-commands/commands/000-selected-metadata/command.json": {
+      "bytes": 2681,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/000-selected-metadata/command.json",
+      "sha256": "c8345aceb0140d6e6103446a4e862e2e477fecb69a1b0fc2fa33813772f2271b"
+    },
+    "qualification/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw": {
+      "bytes": 104,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "sha256": "e237bf68452f394ffe54e018832419d40907390b5a98d44e8939943ca20bf452"
+    },
+    "qualification/node-initialization/selected-commands/commands/000-selected-metadata/stdout.raw": {
+      "bytes": 696000,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/000-selected-metadata/stdout.raw",
+      "sha256": "b4d51d2e3927b0987215bdb158aa4294356a0a033cc122d337f91824d3346875"
+    },
+    "qualification/node-initialization/selected-commands/commands/001-selected-ordinary-build/command.json": {
+      "bytes": 2640,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/001-selected-ordinary-build/command.json",
+      "sha256": "9bd1580dc0d253e466c155fbbf22d39b92883e5f6bf1b63ed1a58fcb84bfa0fa"
+    },
+    "qualification/node-initialization/selected-commands/commands/001-selected-ordinary-build/stderr.raw": {
+      "bytes": 4390,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/001-selected-ordinary-build/stderr.raw",
+      "sha256": "06836ef4e4f2703e9e444def8960e53bc64eeae7b5496c547f4b231375aa64ab"
+    },
+    "qualification/node-initialization/selected-commands/commands/001-selected-ordinary-build/stdout.raw": {
+      "bytes": 120488,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/001-selected-ordinary-build/stdout.raw",
+      "sha256": "9b44618f9a15c30d8412fd48ee1b847b0455a90e5234eceb0e14a810747109ea"
+    },
+    "qualification/node-initialization/selected-commands/commands/002-selected-unit-build/command.json": {
+      "bytes": 2617,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/002-selected-unit-build/command.json",
+      "sha256": "90ae85e3932b67248c890be45c0a0f0aa78d10d442e80e894affcc89f75be9a7"
+    },
+    "qualification/node-initialization/selected-commands/commands/002-selected-unit-build/stderr.raw": {
+      "bytes": 4236,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/002-selected-unit-build/stderr.raw",
+      "sha256": "0a182d1a4d3baeb8df2511098892ce756e94b202463a20953de1e441f392bb1a"
+    },
+    "qualification/node-initialization/selected-commands/commands/002-selected-unit-build/stdout.raw": {
+      "bytes": 118570,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/002-selected-unit-build/stdout.raw",
+      "sha256": "b142312709e0e5796415f574fb5483a2875ce87287c9d5242dab221785030adf"
+    },
+    "qualification/node-initialization/selected-commands/commands/003-selected-integration-build/command.json": {
+      "bytes": 2665,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/003-selected-integration-build/command.json",
+      "sha256": "f23b145ab3bcdf4ba2f2643acb4075248f223937ede5c59af8385419f81c08ec"
+    },
+    "qualification/node-initialization/selected-commands/commands/003-selected-integration-build/stderr.raw": {
+      "bytes": 4235,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/003-selected-integration-build/stderr.raw",
+      "sha256": "89b29020bb7973c5a11d052006619930a6b120db221edcf779b0e7fae2152e36"
+    },
+    "qualification/node-initialization/selected-commands/commands/003-selected-integration-build/stdout.raw": {
+      "bytes": 122212,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/003-selected-integration-build/stdout.raw",
+      "sha256": "dd1f1bd3ecce7157c4a59d10155031a7285b95447de153ceea57a364d32d9ee4"
+    },
+    "qualification/node-initialization/selected-commands/commands/004-selected-unit-roster/command.json": {
+      "bytes": 2476,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/004-selected-unit-roster/command.json",
+      "sha256": "b3744eeb64a91e6006c5d5de692fffa977d300451886f6fce2addf47a7cbc4cd"
+    },
+    "qualification/node-initialization/selected-commands/commands/004-selected-unit-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/004-selected-unit-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/004-selected-unit-roster/stdout.raw": {
+      "bytes": 477,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/004-selected-unit-roster/stdout.raw",
+      "sha256": "a6cb5d6813722803fac046e7f2d949409edda2b84b3088fc8f47561cc6e97b13"
+    },
+    "qualification/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/command.json": {
+      "bytes": 2576,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/command.json",
+      "sha256": "7fc3cd52f45279ffc74634502d1f139d9c5837850f52f75f4644d92230104c55"
+    },
+    "qualification/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stdout.raw": {
+      "bytes": 95,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/005-selected-ignored-child-roster/stdout.raw",
+      "sha256": "89ced34f15bfdc607cc8c0404a02ac628c335bcf556915b6e28af99c6eda9848"
+    },
+    "qualification/node-initialization/selected-commands/commands/006-selected-integration-roster/command.json": {
+      "bytes": 2557,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/006-selected-integration-roster/command.json",
+      "sha256": "bda66ac24a98c5adc3a122082f13b00df9ef052c219af21d9e5647e1a3b63198"
+    },
+    "qualification/node-initialization/selected-commands/commands/006-selected-integration-roster/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/006-selected-integration-roster/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/006-selected-integration-roster/stdout.raw": {
+      "bytes": 92,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/006-selected-integration-roster/stdout.raw",
+      "sha256": "4c41fad37d7879182b3150caf0a7832b7db7efbf8388cc67c89d94af8390fc2e"
+    },
+    "qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/command.json": {
+      "bytes": 2583,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/007-selected-unit-test-0/command.json",
+      "sha256": "7e268109a23416fe8b9268f644e5f317507471f9fec53fe4a5195ebf3fd65a03"
+    },
+    "qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/007-selected-unit-test-0/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/007-selected-unit-test-0/stdout.raw": {
+      "bytes": 216,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/007-selected-unit-test-0/stdout.raw",
+      "sha256": "c122b039ff934c30527f19109e129c0306fdeeb637c733adb38ca88b6670dffd"
+    },
+    "qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/command.json": {
+      "bytes": 2571,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/008-selected-unit-test-1/command.json",
+      "sha256": "f723625400047a79bd0e9d49bc3f3c293e37445c6186e4564acd7cadb96af108"
+    },
+    "qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/008-selected-unit-test-1/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/008-selected-unit-test-1/stdout.raw": {
+      "bytes": 206,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/008-selected-unit-test-1/stdout.raw",
+      "sha256": "84eec7c0168b357cbfb2bd525f9903542b1c8e1f6e1d3b67dd58fe51438eb8d3"
+    },
+    "qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/command.json": {
+      "bytes": 2579,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/009-selected-unit-test-2/command.json",
+      "sha256": "1670dcb3c1f5d1097e8087b1bb0e17e9c83816bc01306d3c50a1428b17b9b781"
+    },
+    "qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/009-selected-unit-test-2/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/009-selected-unit-test-2/stdout.raw": {
+      "bytes": 215,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/009-selected-unit-test-2/stdout.raw",
+      "sha256": "82bcd76008ede01b8e72edbbcc9d81be755e6a7afecabd9842e3518e8f73408b"
+    },
+    "qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/command.json": {
+      "bytes": 2594,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/010-selected-unit-test-3/command.json",
+      "sha256": "0d4d1e86d55a12c71496befc7ba5759e33e2b8d4fb7ded2d634008209d811acd"
+    },
+    "qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/010-selected-unit-test-3/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/010-selected-unit-test-3/stdout.raw": {
+      "bytes": 228,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/010-selected-unit-test-3/stdout.raw",
+      "sha256": "52cb609fa1bdc2f91f5a10ba4e869eb30fba896972521a96aea18bd80270724b"
+    },
+    "qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/command.json": {
+      "bytes": 2612,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/command.json",
+      "sha256": "a3b2bbcf7ae8acca738dc96c6ad27b2f7f234335a1a5522ba2e873642009ff6e"
+    },
+    "qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stdout.raw": {
+      "bytes": 339,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/011-selected-initialization-process-cuts/stdout.raw",
+      "sha256": "e144b8c14cbb3c7bd22333fdbdd554ed130a72cbae0351c55765b1d699fc2771"
+    },
+    "qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/command.json": {
+      "bytes": 2716,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/012-selected-strict-clippy/command.json",
+      "sha256": "b9fddc6c55cbac945a2f8028d2b48c2a699687899e237800a0803e47e3032f23"
+    },
+    "qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/stderr.raw": {
+      "bytes": 4390,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/012-selected-strict-clippy/stderr.raw",
+      "sha256": "7dafa948f941a81b6cf0ed2ddd62f75f9ad314f9c7f5d44376ff5c0da5bf863e"
+    },
+    "qualification/node-initialization/selected-commands/commands/012-selected-strict-clippy/stdout.raw": {
+      "bytes": 112668,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected-commands/commands/012-selected-strict-clippy/stdout.raw",
+      "sha256": "c97e34bd942880e48b71b09dd4f0c0de5443b9ef8e1ceca558aba4999a94df76"
+    },
+    "qualification/node-initialization/selected/cargo-metadata.json": {
+      "bytes": 1113628,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/cargo-metadata.json",
+      "sha256": "d5e5136ad9012374e6cd9fb2ec191f2525c39d654ea5310156fc8c99c968e07c"
+    },
+    "qualification/node-initialization/selected/integration/build-script-output.raw": {
+      "bytes": 153280,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/integration/build-script-output.raw",
+      "sha256": "6a64b5c9cd2ed0bceb9bd81468a9dec0782e60a074b62f3f8dc55c245c86212d"
+    },
+    "qualification/node-initialization/selected/integration/linked-native.a": {
+      "bytes": 47426,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/integration/linked-native.a",
+      "sha256": "ef3f0b0168dd3ec047c1a57d0f7acb2eb01bd9e454c6a173f230f0591cecd0f4"
+    },
+    "qualification/node-initialization/selected/ordinary/build-script-output.raw": {
+      "bytes": 153274,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/ordinary/build-script-output.raw",
+      "sha256": "8841a369e85303f56bdb156253893042ac8e76cdaf31e36f83910c98d5508141"
+    },
+    "qualification/node-initialization/selected/ordinary/linked-native.a": {
+      "bytes": 47426,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/ordinary/linked-native.a",
+      "sha256": "ef3f0b0168dd3ec047c1a57d0f7acb2eb01bd9e454c6a173f230f0591cecd0f4"
+    },
+    "qualification/node-initialization/selected/unit/build-script-output.raw": {
+      "bytes": 153266,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/unit/build-script-output.raw",
+      "sha256": "bd59143d0015c717a7a1dc85e8715465eecdec98991a7f30b8c53d9558598c67"
+    },
+    "qualification/node-initialization/selected/unit/linked-native.a": {
+      "bytes": 47426,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/selected/unit/linked-native.a",
+      "sha256": "ef3f0b0168dd3ec047c1a57d0f7acb2eb01bd9e454c6a173f230f0591cecd0f4"
+    },
+    "qualification/node-initialization/targets/default/.rustc_info.json": {
+      "bytes": 1727,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/targets/default/.rustc_info.json",
+      "sha256": "81e4e51aea02bcc7043bf9c907a3328226b45052a2a129d8bb8fda8f0623e9e0"
+    },
+    "qualification/node-initialization/targets/selected/.rustc_info.json": {
+      "bytes": 1727,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization/targets/selected/.rustc_info.json",
+      "sha256": "096ac4c6d9372145542f1df915250cbe0a1d1f0130adad0c082e663034c70f6d"
+    },
+    "qualification/original-elf-identities.json": {
+      "bytes": 2708,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/original-elf-identities.json",
+      "sha256": "5a7e98aab04baea0afcdd2186189144678e41d2ae04767ecb4234f45283368a1"
+    },
+    "qualification/plan.json": {
+      "bytes": 5509,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/plan.json",
+      "sha256": "b94dcab2c85126713b0aef669f177ea25b5d97ade827df5af6ba03ed24e9b323"
+    },
+    "qualification/sources.after.json": {
+      "bytes": 814492,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/sources.after.json",
+      "sha256": "2357a30d16d9f13ba737fe344fc8b0fba0ef5ebd2870a5eb40d3b92069e97299"
+    },
+    "qualification/sources.before.json": {
+      "bytes": 1207386,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/sources.before.json",
+      "sha256": "d05ad6b0c1487fbf5179149eaf185231cbca59ed6034ff793ff1ca65ed7e1c2f"
+    },
+    "qualification/stages/cli-build.json": {
+      "bytes": 3935,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/cli-build.json",
+      "sha256": "87ab263af7dbf4786ff57bfd34b3a422be77f138a8f6c40571577735b745f5ae"
+    },
+    "qualification/stages/cli-functional-tests.json": {
+      "bytes": 4332,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/cli-functional-tests.json",
+      "sha256": "75b4148e123dca0a3e08a07f573461c671e82aa484eacad06e72bca4ace1ba9c"
+    },
+    "qualification/stages/cli-scoped-clippy.json": {
+      "bytes": 3832,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/cli-scoped-clippy.json",
+      "sha256": "ef7002adb8befeaf29988f89e329b77def18c2e0ad13f1ced3017fbd53469a69"
+    },
+    "qualification/stages/cli-test-roster.json": {
+      "bytes": 4173,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/cli-test-roster.json",
+      "sha256": "58b09f9db04e18cf9ae4ec1371b7bd28d1ca08ab7277a89bc4ffaeef769b6607"
+    },
+    "qualification/stages/cli-workspace-metadata.json": {
+      "bytes": 3819,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/cli-workspace-metadata.json",
+      "sha256": "11c810464c4c94ba86121914c765561269b2e6f6bdf4d8fe21f22160be595afd"
+    },
+    "qualification/stages/default-account-query.json": {
+      "bytes": 5505,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-account-query.json",
+      "sha256": "9a75e21255ff2d6d87899ec5972c492c848af3f4bd10b9b0bab736f274ba798b"
+    },
+    "qualification/stages/default-active-state-integration.json": {
+      "bytes": 4004,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-active-state-integration.json",
+      "sha256": "6903558b36f83df8f9b277507a58a25bcc57cbfd60a9c45febe58e010742565a"
+    },
+    "qualification/stages/default-broader-clippy.json": {
+      "bytes": 3776,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-broader-clippy.json",
+      "sha256": "614cbd23f5390a8d47cae198d4688b6b1bd568fca8939d1a9d34ace087092ccd"
+    },
+    "qualification/stages/default-error-classification.json": {
+      "bytes": 4033,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-error-classification.json",
+      "sha256": "7a482c046e2608488ef906ce3167844a234c15f62c5edeaa0e83277cd4fbb357"
+    },
+    "qualification/stages/default-readback-cancellation.json": {
+      "bytes": 4050,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-readback-cancellation.json",
+      "sha256": "d72459ab558294649e803dc543ed919c9342e839da489c17b81644b36398c09b"
+    },
+    "qualification/stages/default-readback-final-write.json": {
+      "bytes": 4032,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-readback-final-write.json",
+      "sha256": "d4aab09f5743b8cddeef3dd911f2eae0d0719e072e3da808500f43b24ec175b9"
+    },
+    "qualification/stages/default-readback-roles.json": {
+      "bytes": 4065,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/default-readback-roles.json",
+      "sha256": "9b8c9eff0085cdd14e763f330519e9873e9f043a457a628c267f151d76b625ef"
+    },
+    "qualification/stages/node-initialization-qualification.json": {
+      "bytes": 4871,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/node-initialization-qualification.json",
+      "sha256": "cacf09ac82613f44f6abbbb5d15f14d6f35779fd7f6585888c3978a2827bc9b9"
+    },
+    "qualification/stages/preflight.json": {
+      "bytes": 3462,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/preflight.json",
+      "sha256": "d20768bdf20b8cb48f0da181c759efce9c91bfcbde84bbc5f9f0922ffcc1097c"
+    },
+    "qualification/stages/selected-account-query.json": {
+      "bytes": 5558,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-account-query.json",
+      "sha256": "28b96d43dc7338d2bbba088839b9c02944e05890a065d638ff4c828fae13a0a2"
+    },
+    "qualification/stages/selected-active-state-integration.json": {
+      "bytes": 4057,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-active-state-integration.json",
+      "sha256": "8d21f86f7e8c8b96c995fdb980d9eacce79a72d8d0b14746a91baa6db26c677e"
+    },
+    "qualification/stages/selected-error-classification.json": {
+      "bytes": 4085,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-error-classification.json",
+      "sha256": "650a184ea4f52ef54254ecaccbd3017e3db55ee900d550ad6e1e6079149c7f8a"
+    },
+    "qualification/stages/selected-readback-cancellation.json": {
+      "bytes": 4102,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-readback-cancellation.json",
+      "sha256": "83d218df06b6fc67f2244cf8a28c065b6d26d0ae270e8f2357fa21710f9eebe3"
+    },
+    "qualification/stages/selected-readback-final-write.json": {
+      "bytes": 4087,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-readback-final-write.json",
+      "sha256": "5981801257e78515a99b28b61c3d1a952f7003c6994b445e8131abf4b91f30f4"
+    },
+    "qualification/stages/selected-readback-roles.json": {
+      "bytes": 4118,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/selected-readback-roles.json",
+      "sha256": "f36e4b9acf06ea1dde492bd47d505ef651d023f87e25dd7870c46ee79f9fa372"
+    },
+    "qualification/stages/standalone-qualification.json": {
+      "bytes": 4394,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/standalone-qualification.json",
+      "sha256": "b9cb3bc72b3eae4387959f8f36fe54fda3584e2868831c973c0f06e1c3071287"
+    },
+    "qualification/stages/workspace-fmt.json": {
+      "bytes": 3661,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/workspace-fmt.json",
+      "sha256": "130fa543910459c253a8b8339e89d9e5703e3cf8e7ce04a663b973fce7de2e06"
+    },
+    "qualification/stages/workspace-metadata.json": {
+      "bytes": 3774,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/stages/workspace-metadata.json",
+      "sha256": "dff5e3ba117e6f94f35354dc99f5e0494ad185fa8d96d9f3828bed87e09bdf3a"
+    },
+    "qualification/standalone/current-source-controls.json": {
+      "bytes": 481,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/current-source-controls.json",
+      "sha256": "c94be698faf2b950934ff60497685d20ce3e6c21594b06d16469a1dcde1f45b8"
+    },
+    "qualification/standalone/current-source-controls.stderr": {
+      "bytes": 2809,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/current-source-controls.stderr",
+      "sha256": "e34fd75563f5957b7ba6eb566cb6e901ba18e8757677b8bab0a443784a82d51f"
+    },
+    "qualification/standalone/current-source-controls.stdout": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/current-source-controls.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/historical-original-source.json": {
+      "bytes": 2232,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-source.json",
+      "sha256": "5501ffd7c6b2ad598437a044dc315804b8137e6cbb5477828a940da2c7666d6e"
+    },
+    "qualification/standalone/historical-original-tests.json": {
+      "bytes": 532,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-tests.json",
+      "sha256": "4183a40d0d3144ff868ce7e1a7847feaae1f8e915de40ff63e635182dfab96f7"
+    },
+    "qualification/standalone/historical-original-tests.stderr": {
+      "bytes": 412,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-tests.stderr",
+      "sha256": "33bf3220d5a939bffb8a7a81f81cea63b04b4344470305fccb6a9257588c0b25"
+    },
+    "qualification/standalone/historical-original-tests.stdout": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/historical-original-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/preflight.json": {
+      "bytes": 353,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/preflight.json",
+      "sha256": "fda17c9b2ac9d4463f302d6b5cc650dd511809898c94f6db17fcc665184e6605"
+    },
+    "qualification/standalone/preflight.stderr": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/preflight.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/preflight.stdout": {
+      "bytes": 171,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/preflight.stdout",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    "qualification/standalone/pure.json": {
+      "bytes": 421,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/pure.json",
+      "sha256": "8ccc4d2104c62059bf0e3d88c53b713644aefeadccbac687ab024c2fcac1bb71"
+    },
+    "qualification/standalone/pure.stderr": {
+      "bytes": 438,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/pure.stderr",
+      "sha256": "f150bf9907545daa0fd81f2d75eab6348376a8471dd35de176371923d31d1e92"
+    },
+    "qualification/standalone/pure.stdout": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/pure.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/report.json": {
+      "bytes": 10391,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/report.json",
+      "sha256": "d9532b7c0bb5be219b0b4cd44fe0ad7a557d34d8f198922d3f4cf74e6811a5bf"
+    },
+    "qualification/standalone/rust-build.json": {
+      "bytes": 966,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-build.json",
+      "sha256": "c611fb4be1cce6bb0794bf690852992d2d02c795a46c6f05ce12b3f80e700dcf"
+    },
+    "qualification/standalone/rust-build.stderr": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/rust-build.stdout": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/rust-execute.json": {
+      "bytes": 470,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-execute.json",
+      "sha256": "a13b95386ce642c9f3ccf8887956c5d46615172d041af54753833d22b30c1f3a"
+    },
+    "qualification/standalone/rust-execute.stderr": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-execute.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/rust-execute.stdout": {
+      "bytes": 786,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rust-execute.stdout",
+      "sha256": "51c0843e5608e88397103b35dceea3ff23c22de276bf2cc93baebfd4e87b3c05"
+    },
+    "qualification/standalone/rustc-version.json": {
+      "bytes": 423,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rustc-version.json",
+      "sha256": "e8e861ac70820653599b292e0e69e6eee24a96ecc7e3310495330c9ef0ef95f8"
+    },
+    "qualification/standalone/rustc-version.stderr": {
+      "bytes": 0,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rustc-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "qualification/standalone/rustc-version.stdout": {
+      "bytes": 196,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/standalone/rustc-version.stdout",
+      "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+    },
+    "qualification/summary.json": {
+      "bytes": 106038,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/summary.json",
+      "sha256": "4c2c10d09469a4352f10143bbe4fe1c50b86a0c3680034b5f027f0155d2f9959"
+    },
+    "runtime/status.json": {
+      "bytes": 732,
+      "mode": 384,
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-384220a-v4-runtime-status.json",
+      "sha256": "9828e317b7e1308b9e91cf4d8a779ec8a4ee25867ed97206f93ceda5d6483314"
+    }
+  },
+  "original_job": "1a2a377ac82-d253-13d3a",
+  "original_stage_count": 23,
+  "original_status": "PASS",
+  "project_code_executed_by_archiver": false,
+  "repository_modified_by_archiver": false,
+  "research_targets_executed": 0,
+  "schema": "chain-cli-native-completed-evidence-transfer-v1",
+  "scope": "Original V4 result/logs/controller and full provenance identities; no rerun or production claim",
+  "source_and_evidence_interval_unchanged": true,
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "source_git_after": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_git_before": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "tests_executed_by_archiver": 0
+}

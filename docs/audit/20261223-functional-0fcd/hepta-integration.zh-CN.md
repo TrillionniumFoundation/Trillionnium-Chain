@@ -180,3 +180,9 @@ Hepta main 已到 `8ff72549f6972c29fa4466e1b77be918ad353b83`（提交时间 11:3
 **本次收尾观察未运行测试。** 原 67 项仍属于原审计来源，前一节的 checker 10/10 仍属于固定 d7 源码，仓库记录的 Rust 65/65 仍属于其原执行快照；三者均不能改称在 8ff 上重新执行，更不能提升为完整产品、native/HIA 或 hosted CI 验收。新范围记录另披露 Colab 科学子进程启动前的 `public_resource_contract_mismatch`，保留后续 `FileNotFoundError`，停止／释放仍未确认；这是仓库新增诊断，本轮未独立复验云端状态。[范围记录原件](hepta-final-ref/final-ref-observation-evidence/source-8ff/SCOPE.json)；[未闭合出口原件](hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md)。
 
 归档保持已取回原件及其字节身份，不扩充为全部研究文档镜像；原件中未归档的相对引用仍以观察 JSON 所列固定 SHA 上游 URL 为准。这是上述时间点的引用观察，后续移动的 ref 需要新的记录。
+
+## 后续引用复核与本轮 CLI 接线的实际范围
+
+2026-12-23 14:07:54–14:08:20 UTC（纽约 09:07:54–09:08:20），再次只读查询确认 Chain main `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`、HIA 开发线 `8089632b9307882fdade69e20d951bcdcf6d3d15`、Hepta main `8ff72549f6972c29fa4466e1b77be918ad353b83` 均未变化；PR 949 仍 open/draft、未合并、blocked。此次仅核对引用，没有重新运行旧测试，也没有改变两仓 owner 状态。[原 API 输出及观察记录](evidence/upstream-ref-observation-c-v1/report.json)。
+
+本轮 C `384220a665ef27bd830a0e873829c550fefea9b0` 新增普通实验性 BEP52 complete-release CLI，闭合从显式独立 pins/端点到缓存获取、完整回读与不覆盖既有文件的完成标记这一段。TCV1 标记是内容交付结果；它不代替原 Hepta coordinator 的 Selection、持久 CURRENT/FinalUse、资金和实际 NextUse。跨仓学习闭环仍须由原 Hepta owner 负责后续采用，NoUpdate 仍须实际使用保留版本。C 的来源与原生结果在[综合审计](audit.zh-CN.md)分别登记，不能计作 Hepta 8ff 的原生执行或独立消费者验收。

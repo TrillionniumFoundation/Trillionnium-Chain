@@ -1,0 +1,37 @@
+{
+  "schema": "chain-upstream-partial-read-explanation-v1",
+  "source_job": "1a2a37fcede-d253-13df8",
+  "original_job_state": "failed",
+  "original_exit_code": 1,
+  "original_report_preserved": true,
+  "observation_started_utc": "2026-12-23T15:23:13Z",
+  "observation_finished_utc": "2026-12-23T15:23:42Z",
+  "ref_reads": {
+    "chain-main": {
+      "ref": "refs/heads/main",
+      "observed_head": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "matches_previous": true,
+      "source_bytes": 380,
+      "source_sha256": "c260855cbef265d16c771e89fe6d089593e82f2fae3a5d3d32d415fad0f1f222"
+    },
+    "chain-hia": {
+      "ref": "refs/heads/feature/chain-hia-native",
+      "observed_head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+      "matches_previous": true,
+      "source_bytes": 449,
+      "source_sha256": "827715d37c2cd918588a5b6e224b108a876b1527fd57c930f575959b843e81b1"
+    },
+    "hepta-main": {
+      "ref": "refs/heads/main",
+      "observed_head": "8ff72549f6972c29fa4466e1b77be918ad353b83",
+      "matches_previous": true,
+      "source_bytes": 376,
+      "source_sha256": "37742fb93c841402583cc025ca4fc3b2e361614eea923b949889ab3d35e422a6"
+    }
+  },
+  "all_three_ref_reads_succeeded": true,
+  "pr949_read_succeeded": false,
+  "pr949_failure": "HTTP403 primary API rate limit exceeded",
+  "pr949_last_successful_observation": "2026-12-23 14:07:54–14:08:20 UTC; see v1 originals",
+  "project_tests_run": 0
+}

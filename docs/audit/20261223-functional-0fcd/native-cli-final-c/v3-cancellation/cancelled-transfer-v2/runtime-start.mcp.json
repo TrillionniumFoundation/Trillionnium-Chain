@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-cancelled-v2.py\",\n      \"--helpers\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-helpers.py\",\n      \"--runtime-status\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-status.json\",\n      \"--runtime-stdout\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stdout.raw\",\n      \"--runtime-stderr\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stderr.raw\"\n    ],\n    \"created_unix_ms\": 1798039663087,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a383f1ef-d253-13e68\",\n    \"idempotency_key\": \"chain-cli-native-c-v3-cancelled-archive-v2-0fcd-20261223\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a383f1ef-d253-13e68\",\n    \"request_digest\": \"7fda4e5d4bf6eede140a84904e56986b0fc4ad324e4707f53e260126f21c3470\",\n    \"request_fingerprint\": 9212762150353170142,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a383f1ef-d253-13e68\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a383f1ef-d253-13e68\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

@@ -1,0 +1,154 @@
+{
+  "base_commit": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "checks": [
+    {
+      "label": "before",
+      "old_audit_unchanged": 669,
+      "protected_unchanged": 2303
+    },
+    {
+      "label": "after-sync",
+      "old_audit_unchanged": 669,
+      "protected_unchanged": 2297
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "preflight-before",
+      "returncode": 0,
+      "seconds": 0.0990371210500598,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "initial-status",
+      "returncode": 0,
+      "seconds": 0.1496123052202165,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "prestage-index",
+      "returncode": 0,
+      "seconds": 0.030118337832391262,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "prestage-tracked",
+      "returncode": 0,
+      "seconds": 0.0525158136151731,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "prestage-status",
+      "returncode": 0,
+      "seconds": 0.08911741990596056,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "add",
+        "-f",
+        "--pathspec-from-file=/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/stage-paths.raw",
+        "--pathspec-file-nul"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "explicit-stage",
+      "returncode": 0,
+      "seconds": 0.8936862396076322,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--no-renames",
+        "--name-status",
+        "-z",
+        "4fc999640173c949c2bacf8e6544b8982c9047bb"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "staged-name-status",
+      "returncode": 0,
+      "seconds": 0.03588927257806063,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "staged-whitespace",
+      "returncode": 2,
+      "seconds": 0.08588032284751534,
+      "timed_out": false
+    }
+  ],
+  "error": "staged-whitespace failed; original output retained",
+  "finished_utc": "2026-12-23T13:49:32Z",
+  "new_head_qualified": false,
+  "observed_head_after_failure": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "production_activation": false,
+  "pushed": false,
+  "schema": "chain-audit-cli-C-commit-v1",
+  "status": "FAIL",
+  "tests_run_by_this_controller": 0,
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta.py\", line 408, in <module>\n    git('staged-whitespace', 'diff', '--cached', '--check')\n  File \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta.py\", line 120, in git\n    return command(name, ['git', '--no-replace-objects', *args])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta.py\", line 114, in command\n    require(result is not None and result.returncode == 0,\n  File \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta.py\", line 40, in require\n    raise ValueError(message)\nValueError: staged-whitespace failed; original output retained\n",
+  "validated": {
+    "deleted": 0,
+    "delta": 38,
+    "modified": 6,
+    "new": 32,
+    "new_evidence": 30,
+    "source_changes": 8,
+    "unchanged_union": 2955
+  },
+  "workflow_dispatched": false
+}

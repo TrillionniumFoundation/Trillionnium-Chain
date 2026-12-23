@@ -1,0 +1,546 @@
+{
+  "schema": "chain-audit-docs-publication-delivery-v1",
+  "evidence_commit": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "tested_source_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "included": [
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/branch.json",
+      "member": "docs-publication-v1/branch.json",
+      "bytes": 149,
+      "sha256": "c782ad464652df3eebf932e5d6c259c0b996c4ed9526cb92fa4474b7cec9ce81",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/branch.stderr",
+      "member": "docs-publication-v1/branch.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/branch.stdout",
+      "member": "docs-publication-v1/branch.stdout",
+      "bytes": 41,
+      "sha256": "ab8ff78bdb72cc0b160b36df58cfe7263ec26d650147372a5663d72d6deb8f91",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/changes-from-tested-code.json",
+      "member": "docs-publication-v1/changes-from-tested-code.json",
+      "bytes": 269,
+      "sha256": "59862f4b78e0069913baf8c48ee7828dbf7a2dc7104a3d5ff14fe457c90a7e03",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/changes-from-tested-code.stderr",
+      "member": "docs-publication-v1/changes-from-tested-code.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/changes-from-tested-code.stdout",
+      "member": "docs-publication-v1/changes-from-tested-code.stdout",
+      "bytes": 51242,
+      "sha256": "f8487ae5f717235053c12cedbf6556f2a6edd900a0dd098e4191a0b42f882892",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/configured-hooks.json",
+      "member": "docs-publication-v1/configured-hooks.json",
+      "bytes": 176,
+      "sha256": "0047a13de071eb1016e5fe6f96be056d86fec612c6e6c36766c68f82c4a58971",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/configured-hooks.stderr",
+      "member": "docs-publication-v1/configured-hooks.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/configured-hooks.stdout",
+      "member": "docs-publication-v1/configured-hooks.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/descends-from-tested-code.json",
+      "member": "docs-publication-v1/descends-from-tested-code.json",
+      "bytes": 247,
+      "sha256": "725b87b5e887952274f275aa79c97495500683059542b76fceac59b3b6f9fb29",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/descends-from-tested-code.stderr",
+      "member": "docs-publication-v1/descends-from-tested-code.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/descends-from-tested-code.stdout",
+      "member": "docs-publication-v1/descends-from-tested-code.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/fast-forward-check.json",
+      "member": "docs-publication-v1/fast-forward-check.json",
+      "bytes": 248,
+      "sha256": "9e838e392f0b30192256d957432f0d072cf946f62d6279822c0d56f0283d2baa",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/fast-forward-check.stderr",
+      "member": "docs-publication-v1/fast-forward-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/fast-forward-check.stdout",
+      "member": "docs-publication-v1/fast-forward-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/github-login.json",
+      "member": "docs-publication-v1/github-login.json",
+      "bytes": 129,
+      "sha256": "66a05d60bda6ba74364bda79e3c9aa683ad2f30c282ee9ee9847392b3cddfc06",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/github-login.stderr",
+      "member": "docs-publication-v1/github-login.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/github-login.stdout",
+      "member": "docs-publication-v1/github-login.stdout",
+      "bytes": 10,
+      "sha256": "fb88b106e2b46b960c918f6e5607cb876d7978fb7bfe11eb0f401e44e8971981",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-0.json",
+      "member": "docs-publication-v1/head-0.json",
+      "bytes": 141,
+      "sha256": "151e78af1f692eba7f08bc8be9376df5e53a1fd30a4a7f52e751d2fabb0585e8",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-0.stderr",
+      "member": "docs-publication-v1/head-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-0.stdout",
+      "member": "docs-publication-v1/head-0.stdout",
+      "bytes": 41,
+      "sha256": "42db3cdda23164c486f580b37b0ded10ab384fef470630f1204a22de1a4718d8",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-1.json",
+      "member": "docs-publication-v1/head-1.json",
+      "bytes": 142,
+      "sha256": "f6dbd2c9a0320206d3e84dc13a90daa9e30b434c41224d6fd989d9ec8a5ad6e9",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-1.stderr",
+      "member": "docs-publication-v1/head-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/head-1.stdout",
+      "member": "docs-publication-v1/head-1.stdout",
+      "bytes": 41,
+      "sha256": "42db3cdda23164c486f580b37b0ded10ab384fef470630f1204a22de1a4718d8",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-0.json",
+      "member": "docs-publication-v1/index-0.json",
+      "bytes": 151,
+      "sha256": "28b8e8c6e97200496f94640e6a08478e90c848b23870a03f389cf72aad156636",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-0.stderr",
+      "member": "docs-publication-v1/index-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-1.json",
+      "member": "docs-publication-v1/index-1.json",
+      "bytes": 151,
+      "sha256": "62c409a57c93da9c83c4d5e8d693c58aa648c397811e1e90ec0542d3fce3dc3d",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-1.stderr",
+      "member": "docs-publication-v1/index-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/input-verification.json",
+      "member": "docs-publication-v1/input-verification.json",
+      "bytes": 634337,
+      "sha256": "7956096b1915832b393a433a7223ff26c27fb86df8803bc483839762cf466cc3",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/origin.json",
+      "member": "docs-publication-v1/origin.json",
+      "bytes": 155,
+      "sha256": "7b0e21caaac0f76679f1e02a768f868466d4f7a7c7d3a0e63216a8f9b6c34e25",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/origin.stderr",
+      "member": "docs-publication-v1/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/origin.stdout",
+      "member": "docs-publication-v1/origin.stdout",
+      "bytes": 65,
+      "sha256": "4381bbe444696febc4724724342b7c204fb1ddac075199545272db3c4a3cb1c7",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/original-prepush-gate.json",
+      "member": "docs-publication-v1/original-prepush-gate.json",
+      "bytes": 219,
+      "sha256": "f4c9055546e72ecab940456cfbf98c2745f33adbaee5ea3dac09c8cc25f9b5e2",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/original-prepush-gate.stderr",
+      "member": "docs-publication-v1/original-prepush-gate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/original-prepush-gate.stdout",
+      "member": "docs-publication-v1/original-prepush-gate.stdout",
+      "bytes": 172,
+      "sha256": "a7ea20366b35008cf0a9c3c87f40e9d101dbfbc675ebcfd3e5b0c78526ebe42f",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/preflight-before.json",
+      "member": "docs-publication-v1/preflight-before.json",
+      "bytes": 133,
+      "sha256": "dd89b4488ec121608f4f43da86ee46b8b6db652a47ae4aa4025f526be46c346a",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/preflight-before.stderr",
+      "member": "docs-publication-v1/preflight-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/preflight-before.stdout",
+      "member": "docs-publication-v1/preflight-before.stdout",
+      "bytes": 171,
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/publication.json",
+      "member": "docs-publication-v1/publication.json",
+      "bytes": 802,
+      "sha256": "04b64811e04ad1724940703f5e8833c4ed54a0909c0fc8bbcc3259f5e6e4251c",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/push.json",
+      "member": "docs-publication-v1/push.json",
+      "bytes": 336,
+      "sha256": "8272bf22aba730403c65a048f6652e5af80c4d988a99eb205372e9adac2b7893",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/push.stderr",
+      "member": "docs-publication-v1/push.stderr",
+      "bytes": 426,
+      "sha256": "8a00bfe02b5ee7a519d41dca8501018028fbd2a01353a1e8528531c92b0e0d7d",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/push.stdout",
+      "member": "docs-publication-v1/push.stdout",
+      "bytes": 172,
+      "sha256": "a7ea20366b35008cf0a9c3c87f40e9d101dbfbc675ebcfd3e5b0c78526ebe42f",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-after.json",
+      "member": "docs-publication-v1/remote-after.json",
+      "bytes": 310,
+      "sha256": "78a3d2b6bfa98118d8e7bc5827a675e0d2d3a3eb305acb288b42ff76d0c2b293",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-after.stderr",
+      "member": "docs-publication-v1/remote-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-after.stdout",
+      "member": "docs-publication-v1/remote-after.stdout",
+      "bytes": 93,
+      "sha256": "c1d157336812c256879b237cdd293a39ac0b47e4ece355f2ee2a562bcfdc481b",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-before.json",
+      "member": "docs-publication-v1/remote-before.json",
+      "bytes": 309,
+      "sha256": "dd0c2515ea7363ef298f1b48a0bca33bb0d94f0aae2d51cfa46d6622cad21827",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-before.stderr",
+      "member": "docs-publication-v1/remote-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/remote-before.stdout",
+      "member": "docs-publication-v1/remote-before.stdout",
+      "bytes": 93,
+      "sha256": "1d2816b322584a452358dc6ef5f350787ab5a36d690ecbb675e18383ce492b7a",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-0.json",
+      "member": "docs-publication-v1/status-0.json",
+      "bytes": 176,
+      "sha256": "02043d7f16882749c173fe323f67c7f9864b342887c7516d1062dd88e96c74cf",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-0.stderr",
+      "member": "docs-publication-v1/status-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-0.stdout",
+      "member": "docs-publication-v1/status-0.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-1.json",
+      "member": "docs-publication-v1/status-1.json",
+      "bytes": 176,
+      "sha256": "f0e44088ab57c96ec52dae73d4815d5010af91dfdf2c3f125187529ab43a065b",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-1.stderr",
+      "member": "docs-publication-v1/status-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/status-1.stdout",
+      "member": "docs-publication-v1/status-1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/workflow-paths.json",
+      "member": "docs-publication-v1/workflow-paths.json",
+      "bytes": 203,
+      "sha256": "6f675b21068a684a479ce11e3e9866985ce3655799e015fb26623f987432429e",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/workflow-paths.stderr",
+      "member": "docs-publication-v1/workflow-paths.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/workflow-paths.stdout",
+      "member": "docs-publication-v1/workflow-paths.stdout",
+      "bytes": 3999,
+      "sha256": "712d93f0348c8110745c609666a345db5dab3004a00f6f21f2171481f22b7649",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/api-actions.stderr",
+      "member": "docs-publication-readback-v1/api-actions.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/api-actions.stdout",
+      "member": "docs-publication-readback-v1/api-actions.stdout",
+      "bytes": 36,
+      "sha256": "a2790a384d7d281e7395679000c35d27768d89dbd7052f725b8f4688beb59915",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/api-ref.stderr",
+      "member": "docs-publication-readback-v1/api-ref.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/api-ref.stdout",
+      "member": "docs-publication-readback-v1/api-ref.stdout",
+      "bytes": 503,
+      "sha256": "dae59e0f582f4532fd5754350ed5fbc196e4be8be790531ce127e9e1b3c505b6",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/head-after.stderr",
+      "member": "docs-publication-readback-v1/head-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/head-after.stdout",
+      "member": "docs-publication-readback-v1/head-after.stdout",
+      "bytes": 41,
+      "sha256": "42db3cdda23164c486f580b37b0ded10ab384fef470630f1204a22de1a4718d8",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/head-before.stderr",
+      "member": "docs-publication-readback-v1/head-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/head-before.stdout",
+      "member": "docs-publication-readback-v1/head-before.stdout",
+      "bytes": 41,
+      "sha256": "42db3cdda23164c486f580b37b0ded10ab384fef470630f1204a22de1a4718d8",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/report.json",
+      "member": "docs-publication-readback-v1/report.json",
+      "bytes": 1841,
+      "sha256": "1850f4e701ee4af1786a1582bb243a9b8daee9beebbe46e03af7cb8b5afeca7c",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/status-after.stderr",
+      "member": "docs-publication-readback-v1/status-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-readback-v1/status-after.stdout",
+      "member": "docs-publication-readback-v1/status-after.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/publish_functional_audit.py",
+      "member": "publish_functional_audit.py",
+      "bytes": 11227,
+      "sha256": "032fd083d782a61432c516098e59f2f81cd9c1299c640adb972d5c0a4230b4dd",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/push-workflow-review.json",
+      "member": "push-workflow-review.json",
+      "bytes": 26635,
+      "sha256": "6fc4dc9e7dbe0aded2b89e6ba9b6bb67e2d0538fcf06a1a60ce818e65c624ea5",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3050083-d253-13337/exit.json",
+      "member": "jobs/1a2a3050083-d253-13337/exit.json",
+      "bytes": 499,
+      "sha256": "18a74db7d6ce246be38500c79714bff91fcd7e7d36f64485a72868433f73c678",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3077636-d253-13351/exit.json",
+      "member": "jobs/1a2a3077636-d253-13351/exit.json",
+      "bytes": 501,
+      "sha256": "d38b792ac0c73be1f44785c74cc56774784aca8589894c943ce771ad52e69654",
+      "mode": 384
+    },
+    {
+      "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a309925f-d253-13384/exit.json",
+      "member": "jobs/1a2a309925f-d253-13384/exit.json",
+      "bytes": 499,
+      "sha256": "6cf30e9f1e7f002aa9a3d053d5f812bf83a4726f7d8a299e9cf3719d06f3d19d",
+      "mode": 384
+    }
+  ],
+  "excluded": [
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-0.stdout",
+      "member": "docs-publication-v1/index-0.stdout",
+      "bytes": 7844774,
+      "sha256": "075126b392c196313d1e4e98987c00a9b2f54cb9e00ea8e00eac8e0b3442fd29",
+      "mode": 384,
+      "reason": "Duplicate complete semantic index; original retained at the recorded desktop path."
+    },
+    {
+      "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/docs-publication-v1/index-1.stdout",
+      "member": "docs-publication-v1/index-1.stdout",
+      "bytes": 7844774,
+      "sha256": "075126b392c196313d1e4e98987c00a9b2f54cb9e00ea8e00eac8e0b3442fd29",
+      "mode": 384,
+      "reason": "Duplicate complete semantic index; original retained at the recorded desktop path."
+    }
+  ],
+  "optional_absent": [
+    "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3050083-d253-13337/exit.witness",
+    "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3077636-d253-13351/exit.witness"
+  ],
+  "previous_packager": {
+    "job": "1a2a309925f-d253-13384",
+    "result": "FAIL",
+    "reason": "V1 required an optional exit.witness path; no archive was produced."
+  },
+  "scope": "Original successful docs-only push and read-only API observations. Tests remain attributed to A. No workflows or project tests executed by this packager."
+}

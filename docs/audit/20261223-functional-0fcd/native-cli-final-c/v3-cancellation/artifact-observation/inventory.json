@@ -1,0 +1,237 @@
+{
+  "artifact_files_modified": false,
+  "artifacts": {
+    "default/integration": {
+      "capture": {
+        "bytes": 14426496,
+        "expected_identity": {
+          "bytes": 14426496,
+          "sha256": "af93194c9dc0348653f34c5c7e1adb84c36dd400cbfb66cb2d0bda264c719846"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/integration.elf",
+        "sha256": "af93194c9dc0348653f34c5c7e1adb84c36dd400cbfb66cb2d0bda264c719846",
+        "stat": {
+          "ctime_ns": 1798037285554643126,
+          "dev": 2050,
+          "ino": 8128852,
+          "mode": 33216,
+          "mtime_ns": 1798037285548710753,
+          "nlink": 1,
+          "size": 14426496
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 14426496,
+          "sha256": "af93194c9dc0348653f34c5c7e1adb84c36dd400cbfb66cb2d0bda264c719846"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+        "state": "ENOENT"
+      }
+    },
+    "default/ordinary": {
+      "capture": {
+        "bytes": 43180280,
+        "expected_identity": {
+          "bytes": 43180280,
+          "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/ordinary.elf",
+        "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b",
+        "stat": {
+          "ctime_ns": 1798036384194087699,
+          "dev": 2050,
+          "ino": 8128811,
+          "mode": 33216,
+          "mtime_ns": 1798036384174097506,
+          "nlink": 1,
+          "size": 43180280
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 43180280,
+          "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/ordinary/debug/trnm-pon-node",
+        "state": "ENOENT"
+      }
+    },
+    "default/unit": {
+      "capture": {
+        "bytes": 160176048,
+        "expected_identity": {
+          "bytes": 160176048,
+          "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/unit.elf",
+        "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5",
+        "stat": {
+          "ctime_ns": 1798036986752888824,
+          "dev": 2050,
+          "ino": 8128824,
+          "mode": 33216,
+          "mtime_ns": 1798036986632892639,
+          "nlink": 1,
+          "size": 160176048
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 160176048,
+          "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+        "state": "ENOENT"
+      }
+    },
+    "selected/integration": {
+      "capture": {
+        "bytes": 14564880,
+        "expected_identity": {
+          "bytes": 14564880,
+          "sha256": "38dbb58d1506851b35b4032bbb932ab1f9aad25dda1fa0a65253925281bbacae"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/integration.elf",
+        "sha256": "38dbb58d1506851b35b4032bbb932ab1f9aad25dda1fa0a65253925281bbacae",
+        "stat": {
+          "ctime_ns": 1798037286731602434,
+          "dev": 2050,
+          "ino": 8128915,
+          "mode": 33216,
+          "mtime_ns": 1798037286725408313,
+          "nlink": 1,
+          "size": 14564880
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 14564880,
+          "sha256": "38dbb58d1506851b35b4032bbb932ab1f9aad25dda1fa0a65253925281bbacae"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+        "state": "ENOENT"
+      }
+    },
+    "selected/ordinary": {
+      "capture": {
+        "bytes": 43318312,
+        "expected_identity": {
+          "bytes": 43318312,
+          "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/ordinary.elf",
+        "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3",
+        "stat": {
+          "ctime_ns": 1798036384067091758,
+          "dev": 2050,
+          "ino": 8128800,
+          "mode": 33216,
+          "mtime_ns": 1798036384046702656,
+          "nlink": 1,
+          "size": 43318312
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 43318312,
+          "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/ordinary/debug/trnm-pon-node",
+        "state": "ENOENT"
+      }
+    },
+    "selected/unit": {
+      "capture": {
+        "bytes": 160314008,
+        "expected_identity": {
+          "bytes": 160314008,
+          "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+        },
+        "mode": 448,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/unit.elf",
+        "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef",
+        "stat": {
+          "ctime_ns": 1798036990643765126,
+          "dev": 2050,
+          "ino": 8128832,
+          "mode": 33216,
+          "mtime_ns": 1798036990568688875,
+          "nlink": 1,
+          "size": 160314008
+        },
+        "state": "available"
+      },
+      "cargo": {
+        "errno": 2,
+        "error_type": "FileNotFoundError",
+        "expected_identity": {
+          "bytes": 160314008,
+          "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+        },
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+        "state": "ENOENT"
+      }
+    }
+  },
+  "available_content_double_read": true,
+  "both_observations_equal": true,
+  "capture_available_count": 6,
+  "cargo_available_count": 0,
+  "cargo_missing_count": 6,
+  "complete_native_qualification": false,
+  "completed_unix_ns": 1798039471760112845,
+  "counts": {
+    "ENOENT": 6,
+    "available": 6,
+    "other_error": 0
+  },
+  "original_job": "1a2a34f2276-d253-139e2",
+  "original_receipt": {
+    "bytes": 2708,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/original-elf-identities.json",
+    "sha256": "1b75b512b2b7e10733cc339d9f0bbd7376edcd47287eb423070d0e8def8a295e",
+    "stat": {
+      "ctime_ns": 1798037404010430740,
+      "dev": 2050,
+      "ino": 8129161,
+      "mode": 33152,
+      "mtime_ns": 1798037404010430740,
+      "nlink": 1,
+      "size": 2708
+    },
+    "state": "available"
+  },
+  "original_receipt_modified": false,
+  "original_runtime_state": "CANCELLED",
+  "path_count": 12,
+  "physical_availability_cause_established": false,
+  "project_code_executed": false,
+  "repository_modified": false,
+  "schema": "chain-cli-native-c-v3-artifact-availability-v1",
+  "signals_sent": false,
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "started_unix_ns": 1798039468175523423,
+  "tests_executed": 0
+}

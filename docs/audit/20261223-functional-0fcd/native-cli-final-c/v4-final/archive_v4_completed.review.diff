@@ -1,0 +1,51 @@
+--- archive_v3_completed.py
++++ archive_v4_completed.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Archive completed fixed-C Native V3 evidence; never execute project code."""
++"""Archive completed fixed-C Native V4 evidence; never execute project code."""
+ from pathlib import Path
+ import argparse
+ import gzip
+@@ -14,12 +14,12 @@
+ 
+ ROOT = Path('/home/qian-qi/chain-audit-0fcd639f67e3-20261223')
+ EVIDENCE = Path('/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223')
+-OUT = EVIDENCE / 'final-cli-native-384220a-v3'
+-CONTROL = EVIDENCE / 'final-cli-native-controller-384220a-v3'
+-TARGET = Path('/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target')
+-DEST = EVIDENCE / 'final-cli-native-384220a-v3-transfer'
++OUT = EVIDENCE / 'final-cli-native-384220a-v4'
++CONTROL = EVIDENCE / 'final-cli-native-controller-384220a-v4'
++TARGET = Path('/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v4-target')
++DEST = EVIDENCE / 'final-cli-native-384220a-v4-transfer'
+ CODE = '384220a665ef27bd830a0e873829c550fefea9b0'
+-JOB = '1a2a34f2276-d253-139e2'
++JOB = '1a2a377ac82-d253-13d3a'
+ PINS = {
+     'run_final_cli_native_controller.py': '2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348',
+     'cli_native_guards.py': '5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7',
+@@ -186,7 +186,7 @@
+         for stream in ('stdout', 'stderr'):
+             record = command[stream]
+             path = Path(record['path'])
+-            require(path.is_relative_to(OUT), 'Command output outside V3 directory')
++            require(path.is_relative_to(OUT), 'Command output outside V4 directory')
+             pin, raw = read_file(path)
+             require({k: pin[k] for k in ('bytes', 'sha256')} ==
+                     {k: record[k] for k in ('bytes', 'sha256')}, 'Raw command output changed')
+@@ -249,12 +249,12 @@
+         'tests_executed_by_archiver': 0, 'project_code_executed_by_archiver': False,
+         'repository_modified_by_archiver': False, 'research_targets_executed': 0,
+         'all_repository_source_bytes_archived': False,
+-        'scope': 'Original V3 result/logs/controller and full provenance identities; no rerun or production claim',
++        'scope': 'Original V4 result/logs/controller and full provenance identities; no rerun or production claim',
+     }
+     DEST.mkdir(mode=0o700)
+     manifest_pin = write_json(DEST / 'transfer-manifest.json', manifest)
+     payloads['transfer-manifest.json'] = (DEST / 'transfer-manifest.json').read_bytes()
+-    archive = DEST / 'native-cli-v3-final.tar.gz'
++    archive = DEST / 'native-cli-v4-final.tar.gz'
+     with archive.open('xb') as target:
+         with gzip.GzipFile(fileobj=target, mode='wb', filename='', mtime=0) as gz:
+             with tarfile.open(fileobj=gz, mode='w', format=tarfile.PAX_FORMAT) as tar:

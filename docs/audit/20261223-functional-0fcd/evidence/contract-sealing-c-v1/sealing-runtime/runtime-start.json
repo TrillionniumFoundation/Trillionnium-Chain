@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/contract-sealing-c-preparation-v1/seal_contract_c.py\",\n      \"--runtime-status\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-384220a-v4-runtime-status.json\",\n      \"--runtime-status-sha256\",\n      \"9828e317b7e1308b9e91cf4d8a779ec8a4ee25867ed97206f93ceda5d6483314\",\n      \"--output-label\",\n      \"cli-publication-contract-c-v1\"\n    ],\n    \"created_unix_ms\": 1798040845726,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a395fd9e-d253-14027\",\n    \"idempotency_key\": \"chain-C-contract-sealing-root-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a395fd9e-d253-14027\",\n    \"request_digest\": \"f827cd64663b875ed7e587fb8514a93bd71deb5d814a86a5c9c43c007fdbde87\",\n    \"request_fingerprint\": 17881486676593444702,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a395fd9e-d253-14027\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a395fd9e-d253-14027\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

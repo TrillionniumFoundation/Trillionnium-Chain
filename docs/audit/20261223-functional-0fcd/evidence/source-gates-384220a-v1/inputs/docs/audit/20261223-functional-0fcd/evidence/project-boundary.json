@@ -1,0 +1,18 @@
+{
+  "name": "project-boundary",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "scripts/ci",
+    "-p",
+    "test_project_boundary.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 13.149879693984985,
+  "scope": "original publication/source-integrity functional controls; no cryptanalysis or cryptographic qualification"
+}

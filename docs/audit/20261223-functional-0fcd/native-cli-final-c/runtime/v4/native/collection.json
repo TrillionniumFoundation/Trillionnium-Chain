@@ -1,0 +1,44 @@
+{
+  "job": "1a2a377ac82-d253-13d3a",
+  "runtime_state": "succeeded",
+  "runtime_exit_code": 0,
+  "logs_losslessly_assembled": true,
+  "stage_count": 23,
+  "stage_names": [
+    "preflight",
+    "workspace-fmt",
+    "workspace-metadata",
+    "standalone-qualification",
+    "node-initialization-qualification",
+    "default-account-query",
+    "default-readback-final-write",
+    "default-readback-cancellation",
+    "default-readback-roles",
+    "default-error-classification",
+    "default-active-state-integration",
+    "selected-account-query",
+    "selected-readback-final-write",
+    "selected-readback-cancellation",
+    "selected-readback-roles",
+    "selected-error-classification",
+    "selected-active-state-integration",
+    "default-broader-clippy",
+    "cli-workspace-metadata",
+    "cli-build",
+    "cli-test-roster",
+    "cli-functional-tests",
+    "cli-scoped-clippy"
+  ],
+  "stdout": {
+    "bytes": 9122,
+    "sha256": "5066baa17330218ac5f24910aac065204e1b1d29f5b2f78cd77d414865d811bc"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "terminal_status": {
+    "bytes": 732,
+    "sha256": "9828e317b7e1308b9e91cf4d8a779ec8a4ee25867ed97206f93ceda5d6483314"
+  }
+}

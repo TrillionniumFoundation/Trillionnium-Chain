@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "expected_head": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "branch": "fix/chain-functional-audit-20261223-0fcd",
+  "actions_dispatched": false,
+  "tests_executed": false,
+  "remote_ref": "refs/heads/fix/chain-functional-audit-20261223-0fcd",
+  "remote_sha": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "observed_action_total_count": 0,
+  "observed_action_ids": [],
+  "observed_at_utc": "2026-12-23T13:11:57Z",
+  "scope": "Read-only API observation, not a hosted-CI acceptance result.",
+  "commands": [
+    {
+      "name": "head-before",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "seconds": 0.041688304394483566
+    },
+    {
+      "name": "api-ref",
+      "argv": [
+        "gh",
+        "api",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/git/ref/heads/fix/chain-functional-audit-20261223-0fcd"
+      ],
+      "returncode": 0,
+      "seconds": 3.8427049820311368
+    },
+    {
+      "name": "api-actions",
+      "argv": [
+        "gh",
+        "api",
+        "-X",
+        "GET",
+        "repos/TrillionniumFoundation/Trillionnium-Chain/actions/runs",
+        "-f",
+        "head_sha=4fc999640173c949c2bacf8e6544b8982c9047bb",
+        "-f",
+        "per_page=100"
+      ],
+      "returncode": 0,
+      "seconds": 7.327003849670291
+    },
+    {
+      "name": "head-after",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "returncode": 0,
+      "seconds": 0.0045312498696148396
+    },
+    {
+      "name": "status-after",
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "returncode": 0,
+      "seconds": 0.10800604894757271
+    }
+  ]
+}

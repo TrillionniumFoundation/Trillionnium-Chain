@@ -1,0 +1,54 @@
+{
+  "status": "ARCHIVE_AND_ALL_MEMBERS_VERIFIED",
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "archive": {
+    "bytes": 2988654,
+    "sha256": "215d116db7dce7b7ba68803435226e546039a705a8209a75435f6ec8b582a463"
+  },
+  "archive_members": 92,
+  "all_member_bytes_verified": true,
+  "original_receipt_count": 23,
+  "actual_methods": 102,
+  "distinct_actual_methods": 102,
+  "source_inputs": 66,
+  "stages": [
+    {
+      "name": "ci-ingress",
+      "reported_counts": [
+        17
+      ]
+    },
+    {
+      "name": "project-boundary",
+      "reported_counts": [
+        28
+      ]
+    },
+    {
+      "name": "source-negative",
+      "reported_counts": [
+        14
+      ]
+    },
+    {
+      "name": "applicability",
+      "reported_counts": [
+        42
+      ]
+    },
+    {
+      "name": "current-view",
+      "reported_counts": [
+        1
+      ]
+    }
+  ],
+  "compact_view_exclusions": {
+    "original/source-inputs.json": {
+      "bytes": 14749083,
+      "sha256": "58db9e73ce4dfaef551f6e669cfd8ea05db710a0a51f760f0088a50a94e4b78f",
+      "reason": "Fully included in verified archive; not duplicated as a large expanded Git file."
+    }
+  },
+  "project_tests_run_by_verifier": 0
+}

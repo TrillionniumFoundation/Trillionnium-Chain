@@ -1,0 +1,2423 @@
+{
+  "broken": [],
+  "code_tests_commit": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "links": [
+    {
+      "exists": true,
+      "line": 84,
+      "link": "node-consensus.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/architecture-derivations.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "hepta-integration.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "node-consensus.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 58,
+      "link": "hepta-latest-delta/delta-audit.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-latest-delta/delta-audit.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 97,
+      "link": "storage-architecture.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 114,
+      "link": "architecture-derivations.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/architecture-derivations.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 145,
+      "link": "evidence/source-gates-a5-v1/README.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 161,
+      "link": "native-final-v1/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 161,
+      "link": "native-final-v2/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 161,
+      "link": "native-final-v3/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 163,
+      "link": "evidence/publication-a5-v1/README.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/audit.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 9,
+      "link": "archive-scope.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/archive-scope.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 10,
+      "link": "remote-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/remote-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "retrieval-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/retrieval-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 12,
+      "link": "source-delivery-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/source-delivery-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 13,
+      "link": "ORIGINAL_DELIVERY_README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/ORIGINAL_DELIVERY_README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 14,
+      "link": "archive-validation.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/archive-validation.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "dependency-cache-restore-v1/cache-changes.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/cache-changes.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/commands/002-cargo-fetch-locked/stderr.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "dependency-cache-restore-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "dependency-cache-restore-v1/source.before.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/source.before.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "dependency-cache-restore-v1/source.after.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/source.after.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "jobs/1a2a2beb114-d253-12c14/status.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/jobs/1a2a2beb114-d253-12c14/status.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 76,
+      "link": "release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 76,
+      "link": "release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 76,
+      "link": "release-selection-original-808-v1/receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 76,
+      "link": "release-selection-original-808-v1/prior-bep52-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/prior-bep52-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 76,
+      "link": "jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 80,
+      "link": "controllers/restore_locked_cargo_cache_v1.py",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/controllers/restore_locked_cargo_cache_v1.py",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 80,
+      "link": "controllers/run_release_selection_original_808_v1.py",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/controllers/run_release_selection_original_808_v1.py",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 82,
+      "link": "../storage-architecture.zh-CN.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 7,
+      "link": "markdown-links-a5.stdout.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/markdown-links-a5.stdout.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 9,
+      "link": "raw/push-workflow-review.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/push-workflow-review.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 9,
+      "link": "raw/code-publication-readback-v1/actions.stdout",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/code-publication-readback-v1/actions.stdout",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 13,
+      "link": "raw/code-publication-v1/publication.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/code-publication-v1/publication.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 14,
+      "link": "raw/code-publication-v1/original-prepush-gate.stdout",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/code-publication-v1/original-prepush-gate.stdout",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 15,
+      "link": "raw/code-publication-v1/push.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/code-publication-v1/push.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 16,
+      "link": "raw/code-publication-readback-v1/branch.stdout",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/code-publication-readback-v1/branch.stdout",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 17,
+      "link": "publication-a5-v1.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/publication-a5-v1.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 18,
+      "link": "raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 19,
+      "link": "archive-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/archive-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 20,
+      "link": "transfer-readback.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/transfer-readback.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 21,
+      "link": "raw/publish_functional_audit.py",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/raw/publish_functional_audit.py",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 5,
+      "link": "original/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 5,
+      "link": "archive-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/archive-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "original/ci-ingress.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/ci-ingress.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 12,
+      "link": "original/project-boundary.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/project-boundary.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 13,
+      "link": "original/source-negative.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/source-negative.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 14,
+      "link": "original/applicability.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/applicability.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 15,
+      "link": "original/current-view.stderr",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/current-view.stderr",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 16,
+      "link": "actual-roster.tsv",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/actual-roster.tsv",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 18,
+      "link": "original/preflight.stdout",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/preflight.stdout",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 20,
+      "link": "actual-roster.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/actual-roster.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 20,
+      "link": "actual-roster.tsv",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/actual-roster.tsv",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 20,
+      "link": "original/plan.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/plan.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 28,
+      "link": "original-transfer.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original-transfer.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 34,
+      "link": "remote-transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/remote-transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 35,
+      "link": "archive-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/archive-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 36,
+      "link": "remote-reuse-map.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/remote-reuse-map.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 38,
+      "link": "original/reviewed-inputs.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/original/reviewed-inputs.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 40,
+      "link": "archive-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/archive-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "runner/run_final_source_gates.py",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/runner/run_final_source_gates.py",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "transport/chunks.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/transport/chunks.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 46,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/PUBLIC_EVALUATION_LIFECYCLE.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/PUBLIC_EVALUATION_LIFECYCLE.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 46,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 48,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 48,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V4.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V4.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 50,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CHECKPOINT_TILE_TASK_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CHECKPOINT_TILE_TASK_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 50,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/LOCAL_MEMPOOL_LIFECYCLE.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/LOCAL_MEMPOOL_LIFECYCLE.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 53,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_INTEGER_FACTOR_CANDIDATE_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_INTEGER_FACTOR_CANDIDATE_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 53,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 54,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/PUBLIC_POOL_INTAKE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/PUBLIC_POOL_INTAKE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 54,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 55,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CONTINUITY_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CONTINUITY_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 55,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 57,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_COMPOSITION_V4.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_COMPOSITION_V4.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 57,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 58,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_EVALUATION_QUORUM_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_EVALUATION_QUORUM_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 58,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 59,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 59,
+      "link": "../../trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "resolved": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 60,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/HISTORY_STATE_RESOURCE_BOUNDS_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/HISTORY_STATE_RESOURCE_BOUNDS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 60,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 61,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/INTERNAL_ERROR_IDENTITY.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/INTERNAL_ERROR_IDENTITY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 61,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/error.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/error.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 62,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/ACCOUNT_ARCHIVE_PROTOTYPE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/ACCOUNT_ARCHIVE_PROTOTYPE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 62,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 63,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/MODEL_OPERATIONS_ACCEPTANCE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/MODEL_OPERATIONS_ACCEPTANCE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 63,
+      "link": "../../formal/pon-nakamoto-v1/model_window_history.py",
+      "resolved": "formal/pon-nakamoto-v1/model_window_history.py",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 64,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_AUTHENTICATED_STORAGE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_AUTHENTICATED_STORAGE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 64,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 65,
+      "link": "../../docs/development/specs/pon/MODEL_EVOLUTION_V5.md",
+      "resolved": "docs/development/specs/pon/MODEL_EVOLUTION_V5.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 65,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 66,
+      "link": "../../docs/development/specs/pon/MODEL_TASK_WINDOWS_V1.md",
+      "resolved": "docs/development/specs/pon/MODEL_TASK_WINDOWS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 66,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 67,
+      "link": "../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 67,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 68,
+      "link": "../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 68,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 69,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 69,
+      "link": "../../trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "resolved": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 70,
+      "link": "../../docs/development/specs/pon/PERMANENT_ACCOUNT_STORAGE_BOUNDARY.md",
+      "resolved": "docs/development/specs/pon/PERMANENT_ACCOUNT_STORAGE_BOUNDARY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 70,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/growth_reference.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/growth_reference.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 71,
+      "link": "../../docs/development/specs/pon/REWARD_BUDGETS_V1.md",
+      "resolved": "docs/development/specs/pon/REWARD_BUDGETS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 71,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/native_budget.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/native_budget.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 90,
+      "link": "../../config/consensus-mainline.json",
+      "resolved": "config/consensus-mainline.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 91,
+      "link": "../../config/pon/module-maturity-v1.json",
+      "resolved": "config/pon/module-maturity-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 92,
+      "link": "../../config/pon/applicability-v1.json",
+      "resolved": "config/pon/applicability-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 93,
+      "link": "../../config/portability-inventory-v1.json",
+      "resolved": "config/portability-inventory-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 94,
+      "link": "../../trillionnium/Cargo.toml",
+      "resolved": "trillionnium/Cargo.toml",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "../../config/pon/applicability-v1.json",
+      "resolved": "config/pon/applicability-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 44,
+      "link": "../../config/pon/public-evaluation-native-v1.json",
+      "resolved": "config/pon/public-evaluation-native-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 44,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/PUBLIC_EVALUATION_LIFECYCLE.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/PUBLIC_EVALUATION_LIFECYCLE.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 44,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 45,
+      "link": "../../config/pon/qualified-task-lifecycle-v2.json",
+      "resolved": "config/pon/qualified-task-lifecycle-v2.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 45,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 45,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 46,
+      "link": "../../config/pon/qualified-task-lifecycle-v3.json",
+      "resolved": "config/pon/qualified-task-lifecycle-v3.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 46,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 46,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "../../config/pon/qualified-task-lifecycle-v4.json",
+      "resolved": "config/pon/qualified-task-lifecycle-v4.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V4.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/QUALIFIED_TASK_LIFECYCLE_V4.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 48,
+      "link": "../../config/pon/checkpoint-tile-task-v1.json",
+      "resolved": "config/pon/checkpoint-tile-task-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 48,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CHECKPOINT_TILE_TASK_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CHECKPOINT_TILE_TASK_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 48,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/LOCAL_MEMPOOL_LIFECYCLE.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/LOCAL_MEMPOOL_LIFECYCLE.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/mempool.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 50,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/ADMISSION_SECURITY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 50,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../../config/pon/integer-factor-candidate-v2.json",
+      "resolved": "config/pon/integer-factor-candidate-v2.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_INTEGER_FACTOR_CANDIDATE_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_INTEGER_FACTOR_CANDIDATE_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/PUBLIC_POOL_INTAKE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/PUBLIC_POOL_INTAKE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 52,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 53,
+      "link": "../../config/pon/continuity-v1.json",
+      "resolved": "config/pon/continuity-v1.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 53,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CONTINUITY_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CONTINUITY_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 53,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 54,
+      "link": "../../config/pon/model-evidence-v3.json",
+      "resolved": "config/pon/model-evidence-v3.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 54,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_EVIDENCE_V3.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 54,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 55,
+      "link": "../../config/pon/model-composition-v4.json",
+      "resolved": "config/pon/model-composition-v4.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 55,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_COMPOSITION_V4.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_MODEL_COMPOSITION_V4.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 55,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "../../config/pon/public-evaluation-quorum-v2.json",
+      "resolved": "config/pon/public-evaluation-quorum-v2.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_EVALUATION_QUORUM_V2.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_EVALUATION_QUORUM_V2.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 56,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 57,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/W1_IMPLEMENTATION_COMPARISON.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 57,
+      "link": "../../trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "resolved": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 58,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/HISTORY_STATE_RESOURCE_BOUNDS_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/HISTORY_STATE_RESOURCE_BOUNDS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 58,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 59,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/INTERNAL_ERROR_IDENTITY.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/INTERNAL_ERROR_IDENTITY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 59,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/error.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/error.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 60,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/ACCOUNT_ARCHIVE_PROTOTYPE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/ACCOUNT_ARCHIVE_PROTOTYPE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 60,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/account_archive_prototype.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 61,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/MODEL_OPERATIONS_ACCEPTANCE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/MODEL_OPERATIONS_ACCEPTANCE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 61,
+      "link": "../../formal/pon-nakamoto-v1/model_window_history.py",
+      "resolved": "formal/pon-nakamoto-v1/model_window_history.py",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 62,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/NATIVE_AUTHENTICATED_STORAGE_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/NATIVE_AUTHENTICATED_STORAGE_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 62,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 63,
+      "link": "../../config/pon/model-evolution-v5.json",
+      "resolved": "config/pon/model-evolution-v5.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 63,
+      "link": "../../docs/development/specs/pon/MODEL_EVOLUTION_V5.md",
+      "resolved": "docs/development/specs/pon/MODEL_EVOLUTION_V5.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 63,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 64,
+      "link": "../../config/pon/model-evolution-v5.json",
+      "resolved": "config/pon/model-evolution-v5.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 64,
+      "link": "../../docs/development/specs/pon/MODEL_TASK_WINDOWS_V1.md",
+      "resolved": "docs/development/specs/pon/MODEL_TASK_WINDOWS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 64,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 65,
+      "link": "../../config/pon/model-composition-v6.json",
+      "resolved": "config/pon/model-composition-v6.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 65,
+      "link": "../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 65,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 66,
+      "link": "../../config/pon/model-source-composition-v6.json",
+      "resolved": "config/pon/model-source-composition-v6.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 66,
+      "link": "../../docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 66,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/main.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/main.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 67,
+      "link": "../../docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md",
+      "resolved": "docs/protocol/pon-nakamoto-v1/details/CELL_P2P_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 67,
+      "link": "../../trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "resolved": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 68,
+      "link": "../../config/pon/growth-reference-v2.json",
+      "resolved": "config/pon/growth-reference-v2.json",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 68,
+      "link": "../../docs/development/specs/pon/PERMANENT_ACCOUNT_STORAGE_BOUNDARY.md",
+      "resolved": "docs/development/specs/pon/PERMANENT_ACCOUNT_STORAGE_BOUNDARY.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 68,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/growth_reference.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/growth_reference.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 69,
+      "link": "../../docs/development/specs/pon/REWARD_BUDGETS_V1.md",
+      "resolved": "docs/development/specs/pon/REWARD_BUDGETS_V1.md",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 69,
+      "link": "../../trillionnium/crates/trnm-pon-node/src/store/native_budget.rs",
+      "resolved": "trillionnium/crates/trnm-pon-node/src/store/native_budget.rs",
+      "scope": "A-original-source",
+      "source": "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md"
+    },
+    {
+      "exists": true,
+      "line": 3,
+      "link": "SCOPE.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/SCOPE.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md"
+    },
+    {
+      "exists": true,
+      "line": 12,
+      "link": "THEORY_ZH.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/THEORY_ZH.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md"
+    },
+    {
+      "exists": true,
+      "line": 43,
+      "link": "cloud/parent_reconciliation.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/cloud/parent_reconciliation.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md"
+    },
+    {
+      "exists": true,
+      "line": 3,
+      "link": "THEORY_ZH.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/THEORY_ZH.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/FINITE_HORIZON_SPLIT_ZH.md"
+    },
+    {
+      "exists": true,
+      "line": 207,
+      "link": "FINITE_HORIZON_SPLIT_ZH.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/FINITE_HORIZON_SPLIT_ZH.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/THEORY_ZH.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "hepta-final-ref/final-ref-observation.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "hepta-final-ref/final-ref-observation-evidence/hepta-compare.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/hepta-compare.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "hepta-final-ref/final-ref-observation-evidence/hepta-owner-trees.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/hepta-owner-trees.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "hepta-final-ref/final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 180,
+      "link": "hepta-final-ref/final-ref-observation-evidence/source-8ff/SCOPE.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/SCOPE.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 180,
+      "link": "hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "raw/final-native-qualification-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "raw/final-native-qualification-v1/standalone/report.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/standalone/report.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 15,
+      "link": "final-native-v1.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/final-native-v1.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 17,
+      "link": "raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 23,
+      "link": "transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 24,
+      "link": "extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 26,
+      "link": "original-job.status.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/original-job.status.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 26,
+      "link": "original-job.stdout.log",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/original-job.stdout.log",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 26,
+      "link": "original-job.stderr.log",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/original-job.stderr.log",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 27,
+      "link": "delivery-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/delivery-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 28,
+      "link": "raw/code-commit-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/code-commit-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 34,
+      "link": "../cache-and-selection-v1/dependency-cache-restore-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 36,
+      "link": "../native-final-v2-live/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 38,
+      "link": "../native-final-v2/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 42,
+      "link": "../native-final-v3/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md"
+    },
+    {
+      "exists": true,
+      "line": 7,
+      "link": "snapshot.raw.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/snapshot.raw.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md"
+    },
+    {
+      "exists": true,
+      "line": 7,
+      "link": "runtime-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/runtime-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "../native-final-v2/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md"
+    },
+    {
+      "exists": true,
+      "line": 15,
+      "link": "../native-final-v3/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md"
+    },
+    {
+      "exists": true,
+      "line": 7,
+      "link": "raw/runtime-job/cancel-request.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/cancel-request.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 7,
+      "link": "raw/runtime-job/exit.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/exit.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 9,
+      "link": "raw/runtime-job/request.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/request.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 11,
+      "link": "raw/runtime-job/exit.witness.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/exit.witness.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 31,
+      "link": "raw/investigation/initial-observation.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/investigation/initial-observation.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 37,
+      "link": "native-v2-cancelled.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/native-v2-cancelled.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 41,
+      "link": "raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 42,
+      "link": "transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 43,
+      "link": "extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 44,
+      "link": "delivery-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/delivery-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 45,
+      "link": "raw/investigation/cause-details.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/investigation/cause-details.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "../native-final-v3/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md"
+    },
+    {
+      "exists": true,
+      "line": 22,
+      "link": "raw/qualification/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 23,
+      "link": "raw/runtime-job/exit.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/exit.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 23,
+      "link": "raw/runtime-job/exit.witness.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/exit.witness.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 23,
+      "link": "raw/runtime-job/stdout.log",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/stdout.log",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 24,
+      "link": "raw/qualification/standalone/report.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/standalone/report.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 24,
+      "link": "raw/qualification/original-elf-identities.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/original-elf-identities.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 24,
+      "link": "raw/qualification/input-source-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/input-source-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "elf-identities.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/elf-identities.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 25,
+      "link": "extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 29,
+      "link": "native-v3-final.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/native-v3-final.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 35,
+      "link": "raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 35,
+      "link": "transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "delivery-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/delivery-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "pack-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/pack-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 47,
+      "link": "pack-runtime/exit.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/pack-runtime/exit.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 49,
+      "link": "archive-tools/verify_archive.py",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/archive-tools/verify_archive.py",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../native-final-v1/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 51,
+      "link": "../native-final-v2/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md"
+    },
+    {
+      "exists": true,
+      "line": 172,
+      "link": "native-final-v1/raw/code-commit-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/code-commit-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 174,
+      "link": "native-final-v1/raw/final-native-qualification-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 174,
+      "link": "native-final-v1/raw/final-native-qualification-v1/standalone/report.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/standalone/report.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "native-final-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/node-initialization/default-commands/commands/000-default-metadata/stderr.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "native-final-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/final-native-qualification-v1/node-initialization/selected-commands/commands/000-selected-metadata/stderr.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "native-final-v1/observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "native-final-v1/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "native-final-v1/final-native-v1.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/final-native-v1.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 178,
+      "link": "native-final-v1/raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 180,
+      "link": "native-final-v1/transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 180,
+      "link": "native-final-v1/extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v1/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 182,
+      "link": "cache-and-selection-v1/dependency-cache-restore-v1/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/dependency-cache-restore-v1/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 184,
+      "link": "native-final-v2-live/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 184,
+      "link": "native-final-v2-live/snapshot.raw.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/snapshot.raw.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 184,
+      "link": "native-final-v2-live/runtime-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2-live/runtime-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 188,
+      "link": "native-final-v2/raw/runtime-job/cancel-request.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/cancel-request.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 188,
+      "link": "native-final-v2/raw/runtime-job/exit.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/exit.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 188,
+      "link": "native-final-v2/raw/runtime-job/request.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/runtime-job/request.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 190,
+      "link": "native-final-v2/observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 190,
+      "link": "native-final-v2/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 192,
+      "link": "native-final-v2/raw/investigation/initial-observation.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/investigation/initial-observation.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 194,
+      "link": "native-final-v2/native-v2-cancelled.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/native-v2-cancelled.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 194,
+      "link": "native-final-v2/raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 194,
+      "link": "native-final-v2/transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 194,
+      "link": "native-final-v2/extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v2/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 198,
+      "link": "native-final-v3/raw/qualification/summary.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/summary.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 198,
+      "link": "native-final-v3/raw/runtime-job/exit.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/exit.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 198,
+      "link": "native-final-v3/raw/runtime-job/exit.witness.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/exit.witness.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 198,
+      "link": "native-final-v3/raw/runtime-job/stdout.log",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/runtime-job/stdout.log",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 207,
+      "link": "native-final-v3/raw/qualification/standalone/report.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/standalone/report.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 207,
+      "link": "native-final-v3/observed-outcome.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/observed-outcome.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 207,
+      "link": "native-final-v3/raw/qualification/original-elf-identities.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/qualification/original-elf-identities.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 209,
+      "link": "native-final-v3/elf-identities.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/elf-identities.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 209,
+      "link": "native-final-v3/transport-receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/transport-receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 209,
+      "link": "native-final-v3/extraction-verification.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/extraction-verification.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 211,
+      "link": "native-final-v3/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 211,
+      "link": "native-final-v3/native-v3-final.tar.gz",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/native-v3-final.tar.gz",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 211,
+      "link": "native-final-v3/raw/transfer-manifest.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/native-final-v3/raw/transfer-manifest.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 147,
+      "link": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/commands/000-original-elf-roster/stdout.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/commands/001-original-elf-execute/stdout.raw",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/release-selection-original-808-v1/receipt.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 176,
+      "link": "cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/jobs/1a2a2c56fa3-d253-12c93/status.json",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    },
+    {
+      "exists": true,
+      "line": 186,
+      "link": "cache-and-selection-v1/README.md",
+      "resolved": "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md",
+      "scope": "B-report-path",
+      "source": "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md"
+    }
+  ],
+  "markdown_files": [
+    "docs/audit/20261223-functional-0fcd/architecture-derivations.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/audit.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/ORIGINAL_DELIVERY_README.md",
+    "docs/audit/20261223-functional-0fcd/cache-and-selection-v1/README.md",
+    "docs/audit/20261223-functional-0fcd/consensus_evidence/active_epoch_readonly_review.md",
+    "docs/audit/20261223-functional-0fcd/consensus_evidence/active_epoch_validation_commands.md",
+    "docs/audit/20261223-functional-0fcd/consensus_evidence/hia_inverse_compatibility/report.md",
+    "docs/audit/20261223-functional-0fcd/consensus_evidence/worktree_recovery/README.md",
+    "docs/audit/20261223-functional-0fcd/evidence/final-validation/run_final_native_controller.md",
+    "docs/audit/20261223-functional-0fcd/evidence/publication-a5-v1/README.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/README.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/CURRENT_IMPLEMENTATION.md",
+    "docs/audit/20261223-functional-0fcd/evidence/source-gates-a5-v1/inputs/docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md",
+    "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/BLOCKERS_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/FINITE_HORIZON_SPLIT_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/INTEGRATION_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-final-ref/final-ref-observation-evidence/source-8ff/THEORY_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-integration.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/delta-audit.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/report-addendum.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/AGENTS.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/experiments/multimodal_output_portfolio/native_joint_20261223/INTEGRATION_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/experiments/multimodal_output_portfolio/native_joint_20261223/THEORY_ZH.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/experiments/multimodal_output_portfolio/native_joint_20261223/cloud/RESULTS.md",
+    "docs/audit/20261223-functional-0fcd/hepta-latest-delta/source-d7/experiments/multimodal_output_portfolio/native_joint_20261223/independent/README.md",
+    "docs/audit/20261223-functional-0fcd/native-candidate-v1/README.md",
+    "docs/audit/20261223-functional-0fcd/native-final-v1/README.md",
+    "docs/audit/20261223-functional-0fcd/native-final-v2-live/README.md",
+    "docs/audit/20261223-functional-0fcd/native-final-v2/README.md",
+    "docs/audit/20261223-functional-0fcd/native-final-v3/README.md",
+    "docs/audit/20261223-functional-0fcd/node-consensus.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/storage-architecture.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/storage-evidence/bep52_failure_investigation.md"
+  ],
+  "original_A_source_link_count": 125,
+  "relative_link_count": 297,
+  "schema": "docs-only-B-markdown-links-v1",
+  "scope": "Relative Markdown target existence. Archived 58-input Markdown uses original path and A tree; other reports use B paths. No external requests or tests.",
+  "target_B_link_count": 172
+}

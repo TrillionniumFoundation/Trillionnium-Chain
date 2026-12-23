@@ -1,0 +1,56 @@
+{
+  "current_c_eight_elf_guards_unchanged": true,
+  "diffs_from_v2": {
+    "cli_native_guards.py": {
+      "bytes": 7493,
+      "sha256": "21bc34bb2bd4115264738a9b7f0a63447ff6cf25fefde3eb546ffcb01fbedf61"
+    },
+    "run_final_cli_native_controller.py": {
+      "bytes": 1838,
+      "sha256": "ffe40041c3a1dbe0f983f52879a18c4101d639ae37f55cb20fdb6c4ebbd4063f"
+    }
+  },
+  "exact_c_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "execution_functions_with_identical_ast": {
+    "check_artifacts": true,
+    "node_pass": true,
+    "run": true,
+    "rust_pass": true,
+    "stage_roster": true,
+    "standalone_pass": true
+  },
+  "fresh_v3_output_required": true,
+  "fresh_v3_target_required": true,
+  "helper": {
+    "bytes": 29846,
+    "sha256": "5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7"
+  },
+  "historical_gap_inventory": {
+    "bytes": 6925,
+    "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"
+  },
+  "historical_observation": {
+    "available_elf_count": 0,
+    "available_elf_count_scope": "historical_A_receipt_paths",
+    "historical_a_continuous_physical_preservation": false,
+    "historical_observation_unchanged": null,
+    "missing_paths": 12,
+    "original_receipts_retained": true
+  },
+  "main": {
+    "bytes": 37844,
+    "sha256": "2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348"
+  },
+  "native_stage_count_unchanged": 23,
+  "only_accepted_historical_path_errno": "ENOENT",
+  "original_six_role_receipt": {
+    "bytes": 2666,
+    "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+  },
+  "repository_or_common_or_original_qualifier_changed": false,
+  "schema": "chain-cli-native-wrapper-v3-revision-v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "tests_executed_by_v3": 0,
+  "v1_and_v2_status": "FAIL_BEFORE_ANY_STAGE",
+  "v1_and_v2_tests_executed": 0
+}

@@ -1,0 +1,19 @@
+{
+  "attempt": "C Native V4",
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "controller_version": 3,
+  "controller_sha256": "2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348",
+  "helper_sha256": "5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7",
+  "archive_reused": "final-cli-native-controller-384220a-v3.tar.gz",
+  "archive_sha256": "c04e6fff8869f0611436c00f10affedbcf3ce70a57462725fd20e87c160394eb",
+  "only_bootstrap_diff": "fresh directory/output/target/settings names v3 to v4; exact original controller archive reused",
+  "tests_changed": false,
+  "budgets_changed": false,
+  "qualifiers_changed": false,
+  "executed": false,
+  "bootstrap": {
+    "path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/execution-384220a-v4/bootstrap_same_controller.py",
+    "bytes": 5514,
+    "sha256": "547f94fcb47d23371872a220c176accd54260fac849d15d3d40ac86571b8129f"
+  }
+}

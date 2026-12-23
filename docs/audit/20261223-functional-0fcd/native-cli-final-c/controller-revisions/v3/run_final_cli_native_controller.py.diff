@@ -1,0 +1,31 @@
+--- v2/run_final_cli_native_controller.py
++++ v3/run_final_cli_native_controller.py
+@@ -170,6 +170,8 @@
+                "whole_chain_qualified": False, "whole_node_qualified": False,
+                "production_activation": False, "research_targets_executed": 0,
+                "a_node_elf_reused_for_current_execution": False,
++               "historical_a_continuous_physical_preservation": False,
++               "historical_observation_unchanged": None,
+                "cli_commit_validation_performed": False}
+     before = audit_before = external_before = git_before = tools_before = cargo_configs_before = None
+     commands = reference = None
+@@ -313,6 +315,10 @@
+         tools_before = external_snapshot(tool_paths)
+         reference.emission_and_tools(settings, external_before, tools_before)
+         protected_interval = reference.start_interval(common, git_snapshot, settings, env)
++        for name in ("historical_a_continuous_physical_preservation", "available_elf_count",
++                     "missing_paths", "original_receipts_retained"):
++            summary[name] = protected_interval[name]
++        summary["available_elf_count_scope"] = "historical_A_receipt_paths"
+         interval_started = True
+         # Claim an absent, separate root once; failed runs never reuse this namespace.
+         cargo_root.mkdir(mode=0o700)
+@@ -580,6 +586,8 @@
+             if interval_started:
+                 final["protected_historical_interval"] = reference.checkpoint(
+                     common, git_snapshot, settings, env)
++                summary["historical_observation_unchanged"] = final[
++                    "protected_historical_interval"]["historical_observation_unchanged"]
+             if artifacts:
+                 final["unchanged_elf_count"] = check_artifacts()
+         except BaseException as error:

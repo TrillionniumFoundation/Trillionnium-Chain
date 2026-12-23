@@ -1,0 +1,56 @@
+{
+  "delete_or_rewrite_remote_originals": false,
+  "entries": [
+    {
+      "bytes": 428516,
+      "relative_path": "early-failures/early-failures-v1-v2.tar.gz",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-failures-transfer-v1/early-failures-v1-v2.tar.gz",
+      "sha256": "183ba1d3d340b453070e9ed3612d755853bfe7b038d8d554c14bfc98dd619b9d"
+    },
+    {
+      "bytes": 4728,
+      "relative_path": "early-failures/manifest.json",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-failures-transfer-v1/manifest.json",
+      "sha256": "030f7785fa38528d78c11447c9ec5cab895d1a9cf5833ea8250565c52b37b7d1"
+    },
+    {
+      "bytes": 4534552,
+      "relative_path": "v3-cancellation/cancelled-transfer-v2/native-cli-v3-cancelled.tar.gz",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3-cancelled-transfer-v2/native-cli-v3-cancelled.tar.gz",
+      "sha256": "dc2455b9be55d4847a9964dd05074d1fa399056596232edd90a5b83a874d388c"
+    },
+    {
+      "bytes": 129628,
+      "relative_path": "v3-cancellation/cancelled-transfer-v2/transfer-manifest.json",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3-cancelled-transfer-v2/transfer-manifest.json",
+      "sha256": "5686b30a13b6cc28e7647f1a092e406eaa010b7be7a6d0efb3024933319d0d6d"
+    },
+    {
+      "bytes": 4860493,
+      "relative_path": "v4-final/native-cli-v4-final.tar.gz",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4-transfer/native-cli-v4-final.tar.gz",
+      "sha256": "24abbd0330e94da6ec6f9c7bb07f00ab4409548a2a499d922d976ea7b331840d"
+    },
+    {
+      "bytes": 142576,
+      "relative_path": "v4-final/transfer-manifest.json",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4-transfer/transfer-manifest.json",
+      "sha256": "1b7f8d826a82327c6d0f808313188b58210f258111488ff4aaed7539237dadc6"
+    },
+    {
+      "bytes": 106038,
+      "relative_path": "runtime/v4/native/summary.json",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/summary.json",
+      "sha256": "4c2c10d09469a4352f10143bbe4fe1c50b86a0c3680034b5f027f0155d2f9959"
+    },
+    {
+      "bytes": 732,
+      "relative_path": "runtime/v4/native/runtime-final-status.json",
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-384220a-v4-runtime-status.json",
+      "sha256": "9828e317b7e1308b9e91cf4d8a779ec8a4ee25867ed97206f93ceda5d6483314"
+    }
+  ],
+  "host": "desktop",
+  "revalidate_remote_bytes_and_sha_before_reuse": true,
+  "schema": "native-c-final-known-remote-reuse-map-v1"
+}

@@ -1,0 +1,26 @@
+{
+  "archive": {
+    "bytes": 4534552,
+    "mode": 384,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3-cancelled-transfer-v2/native-cli-v3-cancelled.tar.gz",
+    "sha256": "dc2455b9be55d4847a9964dd05074d1fa399056596232edd90a5b83a874d388c"
+  },
+  "artifact_observation_unchanged": true,
+  "capture_available_count": 6,
+  "cargo_available_count": 0,
+  "cargo_missing_paths": 6,
+  "completed_stages": 10,
+  "excluded_files": 19,
+  "full_native_pass": false,
+  "included_files": 276,
+  "manifest": {
+    "bytes": 129628,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3-cancelled-transfer-v2/transfer-manifest.json",
+    "sha256": "5686b30a13b6cc28e7647f1a092e406eaa010b7be7a6d0efb3024933319d0d6d"
+  },
+  "new_tests_executed": 0,
+  "original_runtime_status": "CANCELLED",
+  "planned_stages": 23,
+  "schema": "chain-cli-native-cancelled-transfer-result-v2",
+  "source_and_evidence_unchanged_during_preservation": true
+}

@@ -1,0 +1,123 @@
+--- v2/cli_native_guards.py
++++ v3/cli_native_guards.py
+@@ -2,6 +2,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
++import errno
+ import json
+ from pathlib import Path
+ import re
+@@ -14,6 +15,7 @@
+ A_CONTROLLER_SHA = "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e"
+ A_SETTINGS_SHA = "167f395d14b83067f6cddf8303d28d5ba3e49ffec4fbe2ea3d0a1263394e825d"
+ A_ELF_REFERENCE_SHA = "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
++A_GAP_INVENTORY_PIN = {"bytes": 6925, "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"}
+ AUDIT_PREFIX = "docs/audit/20261223-functional-0fcd/"
+ DA = "trillionnium/crates/trnm-data-availability/"
+ CLI_MAIN = DA + "src/bin/trnm-cell.rs"
+@@ -174,7 +176,34 @@
+         impact = json.loads((directory / "observed-source-impact.json").read_bytes())
+         require(set(impact["proposed_eight_file_source_set"]) == set(INTEGRATION_FILES),
+                 "Reviewed eight-path integration scope differs")
+-        self.legacy_before = None
++        self.inventory_path = regular(directory / "a-artifact-inventory.json")
++        inventory_raw = self.inventory_path.read_bytes()
++        require(identity(inventory_raw) == A_GAP_INVENTORY_PIN,
++                "Exact reviewed A artifact-gap inventory differs")
++        self.inventory = json.loads(inventory_raw)
++        require(self.inventory["schema"] == "chain-original-a-elf-availability-v1"
++                and self.inventory["paths_observed"] == self.inventory["absent_at_recorded_paths"] == 12
++                and self.inventory["roles_with_both_recorded_copies_absent"] == 6
++                and self.inventory["actual_artifact_hashes_obtained"] == 0
++                and self.inventory["continuous_historical_elf_preservation_confirmed"] is False
++                and self.inventory["source_receipt"] == {
++                    "path": "reference/a-original-elf-identities.json", "bytes": 2666,
++                    "sha256": A_ELF_REFERENCE_SHA}
++                and set(self.inventory["roles"]) == set(self.elfs),
++                "Pinned historical-gap scope or receipt binding differs")
++        for role, original in self.elfs.items():
++            record = self.inventory["roles"][role]
++            require(record["original_a_receipt_identity"] == original["identity"]
++                    and record["available_matching_copies"] == 0,
++                    "Historical-gap role or expected A bytes differ: " + role)
++            for kind, key in (("capture", "path"), ("cargo", "cargo_path")):
++                require(record[kind] == {
++                    "path": original[key], "exists": False, "type": "absent_at_recorded_path",
++                    "stat_error": "ENOENT", "dev": None, "ino": None, "mode": None,
++                    "nlink": None, "bytes": None, "sha256": None},
++                    "Historical-gap path/state is not the reviewed exact ENOENT: " + role + "/" + kind)
++        self.external_paths.append(self.inventory_path)
++        self.historical_before = None
+         self.toolchain_before = None
+         self.source_proof = None
+ 
+@@ -364,30 +393,54 @@
+                     "Original emission byte identity changed: " + path)
+         require(tools == self.sources["tools"], "Original exact compiler/tool bytes differ")
+ 
+-    def old_elf_snapshot(self, common):
+-        current = {}
+-        for name, item in self.elfs.items():
+-            capture = common.file_identity(Path(item["path"]))
+-            cargo = common.file_identity(Path(item["cargo_path"]), single_link=False)
+-            require(capture == cargo == item["identity"], "A historical ELF changed: " + name)
+-            current[name] = {"path": item["path"], "cargo_path": item["cargo_path"],
+-                             "identity": capture}
+-        return current
++    def observe_pinned_historical_gap(self):
++        require(identity(regular(self.inventory_path).read_bytes()) == A_GAP_INVENTORY_PIN,
++                "Reviewed historical-gap inventory changed")
++        receipt_path = regular(self.directory / "a-original-elf-identities.json")
++        receipt_pin = {"bytes": 2666, "sha256": A_ELF_REFERENCE_SHA}
++        require(identity(receipt_path.read_bytes()) == receipt_pin, "Original A artifact receipt changed")
++        roles, observed_paths = {}, []
++        for role, original in sorted(self.elfs.items()):
++            copies = {}
++            for kind, key in (("capture", "path"), ("cargo", "cargo_path")):
++                path = Path(original[key])
++                try:
++                    path.lstat()
++                except OSError as error:
++                    require(error.errno == errno.ENOENT,
++                            "Historical path has an error other than the pinned ENOENT: " + str(path))
++                else:
++                    raise ValueError("Historical path is present; pinned absence no longer holds: " + str(path))
++                copies[kind] = dict(self.inventory["roles"][role][kind])
++                observed_paths.append(str(path))
++            roles[role] = {"original_a_receipt_identity": dict(original["identity"]),
++                           "copies": copies, "available_matching_copies": 0}
++        require(len(observed_paths) == len(set(observed_paths)) == 12,
++                "Historical observation did not cover exactly the twelve reviewed paths")
++        return {"inventory": {"path": str(self.inventory_path), **A_GAP_INVENTORY_PIN},
++                "original_receipt": {"path": str(receipt_path), **receipt_pin},
++                "roles": roles, "historical_a_continuous_physical_preservation": False,
++                "available_elf_count": 0, "missing_paths": len(observed_paths),
++                "original_receipts_retained": True}
+ 
+     def start_interval(self, common, git_snapshot, settings, env):
+-        self.legacy_before = self.old_elf_snapshot(common)
++        self.historical_before = self.observe_pinned_historical_gap()
+         self.toolchain_before, _ = git_snapshot(Path(settings["hia_toolchain_root"]), env)
+         require(self.toolchain_before["head"] == HIA_TOOLCHAIN_HEAD,
+                 "Historical HIA toolchain HEAD differs")
+-        return {"preserved_a_elfs": self.legacy_before,
++        return {"historical_a_artifact_observation": self.historical_before,
++                "historical_a_continuous_physical_preservation": False,
++                "available_elf_count": 0, "missing_paths": 12, "original_receipts_retained": True,
+                 "hia_toolchain_git": self.toolchain_before}
+ 
+     def checkpoint(self, common, git_snapshot, settings, env):
+-        require(self.old_elf_snapshot(common) == self.legacy_before, "Historical A ELF interval changed")
++        require(self.observe_pinned_historical_gap() == self.historical_before,
++                "Pinned historical artifact observation changed")
+         current, _ = git_snapshot(Path(settings["hia_toolchain_root"]), env)
+         require(current == self.toolchain_before, "HIA toolchain HEAD/index interval changed")
+-        return {"historical_a_elf_count_unchanged": len(self.legacy_before),
+-                "hia_toolchain_git_unchanged": True}
++        return {"historical_a_continuous_physical_preservation": False,
++                "available_elf_count": 0, "missing_paths": 12, "original_receipts_retained": True,
++                "historical_observation_unchanged": True, "hia_toolchain_git_unchanged": True}
+ 
+ 
+ def cli_metadata(raw):

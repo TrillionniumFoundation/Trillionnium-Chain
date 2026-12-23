@@ -1,0 +1,13 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/inspect-cli-native-c-v3-artifacts-readonly.py"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 536870912,
+  "nice": 10,
+  "idempotency_key": "chain-cli-native-c-v3-artifact-observation-0fcd-20261223-v1"
+}

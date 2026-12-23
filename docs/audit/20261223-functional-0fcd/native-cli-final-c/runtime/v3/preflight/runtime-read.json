@@ -1,0 +1,20 @@
+{
+  "audit_recorded": true,
+  "job_id": "1a2a34a7456-d253-1396e",
+  "stderr": {
+    "bytes_hex": "",
+    "eof": true,
+    "next_offset": 0,
+    "offset": 0,
+    "size": 0,
+    "text": ""
+  },
+  "stdout": {
+    "bytes_hex": "7b22726573756c74223a202250415353222c20226d6f6465223a20222d2d646576222c202270726f6a656374223a20227472696c6c696f6e6e69756d2d636861696e222c20227061636b61676573223a2032392c20226272616e6368223a20226669782f636861696e2d66756e6374696f6e616c2d61756469742d32303236313232332d30666364222c202272656d6f74655f706f6c6963795f6d757461746564223a2066616c73657d0a",
+    "eof": true,
+    "next_offset": 171,
+    "offset": 0,
+    "size": 171,
+    "text": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 29, \"branch\": \"fix/chain-functional-audit-20261223-0fcd\", \"remote_policy_mutated\": false}\n"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "baseline_head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "snapshot_path": "/tmp/chain-audit-0fcd639f67e3/hepta/applicability-validation/source",
+  "source_of_restored_files": "GitHub plugin fixed-commit reads, exact bytes checked against current Git index blob IDs",
+  "restored_files": [
+    {
+      "path": "evidence/pon-v1/manifest.json",
+      "bytes": 109837,
+      "git_blob": "1b2dba58b6a5f5ebdeb06dd55304443612d91d2f",
+      "sha256": "b0d8d0e3ffdd9a11b554384380e1b337e3caf463abd121b4531555d63ade3eeb"
+    },
+    {
+      "path": "evidence/pon-v3/manifest.json",
+      "bytes": 8008,
+      "git_blob": "bb11c22b649174b05aae83f5c79a393884041210",
+      "sha256": "ae24a1be50ee493bcaa438ee1561f9321d996cae3912bb1ecc60c41aaaba6357"
+    },
+    {
+      "path": "evidence/pon-v3/qualification/report.json",
+      "bytes": 122812,
+      "git_blob": "b6d0623e0f4d984bdaff1fac53f6962980dcce82",
+      "sha256": "259090b26c6e125c112a55bce4106b61cbbb6ba446d97a96bff737aa899098dc"
+    },
+    {
+      "path": "evidence/pon-v4/manifest.json",
+      "bytes": 4902,
+      "git_blob": "3563ad5ef0435a209e15caa8c4a26ac03f713294",
+      "sha256": "2e3150087f03ca3d3903253c8a5a496110e9e370eb951d749f7306b0ec982537"
+    },
+    {
+      "path": "evidence/pon-v4/qualification/report.json",
+      "bytes": 127183,
+      "git_blob": "b25adf6ed73b53016e649b77e8d12a2e623509af",
+      "sha256": "6841a58160616acbcd4285698b3436955af3a293a3f76970adc8fb6b023ddea8"
+    },
+    {
+      "path": "evidence/pon-evaluation-bundle-v1/manifest.json",
+      "bytes": 12456,
+      "git_blob": "9103b00e49c8344528ec0dfde5d87a0e2bab2ade",
+      "sha256": "e19feae902111144122233a1c3d87df5b1e85b8d2b22b00706ab163b57470daa"
+    },
+    {
+      "path": "evidence/pon-evaluation-bundle-v1/qualification.json",
+      "bytes": 125965,
+      "git_blob": "19485f7be45b5239b875c3ad747205f4d680672d",
+      "sha256": "0a981c45dd383cb03785c31cc71ff943a40b13fb3a4b4c825b0c9c67ba67b236"
+    },
+    {
+      "path": "evidence/pon-client-confirmation-v1/manifest.json",
+      "bytes": 7929,
+      "git_blob": "fb5c47628a0b9c022170a9839dbce6e4b17a13d4",
+      "sha256": "51dc20f9272786ccb515097fa424867f87b8989d1679e3d92b5033de624ba197"
+    },
+    {
+      "path": "evidence/pon-client-confirmation-v1/qualification.json",
+      "bytes": 127917,
+      "git_blob": "f0d2cd45d82c00234a115783d37491b06ac9b2f5",
+      "sha256": "854ad8635d7b72ac24a09552471bf3c0ba0aba4cdd4b88001588f01de85c38ab"
+    },
+    {
+      "path": "evidence/pon-native-session-v1/manifest.json",
+      "bytes": 25244,
+      "git_blob": "9ff3a0040311a0afabef8084ad8bb801abc72b0b",
+      "sha256": "eb44dba1760646e527a7dca011845e48eaa0ae6a7f88933dd889d36945ad4a51"
+    },
+    {
+      "path": "evidence/pon-native-session-v1/qualification.json",
+      "bytes": 135370,
+      "git_blob": "ba47e223927a8e689fb76159a20231937700d0ba",
+      "sha256": "d10f36925390ece01c137cd4db48bb0ff5f5c8b8967c3707251134c3d6f59043"
+    },
+    {
+      "path": "evidence/pon-native-node-v1/manifest.json",
+      "bytes": 19020,
+      "git_blob": "e040a798bd75c453af3d7df4b504b001c0aec2e0",
+      "sha256": "47e85f19c611f03603da46e154fb9659e35b2d23a67d8808932c163adbdb4a9d"
+    },
+    {
+      "path": "evidence/pon-native-node-v1/qualification.json",
+      "bytes": 138401,
+      "git_blob": "3788e3df4e6fbf297a8b7cb7e814df458a8d3cd8",
+      "sha256": "3731cf8676f10ee3a7a3eabe4f5b838fb72f946ad6f0c7d0ed1e539c163056cc"
+    }
+  ],
+  "changed_file_sha256": {
+    "config/pon/applicability-v1.json": "a9bc6aaaafa62a25144cd972f76b0fc6093cccede15f292ffec2343925de6d64",
+    "docs/architecture/CURRENT_IMPLEMENTATION.md": "7cb765825ee845ee28c484106831d339edadd599aa8ab3210dfdf0608c40a963",
+    "docs/architecture/TRNM_DOCUMENTATION_AUTHORITY_V1.md": "63439a1785777ebebfc65df187ff19cae732a404b4891d4dde2417e749f70b0b",
+    "scripts/ci/check_applicability.py": "24f985a5fa6771dc6729a73422f61ea418af59ebbb0af5c273372cc22a6e3eb5",
+    "scripts/ci/test_applicability.py": "1d8037a114d6d58a10c50716a203ebe92cf64c48142615b058e830325d9d34b9"
+  },
+  "native_execution_claimed": false,
+  "production_acceptance_claimed": false,
+  "initial_sparse_validation_failure": "missing evidence evidence/pon-v1/manifest.json",
+  "git_lazy_blob_read_failure": "SSL certificate problem: self-signed certificate in certificate chain; exit 128; no TLS checks disabled",
+  "baseline_tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+  "snapshot_companion_changes": {
+    "docs/development/specs/pon/CELL_BEP52_PEER_V1.md": "62ddd1b291ddbde672ca0e06d671f158a8314a77a426a78e2b48f91ce20ff3f1",
+    "scripts/ci/test_node_authenticated_ingress_ci.py": "3fb27f0e2de3fa351eafdf56d54575316647dd8332a26669301dee3fbcb9ba92",
+    "trillionnium/crates/trnm-pon-node/src/native_account_query_tests.rs": "0f87eece282573f0627cc50430c0e6e5a49fba271d3cedce34e92595b83a1064"
+  },
+  "patch_sha256": "aff59bf4f5b6227a6c8d0c3d64c86f2c2889b3c64c10a2d0d80e8178b7a43496"
+}

@@ -1,0 +1,70 @@
+{
+  "after_protected_historical_interval": {
+    "available_elf_count": 0,
+    "hia_toolchain_git_unchanged": true,
+    "historical_a_continuous_physical_preservation": false,
+    "historical_observation_unchanged": true,
+    "missing_paths": 12,
+    "original_receipts_retained": true
+  },
+  "before_other_keys": [
+    "historical_a_artifact_observation",
+    "hia_toolchain_git"
+  ],
+  "before_protected_historical_interval_scalars": {
+    "available_elf_count": 0,
+    "historical_a_continuous_physical_preservation": false,
+    "missing_paths": 12,
+    "original_receipts_retained": true
+  },
+  "each_stage_checkpoint_history_subset": {
+    "available_elf_count": 0,
+    "hia_toolchain_git_unchanged": true,
+    "historical_a_continuous_physical_preservation": false,
+    "historical_observation_unchanged": true,
+    "missing_paths": 12,
+    "original_receipts_retained": true
+  },
+  "inventory": {
+    "bytes": 6925,
+    "path": "reference/a-artifact-inventory.json",
+    "sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a"
+  },
+  "observation_keys": [
+    "inventory",
+    "original_receipt",
+    "roles",
+    "historical_a_continuous_physical_preservation",
+    "available_elf_count",
+    "missing_paths",
+    "original_receipts_retained"
+  ],
+  "observation_roles": "six exact original roles: original_a_receipt_identity; copies.capture/cargo equal fixed inventory observations; available_matching_copies=0",
+  "original_receipt": {
+    "bytes": 2666,
+    "path": "reference/a-original-elf-identities.json",
+    "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+  },
+  "removed_claims": [
+    "preserved_a_elfs",
+    "historical_a_elf_count_unchanged"
+  ],
+  "required_current_execution": {
+    "cli_tests": 7,
+    "manifest_files": 28,
+    "new_cli_elfs": 2,
+    "new_node_elfs": 6,
+    "stages": 23
+  },
+  "schema": "chain-cli-native-v3-historical-gap-contract-shape-v1",
+  "status": "CONTRACT_ONLY_NOT_EXECUTED",
+  "summary_history": {
+    "available_elf_count": 0,
+    "available_elf_count_scope": "historical_A_receipt_paths",
+    "historical_a_continuous_physical_preservation": false,
+    "historical_observation_unchanged": "null until successful final actual comparison, then true",
+    "missing_paths": 12,
+    "original_receipts_retained": true
+  },
+  "tests_executed": 0
+}

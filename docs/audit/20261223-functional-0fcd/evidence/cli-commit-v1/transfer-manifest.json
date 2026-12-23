@@ -1,0 +1,846 @@
+{
+  "commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "created_utc": "2026-12-23T13:53:14Z",
+  "excluded": [
+    {
+      "archive_path": "cli-commit-v1/cli-C.bundle.tar.gz",
+      "bytes": 1243567,
+      "git_blob": "1bb57390bd99bda6a8074403319757264177cf59",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/cli-C.bundle.tar.gz",
+      "reason": "Exact source transfer bundle already present and verified in cloud; full identity recorded.",
+      "sha256": "94fe7fd2718f8457ec58118e4941e20989cba33e0167d9b0f9b810a8c9fce6e5"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/config/pon/pq-cross-branch-corpus-v1.json",
+      "bytes": 769569,
+      "git_blob": "fb3f9d725c963686be3657b237ec236dfe988564",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/config/pon/pq-cross-branch-corpus-v1.json",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "6452014f6ae42dadda3ea7fb3b799ee2aea153b36cdda7e219fb6a649b2fb8c0"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "bytes": 1863419,
+      "git_blob": "baf5a6dba8344c43ceb1ab832292f687e3561654",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "d43fb286cd838c08775f3a9d4c0445b8e6f82d20b8d60c341a48dc00c5003219"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+      "bytes": 20644,
+      "git_blob": "412fd2d11fa2fe8d67369772893caa4ffada77c2",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "62ddd1b291ddbde672ca0e06d671f158a8314a77a426a78e2b48f91ce20ff3f1"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/scripts/ci/check_pq_research_integration.py",
+      "bytes": 119911,
+      "git_blob": "f20b945b1b646d4d421a2d8bda4cb1e1c701e541",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/scripts/ci/check_pq_research_integration.py",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "8de4b1bb199610c4544eb945fd45311e272c71545b6eda6f1b1ccc723f2c1d7f"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/scripts/ci/test_pq_research_integration.py",
+      "bytes": 156087,
+      "git_blob": "231c699f54d551591705d5db775f8c7cb33cd08f",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/scripts/ci/test_pq_research_integration.py",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "2af428456f3df9a514e22431350ba1b84be5dd9ef9c7f2d8a9a20bcb4ce226ea"
+    },
+    {
+      "archive_path": "cli-commit-v1/old-files/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "bytes": 38450,
+      "git_blob": "c0926385d14c823929c9549999dd4b8c8e15d66d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/old-files/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "reason": "Exact pre-change B source backup retained on desktop; B Git blob and full identity recorded.",
+      "sha256": "3ff57ff1afd1a13ff6c60a78448d599f6d49c03c79f8312888b0aa9242ea6c60"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-index.stdout",
+      "bytes": 7844774,
+      "git_blob": "f22ea4f26239827a7b162c767c0659761cf7f80c",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-index.stdout",
+      "reason": "Large original semantic index dump retained on desktop; full identity and committed-tree comparison retained.",
+      "sha256": "075126b392c196313d1e4e98987c00a9b2f54cb9e00ea8e00eac8e0b3442fd29"
+    }
+  ],
+  "excluded_count": 8,
+  "included": [
+    {
+      "archive_path": "cli-commit-v1/.hepta-lock-03ac652e9c25f7474d077a83",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/.hepta-lock-03ac652e9c25f7474d077a83",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/.hepta-lock-0ec9c4a7685bb2c98e92a5bd",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/.hepta-lock-0ec9c4a7685bb2c98e92a5bd",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/.hepta-lock-acedeb3919f218cdbf59f507",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/.hepta-lock-acedeb3919f218cdbf59f507",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/.hepta-upload-2cf33aee890351758c973c631108abb81e57412214aa3f87ac8bcc58ebfd3099.json",
+      "bytes": 373,
+      "git_blob": "682f40ecca6d664aeafc013f6b04058400f6ba56",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/.hepta-upload-2cf33aee890351758c973c631108abb81e57412214aa3f87ac8bcc58ebfd3099.json",
+      "sha256": "0b38d24f9fb53c62a3cc46e72f9b92320f0ee0437b896602e2d3a2142beded86"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/000-preflight-before/command.json",
+      "bytes": 244,
+      "git_blob": "e2ed190ab200e7c0217403f71e1c4afb7b1896ac",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/000-preflight-before/command.json",
+      "sha256": "2f38685457b42534b1fa31d52ab00e2ae6b7d24d11205c991c667eb9f479b46a"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/000-preflight-before/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/000-preflight-before/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/000-preflight-before/stdout.raw",
+      "bytes": 171,
+      "git_blob": "7c217520793b78c33a79c5f298f5a11b1a78c3fb",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/000-preflight-before/stdout.raw",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/001-initial-status/command.json",
+      "bytes": 295,
+      "git_blob": "5cfa1c1713e74727ddcd0171230d334c0026b12d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/001-initial-status/command.json",
+      "sha256": "3a786d8f9c5b6130503e5ea42327e8531c47dcf8c30bfb3f32d212ea4832b375"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/001-initial-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/001-initial-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/001-initial-status/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/001-initial-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/002-prestage-index/command.json",
+      "bytes": 279,
+      "git_blob": "597007de07dcf4857c3b8075db81470535509c9d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/002-prestage-index/command.json",
+      "sha256": "0ad9f772f28112e8d54f966a444e43299593f44332542b4dcc8ddb4df0bc6ea4"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/002-prestage-index/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/002-prestage-index/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/002-prestage-index/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/002-prestage-index/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/003-prestage-tracked/command.json",
+      "bytes": 263,
+      "git_blob": "1bef2e5ceebb36034f9ac6ecf43c60e9c82b89e7",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/003-prestage-tracked/command.json",
+      "sha256": "3fc85256909540e21106ce7ca0eeb68d320872462bb5191750d3d476c124bb68"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/003-prestage-tracked/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/003-prestage-tracked/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/003-prestage-tracked/stdout.raw",
+      "bytes": 305,
+      "git_blob": "64fdc6d77fc8d8550cfc6fe4dc9a19ccd30eb96f",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/003-prestage-tracked/stdout.raw",
+      "sha256": "c29365fe7127012d00c5554b400476d4b26744cf635363e2f066b28cf52c48c9"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/004-prestage-status/command.json",
+      "bytes": 297,
+      "git_blob": "ebcc1e5bcbfdff397cec22039b25a9f9af8d3037",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/004-prestage-status/command.json",
+      "sha256": "30040f9130123e58ece82f3a0ea76edd26a62668b801d91b38ec5759cd4689d8"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/004-prestage-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/004-prestage-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/004-prestage-status/stdout.raw",
+      "bytes": 3324,
+      "git_blob": "c98b8774cad483a44834d8dc7d42cacdecfe10e4",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/004-prestage-status/stdout.raw",
+      "sha256": "a56b7aba629578c1bea1d06e111b649810be6fab2b5bdfe9313397b2de19942a"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/005-explicit-stage/command.json",
+      "bytes": 383,
+      "git_blob": "921e9b006506ce52ffadbcb5899301908feb660c",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/005-explicit-stage/command.json",
+      "sha256": "a66060e21f512f3f899ae063f14b182467eb4e5395946994f14c1df849e2f804"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/005-explicit-stage/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/005-explicit-stage/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/005-explicit-stage/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/005-explicit-stage/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/006-staged-name-status/command.json",
+      "bytes": 352,
+      "git_blob": "a937f04aabb8a1a5c96e89415eb011b0235dbc12",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/006-staged-name-status/command.json",
+      "sha256": "ad8c2900c274ffac22fa8b0952593039c664f82358b9c7e0d6f3fe38ceabadbb"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/006-staged-name-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/006-staged-name-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/006-staged-name-status/stdout.raw",
+      "bytes": 3286,
+      "git_blob": "703aa940c7bfee547725c939af1bb511b4b709f8",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/006-staged-name-status/stdout.raw",
+      "sha256": "b57af521340ea2400dee3f29881b0995fb59d8fbab8614d29d2d33865fabd540"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/007-staged-whitespace/command.json",
+      "bytes": 267,
+      "git_blob": "23aa51a943fd388b0b7c781b066de00527f7432d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/007-staged-whitespace/command.json",
+      "sha256": "4a21261acce8ee9fec90b703957d5fcf7aec38c90125781cf9889efea6371692"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/007-staged-whitespace/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/007-staged-whitespace/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/commands/007-staged-whitespace/stdout.raw",
+      "bytes": 778,
+      "git_blob": "adea66741c4bcc715545416760f969fd04e5f6b9",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commands/007-staged-whitespace/stdout.raw",
+      "sha256": "fada58ecc7dc84d249709ae9b5b914c07be001a1675dd037eb2d6ad66445aec5"
+    },
+    {
+      "archive_path": "cli-commit-v1/commit_cli_delta.py",
+      "bytes": 24582,
+      "git_blob": "a90972106eac5bc27841d693946a55166835b1aa",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta.py",
+      "sha256": "ee90b6033cf2db0fee43e61aeda7d54d744b61e4277573083def81e9580d1bfc"
+    },
+    {
+      "archive_path": "cli-commit-v1/commit_cli_delta_resume_v2.py",
+      "bytes": 21948,
+      "git_blob": "76dfad7c781777aed06ee71b0bb4dbc9ee9f19c2",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/commit_cli_delta_resume_v2.py",
+      "sha256": "5a37752eec17ba0bc92deb8e8544155b47c58cc9086dbadffcfcb5b771808993"
+    },
+    {
+      "archive_path": "cli-commit-v1/initial-index-identity.json",
+      "bytes": 123,
+      "git_blob": "54cc4df40521d04418504cb625c98aa1a0573a23",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/initial-index-identity.json",
+      "sha256": "12f20b37b42fd8172a3d77f07cb559e21fcde51b1452106c2e001472fa1746ca"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-branch.command.json",
+      "bytes": 144,
+      "git_blob": "a550a7971b47ada1f04a077b15544a755566385a",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-branch.command.json",
+      "sha256": "5aff1547529766e1057ec48e88fea048d0c80b57f1ec13925dd5aab1d6cb346f"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-branch.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-branch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-branch.stdout",
+      "bytes": 41,
+      "git_blob": "2de858868b955d37b7446bd1900597b86c91012a",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-branch.stdout",
+      "sha256": "ab8ff78bdb72cc0b160b36df58cfe7263ec26d650147372a5663d72d6deb8f91"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-head.command.json",
+      "bytes": 137,
+      "git_blob": "514c11d83240a3fb50aaeb3002cbbe4c684d20b5",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-head.command.json",
+      "sha256": "0dad15014b70f7bd7af52463f0423413df9d32b2c9d16fb46b522820c3ee4bd8"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-head.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-head.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-head.stdout",
+      "bytes": 41,
+      "git_blob": "d98152fc2736a73e1243be60cdb061ede9a016f2",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-head.stdout",
+      "sha256": "42db3cdda23164c486f580b37b0ded10ab384fef470630f1204a22de1a4718d8"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-index.command.json",
+      "bytes": 145,
+      "git_blob": "13ccf922b9e813bf0b433841922f6398bcb3fb39",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-index.command.json",
+      "sha256": "49bf9b11eb987a36a4fea15d2bfb23c301ba3d43831ed06726d07a447bd11871"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-index.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-index.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-preflight.command.json",
+      "bytes": 134,
+      "git_blob": "60d0c0b2fe9de3e5113d5212de4492935df07259",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-preflight.command.json",
+      "sha256": "0e06e61bd4b9f85d5efa16af76ce1a4da58d9a44ab7ec00744374160e5519239"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-preflight.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-preflight.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-preflight.stdout",
+      "bytes": 171,
+      "git_blob": "7c217520793b78c33a79c5f298f5a11b1a78c3fb",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-preflight.stdout",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-status.command.json",
+      "bytes": 175,
+      "git_blob": "72cffdac36241f0042fe47600b33778d4b9c4f9d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-status.command.json",
+      "sha256": "ce62186a65dbd92c35dc4237ef02540dbe208533523bea45d570d04ba4a8f1aa"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-status.stderr",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-status.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe-status.stdout",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe-status.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v1/probe.json",
+      "bytes": 998,
+      "git_blob": "54758738e064f6f3ae098fff7a811dc1aa0d45cc",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/probe.json",
+      "sha256": "d5c03c5ff65c953ce5de6fa5ec8508ff95814cb4eee8a0e301253d8aed28795c"
+    },
+    {
+      "archive_path": "cli-commit-v1/protected.after-sync.json",
+      "bytes": 555412,
+      "git_blob": "3a64dd792b935dfc90fae128cd98916db8274127",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/protected.after-sync.json",
+      "sha256": "683cc869e319d46c324ed40782017464148dae5eaa68ab33d0bb29f30c83ab8a"
+    },
+    {
+      "archive_path": "cli-commit-v1/protected.before.json",
+      "bytes": 556760,
+      "git_blob": "4b3854c29f310bacc9b177d94d2389b1abac6635",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/protected.before.json",
+      "sha256": "ba9e02f6ad3245c5f770b7bff7f1f7c40e0568cb5c3ae554e6ed5ede34ba89bd"
+    },
+    {
+      "archive_path": "cli-commit-v1/report.json",
+      "bytes": 4641,
+      "git_blob": "d7fa8d0284fe6d1dc9a93d705a84933e7900e388",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/report.json",
+      "sha256": "9dd382ccfb0fbb250462819edf268e633ad79f9a526fcb42dc69747913589fa0"
+    },
+    {
+      "archive_path": "cli-commit-v1/stage-paths.raw",
+      "bytes": 3210,
+      "git_blob": "13f81441cac205f2a2f124ba46673b68c2b021f7",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/stage-paths.raw",
+      "sha256": "2d43c139f580b9b90f4f456a4654c422c4bf42913502c86a7ec5cd84f6da010b"
+    },
+    {
+      "archive_path": "cli-commit-v1/validated-target-plan.json",
+      "bytes": 816071,
+      "git_blob": "ae23694f87245750b2f5d952f2628b1fa7f744dd",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v1/validated-target-plan.json",
+      "sha256": "9eefd98a6684b683e89f4054820498b4a36eec78976cf87bfce8c7a522002907"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/000-preflight-resume/command.json",
+      "bytes": 245,
+      "git_blob": "184769fcc59afcb9ca912861cb342e585b77fd4a",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/000-preflight-resume/command.json",
+      "sha256": "3e3523df49e26b1565d57af50c8f57f382ee31b3660006787bf923afe6ea7adb"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/000-preflight-resume/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/000-preflight-resume/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/000-preflight-resume/stdout.raw",
+      "bytes": 171,
+      "git_blob": "7c217520793b78c33a79c5f298f5a11b1a78c3fb",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/000-preflight-resume/stdout.raw",
+      "sha256": "a85244a3e300e3758fecdee5514ca3b7fb369d7f94edfcc620bc539d34277992"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/001-resume-staged-name-status/command.json",
+      "bytes": 359,
+      "git_blob": "b14590bf96d311635a44b55461e0c68f7ca5bc91",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/001-resume-staged-name-status/command.json",
+      "sha256": "94044cc6c664825e18285d5fc528010132327cdfc1246eb20f0b7e2387ec8ced"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/001-resume-staged-name-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/001-resume-staged-name-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/001-resume-staged-name-status/stdout.raw",
+      "bytes": 3286,
+      "git_blob": "703aa940c7bfee547725c939af1bb511b4b709f8",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/001-resume-staged-name-status/stdout.raw",
+      "sha256": "b57af521340ea2400dee3f29881b0995fb59d8fbab8614d29d2d33865fabd540"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/002-resume-unstaged/command.json",
+      "bytes": 263,
+      "git_blob": "6d2e2634d9e34199c8bb9a7b2dca0c1c7b472559",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/002-resume-unstaged/command.json",
+      "sha256": "a588358c28f647f2e2827cd1523d8a2e5193bb98a393ae64bca8b7137935cd91"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/002-resume-unstaged/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/002-resume-unstaged/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/002-resume-unstaged/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/002-resume-unstaged/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/003-resume-status/command.json",
+      "bytes": 294,
+      "git_blob": "252a84999104d64ecabac5cbd5fcd9830fdf6555",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/003-resume-status/command.json",
+      "sha256": "c763453c702db3e1f5055c8215cbfdd0e3c5e50483999484db67a521284e5066"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/003-resume-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/003-resume-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/003-resume-status/stdout.raw",
+      "bytes": 3324,
+      "git_blob": "bdd74b63391124216921655c1fc0756c7b2f763e",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/003-resume-status/stdout.raw",
+      "sha256": "4fae692d80735c4a8f3d34034c23ea241954eb7be38e18457f92e5e735300411"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/004-staged-whitespace-nonraw/command.json",
+      "bytes": 3588,
+      "git_blob": "9b46d337d663f9f2ea6b30bf957290a73a719ba1",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/004-staged-whitespace-nonraw/command.json",
+      "sha256": "f5de3c4435d88c18c84c9933ae20b651047b2c51bcd2a4374240d0618ab3b251"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/004-staged-whitespace-nonraw/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/004-staged-whitespace-nonraw/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/004-staged-whitespace-nonraw/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/004-staged-whitespace-nonraw/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/005-staged-stat/command.json",
+      "bytes": 308,
+      "git_blob": "1bd743c0b13c8ac578cb8a2b6acbad6fe127d039",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/005-staged-stat/command.json",
+      "sha256": "8d73fdfb684a7e10bae8b488f9079b0cb5da544cee748768a0281e67715e9551"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/005-staged-stat/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/005-staged-stat/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/005-staged-stat/stdout.raw",
+      "bytes": 2430,
+      "git_blob": "95cd1080f857ef36e6e5c9c209c31f621acdc21f",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/005-staged-stat/stdout.raw",
+      "sha256": "a82e75a0fc00c84b764f120fcda33fc018bb7a98556e1038428a9c7a2e5e8577"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/006-preflight-staged/command.json",
+      "bytes": 247,
+      "git_blob": "81e358d84926f2270e2ccdeabccaff9ddbaad865",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/006-preflight-staged/command.json",
+      "sha256": "ace18c2589297e50aa4cb2a807f694af075533eefbda9f403fd7d89568300bbe"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/006-preflight-staged/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/006-preflight-staged/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/006-preflight-staged/stdout.raw",
+      "bytes": 174,
+      "git_blob": "f72a01ae9fd4ddc7e5eeff6019fadcb9d9340740",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/006-preflight-staged/stdout.raw",
+      "sha256": "f5f6deed9ab1d74468c43e44e3523a6578540d51d59c2535ad18aee860617112"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/007-commit-with-original-hook/command.json",
+      "bytes": 397,
+      "git_blob": "15a00724f716e0604ea9880dc242f7d6a60fe784",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/007-commit-with-original-hook/command.json",
+      "sha256": "bf3f1aa02f540da04ad4557fc67dff913217c302cbd022ffaafbd1dd9e326a8b"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/007-commit-with-original-hook/stderr.raw",
+      "bytes": 174,
+      "git_blob": "f72a01ae9fd4ddc7e5eeff6019fadcb9d9340740",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/007-commit-with-original-hook/stderr.raw",
+      "sha256": "f5f6deed9ab1d74468c43e44e3523a6578540d51d59c2535ad18aee860617112"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/007-commit-with-original-hook/stdout.raw",
+      "bytes": 3712,
+      "git_blob": "4ce1e38ed8af2072549e0564165cb2393545567a",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/007-commit-with-original-hook/stdout.raw",
+      "sha256": "5e783f66dbdb40aa603416fc5db3d0d52c20cc8d5a531e61eaa63207610d7eff"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/008-committed-parents/command.json",
+      "bytes": 324,
+      "git_blob": "0409dd5f0e992b4ba02754dea9eb6178f87bf01f",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/008-committed-parents/command.json",
+      "sha256": "382d74c663a0bce061961a30dad3729f11ed46bd8de2d383dfcf05ee32252616"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/008-committed-parents/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/008-committed-parents/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/008-committed-parents/stdout.raw",
+      "bytes": 82,
+      "git_blob": "95b2e715edffae1f73a295946060f2fae1ff6ce9",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/008-committed-parents/stdout.raw",
+      "sha256": "740ae21ae926ad7724cd092ca03ca7dc76c55861b882b310e15861d396b7a141"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/009-committed-name-status/command.json",
+      "bytes": 389,
+      "git_blob": "fe1637278fcd2b2d90c18b3629f73a1292318c0c",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/009-committed-name-status/command.json",
+      "sha256": "e58417bfa718f7927be42772a2633ebe1431ef3798d961997e9e5909ff9cc229"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/009-committed-name-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/009-committed-name-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/009-committed-name-status/stdout.raw",
+      "bytes": 3286,
+      "git_blob": "703aa940c7bfee547725c939af1bb511b4b709f8",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/009-committed-name-status/stdout.raw",
+      "sha256": "b57af521340ea2400dee3f29881b0995fb59d8fbab8614d29d2d33865fabd540"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/010-final-status/command.json",
+      "bytes": 293,
+      "git_blob": "d0529f564270b425bf45c3dbe93d2bd3b8943124",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/010-final-status/command.json",
+      "sha256": "6be1803fe739c224bae5f2ea0a699ad74e08ca4126d8d85fe2c256145ec9b749"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/010-final-status/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/010-final-status/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/010-final-status/stdout.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/010-final-status/stdout.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/011-commit-summary/command.json",
+      "bytes": 323,
+      "git_blob": "f283b18316d6687ca21ba275902d687997054da0",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/011-commit-summary/command.json",
+      "sha256": "53f62074428125a95a609e54c02ad4a08d085cc12dbddf3d594cd113ae0ff66c"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/011-commit-summary/stderr.raw",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/011-commit-summary/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "archive_path": "cli-commit-v2/commands/011-commit-summary/stdout.raw",
+      "bytes": 716,
+      "git_blob": "40c5695ae3e937012bf95d0e05c3356e2d2b293c",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commands/011-commit-summary/stdout.raw",
+      "sha256": "c3cb21239099fc3f5b655c12a24e8d321e8f78197a1dca732d054577ef8f7fb2"
+    },
+    {
+      "archive_path": "cli-commit-v2/commit-message.txt",
+      "bytes": 459,
+      "git_blob": "2f2e5b32cf276ea17d0973666059ee023444582d",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commit-message.txt",
+      "sha256": "0a2fab07842d5660a0c8be654c7a9dec0728f0da003fb538271dc715cfa295cb"
+    },
+    {
+      "archive_path": "cli-commit-v2/final-git-metadata.json",
+      "bytes": 648,
+      "git_blob": "e56a311d6aff208b70f6aa5e6b34cca13f284879",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/final-git-metadata.json",
+      "sha256": "e1045ad67f03f4f0b6867164defced1718325a2771692fb6f9b935cfff2e427e"
+    },
+    {
+      "archive_path": "cli-commit-v2/protected.after-commit.json",
+      "bytes": 555412,
+      "git_blob": "3a64dd792b935dfc90fae128cd98916db8274127",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/protected.after-commit.json",
+      "sha256": "683cc869e319d46c324ed40782017464148dae5eaa68ab33d0bb29f30c83ab8a"
+    },
+    {
+      "archive_path": "cli-commit-v2/protected.before-commit.json",
+      "bytes": 555412,
+      "git_blob": "3a64dd792b935dfc90fae128cd98916db8274127",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/protected.before-commit.json",
+      "sha256": "683cc869e319d46c324ed40782017464148dae5eaa68ab33d0bb29f30c83ab8a"
+    },
+    {
+      "archive_path": "cli-commit-v2/protected.resume-before-commit.json",
+      "bytes": 555412,
+      "git_blob": "3a64dd792b935dfc90fae128cd98916db8274127",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/protected.resume-before-commit.json",
+      "sha256": "683cc869e319d46c324ed40782017464148dae5eaa68ab33d0bb29f30c83ab8a"
+    },
+    {
+      "archive_path": "cli-commit-v2/raw-evidence-whitespace-scope.json",
+      "bytes": 4284,
+      "git_blob": "a3577ecf07f8dcb496b4cef55ab21de63f2321af",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/raw-evidence-whitespace-scope.json",
+      "sha256": "1cfd645c33373b5b076e7903f011fe14eb45e3a85c1f42dc4509540e9a493521"
+    },
+    {
+      "archive_path": "cli-commit-v2/report.json",
+      "bytes": 9569,
+      "git_blob": "b42aab5ff0ae265d6f8487d11faf64bf0d99f039",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/report.json",
+      "sha256": "0a4988f5e7aef78b3549f19e1ba6ccb5c6289e0ec585c5862ab450944cb07748"
+    },
+    {
+      "archive_path": "cli-commit-v2/staged-index-identity.json",
+      "bytes": 158,
+      "git_blob": "642f5e1e67210d2b44692cc92a6275b580d70fde",
+      "mode": "0o600",
+      "original_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/staged-index-identity.json",
+      "sha256": "1bc5b18a4ff3f3ef36fb392c401647f64ef767d5f7e510f7fc0c5051ea877cf6"
+    }
+  ],
+  "included_count": 95,
+  "parent": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "repository_read_or_mutated_by_archiver": false,
+  "schema": "chain-audit-cli-C-commit-transfer-v1",
+  "scope": "Commit/provenance evidence only; not native/source-gate qualification; V1 FAIL retained."
+}

@@ -1,0 +1,109 @@
+{
+  "all_276_included_member_bytes_and_modes_verified": true,
+  "all_repository_source_bytes_archived": false,
+  "archive_byte_identity_verified": true,
+  "archive_is_not_missing_original_final_guard": true,
+  "capture_available_count_at_archival": 6,
+  "cargo_available_count_at_archival": 0,
+  "cargo_missing_paths_at_archival": 6,
+  "completed_stage_validations": {
+    "default-account-query": {
+      "failed": 0,
+      "ignored": 0,
+      "methods": [
+        "store::native_account_query_tests::native_account_query_cancel_after_write_keeps_original_error_and_rollback",
+        "store::native_account_query_tests::native_account_query_cancellation_preserves_error_snapshot_and_exact_retry_bytes",
+        "store::native_account_query_tests::native_account_query_dimensions_precede_any_snapshot_or_state_read",
+        "store::native_account_query_tests::native_account_query_final_callback_write_is_rejected_and_rolled_back",
+        "store::native_account_query_tests::native_account_query_reads_real_nodes_and_rolls_back_callback_mutations",
+        "store::native_account_query_tests::native_account_query_write_then_restore_still_has_no_commit_authority",
+        "store::native_account_query_tests::native_active_read_epoch_preserves_readonly_and_typed_cancellation",
+        "store::native_account_query_tests::native_active_read_epoch_refuses_final_foreign_commit",
+        "store::native_account_query_tests::native_active_read_epoch_refuses_final_generation_restore",
+        "store::native_account_query_tests::native_active_read_epoch_refuses_final_same_connection_row_write",
+        "store::native_account_query_tests::native_nonce_batch_arithmetic_retains_absence_bad_nonce_and_overflow_rules",
+        "store::native_account_query_tests::native_nonce_batch_complete_call_observation_preserves_reference_results",
+        "store::native_account_query_tests::native_nonce_batch_dimensions_precede_database_and_preserve_single_reads",
+        "store::native_account_query_tests::native_nonce_batch_rechecks_actual_state_and_reopens_without_a_verdict_cache",
+        "store::native_account_query_tests::native_nonce_batch_tracks_signed_execution_heavier_reorg_and_cold_reopen"
+      ],
+      "tests_passed": 15
+    },
+    "default-error-classification": {
+      "failed": 0,
+      "ignored": 0,
+      "methods": [
+        "store::error_boundary_tests::persisted_state_bytes_and_root_are_local_but_progress_errors_keep_their_identity"
+      ],
+      "tests_passed": 1
+    },
+    "default-readback-cancellation": {
+      "failed": 0,
+      "ignored": 0,
+      "methods": [
+        "store::native_authenticated::post_write_readback::tests::original_cancellation_before_and_after_a_match_is_preserved"
+      ],
+      "tests_passed": 1
+    },
+    "default-readback-final-write": {
+      "failed": 0,
+      "ignored": 0,
+      "methods": [
+        "store::native_authenticated::post_write_readback::tests::consumed_active_reader_refuses_a_last_callback_write"
+      ],
+      "tests_passed": 1
+    },
+    "default-readback-roles": {
+      "failed": 0,
+      "ignored": 0,
+      "methods": [
+        "store::native_authenticated::post_write_readback::tests::fences::four_original_roles_are_bounded_and_a_fifth_root_never_becomes_a_receipt"
+      ],
+      "tests_passed": 1
+    },
+    "node-initialization-qualification": {
+      "actual_cargo_artifacts": 6,
+      "actual_cli_invocations": 8,
+      "original_tests_per_profile": 5,
+      "profiles": 2,
+      "report": {
+        "bytes": 1127504,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/result.json",
+        "sha256": "74561083db071eee18f9fa93c77b2825c3a7f6c6e347925ea246fc0977a10dfc"
+      }
+    },
+    "preflight": {},
+    "standalone-qualification": {
+      "current_source_tests_passed": 14,
+      "historical_source_tests_passed": 2,
+      "report": {
+        "bytes": 10391,
+        "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/standalone/report.json",
+        "sha256": "dfb266cb89328c8a2a503894b869983eeb357358174a0608408b14f8d811acef"
+      },
+      "rust_tests_passed": 8
+    },
+    "workspace-fmt": {},
+    "workspace-metadata": {
+      "workspace_packages": 29
+    }
+  },
+  "excluded_count": 19,
+  "historical_a_continuous_physical_preservation": false,
+  "included_count": 276,
+  "large_snapshots_kept_only_in_tar": true,
+  "original_completed_stages": 10,
+  "original_final_summary_observation": {
+    "state": "absent_at_observation"
+  },
+  "original_full_native_pass": false,
+  "original_planned_stages": 23,
+  "original_runtime_status": "CANCELLED",
+  "project_code_executed_by_this_verifier": false,
+  "remote_files_read_by_this_local_verifier": false,
+  "schema": "native-c-v3-cancelled-download-verification-v1",
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "source_count": 2394,
+  "tar_member_count": 277,
+  "tests_executed_by_this_verifier": 0
+}

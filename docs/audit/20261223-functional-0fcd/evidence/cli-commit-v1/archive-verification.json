@@ -1,0 +1,25 @@
+{
+  "archive_bytes": 1172846,
+  "archive_sha256": "8e2d63382fdc04466fab14c099fb86086a03055b775a435897f4bb0c389ec861",
+  "commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "excluded_files": 8,
+  "excluded_originals_retained_on_desktop": true,
+  "full_original_roster": 103,
+  "git_blobs_verified": true,
+  "included_bytes_verified": 3701089,
+  "included_files_verified": 95,
+  "new_head_qualified": false,
+  "selected_small_originals": {
+    "cli-commit-v1/commands/007-staged-whitespace/stdout.raw": "v1-staged-whitespace.stdout.raw",
+    "cli-commit-v1/report.json": "v1-failed-report.json",
+    "cli-commit-v2/commands/006-preflight-staged/stdout.raw": "staged-preflight.stdout.raw",
+    "cli-commit-v2/commands/007-commit-with-original-hook/stderr.raw": "commit-with-original-hook.stderr.raw",
+    "cli-commit-v2/commands/007-commit-with-original-hook/stdout.raw": "commit-with-original-hook.stdout.raw",
+    "cli-commit-v2/commands/009-committed-name-status/stdout.raw": "committed-name-status.raw",
+    "cli-commit-v2/commands/010-final-status/stdout.raw": "final-status.raw",
+    "cli-commit-v2/final-git-metadata.json": "final-git-metadata.json",
+    "cli-commit-v2/raw-evidence-whitespace-scope.json": "raw-evidence-whitespace-scope.json",
+    "cli-commit-v2/report.json": "v2-commit-report.json"
+  },
+  "tests_run": 0
+}

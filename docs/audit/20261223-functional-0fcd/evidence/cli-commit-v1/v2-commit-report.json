@@ -1,0 +1,276 @@
+{
+  "author_configuration_unchanged": true,
+  "base_commit": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "changed_files": 38,
+  "checks": [
+    {
+      "label": "resume-before-commit",
+      "old_audit_unchanged": 669,
+      "protected_unchanged": 2297
+    },
+    {
+      "label": "before-commit",
+      "old_audit_unchanged": 669,
+      "protected_unchanged": 2297
+    },
+    {
+      "label": "after-commit",
+      "old_audit_unchanged": 669,
+      "protected_unchanged": 2297
+    }
+  ],
+  "clean_worktree": true,
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "preflight-resume",
+      "returncode": 0,
+      "seconds": 0.09711713111028075,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--no-renames",
+        "--name-status",
+        "-z",
+        "4fc999640173c949c2bacf8e6544b8982c9047bb"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "resume-staged-name-status",
+      "returncode": 0,
+      "seconds": 0.03624589601531625,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--name-only",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "resume-unstaged",
+      "returncode": 0,
+      "seconds": 0.04450049623847008,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "resume-status",
+      "returncode": 0,
+      "seconds": 0.0945055321790278,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--check",
+        "--",
+        "config/pon/pq-cross-branch-corpus-v1.json",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/README.zh-CN.md",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/source-receipt.json",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/tested-candidate-manifest.json",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/binaries.after.json",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/20-strict-clippy/stderr",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stderr",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stdout",
+        "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/summary.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/actual-roster.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/command.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.after.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.before.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source.after.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/check_pq_research_integration.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_chain_claim_guard.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_budget.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_current_v2.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_source_reader.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_chain_claim_guard.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_research_integration.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stderr",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stdout",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/runner.py",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/selected-roster.json",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stderr",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stdout",
+        "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/summary.json",
+        "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+        "docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+        "scripts/ci/check_pq_research_integration.py",
+        "scripts/ci/test_pq_research_integration.py",
+        "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+        "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+        "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "staged-whitespace-nonraw",
+      "returncode": 0,
+      "seconds": 0.08411225769668818,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--cached",
+        "--stat",
+        "4fc999640173c949c2bacf8e6544b8982c9047bb"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "staged-stat",
+      "returncode": 0,
+      "seconds": 0.05961916642263532,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--staged"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "preflight-staged",
+      "returncode": 0,
+      "seconds": 1.4448383548296988,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-c",
+        "core.hooksPath=.githooks",
+        "commit",
+        "--file",
+        "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-commit-v2/commit-message.txt"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "commit-with-original-hook",
+      "returncode": 0,
+      "seconds": 1.717986117117107,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-list",
+        "--parents",
+        "-n",
+        "1",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "committed-parents",
+      "returncode": 0,
+      "seconds": 0.00418925890699029,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "diff",
+        "--no-renames",
+        "--name-status",
+        "-z",
+        "4fc999640173c949c2bacf8e6544b8982c9047bb",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "committed-name-status",
+      "returncode": 0,
+      "seconds": 0.0069417101331055164,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "final-status",
+      "returncode": 0,
+      "seconds": 0.0861632782034576,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "show",
+        "--no-patch",
+        "--format=fuller",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "commit-summary",
+      "returncode": 0,
+      "seconds": 0.008046020288020372,
+      "timed_out": false
+    }
+  ],
+  "commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "deleted_files": 0,
+  "direct_parent": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "final_audit_files": 699,
+  "finished_utc": "2026-12-23T13:52:17Z",
+  "modified_files": 6,
+  "new_evidence_files": 30,
+  "new_files": 32,
+  "new_head_qualified": false,
+  "old_audit_unchanged": 669,
+  "original_commit_hook_used": true,
+  "prior_attempt": "cli-commit-v1",
+  "prior_failure_preserved": true,
+  "prior_status": "FAIL",
+  "production_activation": false,
+  "protected_audit_union_unchanged": 2955,
+  "protected_inputs_unchanged": 2297,
+  "pushed": false,
+  "schema": "chain-audit-cli-C-commit-resume-v2",
+  "source28_exact": true,
+  "source_changes": 8,
+  "status": "PASS",
+  "tests_run_by_this_controller": 0,
+  "tree": "cf50472a87afd580bc0b1462ff5bfc563411f265",
+  "validated": {
+    "all_eight_source_paths_whitespace_passed": true,
+    "deleted": 0,
+    "delta": 38,
+    "modified": 6,
+    "new": 32,
+    "new_evidence": 30,
+    "source_changes": 8,
+    "two_original_raw_evidence_bytes_preserved": true,
+    "unchanged_union": 2955
+  },
+  "workflow_dispatched": false
+}

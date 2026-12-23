@@ -1,0 +1,70 @@
+--- run_carrier_final.py
++++ run_carrier_final_v2.py
+@@ -30,6 +30,14 @@
+ CONTROLS = "scripts/ci/test_distributed_source_carrier_v3.py"
+ FROZEN = "hia/platform/node_init_cleanup_v1/"
+ COMMON_KEYS = {"home", "cargo_home", "rust_bin", "hia_compiler", "hia_toolchain_root"}
++# Existing installed tools, independently observed and byte-identical to A's tool
++# receipt. Only these two exact identities admit their existing second hard link.
++REVIEWED_TOOL_HARD_LINKS = {
++    "rustfmt": {"bytes": 5295560, "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c",
++                "mode": 0o755, "nlink": 2},
++    "clippy-driver": {"bytes": 20339280, "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729",
++                      "mode": 0o755, "nlink": 2},
++}
+ PINS = {
+     PRODUCER: (23339, "f2b00cfe129a34876a2b68c978e2b269e7e78c059a3c62bbecdb09f5ddbcc57d"),
+     RUNTIME: (6636, "90942486d1742245e342333ce0e98e81e761c1226a2277c25e5694a623335067"),
+@@ -105,13 +113,13 @@
+         stream.write(encode(value))
+ 
+ 
+-def file_identity(path):
++def file_identity(path, *, single_link=True, include_stat=False):
+     require(path.is_absolute() and path.resolve(strict=True) == path,
+             "Noncanonical input file: " + str(path))
+     descriptor = os.open(path, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+     with os.fdopen(descriptor, "rb") as stream:
+         before = os.fstat(stream.fileno())
+-        require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1
++        require(stat.S_ISREG(before.st_mode) and (not single_link or before.st_nlink == 1)
+                 and not before.st_mode & 0o7000, "Nonordinary input file: " + str(path))
+         digest, total = hashlib.sha256(), 0
+         for block in iter(lambda: stream.read(1024 * 1024), b""):
+@@ -122,7 +130,11 @@
+                         s.st_mtime_ns, s.st_ctime_ns)
+     require(stable(before) == stable(after) and total == before.st_size,
+             "File changed during read: " + str(path))
+-    return {"bytes": total, "sha256": digest.hexdigest()}
++    result = {"bytes": total, "sha256": digest.hexdigest()}
++    if include_stat:
++        result.update(device=before.st_dev, inode=before.st_ino,
++                      mode=stat.S_IMODE(before.st_mode), nlink=before.st_nlink)
++    return result
+ 
+ 
+ def directory(path):
+@@ -224,14 +236,21 @@
+     resolved_python = shutil.which("python3", path=env["PATH"])
+     require(resolved_python and Path(resolved_python).resolve(strict=True) == paths["python"],
+             "Original preflight's python3 resolves to another interpreter")
+-    rows = {name: {"path": str(path), **file_identity(path)} for name, path in paths.items()}
++    rows = {}
++    for name, path in paths.items():
++        observed = file_identity(path, single_link=name not in REVIEWED_TOOL_HARD_LINKS, include_stat=True)
++        if name in REVIEWED_TOOL_HARD_LINKS:
++            pin = REVIEWED_TOOL_HARD_LINKS[name]
++            require({key: observed[key] for key in pin} == pin,
++                    "Reviewed installed hard-link tool differs: " + name)
++        rows[name] = {"path": str(path), **observed}
+     for name in ("rg", "cc"):
+         resolved = shutil.which(name, path=env["PATH"])
+         if resolved is None:
+             rows[name] = {"state": "absent"}
+         else:
+             actual = Path(resolved).resolve(strict=True)
+-            rows[name] = {"path": str(actual), **file_identity(actual)}
++            rows[name] = {"path": str(actual), **file_identity(actual, include_stat=True)}
+     return rows
+ 
+ 

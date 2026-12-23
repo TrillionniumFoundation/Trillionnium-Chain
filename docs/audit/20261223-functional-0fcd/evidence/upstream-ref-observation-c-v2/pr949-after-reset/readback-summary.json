@@ -1,0 +1,30 @@
+{
+  "job_id": "1a2a38ad59c-d253-13f1e",
+  "actual_runtime_state": "succeeded",
+  "exit_code": 0,
+  "started_utc": "2026-12-23T15:35:14.588000+00:00",
+  "finished_utc": "2026-12-23T15:35:27.454000+00:00",
+  "pull_request": {
+    "base": {
+      "ref": "main",
+      "sha": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88"
+    },
+    "draft": true,
+    "head": {
+      "ref": "feature/chain-hia-native",
+      "sha": "8089632b9307882fdade69e20d951bcdcf6d3d15"
+    },
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/949",
+    "mergeable": true,
+    "mergeable_state": "blocked",
+    "merged": false,
+    "number": 949,
+    "state": "open",
+    "updated_at": "2026-12-23T06:51:16Z"
+  },
+  "previous_403_preserved": true,
+  "github_mutations": 0,
+  "tests_run": 0,
+  "stdout_bytes": 384,
+  "stdout_sha256": "910b61e81b145cf7cd7b8adc21eca595e47c434e82501d3fa00d4ffaadbea8f7"
+}

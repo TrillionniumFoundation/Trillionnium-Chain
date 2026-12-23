@@ -1,0 +1,10 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/bash",
+  "args": [
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "idempotency_key": "chain-cli-native-384220a-v4-root-preflight"
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "pushed": true,
+  "published_head": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "tests_executed_at": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "tests_run_by_this_script": false,
+  "branch": "fix/chain-functional-audit-20261223-0fcd",
+  "production_activation": false,
+  "pr_created": false,
+  "workflow_dispatched": false,
+  "remote_verified": true,
+  "authenticated_account": "ProfHepta",
+  "native_code_stages_passed": 18,
+  "source_code_tests_passed": 98,
+  "checks": [
+    {
+      "input_count": 2303,
+      "index_sha256": "075126b392c196313d1e4e98987c00a9b2f54cb9e00ea8e00eac8e0b3442fd29"
+    },
+    {
+      "input_count": 2303,
+      "index_sha256": "075126b392c196313d1e4e98987c00a9b2f54cb9e00ea8e00eac8e0b3442fd29"
+    }
+  ],
+  "evidence_only_descendant": true
+}

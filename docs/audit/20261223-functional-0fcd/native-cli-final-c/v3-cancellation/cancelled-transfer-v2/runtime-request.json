@@ -1,0 +1,21 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-cancelled-v2.py",
+    "--helpers",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-helpers.py",
+    "--runtime-status",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-status.json",
+    "--runtime-stdout",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stdout.raw",
+    "--runtime-stderr",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stderr.raw"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 2147483648,
+  "nice": 10,
+  "idempotency_key": "chain-cli-native-c-v3-cancelled-archive-v2-0fcd-20261223"
+}

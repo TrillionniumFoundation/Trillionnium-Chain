@@ -1,0 +1,495 @@
+{
+  "authenticated_account": "ProfHepta",
+  "branch": "fix/chain-functional-audit-20261223-0fcd",
+  "builds_run_by_this_script": 0,
+  "carrier": {
+    "control_methods": 24,
+    "current_inputs": 9035,
+    "readback_bytes": 211647619,
+    "readback_files": 11232,
+    "source_domains": 2,
+    "stages": 7
+  },
+  "checks": [
+    {
+      "clean": true,
+      "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+      "index_sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e",
+      "input_count": 9097
+    },
+    {
+      "clean": true,
+      "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+      "index_sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e",
+      "input_count": 9097
+    },
+    {
+      "clean": true,
+      "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+      "index_sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e",
+      "input_count": 9097
+    }
+  ],
+  "code_commit_tested": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "preflight-before",
+      "returncode": 0,
+      "seconds": 0.13815827202051878,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "branch-before",
+      "returncode": 0,
+      "seconds": 0.003652912098914385,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/replace/"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "replacement-refs",
+      "returncode": 0,
+      "seconds": 0.002882086206227541,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "remote",
+        "get-url",
+        "origin"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "origin",
+      "returncode": 0,
+      "seconds": 0.0022673760540783405,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "remote",
+        "get-url",
+        "--push",
+        "--all",
+        "origin"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "push-origin",
+      "returncode": 0,
+      "seconds": 0.0021681003272533417,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "384220a665ef27bd830a0e873829c550fefea9b0^{tree}"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "tested-tree",
+      "returncode": 0,
+      "seconds": 0.004736314062029123,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "merge-base",
+        "--is-ancestor",
+        "384220a665ef27bd830a0e873829c550fefea9b0",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "descends-from-tested-code",
+      "returncode": 0,
+      "seconds": 0.005611174274235964,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-list",
+        "--reverse",
+        "384220a665ef27bd830a0e873829c550fefea9b0..384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "descendant-commits",
+      "returncode": 0,
+      "seconds": 0.007506356108933687,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-tree",
+        "-r",
+        "-z",
+        "--full-tree",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "tree-384220a665ef",
+      "returncode": 0,
+      "seconds": 0.07327335933223367,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-tree",
+        "-r",
+        "-z",
+        "--full-tree",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "tree-384220a665ef",
+      "returncode": 0,
+      "seconds": 0.07235429296270013,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "head",
+      "returncode": 0,
+      "seconds": 0.0038433889858424664,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "branch",
+      "returncode": 0,
+      "seconds": 0.0026403949595987797,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "clean-status",
+      "returncode": 0,
+      "seconds": 0.09392626164481044,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "stage-index",
+      "returncode": 0,
+      "seconds": 0.06270992010831833,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "config",
+        "--path",
+        "--get",
+        "core.hooksPath"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "configured-hooks",
+      "returncode": 1,
+      "seconds": 0.00321139395236969,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "gh",
+        "api",
+        "user",
+        "--jq",
+        ".login"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "github-login",
+      "returncode": 0,
+      "seconds": 1.563133792951703,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!gh auth git-credential",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/fix/chain-functional-audit-20261223-0fcd"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "remote-before",
+      "returncode": 0,
+      "seconds": 3.0681340382434428,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "merge-base",
+        "--is-ancestor",
+        "4fc999640173c949c2bacf8e6544b8982c9047bb",
+        "384220a665ef27bd830a0e873829c550fefea9b0"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "fast-forward-check",
+      "returncode": 0,
+      "seconds": 0.004987840075045824,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--push",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "original-prepush-gate",
+      "returncode": 0,
+      "seconds": 0.5815780223347247,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "head",
+      "returncode": 0,
+      "seconds": 0.002722164150327444,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "branch",
+      "returncode": 0,
+      "seconds": 0.0022587799467146397,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "clean-status",
+      "returncode": 0,
+      "seconds": 0.09524901723489165,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "stage-index",
+      "returncode": 0,
+      "seconds": 0.059733040165156126,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-c",
+        "core.hooksPath=.githooks",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!gh auth git-credential",
+        "push",
+        "origin",
+        "384220a665ef27bd830a0e873829c550fefea9b0:refs/heads/fix/chain-functional-audit-20261223-0fcd"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "push",
+      "returncode": 0,
+      "seconds": 21.61498185712844,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "-c",
+        "credential.helper=",
+        "-c",
+        "credential.helper=!gh auth git-credential",
+        "ls-remote",
+        "--heads",
+        "origin",
+        "refs/heads/fix/chain-functional-audit-20261223-0fcd"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "remote-after",
+      "returncode": 0,
+      "seconds": 2.339412660803646,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "head",
+      "returncode": 0,
+      "seconds": 0.0035794973373413086,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "branch",
+        "--show-current"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "branch",
+      "returncode": 0,
+      "seconds": 0.002669186796993017,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "clean-status",
+      "returncode": 0,
+      "seconds": 0.09802183182910085,
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "git",
+        "--no-replace-objects",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+      "name": "stage-index",
+      "returncode": 0,
+      "seconds": 0.06007162667810917,
+      "timed_out": false
+    }
+  ],
+  "contract_sha256": "4a877671945fa43537e2d69faab52f11feb7418e795c9628441f69c5764e4998",
+  "evidence_only_descendant": false,
+  "expected_head": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "native": {
+    "actual_inputs": 2394,
+    "available_elf_count": 0,
+    "cli_methods": 7,
+    "hia_toolchain_git_unchanged": true,
+    "historical_a_continuous_physical_preservation": false,
+    "historical_availability_scope": "historical_A_receipt_paths",
+    "historical_observation_unchanged": true,
+    "missing_paths": 12,
+    "new_cli_elfs": 2,
+    "new_node_elfs": 6,
+    "original_receipts_retained": true,
+    "stages": 23
+  },
+  "original_pre_push_hook_used": true,
+  "original_workflow_review_reused": true,
+  "pr_created": false,
+  "production_activation": false,
+  "protected_inputs": 9097,
+  "published_head": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "pushed": true,
+  "remote_verified": true,
+  "schema": "chain-cli-C-publication-v1",
+  "source_gates": {
+    "failed": 0,
+    "reviewed_inputs": 66,
+    "skipped": 0,
+    "tests": 102
+  },
+  "status": "PASS",
+  "tests_run_by_this_script": 0,
+  "workflow_dispatched": false
+}

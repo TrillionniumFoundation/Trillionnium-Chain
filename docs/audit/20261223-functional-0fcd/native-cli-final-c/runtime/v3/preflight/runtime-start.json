@@ -1,0 +1,33 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "created_unix_ms": 1798035895382,
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "env_keys": [],
+    "executable": "/usr/bin/bash",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a34a7456-d253-1396e",
+    "idempotency_key": "chain-cli-native-384220a-v3-preflight",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a34a7456-d253-1396e",
+    "request_digest": "ab35d8794ce263d056e82dff98c4ca3b982495b67660997015230251d5b14273",
+    "request_fingerprint": 12337004769743889360,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a34a7456-d253-1396e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a34a7456-d253-1396e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

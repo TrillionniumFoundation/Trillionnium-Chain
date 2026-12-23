@@ -1,0 +1,50 @@
+{
+  "default/integration": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/integration/debug/deps/native_node-6e8baaa29c268544",
+    "identity": {
+      "bytes": 14426496,
+      "sha256": "af93194c9dc0348653f34c5c7e1adb84c36dd400cbfb66cb2d0bda264c719846"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/integration.elf"
+  },
+  "default/ordinary": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/ordinary/debug/trnm-pon-node",
+    "identity": {
+      "bytes": 43180280,
+      "sha256": "473bcc634ce890929978349c449f1a546fdcdf5b606be969ac71e03cd5aa519b"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/ordinary.elf"
+  },
+  "default/unit": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/default/unit/debug/deps/trnm_pon_node-2f996dca344e6df0",
+    "identity": {
+      "bytes": 160176048,
+      "sha256": "58dc040160c09709cf9df580f42c7e42aac000a1d74491cb4ec249a74dc747b5"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/default/unit.elf"
+  },
+  "selected/integration": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/integration/debug/deps/native_node-b0210049697f91f6",
+    "identity": {
+      "bytes": 14564880,
+      "sha256": "38dbb58d1506851b35b4032bbb932ab1f9aad25dda1fa0a65253925281bbacae"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/integration.elf"
+  },
+  "selected/ordinary": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/ordinary/debug/trnm-pon-node",
+    "identity": {
+      "bytes": 43318312,
+      "sha256": "82e0529ce78422b23603594ccb76937542b7d2b404c9783bea03e2262bd20ab3"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/ordinary.elf"
+  },
+  "selected/unit": {
+    "cargo_path": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v3-target/targets/selected/unit/debug/deps/trnm_pon_node-419d1b39cb9fd6c6",
+    "identity": {
+      "bytes": 160314008,
+      "sha256": "07b8d391852d93883c802889bef361caca58bbe4bf9f597432d57f07e3a1feef"
+    },
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v3/node-initialization/selected/unit.elf"
+  }
+}

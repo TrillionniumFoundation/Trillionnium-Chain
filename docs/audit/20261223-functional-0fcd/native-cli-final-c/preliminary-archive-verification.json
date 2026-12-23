@@ -1,0 +1,17 @@
+{
+  "schema": "chain-cli-native-preliminary-archive-verification-v1",
+  "observed_utc": "2026-12-23T14:41:01.180627+00:00",
+  "early_failure_archive_files": 12,
+  "v1_stages_executed": 0,
+  "v2_stages_executed": 0,
+  "v1_tests_executed": 0,
+  "v2_tests_executed": 0,
+  "source_snapshots_only_in_archive": true,
+  "historical_inventory_sha256": "16095d060ac506c80197d3fab0224537bfec0949408b7a0b5439a5c31333d09a",
+  "historical_a_continuous_physical_preservation": false,
+  "historical_available_elf_count": 0,
+  "historical_missing_paths": 12,
+  "v3_status": "RUNNING_LAST_OBSERVED",
+  "v3_qualified": false,
+  "project_tests_executed_by_archive_verification": 0
+}

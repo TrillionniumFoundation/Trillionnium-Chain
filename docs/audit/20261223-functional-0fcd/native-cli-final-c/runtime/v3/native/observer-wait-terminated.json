@@ -1,0 +1,13 @@
+{
+  "schema": "read-only-runtime-observer-interruption-v1",
+  "observed_utc": "2026-12-23T14:35:06.169733+00:00",
+  "functions_cell": "g7:292",
+  "operation": "process_read plus process_status only; awaited read observers did not return",
+  "local_wait_terminated": true,
+  "project_job_cancelled": false,
+  "project_job_restarted": false,
+  "job_id": "1a2a34f2276-d253-139e2",
+  "last_returned_state": "running",
+  "last_complete_stdout_offset": 599,
+  "project_failure_or_pass_inferred": false
+}

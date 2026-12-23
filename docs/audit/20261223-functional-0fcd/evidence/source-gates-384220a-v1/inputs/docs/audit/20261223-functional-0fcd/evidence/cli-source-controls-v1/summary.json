@@ -1,0 +1,20 @@
+{
+  "schema": "ordinary-bep52-source-controls-execution.v1",
+  "status": "PASS",
+  "test_methods_expected": 14,
+  "research_executed": false,
+  "cargo_or_native_executed": false,
+  "repository_mutated": false,
+  "returncode": 0,
+  "elapsed_seconds": 5.580784777999725,
+  "stdout": {
+    "bytes": 2601,
+    "sha256": "eec1aea9e0055b8459ca0633878aed284794edd406cf896773f1b0d83fe59f1f"
+  },
+  "stderr": {
+    "bytes": 1979,
+    "sha256": "96d7a9a0383a5bcc58d5b62874bf3626b8023a2997851cf8267fc72493fd84dd"
+  },
+  "input_sources_unchanged": true,
+  "isolated_sources_match_inputs": true
+}

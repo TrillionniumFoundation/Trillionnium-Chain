@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a3989907-d253-14065\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22726566223a22726566732f68656164732f6669782f636861696e2d66756e6374696f6e616c2d61756469742d32303236313232332d30666364222c22736861223a2233383432323061363635656632376264383330613065383733383239633535306665666561396230222c2274797065223a22636f6d6d6974222c2275726c223a2268747470733a2f2f6170692e6769746875622e636f6d2f7265706f732f5472696c6c696f6e6e69756d466f756e646174696f6e2f5472696c6c696f6e6e69756d2d436861696e2f6769742f726566732f68656164732f6669782f636861696e2d66756e6374696f6e616c2d61756469742d32303236313232332d30666364227d0a\",\n    \"eof\": true,\n    \"next_offset\": 262,\n    \"offset\": 0,\n    \"size\": 262,\n    \"text\": \"{\\\"ref\\\":\\\"refs/heads/fix/chain-functional-audit-20261223-0fcd\\\",\\\"sha\\\":\\\"384220a665ef27bd830a0e873829c550fefea9b0\\\",\\\"type\\\":\\\"commit\\\",\\\"url\\\":\\\"https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs/heads/fix/chain-functional-audit-20261223-0fcd\\\"}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

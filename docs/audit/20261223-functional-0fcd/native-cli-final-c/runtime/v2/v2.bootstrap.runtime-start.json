@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport hashlib, json, os, shutil, subprocess, tarfile\n\nROOT = Path('/home/qian-qi/chain-audit-0fcd639f67e3-20261223')\nEVIDENCE = Path('/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223')\nARCHIVE = EVIDENCE / 'final-cli-native-controller-384220a-v2.tar.gz'\nDIRECTORY = EVIDENCE / 'final-cli-native-controller-384220a-v2'\nOUT = EVIDENCE / 'final-cli-native-384220a-v2'\nTARGET = Path('/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v2-target')\nHEAD = '384220a665ef27bd830a0e873829c550fefea9b0'\nARCHIVE_SHA = '2cc49cfa5460a6dace2862fb8012d828804358550d1915a4ea9e80f688df6d80'\nPINS = {\n 'run_final_cli_native_controller.py': 'd8f9269c841028b9c72b91e7a164100bde0f04c0aca4a6b90469b71beb0727bf',\n 'cli_native_guards.py': '6c71355e3e9e3a988f0347a6a3367afeece52c58887e85175e5f425ee974d6e7',\n 'prepared-inputs/source-manifest.json': '52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00',\n 'prepared-inputs/audit-additions.json': '99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9',\n}\n\ndef ident(raw):\n return {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n\ndef check(ok, message):\n if not ok: raise ValueError(message)\n\ndef write(path, raw):\n with path.open('xb') as stream: stream.write(raw)\n\ndef save(path, value):\n write(path, (json.dumps(value, indent=2, sort_keys=True)+'\\n').encode())\n\ndef git_state():\n env={'HOME':'/home/qian-qi','PATH':'/usr/bin:/bin','GIT_OPTIONAL_LOCKS':'0','LC_ALL':'C.UTF-8','LANG':'C.UTF-8'}\n def git(*args):\n  return subprocess.check_output(['/usr/bin/git','--no-optional-locks','--no-replace-objects',*args],cwd=ROOT,env=env,timeout=60)\n head=git('rev-parse','--verify','HEAD').decode().strip()\n status=git('status','--porcelain=v1','--untracked-files=no')\n check(head==HEAD and not status,'Expected clean committed C required')\n return {'head':head,'index':ident(git('ls-files','--stage','-z')),'tracked_status':ident(status)}\n\ncheck(ROOT.is_dir() and ROOT.resolve()==ROOT and EVIDENCE.is_dir() and EVIDENCE.resolve()==EVIDENCE,'Canonical roots required')\nfor path in (DIRECTORY, OUT, TARGET):\n check(not path.exists() and not path.is_symlink() and path.resolve()==path,'Fresh path required: '+str(path))\nbefore=git_state()\nraw=ARCHIVE.read_bytes()\ncheck(len(raw)==249905 and ident(raw)['sha256']==ARCHIVE_SHA,'Uploaded archive identity differs')\nwith tarfile.open(ARCHIVE,'r:gz') as tar:\n members=tar.getmembers()\n check(len(members)==len({m.name for m in members})==24,'Exact archive roster required')\n for member in members:\n  p=Path(member.name)\n  check(member.isfile() and member.mode==0o644 and not p.is_absolute() and '..' not in p.parts and p.as_posix()==member.name,'Unsafe archive member')\n manifest_raw=tar.extractfile('delivery-manifest.json').read()\n manifest=json.loads(manifest_raw)\n check(manifest['status']=='PREPARED_NOT_EXECUTED' and manifest['tests_executed']==0,'Expected preparation package')\n rows={r['path']:{k:r[k] for k in ('bytes','sha256')} for r in manifest['files']}\n check(len(rows)==len(manifest['files'])==manifest['file_count']==23,'Exact delivery manifest required')\n rows['delivery-manifest.json']=ident(manifest_raw)\n check(set(rows)=={m.name for m in members},'Unlisted or missing archive member')\n payloads={m.name:tar.extractfile(m).read() for m in members}\n for name,data in payloads.items(): check(ident(data)==rows[name],'Archive bytes differ: '+name)\n for name,sha in PINS.items(): check(ident(payloads[name])['sha256']==sha,'Approved input differs: '+name)\n\nDIRECTORY.mkdir(mode=0o700)\nfor name,data in sorted(payloads.items()):\n path=DIRECTORY/name\n path.parent.mkdir(parents=True,exist_ok=True,mode=0o700)\n write(path,data)\n check(ident(path.read_bytes())==rows[name],'Materialized bytes differ: '+name)\noriginal=json.loads((DIRECTORY/'reference/a-input-settings.json').read_bytes())\nsettings=dict(original);settings['cargo_target_root']=str(TARGET)\ncheck({k for k in settings if settings[k]!=original[k]}=={'cargo_target_root'},'Unexpected environment change')\nsettings_path=DIRECTORY/'final-settings-384220a-v2.json'\nsave(settings_path,settings)\nargv=['/usr/bin/python3','-B',str(DIRECTORY/'run_final_cli_native_controller.py'),str(ROOT),str(OUT),\n str(DIRECTORY/'prepared-inputs/source-manifest.json'),str(settings_path),'--expected-head',HEAD,\n '--audit-additions',str(DIRECTORY/'prepared-inputs/audit-additions.json'),'--integration-base',\n '4fc999640173c949c2bacf8e6544b8982c9047bb']\nafter=git_state();check(before==after,'HEAD/index changed during external setup')\nreport={'schema':'chain-cli-native-controller-bootstrap-v1','status':'READY_NOT_EXECUTED',\n 'source_git_before':before,'source_git_after':after,'archive':ident(raw),'package_files':rows,\n 'package_member_count':len(rows),'settings':ident(settings_path.read_bytes()),'settings_path':str(settings_path),\n 'only_settings_change':'cargo_target_root','argv':argv,'cwd':str(ROOT),'out':str(OUT),'cargo_target_root':str(TARGET),\n 'source_files':28,'audit_additions':30,'planned_stages':23,'tests_executed_by_bootstrap':0,'repository_modified':False,\n 'resources_observed':{'logical_cpus':os.cpu_count(),'free_disk_bytes':shutil.disk_usage(TARGET.parent).free,\n 'mem_total_kib':next(line.split()[1] for line in Path('/proc/meminfo').read_text().splitlines() if line.startswith('MemTotal:'))}}\nsave(DIRECTORY/'bootstrap.json',report)\nprint(json.dumps(report,sort_keys=True),flush=True)\n"
+    ],
+    "created_unix_ms": 1798034706823,
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a3385187-d253-137dc",
+    "idempotency_key": "chain-cli-native-384220a-v2-bootstrap",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3385187-d253-137dc",
+    "request_digest": "373c74df0d7242d0a4ffbd11e87b9f6365fdc58e0eee1da09634384c434253cd",
+    "request_fingerprint": 3980184672040796880,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a3385187-d253-137dc"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a3385187-d253-137dc"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

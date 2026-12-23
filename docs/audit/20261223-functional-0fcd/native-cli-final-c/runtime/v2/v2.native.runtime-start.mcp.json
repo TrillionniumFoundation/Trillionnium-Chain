@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/run_final_cli_native_controller.py\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/prepared-inputs/source-manifest.json\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/final-settings-384220a-v2.json\",\n      \"--expected-head\",\n      \"384220a665ef27bd830a0e873829c550fefea9b0\",\n      \"--audit-additions\",\n      \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v2/prepared-inputs/audit-additions.json\",\n      \"--integration-base\",\n      \"4fc999640173c949c2bacf8e6544b8982c9047bb\"\n    ],\n    \"created_unix_ms\": 1798034781061,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a3397385-d253-137eb\",\n    \"idempotency_key\": \"chain-cli-native-384220a-v2-run\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3397385-d253-137eb\",\n    \"request_digest\": \"db2cf2574bafeefaaeefe1f2501a9561405a6f0b3f3fb7cb921f81dfcff18e50\",\n    \"request_fingerprint\": 15793264450027384570,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a3397385-d253-137eb\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a3397385-d253-137eb\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

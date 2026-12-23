@@ -1,0 +1,20 @@
+{
+  "archive": {
+    "bytes": 4860493,
+    "mode": 384,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4-transfer/native-cli-v4-final.tar.gz",
+    "sha256": "24abbd0330e94da6ec6f9c7bb07f00ab4409548a2a499d922d976ea7b331840d"
+  },
+  "current_capture_count": 8,
+  "current_cargo_count": 8,
+  "excluded_files": 22,
+  "included_files": 327,
+  "manifest": {
+    "bytes": 142576,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4-transfer/transfer-manifest.json",
+    "sha256": "1b7f8d826a82327c6d0f808313188b58210f258111488ff4aaed7539237dadc6"
+  },
+  "new_tests_executed": 0,
+  "schema": "chain-cli-native-completed-transfer-result-v1",
+  "source_and_evidence_interval_unchanged": true
+}

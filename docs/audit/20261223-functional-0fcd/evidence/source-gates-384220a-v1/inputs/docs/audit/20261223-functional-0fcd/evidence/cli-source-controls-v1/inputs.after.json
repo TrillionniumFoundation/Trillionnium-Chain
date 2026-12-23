@@ -1,0 +1,30 @@
+{
+  "scripts/ci/check_pq_research_integration.py": {
+    "bytes": 120506,
+    "sha256": "ba55133218c43c2801bb2727c702b6ace21a562c2575a1731e97fd9e90a74a4c"
+  },
+  "scripts/ci/test_pq_research_integration.py": {
+    "bytes": 158998,
+    "sha256": "6e426a5d0d6ec8f46b3ba8963a19968ba854155d76bc3f6eed152b5597785094"
+  },
+  "scripts/ci/pq_source_reader.py": {
+    "bytes": 5569,
+    "sha256": "b3eb3f23b42c012dc1a5a07daa479db5e2982b2a20006f047552c9f13e1a65cb"
+  },
+  "scripts/ci/test_pq_chain_claim_guard.py": {
+    "bytes": 30140,
+    "sha256": "d7d5b4a1982de7151384567e509f0a96ac20945592e6be9f45491e4a63ab42e9"
+  },
+  "scripts/ci/pq_chain_claim_guard.py": {
+    "bytes": 14458,
+    "sha256": "ae1c9d908115aac21f3b7f1c91ba37ba58b3e653eba645579af66a5ef9c8efb8"
+  },
+  "scripts/ci/pq_lifetime_budget.py": {
+    "bytes": 20543,
+    "sha256": "eba31bee86b025a55c45cf8a86ad95bb85db1221af9c1ccd38799666e512555e"
+  },
+  "scripts/ci/pq_lifetime_current_v2.py": {
+    "bytes": 10522,
+    "sha256": "f336aed02dd321da5e7460482a634cee2970009c3ab72b8b5b8f97b0c9dae0e0"
+  }
+}

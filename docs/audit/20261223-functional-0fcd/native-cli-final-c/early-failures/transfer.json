@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 428516,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-failures-transfer-v1/early-failures-v1-v2.tar.gz",
+    "sha256": "183ba1d3d340b453070e9ed3612d755853bfe7b038d8d554c14bfc98dd619b9d"
+  },
+  "manifest": {
+    "bytes": 4728,
+    "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-failures-transfer-v1/manifest.json",
+    "sha256": "030f7785fa38528d78c11447c9ec5cab895d1a9cf5833ea8250565c52b37b7d1"
+  },
+  "omitted_files": [
+    {
+      "archive_path": "v2/run/git.after.index.raw",
+      "bytes": 7849279,
+      "remote_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v2/git.after.index.raw",
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e",
+      "transferred": false
+    }
+  ],
+  "sources_unchanged": true,
+  "transferred_files": 12
+}

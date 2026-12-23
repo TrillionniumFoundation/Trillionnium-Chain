@@ -1,0 +1,49 @@
+{
+  "completed_stages": 0,
+  "controller": {
+    "bytes": 32240,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-controller.py",
+    "sha256": "ca9eb89d67023e66390ec8b346f27c4d7559ad379841d2453d25736255d33563"
+  },
+  "current_worker_or_node_qualified": false,
+  "donor_commit": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "errors": [
+    {
+      "error": "ValueError('Nonordinary input file: /home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt')",
+      "phase": "execution"
+    },
+    {
+      "error": "ValueError('Nonordinary input file: /home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt')",
+      "phase": "final-tools-guard"
+    }
+  ],
+  "expected_method_count": 24,
+  "expected_stage_names": [
+    "01-preflight",
+    "02-current-paths",
+    "03-donor-paths",
+    "04-runtime-format",
+    "05-original-24-controls",
+    "06-native-qualification",
+    "07-runtime-clippy"
+  ],
+  "failure_outputs_preserved": true,
+  "guards": {
+    "cargo-configurations_unchanged": true
+  },
+  "legacy_files_consumers_migrated": false,
+  "passed_stages": 0,
+  "production_activation": false,
+  "research_workflow_executed": false,
+  "runtime_edition": 2024,
+  "schema": "trnm.audit.carrier-final-controller.v1",
+  "settings_input": {
+    "bytes": 342,
+    "path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v1-settings.json",
+    "sha256": "2c96e8f2721cb1627243cb5b024393e7038e3b4449e70995bb49c246da993e89"
+  },
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "stages": [],
+  "status": "FAIL",
+  "whole_chain_native": false
+}

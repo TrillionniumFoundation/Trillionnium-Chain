@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a3042fc8-d253-13324\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22626173655f636f6d6d6974223a202261356338386332643232613233623561363133616438333639363834666233626430396238333632222c20226368616e6765645f66696c6573223a203434332c2022636c65616e5f776f726b74726565223a20747275652c2022636f6d6d6974223a202234666339393936343031373363393439633262616366386536353434623839383263393034376262222c20226572726f72223a206e756c6c2c202270726f7465637465645f696e707574735f756e6368616e676564223a20323330332c2022707573686564223a2066616c73652c2022737461747573223a202250415353222c202274657374735f72756e5f62795f746869735f636f6e74726f6c6c6572223a20307d0a\",\n    \"eof\": true,\n    \"next_offset\": 281,\n    \"offset\": 0,\n    \"size\": 281,\n    \"text\": \"{\\\"base_commit\\\": \\\"a5c88c2d22a23b5a613ad8369684fb3bd09b8362\\\", \\\"changed_files\\\": 443, \\\"clean_worktree\\\": true, \\\"commit\\\": \\\"4fc999640173c949c2bacf8e6544b8982c9047bb\\\", \\\"error\\\": null, \\\"protected_inputs_unchanged\\\": 2303, \\\"pushed\\\": false, \\\"status\\\": \\\"PASS\\\", \\\"tests_run_by_this_controller\\\": 0}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

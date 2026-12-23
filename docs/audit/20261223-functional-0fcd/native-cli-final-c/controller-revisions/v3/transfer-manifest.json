@@ -1,0 +1,55 @@
+{
+  "approved_helper": {
+    "bytes": 29846,
+    "sha256": "5c55f0620ed3e84c9254d8ac175387c30b59771f66a0af79c5cb030c7a200aa7"
+  },
+  "approved_main": {
+    "bytes": 37844,
+    "sha256": "2bdb5edd4663e7ffa8b471288385f9b33ae3d3f3cf7c0568e99f5534f89d8348"
+  },
+  "archive": {
+    "bytes": 254750,
+    "path": "/tmp/chain-audit-0fcd639f67e3/final-cli-integration/v3/controller-delivery.tar.gz",
+    "sha256": "c04e6fff8869f0611436c00f10affedbcf3ce70a57462725fd20e87c160394eb"
+  },
+  "data_file_count": 27,
+  "manifest": {
+    "bytes": 4767,
+    "sha256": "e6452a58df7fc674da4a5401d15e2dc22e4a805b280e2589553f974ef3c1ce61"
+  },
+  "member_count": 28,
+  "member_paths": [
+    "README.zh-CN.md",
+    "cli_native_guards.py",
+    "cli_native_guards.py.diff",
+    "controller-from-a.diff",
+    "controller-from-v1.diff",
+    "delivery-manifest.json",
+    "historical-gap-contract-shape.json",
+    "preflight-before-audit-admission.json",
+    "preflight-before-audit-admission.stderr",
+    "preflight-before-audit-admission.stdout",
+    "preparation-receipt.json",
+    "prepared-inputs/audit-additions.json",
+    "prepared-inputs/source-manifest.json",
+    "reference/a-artifact-inventory.json",
+    "reference/a-input-settings.json",
+    "reference/a-input-source-manifest.json",
+    "reference/a-original-elf-identities.json",
+    "reference/a-sources.before.json",
+    "reference/contract.json",
+    "reference/integration-runbook.txt",
+    "reference/legacy-frozen-source-observation.json",
+    "reference/observed-source-impact.json",
+    "reference/report.zh-CN.md",
+    "reference/run_final_native_controller.a.py",
+    "run_final_cli_native_controller.py",
+    "run_final_cli_native_controller.py.diff",
+    "settings.template.json",
+    "wrapper-revision.json"
+  ],
+  "revision": "v3",
+  "schema": "chain-final-cli-native-controller-transfer-v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "tests_executed": 0
+}

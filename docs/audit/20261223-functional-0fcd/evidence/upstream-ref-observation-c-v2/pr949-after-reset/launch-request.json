@@ -1,0 +1,12 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/gh",
+  "args": [
+    "api",
+    "repos/TrillionniumFoundation/Trillionnium-Chain/pulls/949",
+    "--jq",
+    "{number,state,draft,merged,mergeable,mergeable_state,head:{ref:.head.ref,sha:.head.sha},base:{ref:.base.ref,sha:.base.sha},html_url,updated_at}"
+  ],
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "idempotency_key": "chain-upstream-c-v2-pr949-after-reset-root-v1"
+}

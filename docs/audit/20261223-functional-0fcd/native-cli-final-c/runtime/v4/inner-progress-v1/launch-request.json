@@ -1,0 +1,11 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-B",
+    "-"
+  ],
+  "stdin": "from pathlib import Path\nimport json,time\nroot=Path('/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/node-initialization')\nresult={'observed_unix_ms':int(time.time()*1000),'scope':'named V4 command receipts only; non-atomic progress observation, not final qualification','modes':{}}\nfor mode in ('default','selected'):\n d=root/(mode+'-commands')/'commands';rows=[]\n if d.is_dir():\n  paths=sorted(d.iterdir());assert len(paths)<=64\n  for p in paths:\n   if not p.is_dir() or p.is_symlink():continue\n   q=p/'command.json';r={'directory':p.name,'receipt_exists':q.is_file()}\n   if q.is_file():\n    try:\n     v=json.loads(q.read_bytes());r.update(label=v['label'],returncode=v['returncode'],timed_out=v['timed_out'],seconds=v['seconds'])\n    except (OSError,ValueError,KeyError) as e:r['read_error']=type(e).__name__\n   for stream in ('stdout.raw','stderr.raw'):\n    try:r[stream+'_bytes']=(p/stream).stat().st_size\n    except OSError as e:r[stream+'_error']=type(e).__name__\n   rows.append(r)\n result['modes'][mode]=rows\nprint(json.dumps(result))\n",
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+  "idempotency_key": "chain-native-c-v4-inner-progress-root-v1"
+}

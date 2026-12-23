@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-cancelled.py",
+      "--helpers",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/archive-cli-native-c-v3-helpers.py",
+      "--runtime-status",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-status.json",
+      "--runtime-stdout",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stdout.raw",
+      "--runtime-stderr",
+      "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-native-c-v3-cancelled-stderr.raw"
+    ],
+    "created_unix_ms": 1798039085790,
+    "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a37b22de-d253-13d8e",
+    "idempotency_key": "chain-cli-native-384220a-v3-cancelled-archive-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a37b22de-d253-13d8e",
+    "request_digest": "99bcd1ea860ad9fa2834c714c5cc62b1171c0b375466fb2ed7dc5e4ec44941ea",
+    "request_fingerprint": 11077959988625988090,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a37b22de-d253-13d8e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a37b22de-d253-13d8e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

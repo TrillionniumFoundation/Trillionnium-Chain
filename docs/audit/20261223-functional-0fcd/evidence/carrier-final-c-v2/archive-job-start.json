@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-c\",\n      \"/usr/bin/python3 -I -S -B - <<'PY'\\nfrom pathlib import Path\\nimport hashlib,os\\np=Path('/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-c-delivery-collector.py')\\nb=p.read_bytes();assert len(b)==6103 and hashlib.sha256(b).hexdigest()=='8dc37d3a65103502c7d87cb77235f9cf034845622ae250dd5f51b1582653ff29'\\nos.execv('/usr/bin/python3',['/usr/bin/python3','-I','-S','-B',str(p)])\\nPY\"\n    ],\n    \"created_unix_ms\": 1798035859378,\n    \"cwd\": \"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223\",\n    \"env_keys\": [],\n    \"executable\": \"/bin/bash\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a349e7b2-d253-13966\",\n    \"idempotency_key\": \"chain-carrier-c-evidence-archive-v1-0fcd639f67e3\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a349e7b2-d253-13966\",\n    \"request_digest\": \"155256b94641082453c89086335d960bac9bdc7bdfa44fa0421f49e140705b32\",\n    \"request_fingerprint\": 1536385776634365988,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a349e7b2-d253-13966\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a349e7b2-d253-13966\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

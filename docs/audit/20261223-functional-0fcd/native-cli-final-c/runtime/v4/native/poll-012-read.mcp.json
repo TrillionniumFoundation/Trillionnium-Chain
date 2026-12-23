@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a377ac82-d253-13d3a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b227374616765223a2022636c692d73636f7065642d636c69707079222c2022706173736564223a20747275652c202276616c69646174696f6e223a207b7d7d0a7b22737461747573223a202250415353222c20227374616765735f7265636f72646564223a2032332c202273756d6d617279223a20222f686f6d652f7169616e2d71692f636861696e2d61756469742d3066636436333966363765332d65766964656e63652d32303236313232332f66696e616c2d636c692d6e61746976652d333834323230612d76342f73756d6d6172792e6a736f6e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 9122,\n    \"offset\": 8903,\n    \"size\": 9122,\n    \"text\": \"{\\\"stage\\\": \\\"cli-scoped-clippy\\\", \\\"passed\\\": true, \\\"validation\\\": {}}\\n{\\\"status\\\": \\\"PASS\\\", \\\"stages_recorded\\\": 23, \\\"summary\\\": \\\"/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v4/summary.json\\\"}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

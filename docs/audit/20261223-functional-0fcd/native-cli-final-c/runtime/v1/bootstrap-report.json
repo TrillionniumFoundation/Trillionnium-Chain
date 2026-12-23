@@ -1,0 +1,155 @@
+{
+  "archive": {
+    "bytes": 248580,
+    "sha256": "e8f9eab9aefaa1f4a4ea0abb507ec64169d7b5ad0795e4d71c0db935f5399ada"
+  },
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/run_final_cli_native_controller.py",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/prepared-inputs/source-manifest.json",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/final-settings-384220a-v1.json",
+    "--expected-head",
+    "384220a665ef27bd830a0e873829c550fefea9b0",
+    "--audit-additions",
+    "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/prepared-inputs/audit-additions.json",
+    "--integration-base",
+    "4fc999640173c949c2bacf8e6544b8982c9047bb"
+  ],
+  "audit_additions": 30,
+  "cargo_target_root": "/home/qian-qi/chain-audit-0fcd639f67e3-cli-native-384220a-v1-target",
+  "cwd": "/home/qian-qi/chain-audit-0fcd639f67e3-20261223",
+  "only_settings_change": "cargo_target_root",
+  "out": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-384220a-v1",
+  "package_files": {
+    "README.zh-CN.md": {
+      "bytes": 13674,
+      "sha256": "41816bd8fc5eca4b9fffc3607a502bcab51649f40d7c3b29adfffbd6662cb02b"
+    },
+    "cli_native_guards.py": {
+      "bytes": 25973,
+      "sha256": "6c71355e3e9e3a988f0347a6a3367afeece52c58887e85175e5f425ee974d6e7"
+    },
+    "controller-from-a.diff": {
+      "bytes": 24857,
+      "sha256": "9acb40dcddcc8e42f2b84f09cea2a8e9597f1f1df8f1f3109f599333ce26e2f5"
+    },
+    "delivery-manifest.json": {
+      "bytes": 3723,
+      "sha256": "2abcba77ff7ff61404fecd4c5a8f2013b0611c4197c7149d8647290f95a02419"
+    },
+    "preflight-before-audit-admission.json": {
+      "bytes": 278,
+      "sha256": "502b599a4d99707da9ddae4e478659d8b622c334be912ff6a914c3fd45252d9c"
+    },
+    "preflight-before-audit-admission.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight-before-audit-admission.stdout": {
+      "bytes": 155,
+      "sha256": "97175ab916901b72e2305caf51a6e18cc20712df2e0bf6de8b1f3a6e2b38539b"
+    },
+    "preparation-receipt.json": {
+      "bytes": 11586,
+      "sha256": "ea37070b2bec663e31d9516faad50df19f4cc968f048bc9d62f6bda6e40aaf45"
+    },
+    "prepared-inputs/audit-additions.json": {
+      "bytes": 10247,
+      "sha256": "99b07ccb55ddf79131f128a1829781ad63a25deca8a5b4286362c158d9e0b0c9"
+    },
+    "prepared-inputs/source-manifest.json": {
+      "bytes": 7368,
+      "sha256": "52ddb48554f0152f49e778c41d12fa4b79dbc2fa88e5821927526fe352674a00"
+    },
+    "reference/a-input-settings.json": {
+      "bytes": 540,
+      "sha256": "167f395d14b83067f6cddf8303d28d5ba3e49ffec4fbe2ea3d0a1263394e825d"
+    },
+    "reference/a-input-source-manifest.json": {
+      "bytes": 6129,
+      "sha256": "32adced9397fd77211f53549c48be0d441fe2966698f5ba0ae96999e5c7299ad"
+    },
+    "reference/a-original-elf-identities.json": {
+      "bytes": 2666,
+      "sha256": "6963cea144cf3bd3d9fd1e0e5d66eb911881a7096313f4032743188096117d73"
+    },
+    "reference/a-sources.before.json": {
+      "bytes": 574487,
+      "sha256": "b1f0ba4996bbd15004a161544087918e3b5527cc056d50e2a66956c86357f9c7"
+    },
+    "reference/contract.json": {
+      "bytes": 1648,
+      "sha256": "7786705574165fecbdf2651274799e710505efcf11f0dc94405f28e7f982401d"
+    },
+    "reference/integration-runbook.txt": {
+      "bytes": 6893,
+      "sha256": "fbb508ec778c8713664dac4074026f3228d52b1d2e48c06f228fea9b25d398ce"
+    },
+    "reference/legacy-frozen-source-observation.json": {
+      "bytes": 32304,
+      "sha256": "ef34408969f35f87db18a8f56b217174a470ba671e4d3a292578da38f2872e79"
+    },
+    "reference/observed-source-impact.json": {
+      "bytes": 72964,
+      "sha256": "a2c1037ec7927e7e2a9ae02af8bbcd680150573bc3163dfcf61b4bb3974918a5"
+    },
+    "reference/report.zh-CN.md": {
+      "bytes": 16605,
+      "sha256": "8882a8443c7205b5ffe8a90a8e1f86d819e95daf2d52a911b233e60d2b5e41e0"
+    },
+    "reference/run_final_native_controller.a.py": {
+      "bytes": 26159,
+      "sha256": "08ac1311e9507be4fba5ee8fc2f670b01c2d8b4066ffb0f83f21585eefff674e"
+    },
+    "run_final_cli_native_controller.py": {
+      "bytes": 37267,
+      "sha256": "0f94893e7a4c57f44192db0ca949923a7e6b3c2cdc001d7bc0290da97b703175"
+    },
+    "settings.template.json": {
+      "bytes": 566,
+      "sha256": "6e104e77aa0de8d65d9976b231714bc18eec08eacebbe265095613343c1151ad"
+    }
+  },
+  "package_member_count": 22,
+  "planned_stages": 23,
+  "repository_modified": false,
+  "resources_observed": {
+    "free_disk_bytes": 191564849152,
+    "logical_cpus": 48,
+    "mem_total_kib": "131760784"
+  },
+  "schema": "chain-cli-native-controller-bootstrap-v1",
+  "settings": {
+    "bytes": 549,
+    "sha256": "6cb8de727c650278cd84bb33e0ecf60b6eda0aaba6c01c98d5b263cb01a30dca"
+  },
+  "settings_path": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/final-cli-native-controller-384220a-v1/final-settings-384220a-v1.json",
+  "source_files": 28,
+  "source_git_after": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "source_git_before": {
+    "head": "384220a665ef27bd830a0e873829c550fefea9b0",
+    "index": {
+      "bytes": 7849279,
+      "sha256": "5cd49b599bab98be4203a3220179303e47ec4c07c27f24c3506f678331067a2e"
+    },
+    "tracked_status": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "status": "READY_NOT_EXECUTED",
+  "tests_executed_by_bootstrap": 0
+}

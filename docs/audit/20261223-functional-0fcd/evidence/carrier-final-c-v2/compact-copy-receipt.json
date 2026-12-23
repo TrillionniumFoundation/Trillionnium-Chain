@@ -1,0 +1,108 @@
+{
+  "file_count": 17,
+  "files": [
+    {
+      "bytes": 9751,
+      "path": "observed/summary.json",
+      "sha256": "2ca692209d432c0bd05189dcf0890d5092ea95676d47ee8da814a051bda483a4",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/summary.json"
+    },
+    {
+      "bytes": 2387,
+      "path": "observed/controls.result.json",
+      "sha256": "4422c4cd3e8c6acf158105c3d6a99ee808325c85892e7fda3851cbbfbf9725fc",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/controls.result.json"
+    },
+    {
+      "bytes": 991,
+      "path": "observed/qualification-result.json",
+      "sha256": "df330c7162f57742a7726e4792b3908494c3cd1769d118b5a5f48b6ff8bb11c6",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/qualification/result.json"
+    },
+    {
+      "bytes": 787,
+      "path": "observed/publication.after.json",
+      "sha256": "db3d123170670d7b8bff4e41ea5888e73aca25db81560b9bf253f09b4312554c",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-final-c-v2/publication.after.json"
+    },
+    {
+      "bytes": 671,
+      "path": "donor/repair-report.json",
+      "sha256": "801ee1736305789adfd2f0dd8bc0a9c6b3d54bfe2561d1758e732838d8b683a5",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-donor-repair-v1/report.json"
+    },
+    {
+      "bytes": 3872,
+      "path": "donor/prepare-report.json",
+      "sha256": "598261391b754f3a8e32cdb9853aa5c3b738f08b3dc447852a1dd71f3e92b6a0",
+      "source": "/home/qian-qi/chain-audit-0fcd639f67e3-evidence-20261223/cli-carrier-donor-prepare-v1/report.json"
+    },
+    {
+      "bytes": 953,
+      "path": "runtime-status.json",
+      "sha256": "b2ece395315fa8e90d7ef01bbef1545658c60a4ec6e64767d29fe12b22546262",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/runtime-v2-status.json"
+    },
+    {
+      "bytes": 2301,
+      "path": "runtime-start.json",
+      "sha256": "bb95a22f196b966aba6928a71d8dd2290a567576d0cc6ded7f41541938d241f2",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/runtime-v2-start.json"
+    },
+    {
+      "bytes": 2961,
+      "path": "runtime-process-output.json",
+      "sha256": "3be1ecc9a6a347508ad499214bbcf6e4bae6cd1b48cc4d89e4d25e99833ab50a",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/runtime-v2-process-output.json"
+    },
+    {
+      "bytes": 33377,
+      "path": "controller-v2.py",
+      "sha256": "cfc704727268a0f8580126c69e5791557d67467ec8c8cf795d557ace71ed54d0",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/run_carrier_final_v2.py"
+    },
+    {
+      "bytes": 3574,
+      "path": "controller-v2.patch",
+      "sha256": "99da65cc4a5e668d05054dc464d1a8c8dcc5394c9a5ad9954c12052a6edaddac",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/v2-controller-only.patch"
+    },
+    {
+      "bytes": 17255,
+      "path": "v1/jobs.json",
+      "sha256": "abebcd086b78d4af97048cc87bcaeb65cfeefadde8c5691a8b5810e6e8375e17",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/retained-v1/jobs.json"
+    },
+    {
+      "bytes": 1665,
+      "path": "v1/summary.json",
+      "sha256": "48318dd113bb007a773883cb2a18b114b189453e832de1258e56ce50e0476fc4",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/retained-v1/files/cli-carrier-final-c-v1/summary.json"
+    },
+    {
+      "bytes": 994,
+      "path": "v1/failure.txt",
+      "sha256": "f3882e12b5842d012118b686c92d9356fa6540cc17fff9784edd0d5132fe62f0",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/retained-v1/files/cli-carrier-final-c-v1/failure.txt"
+    },
+    {
+      "bytes": 3894,
+      "path": "v1/tools-descriptors.json",
+      "sha256": "a6d82d12882651e4c074fb61a2e993347f8702696108acb4a84cc29f52fe1514",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/tool-review/cli-carrier-final-c-v1-tool-descriptors.json"
+    },
+    {
+      "bytes": 1717,
+      "path": "v1/fixed-a-comparison.json",
+      "sha256": "8011f193b73312f5b0f3a994cd78037e28ca4ffa7589a77439961e44c7981d7c",
+      "source": "/tmp/chain-audit-0fcd639f67e3/cli-carrier-final/tool-review/fixed-a-comparison.json"
+    },
+    {
+      "bytes": 4700,
+      "path": "publisher-carrier-C-section.json",
+      "sha256": "4ffc5f86115312d32ec200b5d78057cf3d5e4e1206ad514d5212b3658c8f1c52",
+      "source": "/workspace/scratch/0fcd639f67e3/audit_evidence/publisher-carrier-C-section.json"
+    }
+  ],
+  "schema": "trnm.audit.carrier-compact-copies.v1"
+}

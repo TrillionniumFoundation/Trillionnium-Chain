@@ -1,0 +1,14 @@
+--- v1/run_final_cli_native_controller.py
++++ v2/run_final_cli_native_controller.py
+@@ -249,9 +249,9 @@
+             root, (PUBLICATIONS[0], PUBLICATIONS[2]))
+         current_census = common.source_census(root)
+         include_closure = common._rust_include_closure(
+-            root, set(current_census) | {cli.CLI_MAIN, cli.CLI_MODULE, cli.CLI_TEST},
++            root, {cli.CLI_MAIN, cli.CLI_MODULE, cli.CLI_TEST},
+             (path.parent for path in common.package_manifests(root)))
+-        paths = sorted(set(paths) | set(include_closure) | set(publication_pins))
++        paths = sorted(set(paths) | set(current_census) | set(include_closure) | set(publication_pins))
+         seed_before = before
+         before = source_snapshot(root, paths)
+         require(all(before[name] == pin for name, pin in seed_before.items()),

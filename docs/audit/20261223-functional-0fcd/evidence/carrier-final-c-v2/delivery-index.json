@@ -1,0 +1,142 @@
+{
+  "file_count": 26,
+  "files": [
+    {
+      "bytes": 6183,
+      "path": "README.zh-CN.md",
+      "sha256": "0324da33359c3d4544032dd82d06d713b80b200a8ecb31cac151ee0960c7f4dd"
+    },
+    {
+      "bytes": 1667,
+      "path": "archive-job-start.json",
+      "sha256": "f3fe29b3c04cff118f9698a54f8db487e6b07430e46b52ce998f8df037825fe2"
+    },
+    {
+      "bytes": 953,
+      "path": "archive-job-status.json",
+      "sha256": "df54357f52e638a5e6a1aa0f1a8694465673e8b2b09dffc7f8bcee88c2c9885d"
+    },
+    {
+      "bytes": 699,
+      "path": "archive-receipt.json",
+      "sha256": "8de908d99383963868641bcd38f549cf1464e202cf3c47681bc8a12564f9cb7d"
+    },
+    {
+      "bytes": 10364540,
+      "path": "cli-carrier-c-evidence-v1.tar.xz",
+      "sha256": "ea6e903e36c4d72eb2a35502fc9a18e0c62a45d2a32ea681819f0e5df6a79264"
+    },
+    {
+      "bytes": 6103,
+      "path": "collection-script.py",
+      "sha256": "8dc37d3a65103502c7d87cb77235f9cf034845622ae250dd5f51b1582653ff29"
+    },
+    {
+      "bytes": 4599,
+      "path": "compact-copy-receipt.json",
+      "sha256": "2727697abbcf69c927dfdc11e06195c90f43c607540fd392ff5ad024681baf71"
+    },
+    {
+      "bytes": 3574,
+      "path": "controller-v2.patch",
+      "sha256": "99da65cc4a5e668d05054dc464d1a8c8dcc5394c9a5ad9954c12052a6edaddac"
+    },
+    {
+      "bytes": 33377,
+      "path": "controller-v2.py",
+      "sha256": "cfc704727268a0f8580126c69e5791557d67467ec8c8cf795d557ace71ed54d0"
+    },
+    {
+      "bytes": 169765,
+      "path": "delivery-manifest.json",
+      "sha256": "545c874e78f4fcd5ae03a61b7498226b37f877762e8e6867fcd1c1b1f8bc5d30"
+    },
+    {
+      "bytes": 3872,
+      "path": "donor/prepare-report.json",
+      "sha256": "598261391b754f3a8e32cdb9853aa5c3b738f08b3dc447852a1dd71f3e92b6a0"
+    },
+    {
+      "bytes": 671,
+      "path": "donor/repair-report.json",
+      "sha256": "801ee1736305789adfd2f0dd8bc0a9c6b3d54bfe2561d1758e732838d8b683a5"
+    },
+    {
+      "bytes": 2387,
+      "path": "observed/controls.result.json",
+      "sha256": "4422c4cd3e8c6acf158105c3d6a99ee808325c85892e7fda3851cbbfbf9725fc"
+    },
+    {
+      "bytes": 787,
+      "path": "observed/publication.after.json",
+      "sha256": "db3d123170670d7b8bff4e41ea5888e73aca25db81560b9bf253f09b4312554c"
+    },
+    {
+      "bytes": 991,
+      "path": "observed/qualification-result.json",
+      "sha256": "df330c7162f57742a7726e4792b3908494c3cd1769d118b5a5f48b6ff8bb11c6"
+    },
+    {
+      "bytes": 9751,
+      "path": "observed/summary.json",
+      "sha256": "2ca692209d432c0bd05189dcf0890d5092ea95676d47ee8da814a051bda483a4"
+    },
+    {
+      "bytes": 4700,
+      "path": "publisher-carrier-C-section.json",
+      "sha256": "4ffc5f86115312d32ec200b5d78057cf3d5e4e1206ad514d5212b3658c8f1c52"
+    },
+    {
+      "bytes": 2961,
+      "path": "runtime-process-output.json",
+      "sha256": "3be1ecc9a6a347508ad499214bbcf6e4bae6cd1b48cc4d89e4d25e99833ab50a"
+    },
+    {
+      "bytes": 2301,
+      "path": "runtime-start.json",
+      "sha256": "bb95a22f196b966aba6928a71d8dd2290a567576d0cc6ded7f41541938d241f2"
+    },
+    {
+      "bytes": 953,
+      "path": "runtime-status.json",
+      "sha256": "b2ece395315fa8e90d7ef01bbef1545658c60a4ec6e64767d29fe12b22546262"
+    },
+    {
+      "bytes": 23638,
+      "path": "transfer-receipt.json",
+      "sha256": "79f62dff651afa78c951b2bdb43702c92dddb07b9af878e13cb3a969bc0cb94a"
+    },
+    {
+      "bytes": 994,
+      "path": "v1/failure.txt",
+      "sha256": "f3882e12b5842d012118b686c92d9356fa6540cc17fff9784edd0d5132fe62f0"
+    },
+    {
+      "bytes": 1717,
+      "path": "v1/fixed-a-comparison.json",
+      "sha256": "8011f193b73312f5b0f3a994cd78037e28ca4ffa7589a77439961e44c7981d7c"
+    },
+    {
+      "bytes": 17255,
+      "path": "v1/jobs.json",
+      "sha256": "abebcd086b78d4af97048cc87bcaeb65cfeefadde8c5691a8b5810e6e8375e17"
+    },
+    {
+      "bytes": 1665,
+      "path": "v1/summary.json",
+      "sha256": "48318dd113bb007a773883cb2a18b114b189453e832de1258e56ce50e0476fc4"
+    },
+    {
+      "bytes": 3894,
+      "path": "v1/tools-descriptors.json",
+      "sha256": "a6d82d12882651e4c074fb61a2e993347f8702696108acb4a84cc29f52fe1514"
+    }
+  ],
+  "missing_links": [],
+  "readme": "README.zh-CN.md",
+  "relative_links_checked": 20,
+  "schema": "trnm.audit.carrier-compact-delivery.v1",
+  "source_commit": "384220a665ef27bd830a0e873829c550fefea9b0",
+  "source_delivery_only": true,
+  "status": "READY"
+}

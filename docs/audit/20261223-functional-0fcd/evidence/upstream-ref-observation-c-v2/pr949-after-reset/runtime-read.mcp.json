@@ -1,0 +1,10 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a38ad59c-d253-13f1e\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b2262617365223a7b22726566223a226d61696e222c22736861223a2235396264366165343232336361666636363935646339636632656532636463646336646635653838227d2c226472616674223a747275652c2268656164223a7b22726566223a22666561747572652f636861696e2d6869612d6e6174697665222c22736861223a2238303839363332623933303738383266646164653639653230643935316263646366366433643135227d2c2268746d6c5f75726c223a2268747470733a2f2f6769746875622e636f6d2f5472696c6c696f6e6e69756d466f756e646174696f6e2f5472696c6c696f6e6e69756d2d436861696e2f70756c6c2f393439222c226d6572676561626c65223a747275652c226d6572676561626c655f7374617465223a22626c6f636b6564222c226d6572676564223a66616c73652c226e756d626572223a3934392c227374617465223a226f70656e222c22757064617465645f6174223a22323032362d31322d32335430363a35313a31365a227d0a\",\n    \"eof\": true,\n    \"next_offset\": 384,\n    \"offset\": 0,\n    \"size\": 384,\n    \"text\": \"{\\\"base\\\":{\\\"ref\\\":\\\"main\\\",\\\"sha\\\":\\\"59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88\\\"},\\\"draft\\\":true,\\\"head\\\":{\\\"ref\\\":\\\"feature/chain-hia-native\\\",\\\"sha\\\":\\\"8089632b9307882fdade69e20d951bcdcf6d3d15\\\"},\\\"html_url\\\":\\\"https://github.com/TrillionniumFoundation/Trillionnium-Chain/pull/949\\\",\\\"mergeable\\\":true,\\\"mergeable_state\\\":\\\"blocked\\\",\\\"merged\\\":false,\\\"number\\\":949,\\\"state\\\":\\\"open\\\",\\\"updated_at\\\":\\\"2026-12-23T06:51:16Z\\\"}\\n\"\n  }\n}"
+    }
+  ],
+  "structuredContent": null,
+  "isError": false
+}

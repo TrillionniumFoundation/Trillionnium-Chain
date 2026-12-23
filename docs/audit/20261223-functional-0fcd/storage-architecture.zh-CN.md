@@ -1,6 +1,6 @@
 # Trillionnium-Chain：Cell 权重数据平面与吞吐审计
 
-审计日期：2026-12-23（America/New_York）。审计对象固定为 `feature/chain-hia-native` 的 `8089632b9307882fdade69e20d951bcdcf6d3d15`。本报告是主审计的只读分工结果，不是替代仓库唯一开发计划的新计划。
+审计日期：2026-12-23（America/New_York）。审计对象固定为 `feature/chain-hia-native` 的 `8089632b9307882fdade69e20d951bcdcf6d3d15`。前文基线观察保留该固定版本，本轮新增 CLI 代码另为 `384220a665ef27bd830a0e873829c550fefea9b0`。本报告记录基线与续作结果，仍以仓库唯一开发计划为实施依据。
 
 ## 结论
 
@@ -10,7 +10,7 @@
 
 1. 真实 BEP52 TCP、metadata、piece/hash 消息和多源分块获取已经存在；不能依据旧 `CELL_P2P_V1` 文档中 TCQ1 的说明，误判整个仓库没有 BitTorrent。
 2. 当前 BEP52 **完整 release V2** 明确限于 **16 GiB、4096 个 storage chunks**。这不是整个网络的存储容量上限，但它是该现有完整版本传输入口的实质能力边界。
-3. 普通 `trnm-cell` CLI 只直接暴露 TCQ1/2/3 相关 profile；BEP52 能力主要通过显式 Rust API 和研究组合入口提供。`CURRENT_IMPLEMENTATION` 将所有 M00–M17 的 product integration / independent acceptance 标成 false。
+3. `8089632` 基线的普通 `trnm-cell` CLI 只直接暴露 TCQ1/2/3；本轮 C 已新增实验性 BEP52 complete-release CLI，实际候选及提交级结果分开登记于文末。M00–M17 的 product integration / independent acceptance 登记仍为 false，单一获取入口的完成不等于整个模块取得产品资格。
 4. complete-version 原子**进程内**切换已实现；持久化 Hepta CURRENT、撤销、新任务实际使用、独立运营域的长期保管和真实续费/修复仍有独立出口。
 
 这些结论来自固定提交源码与开发契约，未将函数存在、历史测试通过或本地研究 forward 视作当前部署通过。[源码目录](https://github.com/TrillionniumFoundation/Trillionnium-Chain/tree/8089632b9307882fdade69e20d951bcdcf6d3d15/trillionnium/crates/trnm-data-availability/src/cell)、[当前实现登记](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/docs/architecture/CURRENT_IMPLEMENTATION.md)、[发布就绪声明](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/8089632b9307882fdade69e20d951bcdcf6d3d15/RELEASE_READINESS.md)。
@@ -65,15 +65,15 @@ MAX_CHUNK_BYTES                = 4 * 1024^2
 
 ### 2. 库 API 与普通产品入口脱节
 
-`trnm-cell.rs` 的 `run()` 命令表及完整 `USAGE` 没有 BEP52 fetch/seed/discovery 命令；普通 fetch 的 transport 选择是 single-request-v1、persistent-v2、persistent-rarest-v3。当前的丰富 Rust API 不等于普通 CLI 已能从 magnet 获取完整 model release。
+在原 `8089632` 基线，`trnm-cell.rs` 的 `run()` 命令表及完整 `USAGE` 没有 BEP52 fetch/seed/discovery 命令；普通 fetch 的 transport 选择是 single-request-v1、persistent-v2、persistent-rarest-v3。以下是当时的产品缺口；本轮 C 已实施其中的有界显式完整 release 获取入口，文末给出来源与实测边界。磁力链接自动发现、seed 和长期 daemon 仍未因此实现。
 
-小步工程出口应先复用现有 `CellBep52ReleasePlanV2` / `SessionV2`，做一个明确实验性入口，把独立 version/mapping/loader pins、原 deadline、全体收发与回读预算作为必需输入；从 acquisition 返回的结果仍只进入原 Hepta owner。不要另造 CURRENT、付费账本或成功 fallback。实际完成这个接线后，还需跑正常 CLI 的 cold/warm、失败重试、无网络 cache-only、错版本和取消控制，才能将其登记成“已接入”。本报告不把该建议当作已经实现。
+小步工程出口应先复用现有 `CellBep52ReleasePlanV2` / `SessionV2`，做一个明确实验性入口，把独立 version/mapping/loader pins、原 deadline、全体收发与回读预算作为必需输入；从 acquisition 返回的结果仍只进入原 Hepta owner。不要另造 CURRENT、付费账本或成功 fallback。实际完成这个接线后，还需跑正常 CLI 的 cold/warm、失败重试、无网络 cache-only、错版本和取消控制，才能将其登记成“已接入”。该建议的受限获取部分已在本轮续作中实现；完整 Hepta owner 接线与长期生命周期继续单独登记，不能从 CLI 成功推出它们已经完成。
 
 ### 3. 路由发现与长期 swarm 生命周期
 
 当前 DHT helper 比旧的一跳 seam 更进一步，确实可以按 XOR distance 访问受 policy 限制的后继节点。但最多 8 查询、32 hints、IPv4-only 的一次性查询，并不实现长期 peer discovery、上传服务、端口可达性、NAT/relay、再发布或 routing-table 维护。
 
-这里的最小文档修复是增加 profile 对照：保留一跳 helper 的原契约，另行导航到当前 iterative lookup API，明确谁负责过滤、选择、拨号、保管与导出。`CELL_BEP52_PEER_V1.md` 尾部仍只描述 one-hop / no iterative public DHT，无法让读者发现新增有界 lookup；不应删除旧 profile 的说明，也不应把新 helper 标成开放网络 DHT 已完成。
+`8089632` 基线当时的 `CELL_BEP52_PEER_V1.md` 尾部只描述 one-hop / no iterative public DHT，导航没有覆盖新增有界 lookup。本轮已增加 profile 对照，保留一跳 helper 的原契约，另行导航到 iterative lookup API，明确过滤、选择、拨号、保管与导出的责任；具体修复见本报告后文“续作：定向文档修复”。该修复没有把新 helper 标成开放网络 DHT 已完成。
 
 ### 4. 原子一致性已经做了一半
 
@@ -114,15 +114,15 @@ BitTorrent 的 metadata、piece、多源上传和内容寻址正适合不可变 
 
 ### 从当前窗口得到的条件性能上界
 
-若每个 peer 有 W 个在途请求、每请求可带 b 字节、RTT 为 d，则仅从在途数据约束得出条件上界 `R_window <= W*b/d`；多个可用 peer 的理想和还要受接收链路、供应者上传、磁盘写入、校验 CPU 与调度约束。这里取当前 b=16 KiB，不计握手和尾部。
+令每个 peer 的请求窗口容量为 W，每个成功完整请求最多带 b 字节，实际 slot 的平均占用时间为 L̄。对于同一稳定请求集合，平均占用满足 `λ_req × L̄ ≤ W`，因此请求 payload 速率受 `W*b/L̄` 限制。slot 从排队占位起计算，不能把 ping RTT 直接当作 L̄。多个 peer 的理想和还受接收链路、供应者上传、磁盘写入、校验 CPU 与共享预算约束。下表仅假定 slot 平均占用分别为 20/100/200 ms，且请求为完整 16 KiB 叶。
 
-| 假设 RTT | 1 请求 / 1 peer | 64 请求 / 1 peer | 64 请求 / 8 peers |
+| 假设 slot 平均占用 | 1 请求 / 1 peer | 64 请求 / 1 peer | 64 请求 / 8 peers |
 |---|---:|---:|---:|
 | 20 ms | 0.78125 MiB/s | 50 MiB/s | 400 MiB/s |
 | 100 ms | 0.15625 MiB/s | 10 MiB/s | 80 MiB/s |
 | 200 ms | 0.078125 MiB/s | 5 MiB/s | 40 MiB/s |
 
-这是算术模型，**不是网络测速结果**。说明已有 request-window 与 parallel 模块值得保留；也说明未来应以 bandwidth-delay product 选择 profile，而非只增加线程。
+这是并行库路径的条件算术模型，**不是网络测速结果，也不是本轮顺序获取 CLI 的速度**。要接近上界还需窗口持续满载、足够完整缺失叶及其他资源无瓶颈；八个 peer 的原预算不能再按 release 成员数倍增。选择窗口时应测实际占用时间、排队、内存和共享资源，而非只增加线程。
 
 当前 `verify_complete` 对每个 manifest、每个 chunk 做 fresh readback 与完整 payload hash；metadata caching 仅能避免重复不可变元数据检查，不能当作端到端加速。优化顺序应是测出阶段 CPU、read/write bytes、SQLite/WAL、hash、copy、network wait，再在不改变原身份与错误语义下减少重复工作。禁止省略最终完整回读来制造高 goodput。
 
@@ -156,7 +156,7 @@ BitTorrent 的 metadata、piece、多源上传和内容寻址正适合不可变 
 4. **再做大模型 profile 与真实量化 codec。** 对 aggregate bytes/chunks、streaming admission、RAM/GPU 移交和量化数据含义进行版本化，保留旧 profile 兼容和完整 reject controls；不要只改数字。
 5. **执行独立 72 小时保管/修复/续期验收。** 多台同一管理域主机可以做工程故障测试，但不能代替独立管理域。Colab/Kaggle 可以运行数值和性能对照；其生命周期、出口网络及节点身份不等于持续 storage provider 的服务保证。
 
-本轮尚未发现并复现一个可据此宣称“已修复”的新的 runtime 缺陷；上述容量边界是有意 profile 限额，CLI 接线和长期网络 owner 是产品缺口，文档导航存在可立即修复的遗漏。把这些分类写清，能避免新增重复组件和未经验证的完成度膨胀。
+本轮尚未发现并复现一个可据此宣称“已修复”的新的 runtime 缺陷；上述容量边界是有意 profile 限额，CLI 接线在该基线是产品缺口（本轮已完成受限获取入口），长期网络 owner 继续开放，文档导航遗漏已在后续修补。把这些分类写清，能避免新增重复组件和未经验证的完成度膨胀。
 
 ## 续作：定向文档修复
 
@@ -184,3 +184,25 @@ BitTorrent 的 metadata、piece、多源上传和内容寻址正适合不可变 
 本次前后实测文件长度均为 **162,619,568 bytes**。原历史收据只记录了完整 SHA-256，没有单独记录 ELF 长度；新收据如实保留 `historical_elf_size_recorded=false`，以历史全文件 SHA-256 绑定旧产物，不补造历史长度测量。执行时宿主 checkout 已是 `a5c88c2d22a23b5a613ad8369684fb3bd09b8362`，本结果仍标记为旧 `8089632` 二进制的功能补证，不代表 a5 新构建或全部 native profile 已取得资格。
 
 这 8 项实际执行补齐了前文完整快照切换测试的证据，覆盖双 closure、共享内容复用、ABA/foreign tickets、缺成员或实际 tensor 不符、预算与取消、显式升级、上下文 pins、旧 task id 和重启行为。重启测试验证的是“缓存字节恢复不会恢复 selection 权限”；持久 Hepta CURRENT、撤销与下一任务实际消费的产品接线仍需独立完成。此次没有改变 deadline、测试断言或原失败记录。该证据与后续 Node 资格流程所需的锁定 Cargo 缓存准备分别归档，完整范围见[补证归档说明](cache-and-selection-v1/README.md)。
+
+## 续作：完整 release 的实验性普通 CLI
+
+本轮代码 C `384220a665ef27bd830a0e873829c550fefea9b0` 将现有 `CellBep52ReleasePlanV2` / `SessionV2` 接到普通 `trnm-cell` 命令，profile 为 `cell-bep52-complete-release-tcp-v2`。输入须独立 pin TCV1 版本、CBM2 mapping 和上下文；每个成员最多八个显式 endpoints。一次调用中的所有成员、失败尝试、重试和 metadata/网络传输共用同一 Session 与不续期的 deadline；网络 usage 与最终完整回读 reservation 按各自字段累计，readback_usage 不覆盖全部 cache/SQLite I/O、RSS 或 GPU 资源。它使用现有组件的顺序获取/fallback 路径，不宣称暴露了 parallel storage API 的全部性能。[实际 CLI 模块](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs)、[原入口](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs)。
+
+输入 admission 在打开缓存和拨号前完成；限定普通文件、规范化现有父目录，并拒绝完成标记与 cache/WAL/SHM/journal 的目标冲突。目标目录须由调用方控制且在调用期间保持稳定；当前路径式 hard-link 发布不保证抵御任意并发父目录或私有临时名替换。完成标记用不覆盖既有 owner 文件的发布方式写出；读取并核对完整 release 成功才可生成 TCV1 标记。标记记录此次内容获取完成，不授予 model selection、CURRENT、资金或 FinalUse；重启后也不会自动恢复这些权限。
+
+CLI 没有连接 `cancellation_handle` 或同进程可观测的取消 owner，不能把这项缺口只描述为跨进程取消尚未闭合。代码也明确规定新调用就是新 reservation；即使 operation ID 相同，usage、refusals、readback 和取消状态也会重新建立。持续任务的预算与取消生命周期仍须由原产品 owner 跨调用管理。
+
+当前命令获取的是声明的完整 release；更多 provider 不会放宽 16 GiB/4096 chunks 的总限制，也不会使缺失的 model/environment 成员变为可忽略。未来按需加载 Cell 必须由原模型/loader 契约明确定义获准的完整工作集合。若改成远端节点各执行一部分模型层，需另行计量中间数据通信、调度与执行结果，不能把权重可下载当成分布式推理已完成。
+
+七个真实 CLI 集成方法分别覆盖：完整获取和 cache-only 完整回读、仅 metadata 缓存拒绝、所有成员共用连接预算、拒绝端点及重试共同计费、全部 owner 输入先于 I/O 拒绝、descriptor/输入读取 deadline 与既有标记拒绝、发布竞态保持 owner 文件和已完成内容。输入拒绝用例内的 27 个子场景不能冒充 27 个独立测试方法。源码还检查了 hard-link 发布之后的 fsync/清理/晚失败分支：`content_verified`、`marker_linked` 与整体 `success` 分别登记，发布之后的错误可能与已经可见的标记同时存在，调用方不能仅凭返回错误推断没有发生发布。文件系统调用采用协作式期限检查，不提供任意阻塞 I/O 的硬实时返回保证。本轮未做这些点的动态故障注入，不能写成已测覆盖。[七方法源码](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/384220a665ef27bd830a0e873829c550fefea9b0/trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs)。
+
+候选 V1 因 sparse 物化准备拒绝，V2 因测试 fixture 使用了 private 构造函数编译失败，V3 的七方法先通过但严格 Clippy 随后拒绝一次不必要分配比较，V4 完成原 14 阶段、七方法 7/7、workspace fmt 及 scoped strict Clippy。V4 libtest 时间为 6.10 s；这是 B 工作树加精确补丁的实测，不冒充 C 的提交级结果。所有原始失败和修复差异保留。
+
+固定提交 C 的独立 Native V4 现已完成，job `1a2a377ac82-d253-13d3a` 的权威终态为 **succeeded / exit 0**，23/23 阶段通过，输出完整持久，无取消、超时或自动重试。它在 C 上重新生成两份实际 CLI Cargo ELF，逐名核对清单后运行全部七个方法，结果为 **7 passed / 0 failed / 0 ignored / 0 filtered out**，并完成 scoped strict Clippy；六份 Node ELF、原 Node 资格及 42 次附加执行也在同轮独立完成。输入的 2,394 项来源在运行区间内保持一致。原摘要为 106,038 bytes、SHA-256 `4c2c10d09469a4352f10143bbe4fe1c50b86a0c3680034b5f027f0155d2f9959`。[C Native 原件及完整方法范围](native-cli-final-c/README.zh-CN.md)。
+
+这些 CLI 实测使用 loopback TCP；它们闭合普通命令的受限获取、预算、拒绝和发布行为，没有测量公共 WAN 吞吐，也未注入 hard-link 发布后 fsync 的晚期故障。此前 C V3 的取消仍单独保留：10/23 阶段完成，六份 capture 在后续观察中与原身份一致，六份 Cargo 原路径缺失；这与更早 A 的 12 个记录路径均缺失是两组不同证据，不能用 V4 新产物补填原件。
+
+C 的 source carrier 另外把 current 9,035 份源码和 frozen donor 2,197 份源码写入实际 native 载体并逐字/模式读回，共 211,647,619 bytes，原七阶段和 24 方法全部通过。这里传输的是源文件；旧 FILES 消费者迁移、当前 Worker/Node 产品资格、整链与生产资格均继续为 false。V1 对安装工具硬链接的过严外层检查、实际工具身份、donor 首次缺失对象与精确恢复记录也保留。[Carrier 原件](evidence/carrier-final-c-v2/README.zh-CN.md)。
+
+持久 Hepta CURRENT/FinalUse、下一普通任务实际采用、长期上传和 discovery owner、跨进程取消/恢复、独立管理域保管与大模型新 profile 仍未闭合。本轮新增 CLI 是可以复验的窄工程进展，不能折算为“全链已完成”或新的 TPS 数字。

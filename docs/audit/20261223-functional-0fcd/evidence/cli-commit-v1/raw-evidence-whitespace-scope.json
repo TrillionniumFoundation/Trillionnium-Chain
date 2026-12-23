@@ -1,0 +1,58 @@
+{
+  "all_eight_source_paths_checked": true,
+  "checked_path_count": 36,
+  "checked_paths": [
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/README.zh-CN.md",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/source-receipt.json",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/tested-candidate-manifest.json",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/binaries.after.json",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/20-strict-clippy/stderr",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stderr",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/21-final-workspace-format-check/stdout",
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/summary.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/actual-roster.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/command.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.after.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/inputs.before.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source.after.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/check_pq_research_integration.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_chain_claim_guard.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_budget.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_lifetime_current_v2.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/pq_source_reader.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_chain_claim_guard.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/isolated-source/scripts/ci/test_pq_research_integration.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stderr",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/preflight.stdout",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/runner.py",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/selected-roster.json",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stderr",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/stdout",
+    "docs/audit/20261223-functional-0fcd/evidence/cli-source-controls-v1/summary.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "docs/development/specs/pon/CELL_BEP52_PEER_V1.md",
+    "scripts/ci/check_pq_research_integration.py",
+    "scripts/ci/test_pq_research_integration.py",
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+    "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+    "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs"
+  ],
+  "original_diagnostic_sha256": "fada58ecc7dc84d249709ae9b5b914c07be001a1675dd037eb2d6ad66445aec5",
+  "original_evidence_unchanged": {
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/candidate.patch": {
+      "bytes": 67023,
+      "git_blob": "c6a9f57192bda2e70cc5c966a73b8a6a43b4a7ae",
+      "sha256": "ac5b28230a6ec5228d2b86c4dadfc427b3615fbb72a32ecb79702039d09804f2"
+    },
+    "docs/audit/20261223-functional-0fcd/bep52-cli-v1/v4-review/stages/19-functional-tests/stdout": {
+      "bytes": 675,
+      "git_blob": "bcf15cc0df830fbc99c4091327eabf39da322338",
+      "sha256": "b2d5d1b42a4af8cf73f118d77c41ea125ee40f9eca136daab3d5f1c3fb65f5ac"
+    }
+  },
+  "prior_full_delta_check": "FAIL, retained unchanged",
+  "reason": "Unified patch empty context lines and raw cargo-test terminal newline are original evidence bytes.",
+  "repository_preflight_and_hook_unchanged": true
+}
