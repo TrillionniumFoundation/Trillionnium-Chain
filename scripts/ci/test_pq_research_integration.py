@@ -168,6 +168,15 @@ def blob(data):
     return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
 
 
+# Independent ordinary CLI scope: do not derive these paths from the checker
+# under test or silently add them to a historical native qualification profile.
+ORDINARY_BEP52_RELEASE_CLI_PATHS = (
+    "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+    "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs",
+)
+
+
 class CorpusGateTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -185,7 +194,8 @@ class CorpusGateTests(unittest.TestCase):
                 data = p.encode()
             self.put(p, data)
         self.put("formal/pon-nakamoto-v1/test_pq_pql5_quorum.py", b"unit-test")
-        for p in sorted(NATIVE_REQUIRED_PATHS - set(REQUIRED)):
+        fixture_paths = NATIVE_REQUIRED_PATHS | set(ORDINARY_BEP52_RELEASE_CLI_PATHS)
+        for p in sorted(fixture_paths - set(REQUIRED)):
             self.put(p, p.encode())
         for name in ("trnm-crypto-primitives", "trnm-mvcc-fee", "trnm-pon-node"):
             contents = ('[package.metadata.trnm]\nproduction_activation = false\n'
@@ -204,7 +214,7 @@ class CorpusGateTests(unittest.TestCase):
             "schema": "trnm-pq-cross-branch-corpus-v1",
             "status": "research-only-hold-no-go", "parent_profile": "pon-nakamoto-v1",
             "upstream_heads": {k: "1"*40 for k in ("base", "cell", "migration", "witness", "roster", "parity")},
-            "required_paths": sorted(set(REQUIRED) | NATIVE_REQUIRED_PATHS), "pinned_blobs": self.pins,
+            "required_paths": sorted(set(REQUIRED) | fixture_paths), "pinned_blobs": self.pins,
             "overwrites": dict(OVERWRITES),
             "assertions": {x: False for x in (
                 "production_activation", "independent_accepted", "native_pq_node_integrated",
@@ -624,6 +634,53 @@ class CorpusGateTests(unittest.TestCase):
         self.assertEqual(result["status"], "HOLD_NO_GO")
         self.assertIs(result["cryptographic_acceptance"], False)
         self.assertIs(result["node_activated"], False)
+
+    def test_ordinary_bep52_release_cli_requires_each_path_and_pin(self):
+        original = copy.deepcopy(self.manifest)
+        try:
+            for path in ORDINARY_BEP52_RELEASE_CLI_PATHS:
+                for omission in ("required", "pin", "required-and-pin"):
+                    with self.subTest(path=path, omission=omission):
+                        self.manifest = copy.deepcopy(original)
+                        if omission in ("required", "required-and-pin"):
+                            self.manifest["required_paths"].remove(path)
+                        if omission in ("pin", "required-and-pin"):
+                            del self.manifest["pinned_blobs"][path]
+                        self.save()
+                        if omission == "pin":
+                            message = "incomplete source pins"
+                        elif path == "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs":
+                            # This original path keeps its existing native-source refusal.
+                            message = "canonical PNQ2 bounded-profile contract changed"
+                        else:
+                            message = "ordinary BEP52 release CLI source closure is incomplete"
+                        with self.assertRaisesRegex(IntegrityError, message):
+                            check(self.root)
+        finally:
+            self.manifest = original
+            self.save()
+
+    def test_ordinary_bep52_release_cli_missing_source_refuses(self):
+        for path in ORDINARY_BEP52_RELEASE_CLI_PATHS:
+            target = self.root / path
+            original = target.read_bytes()
+            try:
+                target.unlink()
+                with self.subTest(path=path), self.assertRaisesRegex(IntegrityError, "missing source"):
+                    check(self.root)
+            finally:
+                target.write_bytes(original)
+
+    def test_ordinary_bep52_release_cli_changed_source_refuses(self):
+        for path in ORDINARY_BEP52_RELEASE_CLI_PATHS:
+            target = self.root / path
+            original = target.read_bytes()
+            try:
+                target.write_bytes(original + b"\n// changed ordinary CLI source\n")
+                with self.subTest(path=path), self.assertRaisesRegex(IntegrityError, "changed source"):
+                    check(self.root)
+            finally:
+                target.write_bytes(original)
 
     def test_valid_offline_fixture_is_still_hold(self):
         result = check(self.root)

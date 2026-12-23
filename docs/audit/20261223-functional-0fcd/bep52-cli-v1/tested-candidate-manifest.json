@@ -1,0 +1,81 @@
+{
+  "schema": "trnm.audit.bep52-cli-tested-candidate.v1",
+  "status": "PASS_WITHIN_STATED_CANDIDATE_SCOPE",
+  "base_commit": "4fc999640173c949c2bacf8e6544b8982c9047bb",
+  "runtime_source_parent": "a5c88c2d22a23b5a613ad8369684fb3bd09b8362",
+  "job_id": "1a2a3193207-d253-13500",
+  "source_root": "/home/qian-qi/chain-cli-candidate-0fcd639f67e3-v3-20261223",
+  "branch": "feature/chain-bep52-cli-candidate-v3-20261223-0fcd",
+  "target": "/home/qian-qi/chain-cli-candidate-0fcd639f67e3-target-v3-20261223",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+      "bytes": 19538,
+      "sha256": "ad279046c45572e447c9f4768e35a1b45d739bff4057cb685c8db0a50c4c62db"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "bytes": 40892,
+      "sha256": "af4a990f832df6f9e18ea433b7b35f4741ab7839a32b88e978eafab825254ed2"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs",
+      "bytes": 30536,
+      "sha256": "2b3caf914d4058463b7f2ef9c62adca89c75d19526d1de42b9207bd5cee111c6"
+    }
+  ],
+  "patch": {
+    "path": "/tmp/chain-audit-0fcd639f67e3/cli-candidate/candidate.patch",
+    "bytes": 67023,
+    "sha256": "ac5b28230a6ec5228d2b86c4dadfc427b3615fbb72a32ecb79702039d09804f2"
+  },
+  "actual_test_result": {
+    "passed": 7,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered_out": 0,
+    "libtest_seconds": 6.1,
+    "methods": [
+      "cli_bep52_bounds_descriptor_io_deadline_and_refuses_existing_marker",
+      "cli_bep52_fetches_complete_version_then_cache_only_still_reads_all_content",
+      "cli_bep52_metadata_only_cache_cannot_produce_a_completion_marker",
+      "cli_bep52_one_connection_budget_covers_all_members_and_reports_failure",
+      "cli_bep52_publication_race_preserves_owner_file_and_completed_readback",
+      "cli_bep52_refused_endpoint_and_retry_share_the_release_reservation",
+      "cli_bep52_rejects_all_owner_inputs_before_cache_open_or_dial"
+    ]
+  },
+  "stages_passed": 14,
+  "scoped_clippy_exit_code": 0,
+  "workspace_fmt_exit_code": 0,
+  "crate_edition": "2021",
+  "source_declared_rejection_subcases": 27,
+  "original_unchanged": true,
+  "required_source_count": 2254,
+  "build_context_unchanged": true,
+  "candidate_unchanged_after_freeze": true,
+  "binaries_unchanged": true,
+  "binaries": {
+    "cell_bep52_release_cli": {
+      "path": "/home/qian-qi/chain-cli-candidate-0fcd639f67e3-target-v3-20261223/debug/deps/cell_bep52_release_cli-7c7cac321c3defe4",
+      "bytes": 6373496,
+      "sha256": "81a6a08f679302ab1c44b20f60b3ef9a808e621b0640836fab41fa1f5fb2612f"
+    },
+    "trnm-cell": {
+      "path": "/home/qian-qi/chain-cli-candidate-0fcd639f67e3-target-v3-20261223/debug/trnm-cell",
+      "bytes": 7720952,
+      "sha256": "27115c464ad57d7927ac5b7974f56563b84baa294601d45f1674c25a9c4e2d6f"
+    }
+  },
+  "final_integrated_head_qualification": false,
+  "production_activation": false,
+  "runtime_code_changes_after_this_receipt": false,
+  "failures_preserved": [
+    "V1 preparation scope refusal; no Rust build/tests",
+    "V2 private test constructor compile error; no test execution",
+    "V3 seven methods PASS, scoped Clippy cmp_owned refusal"
+  ],
+  "known_untested_branch": "After-link fsync/cleanup/late-deadline failure remains source-reviewed only",
+  "apply_check_exit_code": 0
+}

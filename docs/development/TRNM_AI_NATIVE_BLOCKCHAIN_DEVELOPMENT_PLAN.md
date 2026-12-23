@@ -21423,3 +21423,11 @@ Node ingress 的非法 job context 回归改用实际 job bodies 的有界解析
 实际执行结果在附件按 baseline、candidate、串行对照与 exact-source 分开记录：必须保留新测试在旧实现上的观察、原取消/完整性/缓存发布控制、完整 147 项 BEP52 的同 roster 对照、源码负向检查、锁定 Cargo 图、fmt 和严格 Clippy。编译输入中的 applicability/corpus 也须与最终候选一致，源码检查不替代原生执行，局部测试不提升全链资格。
 
 接续工作仍优先贯通普通 Hepta 任务、真实训练/编辑、独立评价及 NoUpdate、原资金/资源 owner、P2P 完整 release、原 CURRENT/FinalUse 与下一任务；性能按状态后端、历史长度、冲突、网络和模型大小分离。独立管理域、72 小时保管/修复、公开网络、持续经济与整栈退役仍按原合同验收。所有九项全局门槛保持独立记录。
+
+## 2026-12-23：普通 BEP52 完整 release 获取入口
+
+现有 `trnm-cell` 新增显式实验性 `fetch-bep52-release`，选择原 `cell-bep52-complete-release-tcp-v2` 库合同。入口读取独立提供的 TCV1 version/plan pins、逐成员 CBM2 pins 和 model/environment loader context；全部准入先于缓存写入和拨号。在同一绝对 deadline 与同一个 `CellBep52ReleaseSessionV2` 下按规范成员顺序获取，失败端点、重试、成员和最终完整内容回读共用原保留额。只有 `verify_complete` 真正重读完整内容成功，才以不覆盖目标的方式发布 exact TCV1 marker；本入口使用显式配置 peer 的顺序获取路径。
+
+固定 B (`4fc999640173c949c2bacf8e6544b8982c9047bb`) 上的独立候选 V4 已完成七项真实 CLI/loopback TCP 方法、严格 scoped Clippy 和 workspace fmt（实际 edition 2021）；另有十四项 Python 来源 fixture 控制通过。V1 准备失败、V2 私有构造器编译失败、V3 七项通过但 Clippy 失败均保留。上述结果归属于各自候选字节，整合后的固定提交仍须重新运行对应验证；实际名单、来源、原输出及新提交结果集中登记于 [CLI 审计附证](../audit/20261223-functional-0fcd/bep52-cli-v1/README.zh-CN.md)。来源 checker 独立要求完整三个 CLI 文件的 pin/required，原八项全局 false assertions、现有门禁、冻结 manifest 和旧 inventory 保留。准确 current 来源由既有双域 carrier 携带；旧 Node FILES 消费者迁移仍是独立开放事项。
+
+同一 operation id 再次启动命令会建立新的单次调用 reservation；本入口没有持久预算、跨进程取消或未知效果恢复 owner。marker 仅记录内容获取与完整回读，各项 CURRENT、adoption、typed tensor loading、FinalUse、付款和生产权限仍由原 owner 管理。可写 stdout 和可信稳定目录是宿主前提，link 后 fsync/清理错误的动态覆盖与长期独立可用性分别登记。准确 argv、JSON schema、输入与预算上限、失败及完成语义见 [BEP52 规格](specs/pon/CELL_BEP52_PEER_V1.md)。

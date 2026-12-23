@@ -1,0 +1,12 @@
+
+running 7 tests
+test cli_bep52_bounds_descriptor_io_deadline_and_refuses_existing_marker ... ok
+test cli_bep52_fetches_complete_version_then_cache_only_still_reads_all_content ... ok
+test cli_bep52_metadata_only_cache_cannot_produce_a_completion_marker ... ok
+test cli_bep52_one_connection_budget_covers_all_members_and_reports_failure ... ok
+test cli_bep52_publication_race_preserves_owner_file_and_completed_readback ... ok
+test cli_bep52_refused_endpoint_and_retry_share_the_release_reservation ... ok
+test cli_bep52_rejects_all_owner_inputs_before_cache_open_or_dial ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.10s
+

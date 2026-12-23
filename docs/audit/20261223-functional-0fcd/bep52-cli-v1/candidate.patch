@@ -1,0 +1,1549 @@
+diff --git a/trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs b/trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs
+new file mode 100644
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs
+@@ -0,0 +1,473 @@
++//! Explicit single-invocation complete-version acquisition, without selection.
++//! CBM2, TCV1 and the existing release owner retain their original meanings.
++
++use super::{Args, Result};
++
++pub(super) fn fetch(args: &mut Args) -> Result<()> {
++    #[cfg(unix)]
++    {
++        unix::fetch(args)
++    }
++    #[cfg(not(unix))]
++    {
++        let _ = args;
++        Err(trnm_data_availability::cell::CellErrorV1::Invalid(
++            "BEP52 release CLI descriptor IO unsupported",
++        )
++        .into())
++    }
++}
++
++#[cfg(unix)]
++mod unix {
++    use super::{Args, Result};
++    use serde::Deserialize;
++    use serde_json::json;
++    use std::{
++        collections::BTreeSet,
++        fs::{self, File, OpenOptions},
++        io::{Read, Write},
++        net::SocketAddr,
++        os::unix::fs::OpenOptionsExt,
++        path::{Path, PathBuf},
++        time::{Duration, Instant},
++    };
++    use trnm_data_availability::cell::{
++        digest_hex, parse_digest, CellBep52ReleaseLimitsV2, CellBep52ReleasePlanV2,
++        CellBep52ReleaseSessionV2, CellBep52StorageBindingV2, CellContextV1, CellErrorV1,
++        CellFileRoleV1, CellLoaderContextV1, CellStoreV1, CellVersionLoaderContextV1,
++        CellVersionManifestV1, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_BEP52_RELEASE_CHUNKS_V2,
++        MAX_CELL_BEP52_RELEASE_PAYLOAD_V2, MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2,
++        MAX_CELL_VERSION_BYTES_V1,
++    };
++
++    const OWNER_INPUT_SCHEMA: &str = "trnm.cell.bep52.release-cli-input.v1";
++    const MAX_OWNER_INPUT_BYTES: usize = 1024 * 1024;
++
++    // Bounded local CLI views of existing owner inputs, not peer protocol,
++    // signatures, adoption policy or use authority.
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct OwnerInput {
++        schema: String,
++        model: LoaderInput,
++        environment: LoaderInput,
++        members: Vec<MemberInput>,
++    }
++
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct LoaderInput {
++        closure_id: String,
++        context: ContextInput,
++        selected_generation: u64,
++        loader_profile: String,
++        required_roles: Vec<String>,
++        max_payload_bytes: u64,
++        max_chunks: u64,
++    }
++
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct ContextInput {
++        family: String,
++        base: String,
++        parent: String,
++        tokenizer: String,
++        layout: String,
++        runtime: String,
++    }
++
++    #[derive(Deserialize)]
++    #[serde(deny_unknown_fields)]
++    struct MemberInput {
++        manifest: String,
++        mapping: String,
++        mapping_file: PathBuf,
++        peers: Vec<String>,
++    }
++
++    impl LoaderInput {
++        fn decode(self) -> Result<CellLoaderContextV1> {
++            let roles = self
++                .required_roles
++                .iter()
++                .map(|role| match role.as_str() {
++                    "base" => Ok(CellFileRoleV1::Base),
++                    "tokenizer" => Ok(CellFileRoleV1::Tokenizer),
++                    "preprocessor" => Ok(CellFileRoleV1::Preprocessor),
++                    "adapter" => Ok(CellFileRoleV1::Adapter),
++                    "router" => Ok(CellFileRoleV1::Router),
++                    "configuration" => Ok(CellFileRoleV1::Configuration),
++                    _ => Err(CellErrorV1::Invalid("BEP52 release required role")),
++                })
++                .collect::<std::result::Result<Vec<_>, _>>()?;
++            Ok(CellLoaderContextV1 {
++                closure_id: parse_digest(&self.closure_id)?,
++                context: CellContextV1 {
++                    family: self.context.family,
++                    base: parse_digest(&self.context.base)?,
++                    parent: parse_digest(&self.context.parent)?,
++                    tokenizer: parse_digest(&self.context.tokenizer)?,
++                    layout: parse_digest(&self.context.layout)?,
++                    runtime: parse_digest(&self.context.runtime)?,
++                },
++                selected_generation: self.selected_generation,
++                loader_profile: parse_digest(&self.loader_profile)?,
++                required_roles: roles,
++                max_payload_bytes: self.max_payload_bytes,
++                max_chunks: self.max_chunks,
++            })
++        }
++    }
++
++    pub(super) fn fetch(args: &mut Args) -> Result<()> {
++        let started = Instant::now();
++        if args.take("--experimental-profile")? != CELL_BEP52_RELEASE_PROFILE_V2 {
++            return Err(CellErrorV1::Invalid("BEP52 release experimental profile").into());
++        }
++        let version_path = PathBuf::from(args.take("--version-file")?);
++        let version_pin = hex_array::<64>(&args.take("--version")?)?;
++        let plan_pin = hex_array::<64>(&args.take("--plan")?)?;
++        let owner_path = PathBuf::from(args.take("--owner-file")?);
++        let operation = parse_digest(&args.take("--operation")?)?;
++        let peer_id = hex_array::<20>(&args.take("--peer-id")?)?;
++        let store_path = PathBuf::from(args.take("--store")?);
++        let output = PathBuf::from(args.take("--output")?);
++        if store_path == output {
++            return Err(CellErrorV1::Invalid("BEP52 release cache/output path alias").into());
++        }
++        let cache_config = args.cache_config()?;
++        let timeout = args.fetch_timeout()?;
++        if timeout.is_zero() || timeout > Duration::from_secs(86_400) {
++            return Err(CellErrorV1::Invalid("BEP52 release original deadline").into());
++        }
++        let deadline = started
++            .checked_add(timeout)
++            .ok_or(CellErrorV1::Invalid("BEP52 release deadline overflow"))?;
++        let limits = CellBep52ReleaseLimitsV2 {
++            deadline,
++            request_timeout: Duration::from_millis(args.take("--request-ms")?.parse()?),
++            max_connections: args.take("--max-connections")?.parse()?,
++            max_received_bytes: args.take("--max-received-bytes")?.parse()?,
++            max_sent_bytes: args.take("--max-sent-bytes")?.parse()?,
++            max_messages: args.take("--max-messages")?.parse()?,
++            max_readback_bytes: args.take("--max-readback-bytes")?.parse()?,
++            max_readback_chunks: args.take("--max-readback-chunks")?.parse()?,
++            max_readback_attempts: 1,
++        };
++        args.finish()?;
++        let store_path = destination(&store_path, deadline)?;
++        let output = destination(&output, deadline)?;
++        for suffix in ["", "-wal", "-shm", "-journal"] {
++            let mut reserved = store_path.as_os_str().to_owned();
++            reserved.push(suffix);
++            if output.as_path() == Path::new(&reserved) {
++                return Err(CellErrorV1::Invalid("BEP52 release cache/output path alias").into());
++            }
++        }
++        absent_output(&output)?;
++        let owner: OwnerInput =
++            serde_json::from_slice(&read_file(&owner_path, MAX_OWNER_INPUT_BYTES, deadline)?)?;
++        if owner.schema != OWNER_INPUT_SCHEMA {
++            return Err(CellErrorV1::Invalid("BEP52 release owner input schema").into());
++        }
++        let model = owner.model.decode()?;
++        let environment = owner.environment.decode()?;
++        let expected = CellVersionLoaderContextV1 {
++            commitment: version_pin,
++            model: &model,
++            environment: &environment,
++        };
++        let wire = read_file(&version_path, MAX_CELL_VERSION_BYTES_V1, deadline)?;
++        let version = CellVersionManifestV1::decode(&wire)?;
++        version.verify_for_loader(&expected)?;
++        if owner.members.len() != version.manifests().len() {
++            return Err(CellErrorV1::Invalid("BEP52 release complete member count").into());
++        }
++        let payload_bytes: u64 = version.manifests().iter().map(|m| m.size()).sum();
++        let chunks: u64 = version
++            .manifests()
++            .iter()
++            .map(|m| m.chunks().len() as u64)
++            .sum();
++        if payload_bytes > MAX_CELL_BEP52_RELEASE_PAYLOAD_V2
++            || chunks > MAX_CELL_BEP52_RELEASE_CHUNKS_V2
++        {
++            return Err(CellErrorV1::Invalid("BEP52 complete release profile bound").into());
++        }
++        let mut bindings = Vec::with_capacity(owner.members.len());
++        let mut endpoints = Vec::with_capacity(owner.members.len());
++        for (member, manifest) in owner.members.iter().zip(version.manifests()) {
++            check_deadline(deadline)?;
++            let manifest_pin = parse_digest(&member.manifest)?;
++            if manifest_pin != manifest.id() || !member.mapping_file.is_absolute() {
++                return Err(CellErrorV1::Invalid("BEP52 release member identity/path").into());
++            }
++            let peers = parse_peers(&member.peers)?;
++            let mapping_pin = parse_digest(&member.mapping)?;
++            let mapping = read_file(
++                &member.mapping_file,
++                MAX_CELL_BEP52_STORAGE_MAPPING_BYTES_V2,
++                deadline,
++            )?;
++            // The complete version already checked both independent contexts.
++            // Never learn owner pins from peer metadata or a computed digest.
++            let context = if version
++                .model()
++                .closure()
++                .release()
++                .cells()
++                .binary_search(&manifest_pin)
++                .is_ok()
++            {
++                &model.context
++            } else {
++                &environment.context
++            };
++            bindings.push(CellBep52StorageBindingV2::from_pinned_mapping(
++                manifest,
++                manifest_pin,
++                context,
++                mapping_pin,
++                &mapping,
++            )?);
++            endpoints.push(peers);
++        }
++        let plan = CellBep52ReleasePlanV2::new(version, &expected, bindings)?;
++        // Exactly one owner, before writable cache open or network access.
++        // A new invocation is a new reservation, even for the same operation.
++        let mut session =
++            CellBep52ReleaseSessionV2::new(operation, &plan, plan_pin, &expected, limits)?;
++        let mut members = Vec::new();
++        let mut stage = "cache-open";
++        let mut failed_member = None;
++        let mut marker_linked = false;
++        let outcome: Result<()> = (|| {
++            check_deadline(deadline)?;
++            let store = CellStoreV1::open(&store_path, cache_config)?;
++            stage = "fetch-member";
++            for (index, peers) in endpoints.iter().enumerate() {
++                failed_member = Some(index);
++                let fetched =
++                    session.fetch_member(&store, index, plan_pin, &expected, peers, peer_id)?;
++                members.push(json!({
++                    "manifest": digest_hex(fetched.manifest_id),
++                    "cached_chunks": fetched.cached_chunks,
++                    "downloaded_chunks": fetched.downloaded_chunks,
++                    "downloaded_bytes": fetched.downloaded_bytes,
++                }));
++            }
++            failed_member = None;
++            stage = "complete-readback";
++            session.verify_complete(&store, plan_pin, &expected)?;
++            stage = "marker-publication";
++            publish_marker(&wire, &output, deadline, &mut marker_linked)?;
++            stage = "complete";
++            Ok(())
++        })();
++        let usage = session.usage();
++        let readback = session.readback_usage();
++        let report = json!({
++            "schema": "trnm.cell.bep52.release-fetch.v1",
++            "profile": CELL_BEP52_RELEASE_PROFILE_V2,
++            "experimental": true,
++            "reservation_scope": "single-invocation",
++            "operation": digest_hex(session.operation_id()),
++            "version": hex(&version_pin),
++            "plan": hex(&plan_pin),
++            "success": outcome.is_ok(),
++            "stage": stage,
++            "error": outcome.as_ref().err().map(ToString::to_string),
++            "failed_member": failed_member,
++            "members": members,
++            "payload_bytes": plan.payload_bytes(),
++            "chunks": plan.chunks(),
++            "elapsed_ms": started.elapsed().as_millis(),
++            "usage": {
++                "connection_attempts": usage.connection_attempts,
++                "dht_query_attempts": usage.dht_query_attempts,
++                "received_bytes": usage.received_bytes,
++                "sent_bytes": usage.sent_bytes,
++                "received_messages": usage.received_messages,
++                "sent_messages": usage.sent_messages,
++                "refused_connections": usage.refused_connections,
++                "refused_dht_queries": usage.refused_dht_queries,
++                "completed_fetches": usage.completed_fetches,
++            },
++            "readback": {
++                "reserved_bytes": readback.reserved_bytes,
++                "reserved_chunks": readback.reserved_chunks,
++                "attempts": readback.attempts,
++                "completed": readback.completed,
++            },
++            "refusals": session.refusals().iter().map(|(peer, error)| {
++                json!({"peer": peer.to_string(), "error": error})
++            }).collect::<Vec<_>>(),
++            "content_verified": readback.completed == 1,
++            "marker_linked": marker_linked,
++            "selection_authority": false,
++            "typed_load_authority": false,
++            "use_authority": false,
++            "funding_authority": false,
++            "production_activation": false,
++        });
++        let mut stdout = std::io::stdout().lock();
++        serde_json::to_writer(&mut stdout, &report)?;
++        writeln!(stdout)?;
++        outcome
++    }
++
++    fn parse_peers(values: &[String]) -> Result<Vec<SocketAddr>> {
++        if values.len() > 8 {
++            return Err(CellErrorV1::Invalid("BEP52 storage endpoint count/duplicates").into());
++        }
++        let peers = values
++            .iter()
++            .map(|value| value.parse::<SocketAddr>())
++            .collect::<std::result::Result<Vec<_>, _>>()?;
++        if peers.iter().collect::<BTreeSet<_>>().len() != peers.len()
++            || peers.iter().any(|peer| {
++                peer.port() == 0 || peer.ip().is_unspecified() || peer.ip().is_multicast()
++            })
++        {
++            return Err(CellErrorV1::Invalid("BEP52 storage explicit endpoint").into());
++        }
++        Ok(peers)
++    }
++
++    fn hex_array<const N: usize>(value: &str) -> Result<[u8; N]> {
++        if value.len() != 2 * N || !value.bytes().all(|byte| byte.is_ascii_hexdigit()) {
++            return Err(CellErrorV1::Invalid("BEP52 release hexadecimal input").into());
++        }
++        let mut out = [0; N];
++        for (index, byte) in out.iter_mut().enumerate() {
++            *byte = u8::from_str_radix(&value[2 * index..2 * index + 2], 16)?;
++        }
++        Ok(out)
++    }
++
++    fn hex(value: &[u8]) -> String {
++        const DIGITS: &[u8; 16] = b"0123456789abcdef";
++        let mut out = String::with_capacity(value.len() * 2);
++        for byte in value {
++            out.push(DIGITS[(byte >> 4) as usize] as char);
++            out.push(DIGITS[(byte & 15) as usize] as char);
++        }
++        out
++    }
++
++    fn check_deadline(deadline: Instant) -> Result<()> {
++        if Instant::now() >= deadline {
++            Err(CellErrorV1::Invalid("BEP52 release CLI original deadline").into())
++        } else {
++            Ok(())
++        }
++    }
++
++    fn read_file(path: &Path, maximum: usize, deadline: Instant) -> Result<Vec<u8>> {
++        check_deadline(deadline)?;
++        let file = OpenOptions::new()
++            .read(true)
++            .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
++            .open(path)?;
++        let metadata = file.metadata()?;
++        if !metadata.is_file() || metadata.len() == 0 || metadata.len() > maximum as u64 {
++            return Err(CellErrorV1::Invalid("BEP52 release input size/type").into());
++        }
++        let mut bytes = Vec::new();
++        file.take(maximum as u64 + 1).read_to_end(&mut bytes)?;
++        check_deadline(deadline)?;
++        if bytes.len() as u64 != metadata.len() {
++            return Err(CellErrorV1::Invalid("BEP52 release input changed length").into());
++        }
++        Ok(bytes)
++    }
++
++    fn absent_output(path: &Path) -> Result<()> {
++        match fs::symlink_metadata(path) {
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
++            Err(error) => Err(error.into()),
++            Ok(_) => Err(CellErrorV1::Invalid("BEP52 release output already exists").into()),
++        }
++    }
++
++    fn destination(path: &Path, deadline: Instant) -> Result<PathBuf> {
++        check_deadline(deadline)?;
++        let text = path
++            .to_str()
++            .ok_or(CellErrorV1::Invalid("BEP52 release destination UTF-8"))?;
++        let leaf = text.rsplit('/').next().unwrap_or("");
++        if leaf.is_empty() || leaf == "." || leaf == ".." {
++            return Err(CellErrorV1::Invalid("BEP52 release destination filename").into());
++        }
++        let filename = path
++            .file_name()
++            .ok_or(CellErrorV1::Invalid("BEP52 release destination filename"))?;
++        let parent = path
++            .parent()
++            .filter(|parent| !parent.as_os_str().is_empty())
++            .unwrap_or(Path::new("."))
++            .canonicalize()?;
++        check_deadline(deadline)?;
++        if !parent.is_dir() {
++            return Err(CellErrorV1::Invalid("BEP52 release destination parent").into());
++        }
++        let destination = parent.join(filename);
++        match fs::symlink_metadata(&destination) {
++            Ok(metadata) if !metadata.is_file() => {
++                return Err(CellErrorV1::Invalid("BEP52 release destination type").into());
++            }
++            Ok(_) => {}
++            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
++            Err(error) => return Err(error.into()),
++        }
++        check_deadline(deadline)?;
++        // The trusted parent must remain stable; this is not a descriptor-
++        // anchored defense against concurrent parent/name replacement.
++        Ok(destination)
++    }
++
++    fn publish_marker(
++        wire: &[u8],
++        output: &Path,
++        deadline: Instant,
++        linked: &mut bool,
++    ) -> Result<()> {
++        // The caller controls this trusted parent directory. Path-based
++        // publication does not defend against arbitrary concurrent renames or
++        // replacement of the directory or our private temporary name.
++        check_deadline(deadline)?;
++        let parent = output
++            .parent()
++            .filter(|path| !path.as_os_str().is_empty())
++            .unwrap_or(Path::new("."));
++        let temporary = parent.join(format!(
++            ".trnm-bep52-release-{}.partial",
++            std::process::id()
++        ));
++        if output.file_name() == temporary.file_name() {
++            return Err(CellErrorV1::Invalid("BEP52 release output is temporary name").into());
++        }
++        let mut file = OpenOptions::new()
++            .write(true)
++            .create_new(true)
++            .open(&temporary)?;
++        let result: Result<()> = (|| {
++            file.write_all(wire)?;
++            file.sync_all()?;
++            check_deadline(deadline)?;
++            fs::hard_link(&temporary, output)?;
++            *linked = true;
++            File::open(parent)?.sync_all()?;
++            Ok(())
++        })();
++        drop(file);
++        let cleanup = fs::remove_file(&temporary);
++        result?;
++        cleanup?;
++        // A late failure cannot erase an already published exact marker.
++        // Local filesystem calls are cooperative, not hard real-time I/O.
++        check_deadline(deadline)
++    }
++}
+diff --git a/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs b/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs
+--- a/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs
++++ b/trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs
+@@ -1,6 +1,7 @@
+ //! Explicit configured-peer cell cache pilot. This executable cannot publish a
+ //! Chain release, change CURRENT, or authorize model execution.
+ 
++mod cell_bep52;
+ mod cell_closure;
+ mod cell_model;
+ mod cell_pq;
+@@ -38,7 +39,7 @@
+ type Result<T> = std::result::Result<T, Box<dyn Error>>;
+ 
+ const USAGE: &str = "trnm-cell: finite configured-peer content cache (no model authority)
+-Writers (pack,fetch,verify,prepare-release,fetch-release,fetch-closure,verify-release) also require --cache-max-bytes N --cache-max-chunks N --cache-max-manifests N --cache-max-db-bytes N. Persisted TCL4/schema4 caps must match on every reopen; the main DB image cap derives separate WAL/SHM file-length caps; held readers can refuse writes before mutation. No allocated-block reservation or journal/TEMP/output/global-disk quota is claimed.
++Writers (pack,fetch,verify,prepare-release,fetch-release,fetch-closure,fetch-bep52-release,verify-release) also require --cache-max-bytes N --cache-max-chunks N --cache-max-manifests N --cache-max-db-bytes N. Persisted TCL4/schema4 caps must match on every reopen; the main DB image cap derives separate WAL/SHM file-length caps; held readers can refuse writes before mutation. No allocated-block reservation or journal/TEMP/output/global-disk quota is claimed.
+ pack --store DB --input FILE --family FAMILY --base HEX --parent HEX --tokenizer HEX --layout HEX --runtime HEX [--chunk-bytes 1048576]
+ serve --store DB --bind IP:PORT --seconds N [--request-ms 2000] [--max-connections 8192] [--bounded-workers 1..4 --max-served-bytes N --availability true|false]
+   --transport single-request-v1 (default), persistent-v2 or persistent-rarest-v3. Persistent profiles require bounded workers, --max-served-bytes N, --max-requests N and --max-requests-per-connection N; the V1 availability flag must be false. V3 includes bounded inventory on its own TCQ3/TCS3 connections.
+@@ -54,6 +55,11 @@
+   One aggregate reservation covers all declared members. Output is the exact TCR1 completion marker, not weights or use authority.
+   All release/closure/model/tensor fetch commands accept the same explicit --transport and --scheduling profiles as fetch. Persistent frame, connection and byte budgets span every member, including manifest preflight.
+ verify-release --store DB --release-file OWNER_TCR1 --release HEX --max-bytes N --max-chunks N (--seconds N | --overall-ms N)
++fetch-bep52-release --experimental-profile cell-bep52-complete-release-tcp-v2 --store DB --version-file OWNER_TCV1 --version HEX128 --plan HEX128 --owner-file OWNER_JSON --operation HEX64 --peer-id HEX40 --output ABSENT_TCV1 (--seconds N | --overall-ms N) --request-ms N --max-connections N --max-received-bytes N --max-sent-bytes N --max-messages N --max-readback-bytes N --max-readback-chunks N
++  Experimental configured-peer complete TCV1 acquisition. OWNER_JSON uses trnm.cell.bep52.release-cli-input.v1 with independent model/environment loader contexts and canonical members (manifest, mapping, absolute mapping_file, peers). Each member admits at most eight explicit endpoints; an empty list is cache-only. Unknown fields/profiles are refused; no DHT discovery or signature-policy fallback.
++  One original deadline and aggregate session cover all members and peer retries, followed by one complete content readback. Existing 16 GiB/4096-chunk release bounds apply. Network counters include refused/partial traffic; readback counters cover the final scan, not all cache IO. Input files are bounded regular files; filesystem IO is cooperative.
++  Cache/output parents must already exist and stay under trusted owner control. Canonical parent paths plus original filenames must keep the marker distinct from the cache and its -wal/-shm/-journal sidecars. Concurrent parent/name replacement is outside this path-based publication contract.
++  Returns a JSON content observation and exact no-clobber TCV1 marker only. A failed post-admission operation retains usage/refusals; a marker linked before a late error remains for owner reconciliation. This is one invocation, not persistent operation recovery. No CURRENT, typed tensor load, FinalUse, funding or activation authority.
+ prepare-model-root --closure-file OWNER_TCD1 --closure HEX --parent-root-files FILE,FILE --output ABSENT_TMR1
+   An empty --parent-root-files value explicitly declares an origin. Nonempty parents are decoded and checked for identity/family/older generation.
+ fetch-model-root --model-root-file OWNER_TMR1 --model-root HEX (all fetch-closure options except --closure-file)
+@@ -99,6 +105,7 @@
+         "manifest" => manifest(&mut args),
+         "prepare-release" => prepare_release(&mut args),
+         "fetch-release" => fetch_release(&mut args),
++        "fetch-bep52-release" => cell_bep52::fetch(&mut args),
+         "fetch-closure" => cell_closure::fetch(&mut args),
+         "prepare-model-root" => cell_model::prepare(&mut args),
+         "fetch-model-root" => cell_closure::fetch_model(&mut args),
+@@ -125,8 +132,13 @@
+     args.finish()?;
+     let manifest =
+         CellStoreV1::open(&store, cache_config)?.pack_file(&input, context, chunk_bytes)?;
+-    println!("{{\"schema\":\"trnm.cell.pack.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"chunks\":{}}}",
+-        digest_hex(manifest.id()), digest_hex(manifest.payload_sha256()), manifest.size(), manifest.chunks().len());
++    println!(
++        "{{\"schema\":\"trnm.cell.pack.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"chunks\":{}}}",
++        digest_hex(manifest.id()),
++        digest_hex(manifest.payload_sha256()),
++        manifest.size(),
++        manifest.chunks().len()
++    );
+     Ok(())
+ }
+ 
+@@ -213,10 +225,15 @@
+             } else {
+                 "trnm.cell.serve.persistent.v2"
+             };
+-            println!("{{\"schema\":\"{schema}\",\"request_attempts\":{},\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
+-                report.request_attempts, report.serving.accepted_connections,
+-                report.serving.overloaded_connections, report.serving.completed_requests,
+-                report.serving.peak_active_workers, report.serving.sent_response_bytes);
++            println!(
++                "{{\"schema\":\"{schema}\",\"request_attempts\":{},\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
++                report.request_attempts,
++                report.serving.accepted_connections,
++                report.serving.overloaded_connections,
++                report.serving.completed_requests,
++                report.serving.peak_active_workers,
++                report.serving.sent_response_bytes
++            );
+             return Ok(());
+         }
+         let listener = TcpListener::bind(bind)?;
+@@ -242,8 +259,14 @@
+             };
+             serve(&listener, &store, &AtomicBool::new(false), serving)?
+         };
+-        println!("{{\"schema\":\"trnm.cell.serve.bounded.v1\",\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
+-            report.accepted_connections, report.overloaded_connections, report.completed_requests, report.peak_active_workers, report.sent_response_bytes);
++        println!(
++            "{{\"schema\":\"trnm.cell.serve.bounded.v1\",\"connections\":{},\"overloaded\":{},\"completed\":{},\"peak_active_workers\":{},\"sent_response_bytes\":{}}}",
++            report.accepted_connections,
++            report.overloaded_connections,
++            report.completed_requests,
++            report.peak_active_workers,
++            report.sent_response_bytes
++        );
+         return Ok(());
+     }
+     let store = CellStoreV1::open_read_only(&store)?;
+@@ -322,12 +345,12 @@
+         "persistent-v2" => {
+             return Err(
+                 CellErrorV1::Invalid("persistent transport requires ordered scheduling").into(),
+-            )
++            );
+         }
+         "persistent-rarest-v3" => {
+             return Err(
+                 CellErrorV1::Invalid("persistent V3 requires rarest-first-v1 scheduling").into(),
+-            )
++            );
+         }
+         _ => return Err(CellErrorV1::Invalid("fetch transport profile").into()),
+     };
+@@ -361,19 +384,39 @@
+         } else {
+             "trnm.cell.fetch.persistent.v2"
+         };
+-        println!("{{\"schema\":\"{schema}\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"request_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
+-            digest_hex(pinned), digest_hex(fetch.payload_sha256), fetch.payload_bytes,
+-            fetch.cached_chunks, fetch.downloaded_chunks, fetch.downloaded_bytes,
+-            fetch.received_response_bytes, max_response_bytes, fetch.connection_attempts,
+-            report.request_attempts, fetch.rejected_responses, fetch.supplying_peers.len());
++        println!(
++            "{{\"schema\":\"{schema}\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"request_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
++            digest_hex(pinned),
++            digest_hex(fetch.payload_sha256),
++            fetch.payload_bytes,
++            fetch.cached_chunks,
++            fetch.downloaded_chunks,
++            fetch.downloaded_bytes,
++            fetch.received_response_bytes,
++            max_response_bytes,
++            fetch.connection_attempts,
++            report.request_attempts,
++            fetch.rejected_responses,
++            fetch.supplying_peers.len()
++        );
+         return Ok(());
+     }
+     let store = CellStoreV1::open(&store, cache_config)?;
+     let (_, report) = fetch(&store, pinned, &peers, peer, &output)?;
+-    println!("{{\"schema\":\"trnm.cell.fetch.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
+-        digest_hex(pinned), digest_hex(report.payload_sha256), report.payload_bytes, report.cached_chunks,
+-        report.downloaded_chunks, report.downloaded_bytes, report.received_response_bytes,
+-        max_response_bytes, report.connection_attempts, report.rejected_responses, report.supplying_peers.len());
++    println!(
++        "{{\"schema\":\"trnm.cell.fetch.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{}}}",
++        digest_hex(pinned),
++        digest_hex(report.payload_sha256),
++        report.payload_bytes,
++        report.cached_chunks,
++        report.downloaded_chunks,
++        report.downloaded_bytes,
++        report.received_response_bytes,
++        max_response_bytes,
++        report.connection_attempts,
++        report.rejected_responses,
++        report.supplying_peers.len()
++    );
+     Ok(())
+ }
+ 
+@@ -385,8 +428,12 @@
+     let store = CellStoreV1::open(&store, cache_config)?;
+     let manifest = store.manifest(pinned)?.ok_or(CellErrorV1::Unavailable)?;
+     store.verify_complete(&manifest)?;
+-    println!("{{\"schema\":\"trnm.cell.verify.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{}}}",
+-        digest_hex(pinned), digest_hex(manifest.payload_sha256()), manifest.size());
++    println!(
++        "{{\"schema\":\"trnm.cell.verify.v1\",\"manifest\":\"{}\",\"payload_sha256\":\"{}\",\"bytes\":{}}}",
++        digest_hex(pinned),
++        digest_hex(manifest.payload_sha256()),
++        manifest.size()
++    );
+     Ok(())
+ }
+ 
+@@ -476,7 +523,10 @@
+     )?;
+     println!(
+         "{{\"schema\":\"trnm.cell.release.prepare.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{}}}",
+-        digest_hex(report.release_id), report.cells, report.payload_bytes, report.chunks
++        digest_hex(report.release_id),
++        report.cells,
++        report.payload_bytes,
++        report.chunks
+     );
+     Ok(())
+ }
+@@ -523,11 +573,23 @@
+     let observed =
+         fetch_release_with_options_to_file(&store, &release, pinned, &peers, options, &output)?;
+     let report = observed.report;
+-    println!("{{\"schema\":\"trnm.cell.release.fetch.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{},\"transport\":\"{}\",\"request_attempts\":{}}}",
+-        digest_hex(report.release_id), report.cells, report.payload_bytes, report.chunks,
+-        report.cached_chunks, report.downloaded_chunks, report.downloaded_bytes,
+-        report.received_response_bytes, max_response_bytes, report.connection_attempts,
+-        report.rejected_responses, report.supplying_peers.len(), transport_name, observed.request_attempts);
++    println!(
++        "{{\"schema\":\"trnm.cell.release.fetch.v1\",\"release\":\"{}\",\"cells\":{},\"payload_bytes\":{},\"chunks\":{},\"cached_chunks\":{},\"downloaded_chunks\":{},\"downloaded_bytes\":{},\"received_response_bytes\":{},\"max_response_bytes\":{},\"connection_attempts\":{},\"rejected_responses\":{},\"suppliers\":{},\"transport\":\"{}\",\"request_attempts\":{}}}",
++        digest_hex(report.release_id),
++        report.cells,
++        report.payload_bytes,
++        report.chunks,
++        report.cached_chunks,
++        report.downloaded_chunks,
++        report.downloaded_bytes,
++        report.received_response_bytes,
++        max_response_bytes,
++        report.connection_attempts,
++        report.rejected_responses,
++        report.supplying_peers.len(),
++        transport_name,
++        observed.request_attempts
++    );
+     Ok(())
+ }
+ 
+@@ -734,7 +796,11 @@
+         &key,
+     )?;
+     cell_pq::write_new(&output, &auth.encode()?)?;
+-    println!("{{\"schema\":\"trnm.cell.release.authorization.v2\",\"release\":\"{}\",\"key_id\":\"{}\",\"bytes\":3509}}",digest_hex(pinned),digest_hex(signer_key_id));
++    println!(
++        "{{\"schema\":\"trnm.cell.release.authorization.v2\",\"release\":\"{}\",\"key_id\":\"{}\",\"bytes\":3509}}",
++        digest_hex(pinned),
++        digest_hex(signer_key_id)
++    );
+     Ok(())
+ }
+ 
+diff --git a/trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs b/trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs
+new file mode 100644
+--- /dev/null
++++ b/trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs
+@@ -0,0 +1,840 @@
++//! Real ordinary CLI, explicit owner files and native BEP52 loopback bytes.
++//! These tests establish content acquisition only, never model/use authority.
++#![cfg(unix)]
++
++use serde_json::{json, Value};
++use std::{
++    fs,
++    net::{SocketAddr, TcpListener},
++    path::{Path, PathBuf},
++    process::{Child, Command, Output, Stdio},
++    sync::{
++        atomic::{AtomicBool, Ordering},
++        mpsc, Arc,
++    },
++    thread,
++    time::{Duration, Instant},
++};
++use trnm_data_availability::cell::{
++    digest_hex, CellBep52PeerLimitsV1, CellBep52PeerSessionV1, CellBep52ReleasePlanV2,
++    CellBep52StorageBindingV2, CellBep52StorageSeedV2, CellCacheConfigV4, CellClosureFileV1,
++    CellContextV1, CellFileRoleV1, CellLoaderContextV1, CellManifestV1, CellModelReleaseRootV1,
++    CellReleaseClosureV1, CellReleaseLimitsV1, CellStoreV1, CellVersionLoaderContextV1,
++    CellVersionManifestV1, CELL_BEP52_RELEASE_PROFILE_V2, MAX_CELL_VERSION_BYTES_V1,
++};
++
++fn cache_config() -> CellCacheConfigV4 {
++    CellCacheConfigV4 {
++        max_database_bytes: 64 << 20,
++        max_logical_bytes: 32 << 20,
++        max_chunk_rows: 128,
++        max_manifest_rows: 64,
++    }
++}
++
++fn owner(closure: &CellReleaseClosureV1, roles: Vec<CellFileRoleV1>) -> CellLoaderContextV1 {
++    CellLoaderContextV1 {
++        closure_id: closure.id(),
++        context: closure.release().context().clone(),
++        selected_generation: closure.selected_generation(),
++        loader_profile: closure.loader_profile(),
++        required_roles: roles,
++        max_payload_bytes: 1 << 20,
++        max_chunks: 64,
++    }
++}
++
++fn owner_json(owner: &CellLoaderContextV1, roles: &[&str]) -> Value {
++    let context = &owner.context;
++    json!({
++        "closure_id": digest_hex(owner.closure_id),
++        "selected_generation": owner.selected_generation,
++        "loader_profile": digest_hex(owner.loader_profile),
++        "required_roles": roles,
++        "max_payload_bytes": owner.max_payload_bytes,
++        "max_chunks": owner.max_chunks,
++        "context": {
++            "family": context.family,
++            "base": digest_hex(context.base),
++            "parent": digest_hex(context.parent),
++            "tokenizer": digest_hex(context.tokenizer),
++            "layout": digest_hex(context.layout),
++            "runtime": digest_hex(context.runtime),
++        },
++    })
++}
++
++struct Fixture {
++    directory: tempfile::TempDir,
++    plan: CellBep52ReleasePlanV2,
++    model: CellLoaderContextV1,
++    environment: CellLoaderContextV1,
++}
++
++impl Fixture {
++    fn new() -> Self {
++        let directory = tempfile::tempdir().unwrap();
++        let store =
++            CellStoreV1::open(&directory.path().join("origin.sqlite"), cache_config()).unwrap();
++        let mut manifests = Vec::new();
++        let mut file = |context: CellContextV1,
++                        bytes: &[u8],
++                        path: &str,
++                        role: CellFileRoleV1,
++                        dependencies: Vec<u16>| {
++            let source = directory.path().join(path);
++            fs::write(&source, bytes).unwrap();
++            let manifest = store.pack_file(&source, context, 32768).unwrap();
++            let entry = CellClosureFileV1 {
++                path: path.into(),
++                role,
++                manifest: manifest.id(),
++                payload_sha256: manifest.payload_sha256(),
++                payload_bytes: manifest.size(),
++                dependencies,
++            };
++            manifests.push(manifest);
++            entry
++        };
++        let mut context = CellContextV1 {
++            family: "bep52-release-cli-test".into(),
++            base: [11; 32],
++            parent: [12; 32],
++            tokenizer: [13; 32],
++            layout: [14; 32],
++            runtime: [15; 32],
++        };
++        let runtime = file(
++            context.clone(),
++            b"explicit runtime data only",
++            "runtime.bin",
++            CellFileRoleV1::Configuration,
++            vec![],
++        );
++        let environment =
++            CellReleaseClosureV1::new(context.clone(), 1, [16; 32], vec![0], vec![runtime])
++                .unwrap();
++        context.runtime = environment.id();
++        let payload: Vec<u8> = (0..98_317)
++            .map(|i| ((i * 13 + i / 257) % 251) as u8)
++            .collect();
++        let base = file(
++            context.clone(),
++            &payload,
++            "base.bin",
++            CellFileRoleV1::Base,
++            vec![1],
++        );
++        let tokenizer = file(
++            context.clone(),
++            br#"{"vocabulary":["yes","no"]}"#,
++            "tokenizer.json",
++            CellFileRoleV1::Tokenizer,
++            vec![],
++        );
++        let closure =
++            CellReleaseClosureV1::new(context, 2, [17; 32], vec![0], vec![base, tokenizer])
++                .unwrap();
++        let root = CellModelReleaseRootV1::new(closure, vec![]).unwrap();
++        manifests.sort_by_key(CellManifestV1::id);
++        let version = CellVersionManifestV1::new(root, environment, manifests).unwrap();
++        let model = owner(
++            version.model().closure(),
++            vec![CellFileRoleV1::Base, CellFileRoleV1::Tokenizer],
++        );
++        let environment = owner(version.environment(), vec![CellFileRoleV1::Configuration]);
++        let expected = CellVersionLoaderContextV1 {
++            commitment: version.commitment(),
++            model: &model,
++            environment: &environment,
++        };
++        let deadline = Instant::now() + Duration::from_secs(10);
++        let bindings = version
++            .manifests()
++            .iter()
++            .map(|manifest| {
++                CellBep52StorageBindingV2::from_pinned_store(
++                    manifest,
++                    manifest.id(),
++                    manifest.context(),
++                    &store,
++                    CellReleaseLimitsV1 {
++                        max_payload_bytes: manifest.size(),
++                        max_chunks: manifest.chunks().len() as u64,
++                        deadline,
++                    },
++                )
++                .unwrap()
++            })
++            .collect();
++        let plan = CellBep52ReleasePlanV2::new(version, &expected, bindings).unwrap();
++        fs::write(directory.path().join("owner.tcv1"), plan.version().encode()).unwrap();
++        for (index, binding) in plan.bindings().iter().enumerate() {
++            fs::write(
++                directory.path().join(format!("member-{index}.cbm2")),
++                binding.mapping_bytes(),
++            )
++            .unwrap();
++        }
++        Self {
++            directory,
++            plan,
++            model,
++            environment,
++        }
++    }
++
++    fn path(&self, name: &str) -> PathBuf {
++        self.directory.path().join(name)
++    }
++
++    fn owner_document(&self, peers: &[Vec<SocketAddr>]) -> Value {
++        assert_eq!(peers.len(), self.plan.bindings().len());
++        json!({
++            "schema": "trnm.cell.bep52.release-cli-input.v1",
++            "model": owner_json(&self.model, &["base", "tokenizer"]),
++            "environment": owner_json(&self.environment, &["configuration"]),
++            "members": self.plan.bindings().iter().enumerate().map(|(index, binding)| {
++                json!({
++                    "manifest": digest_hex(binding.manifest_id()),
++                    "mapping": digest_hex(binding.mapping_id()),
++                    "mapping_file": self.path(&format!("member-{index}.cbm2")),
++                    "peers": peers[index].iter().map(ToString::to_string).collect::<Vec<_>>(),
++                })
++            }).collect::<Vec<_>>(),
++        })
++    }
++
++    fn write_owner(&self, value: &Value) {
++        fs::write(self.path("owner.json"), serde_json::to_vec(value).unwrap()).unwrap();
++    }
++
++    fn args(&self, cache: &str, output: &str) -> Vec<String> {
++        let mut args = vec!["fetch-bep52-release".to_owned()];
++        for (key, value) in [
++            (
++                "--experimental-profile",
++                CELL_BEP52_RELEASE_PROFILE_V2.to_owned(),
++            ),
++            ("--store", self.path(cache).display().to_string()),
++            (
++                "--version-file",
++                self.path("owner.tcv1").display().to_string(),
++            ),
++            ("--version", hex::encode(self.plan.version().commitment())),
++            ("--plan", hex::encode(self.plan.commitment())),
++            (
++                "--owner-file",
++                self.path("owner.json").display().to_string(),
++            ),
++            ("--operation", digest_hex([42; 32])),
++            ("--peer-id", hex::encode([43; 20])),
++            ("--output", self.path(output).display().to_string()),
++            ("--cache-max-bytes", (32_u64 << 20).to_string()),
++            ("--cache-max-chunks", "128".into()),
++            ("--cache-max-manifests", "64".into()),
++            ("--cache-max-db-bytes", (64_u64 << 20).to_string()),
++            ("--overall-ms", "10000".into()),
++            ("--request-ms", "1000".into()),
++            ("--max-connections", "16".into()),
++            ("--max-received-bytes", (1_u64 << 20).to_string()),
++            ("--max-sent-bytes", (1_u64 << 20).to_string()),
++            ("--max-messages", "4000".into()),
++            (
++                "--max-readback-bytes",
++                self.plan.payload_bytes().to_string(),
++            ),
++            ("--max-readback-chunks", self.plan.chunks().to_string()),
++        ] {
++            args.extend([key.to_owned(), value]);
++        }
++        args
++    }
++
++    fn peers(&self) -> Vec<Peer> {
++        self.plan
++            .bindings()
++            .iter()
++            .map(|binding| Peer::new(&self.path("origin.sqlite"), Some(binding)))
++            .collect()
++    }
++
++    fn empty_peers(&self) -> Vec<Vec<SocketAddr>> {
++        vec![vec![]; self.plan.bindings().len()]
++    }
++
++    fn expected(&self) -> CellVersionLoaderContextV1<'_> {
++        CellVersionLoaderContextV1 {
++            commitment: self.plan.version().commitment(),
++            model: &self.model,
++            environment: &self.environment,
++        }
++    }
++}
++
++struct ChildOwner(Option<Child>);
++impl Drop for ChildOwner {
++    fn drop(&mut self) {
++        if let Some(child) = &mut self.0 {
++            let _ = child.kill();
++            let _ = child.wait();
++        }
++    }
++}
++
++fn cli(args: &[String]) -> Output {
++    let child = Command::new(env!("CARGO_BIN_EXE_trnm-cell"))
++        .args(args)
++        .stdin(Stdio::null())
++        .stdout(Stdio::piped())
++        .stderr(Stdio::piped())
++        .spawn()
++        .unwrap();
++    let mut owner = ChildOwner(Some(child));
++    let deadline = Instant::now() + Duration::from_secs(20);
++    loop {
++        if owner.0.as_mut().unwrap().try_wait().unwrap().is_some() {
++            return owner.0.take().unwrap().wait_with_output().unwrap();
++        }
++        assert!(
++            Instant::now() < deadline,
++            "BEP52 CLI child did not terminate"
++        );
++        thread::sleep(Duration::from_millis(5));
++    }
++}
++
++fn replace(args: &mut [String], key: &str, value: String) {
++    let index = args.iter().position(|arg| arg == key).unwrap();
++    args[index + 1] = value;
++}
++
++fn report(output: &Output) -> Value {
++    serde_json::from_slice(&output.stdout).unwrap_or_else(|error| {
++        panic!(
++            "{error}; stderr={}",
++            String::from_utf8_lossy(&output.stderr)
++        )
++    })
++}
++
++#[derive(Default)]
++struct PeerReport {
++    accepted: usize,
++    errors: Vec<String>,
++}
++
++struct Peer {
++    address: SocketAddr,
++    stop: Arc<AtomicBool>,
++    handle: Option<thread::JoinHandle<PeerReport>>,
++}
++
++impl Peer {
++    fn new(source: &Path, binding: Option<&CellBep52StorageBindingV2>) -> Self {
++        Self::with_callback(source, binding, None)
++    }
++
++    fn with_callback(
++        source: &Path,
++        binding: Option<&CellBep52StorageBindingV2>,
++        mut before_serve: Option<Box<dyn FnOnce() + Send>>,
++    ) -> Self {
++        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
++        listener.set_nonblocking(true).unwrap();
++        let address = listener.local_addr().unwrap();
++        let stop = Arc::new(AtomicBool::new(false));
++        let stopping = stop.clone();
++        let source = source.to_owned();
++        let binding = binding.cloned();
++        let (ready, admitted) = mpsc::sync_channel(1);
++        let handle = thread::spawn(move || {
++            let deadline = Instant::now() + Duration::from_secs(30);
++            let store = CellStoreV1::open_read_only(&source).unwrap();
++            let seed = binding.as_ref().map(|binding| {
++                CellBep52StorageSeedV2::prepare(
++                    &store,
++                    binding,
++                    CellReleaseLimitsV1 {
++                        max_payload_bytes: binding.manifest().size(),
++                        max_chunks: binding.manifest().chunks().len() as u64,
++                        deadline,
++                    },
++                )
++                .unwrap()
++            });
++            let mut session = CellBep52PeerSessionV1::new(
++                [55; 32],
++                CellBep52PeerLimitsV1 {
++                    deadline,
++                    request_timeout: Duration::from_secs(1),
++                    max_connections: 8,
++                    max_received_bytes: 1 << 20,
++                    max_sent_bytes: 1 << 20,
++                    max_messages: 4000,
++                },
++            )
++            .unwrap();
++            let mut observed = PeerReport::default();
++            ready.send(()).unwrap();
++            while !stopping.load(Ordering::Acquire) && Instant::now() < deadline {
++                match listener.accept() {
++                    Ok((stream, _)) => {
++                        observed.accepted += 1;
++                        if let Some(callback) = before_serve.take() {
++                            callback();
++                        }
++                        if let Some(seed) = &seed {
++                            if let Err(error) =
++                                seed.serve_connection(stream, [56; 20], &mut session)
++                            {
++                                observed.errors.push(error.to_string());
++                            }
++                        }
++                    }
++                    Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                        thread::sleep(Duration::from_millis(1));
++                    }
++                    Err(error) => panic!("{error}"),
++                }
++            }
++            observed
++        });
++        admitted.recv_timeout(Duration::from_secs(10)).unwrap();
++        Self {
++            address,
++            stop,
++            handle: Some(handle),
++        }
++    }
++
++    fn finish(mut self) -> PeerReport {
++        self.stop.store(true, Ordering::Release);
++        self.handle.take().unwrap().join().unwrap()
++    }
++}
++
++impl Drop for Peer {
++    fn drop(&mut self) {
++        self.stop.store(true, Ordering::Release);
++        if let Some(handle) = self.handle.take() {
++            let _ = handle.join();
++        }
++    }
++}
++
++#[test]
++fn cli_bep52_fetches_complete_version_then_cache_only_still_reads_all_content() {
++    let fixture = Fixture::new();
++    let peers = fixture.peers();
++    let endpoints: Vec<_> = peers.iter().map(|peer| vec![peer.address]).collect();
++    fixture.write_owner(&fixture.owner_document(&endpoints));
++    let output = cli(&fixture.args("received.sqlite", "complete.tcv1"));
++    assert!(
++        output.status.success(),
++        "{}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++    let observed = report(&output);
++    assert_eq!(observed["success"], true);
++    assert_eq!(observed["content_verified"], true);
++    assert_eq!(observed["marker_linked"], true);
++    assert_eq!(observed["usage"]["connection_attempts"], 3);
++    assert_eq!(observed["usage"]["completed_fetches"], 3);
++    assert!(observed["usage"]["received_bytes"].as_u64().unwrap() > fixture.plan.payload_bytes());
++    assert_eq!(observed["readback"]["attempts"], 1);
++    assert_eq!(observed["readback"]["completed"], 1);
++    assert_eq!(
++        observed["readback"]["reserved_bytes"],
++        fixture.plan.payload_bytes()
++    );
++    assert_eq!(
++        observed["readback"]["reserved_chunks"],
++        fixture.plan.chunks()
++    );
++    assert_eq!(observed["members"].as_array().unwrap().len(), 3);
++    assert_eq!(observed["reservation_scope"], "single-invocation");
++    for authority in [
++        "selection_authority",
++        "typed_load_authority",
++        "use_authority",
++        "funding_authority",
++        "production_activation",
++    ] {
++        assert_eq!(observed[authority], false, "{authority}");
++    }
++    assert_eq!(
++        fs::read(fixture.path("complete.tcv1")).unwrap(),
++        fixture.plan.version().encode()
++    );
++    let store = CellStoreV1::open_read_only(&fixture.path("received.sqlite")).unwrap();
++    let readback = fixture
++        .plan
++        .version()
++        .verify_cached(
++            &store,
++            &fixture.expected(),
++            CellReleaseLimitsV1 {
++                max_payload_bytes: fixture.plan.payload_bytes(),
++                max_chunks: fixture.plan.chunks(),
++                deadline: Instant::now() + Duration::from_secs(10),
++            },
++        )
++        .unwrap();
++    assert_eq!(readback.commitment, fixture.plan.version().commitment());
++    drop(store);
++    for peer in peers {
++        let served = peer.finish();
++        assert_eq!(served.accepted, 1);
++        assert!(served.errors.is_empty(), "{:?}", served.errors);
++    }
++    // A new invocation reuses bytes, not an old reservation or observation.
++    fixture.write_owner(&fixture.owner_document(&fixture.empty_peers()));
++    let cached = cli(&fixture.args("received.sqlite", "cached.tcv1"));
++    assert!(
++        cached.status.success(),
++        "{}",
++        String::from_utf8_lossy(&cached.stderr)
++    );
++    let observed = report(&cached);
++    assert_eq!(observed["usage"]["connection_attempts"], 0);
++    assert_eq!(observed["usage"]["received_bytes"], 0);
++    assert_eq!(observed["readback"]["completed"], 1);
++    assert_eq!(
++        observed["readback"]["reserved_bytes"],
++        fixture.plan.payload_bytes()
++    );
++    assert!(observed["members"]
++        .as_array()
++        .unwrap()
++        .iter()
++        .all(|member| member["downloaded_bytes"] == 0));
++    assert_eq!(
++        fs::read(fixture.path("cached.tcv1")).unwrap(),
++        fixture.plan.version().encode()
++    );
++}
++
++#[test]
++fn cli_bep52_rejects_all_owner_inputs_before_cache_open_or_dial() {
++    let fixture = Fixture::new();
++    let peers = fixture.peers();
++    let endpoints: Vec<_> = peers.iter().map(|peer| vec![peer.address]).collect();
++    let baseline = fixture.owner_document(&endpoints);
++    for case in 0..14 {
++        let cache = format!("reject-{case}.sqlite");
++        let marker = format!("reject-{case}.tcv1");
++        let mut args = fixture.args(&cache, &marker);
++        let mut input = baseline.clone();
++        match case {
++            0 => replace(&mut args, "--version", hex::encode([9; 64])),
++            1 => replace(&mut args, "--plan", hex::encode([9; 64])),
++            2 => input["model"]["context"]["runtime"] = json!(digest_hex([9; 32])),
++            3 => input["environment"]["loader_profile"] = json!(digest_hex([9; 32])),
++            4 => input["members"][0]["mapping"] = json!(digest_hex([9; 32])),
++            5 => {
++                input["members"].as_array_mut().unwrap().pop();
++            }
++            6 => {
++                input["members"][1] = input["members"][0].clone();
++            }
++            7 => {
++                input["members"].as_array_mut().unwrap().swap(0, 1);
++            }
++            8 => input["members"][2]["manifest"] = json!(digest_hex([9; 32])),
++            9 => {
++                input["members"][2]["peers"] =
++                    json!([endpoints[2][0].to_string(), endpoints[2][0].to_string()])
++            }
++            10 => input["model"]["required_roles"] = json!(["base", "base"]),
++            11 => input["unknown_authority"] = json!(true),
++            12 => replace(&mut args, "--max-readback-bytes", "0".into()),
++            13 => replace(&mut args, "--experimental-profile", "cell-pq-v2".into()),
++            _ => unreachable!(),
++        }
++        fixture.write_owner(&input);
++        let output = cli(&args);
++        assert!(!output.status.success(), "case {case}");
++        assert!(output.stdout.is_empty(), "case {case}: {:?}", output.stdout);
++        assert!(!fixture.path(&cache).exists(), "case {case} created cache");
++        assert!(
++            !fixture.path(&marker).exists(),
++            "case {case} published marker"
++        );
++    }
++    for peer in peers {
++        assert_eq!(peer.finish().accepted, 0);
++    }
++}
++
++#[test]
++fn cli_bep52_one_connection_budget_covers_all_members_and_reports_failure() {
++    let fixture = Fixture::new();
++    let peers = fixture.peers();
++    let endpoints: Vec<_> = peers.iter().map(|peer| vec![peer.address]).collect();
++    fixture.write_owner(&fixture.owner_document(&endpoints));
++    let mut args = fixture.args("bounded.sqlite", "bounded.tcv1");
++    replace(&mut args, "--max-connections", "1".into());
++    let output = cli(&args);
++    assert!(!output.status.success());
++    let observed = report(&output);
++    assert_eq!(observed["success"], false);
++    assert_eq!(observed["stage"], "fetch-member");
++    assert_eq!(observed["failed_member"], 1);
++    assert_eq!(observed["usage"]["connection_attempts"], 1);
++    assert_eq!(observed["usage"]["completed_fetches"], 1);
++    assert_eq!(observed["members"].as_array().unwrap().len(), 1);
++    assert!(observed["usage"]["received_bytes"].as_u64().unwrap() > 0);
++    assert_eq!(observed["readback"]["attempts"], 0);
++    assert_eq!(observed["content_verified"], false);
++    assert_eq!(observed["marker_linked"], false);
++    assert!(!fixture.path("bounded.tcv1").exists());
++    assert_eq!(
++        peers
++            .into_iter()
++            .map(|peer| peer.finish().accepted)
++            .sum::<usize>(),
++        1
++    );
++}
++
++#[test]
++fn cli_bep52_refused_endpoint_and_retry_share_the_release_reservation() {
++    let fixture = Fixture::new();
++    let peers = fixture.peers();
++    let refusing = Peer::new(&fixture.path("origin.sqlite"), None);
++    let endpoints: Vec<_> = peers
++        .iter()
++        .map(|peer| vec![refusing.address, peer.address])
++        .collect();
++    fixture.write_owner(&fixture.owner_document(&endpoints));
++    let mut args = fixture.args("retried.sqlite", "retried.tcv1");
++    replace(&mut args, "--max-connections", "4".into());
++    let output = cli(&args);
++    assert!(
++        output.status.success(),
++        "{}",
++        String::from_utf8_lossy(&output.stderr)
++    );
++    let observed = report(&output);
++    assert_eq!(observed["usage"]["connection_attempts"], 4);
++    assert_eq!(observed["usage"]["refused_connections"], 1);
++    assert_eq!(observed["usage"]["completed_fetches"], 3);
++    assert_eq!(observed["refusals"].as_array().unwrap().len(), 1);
++    assert_eq!(
++        observed["refusals"][0]["peer"],
++        refusing.address.to_string()
++    );
++    assert!(!observed["refusals"][0]["error"]
++        .as_str()
++        .unwrap()
++        .is_empty());
++    assert_eq!(observed["readback"]["attempts"], 1);
++    assert_eq!(observed["readback"]["completed"], 1);
++    assert_eq!(refusing.finish().accepted, 1);
++    assert_eq!(
++        peers
++            .into_iter()
++            .map(|peer| peer.finish().accepted)
++            .sum::<usize>(),
++        3
++    );
++    assert_eq!(
++        fs::read(fixture.path("retried.tcv1")).unwrap(),
++        fixture.plan.version().encode()
++    );
++}
++
++#[test]
++fn cli_bep52_metadata_only_cache_cannot_produce_a_completion_marker() {
++    let fixture = Fixture::new();
++    let store = CellStoreV1::open(&fixture.path("metadata.sqlite"), cache_config()).unwrap();
++    for manifest in fixture.plan.version().manifests() {
++        store
++            .put_manifest(manifest.id(), &manifest.encode())
++            .unwrap();
++    }
++    drop(store);
++    fixture.write_owner(&fixture.owner_document(&fixture.empty_peers()));
++    let output = cli(&fixture.args("metadata.sqlite", "metadata.tcv1"));
++    assert!(!output.status.success());
++    let observed = report(&output);
++    assert_eq!(observed["content_verified"], false);
++    assert_eq!(observed["marker_linked"], false);
++    assert_eq!(observed["usage"]["connection_attempts"], 0);
++    assert_eq!(observed["usage"]["completed_fetches"], 0);
++    assert_eq!(observed["readback"]["completed"], 0);
++    assert!(!fixture.path("metadata.tcv1").exists());
++}
++
++#[test]
++fn cli_bep52_publication_race_preserves_owner_file_and_completed_readback() {
++    let fixture = Fixture::new();
++    let peers: Vec<_> = fixture
++        .plan
++        .bindings()
++        .iter()
++        .enumerate()
++        .map(|(index, binding)| {
++            if index == 0 {
++                let marker = fixture.path("raced.tcv1");
++                Peer::with_callback(
++                    &fixture.path("origin.sqlite"),
++                    Some(binding),
++                    Some(Box::new(move || {
++                        // First TCP accept proves CLI preflight has completed. Create
++                        // the competing file before serving bytes, without sleeps.
++                        fs::write(marker, b"later owner publication").unwrap();
++                    })),
++                )
++            } else {
++                Peer::new(&fixture.path("origin.sqlite"), Some(binding))
++            }
++        })
++        .collect();
++    let endpoints: Vec<_> = peers.iter().map(|peer| vec![peer.address]).collect();
++    fixture.write_owner(&fixture.owner_document(&endpoints));
++    let output = cli(&fixture.args("raced.sqlite", "raced.tcv1"));
++    assert!(!output.status.success());
++    let observed = report(&output);
++    assert_eq!(observed["success"], false);
++    assert_eq!(observed["stage"], "marker-publication");
++    assert_eq!(observed["content_verified"], true);
++    assert_eq!(observed["readback"]["completed"], 1);
++    assert_eq!(observed["marker_linked"], false);
++    assert_eq!(observed["usage"]["completed_fetches"], 3);
++    assert_eq!(
++        fs::read(fixture.path("raced.tcv1")).unwrap(),
++        b"later owner publication"
++    );
++    assert!(fs::read_dir(fixture.directory.path())
++        .unwrap()
++        .all(|entry| {
++            !entry
++                .unwrap()
++                .file_name()
++                .to_string_lossy()
++                .starts_with(".trnm-bep52-release-")
++        }));
++    assert_eq!(
++        peers
++            .into_iter()
++            .map(|peer| peer.finish().accepted)
++            .sum::<usize>(),
++        3
++    );
++}
++
++#[test]
++fn cli_bep52_bounds_descriptor_io_deadline_and_refuses_existing_marker() {
++    use std::{
++        ffi::CString,
++        os::unix::{ffi::OsStrExt, fs::symlink},
++    };
++    let fixture = Fixture::new();
++    let baseline = fixture.owner_document(&fixture.empty_peers());
++    fixture.write_owner(&baseline);
++    fs::create_dir(fixture.path("sub")).unwrap();
++    symlink(fixture.path("owner.json"), fixture.path("owner-link.json")).unwrap();
++    fs::File::create(fixture.path("large.tcv1"))
++        .unwrap()
++        .set_len(MAX_CELL_VERSION_BYTES_V1 as u64 + 1)
++        .unwrap();
++    fs::File::create(fixture.path("large-owner.json"))
++        .unwrap()
++        .set_len(1024 * 1024 + 1)
++        .unwrap();
++    let fifo = fixture.path("mapping.fifo");
++    let fifo_name = CString::new(fifo.as_os_str().as_bytes()).unwrap();
++    // The fixture creates a local FIFO to ensure an input cannot block open.
++    assert_eq!(unsafe { libc::mkfifo(fifo_name.as_ptr(), 0o600) }, 0);
++    fs::write(fixture.path("existing.tcv1"), b"existing owner bytes").unwrap();
++    for case in 0..13 {
++        let cache = format!("file-reject-{case}.sqlite");
++        let marker = if case == 5 {
++            "existing.tcv1".to_owned()
++        } else {
++            format!("file-reject-{case}.tcv1")
++        };
++        let mut args = fixture.args(&cache, &marker);
++        let mut input = baseline.clone();
++        match case {
++            0 => replace(
++                &mut args,
++                "--owner-file",
++                fixture.path("owner-link.json").display().to_string(),
++            ),
++            1 => replace(
++                &mut args,
++                "--version-file",
++                fixture.path("large.tcv1").display().to_string(),
++            ),
++            2 => replace(
++                &mut args,
++                "--owner-file",
++                fixture.path("large-owner.json").display().to_string(),
++            ),
++            3 => input["members"][0]["mapping_file"] = json!(fifo),
++            4 => replace(&mut args, "--overall-ms", "0".into()),
++            5 => {}
++            6 => replace(
++                &mut args,
++                "--output",
++                fixture.path(&cache).display().to_string(),
++            ),
++            7 => replace(
++                &mut args,
++                "--output",
++                fixture
++                    .path("sub")
++                    .join("..")
++                    .join(&cache)
++                    .display()
++                    .to_string(),
++            ),
++            8..=10 => replace(
++                &mut args,
++                "--output",
++                fixture
++                    .path(&format!(
++                        "{cache}{}",
++                        ["-wal", "-shm", "-journal"][case - 8]
++                    ))
++                    .display()
++                    .to_string(),
++            ),
++            11 => replace(
++                &mut args,
++                "--store",
++                fixture.path("sub").display().to_string(),
++            ),
++            12 => replace(
++                &mut args,
++                "--output",
++                fixture.path("missing/output.tcv1").display().to_string(),
++            ),
++            _ => unreachable!(),
++        }
++        fixture.write_owner(&input);
++        let output = cli(&args);
++        assert!(!output.status.success(), "case {case}");
++        assert!(output.stdout.is_empty(), "case {case}");
++        assert!(!fixture.path(&cache).exists(), "case {case}");
++        if (6..=10).contains(&case) {
++            assert!(String::from_utf8_lossy(&output.stderr).contains("cache/output path alias"));
++        }
++        for suffix in ["-wal", "-shm", "-journal"] {
++            assert!(
++                !fixture.path(&format!("{cache}{suffix}")).exists(),
++                "case {case}"
++            );
++        }
++        if case != 5 {
++            assert!(!fixture.path(&marker).exists(), "case {case}");
++        }
++    }
++    assert_eq!(
++        fs::read(fixture.path("existing.tcv1")).unwrap(),
++        b"existing owner bytes"
++    );
++}

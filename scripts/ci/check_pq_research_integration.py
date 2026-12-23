@@ -1805,6 +1805,15 @@ CELL_LOADER_CACHE_AUDIT_20261218_REQUIRED_PATHS = frozenset((
 NATIVE_REQUIRED_PATHS |= CELL_LOADER_CACHE_AUDIT_20261218_REQUIRED_PATHS
 
 
+# Source completeness for the explicit ordinary BEP52 release CLI. This is
+# independent of native/PQ capability selection and grants no qualification.
+CELL_BEP52_RELEASE_CLI_REQUIRED_PATHS = frozenset((
+    "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_bep52/mod.rs",
+    "trillionnium/crates/trnm-data-availability/tests/cell_bep52_release_cli.rs",
+))
+
+
 class IntegrityError(ValueError):
     pass
 
@@ -2004,6 +2013,8 @@ def check(root: Path) -> dict:
             or pq.get("reference_signature", {}).get("signature_bytes") != 3309
             or pq.get("existing_devnet_limits", {}).get("post_quantum_transaction_wire_compatible") is not False):
         raise IntegrityError("installed consensus or PQ gate changed")
+    if not CELL_BEP52_RELEASE_CLI_REQUIRED_PATHS.issubset(required):
+        raise IntegrityError("ordinary BEP52 release CLI source closure is incomplete")
     return {
         "schema": "trnm-pq-cross-branch-check-v1", "status": "HOLD_NO_GO",
         "exact_source_blobs": len(pins), "upstream_heads": len(heads),

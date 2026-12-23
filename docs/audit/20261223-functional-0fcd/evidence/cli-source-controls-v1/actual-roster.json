@@ -1,0 +1,39 @@
+{
+  "errors": 0,
+  "expected_failures": 0,
+  "failures": 0,
+  "loaded_modules": {
+    "check_pq_research_integration": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/check_pq_research_integration.py",
+    "pq_chain_claim_guard": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/pq_chain_claim_guard.py",
+    "pq_lifetime_budget": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/pq_lifetime_budget.py",
+    "pq_lifetime_current_v2": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/pq_lifetime_current_v2.py",
+    "pq_source_reader": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/pq_source_reader.py",
+    "test_pq_chain_claim_guard": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/test_pq_chain_claim_guard.py",
+    "test_pq_research_integration": "/tmp/cli-source-impact/controls-candidate/python-source-tests-v1/isolated-source/scripts/ci/test_pq_research_integration.py"
+  },
+  "method_count": 14,
+  "methods": [
+    "test_pq_research_integration.CorpusGateTests.test_valid_offline_fixture_is_still_hold",
+    "test_pq_research_integration.CorpusGateTests.test_changed_signature_or_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_default_chain_activation_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_malformed_pq_gate_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_source_symlink_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_traversal_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_missing_source_pin_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_duplicate_json_field_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_new_unpinned_pq_implementations_fail_closed",
+    "test_pq_research_integration.CorpusGateTests.test_all_global_acceptance_flags_stay_false",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_requires_each_path_and_pin",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_missing_source_refuses",
+    "test_pq_research_integration.CorpusGateTests.test_ordinary_bep52_release_cli_changed_source_refuses"
+  ],
+  "no_discovery": true,
+  "product_runtime_executed": false,
+  "research_executed": false,
+  "schema": "ordinary-bep52-source-controls-actual-roster.v1",
+  "skipped": 0,
+  "successful": true,
+  "tests_run": 14,
+  "unexpected_successes": 0
+}

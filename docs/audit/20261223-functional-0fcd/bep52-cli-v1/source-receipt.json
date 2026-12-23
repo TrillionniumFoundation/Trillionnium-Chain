@@ -1,0 +1,82 @@
+{
+  "schema": "trnm.audit.bep52-cli-candidate-source.v1",
+  "root": "/workspace/scratch/0fcd639f67e3/chain",
+  "read_only": true,
+  "root_head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "source_baseline_commit": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "files": [
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs",
+      "bytes": 38450,
+      "sha256": "3ff57ff1afd1a13ff6c60a78448d599f6d49c03c79f8312888b0aa9242ea6c60",
+      "git_blob": "c0926385d14c823929c9549999dd4b8c8e15d66d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release.rs",
+      "bytes": 15794,
+      "sha256": "b9057ad6ab1b05c8866b963940738c142cf7c166c5885f2002a26d149e901d61",
+      "git_blob": "b770f43cfdc0b28c9059694b53e3f6f5366fa71d"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_peer/release/loader_inputs.rs",
+      "bytes": 2737,
+      "sha256": "5dec94429e77d4ec68b394eec35af91d96986bcd611a62e835f53b58117d7c28",
+      "git_blob": "a53df268f4f387ddfa961bc59f2be8ec0d9a70ea"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage.rs",
+      "bytes": 27135,
+      "sha256": "25575ea9e60a2ef6b5e862cece55baa9979dd67de513dc632413cba023ee8f2e",
+      "git_blob": "e696103b39fa69fd56cc9c151e1fbe8a63e54f39"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/bep52_storage/peer.rs",
+      "bytes": 30509,
+      "sha256": "d16316f0f36a0dbd9d7cfbb83f1916e69b57b5d94f80f6e431fb404be0ded429",
+      "git_blob": "6a28f4733b69282ec9f6bb76fc302861fa3fe5fc"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/version.rs",
+      "bytes": 10863,
+      "sha256": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+      "git_blob": "8b94fc41f6e30f5afadb8ce7665dbd0f96f8b87a"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/cell/release.rs",
+      "bytes": 24635,
+      "sha256": "7724d45eb0c3357a1ad3cf5ac868a69c4aab10e05057c8850c97eff06414a211",
+      "git_blob": "068e23a84737d726574d0fc079d851ad5870b510"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/cell_closure/mod.rs",
+      "bytes": 10745,
+      "sha256": "d512066e66137410c10936440edebf79e2924b077c0145fc3b4c79a9d0d992ee",
+      "git_blob": "08036b25da06ff5cb3d2be56407b2909f3cdfee8"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/src/bin/cell_model/mod.rs",
+      "bytes": 4660,
+      "sha256": "a7866314425bb710e9154d2d9dc345f2f563ecad738204ab7de83358c15982d3",
+      "git_blob": "1d02495ea2458e5b86deefdc13ed3bd104f2f447"
+    },
+    {
+      "path": "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "bytes": 1261,
+      "sha256": "885c85345ad8cd5454c3f801945661f10a8e5ca861fa37a0280fdb1729bd6cf9",
+      "git_blob": "c8587cf09dc20b7b5b463bbbcade44957d707415"
+    },
+    {
+      "path": "trillionnium/Cargo.lock",
+      "bytes": 42586,
+      "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87",
+      "git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a"
+    }
+  ],
+  "preflight": {
+    "result": "PASS",
+    "packages": 29,
+    "branch": "feature/chain-hia-native"
+  },
+  "cargo_started": false,
+  "native_tests_started": false
+}
