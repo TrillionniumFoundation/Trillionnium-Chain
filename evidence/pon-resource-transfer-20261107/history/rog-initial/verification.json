@@ -65,40 +65,40 @@
     {
       "file": "authority-native-build.log",
       "line": 1,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022777\", \"/redacted/host-path-00022778\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022777\", \"/redacted/host-path-00022778\"]"
     },
     {
       "file": "fresh-native-build.log",
       "line": 50,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/release/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022777\", \"/redacted/host-path-00022778\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022777\", \"/redacted/host-path-00022778\"]"
     },
     {
       "file": "native-fresh-admission.log",
       "line": 1,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]"
     },
     {
       "file": "native-header-binding.log",
       "line": 41,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]"
     },
     {
       "file": "native-verification-authority.log",
       "line": 1,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]"
     },
     {
       "file": "strict-workspace-clippy.log",
       "line": 72,
-      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\"]; observed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]; allowed=[\"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/lib\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug\", \"/home/qian-qi/work/chain-resource-transfer-20261107-10a9/target/debug/deps\"]"
+      "text": "warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: normal Cargo loader directory set incomplete: missing=[\"/redacted/host-path-00002248\"]; observed=[\"/redacted/host-path-00002249\", \"/redacted/host-path-00022776\"]; allowed=[\"/redacted/host-path-00002248\", \"/redacted/host-path-00002249\", \"/redacted/host-path-00022775\", \"/redacted/host-path-00022776\"]"
     }
   ],
   "python_versions": {
     "base_prefix": "/usr",
     "cryptography": "50.0.2",
-    "executable": "/home/qian-qi/work/chain-resource-transfer-20261107-10a9/venv/bin/python",
+    "executable": "/redacted/host-path-00022787",
     "numpy": "1.26.4",
-    "prefix": "/home/qian-qi/work/chain-resource-transfer-20261107-10a9/venv",
+    "prefix": "/redacted/host-path-00022786",
     "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]"
   },
   "remote_archive_job": "1a1b69066ca-12894-510",

@@ -817,7 +817,7 @@
     {
       "name": "evidence-source-negative-tests",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/ci/test_evidence_sources.py"
       ],
       "returncode": 0,
@@ -830,7 +830,7 @@
     {
       "name": "evidence-source-preparation",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/ci/prepare_evidence_sources.py"
       ],
       "returncode": 0,
@@ -843,7 +843,7 @@
     {
       "name": "public-readiness-evidence-negative-tests",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/ci/test_public_readiness_evidence.py"
       ],
       "returncode": 0,
@@ -856,17 +856,17 @@
     {
       "name": "full-native-reference-regression",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "scripts/run_evaluation_qualification.py",
         "--native-node",
         "--source",
         "a77db766925029f92886c851eca8494e4257a497",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/baseline",
+        "/redacted/host-path-00000385",
         "--target",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target",
+        "/redacted/host-path-00000107",
         "--cargo-home",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/cargo-home"
+        "/redacted/host-path-00000106"
       ],
       "returncode": 0,
       "timed_out": false,
@@ -878,7 +878,7 @@
     {
       "name": "test_model_attribution",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "formal/pon-nakamoto-v1/test_model_attribution.py"
       ],
       "returncode": 0,
@@ -891,7 +891,7 @@
     {
       "name": "test_work_utility",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "formal/pon-nakamoto-v1/test_work_utility.py"
       ],
       "returncode": 0,
@@ -904,7 +904,7 @@
     {
       "name": "test_public_evaluation_lifecycle",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "formal/pon-nakamoto-v1/test_public_evaluation_lifecycle.py"
       ],
       "returncode": 0,
@@ -917,7 +917,7 @@
     {
       "name": "test_llm_adapter_contract",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "formal/pon-nakamoto-v1/test_llm_adapter_contract.py"
       ],
       "returncode": 0,
@@ -980,8 +980,8 @@
     {
       "name": "pipeline-hot-legacy",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/continuous_pipeline",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/pipeline-hot-legacy",
+        "/redacted/host-path-00000351",
+        "/redacted/host-path-00000392",
         "20",
         "256",
         "10000",
@@ -998,8 +998,8 @@
     {
       "name": "pipeline-hot-protected",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/continuous_pipeline",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/pipeline-hot-protected",
+        "/redacted/host-path-00000351",
+        "/redacted/host-path-00000394",
         "20",
         "256",
         "10000",
@@ -1016,8 +1016,8 @@
     {
       "name": "pipeline-disjoint4-protected",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/continuous_pipeline",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/pipeline-disjoint4-protected",
+        "/redacted/host-path-00000351",
+        "/redacted/host-path-00000388",
         "20",
         "256",
         "10000",
@@ -1034,8 +1034,8 @@
     {
       "name": "pipeline-growth-protected",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/continuous_pipeline",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/pipeline-growth-protected",
+        "/redacted/host-path-00000351",
+        "/redacted/host-path-00000390",
         "20",
         "256",
         "10000",
@@ -1052,14 +1052,14 @@
     {
       "name": "bounded-model-attribution",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/runtime-env/bin/python3",
+        "/redacted/host-path-00000410",
         "formal/pon-nakamoto-v1/experiments/model_attribution_campaign.py",
         "--inputs",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/Trillionnium-Chain/evidence/pon-native-node-v1/model-current/model",
+        "/redacted/host-path-00000066",
         "--bundle-hash",
         "485d1ddac3f10b859599297ede15c5703517952d3f507cdc3efea7f14214429e",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/attribution"
+        "/redacted/host-path-00000384"
       ],
       "returncode": 0,
       "timed_out": false,

@@ -898,7 +898,7 @@
     {
       "name": "native-prepared-cost",
       "command": [
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_prepared_cost"
+        "/redacted/host-path-00000354"
       ],
       "returncode": 0,
       "timed_out": false,
@@ -1384,7 +1384,7 @@
       "elapsed_ns": 2267905307,
       "log": "logs/native-ledger.log",
       "environment_overrides": {
-        "TRNM_NATIVE_EXECUTOR": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute",
+        "TRNM_NATIVE_EXECUTOR": "/redacted/host-path-00000352",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 36316,
@@ -1455,8 +1455,8 @@
       "elapsed_ns": 6323607490,
       "log": "logs/native-client-confirmation.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_EXECUTOR": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00000355",
+        "TRNM_NATIVE_EXECUTOR": "/redacted/host-path-00000352",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 44572,
@@ -1544,8 +1544,8 @@
       "elapsed_ns": 1016192116,
       "log": "logs/session-ledger.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_SESSION": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute_session",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00000355",
+        "TRNM_NATIVE_SESSION": "/redacted/host-path-00000353",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 35944,
@@ -1565,8 +1565,8 @@
       "elapsed_ns": 6942108860,
       "log": "logs/session-invariants.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_SESSION": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute_session",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00000355",
+        "TRNM_NATIVE_SESSION": "/redacted/host-path-00000353",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 40808,
@@ -1586,8 +1586,8 @@
       "elapsed_ns": 6477533889,
       "log": "logs/session-client-confirmation.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_SESSION": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute_session",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00000355",
+        "TRNM_NATIVE_SESSION": "/redacted/host-path-00000353",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 44232,
@@ -1636,11 +1636,11 @@
         "python3",
         "formal/pon-nakamoto-v1/experiments/session_cost.py",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/baseline/comparison",
+        "/redacted/host-path-00000386",
         "--single",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute",
+        "/redacted/host-path-00000352",
         "--session",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute_session",
+        "/redacted/host-path-00000353",
         "--samples",
         "3"
       ],
@@ -1660,7 +1660,7 @@
         "python3",
         "formal/pon-nakamoto-v1/experiments/session_pipeline.py",
         "--out",
-        "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/public-readiness-qualification-20261001-d/baseline/pipeline",
+        "/redacted/host-path-00000387",
         "--samples",
         "3",
         "--width",
@@ -1671,8 +1671,8 @@
       "elapsed_ns": 6228917604,
       "log": "logs/session-pipeline.log",
       "environment_overrides": {
-        "TRNM_NATIVE_WORK": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_work_io",
-        "TRNM_NATIVE_SESSION": "/home/alex/Documents/Codex/2026-09-30/github-trillionnium-chain-https-github-com/work/native-target/release/examples/pon_execute_session",
+        "TRNM_NATIVE_WORK": "/redacted/host-path-00000355",
+        "TRNM_NATIVE_SESSION": "/redacted/host-path-00000353",
         "TRNM_EXECUTION_WORKERS": "8"
       },
       "peak_rss_kib": 45364,
