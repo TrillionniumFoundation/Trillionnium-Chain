@@ -8,12 +8,36 @@ const PEER_ADDR_PROFILE: &str = "TRNM_SOCKET_PEER_ADDR_PROFILE";
 const TIMEOUT_PROFILE: &str = "TRNM_SOCKET_TIMEOUT_PROFILE";
 #[cfg(feature = "hia-socket-nodelay-native")]
 mod build_socket_nodelay;
+#[cfg(all(
+    feature = "hia-socket-nodelay-native",
+    target_os = "linux",
+    target_arch = "aarch64"
+))]
+mod build_socket_nodelay_aarch64;
 #[cfg(feature = "hia-socket-nonblocking-native")]
 mod build_socket_nonblocking;
+#[cfg(all(
+    feature = "hia-socket-nonblocking-native",
+    target_os = "linux",
+    target_arch = "aarch64"
+))]
+mod build_socket_nonblocking_aarch64;
 #[cfg(feature = "hia-socket-peer-addr-native")]
 mod build_socket_peer_addr;
+#[cfg(all(
+    feature = "hia-socket-peer-addr-native",
+    target_os = "linux",
+    target_arch = "aarch64"
+))]
+mod build_socket_peer_addr_aarch64;
 #[cfg(feature = "hia-socket-timeout-native")]
 mod build_socket_timeout;
+#[cfg(all(
+    feature = "hia-socket-timeout-native",
+    target_os = "linux",
+    target_arch = "aarch64"
+))]
+mod build_socket_timeout_aarch64;
 #[cfg(all(
     feature = "hia-tcp-frame-native",
     target_os = "linux",
@@ -49,12 +73,19 @@ fn main() {
     );
     #[cfg(feature = "hia-socket-nonblocking-native")]
     {
-        assert_eq!(
-            profile.as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "hia-socket-nonblocking-native requires {NONBLOCK_PROFILE}=selfhost without fallback"
-        );
-        build_socket_nonblocking::configure();
+        if profile.as_deref() == Some(std::ffi::OsStr::new("aarch64-direct")) {
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            build_socket_nonblocking_aarch64::configure();
+            #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+            panic!("aarch64-direct socket nonblocking profile requires native Linux AArch64");
+        } else {
+            assert_eq!(
+                profile.as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "hia-socket-nonblocking-native requires {NONBLOCK_PROFILE}=selfhost without fallback"
+            );
+            build_socket_nonblocking::configure();
+        }
     }
     println!("cargo:rerun-if-env-changed={NODELAY_PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(socket_nodelay_hia)");
@@ -66,12 +97,19 @@ fn main() {
     );
     #[cfg(feature = "hia-socket-nodelay-native")]
     {
-        assert_eq!(
-            profile.as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "hia-socket-nodelay-native requires {NODELAY_PROFILE}=selfhost without fallback"
-        );
-        build_socket_nodelay::configure();
+        if profile.as_deref() == Some(std::ffi::OsStr::new("aarch64-direct")) {
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            build_socket_nodelay_aarch64::configure();
+            #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+            panic!("aarch64-direct socket nodelay profile requires native Linux AArch64");
+        } else {
+            assert_eq!(
+                profile.as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "hia-socket-nodelay-native requires {NODELAY_PROFILE}=selfhost without fallback"
+            );
+            build_socket_nodelay::configure();
+        }
     }
     println!("cargo:rerun-if-env-changed={PEER_ADDR_PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(socket_peer_addr_hia)");
@@ -83,12 +121,19 @@ fn main() {
     );
     #[cfg(feature = "hia-socket-peer-addr-native")]
     {
-        assert_eq!(
-            profile.as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "hia-socket-peer-addr-native requires {PEER_ADDR_PROFILE}=selfhost without fallback"
-        );
-        build_socket_peer_addr::configure();
+        if profile.as_deref() == Some(std::ffi::OsStr::new("aarch64-direct")) {
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            build_socket_peer_addr_aarch64::configure();
+            #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+            panic!("aarch64-direct socket peer addr profile requires native Linux AArch64");
+        } else {
+            assert_eq!(
+                profile.as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "hia-socket-peer-addr-native requires {PEER_ADDR_PROFILE}=selfhost without fallback"
+            );
+            build_socket_peer_addr::configure();
+        }
     }
     println!("cargo:rerun-if-env-changed={TIMEOUT_PROFILE}");
     println!("cargo:rustc-check-cfg=cfg(socket_timeout_hia)");
@@ -100,12 +145,19 @@ fn main() {
     );
     #[cfg(feature = "hia-socket-timeout-native")]
     {
-        assert_eq!(
-            profile.as_deref(),
-            Some(std::ffi::OsStr::new("selfhost")),
-            "hia-socket-timeout-native requires {TIMEOUT_PROFILE}=selfhost without fallback"
-        );
-        build_socket_timeout::configure();
+        if profile.as_deref() == Some(std::ffi::OsStr::new("aarch64-direct")) {
+            #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+            build_socket_timeout_aarch64::configure();
+            #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+            panic!("aarch64-direct socket timeout profile requires native Linux AArch64");
+        } else {
+            assert_eq!(
+                profile.as_deref(),
+                Some(std::ffi::OsStr::new("selfhost")),
+                "hia-socket-timeout-native requires {TIMEOUT_PROFILE}=selfhost without fallback"
+            );
+            build_socket_timeout::configure();
+        }
     }
 }
 

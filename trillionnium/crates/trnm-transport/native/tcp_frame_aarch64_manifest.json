@@ -23,8 +23,8 @@
         "sha256": "357f9383063d2fcf9fab5b815838eae0f03b2ae0dc572ade04b7e61a29560f62"
       },
       "original_receipt_identity": {
-        "bytes": 11108,
-        "sha256": "3d6841b9092ec76793d845b7c50035874b34bebc4cf64bec0009aee2ed2b35f3"
+        "bytes": 11130,
+        "sha256": "f136f6dc4f37002db1f41b82176c7aaee02089eaaaf4ad84ea4b91c441659e64"
       },
       "receipt": {
         "artifact_bytes": 19992,
@@ -263,8 +263,8 @@
         "field": "output",
         "inverse_equal": true,
         "original_value_identity": {
-          "bytes": 93,
-          "sha256": "c65d25340bf972b0f57a3872d333686604ff78b3a60eb904511b513b0afb7137"
+          "bytes": 115,
+          "sha256": "e4e7364acbdd0c95f898a4c8ef5da86bfa47ebea6f3a22fc26826a8cbbb36ecb"
         },
         "published_value": "emission/frame/program.o"
       },
@@ -843,9 +843,9 @@
       "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
     },
     "trillionnium/crates/trnm-transport/build.rs": {
-      "bytes": 9174,
+      "bytes": 11466,
       "mode": 420,
-      "sha256": "b1af76e32179631aaba02b5a81867624a35e3fd07ffc5f5d561cbbac024bb72f"
+      "sha256": "d71594ecd5ec2da74dfa0a0a545c79ef33187cb84225222916f70e6f05e2a2ca"
     },
     "trillionnium/crates/trnm-transport/build_tcp_frame_aarch64.rs": {
       "bytes": 7452,

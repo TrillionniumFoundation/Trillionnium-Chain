@@ -1,0 +1,768 @@
+{
+  "archive": {
+    "bytes": 15134,
+    "sha256": "dacc7a7ed9c0418754d426854acfc8ca3c1cdfca363f161fd006b1fe79129b71"
+  },
+  "archive_members": [
+    "st-step.o",
+    "st-sys.o"
+  ],
+  "business_logic_in_hia": true,
+  "component": "socket_timeout",
+  "components": {
+    "socket_timeout": {
+      "core": {
+        "bytes": 71518,
+        "sha256": "d69931fb640df5f0243e73b2aa0625d000013188fc95ff4835d6aa9ac357ba00"
+      },
+      "emitted_object": {
+        "bytes": 13888,
+        "sha256": "f28e351ce616de94c8455c48b8931ac382a004efb829c51e53c91d5e4940e910"
+      },
+      "expanded_transport_source": {
+        "bytes": 796,
+        "sha256": "051ad682b280dbf9326e7a633aaa4ff394e46d9be1bcb3ad8ef2fe4807d161ca"
+      },
+      "original_receipt_identity": {
+        "bytes": 11004,
+        "sha256": "7fdc2cc713510f6b2bc55908f6c19a863ecff902542bc04abce2c4757d87a5a2"
+      },
+      "receipt": {
+        "artifact_bytes": 13888,
+        "artifact_sha256": "f28e351ce616de94c8455c48b8931ac382a004efb829c51e53c91d5e4940e910",
+        "binary_inventory": {
+          "defined": [
+            "f0"
+          ],
+          "undefined": [
+            "abort"
+          ]
+        },
+        "chain_migration": {
+          "backend": "aarch64-direct",
+          "composed_source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+          "composition_helper_sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+          "core_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+          "external_execution_attempts": [],
+          "helper_sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "platform/socket_timeout_v1/step.hepta",
+              "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "native_execution_qualified": false,
+          "object_symbols": {
+            "defined": [
+              "f0"
+            ],
+            "undefined": [
+              "abort"
+            ]
+          },
+          "self_hosted_compiler": false,
+          "source_sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2",
+          "stock_toolchain_contract_selected": false,
+          "target": "aarch64-unknown-linux-gnu",
+          "target_lock_sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951",
+          "toolchain_repository": "https://github.com/TrillionniumFoundation/Hepta",
+          "toolchain_revision": "62649f3b05e84ef1309837de52958ca6df8fb923",
+          "toolchain_tree": "189b18b3532ac745743e4deed2d560ec10250f27",
+          "verified_compiler_source_files": 52,
+          "whole_chain_native": false
+        },
+        "claims": {
+          "assembler_used": false,
+          "backend_refinement_proved": false,
+          "c_codegen_used": false,
+          "direct_machine_code": true,
+          "external_linker_used": false,
+          "fallback_used": false,
+          "final_loaded_image_validated": false,
+          "foreign_buffer_entrypoints_exposed": true,
+          "llvm_codegen_used": false,
+          "llvm_ir_used": false,
+          "native_execution_qualified": false,
+          "rust_codegen_used": false,
+          "rust_reference_required": false,
+          "self_hosted": false,
+          "source_ast_required": false,
+          "standalone_core_reverified": true,
+          "whole_language_soundness_proved": false
+        },
+        "core_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+        "exports": [
+          "f0"
+        ],
+        "external_abi": "AAPCS64 scalar C functions and explicit synchronous borrowed-byte functions; borrowed calls return (ABI status << 32) | Core u32 status",
+        "flags": [],
+        "foreign_buffer_exports": [
+          [
+            "f0",
+            1048576
+          ]
+        ],
+        "function_frames": {
+          "f0": 1904,
+          "st_emit": 384,
+          "st_read": 352,
+          "st_write": 288
+        },
+        "implementation_sha256": "383be6e6b3f01c4ee87a41c9f12412883af66cb8644ee586dd33ef2f21d41e29",
+        "input_sha256": "efbb36ea94f442a25c553eebb1a6ba631ad411409f2fc45a3e9d449983fe483a",
+        "kind": "object",
+        "machine_text_bytes": 12408,
+        "machine_text_sha256": "40f96742397f563613f12d85688394e4fe645da0a12317542152de68bdb15640",
+        "object_sha256": "f28e351ce616de94c8455c48b8931ac382a004efb829c51e53c91d5e4940e910",
+        "ok": true,
+        "output": "emission/socket_timeout/program.o",
+        "profile": "hepta.hia.program.direct-linux-aarch64-borrowed-bytes-main-reference.v1",
+        "runtime_assumptions": [
+          "Linux AArch64 LP64 and the scalar AAPCS64 C ABI",
+          "allocator, memory and abort imports obey their declared C semantics",
+          "linker, loader, libc and physical hardware remain separate execution owners",
+          "local exact-byte publication is a point-in-time check, not a later execution receipt",
+          "borrowed pointers name live correctly sized caller allocations for the entire synchronous call",
+          "mutable ranges are exclusive and readonly ranges are not concurrently mutated",
+          "numeric pointer guards do not establish provenance, liveness, termination or a native quota"
+        ],
+        "schema": "hepta.hia.program.direct-native.v1",
+        "source_identity": {
+          "artifact_publication.py": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+          "hia_arm64_encoding_native.py": "bad86486c93a93fc5b6840a1bb289abec74b3ea04adf52fee8da0b3e329d1ec3",
+          "hia_arm64_object_container_native.py": "3a9e63c7e008ee151f445a33f94bbbe2c5361b0da7196e3007545121b8dc46ee",
+          "hia_arm64_scalar_lowering_native.py": "32e335c6bff858d68398ca0a6d3a3ad5eaff9617dba6809012ab96a380b75689",
+          "hia_arm64_scalar_packet_native.py": "bf90ddd16fbc5d6b8d14583123b0ca5d13f5a9a1858b3a59296c6007b9325a42",
+          "hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+          "hia_capability_renaming_native.py": "ada73917685e0076a65e0015d21508677f529bdbac1a0e2375ef110ef70a51cb",
+          "hia_composite_constructor_errors.py": "d19bd1da6a08a4e78994fb97005061279569c2bb865486f8707927b281a583db",
+          "hia_composite_constructor_native.py": "30dfbd3d89466b102512e8d9ef547eddb5982dff3f8a1da6f0b2f56b26db889d",
+          "hia_composite_function_tokens.py": "d60f6e87242d85adbf752d7a3fdebc84bfb3949b0c0d11fb338ddfae679b6906",
+          "hia_composite_functions_errors.py": "64324171706dc1f8646b124653327bd2d84b6d1ba5f110e7f4d356993a05f604",
+          "hia_composite_functions_native.py": "5937cfc67acb33e74775bb5bb96ed4d735cc282a0dbd8afdcb178fdd83de8d1d",
+          "hia_composite_origin.py": "2388b658025d4ccfc626825e05ddecc9230968b53920db4ea2527596a0df0554",
+          "hia_composite_outer_native.py": "acd0e3907035abf0df884746a06c0998a361182a54edc100de2f743b55f0fe37",
+          "hia_composite_types_native.py": "18a7ad425674355559db78186a7bf4d993e0aff6a6e3fc45e4988ee4847905fb",
+          "hia_core_admission_native.py": "0a815c2c82bcef64d7e26656cb4499df97e7f3d1edc142d9b8f522d4eb1e8624",
+          "hia_core_admission_sources.py": "0d904f4b9b57de2e958e7c09f767a070e1c155efef8edf4af9d9bf0ff3964ca5",
+          "hia_core_json_frontend_native.py": "0096940b5354d0c846535b189fff70392ec2f71f853139fc51dffd00b0160beb",
+          "hia_core_json_intake_native.py": "0f2928c207f21323c8c8422debce61341e47d001d0c312530ed6e14db0717270",
+          "hia_core_module_graph_image.py": "8441b6562181755529a60f4784a84c544935c6ceb6b4d0ceb1733a7bbc6d5359",
+          "hia_function_shape_native.py": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+          "hia_instruction_policy_native.py": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+          "hia_json_canonical_native.py": "002480a3af657bc6d28668d742a2f94425686db294b724ccbd9fe283b503357d",
+          "hia_json_decode.py": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e",
+          "hia_json_decode_native.py": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+          "hia_json_preflight.py": "026841bfdc0729838e739e5943b5571ed2b3f6338747bb543e001b25b5231964",
+          "hia_json_preflight_native.py": "d5c3cefcaf95d90369bb77f1b96bf0cfde2579831ee9c1224e0d695768e50dff",
+          "hia_loaded_source.py": "5a87d223045d7d1f0042b0ccccbd1e38bb5f5619c5fa15115246a01406cc6781",
+          "hia_machine_aarch64_direct.py": "3dc939414a1c69e5db69a818123e89389b4b3d51eb739443f05fd25f8c52ecf0",
+          "hia_machine_aarch64_elf.py": "5de61dd4d97d902708392a7916686b7ae02548c9b688ee20f07fa79f77fae30c",
+          "hia_machine_plan_aarch64.py": "8ceb90abdf80f6af383ade167ecf353d48f9bdeea2cca31f6756dd193a8358c9",
+          "hia_module_core_json_intake.py": "faec2e73198d9e2bf58ce77b7e8c617603feb83f058d91a480d19a13981b4666",
+          "hia_native_aarch64_byte_abi.py": "41df0bc9d50f92d08e1f30b301924ce8d13d2e4cbc099e7bab49bd01380aa43a",
+          "hia_native_admission_io.py": "0fd10458b236c0732a5ff797bf1d1696b81ff5e45900c7006a38c244192d7f67",
+          "hia_native_helpers.py": "789022ff0514877512f27fcaf330f14b1bc681f6361e65952047b7b6b8122d39",
+          "hia_opcodes.py": "89b65445d62f2b2c1476a8b70bb7dddf432aedba9bc021793c66cdcb5e705a75",
+          "hia_producer_scope_state.py": "43e5a2a38bf8f812a9947ab226bb88357b35df3f9d3761ca07f2a8bf827e96f9",
+          "hia_program.py": "be01d89f00518a23ebd229a6fa906fec9fac00607f4b451b501a37c8b61ede11",
+          "hia_program_aarch64_direct.py": "d21bd17a3d06a4d94c2ef3208afa6227aaae0d56e62f0d7325ca3b333ef3d95c",
+          "hia_program_composite.py": "937e76e8c77622120cb0851a1535198e04e28eb91dbb9d53a0650dc073d50a8c",
+          "hia_program_shape_native.py": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+          "hia_scalar_helper_module_frontend_native.py": "3693d597006e122c011aaf7d038b8b7be7255a771dcdd784a8a2102edd2e17f4",
+          "hia_scalar_module_object_native.py": "f99dda3a5b4c0a9f62f5e8ff6a4db254a97a844f6b855c89afcad1a7e395d39a",
+          "hia_schema.py": "5fcd97ac08de8ab618f047a47388e15c543c0ec7ac109cb9666eedae670e067d",
+          "hia_sha256_native.py": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+          "hia_sha256_stream_native.py": "95557ec0f9fb9d027290213d9b7e269a4feef7c2f5c8e90348e83db5b060b2ab",
+          "hia_task_helpers_native.py": "9dc0223190e45f08f93eb01c914eed3e73d2c4d2fb2a79f4efde1b19b72f9da7",
+          "hia_worker_artifact_bundle.py": "614108bb085405e266d2df3dbd097b1f92101c48b3966dc1053f383bf4131440",
+          "hia_worker_bundle.py": "a32cee8164ac6b3cd9062fa6e637a37dcb3a34e11b0047015c3d6af3098384dc",
+          "hia_worker_scheduling_bundle.py": "112e10ed38deb987743103e5e6d2807df6a4db6b84009b0406fe9cd97890db3c",
+          "object_structure.py": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8",
+          "object_symbols.py": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+        },
+        "source_identity_scope": "main-declared-source-bytes.v1",
+        "status": "native_emitted_not_executed",
+        "supported_core_schemas": [
+          "hepta.hia.program.v1",
+          "hepta.hia.program.v2",
+          "hepta.hia.program.v3",
+          "hepta.hia.program.v4",
+          "hepta.hia.program.v5",
+          "hepta.hia.program.v6",
+          "hepta.hia.program.v7",
+          "hepta.hia.program.v8"
+        ],
+        "supported_opcodes": [
+          "bit.and",
+          "bit.not",
+          "bit.or",
+          "bit.xor",
+          "bool.and",
+          "bool.not",
+          "bool.or",
+          "borrow.mut",
+          "borrow.read",
+          "buffer.copy",
+          "buffer.copy_range",
+          "buffer.fill",
+          "buffer.fill_range",
+          "buffer.len",
+          "buffer.load",
+          "buffer.move_within",
+          "buffer.new",
+          "buffer.store",
+          "buffer.swap",
+          "buffer.try_new",
+          "call",
+          "chain.empty",
+          "chain.head_mut",
+          "chain.head_read",
+          "chain.is_empty",
+          "chain.pop",
+          "chain.try_push",
+          "compare.eq",
+          "compare.ge",
+          "compare.gt",
+          "compare.le",
+          "compare.lt",
+          "compare.ne",
+          "const",
+          "int.add.checked",
+          "int.add.wrap",
+          "int.cast",
+          "int.div.checked",
+          "int.mul.checked",
+          "int.mul.wrap",
+          "int.neg.checked",
+          "int.rem.checked",
+          "int.shl.checked",
+          "int.shr.checked",
+          "int.sub.checked",
+          "int.sub.wrap",
+          "loan.end",
+          "owner.drop",
+          "owner.move",
+          "select"
+        ],
+        "target": "aarch64-unknown-linux-gnu",
+        "toolchain": null
+      },
+      "receipt_output_projection": {
+        "all_other_fields_unchanged": true,
+        "field": "output",
+        "inverse_equal": true,
+        "original_value_identity": {
+          "bytes": 117,
+          "sha256": "cbc40283e210267f027a017e12a40df9bc9a8941fdf425b25587732b21c10215"
+        },
+        "published_value": "emission/socket_timeout/program.o"
+      },
+      "source": {
+        "bytes": 9498,
+        "mode": 420,
+        "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+      },
+      "symbol_adaptation": {
+        "after": {
+          "bytes": 13912,
+          "sha256": "e10e65abb5b356824888969adb7c98e65fe43dd61062bace8e7985427caa55df"
+        },
+        "all_symbols": [
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 0,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 3,
+              "name": "",
+              "other": 0,
+              "section": ".text",
+              "type": 3,
+              "value": 0
+            },
+            "index": 1,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 0,
+              "info": 0,
+              "name": "$x",
+              "other": 0,
+              "section": ".text",
+              "type": 0,
+              "value": 0
+            },
+            "index": 2,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 8476,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 8476,
+              "info": 2,
+              "name": "__hia_aarch64_fn_0",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 0
+            },
+            "index": 3,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1168,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 8476
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1168,
+              "info": 2,
+              "name": "__hia_aarch64_fn_1",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 8476
+            },
+            "index": 4,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 9644
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 1100,
+              "info": 2,
+              "name": "__hia_aarch64_fn_2",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 9644
+            },
+            "index": 5,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 10744
+            },
+            "before": {
+              "binding": 0,
+              "bytes": 928,
+              "info": 2,
+              "name": "__hia_aarch64_fn_3",
+              "other": 2,
+              "section": ".text",
+              "type": 2,
+              "value": 10744
+            },
+            "index": 6,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "trnm_socket_timeout_step_hia_v1",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 11672
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 736,
+              "info": 18,
+              "name": "f0",
+              "other": 0,
+              "section": ".text",
+              "type": 2,
+              "value": 11672
+            },
+            "index": 7,
+            "table": ".symtab"
+          },
+          {
+            "after": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "before": {
+              "binding": 1,
+              "bytes": 0,
+              "info": 16,
+              "name": "abort",
+              "other": 0,
+              "section": "",
+              "type": 0,
+              "value": 0
+            },
+            "index": 8,
+            "table": ".symtab"
+          }
+        ],
+        "allocated_sections": [
+          {
+            "alignment": 16,
+            "flags": 6,
+            "identity": {
+              "bytes": 12408,
+              "sha256": "40f96742397f563613f12d85688394e4fe645da0a12317542152de68bdb15640"
+            },
+            "section": ".text"
+          }
+        ],
+        "before": {
+          "bytes": 13888,
+          "sha256": "f28e351ce616de94c8455c48b8931ac382a004efb829c51e53c91d5e4940e910"
+        },
+        "complete_local_and_global_symbol_semantics_preserved": true,
+        "other_flags_changed": false,
+        "relocation_payloads": [
+          {
+            "entries": 25,
+            "payload": {
+              "bytes": 600,
+              "sha256": "fd0070ea56e733a934fd6267081fa11662f8876360790311fca9d7570aee5e9d"
+            },
+            "section": ".rela.text",
+            "symbol_table": ".symtab",
+            "target": ".text"
+          }
+        ],
+        "renamed_symbol": {
+          "from": "f0",
+          "to": "trnm_socket_timeout_step_hia_v1"
+        },
+        "section_names_and_associations_preserved": true,
+        "standard_metadata_changes": [
+          {
+            "after": 64,
+            "before": 0,
+            "field": "sh_flags",
+            "meaning": "SHF_INFO_LINK",
+            "section": ".rela.text"
+          }
+        ]
+      },
+      "transport_source": {
+        "bytes": 696,
+        "mode": 420,
+        "sha256": "413bb6644d9d3bc0cdd9797bdffd5c069ce344ee08b680745a916774c1387266"
+      },
+      "transport_symbol_adaptation_inverse_equal": true
+    }
+  },
+  "direct_machine_code": true,
+  "native_object_count": 2,
+  "objects": [
+    {
+      "component": "socket_timeout",
+      "defined": [
+        "trnm_socket_timeout_step_hia_v1"
+      ],
+      "identity": {
+        "bytes": 13912,
+        "sha256": "e10e65abb5b356824888969adb7c98e65fe43dd61062bace8e7985427caa55df"
+      },
+      "member": "st-step.o",
+      "mode": 420,
+      "role": "step",
+      "undefined": [
+        "abort"
+      ]
+    },
+    {
+      "component": "socket_timeout",
+      "defined": [
+        "trnm_socket_timeout_setsockopt_raw_v1"
+      ],
+      "identity": {
+        "bytes": 952,
+        "sha256": "f09c3b2d6e6bd8fbbdb6e75cc44e8b294e55796df39be2d1e84d659552a39363"
+      },
+      "member": "st-sys.o",
+      "mode": 420,
+      "role": "syscall_transport",
+      "undefined": []
+    }
+  ],
+  "profile": "aarch64-direct",
+  "schema": "trnm.socket-setup-aarch64.static-manifest.v1",
+  "self_hosted_compiler": false,
+  "sources": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "mode": 420,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/socket_setup_aarch64_v1/CONTRACT.md": {
+      "bytes": 3519,
+      "mode": 420,
+      "sha256": "12360eee40a5fc231f24b4a2f2a872c60caa2df34e473205351dc4a0feb9ad3d"
+    },
+    "hia/platform/socket_setup_aarch64_v1/static_build.py": {
+      "bytes": 27065,
+      "mode": 420,
+      "sha256": "e116a7ce2ff0fc5f7ba3c6c0f7f40a02c0479beb43813b44d5694490f1a9e909"
+    },
+    "hia/platform/socket_timeout_v1/CONSUMER.md": {
+      "bytes": 1578,
+      "mode": 420,
+      "sha256": "d339fcef3efdbe621b94b0d14bbf73c7dabfc61d298d83813a786f65ca5353e3"
+    },
+    "hia/platform/socket_timeout_v1/CONTRACT.md": {
+      "bytes": 3211,
+      "mode": 420,
+      "sha256": "d269fff9b16ee950cc9a996660ff3c7e002615195e5dfe4db50879c86c5fe0cd"
+    },
+    "hia/platform/socket_timeout_v1/abi_check.c": {
+      "bytes": 605,
+      "mode": 420,
+      "sha256": "4f9108fdf7dcc37b89ad4a66c65b6fe2aa63d4bb11ed83debc9f17aa4ab2ac87"
+    },
+    "hia/platform/socket_timeout_v1/abi_check_aarch64.c": {
+      "bytes": 607,
+      "mode": 420,
+      "sha256": "1938a89896d46af030ee528af7384898c0bf22b20d02fafa404cc0b62f8a631c"
+    },
+    "hia/platform/socket_timeout_v1/consumer_publish.py": {
+      "bytes": 5128,
+      "mode": 420,
+      "sha256": "635f0645389fc0d9ed69e6c11d2ad97a81511ba4ec98b2e3004256622bdf12de"
+    },
+    "hia/platform/socket_timeout_v1/ingress-callers-original.txt": {
+      "bytes": 4216,
+      "mode": 420,
+      "sha256": "7474c76a8970fa37e3e5da777fb41dd664a6fcbebbcb78e627635481ba85978b"
+    },
+    "hia/platform/socket_timeout_v1/linux_aarch64.S": {
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "413bb6644d9d3bc0cdd9797bdffd5c069ce344ee08b680745a916774c1387266"
+    },
+    "hia/platform/socket_timeout_v1/linux_x64.S": {
+      "bytes": 669,
+      "mode": 420,
+      "sha256": "a5922ea6dc2126195614e1149e3be8f4c74a012741a131128697c34b9d3e2bb3"
+    },
+    "hia/platform/socket_timeout_v1/qualify.py": {
+      "bytes": 8231,
+      "mode": 420,
+      "sha256": "c2b6edfd26f44fdaf669957d1ee8ce0e6036ff711569c8e16fb844b16fd4f2ef"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-cvt-exact.rs": {
+      "bytes": 128,
+      "mode": 420,
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-timeout-exact.rs": {
+      "bytes": 980,
+      "mode": 420,
+      "sha256": "ff0df5964231ea032a7b4fc82c7ba978d1b04d5af744e6fd4a18552ed180937d"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-timeout-forwarding-and-setsockopt-exact.rs": {
+      "bytes": 979,
+      "mode": 420,
+      "sha256": "2b5f4bf4d0dd6f08b12ee71eb90af09f30ca5601da2a455078aa6a9e1581c661"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-zero-timeout-exact.rs": {
+      "bytes": 120,
+      "mode": 420,
+      "sha256": "1d469fb04633aff8c7ed2235e0afbcfbf7f0ab3e1158473cb2ee3a905c6d7669"
+    },
+    "hia/platform/socket_timeout_v1/socket_timeout.rs": {
+      "bytes": 15156,
+      "mode": 420,
+      "sha256": "a71ee2fa35da42af8326613ae6abf95c6191c5965ae48c961d2eb48649d1cfc1"
+    },
+    "hia/platform/socket_timeout_v1/std-source-identities.json": {
+      "bytes": 618,
+      "mode": 420,
+      "sha256": "803be944db656da461edaff4d7430154b7a3e38b65d45a133653aafc8ff30462"
+    },
+    "hia/platform/socket_timeout_v1/step.hepta": {
+      "bytes": 9498,
+      "mode": 420,
+      "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+    },
+    "hia/platform/tcp_frame_aarch64_v1/elf_binding.py": {
+      "bytes": 14250,
+      "mode": 420,
+      "sha256": "8a3f7fe030067a536da3cb1e36cd37af83992b366c4a5575087e52b5b56c5842"
+    },
+    "hia/toolchain-targets.lock.json": {
+      "bytes": 734,
+      "mode": 420,
+      "sha256": "91b00bb6616220fcdc8697f3e46a937c678d7d22f4122e627645fa3a34e12951"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/build_direct_target.py": {
+      "bytes": 1559,
+      "mode": 420,
+      "sha256": "45883d9e93ce4d8e86af585465c35145812ed8d61ad6545108fd8240e3ffe417"
+    },
+    "hia/tools/direct_target.py": {
+      "bytes": 12500,
+      "mode": 420,
+      "sha256": "944d6912a734c6f2cd59e101123b07ca43f8751e2ee2385f30cc072d350f4ef8"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "mode": 420,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "mode": 420,
+      "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "mode": 420,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "mode": 420,
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "bytes": 243186,
+      "mode": 420,
+      "sha256": "25fc500bc8f7f4b14af2582b30c404a71ed7949e8b8ed4e74192ea12c89b2053"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "mode": 420,
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-transport/build.rs": {
+      "bytes": 11466,
+      "mode": 420,
+      "sha256": "d71594ecd5ec2da74dfa0a0a545c79ef33187cb84225222916f70e6f05e2a2ca"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_timeout.rs": {
+      "bytes": 4287,
+      "mode": 420,
+      "sha256": "04c60d647ed7e8d7906d176c154b522f2401534a5d8826afccd56e6b4675679b"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_timeout_aarch64.rs": {
+      "bytes": 7758,
+      "mode": 420,
+      "sha256": "635318d8c257ea818c8b43003eb1dc5df81fc5be5ebd19ac5941f8408a568861"
+    },
+    "trillionnium/crates/trnm-transport/examples/socket_setup_profile.rs": {
+      "bytes": 4151,
+      "mode": 420,
+      "sha256": "453d2400ea8fa56e08deb39d8df1e5249af194d7ba7b974509e5e28f1a1c98cd"
+    },
+    "trillionnium/crates/trnm-transport/src/lib.rs": {
+      "bytes": 21739,
+      "mode": 420,
+      "sha256": "5edfaefac16c317e9374735078e8367452fc0509b20173e7c0d831586117cfd2"
+    },
+    "trillionnium/crates/trnm-transport/src/socket_timeout.rs": {
+      "bytes": 12935,
+      "mode": 420,
+      "sha256": "fd26bb1b7789978393aaa8ec8c04177094e583dac94271566d89f4be41ff055b"
+    }
+  },
+  "syscall_transport_only": true,
+  "target": "aarch64-unknown-linux-gnu",
+  "target_component_execution_qualified": false
+}

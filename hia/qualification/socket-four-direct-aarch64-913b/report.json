@@ -1,0 +1,422 @@
+{
+  "actual_jobs": {
+    "arm64": "1a2aa594067-d253-21279",
+    "source_gates": "1a2aa603a83-d253-21367",
+    "x64": "1a2aa563ba4-d253-2121e"
+  },
+  "actual_parent_metadata_and_evidence_retained": true,
+  "arm64_original_result_identity": {
+    "bytes": 267709,
+    "sha256": "712a0bbc983129a40997e2a40fd9c0e67f16de7e1bac3c04fc1a3b52a8817e39"
+  },
+  "artifact_archive": {
+    "identity": {
+      "bytes": 893912,
+      "sha256": "94adfa6614032536109be9458f04fc511fe5dcd8b32f3e459314e5b706be8712"
+    },
+    "members": 418,
+    "path": "artifacts.tar.xz"
+  },
+  "base": "453fdc4fd88f02f4cf61ea68dd5570372fa865b7",
+  "base_tree": "8a325d0ed9a9caae26da7adaee1a91c04ae73d71",
+  "default_twelve_selected_symbols_absent": true,
+  "migration": {
+    "all_hia_source_files": 1140,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 282,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "original_five_x64_archives_byte_identical": true,
+  "original_runtime_index_identity": {
+    "bytes": 80597,
+    "sha256": "b74b4b7ec30a3dc2c14a19cda1805711bc08950ec5a5cd75a54957487a1e1435"
+  },
+  "original_source_gates_identity": {
+    "bytes": 25566,
+    "sha256": "f5466a7721d00db73afc5f017678f5bcd3aba246e83327988114b6327365fb64"
+  },
+  "product_sources": {
+    "hia/platform/socket_setup_aarch64_v1/CONTRACT.md": {
+      "blob": "f44af52470cc54363633014f0ad143b78c0d20ca",
+      "identity": {
+        "bytes": 3519,
+        "sha256": "12360eee40a5fc231f24b4a2f2a872c60caa2df34e473205351dc4a0feb9ad3d"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "hia/platform/socket_setup_aarch64_v1/static_build.py": {
+      "blob": "a29d3f362edfc00a1757c79aaf934be459aadf05",
+      "identity": {
+        "bytes": 27065,
+        "sha256": "e116a7ce2ff0fc5f7ba3c6c0f7f40a02c0479beb43813b44d5694490f1a9e909"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/build.rs": {
+      "blob": "b1f18e257168a9486dd98fdab94692629a9d5f12",
+      "identity": {
+        "bytes": 11466,
+        "sha256": "d71594ecd5ec2da74dfa0a0a545c79ef33187cb84225222916f70e6f05e2a2ca"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/build_socket_nodelay_aarch64.rs": {
+      "blob": "5993acf9af23b0fd4cf1b4bcaacc1f519b9bfb07",
+      "identity": {
+        "bytes": 7758,
+        "sha256": "a7887aa97d71f412312620da9bdf77509f775f4c2a8d81cac027355f3776d0cd"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/build_socket_nonblocking_aarch64.rs": {
+      "blob": "c2aaaa325cc3af6a7e55c3b3fbc13d0a77c8afeb",
+      "identity": {
+        "bytes": 7984,
+        "sha256": "8d33d089ab1e2ccd7c72a9388d9ddb36dbbde4ea0eb3d013462acdb418143be9"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/build_socket_peer_addr_aarch64.rs": {
+      "blob": "2e402e6d24a2b49e16f0373a98dbe3c80558c208",
+      "identity": {
+        "bytes": 7908,
+        "sha256": "f23ebf614c6f5ee43e2280fed4ff850ebc03d66097ae4f316407a279f40de109"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/build_socket_timeout_aarch64.rs": {
+      "blob": "72030335d75d33bfd8df775f7a98093b172f5a59",
+      "identity": {
+        "bytes": 7758,
+        "sha256": "635318d8c257ea818c8b43003eb1dc5df81fc5be5ebd19ac5941f8408a568861"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/examples/socket_setup_profile.rs": {
+      "blob": "cd367db1cdb1a5af74d0315c043dbe1e281a104b",
+      "identity": {
+        "bytes": 4151,
+        "sha256": "453d2400ea8fa56e08deb39d8df1e5249af194d7ba7b974509e5e28f1a1c98cd"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nodelay_aarch64_archive.hex": {
+      "blob": "11b8f92b484e48d5727b1fcb899063483be6bafa",
+      "identity": {
+        "bytes": 19341,
+        "sha256": "29bd348a8a69ecbedfb65961ca88505c5a84f7dedb4755b1ceec03e89b45d170"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nodelay_aarch64_binding.rs": {
+      "blob": "effeb8447e24f893df9814cbe3892790abe91e33",
+      "identity": {
+        "bytes": 5434,
+        "sha256": "6ead0f4cd60609ef85a2345cbb82f2c00853cfcf038900492ef2a4854a958564"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nodelay_aarch64_manifest.json": {
+      "blob": "38cfd5203dc8bc88f4bd8acc7c011539d55413b9",
+      "identity": {
+        "bytes": 28497,
+        "sha256": "ce7c9a229ea3b7856f97e883075177b32cc4a53b2873ca216a37597bcaad23dd"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest": {
+      "blob": "6f3f8bac5655c36d648eb5e257246e67b6063bf0",
+      "identity": {
+        "bytes": 3240,
+        "sha256": "d82ed91abc71f2ca2639eb5ca314817c787e7c54f658b8a1ed74deebfea746f9"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nonblocking_aarch64_archive.hex": {
+      "blob": "86947a641d4927ae2f36879352c37cd813a93476",
+      "identity": {
+        "bytes": 18021,
+        "sha256": "cef52c4030953b4cae0b462714736beeb7cfd2c9f194a6cadd4f69f72ac85a1c"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nonblocking_aarch64_binding.rs": {
+      "blob": "5fdba5c39a1250bdc3b5f4367a81e7011a2cbea0",
+      "identity": {
+        "bytes": 5072,
+        "sha256": "6651e1648c56af14de181074ef2c9d0c54c3a45320cd721a3fdd98b5ed762bf5"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nonblocking_aarch64_manifest.json": {
+      "blob": "9fadde0eba124d5fe8a06ada3e74bda44405ce7d",
+      "identity": {
+        "bytes": 28021,
+        "sha256": "ea8aa451b2a165440d6fa8eb10d9a405df6f8f87703d38ae13f01793ac3ca6f6"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest": {
+      "blob": "aac32b21c70c2ef9e63bc3d39c343129ca3202be",
+      "identity": {
+        "bytes": 2778,
+        "sha256": "0980421365432c44a68d01553dfd004246d514575a630452eee1fd636033b709"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_peer_addr_aarch64_archive.hex": {
+      "blob": "d93f7d00f98d7dfb75b839a99e95297d9ee694e3",
+      "identity": {
+        "bytes": 27113,
+        "sha256": "afd2de0af96845a8c285b695af625583d57b62aae9f7eb2f4ed6ff279adee05e"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_peer_addr_aarch64_binding.rs": {
+      "blob": "048d17cde335729335392267b17721e3c789cb09",
+      "identity": {
+        "bytes": 6484,
+        "sha256": "788667638c9d80b67c725d8e688a9c49b95647368ba2e3406e673b941722bc60"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_peer_addr_aarch64_manifest.json": {
+      "blob": "9349447724f2c5df7cdf4526972581a2e65057e8",
+      "identity": {
+        "bytes": 30578,
+        "sha256": "1a3c6a5c5795cb22cede749fd6f7b0cc3d4ccd814e864cc128c0d5dded2c2eac"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest": {
+      "blob": "c3ffe7e748bf917e50e186029e657966320f30aa",
+      "identity": {
+        "bytes": 4066,
+        "sha256": "a3a5bd3d3276f93a365e7982283ed096bfe65007bdfb6ab6c3768a62a846934a"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_timeout_aarch64_archive.hex": {
+      "blob": "7bda338acc2a4f826acecfdffd85773e0c89378c",
+      "identity": {
+        "bytes": 30269,
+        "sha256": "4d7d3f0e4f78eb1f686b0caff941fdebdb67742c4e15eda3751483c0924e6793"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_timeout_aarch64_binding.rs": {
+      "blob": "f974b6b865932cdd0ebd56116ebea0666d734003",
+      "identity": {
+        "bytes": 5612,
+        "sha256": "a7a2a3b019255abf7c571dd92b857637f32e59efbeea5bd67224e54ca5973f1e"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_timeout_aarch64_manifest.json": {
+      "blob": "a3c089620314a21b7f58e7ad63d1d0997b52a1be",
+      "identity": {
+        "bytes": 28736,
+        "sha256": "571e4f94d8cbf97ee29399bd7495d336666c6d837b986e391d6192b8cfd75fe4"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest": {
+      "blob": "7021be33388461b37dc3ec1af352173a7796d6c5",
+      "identity": {
+        "bytes": 3278,
+        "sha256": "ee064938803baa035796e513d6b99bf717d194a71dbeaa42f131b8def53b056c"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/tcp_frame_aarch64_binding.rs": {
+      "blob": "ccb5855561ab996f538781ecb29790464a74b322",
+      "identity": {
+        "bytes": 4364,
+        "sha256": "91343cc223f1d72dc5e822192b5ddc9094636a02c71c60debc15da84c4fffdd7"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/tcp_frame_aarch64_manifest.json": {
+      "blob": "8a1e2a3fe7d51987efc3fb109ddc58b388b8895e",
+      "identity": {
+        "bytes": 31119,
+        "sha256": "1ba1af15f1f76ae9618c7f9809b161378ba2243ddc07bd18525e79cd5179fb8e"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    },
+    "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest": {
+      "blob": "598605c038a5805141849bf0225d3eb0f56e432c",
+      "identity": {
+        "bytes": 3272,
+        "sha256": "9acacb1c1de259d96f24bb936722abb857cbfa5ab590a75ae052675d91feac61"
+      },
+      "mode": "100644",
+      "posix_mode": 420
+    }
+  },
+  "qualification_reexecuted_during_publication": false,
+  "receipt_output_projection_only": true,
+  "research_targets": [],
+  "retained_failed_attempts": [
+    {
+      "exit_code": 1,
+      "included_in_archive": true,
+      "job_id": "1a2aa39ac45-d253-20eb3",
+      "original_result_identity": {
+        "bytes": 912,
+        "sha256": "9235e406ede3d46f92ab4f3d57bc7b5fb084a1351256873bef2c303bcd1b3739"
+      },
+      "original_result_retained_at_source": true,
+      "relabelled_as_pass": false,
+      "scope": "The first emission observer rejected an incorrect stock-lock identity literal before direct emission. The original failure remains unchanged; later emission used the actual unchanged stock-lock identity.",
+      "stage": "preliminary_direct_r1"
+    },
+    {
+      "exit_code": 1,
+      "included_in_archive": true,
+      "job_id": "1a2aa4ea52f-d253-21136",
+      "original_result_identity": {
+        "bytes": 55226,
+        "sha256": "7791f0fe0c3d5d38fb31b0bd14892a4aec006b3abe1b8fa08ca2b67099b73a0a"
+      },
+      "original_result_retained_at_source": true,
+      "relabelled_as_pass": false,
+      "scope": "The first source version passed default tests and ordinary examples, then Clippy rejected two literal Some(...).unwrap() expressions in the new example. Five example lines were corrected without changing test inputs or assertions; all final ARM and x64 commands were rerun on the same final source.",
+      "stage": "arm_qualification_r1"
+    },
+    {
+      "exit_code": 1,
+      "included_in_archive": false,
+      "job_id": "1a2aa4e0a84-d253-21123",
+      "original_result_identity": {
+        "bytes": 47488,
+        "sha256": "017d224b84c0f6e47796572ec22734af71bc3b062f80f79de72a964672c68585"
+      },
+      "original_result_retained_at_source": true,
+      "relabelled_as_pass": false,
+      "scope": "The original x64 report is retained on its original host. It records the same initial example Clippy rejection. Its complete original durable stdout, stderr and terminal are included here, and its result identity is bound without relabelling it as a final pass.",
+      "stage": "x64_qualification_r1"
+    },
+    {
+      "exit_code": 1,
+      "included_in_archive": true,
+      "job_id": "1a2aa56fdbf-d253-2122d",
+      "original_result_identity": {
+        "bytes": 84387,
+        "sha256": "cf34b01c031fd52388c9beebc6230bf1f108a9bf161c524e92ba70c9e7639d5d"
+      },
+      "original_result_retained_at_source": true,
+      "relabelled_as_pass": false,
+      "scope": "The final product source passed all default commands and compiled selected objects. An original peer-address test then attempted a relative fixture file in the deliberately read-only source directory. Only the external test working-directory placement was corrected to a fresh writable fixture directory; the final complete ARM run preserved the identical production and test bytes.",
+      "stage": "arm_qualification_r2"
+    }
+  ],
+  "retained_tcp_two_object_rx_binding": true,
+  "same_qualified_shared_product_sources": true,
+  "schema": "trnm.socket-four.direct-arm64-and-retained-x64-qualification.v1",
+  "scope": {
+    "arm64": {
+      "clippy_runs": 2,
+      "full_crate_test_builds": 2,
+      "ordinary_example_builds": 4,
+      "ordinary_example_executions": 4,
+      "original_pure_tests_per_profile": 13,
+      "original_socket_tests_selected": 16,
+      "original_standalone_suites_reexecuted": false,
+      "positive_build_guard_runs": 2,
+      "rejected_build_guard_cases": 23,
+      "retained_public_tcp_tests_selected": 8,
+      "selected_socket_ordinary_native_objects": 8,
+      "selected_tcp_ordinary_native_objects": 2,
+      "selected_unit_native_objects": 8,
+      "tests_total": 50
+    },
+    "arm64_commands": 70,
+    "arm64_expected_build_rejections": 23,
+    "native_archives": 5,
+    "native_objects": 10,
+    "new_socket_components": 4,
+    "open_global_gates": 9,
+    "product_changed_paths": 27,
+    "publication_product_source_count": 10783,
+    "qualified_arm64_source_count": 10776,
+    "qualified_x64_source_count": 3073,
+    "retired_packages": 0,
+    "self_hosted_arm64_compiler": false,
+    "whole_chain_native": false,
+    "whole_node_qualified": false,
+    "whole_worker_qualified": false,
+    "x64": {
+      "all_twelve_default_native_symbols_absent": true,
+      "clippy_runs": 2,
+      "configurations": 2,
+      "default_tests": 13,
+      "full_crate_test_builds": 2,
+      "ordinary_builds": 4,
+      "ordinary_executions": 4,
+      "original_socket_tests": 16,
+      "retained_tcp_tests": 8,
+      "selected_socket_ordinary_native_objects": 8,
+      "selected_tcp_ordinary_native_objects": 2,
+      "selected_tests": 37,
+      "selected_unit_native_objects": 8,
+      "whole_node_ingress_executed": false
+    },
+    "x64_commands": 34
+  },
+  "selected_socket_unit_and_ordinary_eight_object_rx_binding": true,
+  "source_bytes_and_modes_unchanged": true,
+  "status": "ACTUAL_NATIVE_ARM64_AND_RETAINED_X64_COMPONENT_QUALIFIED",
+  "x64_original_result_identity": {
+    "bytes": 119877,
+    "sha256": "18ce3fa52b33ad33dcd70dd93fe2724863b5b1761d35027d627d6b9cde105a85"
+  }
+}
