@@ -226,6 +226,9 @@ class SourceBindingTests(unittest.TestCase):
                  "hia/qualification/old/report.json": b"{}\n",
                  "trillionnium/crates/new-owner/Cargo.toml": b'[package]\nname = "new-owner"\n',
                  "trillionnium/crates/new-owner/src/lib.rs": b"pub fn new_owner() {}\n"}
+        for archive in CARRIER.CURRENT_WORKER_ARCHIVES:
+            files[archive] = b"00\n"
+        files["trillionnium/crates/new-owner/unrelated.hex"] = b"00\n"
         for manifest in CARRIER.MANIFESTS:
             files[manifest] = CARRIER.encode({"sources": {"config/base.json": "historical source identity"}})
         for name, raw in files.items():
@@ -256,6 +259,23 @@ class SourceBindingTests(unittest.TestCase):
                          {"config/base.json": "historical source identity"})
         donor_paths = CARRIER.selected_paths(self.root, self.commit, "frozen_hia_donor")
         self.assertNotIn("hia/new_owner/dispatch.hepta", donor_paths)
+
+    def test_current_worker_archive_pair_is_explicit_and_domain_scoped(self):
+        native = "trillionnium/crates/trnm-worker-task-state-boundary/native/"
+        expected = {native + owner + "_selfhost.hex" for owner in ("worker_clock", "worker_decisions")}
+        current = CARRIER.selected_paths(self.root, self.commit, "current")
+        donor = CARRIER.selected_paths(self.root, self.commit, "frozen_hia_donor")
+        self.assertEqual({name for name in current if name.endswith(".hex")}, expected)
+        self.assertTrue(expected.isdisjoint(donor))
+
+    def test_current_worker_archive_missing_from_tree_is_refused(self):
+        for archive in CARRIER.CURRENT_WORKER_ARCHIVES:
+            with self.subTest(archive=archive):
+                self.git("rm", "--cached", "--", archive)
+                tree = self.git("write-tree").decode().strip()
+                self.git("read-tree", self.commit)
+                with self.assertRaisesRegex(ValueError, "absent or nonregular Git input"):
+                    CARRIER.selected_paths(self.root, tree, "current")
 
     def test_dirty_source_and_wrong_commit_are_refused(self):
         with self.assertRaisesRegex(ValueError, "source commit differs"):

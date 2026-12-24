@@ -26,6 +26,12 @@ LEGACY_INVENTORY = "trillionnium/crates/trnm-pon-node/examples/support/distribut
 RUNTIME = "scripts/source_carrier_v3/runtime.rs"
 SCHEMA = "trnm.distributed-source-carrier.v3"
 DOMAINS = ("current", "frozen_hia_donor")
+# The current decisions profile consumes both local archives in addition to
+# its source declarations. Keep these out of the immutable donor inventory.
+CURRENT_WORKER_ARCHIVES = (
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex",
+)
 MAX_FILE = 64 * 1024 * 1024
 MAX_TOTAL = 1024 * 1024 * 1024
 MAX_FILES = 50_000
@@ -173,6 +179,7 @@ def selected_paths(root, commit, domain):
             paths.add(name)
     if domain == "current":
         paths.update(("scripts/distributed_source_carrier_v3.py", RUNTIME))
+        paths.update(CURRENT_WORKER_ARCHIVES)
     require(len(paths) <= MAX_FILES, "source roster exceeds bound")
     for name in paths:
         canonical_path(name)
