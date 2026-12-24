@@ -1,0 +1,92 @@
+{
+  "all_other_original_functions_byte_equal": true,
+  "checker": {
+    "bytes": 16914,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1/hia/tools/check_migration.py",
+    "sha256": "892b759f21e0899b6e0574626d3da7f6f5f79ff570e52de2a53ce8b7e2fbcdce"
+  },
+  "new_worker_owners": [
+    "platform/worker-group-signal-v1",
+    "platform/worker-pidfd-v1",
+    "platform/worker-waitid-v1"
+  ],
+  "new_worker_pairs": 18,
+  "original_checker": {
+    "bytes": 15150,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/originals-r1/hia/tools/check_migration.py",
+    "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
+  },
+  "original_node_pairs": 26,
+  "positives": [
+    {
+      "exact_pairs": 6,
+      "owner": "platform/worker-waitid-v1"
+    },
+    {
+      "exact_pairs": 6,
+      "owner": "platform/worker-pidfd-v1"
+    },
+    {
+      "exact_pairs": 6,
+      "owner": "platform/worker-group-signal-v1"
+    }
+  ],
+  "product_execution": false,
+  "production_source_written": false,
+  "rejections": [
+    {
+      "case": "platform/worker-waitid-v1:unlisted-other-production-source",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/src/main.rs"
+    },
+    {
+      "case": "platform/worker-waitid-v1:missing-registered-component-test",
+      "error": "Retained Node test witness roster differs"
+    },
+    {
+      "case": "platform/worker-waitid-v1:wrong-owner-specific-helper",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs"
+    },
+    {
+      "case": "platform/worker-pidfd-v1:unlisted-other-production-source",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/src/main.rs"
+    },
+    {
+      "case": "platform/worker-pidfd-v1:missing-registered-component-test",
+      "error": "Retained Node test witness roster differs"
+    },
+    {
+      "case": "platform/worker-pidfd-v1:wrong-owner-specific-helper",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs"
+    },
+    {
+      "case": "platform/worker-group-signal-v1:unlisted-other-production-source",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/src/main.rs"
+    },
+    {
+      "case": "platform/worker-group-signal-v1:missing-registered-component-test",
+      "error": "Retained Node test witness roster differs"
+    },
+    {
+      "case": "platform/worker-group-signal-v1:wrong-owner-specific-helper",
+      "error": "Unregistered external migration test witness: trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs"
+    },
+    {
+      "case": "premature-retirement",
+      "error": "Unwitnessed runtime owner integration or retirement"
+    },
+    {
+      "case": "duplicate-current-owner",
+      "error": "Duplicate or invalid HIA component identity"
+    }
+  ],
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.witness-authorities.v1",
+  "source_inventory": [
+    558,
+    269,
+    1127
+  ],
+  "status": "PASS_FINITE_SOURCE_WITNESS_CONTROLS"
+}

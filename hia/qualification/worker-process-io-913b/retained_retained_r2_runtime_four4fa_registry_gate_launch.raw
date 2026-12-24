@@ -1,0 +1,37 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import hashlib,json,os,stat,subprocess\nfrom pathlib import Path\nR=Path(\"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1\");W=R/\"worktree-r1\";O=R/\"original-registry-gate-r1\";O.mkdir()\ndef ref(p):\n b=p.read_bytes();return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(p.stat().st_mode)}\ndef put(p,b):\n with p.open(\"xb\") as f:f.write(b)\n os.chmod(p,0o600);assert p.read_bytes()==b;return ref(p)\nargv=[\"/usr/bin/python3.12\",\"-B\",\"hia/tools/check_migration.py\"];env={\"PATH\":\"/usr/bin:/bin\",\"LC_ALL\":\"C.UTF-8\",\"PYTHONDONTWRITEBYTECODE\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_NO_LAZY_FETCH\":\"1\"}\np=W/\"hia/tools/check_migration.py\";before=ref(p)\nr=subprocess.run(argv,cwd=W,env=env,capture_output=True,timeout=90)\nd={\"schema\":\"trnm.worker-process-io4fa.original-registry-gate.v1\",\"argv\":argv,\"cwd\":str(W),\"environment\":env,\"exit_code\":r.returncode,\"checker\":before,\"stdout\":put(O/\"stdout.raw\",r.stdout),\"stderr\":put(O/\"stderr.raw\",r.stderr),\"source_written\":False,\"research_targets\":[]}\nassert before==ref(p)\nprint(json.dumps({\"result\":put(O/\"result.json\",(json.dumps(d,indent=2,sort_keys=True)+\"\\n\").encode()),\"exit_code\":r.returncode,\"stdout\":r.stdout.decode(),\"stderr\":r.stderr.decode()}))\n"
+    ],
+    "created_unix_ms": 1798114962960,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "LC_ALL",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a800ee10-d253-1c0b9",
+    "idempotency_key": "chain913b-worker-four4fa-original-registry-gate-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a800ee10-d253-1c0b9",
+    "request_digest": "096b1fd6ea970d24eb3cea171eb0e3a9bfd2c875ac47c68704addf4c71b8e7a0",
+    "request_fingerprint": 678671176768621860,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a800ee10-d253-1c0b9"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a800ee10-d253-1c0b9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

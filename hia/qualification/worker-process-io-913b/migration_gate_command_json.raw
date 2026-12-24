@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "hia/tools/check_migration.py"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/source-fixture",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 0,
+  "finished_unix_ns": 1798120616225363716,
+  "launch_error": null,
+  "name": "original-complete-migration-gate",
+  "started_unix_ns": 1798120588475916976,
+  "stderr": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/stderr.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 686,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/stdout.raw",
+    "sha256": "71b550d84ce2145115e556f12825b9a5fbd992e6fbbea997072f8c6ea5cdccb4"
+  },
+  "timed_out": false
+}

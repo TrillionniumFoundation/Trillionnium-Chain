@@ -112,10 +112,41 @@ _NODE_TEST_WITNESSES = {
 }
 
 
+# Finite actual Worker process-I/O caller witnesses. These are test/caller
+# authorities only: native sources remain inside hia/ and cannot use this list.
+_WORKER_PROCESS_IO_TEST_WITNESSES = {
+    "platform/worker-waitid-v1": frozenset({
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia_tests.rs",
+    }),
+    "platform/worker-pidfd-v1": frozenset({
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs",
+    }),
+    "platform/worker-group-signal-v1": frozenset({
+        "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+        "trillionnium/crates/trnm-worker-agent/build.rs",
+        "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs",
+        "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs",
+    }),
+}
+
+
 def external_test_witnesses(records):
     """Validate exact pre-existing Node boundary caller authorities, not native sources."""
     present = {row["id"] for row in records}
-    expected = {(owner, path) for owner, paths in _NODE_TEST_WITNESSES.items()
+    authorities = {**_NODE_TEST_WITNESSES, **_WORKER_PROCESS_IO_TEST_WITNESSES}
+    expected = {(owner, path) for owner, paths in authorities.items()
                 if owner in present for path in paths}
     observed = set()
     for row in records:

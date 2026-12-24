@@ -1,0 +1,18 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/complete-source-map-r2.py"
+  ],
+  "cwd": "/home/qian-qi",
+  "env": {
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "chain913b-worker-four4fa-source-completion-r2",
+  "timeout_seconds": 180,
+  "cpu_quota_percent": 75,
+  "memory_max_bytes": 536870912,
+  "nice": 10
+}

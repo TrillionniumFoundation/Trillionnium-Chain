@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "hia/tools/check_migration.py"
+  ],
+  "checker": {
+    "bytes": 15150,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/worktree-r1/hia/tools/check_migration.py",
+    "sha256": "6f2639eacf679926de28b8aecfef821d4ec46c187b600d96ec0aa3142d156697"
+  },
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/worktree-r1",
+  "environment": {
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LC_ALL": "C.UTF-8",
+    "PATH": "/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "exit_code": 2,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.original-registry-gate.v1",
+  "source_written": false,
+  "stderr": {
+    "bytes": 95,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/original-registry-gate-r1/stderr.raw",
+    "sha256": "9c6a61b1649d70c2b7aaf22be31bbd44d8bee254d25d50cb144f2236f7144e7e"
+  },
+  "stdout": {
+    "bytes": 0,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/original-registry-gate-r1/stdout.raw",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

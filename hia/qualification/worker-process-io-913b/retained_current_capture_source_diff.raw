@@ -1,0 +1,84 @@
+--- /home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r3/candidate-r1/capture-worker-process-io.py
++++ /home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/candidate-r1/capture-worker-process-io.py
+@@ -4,6 +4,8 @@
+ from __future__ import annotations
+ import argparse,copy,hashlib,importlib.util,json,os,re,stat,struct,subprocess,sys,types
+ from pathlib import Path
++from concurrent.futures import ThreadPoolExecutor
++from threading import Lock
+ sys.dont_write_bytecode=True
+ INPUT_SCHEMA="trnm.worker-process-io4fa.component-capture-inputs.v1"
+ CAPTURE_SCHEMA="trnm.worker-process-io4fa.component-source-capture.v1"
+@@ -28,6 +30,7 @@
+  "TRNM_WORKER_WAITID_PROFILE","TRNM_WORKER_PIPE_DRAIN_PROFILE")
+ CHECKOUT=None
+ TRACKED={}
++_TRACKED_LOCK=Lock()
+ REPORTS={}
+ def require(ok,message):
+  if not ok:raise ValueError(message)
+@@ -63,8 +66,9 @@
+  frame=tuple(getattr(after,k) for k in attrs)
+  require(all(getattr(before,k)==getattr(after,k) for k in attrs),"Evidence changed while read")
+  mode=stat.S_IMODE(after.st_mode);observed={"identity":identity(raw),"posix_mode":mode,"frame":frame}
+- require(str(p) not in TRACKED or TRACKED[str(p)]==observed,"An original input changed during validation")
+- TRACKED[str(p)]=observed
++ with _TRACKED_LOCK:
++  require(str(p) not in TRACKED or TRACKED[str(p)]==observed,"An original input changed during validation")
++  TRACKED[str(p)]=observed
+  return raw,{"path":str(p),**identity(raw),"mode":mode}
+ def fixed(row):
+  raw,actual=read(row["path"])
+@@ -74,9 +78,11 @@
+  return raw
+ def document(row):return strict_json(fixed(row))
+ def recheck():
+- for name,old in list(TRACKED.items()):
+-  raw,actual=read(name)
++ with _TRACKED_LOCK:observed=list(TRACKED.items())
++ def recheck_one(item):
++  name,old=item;raw,actual=read(name)
+   require(identity(raw)==old["identity"] and actual["mode"]==old["posix_mode"],"Evidence interval changed")
++ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(recheck_one,observed))
+ def git_blob(raw):
+  return hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+ def source_row(raw,mode):
+@@ -98,10 +104,10 @@
+  return result
+ def snapshot(root,names):
+  require(namespace(root)==set(names),"Complete actual source namespace differs")
+- result={}
+- for name in sorted(names):
+-  relative(name);raw,row=read(root/name);result[name]=source_row(raw,row["mode"])
+- return result
++ def read_one(name):
++  relative(name);raw,row=read(root/name)
++  return name,source_row(raw,row["mode"])
++ with ThreadPoolExecutor(max_workers=8) as pool:return dict(pool.map(read_one,sorted(names)))
+ def parent_tree():
+  env={"PATH":"/usr/bin:/bin","LANG":"C.UTF-8","LC_ALL":"C.UTF-8","GIT_OPTIONAL_LOCKS":"0",
+   "GIT_NO_LAZY_FETCH":"1","GIT_NO_REPLACE_OBJECTS":"1","GIT_TERMINAL_PROMPT":"0"}
+@@ -390,7 +396,10 @@
+   p=Path(row["path"]);f=p
+   for _ in name.split("/"):f=f.parent
+   require(fixture_root is None or fixture_root==f,"Migration fixture paths have different roots");fixture_root=f
+-  raw=fixed(row);require(source_row(raw,TRACKED[row["path"]]["posix_mode"])==sources[name],"Migration fixture differs from actual component source")
++ def verify_fixture_one(item):
++  name,row=item;raw=fixed(row)
++  require(source_row(raw,TRACKED[row["path"]]["posix_mode"])==sources[name],"Migration fixture differs from actual component source")
++ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(verify_fixture_one,fixture_map.items()))
+  require(fixture_root is not None and fixture_root!=Path(c["worktree"]),"Independent migration fixture required")
+  history=gate["unchanged_parent_history_inputs"]
+  require(set(history)==set(parent["sources"]) and len(history)==3 and not(set(history)&set(sources)),"Separate historical input roster differs")
+@@ -614,8 +623,10 @@
+  require(snapshot(root,doc["sources"])==doc["sources"],"Complete captured source bytes/modes differ")
+  reports=root.parent/"reports"
+  require(namespace(reports)=={x["filename"] for x in doc["original_reports"].values()},"Original report snapshot namespace differs")
+- for role,item in doc["original_reports"].items():
++ def verify_report_one(entry):
++  role,item=entry
+   require(Path(item["captured"]["path"])==reports/item["filename"] and fixed(item["captured"])==fixed(item["original"]),"Original report bytes were changed or relabelled")
++ with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(verify_report_one,doc["original_reports"].items()))
+  recheck()
+ def _validate_capture_for_publication(inputs_ref,capture_ref):
+  c,expected=observe(inputs_ref)

@@ -1,0 +1,84 @@
+{
+  "jobs": {
+    "capture_parallel_definition": {
+      "launch": {
+        "bytes": 6167,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/capture_parallel_definition-launch.json",
+        "sha256": "b13f0c71fbd8d2b51628a3de9e9145d9e534d67f0ba2ab187660cdbbb4bdbaba"
+      },
+      "request": {
+        "bytes": 72450,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/capture_parallel_definition-request.json",
+        "sha256": "cfc13622a1cb13190ee3a4949aeb274dec61ce62a3998fe5a467e02097ddb375"
+      },
+      "streams": {
+        "bytes": 3559,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/capture_parallel_definition-streams.json",
+        "sha256": "1b78d3d26cb91eb90d30d70d691e543c90325273aa85c5028c33e7154b0df105"
+      },
+      "terminal": {
+        "bytes": 905,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/capture_parallel_definition-terminal.json",
+        "sha256": "2170992ad78d9b2a3631b3c82f52e96378ba93485fb92b579aa0339a2af9ba55"
+      }
+    },
+    "four4fa_r3_migration_completion": {
+      "launch": {
+        "bytes": 1365,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_migration_completion-launch.json",
+        "sha256": "0e78e1d0264acc5c5c61f670527f1a83496c5041dff81f1576d3d3c6c9a8c82f"
+      },
+      "request": {
+        "bytes": 500,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_migration_completion-request.json",
+        "sha256": "0b4f6ce64ead4c5c417d517aeb9944973781475c1ad413c9f275b90f8e27bc0b"
+      },
+      "streams": {
+        "bytes": 2456,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_migration_completion-streams.json",
+        "sha256": "c88cdc3501c1e2a1a712ae54c3ccaaecd5674f1790a66307457ad2c19132fec7"
+      },
+      "terminal": {
+        "bytes": 905,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_migration_completion-terminal.json",
+        "sha256": "6f6d64b153ef2f56cdfc7fb4b8572f0375ba9e03213508780c596c1653924dc2"
+      }
+    },
+    "four4fa_r3_validation": {
+      "launch": {
+        "bytes": 1358,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_validation-launch.json",
+        "sha256": "4ae3328142e075aeb4de98092b841a2e2494e5e454532c1eac84cd5449689aeb"
+      },
+      "request": {
+        "bytes": 493,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_validation-request.json",
+        "sha256": "622d0a61696eda54d839ddd55ddf23eb12e0fae7393317f27977db7e92bfb4df"
+      },
+      "streams": {
+        "bytes": 2005,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_validation-streams.json",
+        "sha256": "907b70a74f51884e270b3a8fbdf96385d0ecde3af725d7d22a54969776176d3b"
+      },
+      "terminal": {
+        "bytes": 905,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/final-component-handoff-r1/runtime-originals/four4fa_r3_validation-terminal.json",
+        "sha256": "932ca59ab1d71005e1f2552253bac446cb0ad7492ec138ba19fb2af0fd3fc21e"
+      }
+    }
+  },
+  "original_text_preserved_verbatim": true,
+  "schema": "trnm.worker-process-io4fa.original-runtime-api.v1"
+}

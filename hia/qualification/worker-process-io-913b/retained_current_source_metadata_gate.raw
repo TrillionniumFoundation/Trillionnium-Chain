@@ -1,0 +1,57 @@
+{
+  "capture_control": {
+    "bytes": 54423,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r3/candidate-r1/capture-worker-process-io.py",
+    "sha256": "5e37d7b2b919e5c45d9c72d0d146529010851a3d42a44f5201ec5322a7df5841"
+  },
+  "component_products_executed": false,
+  "metadata_evidence": {
+    "complete_source_inverse": {
+      "identity": {
+        "bytes": 3114289,
+        "sha256": "8fd673f3c302c87c40da545d311c0ed7e096932cbb5936141ea4709fd0d4fb20"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/source-completion-r3/corpus-metadata-inverse.json"
+    },
+    "cryptographic_acceptance": false,
+    "fresh_component_validation_required": true,
+    "historical_fields_relabelled": false,
+    "modified_source_pin_paths": [
+      "config/hia-migration-additions-v2.json"
+    ],
+    "previous_component_capture": {
+      "identity": {
+        "bytes": 2129926,
+        "sha256": "6854c52d385eacade3aa35aa5a4b667d66d0e6e96db9eecaacd1ac0213af32e2"
+      },
+      "path": "/data/chain-hia-913b-worker-process-io4fa-component-capture-r1/result.json"
+    },
+    "previous_staged_publication_failure": {
+      "identity": {
+        "bytes": 316,
+        "sha256": "477c9ab678e8c7977b9e5011c47ec2713f008feb85dfd6ff1892aab97c172315"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-publication-evidence-r1/commands/083-original-final-staged-preflight/stderr.raw"
+    },
+    "production_activation": false,
+    "required_paths_unchanged": 3660,
+    "source": "config/pon/pq-cross-branch-corpus-v1.json",
+    "unchanged_source_pins": 3755,
+    "whole_chain_qualified": false
+  },
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.current-metadata-gate-validation.v1",
+  "source_definition": {
+    "identity": {
+      "bytes": 25886,
+      "sha256": "03ef9e0af0b3398a1c9ecb6142b08fdf5b143efe8b0c8433c637cffaf5a6d037"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/source-completion-r3/result.json"
+  },
+  "status": "SOURCE_IDENTITY_METADATA_GATE_PASS",
+  "strict_current_metadata_fields_checked": true,
+  "whole_chain_qualified": false,
+  "whole_source_capture_executed": false,
+  "whole_worker_qualified": false
+}

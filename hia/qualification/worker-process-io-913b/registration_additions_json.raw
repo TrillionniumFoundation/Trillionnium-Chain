@@ -1,0 +1,80 @@
+[
+  {
+    "id": "platform/worker-pipe-borrowed-v1",
+    "node_integration_complete": false,
+    "retirement_accepted": false,
+    "scope": "Ordinary Worker borrowed ChildStdout/ChildStderr collection. HIA owns the per-stream eight-attempt loop, shared output-budget decisions, progress, EOF, EINTR/EAGAIN and errno classification, plus F_GETFL/F_SETFL selection. The adapter contains fixed syscalls and no collection or retry policy. Rust retains exact Vec append order, original Option owner drop and its original error families; no eager allocation or descriptor ownership transfer is introduced. Existing pure-step, caller and source-bound build evidence does not assert fresh full Worker qualification or publication.",
+    "sources": [
+      "hia/platform/worker_pipe_borrowed_v1/step.hepta"
+    ],
+    "tests": [
+      "hia/platform/worker_pipe_borrowed_v1/CONTRACT.md",
+      "hia/platform/worker_pipe_borrowed_v1/linux_x64.S",
+      "hia/platform/worker_pipe_borrowed_v1/static_build.py",
+      "hia/tests/rust_worker_pipe_borrowed_step.rs"
+    ]
+  },
+  {
+    "id": "platform/worker-waitid-v1",
+    "node_integration_complete": false,
+    "retirement_accepted": false,
+    "scope": "Explicitly selected ordinary Linux x86-64 Worker waitid boundary. Real HIA source chooses P_PID WEXITED|WNOHANG|WNOWAIT for two leader observations and P_PIDFD WEXITED|WNOHANG for one already-classified adopted-child reap, then classifies the original si_pid and exact raw errno. A thin one-syscall adapter leaves every Child and OwnedFd with the original Rust owner, adds no retry/open/dup/close, and preserves original collector cleanup/deadline/error order. The install capability probe remains the original full WaitIdStatus path. Both default and selected complete Worker crate builds use the final same eleven source files; original fifteen collector cases and selected twenty-five collector/component cases pass, including eight real kernel errno controls, 4095 protocol errno values, leader/foreign-child preservation and pidfd lifetime. Source-bound native objects and complete loaded executable text are verified. No full Worker 9/27/36 qualification, actual publication parent, cross-target activation, Node completion, production activation or retirement is asserted.",
+    "sources": [
+      "hia/platform/worker_waitid_v1/step.hepta"
+    ],
+    "tests": [
+      "hia/platform/worker_waitid_v1/CONTRACT.md",
+      "hia/platform/worker_waitid_v1/abi_check.c",
+      "hia/platform/worker_waitid_v1/linux_x64.S",
+      "hia/platform/worker_waitid_v1/static_build.py",
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "trillionnium/crates/trnm-worker-agent/build.rs",
+      "trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia_tests.rs"
+    ]
+  },
+  {
+    "id": "platform/worker-pidfd-v1",
+    "node_integration_complete": false,
+    "retirement_accepted": false,
+    "scope": "Explicitly selected ordinary Linux x86-64 Worker pidfd acquisition. HIA validates the complete scalar request, selects the original flags zero and classifies one actual syscall result, preserving all raw errnos without retry. The thin syscall transport allocates no memory; a real success descriptor, including zero, is transferred exactly once into the original Rust OwnedFd. The two original installation and classified-descendant call sites preserve ownership classification, ESRCH race checking, wait/reap probes, cleanup deadlines and typed errors. Default and selected full Worker crate builds share these exact eleven sources: the original fifteen collector tests and selected thirty-two collector/component tests pass, including eight actual pidfd errno controls, descriptor-zero/drop/CLOEXEC/child identity and original Pipe/Waitid cases. All six actual native object text spans are checked in the selected executable, and all seven native symbols are absent from the default executable. This is a measured component candidate; it does not claim full Worker 9/27/36 qualification, a published parent, production activation, cross-target integration or gate retirement.",
+    "sources": [
+      "hia/platform/worker_pidfd_v1/step.hepta"
+    ],
+    "tests": [
+      "hia/platform/worker_pidfd_v1/CONTRACT.md",
+      "hia/platform/worker_pidfd_v1/abi_check.c",
+      "hia/platform/worker_pidfd_v1/linux_x64.S",
+      "hia/platform/worker_pidfd_v1/static_build.py",
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "trillionnium/crates/trnm-worker-agent/build.rs",
+      "trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs"
+    ]
+  },
+  {
+    "id": "platform/worker-group-signal-v1",
+    "node_integration_complete": false,
+    "retirement_accepted": false,
+    "scope": "Explicitly selected existing Linux x86-64 Worker process-group SIGKILL cleanup. Actual HIA source retains Rustix's exact wrapping signed PID negation, selects the original signal nine and classifies one actual kill syscall result. The thin transport has no retry, ownership rule, allocation or process discovery. The original caller group identity, Child and pidfd ownership, deadline, cleanup order and typed errno remain unchanged. Default and all-four-selected complete Worker crate builds use the same final eleven source files; the original fifteen collector tests and selected thirty-eight collector/component tests pass. Actual comparisons signal only groups and children created by the tests, cover live and exited-but-unreaped leaders, preserve a separately created group and all held pidfds, verify eight real kernel error controls and all 4095 ABI errno values, and check the selected collector performs exactly one native signal. All eight actual native object text spans are verified in the selected ELF and all nine native symbols are absent from default. No full Worker 9/27/36 qualification, actual publication parent, production activation, cross-target integration or gate retirement is asserted.",
+    "sources": [
+      "hia/platform/worker_group_signal_v1/step.hepta"
+    ],
+    "tests": [
+      "hia/platform/worker_group_signal_v1/CONTRACT.md",
+      "hia/platform/worker_group_signal_v1/abi_check.c",
+      "hia/platform/worker_group_signal_v1/linux_x64.S",
+      "hia/platform/worker_group_signal_v1/static_build.py",
+      "trillionnium/crates/trnm-worker-agent/Cargo.toml",
+      "trillionnium/crates/trnm-worker-agent/build.rs",
+      "trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs",
+      "trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs"
+    ]
+  }
+]

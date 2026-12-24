@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/prepare-complete-history-gate-r1.py"
+    ],
+    "created_unix_ms": 1798115784840,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "LC_ALL",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a80d7888-d253-1c35d",
+    "idempotency_key": "chain913b-worker-four4fa-complete-history-gate-fixture-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a80d7888-d253-1c35d",
+    "request_digest": "42855b1b1b1926a83c85f0441d95a412f61903d8f60a1e1454188af79f672bf0",
+    "request_fingerprint": 4793337550382638760,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a80d7888-d253-1c35d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a80d7888-d253-1c35d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

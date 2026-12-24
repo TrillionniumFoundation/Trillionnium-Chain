@@ -1,0 +1,19 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-B",
+    "-c",
+    "import hashlib,json,os,stat,subprocess\nfrom pathlib import Path\nR=Path(\"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1\");W=R/\"worktree-r1\";O=R/\"original-registry-gate-r1\";O.mkdir()\ndef ref(p):\n b=p.read_bytes();return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(p.stat().st_mode)}\ndef put(p,b):\n with p.open(\"xb\") as f:f.write(b)\n os.chmod(p,0o600);assert p.read_bytes()==b;return ref(p)\nargv=[\"/usr/bin/python3.12\",\"-B\",\"hia/tools/check_migration.py\"];env={\"PATH\":\"/usr/bin:/bin\",\"LC_ALL\":\"C.UTF-8\",\"PYTHONDONTWRITEBYTECODE\":\"1\",\"GIT_OPTIONAL_LOCKS\":\"0\",\"GIT_NO_LAZY_FETCH\":\"1\"}\np=W/\"hia/tools/check_migration.py\";before=ref(p)\nr=subprocess.run(argv,cwd=W,env=env,capture_output=True,timeout=90)\nd={\"schema\":\"trnm.worker-process-io4fa.original-registry-gate.v1\",\"argv\":argv,\"cwd\":str(W),\"environment\":env,\"exit_code\":r.returncode,\"checker\":before,\"stdout\":put(O/\"stdout.raw\",r.stdout),\"stderr\":put(O/\"stderr.raw\",r.stderr),\"source_written\":False,\"research_targets\":[]}\nassert before==ref(p)\nprint(json.dumps({\"result\":put(O/\"result.json\",(json.dumps(d,indent=2,sort_keys=True)+\"\\n\").encode()),\"exit_code\":r.returncode,\"stdout\":r.stdout.decode(),\"stderr\":r.stderr.decode()}))\n"
+  ],
+  "cwd": "/home/qian-qi",
+  "env": {
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "chain913b-worker-four4fa-original-registry-gate-r1",
+  "timeout_seconds": 120,
+  "cpu_quota_percent": 50,
+  "memory_max_bytes": 536870912,
+  "nice": 10
+}

@@ -1,0 +1,80 @@
+{
+  "actual_root_written": false,
+  "all_original_rejection_expressions_unchanged": true,
+  "all_original_rosters_iterations_and_result_equalities_retained": true,
+  "complete_inverse": {
+    "bytes": 222744,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/source-definition-r1/source-inverse.json",
+    "sha256": "21c1bbe80866094ba7971c2ac8365f85cbb1e9755aa7750887b61ce250ba449e"
+  },
+  "diff": {
+    "bytes": 4559,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/source-definition-r1/source.diff",
+    "sha256": "3e698b9f8bfe13ec147774d9f40a9412feaab610cf04b96f417473ee62e15819"
+  },
+  "modified_functions": [
+    "migration_evidence",
+    "read",
+    "recheck",
+    "snapshot",
+    "verify_captured_files"
+  ],
+  "original": {
+    "identity": {
+      "bytes": 54423,
+      "sha256": "5e37d7b2b919e5c45d9c72d0d146529010851a3d42a44f5201ec5322a7df5841"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r3/candidate-r1/capture-worker-process-io.py"
+  },
+  "products_reexecuted": false,
+  "read_workers": 8,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.capture-parallel-read-source-definition.v1",
+  "source": {
+    "bytes": 55002,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io4fa-capture-controls-r4/candidate-r1/capture-worker-process-io.py",
+    "sha256": "c38537ae03f7998941d1ef1b515556abca3ead4e69763fcc8458ca12f3ed1669"
+  },
+  "source_or_product_gate_removed": false,
+  "status": "SOURCE_DEFINED_NOT_EXECUTED",
+  "tracked_observation_comparison_and_update_atomic": true,
+  "unchanged_whole_functions": [
+    "_validate_capture_for_publication",
+    "add_report",
+    "administrative_state",
+    "api_documents",
+    "ar_members",
+    "command_rows",
+    "complete_source_contract",
+    "document",
+    "elf",
+    "feature_args",
+    "fixed",
+    "fresh_module",
+    "git_blob",
+    "has_reference",
+    "identity",
+    "main",
+    "namespace",
+    "native_artifacts",
+    "native_text",
+    "normalized_sources",
+    "observe",
+    "parent_tree",
+    "pin",
+    "product_evidence",
+    "publication_metadata_evidence",
+    "reference",
+    "relative",
+    "report_json",
+    "require",
+    "runtime_evidence",
+    "source_row",
+    "strict_json",
+    "validate_capture_for_publication",
+    "write_new"
+  ]
+}

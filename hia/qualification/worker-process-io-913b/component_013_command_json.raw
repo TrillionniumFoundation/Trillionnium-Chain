@@ -1,0 +1,52 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "-p",
+    "trnm-worker-agent",
+    "--bin",
+    "trnm-worker-agent",
+    "--no-default-features",
+    "--no-run",
+    "--message-format=json",
+    "--features",
+    "worker-group-signal-candidate,worker-pidfd-candidate,worker-waitid-candidate,worker-pipe-drain-candidate"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/worktree-r1/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/selected/cargo-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/tmp",
+    "TRNM_WORKER_GROUP_SIGNAL_PROFILE": "selfhost",
+    "TRNM_WORKER_PIDFD_PROFILE": "selfhost",
+    "TRNM_WORKER_PIPE_DRAIN_PROFILE": "selfhost",
+    "TRNM_WORKER_WAITID_PROFILE": "selfhost"
+  },
+  "exit_code": 0,
+  "name": "selected-complete-worker-crate-build",
+  "stderr": {
+    "bytes": 2246,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/command-13.stderr.raw",
+    "sha256": "ae6c1c3ed21b8a5092b138e3eee71faf368cf3bb4e2c522582855c6f6bee3612"
+  },
+  "stdout": {
+    "bytes": 81547,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/command-13.stdout.raw",
+    "sha256": "3ba6fff4a499226fdae8afce6088d5a2aab3485bbd91d01cce9079d2d6312e52"
+  }
+}

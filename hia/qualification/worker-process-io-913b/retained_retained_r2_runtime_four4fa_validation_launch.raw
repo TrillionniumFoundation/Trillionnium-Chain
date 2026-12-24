@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/validate-four-components-r1.py"
+    ],
+    "created_unix_ms": 1798114832943,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "LC_ALL",
+      "PYTHONDONTWRITEBYTECODE"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a7fef22f-d253-1c06a",
+    "idempotency_key": "chain913b-worker-process-io-pure4fa-component-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a7fef22f-d253-1c06a",
+    "request_digest": "37f547229bcd36efab0bc694ade4652ff8195a779fbd39df74d531f409154f44",
+    "request_fingerprint": 4032207255348524783,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a7fef22f-d253-1c06a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a7fef22f-d253-1c06a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

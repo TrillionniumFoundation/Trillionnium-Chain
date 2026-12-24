@@ -1,0 +1,93 @@
+{
+  "base": "4fa93f305488edd3adb7192d3d4683c93f53e6af",
+  "component_source_modified": false,
+  "research_targets": [],
+  "runtime_originals": {
+    "identity": {
+      "bytes": 54403,
+      "sha256": "b9200c8e4dc6b6354399dfb216e64bbc377fdf6883a82889e8d12b799501f0e2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/desktop-verification-r1/runtime-originals.json"
+  },
+  "schema": "trnm.worker-process-io4fa.historical-gate-originals.desktop-materialization.v1",
+  "source_or_gate_executed": false,
+  "sources": {
+    "evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json": {
+      "git_blob": "7d2e8febc2baaa5069efce2f49e3fd81bfbf74b2",
+      "git_mode": "100644",
+      "mac_origin": {
+        "identity": {
+          "bytes": 190112,
+          "sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-fixed4fa-gate-original-checkout-r1/sources/evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json"
+      },
+      "mac_report": {
+        "identity": {
+          "bytes": 8042,
+          "sha256": "32913b25be47662c3b973e9e765e58e8e311821ec0b2a67b2624ac1e99ba3be8"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/mac-result-0.json"
+      },
+      "source": {
+        "identity": {
+          "bytes": 190112,
+          "sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/checkout-visibility-archive.json"
+      }
+    },
+    "hia/qualification/compiler-cold-full.json.xz": {
+      "git_blob": "dd31bdca24500605f9e105850c455911c6f2d88d",
+      "git_mode": "100644",
+      "mac_origin": {
+        "identity": {
+          "bytes": 838544,
+          "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-fixed4fa-gate-original-cold-full-r1/sources/hia/qualification/compiler-cold-full.json.xz"
+      },
+      "mac_report": {
+        "identity": {
+          "bytes": 8214,
+          "sha256": "5aac7584156b5753464b36082fbf36e6a7f436f2e00c0bfe571ab31b462d5f13"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/mac-result-2.json"
+      },
+      "source": {
+        "identity": {
+          "bytes": 838544,
+          "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/compiler-cold-full.json.xz"
+      }
+    },
+    "hia/qualification/compiler-cold.json": {
+      "git_blob": "35c659b4cc881f913e7ab96457dce27d249e870f",
+      "git_mode": "100644",
+      "mac_origin": {
+        "identity": {
+          "bytes": 108675,
+          "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+        },
+        "path": "/Users/qianqi/chain-hia-913b-fixed4fa-gate-original-cold-r1/sources/hia/qualification/compiler-cold.json"
+      },
+      "mac_report": {
+        "identity": {
+          "bytes": 7931,
+          "sha256": "bb8a32a2b520902aceb4a67e2f9546874b4c1e2bd3090951e61c0fee3750aaff"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/mac-result-1.json"
+      },
+      "source": {
+        "identity": {
+          "bytes": 108675,
+          "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/transport-from-mac-r1/compiler-cold.json"
+      }
+    }
+  },
+  "status": "EXACT_THREE_PARENT_GATE_INPUTS_VERIFIED",
+  "tree": "f7a3b2991627c06a563a83196b565ddb9feec0c3"
+}

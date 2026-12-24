@@ -1,0 +1,19 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-B",
+    "-c",
+    "import json,hashlib,os,stat,subprocess\nfrom pathlib import Path\nR=Path(\"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2\");W=R/\"worktree-r1\";O=R/\"source-gates-continuation-r1\";O.mkdir();os.umask(0o077)\ndef ref(p):\n b=p.read_bytes();return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest(),\"mode\":stat.S_IMODE(p.stat().st_mode)}\ndef put(p,b):\n with p.open(\"xb\") as f:f.write(b)\n os.chmod(p,0o600);assert p.read_bytes()==b;return ref(p)\nrows=[];env={\"PATH\":\"/usr/bin:/bin\",\"LC_ALL\":\"C.UTF-8\",\"PYTHONDONTWRITEBYTECODE\":\"1\"}\nfor name,argv in [(\"retained-five-node-witness-tests\",[\"/usr/bin/python3.12\",\"-B\",\"-m\",\"unittest\",\"hia.tests.test_migration_external_node_witness_paths\"]),(\"finite-worker-witness-negative-controls\",[\"/usr/bin/python3.12\",\"-B\",str(R/\"validate-worker-witness-gate-r1.py\"),\"--root\",str(W)])]:\n r=subprocess.run(argv,cwd=W,env=env,capture_output=True,timeout=120);row={\"name\":name,\"argv\":argv,\"cwd\":str(W),\"environment\":env,\"exit_code\":r.returncode}\n for key in (\"stdout\",\"stderr\"):row[key]=put(O/(name+\".\"+key+\".raw\"),getattr(r,key))\n row[\"record\"]=put(O/(name+\".command.json\"),(json.dumps(row,indent=2,sort_keys=True)+\"\\n\").encode());rows.append(row)\n if r.returncode:break\nbinding=W/\"hia/qualification/compiler-binding.json\";b=json.loads(binding.read_bytes())\nreadiness={k:{\"relative\":\"hia/qualification/\"+b[k],\"exists\":(W/\"hia/qualification\"/b[k]).is_file()} for k in (\"outer_report\",\"nested_report\")}\nd={\"status\":\"PASS_SOURCE_GATES\" if len(rows)==2 and all(r[\"exit_code\"]==0 for r in rows) else \"FAIL\",\"commands\":rows,\"compiler_original_report_presence\":readiness,\"full_migration_check_still_pending_parent_history_blob\":True,\"products_executed\":False,\"production_root_written\":False,\"research_targets\":[]}\nout=put(O/\"result.json\",(json.dumps(d,indent=2,sort_keys=True)+\"\\n\").encode());print(json.dumps({\"result\":out,\"status\":d[\"status\"],\"compiler\":readiness}));raise SystemExit(0 if d[\"status\"]==\"PASS_SOURCE_GATES\" else 1)\n"
+  ],
+  "cwd": "/home/qian-qi",
+  "env": {
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "idempotency_key": "chain913b-worker-four4fa-current-source-gates-r2",
+  "timeout_seconds": 300,
+  "cpu_quota_percent": 50,
+  "memory_max_bytes": 536870912,
+  "nice": 10
+}

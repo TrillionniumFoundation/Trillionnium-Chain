@@ -1,0 +1,46 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "-p",
+    "trnm-worker-agent",
+    "--bin",
+    "trnm-worker-agent",
+    "--no-default-features",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/worktree-r1/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/.cargo",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/original_rust/cargo-target",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/tmp"
+  },
+  "exit_code": 0,
+  "name": "original_rust-complete-worker-crate-build",
+  "stderr": {
+    "bytes": 2246,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/command-07.stderr.raw",
+    "sha256": "80b19473a972fb4f89223ca62ebb551cfec1756562bfeda5dd8514108ddb432b"
+  },
+  "stdout": {
+    "bytes": 81287,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/component-validation-r1/command-07.stdout.raw",
+    "sha256": "770103c8b00aa28b77cfee635fbad4fa087414e9afe1e10ee4efb843a0a97a81"
+  }
+}

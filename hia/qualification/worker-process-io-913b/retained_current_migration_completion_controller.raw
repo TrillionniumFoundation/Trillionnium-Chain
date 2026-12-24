@@ -1,0 +1,96 @@
+import hashlib,json,os,stat,subprocess,sys,time,traceback
+from pathlib import Path
+sys.dont_write_bytecode=True;os.umask(0o077)
+BASE=Path("/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3")
+OUT=BASE/"full-migration-gate-completion-r2";FIX=BASE/"full-migration-gate-r1"/"source-fixture"
+def read(p):
+ p=Path(p);a=p.lstat();assert p.resolve()==p and stat.S_ISREG(a.st_mode) and a.st_nlink==1,str(p)
+ b=p.read_bytes();z=p.lstat();assert all(getattr(a,k)==getattr(z,k) for k in ("st_dev","st_ino","st_mode","st_nlink","st_size","st_mtime_ns","st_ctime_ns")),str(p)
+ return b,{"path":str(p),"bytes":len(b),"sha256":hashlib.sha256(b).hexdigest(),"mode":stat.S_IMODE(z.st_mode)}
+def fixed(ref):
+ b,r=read(ref["path"])
+ pin=ref.get("identity",ref)
+ assert r["bytes"]==pin["bytes"] and r["sha256"]==pin["sha256"],str(ref)
+ if "mode" in ref:assert r["mode"]==ref["mode"]
+ return b
+def put(p,b,mode=0o600):
+ p=Path(p);assert p.is_relative_to(OUT);p.parent.mkdir(parents=True,exist_ok=True)
+ with p.open("xb") as f:f.write(b)
+ os.chmod(p,mode);assert read(p)[0]==b;return read(p)[1]
+def save(p,d):return put(p,(json.dumps(d,indent=2,sort_keys=True)+"\n").encode())
+
+from concurrent.futures import ThreadPoolExecutor
+INTERRUPTION={"path":str(BASE/"full-migration-gate-r1"/"interruption-r1"/"result.json"),"bytes":2447,"sha256":"26116f3e18c4d24326558c3f3534da9106e567d52c7e5168b0eaa7e43926e14e"}
+ORIGINAL_SOURCE={"path":str(BASE/"full-migration-completion-controls-r2"/"retained-inline-controller.py"),"bytes":5157,"sha256":"b420afd5f5db7e7df4a1894cdc08dcbf59bbb44df487a62755e777db99dd3f6c"}
+assert not OUT.exists();OUT.mkdir(mode=0o700)
+report={"schema":"trnm.worker-process-io4fa.complete-original-migration-gate.v1","status":"FAIL","research_targets":[],
+ "component_worktree_written":False,"products_rerun":False,"whole_worker_qualified":False,"whole_chain_qualified":False,
+ "completion_kind":"original-checker-natural-zero-with-independent-complete-interval-validation",
+ "original_checker_reexecuted":False,"original_controller_relabelled":False,"retained_interrupted_gate":INTERRUPTION}
+try:
+ interrupted=json.loads(fixed(INTERRUPTION));runtime=json.loads(fixed(interrupted["original_runtime"]))
+ launch=json.loads(runtime["launch_original_text"]);terminal=json.loads(runtime["terminal_original_text"])
+ assert terminal["job_id"]==launch["job"]["id"]=="1a2a850f767-d253-1cec4" and terminal["launch_nonce"]=="19e8423d845ab4ef62e4023e556be049"
+ assert terminal["state"]=="timed_out" and terminal["exit_code"]==124 and terminal["timed_out"] is True and terminal["cancelled"] is False
+ assert terminal["output_complete"] is True and terminal["output_durable"] is True and terminal["automatic_retry"] is False
+ assert launch["job"]["args"]==runtime["request"]["args"]==["-B","-c",fixed(ORIGINAL_SOURCE).decode()]
+ assert launch["job"]["executable"]==runtime["request"]["executable"]=="/usr/bin/python3.12" and launch["job"]["cwd"]==runtime["request"]["cwd"]=="/home/qian-qi"
+ pre=json.loads(fixed({"path":str(BASE/"full-migration-gate-r1"/"preparation-result.json"),"bytes":1177,"sha256":"2a56007f33c2350b2c366050077a64405bd1faf6960e48e6fdea5ec71a00e74b"}))
+ sources=json.loads(fixed(pre["component_source_before"]));copies=json.loads(fixed(pre["fixture_source_map"]))
+ assert len(sources)==len(copies)==6649 and set(sources)==set(copies)
+ verification={"path":"/home/qian-qi/chain-hia-913b-worker-process-io-parent-gate-originals-r1/desktop-verification-r1/result.json","identity":{"bytes":3975,"sha256":"b9486dd0d8875c05be9ac1fe9317a308fe62fbae511e13b1bdcd8a30a34fb757"}}
+ parent=json.loads(fixed(verification));assert parent["status"]=="EXACT_THREE_PARENT_GATE_INPUTS_VERIFIED" and parent["base"]==pre["actual_parent"] and parent["tree"]=="f7a3b2991627c06a563a83196b565ddb9feec0c3"
+ assert set(parent["sources"])==set(pre["pending_exact_parent_inputs"])==set(interrupted["historical_inputs_present"])
+ def verify_component():
+  def verify_one(item):
+   rel,row=item;old=fixed(row);copy=fixed(copies[rel])
+   assert old==copy and row["mode"]==copies[rel]["mode"] and copies[rel]["path"]==str(FIX/rel),rel
+  with ThreadPoolExecutor(max_workers=8) as pool:list(pool.map(verify_one,sorted(sources.items())))
+ print(json.dumps({"stage":"verify_complete_source_interval_before_completion"}),flush=True)
+ verify_component()
+
+ installed={}
+ for rel,row in sorted(parent["sources"].items()):
+  assert rel not in sources and row["git_mode"]=="100644"
+  raw=fixed(row["source"]);assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==row["git_blob"]
+  fixed(row["mac_report"]);dest=FIX/rel;actual=interrupted["historical_inputs_present"][rel]
+  assert actual is not None and actual["path"]==str(dest) and fixed(actual)==raw and actual["mode"]==0o644
+  installed[rel]={"installed":actual,"original":row}
+ found=set()
+ for directory,dirs,files in os.walk(FIX,followlinks=False):
+  assert all(not (Path(directory)/name).is_symlink() for name in dirs)
+  for name in files:found.add((Path(directory)/name).relative_to(FIX).as_posix())
+ assert found==set(sources)|set(installed),"Exact complete gate fixture namespace differs"
+ command_ref=interrupted["existing_command_and_result"]["command.json"]
+ command=json.loads(fixed(command_ref))
+ assert command["name"]=="original-complete-migration-gate"
+ assert command["argv"]==["/usr/bin/python3.12","-B","hia/tools/check_migration.py"] and command["cwd"]==str(FIX)
+ assert command["environment"]=={"PATH":"/usr/bin:/bin","LC_ALL":"C.UTF-8","PYTHONDONTWRITEBYTECODE":"1","GIT_OPTIONAL_LOCKS":"0","GIT_NO_LAZY_FETCH":"1"}
+ assert command["exit_code"]==0 and command["timed_out"] is False and command["launch_error"] is None
+ assert command["started_unix_ns"]<command["finished_unix_ns"]<terminal["at_unix_ms"]*1000000
+ for stream in ("stdout","stderr"):
+  assert command[stream]==interrupted["existing_command_and_result"][stream+".raw"]
+  fixed(command[stream])
+ gate_output=json.loads(fixed(command["stdout"]))
+ assert gate_output["result"]=="PASS" and gate_output["whole_chain_native"] is False and gate_output["old_stack_can_be_removed"] is False
+ assert gate_output["retired_packages"]==0 and len(gate_output["open_gates"])==9
+ report.update({"actual_parent":parent["base"],"actual_parent_tree":parent["tree"],"component_source_before":pre["component_source_before"],
+  "fixture_component_source_map":pre["fixture_source_map"],"unchanged_parent_input_verification":verification,
+  "unchanged_parent_history_inputs":installed,"component_source_count":6649,"additional_unchanged_parent_inputs":3,
+  "complete_fixture_input_count":6652,"component_overlay_count_unchanged":50,"command":command_ref,
+  "retained_original_runtime":interrupted["original_runtime"],"retained_original_inline_controller":ORIGINAL_SOURCE,
+  "original_command_natural_exit_code":0,"original_controller_exit_code":124})
+ report["source_interval_before"]={"component_and_fixture_bytes_modes_equal":True,"three_history_inputs_from_actual_parent_git_blobs":True}
+ print(json.dumps({"stage":"verify_complete_source_interval_after_original_command_binding"}),flush=True)
+ verify_component()
+ for row in installed.values():assert fixed(row["installed"])==fixed(row["original"]["source"])
+ fixed(verification);fixed(INTERRUPTION);fixed(interrupted["original_runtime"]);fixed(ORIGINAL_SOURCE);fixed(command_ref)
+ for stream in ("stdout","stderr"):fixed(command[stream])
+ report["source_interval_after"]={"component_and_fixture_bytes_modes_equal":True,"three_history_inputs_unchanged":True}
+ report["status"]="PASS";report["full_migration_gate_pass_claimed"]=True
+except BaseException as error:
+ report["error"]={"type":type(error).__name__,"message":str(error),"traceback":traceback.format_exc()}
+finally:
+ rr=save(OUT/"result.json",report)
+ print(json.dumps({"status":report["status"],"result":rr,"command":report.get("command"),"error":report.get("error")},sort_keys=True),flush=True)
+sys.exit(0 if report["status"]=="PASS" else 1)

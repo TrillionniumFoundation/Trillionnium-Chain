@@ -1,0 +1,309 @@
+{
+  "actual_parent": {
+    "commit": "4fa93f305488edd3adb7192d3d4683c93f53e6af",
+    "source_map": {
+      "bytes": 2601765,
+      "mode": 384,
+      "path": "/data/chain-hia-913b-canonical4fa-reconciliation-r1/final-source-definition-r1/actual-parent-source-map.json",
+      "sha256": "8a6e333314065b2c5cd8e7485ecd38a94342c0c5268066933a6c62a3a32c47ae"
+    },
+    "tree": "f7a3b2991627c06a563a83196b565ddb9feec0c3"
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-c",
+        "init.defaultBranch=feature/chain-hia-worker-process-io-913b",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "initialize-private-fixed4fa-source-context",
+      "record": {
+        "bytes": 1016,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-00.json",
+        "sha256": "eb29befa86d0b87273130395f8e48f51c12e8b44f4260c478368a9d87340756a"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-00.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-00.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "remote",
+        "add",
+        "origin",
+        "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "canonical-origin",
+      "record": {
+        "bytes": 997,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-01.json",
+        "sha256": "4647800348cea60dcf612190fc896bb5f087e9fe0b8cd90fd38740a6fdc0c332"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-01.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-01.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "config",
+        "core.hooksPath",
+        ".githooks"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "original-hooks",
+      "record": {
+        "bytes": 937,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-02.json",
+        "sha256": "73bdfc758994e0f42696ce2beea5c54ab87f0850887d7ce49971f53cefb8e3ae"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-02.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-02.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "original-preflight-before-product-edits",
+      "record": {
+        "bytes": 961,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-03.json",
+        "sha256": "2281d32814350946795188f24443276c87b4e7396668dec75ac9ec6acd1434c5"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-03.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 171,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-03.stdout.raw",
+        "sha256": "e337c6ce3a0c14a6e044c9e88a95285b5c1b952b7a7fe536e20450310cd02ec0"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "original-preflight-after-exact-four-component-overlay",
+      "record": {
+        "bytes": 975,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-04.json",
+        "sha256": "afe03e6f0a9d73a632cb3df1d000f40e9eb93332faf0ffecf86bdf4d65cea278"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-04.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 171,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-04.stdout.raw",
+        "sha256": "e337c6ce3a0c14a6e044c9e88a95285b5c1b952b7a7fe536e20450310cd02ec0"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/hia/tests/rust_worker_pipe_borrowed_step.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/build.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/build_worker_group_signal.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/build_worker_pidfd.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/build_worker_pipe.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/build_worker_waitid.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_exec.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_group_signal_hia_tests.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_pidfd_hia_tests.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_pipe_hia_tests.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia.rs",
+        "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/candidate-r1/trillionnium/crates/trnm-worker-agent/src/command_runtime_waitid_hia_tests.rs"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 0,
+      "name": "four-component-handwritten-rust-format",
+      "record": {
+        "bytes": 3178,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-05.json",
+        "sha256": "7af719c06a294cd91cabfc0c3a740672176f1b673789ea1a95b21d859d7fec16"
+      },
+      "stderr": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-05.stderr.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-05.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.12",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/worktree-r1",
+      "environment": {
+        "GIT_NO_LAZY_FETCH": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "LC_ALL": "C.UTF-8",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "exit_code": 2,
+      "name": "original-registry-source-and-retirement-gate",
+      "record": {
+        "bytes": 968,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-06.json",
+        "sha256": "04e3b48d5f00b0d671a2997d3a8946dc411e18b4d37991d9b31fe50f715934fc"
+      },
+      "stderr": {
+        "bytes": 39,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-06.stderr.raw",
+        "sha256": "d652a6e2679dc9735816dd25092e5eeda9540e29906b6434ae5fc7e3f24ef15a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "mode": 384,
+        "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/command-06.stdout.raw",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "complete_actual_parent_sources": {
+    "bytes": 2357380,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/actual-parent-sources.json",
+    "sha256": "935176444814d20cd772008fc5553ae5cca38394464a8bd32048deb554a34d66"
+  },
+  "failure": {
+    "message": "('original-registry-source-and-retirement-gate', 2, b'Missing retained history archive index\\n')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/prepare-four-component-source-r1.py\", line 134, in <module>\n    run(\"original-registry-source-and-retirement-gate\",[\"/usr/bin/python3.12\",\"-B\",\"hia/tools/check_migration.py\"])\n  File \"/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/prepare-four-component-source-r1.py\", line 34, in run\n    assert r.returncode==0,(name,r.returncode,r.stderr[-8192:])\n           ^^^^^^^^^^^^^^^\nAssertionError: ('original-registry-source-and-retirement-gate', 2, b'Missing retained history archive index\\n')\n",
+    "type": "AssertionError"
+  },
+  "frozen_source_written": false,
+  "global_gates_open": 9,
+  "global_gates_retired": 0,
+  "initial_private_copy": {
+    "bytes": 2202842,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r2/preparation-r1/source-copy-before.json",
+    "sha256": "437913591874943c8de40598e83f868903afe5996a65933ad4c9840b217d3f5b"
+  },
+  "production_root_written": false,
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.source-preparation.v1",
+  "status": "FAIL",
+  "whole_chain_qualified": false,
+  "whole_worker_qualified": false
+}

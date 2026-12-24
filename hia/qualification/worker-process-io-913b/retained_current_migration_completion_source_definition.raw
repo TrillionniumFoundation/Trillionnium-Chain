@@ -1,0 +1,36 @@
+{
+  "bounded_read_workers": 8,
+  "complete_inverse": {
+    "bytes": 26882,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-completion-controls-r2/source-inverse.json",
+    "sha256": "a2d35520d5b954871c30f9858ce2b7abbd6ce70a256c14b157cc1e121b1e767a"
+  },
+  "diff": {
+    "bytes": 9702,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-completion-controls-r2/source.diff",
+    "sha256": "cdf07a98daee66272d014cd186f29b72ea2aa59038b76b35278ed5324136fb3c"
+  },
+  "four_original_io_helpers_byte_equal": true,
+  "original": {
+    "bytes": 5157,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-completion-controls-r2/retained-inline-controller.py",
+    "sha256": "b420afd5f5db7e7df4a1894cdc08dcbf59bbb44df487a62755e777db99dd3f6c"
+  },
+  "original_checker_reexecuted": false,
+  "original_timeout_retained": true,
+  "products_executed": false,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.migration-completion-source-definition.v1",
+  "source": {
+    "bytes": 7949,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-completion-controls-r2/complete-original-migration.py",
+    "sha256": "1d071366e8846347ffe58c35cf26d5862381f61d810d7dd1d1ceff7a29ba9559"
+  },
+  "source_comparison_equations_preserved": true,
+  "source_written": false,
+  "status": "SOURCE_DEFINED_NOT_EXECUTED"
+}

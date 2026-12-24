@@ -2,6 +2,22 @@
 use anyhow::Result;
 use std::{process::Output, time::Duration};
 
+#[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+#[path = "command_runtime_pipe_hia.rs"]
+mod native_pipe;
+
+#[cfg(all(feature = "worker-waitid-candidate", worker_waitid_hia))]
+#[path = "command_runtime_waitid_hia.rs"]
+mod native_wait;
+
+#[cfg(all(feature = "worker-pidfd-candidate", worker_pidfd_hia))]
+#[path = "command_runtime_pidfd_hia.rs"]
+mod native_pidfd;
+
+#[cfg(all(feature = "worker-group-signal-candidate", worker_group_signal_hia))]
+#[path = "command_runtime_group_signal_hia.rs"]
+mod native_group_signal;
+
 /// Total captured stdout + stderr, not a chain-validity or model-token limit.
 #[cfg(unix)]
 const MAX_OUTPUT_BYTES: usize = 8 * 1024 * 1024;
@@ -27,14 +43,23 @@ pub(crate) fn run_command_with_timeout(
 
 #[cfg(unix)]
 mod unix {
+    #[cfg(all(feature = "worker-group-signal-candidate", worker_group_signal_hia))]
+    use super::native_group_signal::kill_group as cleanup_group;
+    #[cfg(all(feature = "worker-waitid-candidate", worker_waitid_hia))]
+    use super::native_wait::{observe_leader, reap_adopted};
     use super::{CLEANUP_BUDGET, MAX_OUTPUT_BYTES};
     use anyhow::{Context, Result};
-    use rustix::{
-        fs::{fcntl_getfl, fcntl_setfl, OFlags},
-        process::{kill_process_group, waitid, Pid, Signal, WaitId, WaitIdOptions},
-    };
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
+    use rustix::fs::{fcntl_getfl, fcntl_setfl, OFlags};
+    use rustix::process::Pid;
+    #[cfg(not(all(feature = "worker-group-signal-candidate", worker_group_signal_hia)))]
+    use rustix::process::{kill_process_group, Signal};
+    #[cfg(not(all(feature = "worker-waitid-candidate", worker_waitid_hia)))]
+    use rustix::process::{waitid, WaitId, WaitIdOptions};
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
+    use std::io::ErrorKind;
     use std::{
-        io::{ErrorKind, Read},
+        io::Read,
         os::{fd::AsFd, unix::process::CommandExt},
         process::{Command, Output, Stdio},
         thread,
@@ -42,13 +67,21 @@ mod unix {
     };
     use wait_timeout::ChildExt;
 
+    #[cfg(not(all(feature = "worker-group-signal-candidate", worker_group_signal_hia)))]
+    fn cleanup_group(group: Pid) -> rustix::io::Result<()> {
+        kill_process_group(group, Signal::KILL)
+    }
+
     #[cfg(target_os = "linux")]
     mod descendant_owner {
+        #[cfg(all(feature = "worker-pidfd-candidate", worker_pidfd_hia))]
+        use super::super::native_pidfd::open_owned as open_pidfd;
         use anyhow::{Context, Result};
         use rustix::process::{
-            child_subreaper, getpid, pidfd_open, set_child_subreaper, waitid, Pid, PidfdFlags,
-            WaitId, WaitIdOptions,
+            child_subreaper, getpid, set_child_subreaper, waitid, Pid, WaitId, WaitIdOptions,
         };
+        #[cfg(not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)))]
+        use rustix::process::{pidfd_open, PidfdFlags};
         use std::{
             collections::BTreeSet,
             fs::{self, File},
@@ -58,6 +91,11 @@ mod unix {
             thread,
             time::{Duration, Instant},
         };
+
+        #[cfg(not(all(feature = "worker-pidfd-candidate", worker_pidfd_hia)))]
+        fn open_pidfd(pid: Pid) -> rustix::io::Result<std::os::fd::OwnedFd> {
+            pidfd_open(pid, PidfdFlags::empty())
+        }
 
         const MAX_PROC_BYTES: u64 = 1024 * 1024;
         static INSTALLED: OnceLock<std::result::Result<(), String>> = OnceLock::new();
@@ -138,7 +176,7 @@ mod unix {
             identity(own.as_raw_nonzero().get() as u32)?.context("worker proc unavailable")?;
             fs::read_dir("/proc/self/task")?;
             // Refuse unsupported pidfd-wait kernels before spawning an adapter.
-            let descriptor = pidfd_open(own, PidfdFlags::empty())?;
+            let descriptor = open_pidfd(own)?;
             match waitid(
                 WaitId::PidFd(descriptor.as_fd()),
                 WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
@@ -236,11 +274,8 @@ mod unix {
                 );
                 let current = identity(group_number)?.context("worker leader pin missing")?;
                 anyhow::ensure!(current == leader, "worker leader identity changed");
-                let leader_exited = match waitid(
-                    WaitId::Pid(group),
-                    WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
-                ) {
-                    Ok(status) => status.is_some(),
+                let leader_exited = match super::observe_leader(group) {
+                    Ok(exited) => exited,
                     Err(rustix::io::Errno::INTR) => continue,
                     Err(error) => return Err(error.into()),
                 };
@@ -262,7 +297,7 @@ mod unix {
                     }
                     found = true;
                     let pid = Pid::from_raw(i32::try_from(pid)?).context("worker child pid")?;
-                    let descriptor = match pidfd_open(pid, PidfdFlags::empty()) {
+                    let descriptor = match open_pidfd(pid) {
                         Ok(descriptor) => descriptor,
                         Err(rustix::io::Errno::SRCH) if vanished_after_pidfd_srch(before)? => {
                             // Already-disappeared owned child: never report
@@ -279,10 +314,7 @@ mod unix {
                     // This descriptor identifies the actual adopted child. The
                     // unreaped leader still pins the group; no wait(-1), no wait
                     // on a foreign group, no signal to an unclassified process.
-                    match waitid(
-                        WaitId::PidFd(descriptor.as_fd()),
-                        WaitIdOptions::EXITED | WaitIdOptions::NOHANG,
-                    ) {
+                    match super::reap_adopted(descriptor.as_fd()) {
                         Ok(_) | Err(rustix::io::Errno::INTR) => {}
                         Err(error) => return Err(error.into()),
                     }
@@ -468,6 +500,12 @@ else:
         }
     }
 
+    #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+    fn nonblocking(pipe: &impl AsFd) -> Result<()> {
+        super::native_pipe::nonblocking(pipe)
+    }
+
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     fn nonblocking(pipe: &impl AsFd) -> Result<()> {
         fcntl_setfl(pipe, fcntl_getfl(pipe)? | OFlags::NONBLOCK)?;
         Ok(())
@@ -475,6 +513,16 @@ else:
 
     // Fair bounded work per stream: a continuously writing stdout cannot starve
     // stderr or the deadline. There are no reader threads left blocked on EOF.
+    #[cfg(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia))]
+    fn drain<R: Read + super::native_pipe::Pipe>(
+        pipe: &mut Option<R>,
+        bytes: &mut Vec<u8>,
+        remaining: &mut usize,
+    ) -> Result<bool> {
+        super::native_pipe::drain(pipe, bytes, remaining)
+    }
+
+    #[cfg(not(all(feature = "worker-pipe-drain-candidate", worker_pipe_drain_hia)))]
     fn drain<R: Read>(
         pipe: &mut Option<R>,
         bytes: &mut Vec<u8>,
@@ -506,6 +554,27 @@ else:
             }
         }
         Ok(progressed)
+    }
+
+    #[cfg(not(all(feature = "worker-waitid-candidate", worker_waitid_hia)))]
+    fn observe_leader(pid: Pid) -> rustix::io::Result<bool> {
+        waitid(
+            WaitId::Pid(pid),
+            WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
+        )
+        .map(|status| status.is_some())
+    }
+
+    #[cfg(all(
+        target_os = "linux",
+        not(all(feature = "worker-waitid-candidate", worker_waitid_hia))
+    ))]
+    fn reap_adopted(descriptor: std::os::fd::BorrowedFd<'_>) -> rustix::io::Result<()> {
+        waitid(
+            WaitId::PidFd(descriptor),
+            WaitIdOptions::EXITED | WaitIdOptions::NOHANG,
+        )
+        .map(|_| ())
     }
 
     // Darwin killpg1 excludes SZOMB and returns EPERM when nfound == 0,
@@ -573,11 +642,8 @@ else:
                 let progressed_err = drain(&mut stderr, &mut err, &mut budget)?;
                 // NOWAIT pins the leader PID until group cleanup. Reaping early
                 // could let a reused PID target an unrelated process group.
-                let exited = match waitid(
-                    WaitId::Pid(group),
-                    WaitIdOptions::EXITED | WaitIdOptions::NOHANG | WaitIdOptions::NOWAIT,
-                ) {
-                    Ok(status) => status.is_some(),
+                let exited = match observe_leader(group) {
+                    Ok(exited) => exited,
                     Err(rustix::io::Errno::INTR) => continue,
                     Err(e) => return Err(e.into()),
                 };
@@ -595,7 +661,7 @@ else:
         // leaders that left descendants running. This is not a sandbox against
         // a hostile child that deliberately escapes its process group.
         let cleanup_deadline = Instant::now() + CLEANUP_BUDGET;
-        let group_cleanup = kill_process_group(group, Signal::KILL);
+        let group_cleanup = cleanup_group(group);
         #[cfg(target_os = "linux")]
         let descendant_cleanup = descendant_owner::reap(group, cleanup_deadline);
         let reaped = child

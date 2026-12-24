@@ -1,0 +1,43 @@
+
+running 38 tests
+test command_runtime_exec::native_group_signal::tests::native_group_signal_errno_is_single_call_and_typed ... ok
+test command_runtime_exec::native_group_signal::tests::native_group_signal_fault_child ... ok
+test command_runtime_exec::native_group_signal::tests::native_group_signal_is_selected_once_in_actual_collector_cleanup ... ok
+test command_runtime_exec::native_group_signal::tests::native_group_signal_protocol_and_errno_domain ... ok
+test command_runtime_exec::native_group_signal::tests::native_group_signal_retains_exited_leader_cleanup_semantics ... ok
+test command_runtime_exec::native_group_signal::tests::native_group_signal_targets_created_group_and_preserves_owners ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_fault_child ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_is_selected_in_actual_collector_installation ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_protocol_and_errno_domain ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_real_errno_is_single_call_without_fd_leak ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_real_owner_flags_drop_and_child_identity ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_zero_descriptor_child ... ok
+test command_runtime_exec::native_pidfd::tests::native_pidfd_zero_is_owned_and_closed_once ... ok
+test command_runtime_exec::native_pipe::tests::empty_pipe_progress_append_and_original_eof_drop ... ok
+test command_runtime_exec::native_pipe::tests::limit_consumes_read_but_preserves_vec_budget_and_owner ... ok
+test command_runtime_exec::native_pipe::tests::nonblocking_preserves_flags_fd_ownership_and_rustix_error_type ... ok
+test command_runtime_exec::native_pipe::tests::stdout_limit_does_not_read_stderr_and_shared_budget_matches ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_fault_child ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_is_selected_in_the_actual_collector ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_leader_nowait_keeps_owner_and_foreign_child ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_pidfd_consumption_and_borrowed_lifetime ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_protocol_and_errno_domain ... ok
+test command_runtime_exec::native_wait::tests::native_waitid_real_errno_does_not_retry_or_retype ... ok
+test command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity ... ok
+test command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes ... ok
+test command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime ... ok
+test command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity ... ok
+test command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget ... ok
+test command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved ... ok
+test command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect ... ok
+test command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn ... ok
+test command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child ... ok
+test command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership ... ok
+test command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime ... ok
+test command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline ... ok
+test command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations ... ok
+test command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity ... ok
+test command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 399 filtered out; finished in 3.27s
+

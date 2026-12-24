@@ -1,0 +1,54 @@
+{
+  "existing_command_and_result": {
+    "command.json": {
+      "bytes": 1039,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/command.json",
+      "sha256": "400bb2412da894cb66ebc295604855c6a40469a3688f35858dc0ea492794b80f"
+    },
+    "result.json": null,
+    "stderr.raw": {
+      "bytes": 0,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/stderr.raw",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout.raw": {
+      "bytes": 686,
+      "mode": 384,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/stdout.raw",
+      "sha256": "71b550d84ce2145115e556f12825b9a5fbd992e6fbbea997072f8c6ea5cdccb4"
+    }
+  },
+  "historical_inputs_present": {
+    "evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json": {
+      "bytes": 190112,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/source-fixture/evidence/pon-learning-outcome-composition-20261111/CHECKOUT_VISIBILITY_ARCHIVE.json",
+      "sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b"
+    },
+    "hia/qualification/compiler-cold-full.json.xz": {
+      "bytes": 838544,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/source-fixture/hia/qualification/compiler-cold-full.json.xz",
+      "sha256": "da5be887e256d72f0c75f3cb4621392fb66239e8d647ea91f6abab50778ca5c9"
+    },
+    "hia/qualification/compiler-cold.json": {
+      "bytes": 108675,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/source-fixture/hia/qualification/compiler-cold.json",
+      "sha256": "1d5d1a0be1aa6773d67b5b125de3fdd34a111bbbf2fff604d013d5cf0924dbab"
+    }
+  },
+  "original_runtime": {
+    "bytes": 14708,
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r3/full-migration-gate-r1/interruption-r1/runtime-originals.json",
+    "sha256": "a20a26b961d7183a952bda708c9fb5827ad1d99a0534e40ce8dcd75434c1b5d5"
+  },
+  "products_reexecuted": false,
+  "research_targets": [],
+  "schema": "trnm.worker-process-io4fa.migration-timeout-observation.v1",
+  "source_written": false,
+  "status": "INTERRUPTED_ORIGINAL_GATE_RETAINED_NOT_PASS"
+}

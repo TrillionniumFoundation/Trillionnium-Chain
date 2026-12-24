@@ -1,0 +1,19 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-hia-913b-worker-process-io-4fa-r1/prepare-four-component-source-r1.py"
+  ],
+  "cwd": "/home/qian-qi",
+  "env": {
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stdin": "{\"actual_parent_source_map\":{\"path\":\"/data/chain-hia-913b-canonical4fa-reconciliation-r1/final-source-definition-r1/actual-parent-source-map.json\",\"bytes\":2601765,\"sha256\":\"8a6e333314065b2c5cd8e7485ecd38a94342c0c5268066933a6c62a3a32c47ae\",\"mode\":384},\"pipe_handoff\":{\"path\":\"/home/qian-qi/chain-hia-913b-node-worker-pipe-composition-r1/handoff-r1.json\",\"bytes\":22709,\"sha256\":\"9c54883e39d346730705a7cdf8997d60187510241fa31d48372239e6b06a4e43\",\"mode\":384},\"waitid_handoff\":{\"path\":\"/home/qian-qi/chain-hia-913b-worker-waitid-composition-r1/handoff-r1.json\",\"bytes\":25070,\"sha256\":\"f9cc979b24d56eead54480efe313abcd0ace2a89d3b06919bc337872331c5243\",\"mode\":384},\"pidfd_handoff\":{\"path\":\"/home/qian-qi/chain-hia-913b-worker-pidfd-composition-r1/handoff-r1.json\",\"bytes\":8823,\"sha256\":\"e1b0cbf9fa9a9ac5c40c2ac582f8a45e0ec4741d9069a3d650e4e4d8d25d32ce\",\"mode\":384},\"signal_handoff\":{\"path\":\"/home/qian-qi/chain-hia-913b-worker-group-signal-composition-r1/handoff-r1.json\",\"bytes\":10596,\"sha256\":\"f9c5c16ff7170a76db4e49696328e0365ef4e257bb71a23804eaa9b0dda83712\",\"mode\":384}}",
+  "idempotency_key": "chain913b-worker-process-io-pure4fa-source-r1",
+  "timeout_seconds": 240,
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 1073741824,
+  "nice": 10
+}

@@ -1,0 +1,336 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_pipe_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  a0_size:usize = buffer.len(i)
+  a0_exact:usize = const() {"value":64}
+  a0_valid:bool = compare.eq(a0_size,a0_exact)
+  branch a0_valid validate(i,o) invalid()
+block validate(a1_i:readbuf,a1_o:mutbuf)
+  a1_no:bool = const() {"value":false}
+  a1_code:u32 = call(a1_i,a1_o,a1_no) {"function":"wp_decide"}
+  a1_zero:u32 = const() {"value":0}
+  a1_valid:bool = compare.eq(a1_code,a1_zero)
+  branch a1_valid capacity(a1_i,a1_o) invalid()
+block capacity(a2_i:readbuf,a2_o:mutbuf)
+  a2_size:usize = buffer.len(a2_o)
+  a2_required:usize = const() {"value":48}
+  a2_enough:bool = compare.ge(a2_size,a2_required)
+  branch a2_enough emit(a2_i,a2_o) short()
+block emit(a3_i:readbuf,a3_o:mutbuf)
+  a3_yes:bool = const() {"value":true}
+  a3_code:u32 = call(a3_i,a3_o,a3_yes) {"function":"wp_decide"}
+  ret(a3_code)
+block invalid()
+  a4_refused:u32 = const() {"value":4294967295}
+  ret(a4_refused)
+block short()
+  a5_refused:u32 = const() {"value":4294967294}
+  ret(a5_refused)
+end
+
+fn wp_decide(i:readbuf,o:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,emit:bool)
+  b0_at0:usize = const() {"value":0}
+  b0_at4:usize = const() {"value":4}
+  b0_at8:usize = const() {"value":8}
+  b0_at16:usize = const() {"value":16}
+  b0_at24:usize = const() {"value":24}
+  b0_at32:usize = const() {"value":32}
+  b0_at40:usize = const() {"value":40}
+  b0_at48:usize = const() {"value":48}
+  b0_at56:usize = const() {"value":56}
+  b0_magic:u64 = call(i,b0_at0,b0_at4) {"function":"wp_read_word"}
+  b0_phase:u64 = call(i,b0_at4,b0_at4) {"function":"wp_read_word"}
+  b0_remaining:u64 = call(i,b0_at8,b0_at8) {"function":"wp_read_word"}
+  b0_attempt:u64 = call(i,b0_at16,b0_at8) {"function":"wp_read_word"}
+  b0_progress:u64 = call(i,b0_at24,b0_at8) {"function":"wp_read_word"}
+  b0_returned:u64 = call(i,b0_at32,b0_at8) {"function":"wp_read_word"}
+  b0_reserved1:u64 = call(i,b0_at40,b0_at8) {"function":"wp_read_word"}
+  b0_present:u64 = call(i,b0_at48,b0_at8) {"function":"wp_read_word"}
+  b0_reserved2:u64 = call(i,b0_at56,b0_at8) {"function":"wp_read_word"}
+  b0_expected:u64 = const() {"value":826429527}
+  b0_zero:u64 = const() {"value":0}
+  b0_one:u64 = const() {"value":1}
+  b0_five:u64 = const() {"value":5}
+  b0_eight:u64 = const() {"value":8}
+  b0_magic_ok:bool = compare.eq(b0_magic,b0_expected)
+  b0_phase_ok:bool = compare.le(b0_phase,b0_five)
+  b0_attempt_ok:bool = compare.le(b0_attempt,b0_eight)
+  b0_progress_ok:bool = compare.le(b0_progress,b0_one)
+  b0_present_ok:bool = compare.le(b0_present,b0_one)
+  b0_reserved1_ok:bool = compare.eq(b0_reserved1,b0_zero)
+  b0_reserved2_ok:bool = compare.eq(b0_reserved2,b0_zero)
+  b0_valid1:bool = bool.and(b0_magic_ok,b0_phase_ok)
+  b0_valid2:bool = bool.and(b0_valid1,b0_attempt_ok)
+  b0_valid3:bool = bool.and(b0_valid2,b0_progress_ok)
+  b0_valid4:bool = bool.and(b0_valid3,b0_present_ok)
+  b0_valid5:bool = bool.and(b0_valid4,b0_reserved1_ok)
+  b0_valid6:bool = bool.and(b0_valid5,b0_reserved2_ok)
+  branch b0_valid6 route(o,emit,b0_phase,b0_remaining,b0_attempt,b0_progress,b0_returned,b0_present) invalid()
+block route(b1_o:mutbuf,b1_emit:bool,b1_phase:u64,b1_remaining:u64,b1_attempt:u64,b1_progress:u64,b1_returned:u64,b1_present:u64)
+  b1_two:u64 = const() {"value":2}
+  b1_drain:bool = compare.le(b1_phase,b1_two)
+  branch b1_drain drain_phase(b1_o,b1_emit,b1_phase,b1_remaining,b1_attempt,b1_progress,b1_returned,b1_present) nonblocking_validate(b1_o,b1_emit,b1_phase,b1_remaining,b1_attempt,b1_progress,b1_returned,b1_present)
+block drain_phase(b2_o:mutbuf,b2_emit:bool,b2_phase:u64,b2_remaining:u64,b2_attempt:u64,b2_progress:u64,b2_returned:u64,b2_present:u64)
+  b2_zero:u64 = const() {"value":0}
+  b2_initial:bool = compare.eq(b2_phase,b2_zero)
+  branch b2_initial initial_validate(b2_o,b2_emit,b2_remaining,b2_attempt,b2_progress,b2_returned,b2_present) resume_validate(b2_o,b2_emit,b2_phase,b2_remaining,b2_attempt,b2_progress,b2_returned,b2_present)
+block initial_validate(b3_o:mutbuf,b3_emit:bool,b3_remaining:u64,b3_attempt:u64,b3_progress:u64,b3_returned:u64,b3_present:u64)
+  b3_zero:u64 = const() {"value":0}
+  b3_attempt_ok:bool = compare.eq(b3_attempt,b3_zero)
+  b3_progress_ok:bool = compare.eq(b3_progress,b3_zero)
+  b3_returned_ok:bool = compare.eq(b3_returned,b3_zero)
+  b3_valid1:bool = bool.and(b3_attempt_ok,b3_progress_ok)
+  b3_valid2:bool = bool.and(b3_valid1,b3_returned_ok)
+  branch b3_valid2 presence(b3_o,b3_emit,b3_remaining,b3_present) invalid()
+block presence(b4_o:mutbuf,b4_emit:bool,b4_remaining:u64,b4_present:u64)
+  b4_zero:u64 = const() {"value":0}
+  b4_absent:bool = compare.eq(b4_present,b4_zero)
+  branch b4_absent absent(b4_o,b4_emit,b4_remaining) first_read(b4_o,b4_emit,b4_remaining)
+block absent(b5_o:mutbuf,b5_emit:bool,b5_remaining:u64)
+  b5_zero:u64 = const() {"value":0}
+  b5_code:u32 = call(b5_o,b5_emit,b5_zero,b5_remaining,b5_zero,b5_zero,b5_zero,b5_zero) {"function":"wp_publish"}
+  ret(b5_code)
+block first_read(b6_o:mutbuf,b6_emit:bool,b6_remaining:u64)
+  b6_zero:u64 = const() {"value":0}
+  b6_code:u32 = call(b6_o,b6_emit,b6_remaining,b6_zero,b6_zero) {"function":"wp_after"}
+  ret(b6_code)
+block resume_validate(b7_o:mutbuf,b7_emit:bool,b7_phase:u64,b7_remaining:u64,b7_attempt:u64,b7_progress:u64,b7_returned:u64,b7_present:u64)
+  b7_one:u64 = const() {"value":1}
+  b7_attempt_ok:bool = compare.ge(b7_attempt,b7_one)
+  b7_present_ok:bool = compare.eq(b7_present,b7_one)
+  b7_valid:bool = bool.and(b7_attempt_ok,b7_present_ok)
+  branch b7_valid resume_phase(b7_o,b7_emit,b7_phase,b7_remaining,b7_attempt,b7_progress,b7_returned) invalid()
+block resume_phase(b8_o:mutbuf,b8_emit:bool,b8_phase:u64,b8_remaining:u64,b8_attempt:u64,b8_progress:u64,b8_returned:u64)
+  b8_one:u64 = const() {"value":1}
+  b8_read:bool = compare.eq(b8_phase,b8_one)
+  branch b8_read read_class(b8_o,b8_emit,b8_remaining,b8_attempt,b8_progress,b8_returned) appended_validate(b8_o,b8_emit,b8_remaining,b8_attempt,b8_progress,b8_returned)
+block appended_validate(b9_o:mutbuf,b9_emit:bool,b9_remaining:u64,b9_attempt:u64,b9_progress:u64,b9_returned:u64)
+  b9_zero:u64 = const() {"value":0}
+  b9_one:u64 = const() {"value":1}
+  b9_progress_ok:bool = compare.eq(b9_progress,b9_one)
+  b9_returned_ok:bool = compare.eq(b9_returned,b9_zero)
+  b9_valid:bool = bool.and(b9_progress_ok,b9_returned_ok)
+  branch b9_valid appended(b9_o,b9_emit,b9_remaining,b9_attempt,b9_progress) invalid()
+block appended(b10_o:mutbuf,b10_emit:bool,b10_remaining:u64,b10_attempt:u64,b10_progress:u64)
+  b10_code:u32 = call(b10_o,b10_emit,b10_remaining,b10_attempt,b10_progress) {"function":"wp_after"}
+  ret(b10_code)
+block read_class(b11_o:mutbuf,b11_emit:bool,b11_remaining:u64,b11_attempt:u64,b11_progress:u64,b11_returned:u64)
+  b11_max:u64 = const() {"value":9223372036854775807}
+  b11_nonnegative:bool = compare.le(b11_returned,b11_max)
+  branch b11_nonnegative read_size(b11_o,b11_emit,b11_remaining,b11_attempt,b11_progress,b11_returned) read_errno(b11_o,b11_emit,b11_remaining,b11_attempt,b11_progress,b11_returned)
+block read_size(b12_o:mutbuf,b12_emit:bool,b12_remaining:u64,b12_attempt:u64,b12_progress:u64,b12_returned:u64)
+  b12_limit:u64 = const() {"value":8192}
+  b12_valid:bool = compare.le(b12_returned,b12_limit)
+  branch b12_valid read_zero(b12_o,b12_emit,b12_remaining,b12_attempt,b12_progress,b12_returned) invalid()
+block read_zero(b13_o:mutbuf,b13_emit:bool,b13_remaining:u64,b13_attempt:u64,b13_progress:u64,b13_returned:u64)
+  b13_zero:u64 = const() {"value":0}
+  b13_eof:bool = compare.eq(b13_returned,b13_zero)
+  branch b13_eof eof(b13_o,b13_emit,b13_remaining,b13_attempt) budget(b13_o,b13_emit,b13_remaining,b13_attempt,b13_progress,b13_returned)
+block eof(b14_o:mutbuf,b14_emit:bool,b14_remaining:u64,b14_attempt:u64)
+  b14_action:u64 = const() {"value":3}
+  b14_zero:u64 = const() {"value":0}
+  b14_one:u64 = const() {"value":1}
+  b14_code:u32 = call(b14_o,b14_emit,b14_action,b14_remaining,b14_attempt,b14_one,b14_zero,b14_zero) {"function":"wp_publish"}
+  ret(b14_code)
+block budget(b15_o:mutbuf,b15_emit:bool,b15_remaining:u64,b15_attempt:u64,b15_progress:u64,b15_returned:u64)
+  b15_fits:bool = compare.le(b15_returned,b15_remaining)
+  branch b15_fits append(b15_o,b15_emit,b15_remaining,b15_attempt,b15_returned) limit(b15_o,b15_emit,b15_remaining,b15_attempt,b15_progress)
+block append(b16_o:mutbuf,b16_emit:bool,b16_remaining:u64,b16_attempt:u64,b16_returned:u64)
+  b16_action:u64 = const() {"value":2}
+  b16_one:u64 = const() {"value":1}
+  b16_remaining_after:u64 = int.sub.wrap(b16_remaining,b16_returned)
+  b16_code:u32 = call(b16_o,b16_emit,b16_action,b16_remaining_after,b16_attempt,b16_one,b16_returned,b16_action) {"function":"wp_publish"}
+  ret(b16_code)
+block limit(b17_o:mutbuf,b17_emit:bool,b17_remaining:u64,b17_attempt:u64,b17_progress:u64)
+  b17_action:u64 = const() {"value":5}
+  b17_zero:u64 = const() {"value":0}
+  b17_code:u32 = call(b17_o,b17_emit,b17_action,b17_remaining,b17_attempt,b17_progress,b17_zero,b17_zero) {"function":"wp_publish"}
+  ret(b17_code)
+block read_errno(b18_o:mutbuf,b18_emit:bool,b18_remaining:u64,b18_attempt:u64,b18_progress:u64,b18_returned:u64)
+  b18_min:u64 = const() {"value":18446744073709547521}
+  b18_valid:bool = compare.ge(b18_returned,b18_min)
+  branch b18_valid errno_number(b18_o,b18_emit,b18_remaining,b18_attempt,b18_progress,b18_returned) invalid()
+block errno_number(b19_o:mutbuf,b19_emit:bool,b19_remaining:u64,b19_attempt:u64,b19_progress:u64,b19_returned:u64)
+  b19_zero:u64 = const() {"value":0}
+  b19_intr:u64 = const() {"value":4}
+  b19_errno:u64 = int.sub.wrap(b19_zero,b19_returned)
+  b19_interrupted:bool = compare.eq(b19_errno,b19_intr)
+  branch b19_interrupted interrupted(b19_o,b19_emit,b19_remaining,b19_attempt,b19_progress) wouldblock(b19_o,b19_emit,b19_remaining,b19_attempt,b19_progress,b19_errno)
+block interrupted(b20_o:mutbuf,b20_emit:bool,b20_remaining:u64,b20_attempt:u64,b20_progress:u64)
+  b20_code:u32 = call(b20_o,b20_emit,b20_remaining,b20_attempt,b20_progress) {"function":"wp_after"}
+  ret(b20_code)
+block wouldblock(b21_o:mutbuf,b21_emit:bool,b21_remaining:u64,b21_attempt:u64,b21_progress:u64,b21_errno:u64)
+  b21_again:u64 = const() {"value":11}
+  b21_blocked:bool = compare.eq(b21_errno,b21_again)
+  branch b21_blocked drained(b21_o,b21_emit,b21_remaining,b21_attempt,b21_progress) io_error(b21_o,b21_emit,b21_remaining,b21_attempt,b21_progress,b21_errno)
+block drained(b22_o:mutbuf,b22_emit:bool,b22_remaining:u64,b22_attempt:u64,b22_progress:u64)
+  b22_zero:u64 = const() {"value":0}
+  b22_code:u32 = call(b22_o,b22_emit,b22_zero,b22_remaining,b22_attempt,b22_progress,b22_zero,b22_zero) {"function":"wp_publish"}
+  ret(b22_code)
+block io_error(b23_o:mutbuf,b23_emit:bool,b23_remaining:u64,b23_attempt:u64,b23_progress:u64,b23_errno:u64)
+  b23_action:u64 = const() {"value":4}
+  b23_zero:u64 = const() {"value":0}
+  b23_code:u32 = call(b23_o,b23_emit,b23_action,b23_remaining,b23_attempt,b23_progress,b23_errno,b23_zero) {"function":"wp_publish"}
+  ret(b23_code)
+block nonblocking_validate(b24_o:mutbuf,b24_emit:bool,b24_phase:u64,b24_remaining:u64,b24_attempt:u64,b24_progress:u64,b24_returned:u64,b24_present:u64)
+  b24_zero:u64 = const() {"value":0}
+  b24_remaining_ok:bool = compare.eq(b24_remaining,b24_zero)
+  b24_attempt_ok:bool = compare.eq(b24_attempt,b24_zero)
+  b24_progress_ok:bool = compare.eq(b24_progress,b24_zero)
+  b24_present_ok:bool = compare.eq(b24_present,b24_zero)
+  b24_valid1:bool = bool.and(b24_remaining_ok,b24_attempt_ok)
+  b24_valid2:bool = bool.and(b24_valid1,b24_progress_ok)
+  b24_valid3:bool = bool.and(b24_valid2,b24_present_ok)
+  branch b24_valid3 nonblocking_phase(b24_o,b24_emit,b24_phase,b24_returned) invalid()
+block nonblocking_phase(b25_o:mutbuf,b25_emit:bool,b25_phase:u64,b25_returned:u64)
+  b25_three:u64 = const() {"value":3}
+  b25_initial:bool = compare.eq(b25_phase,b25_three)
+  branch b25_initial nonblocking_initial(b25_o,b25_emit,b25_returned) nonblocking_result(b25_o,b25_emit,b25_phase,b25_returned)
+block nonblocking_initial(b26_o:mutbuf,b26_emit:bool,b26_returned:u64)
+  b26_zero:u64 = const() {"value":0}
+  b26_valid:bool = compare.eq(b26_returned,b26_zero)
+  branch b26_valid get_flags(b26_o,b26_emit) invalid()
+block get_flags(b27_o:mutbuf,b27_emit:bool)
+  b27_action:u64 = const() {"value":6}
+  b27_next:u64 = const() {"value":4}
+  b27_zero:u64 = const() {"value":0}
+  b27_code:u32 = call(b27_o,b27_emit,b27_action,b27_zero,b27_zero,b27_zero,b27_zero,b27_next) {"function":"wp_publish"}
+  ret(b27_code)
+block nonblocking_result(b28_o:mutbuf,b28_emit:bool,b28_phase:u64,b28_returned:u64)
+  b28_max:u64 = const() {"value":9223372036854775807}
+  b28_nonnegative:bool = compare.le(b28_returned,b28_max)
+  branch b28_nonnegative nonblocking_success(b28_o,b28_emit,b28_phase,b28_returned) nonblocking_errno(b28_o,b28_emit,b28_returned)
+block nonblocking_success(b29_o:mutbuf,b29_emit:bool,b29_phase:u64,b29_returned:u64)
+  b29_four:u64 = const() {"value":4}
+  b29_got_flags:bool = compare.eq(b29_phase,b29_four)
+  branch b29_got_flags flags_validate(b29_o,b29_emit,b29_returned) set_flags_validate(b29_o,b29_emit,b29_returned)
+block flags_validate(b30_o:mutbuf,b30_emit:bool,b30_returned:u64)
+  b30_max:u64 = const() {"value":2147483647}
+  b30_valid:bool = compare.le(b30_returned,b30_max)
+  branch b30_valid flags_bit(b30_o,b30_emit,b30_returned) invalid()
+block flags_bit(b31_o:mutbuf,b31_emit:bool,b31_returned:u64)
+  b31_bit:u64 = const() {"value":2048}
+  b31_two:u64 = const() {"value":2}
+  b31_quotient:u64 = int.div.checked(b31_returned,b31_bit)
+  b31_half:u64 = int.div.checked(b31_quotient,b31_two)
+  b31_even:u64 = int.mul.wrap(b31_half,b31_two)
+  b31_absent:bool = compare.eq(b31_quotient,b31_even)
+  branch b31_absent flags_add(b31_o,b31_emit,b31_returned) set_flags(b31_o,b31_emit,b31_returned)
+block flags_add(b32_o:mutbuf,b32_emit:bool,b32_returned:u64)
+  b32_bit:u64 = const() {"value":2048}
+  b32_flags:u64 = int.add.wrap(b32_returned,b32_bit)
+  jump set_flags(b32_o,b32_emit,b32_flags)
+block set_flags(b33_o:mutbuf,b33_emit:bool,b33_flags:u64)
+  b33_action:u64 = const() {"value":7}
+  b33_next:u64 = const() {"value":5}
+  b33_zero:u64 = const() {"value":0}
+  b33_code:u32 = call(b33_o,b33_emit,b33_action,b33_zero,b33_zero,b33_zero,b33_flags,b33_next) {"function":"wp_publish"}
+  ret(b33_code)
+block set_flags_validate(b34_o:mutbuf,b34_emit:bool,b34_returned:u64)
+  b34_zero:u64 = const() {"value":0}
+  b34_valid:bool = compare.eq(b34_returned,b34_zero)
+  branch b34_valid nonblocking_done(b34_o,b34_emit) invalid()
+block nonblocking_done(b35_o:mutbuf,b35_emit:bool)
+  b35_zero:u64 = const() {"value":0}
+  b35_code:u32 = call(b35_o,b35_emit,b35_zero,b35_zero,b35_zero,b35_zero,b35_zero,b35_zero) {"function":"wp_publish"}
+  ret(b35_code)
+block nonblocking_errno(b36_o:mutbuf,b36_emit:bool,b36_returned:u64)
+  b36_min:u64 = const() {"value":18446744073709547521}
+  b36_valid:bool = compare.ge(b36_returned,b36_min)
+  branch b36_valid rustix_error(b36_o,b36_emit,b36_returned) invalid()
+block rustix_error(b37_o:mutbuf,b37_emit:bool,b37_returned:u64)
+  b37_zero:u64 = const() {"value":0}
+  b37_errno:u64 = int.sub.wrap(b37_zero,b37_returned)
+  b37_action:u64 = const() {"value":8}
+  b37_code:u32 = call(b37_o,b37_emit,b37_action,b37_zero,b37_zero,b37_zero,b37_errno,b37_zero) {"function":"wp_publish"}
+  ret(b37_code)
+block invalid()
+  b38_refused:u32 = const() {"value":4294967295}
+  ret(b38_refused)
+end
+
+fn wp_after(o:mutbuf,emit:bool,remaining:u64,attempt:u64,progress:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,remaining:u64,attempt:u64,progress:u64)
+  c0_eight:u64 = const() {"value":8}
+  c0_finished:bool = compare.eq(attempt,c0_eight)
+  branch c0_finished done(o,emit,remaining,attempt,progress) request(o,emit,remaining,attempt,progress)
+block done(c1_o:mutbuf,c1_emit:bool,c1_remaining:u64,c1_attempt:u64,c1_progress:u64)
+  c1_zero:u64 = const() {"value":0}
+  c1_code:u32 = call(c1_o,c1_emit,c1_zero,c1_remaining,c1_attempt,c1_progress,c1_zero,c1_zero) {"function":"wp_publish"}
+  ret(c1_code)
+block request(c2_o:mutbuf,c2_emit:bool,c2_remaining:u64,c2_attempt:u64,c2_progress:u64)
+  c2_one:u64 = const() {"value":1}
+  c2_capacity:u64 = const() {"value":8192}
+  c2_next:u64 = int.add.wrap(c2_attempt,c2_one)
+  c2_code:u32 = call(c2_o,c2_emit,c2_one,c2_remaining,c2_next,c2_progress,c2_capacity,c2_one) {"function":"wp_publish"}
+  ret(c2_code)
+end
+
+fn wp_publish(o:mutbuf,emit:bool,action:u64,remaining:u64,attempt:u64,progress:u64,detail:u64,next:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,action:u64,remaining:u64,attempt:u64,progress:u64,detail:u64,next:u64)
+  branch emit publish(o,action,remaining,attempt,progress,detail,next) done()
+block publish(d1_o:mutbuf,d1_action:u64,d1_remaining:u64,d1_attempt:u64,d1_progress:u64,d1_detail:u64,d1_next:u64)
+  d1_at0:usize = const() {"value":0}
+  d1_at8:usize = const() {"value":8}
+  d1_at16:usize = const() {"value":16}
+  d1_at24:usize = const() {"value":24}
+  d1_at32:usize = const() {"value":32}
+  d1_at40:usize = const() {"value":40}
+  d1_r0:u32 = call(d1_o,d1_at0,d1_action) {"function":"wp_write_word"}
+  d1_r1:u32 = call(d1_o,d1_at8,d1_remaining) {"function":"wp_write_word"}
+  d1_r2:u32 = call(d1_o,d1_at16,d1_attempt) {"function":"wp_write_word"}
+  d1_r3:u32 = call(d1_o,d1_at24,d1_progress) {"function":"wp_write_word"}
+  d1_r4:u32 = call(d1_o,d1_at32,d1_detail) {"function":"wp_write_word"}
+  d1_r5:u32 = call(d1_o,d1_at40,d1_next) {"function":"wp_write_word"}
+  jump done()
+block done()
+  d2_zero:u32 = const() {"value":0}
+  ret(d2_zero)
+end
+
+fn wp_read_word(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  b0_zero:u64 = const() {"value":0}
+  b0_one:u64 = const() {"value":1}
+  jump byte(i,at,width,b0_zero,b0_one)
+block byte(b1_bi:readbuf,b1_ba:usize,b1_bw:usize,b1_bv:u64,b1_bm:u64)
+  b1_octet:u8 = buffer.load(b1_bi,b1_ba)
+  b1_value:u64 = int.cast(b1_octet) {"mode":"wrap"}
+  b1_part:u64 = int.mul.wrap(b1_value,b1_bm)
+  b1_next:u64 = int.add.wrap(b1_bv,b1_part)
+  b1_single:usize = const() {"value":1}
+  b1_remaining:usize = int.sub.wrap(b1_bw,b1_single)
+  b1_finished:bool = compare.eq(b1_bw,b1_single)
+  branch b1_finished done(b1_next) again(b1_bi,b1_ba,b1_remaining,b1_next,b1_bm)
+block again(b2_ai:readbuf,b2_aa:usize,b2_aw:usize,b2_av:u64,b2_am:u64)
+  b2_step:usize = const() {"value":1}
+  b2_base:u64 = const() {"value":256}
+  b2_after:usize = int.add.wrap(b2_aa,b2_step)
+  b2_multiplier:u64 = int.mul.wrap(b2_am,b2_base)
+  jump byte(b2_ai,b2_after,b2_aw,b2_av,b2_multiplier)
+block done(b3_result:u64)
+  ret(b3_result)
+end
+
+fn wp_write_word(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  b0_width:usize = const() {"value":8}
+  jump byte(o,at,value,b0_width)
+block byte(b1_bo:mutbuf,b1_ba:usize,b1_bv:u64,b1_bw:usize)
+  b1_octet:u8 = int.cast(b1_bv) {"mode":"wrap"}
+  _ = buffer.store(b1_bo,b1_ba,b1_octet)
+  b1_single:usize = const() {"value":1}
+  b1_finished:bool = compare.eq(b1_bw,b1_single)
+  branch b1_finished done() again(b1_bo,b1_ba,b1_bv,b1_bw)
+block again(b2_ao:mutbuf,b2_aa:usize,b2_av:u64,b2_aw:usize)
+  b2_one:usize = const() {"value":1}
+  b2_base:u64 = const() {"value":256}
+  b2_after:usize = int.add.wrap(b2_aa,b2_one)
+  b2_rest:u64 = int.div.checked(b2_av,b2_base)
+  b2_remaining:usize = int.sub.wrap(b2_aw,b2_one)
+  jump byte(b2_ao,b2_after,b2_rest,b2_remaining)
+block done()
+  b3_success:u32 = const() {"value":0}
+  ret(b3_success)
+end
