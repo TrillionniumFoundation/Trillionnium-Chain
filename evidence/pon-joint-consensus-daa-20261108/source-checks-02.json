@@ -26,7 +26,7 @@
       "-B",
       "formal/pon-nakamoto-v1/joint_consensus_boundaries.py",
       "--output",
-      "/home/qian-qi/work/chain-joint-consensus-daa-20261108-9506-validation/joint-boundaries.json"
+      "/redacted/host-path-00016282"
     ],
     "exit_code": 0,
     "wall_seconds": 0.08600054890848696
@@ -74,7 +74,7 @@
   {
     "name": "format",
     "command": [
-      "/home/qian-qi/.cargo/bin/cargo",
+      "/redacted/host-path-00000875",
       "+1.95.0",
       "fmt",
       "--manifest-path",

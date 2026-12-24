@@ -54,7 +54,7 @@
   {
     "stage": "cargo-metadata-locked-offline",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -69,7 +69,7 @@
   {
     "stage": "cargo-fmt-all-check",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--all",
       "--manifest-path",
@@ -83,7 +83,7 @@
   {
     "stage": "strict-clippy-lib-owner-risk-observation-cell",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",
@@ -116,7 +116,7 @@
   {
     "stage": "retained-four-native-targets",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -143,7 +143,7 @@
   {
     "stage": "build-fresh-owner-risk-examples",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "build",
       "--locked",
       "--offline",
@@ -166,8 +166,8 @@
   {
     "stage": "fresh-native-owner-scenario",
     "args": [
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/examples/native_owner_journal_v1",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/fresh-native-owner"
+      "/redacted/host-path-00018606",
+      "/redacted/host-path-00015790"
     ],
     "returncode": 0,
     "elapsed_seconds": 172.0939972610213
@@ -175,8 +175,8 @@
   {
     "stage": "fresh-native-risk-scenario",
     "args": [
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/risk-target/debug/examples/native_risk_ledger_v1",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/fresh-native-risk"
+      "/redacted/host-path-00018607",
+      "/redacted/host-path-00015802"
     ],
     "returncode": 0,
     "elapsed_seconds": 43.40054452000186
@@ -184,12 +184,12 @@
   {
     "stage": "independent-owner-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_owner_journal.py",
       "--run",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/fresh-native-owner/run.json",
+      "/redacted/host-path-00015801",
       "--output",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/owner-checked.json"
+      "/redacted/host-path-00015804"
     ],
     "returncode": 0,
     "elapsed_seconds": 1.1598516020458192
@@ -197,7 +197,7 @@
   {
     "stage": "owner-reader-tests-21",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -213,12 +213,12 @@
   {
     "stage": "independent-risk-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_risk_ledger.py",
       "--run",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/fresh-native-risk/run.json",
+      "/redacted/host-path-00015803",
       "--output",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/risk-checked.json"
+      "/redacted/host-path-00015805"
     ],
     "returncode": 0,
     "elapsed_seconds": 0.3939158460125327
@@ -226,7 +226,7 @@
   {
     "stage": "risk-reader-tests-25",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -242,12 +242,12 @@
   {
     "stage": "actual-certificate-composition-join",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/certificate_composition_evidence.py",
       "--native-run",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/fresh-native-owner/run.json",
+      "/redacted/host-path-00015801",
       "--output-dir",
-      "/home/qian-qi/work/chain-integration-ec1-filtered-5_39gnzl/merged-native-gates/attempt-02/composition"
+      "/redacted/host-path-00015789"
     ],
     "returncode": 0,
     "elapsed_seconds": 6.866547544952482
@@ -255,7 +255,7 @@
   {
     "stage": "certificate-composition-tests-16",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/certificate_composition_tests.py",
       "-v"
     ],

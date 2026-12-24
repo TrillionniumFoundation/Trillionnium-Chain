@@ -34,7 +34,7 @@
     "args": [
       "git",
       "fetch",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-complete.bundle",
+      "/redacted/host-path-00018117",
       "HEAD"
     ],
     "returncode": 0,
@@ -93,7 +93,7 @@
   {
     "stage": "cargo-metadata-locked-offline",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "metadata",
       "--locked",
       "--offline",
@@ -108,7 +108,7 @@
   {
     "stage": "cargo-fmt-all-check",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "fmt",
       "--all",
       "--manifest-path",
@@ -122,7 +122,7 @@
   {
     "stage": "strict-clippy-owner-and-risk",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "clippy",
       "--locked",
       "--offline",
@@ -150,7 +150,7 @@
   {
     "stage": "native-owner-and-risk-tests",
     "args": [
-      "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+      "/redacted/host-path-00002239",
       "test",
       "--locked",
       "--offline",
@@ -173,7 +173,7 @@
   {
     "stage": "risk-reader-tests-25",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "-m",
       "unittest",
       "discover",
@@ -189,12 +189,12 @@
   {
     "stage": "risk-independent-reader",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "formal/pon-nakamoto-v1/native_risk_ledger.py",
       "--run",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-risk-attempt-02/native-run/run.json",
+      "/redacted/host-path-00018115",
       "--output",
-      "/home/qian-qi/work/chain-pon-joint-state-risk-ledger-20261107/native-complete-source-gates/risk-checked.json"
+      "/redacted/host-path-00018107"
     ],
     "returncode": 0,
     "elapsed_seconds": 0.18850644305348396
@@ -202,7 +202,7 @@
   {
     "stage": "ci-contract-tests",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "scripts/ci/test_ci_contract.py"
     ],
     "returncode": 0,
@@ -211,7 +211,7 @@
   {
     "stage": "ci-execution-tests",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "scripts/ci/test_ci_execution.py"
     ],
     "returncode": 0,
@@ -220,7 +220,7 @@
   {
     "stage": "ci-source-integrity-negatives",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "scripts/ci/test_ci_source_integrity.py"
     ],
     "returncode": 0,
@@ -229,7 +229,7 @@
   {
     "stage": "distributed-source-inventory-check",
     "args": [
-      "/home/qian-qi/work/chain-pon-lifecycle-closure-20261107/venv/bin/python",
+      "/redacted/host-path-00019967",
       "scripts/refresh_distributed_source_inventory.py",
       "--check"
     ],
