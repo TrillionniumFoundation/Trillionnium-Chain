@@ -1,0 +1,2139 @@
+{
+  "admission": false,
+  "audit": {
+    "all_checked_aggregates_equal": true,
+    "source": "8c21a366faf8b2f42ab8aaeab380ea0375ca8594b576883b03d59dd8a3e20dc2"
+  },
+  "consensus": false,
+  "credit": false,
+  "first": {
+    "candidate": {
+      "0.1": 800,
+      "1": 768,
+      "10": 736,
+      "complete_residual": 832,
+      "order": 832,
+      "signs": 832,
+      "subtraction": 832
+    },
+    "reference": {
+      "0.1": 923,
+      "1": 923,
+      "10": 880,
+      "complete_residual": 923,
+      "order": 923,
+      "signs": 923,
+      "subtraction": 923
+    }
+  },
+  "full_limits": [
+    {
+      "airline": 16773970,
+      "gap_ppm": -12360.704006,
+      "retail": 3246,
+      "tie": 0
+    },
+    {
+      "airline": 16777216,
+      "gap_ppm": 17097.651212,
+      "retail": 0,
+      "tie": 0
+    }
+  ],
+  "historical_exclusions": 423,
+  "host": {
+    "blas": [
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      },
+      {
+        "internal_api": "openblas",
+        "num_threads": 1,
+        "version": "0.3.30"
+      }
+    ],
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "inventory": {
+    "authorized_simulation_slots": 109,
+    "duplicate_slots_added": 0,
+    "incomplete_blocked": true,
+    "reassignment_blocked": true,
+    "withdrawn_blocked": true
+  },
+  "new_independent_groups": 0,
+  "plan": "1c5197230e1549d041851dd6902a2f5621ef04a7",
+  "previous_decision": "Aborted",
+  "previous_plan": "8292338faab68c6baa7b2b487b7800831a375cc1",
+  "production": false,
+  "real_beneficiary": null,
+  "reward": false,
+  "schema": "public-prefix-v1",
+  "screen_result": {
+    "candidate": {
+      "exact_zeros": 12,
+      "hit_fraction": "0",
+      "maximum_positive_gap_ppm": 0.0,
+      "mean_absolute_retail_ppm": 0.0,
+      "mean_width_ppm": 0.0,
+      "negative": 0,
+      "positive": 0,
+      "rare_coalitions": 0,
+      "strict_pairs": 0,
+      "strict_signs": 0,
+      "unit_hit_probability": 0.0
+    },
+    "reference": {
+      "exact_zeros": 0,
+      "hit_fraction": "1950220410157/712412277857280",
+      "maximum_positive_gap_ppm": 12360.704006,
+      "mean_absolute_retail_ppm": 0.289612,
+      "mean_width_ppm": 0.0,
+      "negative": 3,
+      "positive": 9,
+      "rare_coalitions": 3246,
+      "strict_pairs": 66,
+      "strict_signs": 12,
+      "unit_hit_probability": 0.0027374884891409666
+    }
+  },
+  "sources": {
+    "public_budget_exact.py": "1499fddffaf2dcb8309e356579386e4fd987a2fdf1391d5734553871ed2c973d",
+    "public_budget_full.py": "e0d5382402fea46bb2f36fcfe8248c1603abbf346778d85ab9908e3b3afc6952",
+    "public_budget_native.py": "87d11856ee281ff5b77911b6893b6a6a35932eccdc300d4385c964a0d22ff2b4",
+    "public_budget_tail.py": "5514475dcd2bc50cd4eccc4ae212cbe21164ce05b4d42243b399f23cd6d2a0b0",
+    "public_conditional.py": "61df835a0a68f38488720af1e07523b3cc0abe465d7da75c56a670946da18dab",
+    "public_extreme.py": "3571863285225c2fae1ea157cbbe05b553c8e9d25d7d31956d30b3adfb0977cc",
+    "public_extreme_native.py": "9ae4f4fc6c998ebe77663d7727210bd3ea6b886d915848f0ea6503545fac6170",
+    "public_extreme_protocol.md": "803b41da31c82bfca3ecccab69296c38070a46f4b2c10ff07c28dacfd0954d20",
+    "public_extreme_run.py": "6e323121d0f9c748f4ef751fa161d9afe6253c385b6fe66761a298c8233d8cf5",
+    "public_extreme_score.rs": "2b207e3f1bb48b910200ecc201bda1abae8392cc453ee6b6a2e4e8625c680c08",
+    "public_prefix.py": "0f2c75e8561c9b0a705897aa11e468ca1d882ba3eeb30d79119611fdd4d3b455",
+    "public_prefix_protocol.md": "dc15ddd9912e9943aaa93e0ca61655d6433b9ef05c59efb9c64a945950d47fe6",
+    "public_prefix_run.py": "caeecf5dec8b1065e7fa432d8527cc71685bac660e8b6ddc5709001ea100ea79"
+  },
+  "trace": {
+    "0": {
+      "bytes_if_stopped": 103058434,
+      "coordinates": 53207040,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 1144455.838772,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 37785024,
+          "remaining": 4096,
+          "retail_rows": 0,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 1147375.121203,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 86832992,
+          "remaining": 4096,
+          "retail_rows": 0,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 3547136
+    },
+    "128": {
+      "bytes_if_stopped": 104238194,
+      "coordinates": 69984256,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 450587.238534,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 50510717,
+          "remaining": 4096,
+          "retail_rows": 524288,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 485912.898063,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 47543357,
+          "remaining": 4096,
+          "retail_rows": 524288,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 4595712
+    },
+    "256": {
+      "bytes_if_stopped": 105417954,
+      "coordinates": 86761472,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 272814.322788,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 80570500,
+          "remaining": 4096,
+          "retail_rows": 1048576,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 317966.233461,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 68000155,
+          "remaining": 4096,
+          "retail_rows": 1048576,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 5644288
+    },
+    "384": {
+      "bytes_if_stopped": 106597714,
+      "coordinates": 103538688,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 156566.237974,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 84235187,
+          "remaining": 4096,
+          "retail_rows": 1572864,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 205164.856218,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 80333538,
+          "remaining": 4096,
+          "retail_rows": 1572864,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 6692864
+    },
+    "512": {
+      "bytes_if_stopped": 107777474,
+      "coordinates": 120315904,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 70087.693686,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 73088932,
+          "remaining": 4096,
+          "retail_rows": 2097152,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 119414.430132,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 88343628,
+          "remaining": 4096,
+          "retail_rows": 2097152,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 7741440
+    },
+    "576": {
+      "bytes_if_stopped": 108367354,
+      "coordinates": 128704512,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 30350.340415,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 66633938,
+          "remaining": 4096,
+          "retail_rows": 2359296,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 79507.450178,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 77495149,
+          "remaining": 4096,
+          "retail_rows": 2359296,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 8265728
+    },
+    "640": {
+      "bytes_if_stopped": 108957234,
+      "coordinates": 137093120,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 7127.20263,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 88090076,
+          "remaining": 4096,
+          "retail_rows": 2621440,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 49267.216103,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 82333311,
+          "remaining": 4096,
+          "retail_rows": 2621440,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 8790016
+    },
+    "672": {
+      "bytes_if_stopped": 109252174,
+      "coordinates": 141287424,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 1286.278654,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 126459628,
+          "remaining": 4095,
+          "retail_rows": 2752512,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 27648.122212,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 80141632,
+          "remaining": 4096,
+          "retail_rows": 2752512,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9052160
+    },
+    "704": {
+      "bytes_if_stopped": 109542524,
+      "coordinates": 145416448,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 195.306409,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 64193186,
+          "remaining": 3026,
+          "retail_rows": 2879504,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 12626.400661,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 82117560,
+          "remaining": 4096,
+          "retail_rows": 2883584,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9310224
+    },
+    "736": {
+      "bytes_if_stopped": 109787496,
+      "coordinates": 148900096,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 14.429369,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 43082828,
+          "remaining": 1836,
+          "retail_rows": 2966160,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 4040.020216,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 106748956,
+          "remaining": 4096,
+          "retail_rows": 3014656,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9527952
+    },
+    "768": {
+      "bytes_if_stopped": 109985002,
+      "coordinates": 151708672,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.875073,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 14469474,
+          "remaining": 637,
+          "retail_rows": 3010624,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 1180.09811,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 90414549,
+          "remaining": 4096,
+          "retail_rows": 3145728,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9703488
+    },
+    "800": {
+      "bytes_if_stopped": 110149838,
+      "coordinates": 154052608,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.023245,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 8030275,
+          "remaining": 99,
+          "retail_rows": 3026048,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 256.66743,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 130576877,
+          "remaining": 4096,
+          "retail_rows": 3276800,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9849984
+    },
+    "816": {
+      "bytes_if_stopped": 110225362,
+      "coordinates": 155126528,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.003258,
+          "order": {
+            "strict": 0,
+            "tie": 1,
+            "undecided": 65
+          },
+          "projection_cpu_ns": 6912063,
+          "remaining": 25,
+          "retail_rows": 3027632,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 168.035316,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 81576816,
+          "remaining": 4096,
+          "retail_rows": 3342336,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9917104
+    },
+    "832": {
+      "bytes_if_stopped": 110299554,
+      "coordinates": 156181504,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 3778836,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 80.674444,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 76828749,
+          "remaining": 4047,
+          "retail_rows": 3407872,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 9983040
+    },
+    "848": {
+      "bytes_if_stopped": 110372407,
+      "coordinates": 157217536,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 5338623,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 59.770112,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 67723057,
+          "remaining": 3996,
+          "retail_rows": 3472624,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 10047792
+    },
+    "864": {
+      "bytes_if_stopped": 110444342,
+      "coordinates": 158240512,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 2937676,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            }
+          },
+          "max_width_ppm_ceiling": 29.065034,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 69759955,
+          "remaining": 3368,
+          "retail_rows": 3536560,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 10111728
+    },
+    "880": {
+      "bytes_if_stopped": 110504973,
+      "coordinates": 159102720,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 4112572,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 13.642766,
+          "order": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          },
+          "projection_cpu_ns": 38117969,
+          "remaining": 2452,
+          "retail_rows": 3590448,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 10165616
+    },
+    "896": {
+      "bytes_if_stopped": 110549116,
+      "coordinates": 159730432,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 4177368,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 12,
+              "within": 0
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 7.326353,
+          "order": {
+            "strict": 1,
+            "tie": 0,
+            "undecided": 65
+          },
+          "projection_cpu_ns": 42488724,
+          "remaining": 1761,
+          "retail_rows": 3629680,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 0,
+            "undecided": 12
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 0,
+            "undecided": 66
+          }
+        }
+      },
+      "scored": 10204848
+    },
+    "912": {
+      "bytes_if_stopped": 110580821,
+      "coordinates": 160181248,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 4229336,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 1,
+              "undecided": 11,
+              "within": 0
+            },
+            "1": {
+              "above": 0,
+              "undecided": 5,
+              "within": 7
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 1.765348,
+          "order": {
+            "strict": 19,
+            "tie": 0,
+            "undecided": 47
+          },
+          "projection_cpu_ns": 20805890,
+          "remaining": 646,
+          "retail_rows": 3657856,
+          "signs": {
+            "negative": 1,
+            "positive": 1,
+            "strict": 2,
+            "tie": 0,
+            "undecided": 10
+          },
+          "subtraction": {
+            "strict": 1,
+            "tie": 0,
+            "undecided": 65
+          }
+        }
+      },
+      "scored": 10233024
+    },
+    "923": {
+      "bytes_if_stopped": 110589226,
+      "coordinates": 160294944,
+      "models": {
+        "candidate": {
+          "completed": 0,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 4599786,
+          "remaining": 0,
+          "retail_rows": 3028032,
+          "signs": {
+            "negative": 0,
+            "positive": 0,
+            "strict": 0,
+            "tie": 12,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 0,
+            "tie": 66,
+            "undecided": 0
+          }
+        },
+        "reference": {
+          "completed": 646,
+          "magnitude_ppm": {
+            "0.1": {
+              "above": 11,
+              "undecided": 0,
+              "within": 1
+            },
+            "1": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            },
+            "10": {
+              "above": 0,
+              "undecided": 0,
+              "within": 12
+            }
+          },
+          "max_width_ppm_ceiling": 0.0,
+          "order": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          },
+          "projection_cpu_ns": 11478689,
+          "remaining": 0,
+          "retail_rows": 3664962,
+          "signs": {
+            "negative": 3,
+            "positive": 9,
+            "strict": 12,
+            "tie": 0,
+            "undecided": 0
+          },
+          "subtraction": {
+            "strict": 66,
+            "tie": 0,
+            "undecided": 0
+          }
+        }
+      },
+      "scored": 10240130
+    }
+  },
+  "work": {
+    "binary": {
+      "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+      "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35",
+      "shadow": "2bdccd922653c519766e88045d6cdc2997d9f3a583bd86aaaa0796a50f68787a"
+    },
+    "compile": {
+      "analyst_ns": 6494353,
+      "children_us": 533369,
+      "cpu_ns": 539863353,
+      "executable": "ab150ce7d6d89cb8a063597deb799ab3ce4807aa974c0e6ac6e1dfa19bc1b681",
+      "toolchain": "rustc 1.95.0 (59807616e 2026-04-14)",
+      "wall_ns": 631287779
+    },
+    "fixed_caps": {
+      "800": {
+        "analyst_ns": 1248574933,
+        "batches": 156,
+        "children_us": 2366523,
+        "coordinates": 154052608,
+        "cpu_ns": 3615097933,
+        "pipe_bytes": 110149838,
+        "projection_cpu_ns": 117286847,
+        "scored": 9849984,
+        "stdin_bytes": 100299850,
+        "stdout_bytes": 9849988,
+        "wall_ns": 3526060524
+      },
+      "896": {
+        "analyst_ns": 1334112274,
+        "batches": 164,
+        "children_us": 2769440,
+        "coordinates": 159730432,
+        "cpu_ns": 4103552274,
+        "pipe_bytes": 110549116,
+        "projection_cpu_ns": 45693057,
+        "scored": 10204848,
+        "stdin_bytes": 100344264,
+        "stdout_bytes": 10204852,
+        "wall_ns": 3976192469
+      },
+      "912": {
+        "analyst_ns": 1330110663,
+        "batches": 165,
+        "children_us": 3333754,
+        "coordinates": 160181248,
+        "cpu_ns": 4663864663,
+        "pipe_bytes": 110580821,
+        "projection_cpu_ns": 27085152,
+        "scored": 10233024,
+        "stdin_bytes": 100347793,
+        "stdout_bytes": 10233028,
+        "wall_ns": 4561220456
+      },
+      "923": {
+        "analyst_ns": 1338392235,
+        "batches": 166,
+        "children_us": 3309916,
+        "coordinates": 160294944,
+        "cpu_ns": 4648308235,
+        "pipe_bytes": 110589226,
+        "projection_cpu_ns": 17838781,
+        "scored": 10240130,
+        "stdin_bytes": 100349092,
+        "stdout_bytes": 10240134,
+        "wall_ns": 4618068356
+      }
+    },
+    "full": {
+      "analyst_ns": 1881912191,
+      "batches": 172,
+      "children_us": 4568513,
+      "coordinates": 174186496,
+      "coverage": {
+        "candidate": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        },
+        "reference": {
+          "airline": {
+            "full_masks": 4096,
+            "max_features": 433,
+            "min_features": 433,
+            "rows": 1773568,
+            "unique_inputs": 433,
+            "untouched": 0
+          },
+          "retail": {
+            "full_masks": 4096,
+            "max_features": 923,
+            "min_features": 923,
+            "rows": 3780608,
+            "unique_inputs": 923,
+            "untouched": 0
+          }
+        }
+      },
+      "cpu_ns": 6450425191,
+      "pipe_bytes": 111570734,
+      "scored": 11108352,
+      "stdin_bytes": 100462378,
+      "stdout_bytes": 11108356,
+      "wall_ns": 6442014623
+    },
+    "full_ordinal_check": {
+      "analyst_ns": 236639815,
+      "children_us": 0,
+      "cpu_ns": 236639815,
+      "wall_ns": 236954985
+    },
+    "full_retail_truth": {
+      "analyst_ns": 225726264,
+      "children_us": 0,
+      "cpu_ns": 225726264,
+      "wall_ns": 225985664
+    },
+    "grid": {
+      "analyst_ns": 3459045464,
+      "batches": 166,
+      "children_us": 2635076,
+      "coordinates": 160294944,
+      "cpu_ns": 6094121464,
+      "pipe_bytes": 110589226,
+      "scored": 10240130,
+      "stdin_bytes": 100349092,
+      "stdout_bytes": 10240134,
+      "wall_ns": 5964321784
+    },
+    "histograms": {
+      "analyst_ns": 43540739,
+      "children_us": 0,
+      "conflict_bins": [
+        43,
+        121
+      ],
+      "cpu_ns": 43540739,
+      "steps": 2530,
+      "wall_ns": 43550895
+    },
+    "legacy_spots": {
+      "analyst_ns": 1783957499,
+      "checked_values": 28,
+      "children_us": 489382,
+      "cpu_ns": 2273339499,
+      "direct_heads": 42,
+      "expanded_winners": 35420,
+      "legacy_rows": 18984,
+      "pipe_bytes": 6260817,
+      "replay_calls": 42,
+      "replay_rows": 18984,
+      "stat_calls": 0,
+      "stat_rows": 0,
+      "stdin_bytes": 4076392,
+      "stdout_bytes": 2184425,
+      "wall_ns": 2161325064
+    },
+    "original_consumer_and_inventory": {
+      "analyst_ns": 349753092,
+      "calls": 6,
+      "children_us": 14752,
+      "cpu_ns": 364505092,
+      "logits": 119493,
+      "pipe_bytes": 979542,
+      "rows": 7590,
+      "wall_ns": 363072940
+    },
+    "prepare": {
+      "analyst_ns": 2646349804,
+      "children_us": 408060,
+      "cpu_ns": 3054409804,
+      "pipe_bytes": 10152876,
+      "replay_calls": 8,
+      "replay_rows": 10120,
+      "stat_calls": 8,
+      "stat_rows": 18733,
+      "stdin_bytes": 8526319,
+      "stdout_bytes": 1626557,
+      "wall_ns": 3041198747
+    },
+    "program": {
+      "analyst_ns": 23347394581,
+      "children_us": 20721351,
+      "cpu_ns": 44068745581,
+      "model_pipe_bytes": 685921024,
+      "wall_ns": 43521829581
+    },
+    "screen_support_and_shares": {
+      "analyst_ns": 514707664,
+      "children_us": 0,
+      "cpu_ns": 514707664,
+      "wall_ns": 517827346
+    },
+    "shards": {
+      "analyst_ns": 473108952,
+      "children_us": 290564,
+      "cpu_ns": 763672952,
+      "pipe_bytes": 4498828,
+      "replay_calls": 0,
+      "replay_rows": 0,
+      "stat_calls": 52,
+      "stat_rows": 7725,
+      "stdin_bytes": 2733976,
+      "stdout_bytes": 1764852,
+      "wall_ns": 733700241
+    },
+    "shared_fit": {
+      "analyst_ns": 4325695249,
+      "children_us": 0,
+      "coefficient_bytes": 99041280,
+      "cpu_ns": 4325695249,
+      "heads": 24576,
+      "regional_masks": 8192,
+      "wall_ns": 4325958327
+    },
+    "verification": {
+      "analyst_ns": 73824275,
+      "children_us": 0,
+      "cpu_ns": 73824275,
+      "magnitude_checks": 1440,
+      "pairs": 2640,
+      "retail_masks": 163840,
+      "signs": 480,
+      "wall_ns": 73906030
+    }
+  }
+}
