@@ -1,0 +1,116 @@
+{
+  "new": {
+    "gate_sha256": "2aad0fd4532a2f78104b417feab281e1cd4da9252a07e2fa336999ad3b40bede",
+    "rows": [
+      {
+        "groups": 1024,
+        "median_ns": 10223665,
+        "samples_ns": [
+          10223665,
+          9956613,
+          15420756,
+          9715932,
+          10425999
+        ],
+        "successor": "b166f955c868ffd7f519f38c8b62b24eddb75a8898f6805c85e22d310c51962e",
+        "training_sources": 16
+      },
+      {
+        "groups": 1024,
+        "median_ns": 16884252,
+        "samples_ns": [
+          18671103,
+          20987189,
+          15614446,
+          12212990,
+          16884252
+        ],
+        "successor": "dadd305e14b1cb8b02ec1501bf15039af6a28252397714df135100acf0ddcbf2",
+        "training_sources": 512
+      },
+      {
+        "groups": 1024,
+        "median_ns": 38078502,
+        "samples_ns": [
+          37371021,
+          38078502,
+          34406331,
+          43223844,
+          49775107
+        ],
+        "successor": "bdd58c61bf3f8f1b9e2acf35591200d7eb097eebbb9eeb53e008f8e7bc896d67",
+        "training_sources": 4096
+      },
+      {
+        "groups": 1024,
+        "median_ns": 187644533,
+        "samples_ns": [
+          187644533,
+          235871330,
+          179859840,
+          152994683,
+          188569356
+        ],
+        "successor": "499d5f1aa4984e38ccf145b8c799767927e5ef884e9e1c6fe53596db3874138d",
+        "training_sources": 16384
+      }
+    ]
+  },
+  "old": {
+    "gate_sha256": "a5392ac05ab1fc64670fa8b9b017953b6bd7a5979af8c3ea14a567720851430f",
+    "rows": [
+      {
+        "groups": 1024,
+        "median_ns": 10035230,
+        "samples_ns": [
+          8472966,
+          9678805,
+          12005226,
+          11949423,
+          10035230
+        ],
+        "successor": "b166f955c868ffd7f519f38c8b62b24eddb75a8898f6805c85e22d310c51962e",
+        "training_sources": 16
+      },
+      {
+        "groups": 1024,
+        "median_ns": 27613149,
+        "samples_ns": [
+          27613149,
+          28508052,
+          23494438,
+          23798385,
+          33654881
+        ],
+        "successor": "dadd305e14b1cb8b02ec1501bf15039af6a28252397714df135100acf0ddcbf2",
+        "training_sources": 512
+      },
+      {
+        "groups": 1024,
+        "median_ns": 256828742,
+        "samples_ns": [
+          256828742,
+          198673777,
+          221495206,
+          289926571,
+          307978257
+        ],
+        "successor": "bdd58c61bf3f8f1b9e2acf35591200d7eb097eebbb9eeb53e008f8e7bc896d67",
+        "training_sources": 4096
+      },
+      {
+        "groups": 1024,
+        "median_ns": 1777113633,
+        "samples_ns": [
+          1595385506,
+          2039352410,
+          1268515106,
+          1964458042,
+          1777113633
+        ],
+        "successor": "499d5f1aa4984e38ccf145b8c799767927e5ef884e9e1c6fe53596db3874138d",
+        "training_sources": 16384
+      }
+    ]
+  }
+}

@@ -4,6 +4,9 @@ Research continuation of the [existing development plan](../../docs/development/
 Audit date: 2026-12-14, America/New_York. Baseline:
 `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`.
 
+See [the 2026-12-24 per-action replay and admission benchmark](CELL_PANEL.md)
+for the cross-repository panel, negative results and native test limitations.
+
 The current reference and durable application profiles are V2. The
 [exposure-history correction](EXPOSURE_HISTORY_V2.md), dated 2026-12-21,
 retains declared training and calibration sources across every terminal outcome

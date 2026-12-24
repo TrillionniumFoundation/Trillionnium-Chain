@@ -209,6 +209,8 @@ def admit_challenge(plan, state, expected_head, groups):
     require(1 <= len(groups) <= MAX_GROUPS_PER_TRIAL, "group count")
     counts = {s.name: 0 for s in plan.strata}
     exposed = set(state["exposure_roots"])
+    # Neither prior nor declared sources change while walking this challenge.
+    unavailable = exposed | training | calibration
     fresh = set()
     for group in groups:
         require(type(group) is Group and group.stratum in counts, "group stratum")
@@ -216,7 +218,7 @@ def admit_challenge(plan, state, expected_head, groups):
         root(group.exposure_root)
         roots = {group.group_root, group.exposure_root}
         require(not roots & fresh, "duplicate episode or source exposure")
-        require(not roots & (exposed | training | calibration), "nonfresh evaluation group")
+        require(not roots & unavailable, "nonfresh evaluation group")
         fresh.update(roots)
         counts[group.stratum] += 1
     require(all(n >= plan.minimum_groups for n in counts.values()), "insufficient independent groups")
