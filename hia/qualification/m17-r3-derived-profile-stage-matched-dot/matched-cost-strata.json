@@ -1,0 +1,57 @@
+{
+  "all_original_groups_retained": true,
+  "criterion": "Count nonzero supplied retry-stage hit fields (original raw words 12,14,16); descriptive pre-existing data grouping only.",
+  "interpretation": "This descriptive grouping shows dependence of whole BPRO derived-profile stage cost on supplied profile shape; it is not isolated entropy or other function timing, and is not an end-to-end report residual decomposition.",
+  "new_timing_performed": false,
+  "schema": "trnm.m17.r3.derived-profile-stage-cost-strata.v1",
+  "source_corpus": {
+    "bytes": 67337,
+    "sha256": "04ea5c7bf5a558101f6a989f85ce2867f63e4d82f03dd89761737334ea864974"
+  },
+  "source_measurement": {
+    "bytes": 142052,
+    "sha256": "a1f6910fc75a50772754ff87c7ce896105a2bfc6711029f83e679d04882a5a24"
+  },
+  "strata": {
+    "0": {
+      "distinct_rows": 5,
+      "groups": 15,
+      "native_cpu_ns_per_call_median": 39876.25,
+      "native_wall_ns_per_call_median": 40092.75,
+      "paired_cpu_difference_ns_per_call_median": 39352.75,
+      "paired_cpu_ratio_median_dimensionless": 64.58951612903226,
+      "rust_cpu_ns_per_call_median": 611.25,
+      "rust_wall_ns_per_call_median": 822.25
+    },
+    "1": {
+      "distinct_rows": 16,
+      "groups": 48,
+      "native_cpu_ns_per_call_median": 606370.75,
+      "native_wall_ns_per_call_median": 607860.625,
+      "paired_cpu_difference_ns_per_call_median": 605776.875,
+      "paired_cpu_ratio_median_dimensionless": 890.2883641447488,
+      "rust_cpu_ns_per_call_median": 673.125,
+      "rust_wall_ns_per_call_median": 885.125
+    },
+    "2": {
+      "distinct_rows": 24,
+      "groups": 72,
+      "native_cpu_ns_per_call_median": 1387021.75,
+      "native_wall_ns_per_call_median": 1393688.375,
+      "paired_cpu_difference_ns_per_call_median": 1386263.25,
+      "paired_cpu_ratio_median_dimensionless": 1846.3743074818344,
+      "rust_cpu_ns_per_call_median": 719.5,
+      "rust_wall_ns_per_call_median": 923.75
+    },
+    "3": {
+      "distinct_rows": 188,
+      "groups": 564,
+      "native_cpu_ns_per_call_median": 2131854.375,
+      "native_wall_ns_per_call_median": 2134625.875,
+      "paired_cpu_difference_ns_per_call_median": 2131195.875,
+      "paired_cpu_ratio_median_dimensionless": 2843.344649596628,
+      "rust_cpu_ns_per_call_median": 747.625,
+      "rust_wall_ns_per_call_median": 952.75
+    }
+  }
+}

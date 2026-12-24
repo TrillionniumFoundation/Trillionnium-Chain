@@ -1,0 +1,6469 @@
+{
+  "actual_binary": {
+    "bytes": 4463816,
+    "sha256": "c2697d591a5ecc3aa7f8448fe6f8fd6893eb2e3d89a5392d4c5dd04ae3a23ee5"
+  },
+  "actual_compile_stderr": {
+    "bytes": 864,
+    "sha256": "9ead40f8692bb038420b5f75a9daf3439059431ac6b07a6fea913fd2ae0e2f88"
+  },
+  "actual_compile_stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "actual_complete_output_416_bytes_equal_every_call": true,
+  "actual_cost": {
+    "cpu": {
+      "native_ns_per_call": {
+        "max": 2707466.75,
+        "median": 2081590.0,
+        "min": 19702.75,
+        "p95_nearest_rank": 2337389.0
+      },
+      "native_slower_groups": 699,
+      "paired_difference_ns_per_call": {
+        "max": 2706607.75,
+        "median": 2080871.5,
+        "min": 19018.5,
+        "p95_nearest_rank": 2336463.25
+      },
+      "paired_native_over_rust_ratio_dimensionless": {
+        "max": 3984.789156626506,
+        "median": 2753.1964701964703,
+        "min": 26.683557046979868,
+        "p95_nearest_rank": 3326.273762765122
+      },
+      "rust_ns_per_call": {
+        "max": 3924.25,
+        "median": 740.0,
+        "min": 470.25,
+        "p95_nearest_rank": 1474.75
+      }
+    },
+    "wall": {
+      "native_ns_per_call": {
+        "max": 2712724.75,
+        "median": 2083136.0,
+        "min": 19975.0,
+        "p95_nearest_rank": 2337804.75
+      },
+      "native_slower_groups": 699,
+      "paired_difference_ns_per_call": {
+        "max": 2711663.5,
+        "median": 2080884.5,
+        "min": 19107.0,
+        "p95_nearest_rank": 2336773.25
+      },
+      "paired_native_over_rust_ratio_dimensionless": {
+        "max": 3119.501788268956,
+        "median": 2174.2364776587406,
+        "min": 21.89526659412405,
+        "p95_nearest_rank": 2620.6266589728793
+      },
+      "rust_ns_per_call": {
+        "max": 11723.25,
+        "median": 941.5,
+        "min": 622.75,
+        "p95_nearest_rank": 5452.75
+      }
+    }
+  },
+  "actual_input": {
+    "bytes": 67337,
+    "sha256": "04ea5c7bf5a558101f6a989f85ce2867f63e4d82f03dd89761737334ea864974"
+  },
+  "actual_matched_sources": {
+    "benchmark_profile_stage.rs": {
+      "bytes": 3677,
+      "sha256": "2acafa9ee6f59af943e86fe910f5bc4c0998b90a0e53a8ec52a67052fbe1717d"
+    },
+    "observe_profile_stage_cost.py": {
+      "bytes": 5447,
+      "sha256": "9d01970e4d6a458397b779f24badcbaf65376eba855e1591f990d55f1b88716e"
+    },
+    "original_profile_words.rs": {
+      "bytes": 3566,
+      "sha256": "079027e131d371771ca3edddb068a4d224fa5c4b0770e2a913b928485a99608b"
+    }
+  },
+  "actual_measured_calls_each_arm": 2796,
+  "actual_parity_fields": 11883,
+  "actual_parity_pairs": 233,
+  "actual_prior_bit_parity": {
+    "bytes": 4208,
+    "sha256": "a6a3ded66b557082ff5e841d554af4205cce31efbeeb6c311abdc5ebeeb3b873"
+  },
+  "actual_raw_matched_timing": {
+    "bytes": 23491,
+    "sha256": "ce6e1eb31c36bc18f753f34730129d02eafa8c717ce310ae6d789149745bca89"
+  },
+  "all_paired_samples": [
+    {
+      "case": 0,
+      "first": "native",
+      "native_cpu_ns": 96136,
+      "native_wall_ns": 97029,
+      "repeat": 0,
+      "rust_cpu_ns": 2404,
+      "rust_wall_ns": 3289
+    },
+    {
+      "case": 1,
+      "first": "rust",
+      "native_cpu_ns": 10017120,
+      "native_wall_ns": 10030118,
+      "repeat": 0,
+      "rust_cpu_ns": 3783,
+      "rust_wall_ns": 5010
+    },
+    {
+      "case": 2,
+      "first": "native",
+      "native_cpu_ns": 9156254,
+      "native_wall_ns": 9157583,
+      "repeat": 0,
+      "rust_cpu_ns": 3419,
+      "rust_wall_ns": 4218
+    },
+    {
+      "case": 3,
+      "first": "rust",
+      "native_cpu_ns": 9160229,
+      "native_wall_ns": 9186731,
+      "repeat": 0,
+      "rust_cpu_ns": 7253,
+      "rust_wall_ns": 32611
+    },
+    {
+      "case": 4,
+      "first": "native",
+      "native_cpu_ns": 9360015,
+      "native_wall_ns": 9384939,
+      "repeat": 0,
+      "rust_cpu_ns": 4204,
+      "rust_wall_ns": 5059
+    },
+    {
+      "case": 5,
+      "first": "rust",
+      "native_cpu_ns": 9313469,
+      "native_wall_ns": 9314287,
+      "repeat": 0,
+      "rust_cpu_ns": 6711,
+      "rust_wall_ns": 30743
+    },
+    {
+      "case": 6,
+      "first": "native",
+      "native_cpu_ns": 9397839,
+      "native_wall_ns": 9419647,
+      "repeat": 0,
+      "rust_cpu_ns": 4040,
+      "rust_wall_ns": 4897
+    },
+    {
+      "case": 7,
+      "first": "rust",
+      "native_cpu_ns": 9341786,
+      "native_wall_ns": 9342478,
+      "repeat": 0,
+      "rust_cpu_ns": 13124,
+      "rust_wall_ns": 36172
+    },
+    {
+      "case": 8,
+      "first": "native",
+      "native_cpu_ns": 91219,
+      "native_wall_ns": 109481,
+      "repeat": 0,
+      "rust_cpu_ns": 2469,
+      "rust_wall_ns": 3269
+    },
+    {
+      "case": 9,
+      "first": "rust",
+      "native_cpu_ns": 176540,
+      "native_wall_ns": 177403,
+      "repeat": 0,
+      "rust_cpu_ns": 2825,
+      "rust_wall_ns": 3827
+    },
+    {
+      "case": 10,
+      "first": "native",
+      "native_cpu_ns": 177836,
+      "native_wall_ns": 178789,
+      "repeat": 0,
+      "rust_cpu_ns": 2355,
+      "rust_wall_ns": 3155
+    },
+    {
+      "case": 11,
+      "first": "rust",
+      "native_cpu_ns": 356067,
+      "native_wall_ns": 357218,
+      "repeat": 0,
+      "rust_cpu_ns": 2703,
+      "rust_wall_ns": 3630
+    },
+    {
+      "case": 12,
+      "first": "native",
+      "native_cpu_ns": 2414416,
+      "native_wall_ns": 2415659,
+      "repeat": 0,
+      "rust_cpu_ns": 3008,
+      "rust_wall_ns": 3802
+    },
+    {
+      "case": 13,
+      "first": "rust",
+      "native_cpu_ns": 2561310,
+      "native_wall_ns": 2562129,
+      "repeat": 0,
+      "rust_cpu_ns": 5675,
+      "rust_wall_ns": 21085
+    },
+    {
+      "case": 14,
+      "first": "native",
+      "native_cpu_ns": 2572232,
+      "native_wall_ns": 2589680,
+      "repeat": 0,
+      "rust_cpu_ns": 2802,
+      "rust_wall_ns": 3625
+    },
+    {
+      "case": 15,
+      "first": "rust",
+      "native_cpu_ns": 2710862,
+      "native_wall_ns": 2711709,
+      "repeat": 0,
+      "rust_cpu_ns": 5299,
+      "rust_wall_ns": 19489
+    },
+    {
+      "case": 16,
+      "first": "native",
+      "native_cpu_ns": 2411641,
+      "native_wall_ns": 2412707,
+      "repeat": 0,
+      "rust_cpu_ns": 2708,
+      "rust_wall_ns": 3486
+    },
+    {
+      "case": 17,
+      "first": "rust",
+      "native_cpu_ns": 2556408,
+      "native_wall_ns": 2557302,
+      "repeat": 0,
+      "rust_cpu_ns": 5521,
+      "rust_wall_ns": 20163
+    },
+    {
+      "case": 18,
+      "first": "native",
+      "native_cpu_ns": 2577672,
+      "native_wall_ns": 2591378,
+      "repeat": 0,
+      "rust_cpu_ns": 2662,
+      "rust_wall_ns": 3456
+    },
+    {
+      "case": 19,
+      "first": "rust",
+      "native_cpu_ns": 2749662,
+      "native_wall_ns": 2840886,
+      "repeat": 0,
+      "rust_cpu_ns": 5389,
+      "rust_wall_ns": 19220
+    },
+    {
+      "case": 20,
+      "first": "native",
+      "native_cpu_ns": 2409954,
+      "native_wall_ns": 2430573,
+      "repeat": 0,
+      "rust_cpu_ns": 2960,
+      "rust_wall_ns": 3745
+    },
+    {
+      "case": 21,
+      "first": "rust",
+      "native_cpu_ns": 2558650,
+      "native_wall_ns": 2559583,
+      "repeat": 0,
+      "rust_cpu_ns": 5334,
+      "rust_wall_ns": 19417
+    },
+    {
+      "case": 22,
+      "first": "native",
+      "native_cpu_ns": 2575437,
+      "native_wall_ns": 2588874,
+      "repeat": 0,
+      "rust_cpu_ns": 2795,
+      "rust_wall_ns": 3603
+    },
+    {
+      "case": 23,
+      "first": "rust",
+      "native_cpu_ns": 2745928,
+      "native_wall_ns": 2751425,
+      "repeat": 0,
+      "rust_cpu_ns": 2795,
+      "rust_wall_ns": 3770
+    },
+    {
+      "case": 24,
+      "first": "native",
+      "native_cpu_ns": 5350522,
+      "native_wall_ns": 5369824,
+      "repeat": 0,
+      "rust_cpu_ns": 2993,
+      "rust_wall_ns": 3798
+    },
+    {
+      "case": 25,
+      "first": "rust",
+      "native_cpu_ns": 5639662,
+      "native_wall_ns": 5640746,
+      "repeat": 0,
+      "rust_cpu_ns": 5568,
+      "rust_wall_ns": 20291
+    },
+    {
+      "case": 26,
+      "first": "native",
+      "native_cpu_ns": 5589868,
+      "native_wall_ns": 5613320,
+      "repeat": 0,
+      "rust_cpu_ns": 3304,
+      "rust_wall_ns": 4116
+    },
+    {
+      "case": 27,
+      "first": "rust",
+      "native_cpu_ns": 5705347,
+      "native_wall_ns": 5706138,
+      "repeat": 0,
+      "rust_cpu_ns": 6834,
+      "rust_wall_ns": 27428
+    },
+    {
+      "case": 28,
+      "first": "native",
+      "native_cpu_ns": 5369136,
+      "native_wall_ns": 5384525,
+      "repeat": 0,
+      "rust_cpu_ns": 2905,
+      "rust_wall_ns": 3687
+    },
+    {
+      "case": 29,
+      "first": "rust",
+      "native_cpu_ns": 5574130,
+      "native_wall_ns": 5575139,
+      "repeat": 0,
+      "rust_cpu_ns": 5905,
+      "rust_wall_ns": 21969
+    },
+    {
+      "case": 30,
+      "first": "native",
+      "native_cpu_ns": 5555481,
+      "native_wall_ns": 5575762,
+      "repeat": 0,
+      "rust_cpu_ns": 2950,
+      "rust_wall_ns": 3745
+    },
+    {
+      "case": 31,
+      "first": "rust",
+      "native_cpu_ns": 6630514,
+      "native_wall_ns": 6632129,
+      "repeat": 0,
+      "rust_cpu_ns": 5947,
+      "rust_wall_ns": 23619
+    },
+    {
+      "case": 32,
+      "first": "native",
+      "native_cpu_ns": 5472864,
+      "native_wall_ns": 5637249,
+      "repeat": 0,
+      "rust_cpu_ns": 3555,
+      "rust_wall_ns": 4394
+    },
+    {
+      "case": 33,
+      "first": "rust",
+      "native_cpu_ns": 5565517,
+      "native_wall_ns": 5594189,
+      "repeat": 0,
+      "rust_cpu_ns": 2715,
+      "rust_wall_ns": 3572
+    },
+    {
+      "case": 34,
+      "first": "native",
+      "native_cpu_ns": 5540693,
+      "native_wall_ns": 5541812,
+      "repeat": 0,
+      "rust_cpu_ns": 3118,
+      "rust_wall_ns": 3912
+    },
+    {
+      "case": 35,
+      "first": "rust",
+      "native_cpu_ns": 5692323,
+      "native_wall_ns": 5693072,
+      "repeat": 0,
+      "rust_cpu_ns": 2882,
+      "rust_wall_ns": 3959
+    },
+    {
+      "case": 36,
+      "first": "native",
+      "native_cpu_ns": 8840148,
+      "native_wall_ns": 8841176,
+      "repeat": 0,
+      "rust_cpu_ns": 2925,
+      "rust_wall_ns": 3710
+    },
+    {
+      "case": 37,
+      "first": "rust",
+      "native_cpu_ns": 9038878,
+      "native_wall_ns": 9039480,
+      "repeat": 0,
+      "rust_cpu_ns": 3155,
+      "rust_wall_ns": 4156
+    },
+    {
+      "case": 38,
+      "first": "native",
+      "native_cpu_ns": 9177281,
+      "native_wall_ns": 9178634,
+      "repeat": 0,
+      "rust_cpu_ns": 3156,
+      "rust_wall_ns": 3992
+    },
+    {
+      "case": 39,
+      "first": "rust",
+      "native_cpu_ns": 9245705,
+      "native_wall_ns": 9246635,
+      "repeat": 0,
+      "rust_cpu_ns": 3231,
+      "rust_wall_ns": 4321
+    },
+    {
+      "case": 40,
+      "first": "native",
+      "native_cpu_ns": 8974843,
+      "native_wall_ns": 8975940,
+      "repeat": 0,
+      "rust_cpu_ns": 3204,
+      "rust_wall_ns": 4011
+    },
+    {
+      "case": 41,
+      "first": "rust",
+      "native_cpu_ns": 9206331,
+      "native_wall_ns": 9278841,
+      "repeat": 0,
+      "rust_cpu_ns": 3226,
+      "rust_wall_ns": 4268
+    },
+    {
+      "case": 42,
+      "first": "native",
+      "native_cpu_ns": 9219986,
+      "native_wall_ns": 9238880,
+      "repeat": 0,
+      "rust_cpu_ns": 3050,
+      "rust_wall_ns": 3882
+    },
+    {
+      "case": 43,
+      "first": "rust",
+      "native_cpu_ns": 9326826,
+      "native_wall_ns": 9327520,
+      "repeat": 0,
+      "rust_cpu_ns": 6466,
+      "rust_wall_ns": 25157
+    },
+    {
+      "case": 44,
+      "first": "native",
+      "native_cpu_ns": 2441289,
+      "native_wall_ns": 2455776,
+      "repeat": 0,
+      "rust_cpu_ns": 2813,
+      "rust_wall_ns": 3611
+    },
+    {
+      "case": 45,
+      "first": "rust",
+      "native_cpu_ns": 2626728,
+      "native_wall_ns": 2627657,
+      "repeat": 0,
+      "rust_cpu_ns": 2828,
+      "rust_wall_ns": 3819
+    },
+    {
+      "case": 46,
+      "first": "native",
+      "native_cpu_ns": 2656086,
+      "native_wall_ns": 2669584,
+      "repeat": 0,
+      "rust_cpu_ns": 3025,
+      "rust_wall_ns": 3804
+    },
+    {
+      "case": 47,
+      "first": "rust",
+      "native_cpu_ns": 2765355,
+      "native_wall_ns": 2766207,
+      "repeat": 0,
+      "rust_cpu_ns": 6634,
+      "rust_wall_ns": 25017
+    },
+    {
+      "case": 48,
+      "first": "native",
+      "native_cpu_ns": 5397085,
+      "native_wall_ns": 5412160,
+      "repeat": 0,
+      "rust_cpu_ns": 3047,
+      "rust_wall_ns": 3836
+    },
+    {
+      "case": 49,
+      "first": "rust",
+      "native_cpu_ns": 5644776,
+      "native_wall_ns": 5645573,
+      "repeat": 0,
+      "rust_cpu_ns": 5554,
+      "rust_wall_ns": 19190
+    },
+    {
+      "case": 50,
+      "first": "native",
+      "native_cpu_ns": 5675780,
+      "native_wall_ns": 5689085,
+      "repeat": 0,
+      "rust_cpu_ns": 3314,
+      "rust_wall_ns": 4113
+    },
+    {
+      "case": 51,
+      "first": "rust",
+      "native_cpu_ns": 5797456,
+      "native_wall_ns": 5798336,
+      "repeat": 0,
+      "rust_cpu_ns": 5753,
+      "rust_wall_ns": 20687
+    },
+    {
+      "case": 52,
+      "first": "native",
+      "native_cpu_ns": 10205376,
+      "native_wall_ns": 10319339,
+      "repeat": 0,
+      "rust_cpu_ns": 3217,
+      "rust_wall_ns": 4035
+    },
+    {
+      "case": 53,
+      "first": "rust",
+      "native_cpu_ns": 10476043,
+      "native_wall_ns": 10476823,
+      "repeat": 0,
+      "rust_cpu_ns": 5981,
+      "rust_wall_ns": 24967
+    },
+    {
+      "case": 54,
+      "first": "native",
+      "native_cpu_ns": 10829867,
+      "native_wall_ns": 10850899,
+      "repeat": 0,
+      "rust_cpu_ns": 3436,
+      "rust_wall_ns": 4245
+    },
+    {
+      "case": 55,
+      "first": "rust",
+      "native_cpu_ns": 10659782,
+      "native_wall_ns": 10660499,
+      "repeat": 0,
+      "rust_cpu_ns": 7873,
+      "rust_wall_ns": 37182
+    },
+    {
+      "case": 56,
+      "first": "native",
+      "native_cpu_ns": 9021917,
+      "native_wall_ns": 9042663,
+      "repeat": 0,
+      "rust_cpu_ns": 3354,
+      "rust_wall_ns": 4166
+    },
+    {
+      "case": 57,
+      "first": "rust",
+      "native_cpu_ns": 9114397,
+      "native_wall_ns": 9115171,
+      "repeat": 0,
+      "rust_cpu_ns": 5825,
+      "rust_wall_ns": 20958
+    },
+    {
+      "case": 58,
+      "first": "native",
+      "native_cpu_ns": 9101396,
+      "native_wall_ns": 9183300,
+      "repeat": 0,
+      "rust_cpu_ns": 3202,
+      "rust_wall_ns": 3989
+    },
+    {
+      "case": 59,
+      "first": "rust",
+      "native_cpu_ns": 9131156,
+      "native_wall_ns": 9155287,
+      "repeat": 0,
+      "rust_cpu_ns": 2619,
+      "rust_wall_ns": 3445
+    },
+    {
+      "case": 60,
+      "first": "native",
+      "native_cpu_ns": 9085307,
+      "native_wall_ns": 9086170,
+      "repeat": 0,
+      "rust_cpu_ns": 3117,
+      "rust_wall_ns": 3914
+    },
+    {
+      "case": 61,
+      "first": "rust",
+      "native_cpu_ns": 9100759,
+      "native_wall_ns": 9101559,
+      "repeat": 0,
+      "rust_cpu_ns": 3022,
+      "rust_wall_ns": 4028
+    },
+    {
+      "case": 62,
+      "first": "native",
+      "native_cpu_ns": 9805184,
+      "native_wall_ns": 9806683,
+      "repeat": 0,
+      "rust_cpu_ns": 4327,
+      "rust_wall_ns": 5175
+    },
+    {
+      "case": 63,
+      "first": "rust",
+      "native_cpu_ns": 9182927,
+      "native_wall_ns": 9183801,
+      "repeat": 0,
+      "rust_cpu_ns": 3187,
+      "rust_wall_ns": 4189
+    },
+    {
+      "case": 64,
+      "first": "native",
+      "native_cpu_ns": 9008905,
+      "native_wall_ns": 9009920,
+      "repeat": 0,
+      "rust_cpu_ns": 3333,
+      "rust_wall_ns": 4114
+    },
+    {
+      "case": 65,
+      "first": "rust",
+      "native_cpu_ns": 9112378,
+      "native_wall_ns": 9168891,
+      "repeat": 0,
+      "rust_cpu_ns": 3148,
+      "rust_wall_ns": 4173
+    },
+    {
+      "case": 66,
+      "first": "native",
+      "native_cpu_ns": 9077775,
+      "native_wall_ns": 9078904,
+      "repeat": 0,
+      "rust_cpu_ns": 3792,
+      "rust_wall_ns": 4584
+    },
+    {
+      "case": 67,
+      "first": "rust",
+      "native_cpu_ns": 9072393,
+      "native_wall_ns": 9072982,
+      "repeat": 0,
+      "rust_cpu_ns": 3023,
+      "rust_wall_ns": 4000
+    },
+    {
+      "case": 68,
+      "first": "native",
+      "native_cpu_ns": 5612288,
+      "native_wall_ns": 5613425,
+      "repeat": 0,
+      "rust_cpu_ns": 3589,
+      "rust_wall_ns": 4393
+    },
+    {
+      "case": 69,
+      "first": "rust",
+      "native_cpu_ns": 9083401,
+      "native_wall_ns": 9084001,
+      "repeat": 0,
+      "rust_cpu_ns": 3135,
+      "rust_wall_ns": 4158
+    },
+    {
+      "case": 70,
+      "first": "native",
+      "native_cpu_ns": 5573296,
+      "native_wall_ns": 5574368,
+      "repeat": 0,
+      "rust_cpu_ns": 3039,
+      "rust_wall_ns": 3847
+    },
+    {
+      "case": 71,
+      "first": "rust",
+      "native_cpu_ns": 9102221,
+      "native_wall_ns": 9103024,
+      "repeat": 0,
+      "rust_cpu_ns": 3002,
+      "rust_wall_ns": 3932
+    },
+    {
+      "case": 72,
+      "first": "native",
+      "native_cpu_ns": 5593969,
+      "native_wall_ns": 5595040,
+      "repeat": 0,
+      "rust_cpu_ns": 3459,
+      "rust_wall_ns": 4230
+    },
+    {
+      "case": 73,
+      "first": "rust",
+      "native_cpu_ns": 10243694,
+      "native_wall_ns": 10292330,
+      "repeat": 0,
+      "rust_cpu_ns": 3417,
+      "rust_wall_ns": 4373
+    },
+    {
+      "case": 74,
+      "first": "native",
+      "native_cpu_ns": 9349556,
+      "native_wall_ns": 9350529,
+      "repeat": 0,
+      "rust_cpu_ns": 3594,
+      "rust_wall_ns": 4374
+    },
+    {
+      "case": 75,
+      "first": "rust",
+      "native_cpu_ns": 9854724,
+      "native_wall_ns": 9855512,
+      "repeat": 0,
+      "rust_cpu_ns": 3467,
+      "rust_wall_ns": 4503
+    },
+    {
+      "case": 76,
+      "first": "native",
+      "native_cpu_ns": 8855323,
+      "native_wall_ns": 8856215,
+      "repeat": 0,
+      "rust_cpu_ns": 3845,
+      "rust_wall_ns": 4631
+    },
+    {
+      "case": 77,
+      "first": "rust",
+      "native_cpu_ns": 9943967,
+      "native_wall_ns": 9944822,
+      "repeat": 0,
+      "rust_cpu_ns": 3242,
+      "rust_wall_ns": 4245
+    },
+    {
+      "case": 78,
+      "first": "native",
+      "native_cpu_ns": 9188159,
+      "native_wall_ns": 9189102,
+      "repeat": 0,
+      "rust_cpu_ns": 3934,
+      "rust_wall_ns": 4753
+    },
+    {
+      "case": 79,
+      "first": "rust",
+      "native_cpu_ns": 9556345,
+      "native_wall_ns": 9556987,
+      "repeat": 0,
+      "rust_cpu_ns": 3353,
+      "rust_wall_ns": 4313
+    },
+    {
+      "case": 80,
+      "first": "native",
+      "native_cpu_ns": 10243976,
+      "native_wall_ns": 10390828,
+      "repeat": 0,
+      "rust_cpu_ns": 3667,
+      "rust_wall_ns": 4466
+    },
+    {
+      "case": 81,
+      "first": "rust",
+      "native_cpu_ns": 9080436,
+      "native_wall_ns": 9081072,
+      "repeat": 0,
+      "rust_cpu_ns": 3450,
+      "rust_wall_ns": 4495
+    },
+    {
+      "case": 82,
+      "first": "native",
+      "native_cpu_ns": 8904226,
+      "native_wall_ns": 8905319,
+      "repeat": 0,
+      "rust_cpu_ns": 3737,
+      "rust_wall_ns": 4543
+    },
+    {
+      "case": 83,
+      "first": "rust",
+      "native_cpu_ns": 8426618,
+      "native_wall_ns": 8427337,
+      "repeat": 0,
+      "rust_cpu_ns": 3179,
+      "rust_wall_ns": 4121
+    },
+    {
+      "case": 84,
+      "first": "native",
+      "native_cpu_ns": 9031509,
+      "native_wall_ns": 9032575,
+      "repeat": 0,
+      "rust_cpu_ns": 3550,
+      "rust_wall_ns": 4313
+    },
+    {
+      "case": 85,
+      "first": "rust",
+      "native_cpu_ns": 7027849,
+      "native_wall_ns": 7028396,
+      "repeat": 0,
+      "rust_cpu_ns": 2746,
+      "rust_wall_ns": 3552
+    },
+    {
+      "case": 86,
+      "first": "native",
+      "native_cpu_ns": 8238572,
+      "native_wall_ns": 8239423,
+      "repeat": 0,
+      "rust_cpu_ns": 3139,
+      "rust_wall_ns": 3798
+    },
+    {
+      "case": 87,
+      "first": "rust",
+      "native_cpu_ns": 8990055,
+      "native_wall_ns": 9042568,
+      "repeat": 0,
+      "rust_cpu_ns": 2805,
+      "rust_wall_ns": 3593
+    },
+    {
+      "case": 88,
+      "first": "native",
+      "native_cpu_ns": 9085873,
+      "native_wall_ns": 9086730,
+      "repeat": 0,
+      "rust_cpu_ns": 3239,
+      "rust_wall_ns": 3960
+    },
+    {
+      "case": 89,
+      "first": "rust",
+      "native_cpu_ns": 6248087,
+      "native_wall_ns": 6248727,
+      "repeat": 0,
+      "rust_cpu_ns": 2764,
+      "rust_wall_ns": 3647
+    },
+    {
+      "case": 90,
+      "first": "native",
+      "native_cpu_ns": 8781126,
+      "native_wall_ns": 8781910,
+      "repeat": 0,
+      "rust_cpu_ns": 3044,
+      "rust_wall_ns": 3763
+    },
+    {
+      "case": 91,
+      "first": "rust",
+      "native_cpu_ns": 9249744,
+      "native_wall_ns": 9250906,
+      "repeat": 0,
+      "rust_cpu_ns": 2924,
+      "rust_wall_ns": 3756
+    },
+    {
+      "case": 92,
+      "first": "native",
+      "native_cpu_ns": 8599795,
+      "native_wall_ns": 8600915,
+      "repeat": 0,
+      "rust_cpu_ns": 3479,
+      "rust_wall_ns": 4227
+    },
+    {
+      "case": 93,
+      "first": "rust",
+      "native_cpu_ns": 9043672,
+      "native_wall_ns": 9044589,
+      "repeat": 0,
+      "rust_cpu_ns": 2886,
+      "rust_wall_ns": 3734
+    },
+    {
+      "case": 94,
+      "first": "native",
+      "native_cpu_ns": 8897662,
+      "native_wall_ns": 8901359,
+      "repeat": 0,
+      "rust_cpu_ns": 3081,
+      "rust_wall_ns": 3839
+    },
+    {
+      "case": 95,
+      "first": "rust",
+      "native_cpu_ns": 8054566,
+      "native_wall_ns": 8055208,
+      "repeat": 0,
+      "rust_cpu_ns": 2879,
+      "rust_wall_ns": 3795
+    },
+    {
+      "case": 96,
+      "first": "native",
+      "native_cpu_ns": 7636771,
+      "native_wall_ns": 7637690,
+      "repeat": 0,
+      "rust_cpu_ns": 2777,
+      "rust_wall_ns": 3454
+    },
+    {
+      "case": 97,
+      "first": "rust",
+      "native_cpu_ns": 8956973,
+      "native_wall_ns": 8957764,
+      "repeat": 0,
+      "rust_cpu_ns": 2757,
+      "rust_wall_ns": 3600
+    },
+    {
+      "case": 98,
+      "first": "native",
+      "native_cpu_ns": 9006255,
+      "native_wall_ns": 9007321,
+      "repeat": 0,
+      "rust_cpu_ns": 3072,
+      "rust_wall_ns": 3761
+    },
+    {
+      "case": 99,
+      "first": "rust",
+      "native_cpu_ns": 8578033,
+      "native_wall_ns": 8579078,
+      "repeat": 0,
+      "rust_cpu_ns": 4949,
+      "rust_wall_ns": 11092
+    },
+    {
+      "case": 100,
+      "first": "native",
+      "native_cpu_ns": 7936280,
+      "native_wall_ns": 7937580,
+      "repeat": 0,
+      "rust_cpu_ns": 3425,
+      "rust_wall_ns": 4099
+    },
+    {
+      "case": 101,
+      "first": "rust",
+      "native_cpu_ns": 8750407,
+      "native_wall_ns": 8750932,
+      "repeat": 0,
+      "rust_cpu_ns": 2916,
+      "rust_wall_ns": 3808
+    },
+    {
+      "case": 102,
+      "first": "native",
+      "native_cpu_ns": 8903746,
+      "native_wall_ns": 8952600,
+      "repeat": 0,
+      "rust_cpu_ns": 3111,
+      "rust_wall_ns": 3861
+    },
+    {
+      "case": 103,
+      "first": "rust",
+      "native_cpu_ns": 8289783,
+      "native_wall_ns": 8290521,
+      "repeat": 0,
+      "rust_cpu_ns": 2995,
+      "rust_wall_ns": 3926
+    },
+    {
+      "case": 104,
+      "first": "native",
+      "native_cpu_ns": 8938007,
+      "native_wall_ns": 8938761,
+      "repeat": 0,
+      "rust_cpu_ns": 2835,
+      "rust_wall_ns": 3515
+    },
+    {
+      "case": 105,
+      "first": "rust",
+      "native_cpu_ns": 8457295,
+      "native_wall_ns": 8457965,
+      "repeat": 0,
+      "rust_cpu_ns": 3085,
+      "rust_wall_ns": 3920
+    },
+    {
+      "case": 106,
+      "first": "native",
+      "native_cpu_ns": 8245493,
+      "native_wall_ns": 8246257,
+      "repeat": 0,
+      "rust_cpu_ns": 2951,
+      "rust_wall_ns": 3622
+    },
+    {
+      "case": 107,
+      "first": "rust",
+      "native_cpu_ns": 9491395,
+      "native_wall_ns": 9491948,
+      "repeat": 0,
+      "rust_cpu_ns": 2686,
+      "rust_wall_ns": 3562
+    },
+    {
+      "case": 108,
+      "first": "native",
+      "native_cpu_ns": 8584865,
+      "native_wall_ns": 8585505,
+      "repeat": 0,
+      "rust_cpu_ns": 2973,
+      "rust_wall_ns": 3685
+    },
+    {
+      "case": 109,
+      "first": "rust",
+      "native_cpu_ns": 8723359,
+      "native_wall_ns": 8723964,
+      "repeat": 0,
+      "rust_cpu_ns": 2817,
+      "rust_wall_ns": 3702
+    },
+    {
+      "case": 110,
+      "first": "native",
+      "native_cpu_ns": 8368704,
+      "native_wall_ns": 8435735,
+      "repeat": 0,
+      "rust_cpu_ns": 3110,
+      "rust_wall_ns": 3792
+    },
+    {
+      "case": 111,
+      "first": "rust",
+      "native_cpu_ns": 9173406,
+      "native_wall_ns": 9173897,
+      "repeat": 0,
+      "rust_cpu_ns": 2770,
+      "rust_wall_ns": 3642
+    },
+    {
+      "case": 112,
+      "first": "native",
+      "native_cpu_ns": 8437644,
+      "native_wall_ns": 8438523,
+      "repeat": 0,
+      "rust_cpu_ns": 2908,
+      "rust_wall_ns": 3601
+    },
+    {
+      "case": 113,
+      "first": "rust",
+      "native_cpu_ns": 9205146,
+      "native_wall_ns": 9205607,
+      "repeat": 0,
+      "rust_cpu_ns": 2806,
+      "rust_wall_ns": 3711
+    },
+    {
+      "case": 114,
+      "first": "native",
+      "native_cpu_ns": 8319930,
+      "native_wall_ns": 8320803,
+      "repeat": 0,
+      "rust_cpu_ns": 3118,
+      "rust_wall_ns": 3827
+    },
+    {
+      "case": 115,
+      "first": "rust",
+      "native_cpu_ns": 7728775,
+      "native_wall_ns": 7729300,
+      "repeat": 0,
+      "rust_cpu_ns": 2954,
+      "rust_wall_ns": 3835
+    },
+    {
+      "case": 116,
+      "first": "native",
+      "native_cpu_ns": 8024838,
+      "native_wall_ns": 8025535,
+      "repeat": 0,
+      "rust_cpu_ns": 2576,
+      "rust_wall_ns": 3263
+    },
+    {
+      "case": 117,
+      "first": "rust",
+      "native_cpu_ns": 7338056,
+      "native_wall_ns": 7374398,
+      "repeat": 0,
+      "rust_cpu_ns": 2499,
+      "rust_wall_ns": 3320
+    },
+    {
+      "case": 118,
+      "first": "native",
+      "native_cpu_ns": 9034231,
+      "native_wall_ns": 9034988,
+      "repeat": 0,
+      "rust_cpu_ns": 2890,
+      "rust_wall_ns": 3576
+    },
+    {
+      "case": 119,
+      "first": "rust",
+      "native_cpu_ns": 8055145,
+      "native_wall_ns": 8055841,
+      "repeat": 0,
+      "rust_cpu_ns": 2675,
+      "rust_wall_ns": 3549
+    },
+    {
+      "case": 120,
+      "first": "native",
+      "native_cpu_ns": 7878124,
+      "native_wall_ns": 7879013,
+      "repeat": 0,
+      "rust_cpu_ns": 2930,
+      "rust_wall_ns": 3636
+    },
+    {
+      "case": 121,
+      "first": "rust",
+      "native_cpu_ns": 8340300,
+      "native_wall_ns": 8340815,
+      "repeat": 0,
+      "rust_cpu_ns": 2852,
+      "rust_wall_ns": 3743
+    },
+    {
+      "case": 122,
+      "first": "native",
+      "native_cpu_ns": 9128984,
+      "native_wall_ns": 9129776,
+      "repeat": 0,
+      "rust_cpu_ns": 2600,
+      "rust_wall_ns": 3248
+    },
+    {
+      "case": 123,
+      "first": "rust",
+      "native_cpu_ns": 9076755,
+      "native_wall_ns": 9077235,
+      "repeat": 0,
+      "rust_cpu_ns": 2720,
+      "rust_wall_ns": 3561
+    },
+    {
+      "case": 124,
+      "first": "native",
+      "native_cpu_ns": 8417690,
+      "native_wall_ns": 8418440,
+      "repeat": 0,
+      "rust_cpu_ns": 2709,
+      "rust_wall_ns": 3410
+    },
+    {
+      "case": 125,
+      "first": "rust",
+      "native_cpu_ns": 8449767,
+      "native_wall_ns": 8467072,
+      "repeat": 0,
+      "rust_cpu_ns": 2737,
+      "rust_wall_ns": 3631
+    },
+    {
+      "case": 126,
+      "first": "native",
+      "native_cpu_ns": 8367164,
+      "native_wall_ns": 8368066,
+      "repeat": 0,
+      "rust_cpu_ns": 3047,
+      "rust_wall_ns": 3786
+    },
+    {
+      "case": 127,
+      "first": "rust",
+      "native_cpu_ns": 8737571,
+      "native_wall_ns": 8738046,
+      "repeat": 0,
+      "rust_cpu_ns": 3038,
+      "rust_wall_ns": 3898
+    },
+    {
+      "case": 128,
+      "first": "native",
+      "native_cpu_ns": 8631559,
+      "native_wall_ns": 8632405,
+      "repeat": 0,
+      "rust_cpu_ns": 2862,
+      "rust_wall_ns": 3589
+    },
+    {
+      "case": 129,
+      "first": "rust",
+      "native_cpu_ns": 7779335,
+      "native_wall_ns": 7779883,
+      "repeat": 0,
+      "rust_cpu_ns": 2828,
+      "rust_wall_ns": 15312
+    },
+    {
+      "case": 130,
+      "first": "native",
+      "native_cpu_ns": 8326228,
+      "native_wall_ns": 8327090,
+      "repeat": 0,
+      "rust_cpu_ns": 2865,
+      "rust_wall_ns": 3552
+    },
+    {
+      "case": 131,
+      "first": "rust",
+      "native_cpu_ns": 8819674,
+      "native_wall_ns": 8820243,
+      "repeat": 0,
+      "rust_cpu_ns": 2772,
+      "rust_wall_ns": 3661
+    },
+    {
+      "case": 132,
+      "first": "native",
+      "native_cpu_ns": 8897837,
+      "native_wall_ns": 8920712,
+      "repeat": 0,
+      "rust_cpu_ns": 2730,
+      "rust_wall_ns": 3384
+    },
+    {
+      "case": 133,
+      "first": "rust",
+      "native_cpu_ns": 8194000,
+      "native_wall_ns": 8194574,
+      "repeat": 0,
+      "rust_cpu_ns": 2645,
+      "rust_wall_ns": 3475
+    },
+    {
+      "case": 134,
+      "first": "native",
+      "native_cpu_ns": 8628350,
+      "native_wall_ns": 8629051,
+      "repeat": 0,
+      "rust_cpu_ns": 2682,
+      "rust_wall_ns": 3373
+    },
+    {
+      "case": 135,
+      "first": "rust",
+      "native_cpu_ns": 8140712,
+      "native_wall_ns": 8141272,
+      "repeat": 0,
+      "rust_cpu_ns": 2714,
+      "rust_wall_ns": 3557
+    },
+    {
+      "case": 136,
+      "first": "native",
+      "native_cpu_ns": 9032082,
+      "native_wall_ns": 9033016,
+      "repeat": 0,
+      "rust_cpu_ns": 3177,
+      "rust_wall_ns": 3869
+    },
+    {
+      "case": 137,
+      "first": "rust",
+      "native_cpu_ns": 7613863,
+      "native_wall_ns": 7614582,
+      "repeat": 0,
+      "rust_cpu_ns": 2600,
+      "rust_wall_ns": 3417
+    },
+    {
+      "case": 138,
+      "first": "native",
+      "native_cpu_ns": 8302583,
+      "native_wall_ns": 8303311,
+      "repeat": 0,
+      "rust_cpu_ns": 3552,
+      "rust_wall_ns": 4252
+    },
+    {
+      "case": 139,
+      "first": "rust",
+      "native_cpu_ns": 8786595,
+      "native_wall_ns": 8787191,
+      "repeat": 0,
+      "rust_cpu_ns": 2769,
+      "rust_wall_ns": 3615
+    },
+    {
+      "case": 140,
+      "first": "native",
+      "native_cpu_ns": 9143675,
+      "native_wall_ns": 9185283,
+      "repeat": 0,
+      "rust_cpu_ns": 3103,
+      "rust_wall_ns": 3828
+    },
+    {
+      "case": 141,
+      "first": "rust",
+      "native_cpu_ns": 8496545,
+      "native_wall_ns": 8497510,
+      "repeat": 0,
+      "rust_cpu_ns": 3175,
+      "rust_wall_ns": 4073
+    },
+    {
+      "case": 142,
+      "first": "native",
+      "native_cpu_ns": 6290248,
+      "native_wall_ns": 6297622,
+      "repeat": 0,
+      "rust_cpu_ns": 3649,
+      "rust_wall_ns": 4348
+    },
+    {
+      "case": 143,
+      "first": "rust",
+      "native_cpu_ns": 8298083,
+      "native_wall_ns": 8299202,
+      "repeat": 0,
+      "rust_cpu_ns": 3056,
+      "rust_wall_ns": 3945
+    },
+    {
+      "case": 144,
+      "first": "native",
+      "native_cpu_ns": 9078257,
+      "native_wall_ns": 9079203,
+      "repeat": 0,
+      "rust_cpu_ns": 4414,
+      "rust_wall_ns": 5181
+    },
+    {
+      "case": 145,
+      "first": "rust",
+      "native_cpu_ns": 8209778,
+      "native_wall_ns": 8210404,
+      "repeat": 0,
+      "rust_cpu_ns": 2848,
+      "rust_wall_ns": 3827
+    },
+    {
+      "case": 146,
+      "first": "native",
+      "native_cpu_ns": 8509152,
+      "native_wall_ns": 8510266,
+      "repeat": 0,
+      "rust_cpu_ns": 4680,
+      "rust_wall_ns": 5464
+    },
+    {
+      "case": 147,
+      "first": "rust",
+      "native_cpu_ns": 9139294,
+      "native_wall_ns": 9176242,
+      "repeat": 0,
+      "rust_cpu_ns": 2979,
+      "rust_wall_ns": 3968
+    },
+    {
+      "case": 148,
+      "first": "native",
+      "native_cpu_ns": 8423750,
+      "native_wall_ns": 8425510,
+      "repeat": 0,
+      "rust_cpu_ns": 4875,
+      "rust_wall_ns": 5580
+    },
+    {
+      "case": 149,
+      "first": "rust",
+      "native_cpu_ns": 8022883,
+      "native_wall_ns": 8023617,
+      "repeat": 0,
+      "rust_cpu_ns": 3087,
+      "rust_wall_ns": 4035
+    },
+    {
+      "case": 150,
+      "first": "native",
+      "native_cpu_ns": 8774457,
+      "native_wall_ns": 8775897,
+      "repeat": 0,
+      "rust_cpu_ns": 5965,
+      "rust_wall_ns": 6765
+    },
+    {
+      "case": 151,
+      "first": "rust",
+      "native_cpu_ns": 8884317,
+      "native_wall_ns": 8885106,
+      "repeat": 0,
+      "rust_cpu_ns": 2921,
+      "rust_wall_ns": 3850
+    },
+    {
+      "case": 152,
+      "first": "native",
+      "native_cpu_ns": 8849240,
+      "native_wall_ns": 8850562,
+      "repeat": 0,
+      "rust_cpu_ns": 4717,
+      "rust_wall_ns": 5445
+    },
+    {
+      "case": 153,
+      "first": "rust",
+      "native_cpu_ns": 8597455,
+      "native_wall_ns": 8598113,
+      "repeat": 0,
+      "rust_cpu_ns": 3073,
+      "rust_wall_ns": 3926
+    },
+    {
+      "case": 154,
+      "first": "native",
+      "native_cpu_ns": 8514133,
+      "native_wall_ns": 8515143,
+      "repeat": 0,
+      "rust_cpu_ns": 3250,
+      "rust_wall_ns": 3925
+    },
+    {
+      "case": 155,
+      "first": "rust",
+      "native_cpu_ns": 5117364,
+      "native_wall_ns": 5132054,
+      "repeat": 0,
+      "rust_cpu_ns": 2747,
+      "rust_wall_ns": 3594
+    },
+    {
+      "case": 156,
+      "first": "native",
+      "native_cpu_ns": 8379060,
+      "native_wall_ns": 8380036,
+      "repeat": 0,
+      "rust_cpu_ns": 4454,
+      "rust_wall_ns": 5161
+    },
+    {
+      "case": 157,
+      "first": "rust",
+      "native_cpu_ns": 9047590,
+      "native_wall_ns": 9049062,
+      "repeat": 0,
+      "rust_cpu_ns": 2985,
+      "rust_wall_ns": 3923
+    },
+    {
+      "case": 158,
+      "first": "native",
+      "native_cpu_ns": 7643734,
+      "native_wall_ns": 7644694,
+      "repeat": 0,
+      "rust_cpu_ns": 5025,
+      "rust_wall_ns": 5733
+    },
+    {
+      "case": 159,
+      "first": "rust",
+      "native_cpu_ns": 6072621,
+      "native_wall_ns": 6073544,
+      "repeat": 0,
+      "rust_cpu_ns": 3517,
+      "rust_wall_ns": 4783
+    },
+    {
+      "case": 160,
+      "first": "native",
+      "native_cpu_ns": 6319237,
+      "native_wall_ns": 6320444,
+      "repeat": 0,
+      "rust_cpu_ns": 5037,
+      "rust_wall_ns": 5985
+    },
+    {
+      "case": 161,
+      "first": "rust",
+      "native_cpu_ns": 8174425,
+      "native_wall_ns": 8175240,
+      "repeat": 0,
+      "rust_cpu_ns": 3033,
+      "rust_wall_ns": 3914
+    },
+    {
+      "case": 162,
+      "first": "native",
+      "native_cpu_ns": 7623244,
+      "native_wall_ns": 7631630,
+      "repeat": 0,
+      "rust_cpu_ns": 4567,
+      "rust_wall_ns": 5300
+    },
+    {
+      "case": 163,
+      "first": "rust",
+      "native_cpu_ns": 9081905,
+      "native_wall_ns": 9153988,
+      "repeat": 0,
+      "rust_cpu_ns": 2989,
+      "rust_wall_ns": 3897
+    },
+    {
+      "case": 164,
+      "first": "native",
+      "native_cpu_ns": 8240956,
+      "native_wall_ns": 8283733,
+      "repeat": 0,
+      "rust_cpu_ns": 9214,
+      "rust_wall_ns": 10039
+    },
+    {
+      "case": 165,
+      "first": "rust",
+      "native_cpu_ns": 8801212,
+      "native_wall_ns": 8801922,
+      "repeat": 0,
+      "rust_cpu_ns": 3136,
+      "rust_wall_ns": 4028
+    },
+    {
+      "case": 166,
+      "first": "native",
+      "native_cpu_ns": 7963019,
+      "native_wall_ns": 7964006,
+      "repeat": 0,
+      "rust_cpu_ns": 3745,
+      "rust_wall_ns": 4427
+    },
+    {
+      "case": 167,
+      "first": "rust",
+      "native_cpu_ns": 8747136,
+      "native_wall_ns": 8747848,
+      "repeat": 0,
+      "rust_cpu_ns": 2974,
+      "rust_wall_ns": 3824
+    },
+    {
+      "case": 168,
+      "first": "native",
+      "native_cpu_ns": 8094916,
+      "native_wall_ns": 8095569,
+      "repeat": 0,
+      "rust_cpu_ns": 3106,
+      "rust_wall_ns": 3754
+    },
+    {
+      "case": 169,
+      "first": "rust",
+      "native_cpu_ns": 8909013,
+      "native_wall_ns": 8909557,
+      "repeat": 0,
+      "rust_cpu_ns": 2584,
+      "rust_wall_ns": 3381
+    },
+    {
+      "case": 170,
+      "first": "native",
+      "native_cpu_ns": 7603741,
+      "native_wall_ns": 7604762,
+      "repeat": 0,
+      "rust_cpu_ns": 3227,
+      "rust_wall_ns": 4309
+    },
+    {
+      "case": 171,
+      "first": "rust",
+      "native_cpu_ns": 9013198,
+      "native_wall_ns": 9046119,
+      "repeat": 0,
+      "rust_cpu_ns": 3074,
+      "rust_wall_ns": 4006
+    },
+    {
+      "case": 172,
+      "first": "native",
+      "native_cpu_ns": 8994990,
+      "native_wall_ns": 8995811,
+      "repeat": 0,
+      "rust_cpu_ns": 3226,
+      "rust_wall_ns": 3935
+    },
+    {
+      "case": 173,
+      "first": "rust",
+      "native_cpu_ns": 8663852,
+      "native_wall_ns": 8664383,
+      "repeat": 0,
+      "rust_cpu_ns": 2903,
+      "rust_wall_ns": 3847
+    },
+    {
+      "case": 174,
+      "first": "native",
+      "native_cpu_ns": 6627609,
+      "native_wall_ns": 6628421,
+      "repeat": 0,
+      "rust_cpu_ns": 3194,
+      "rust_wall_ns": 3908
+    },
+    {
+      "case": 175,
+      "first": "rust",
+      "native_cpu_ns": 7651681,
+      "native_wall_ns": 7652387,
+      "repeat": 0,
+      "rust_cpu_ns": 2736,
+      "rust_wall_ns": 3606
+    },
+    {
+      "case": 176,
+      "first": "native",
+      "native_cpu_ns": 9319817,
+      "native_wall_ns": 9320482,
+      "repeat": 0,
+      "rust_cpu_ns": 3100,
+      "rust_wall_ns": 3766
+    },
+    {
+      "case": 177,
+      "first": "rust",
+      "native_cpu_ns": 8810536,
+      "native_wall_ns": 8811135,
+      "repeat": 0,
+      "rust_cpu_ns": 2643,
+      "rust_wall_ns": 3528
+    },
+    {
+      "case": 178,
+      "first": "native",
+      "native_cpu_ns": 9575344,
+      "native_wall_ns": 9604159,
+      "repeat": 0,
+      "rust_cpu_ns": 3269,
+      "rust_wall_ns": 3959
+    },
+    {
+      "case": 179,
+      "first": "rust",
+      "native_cpu_ns": 8933177,
+      "native_wall_ns": 8933896,
+      "repeat": 0,
+      "rust_cpu_ns": 2751,
+      "rust_wall_ns": 3635
+    },
+    {
+      "case": 180,
+      "first": "native",
+      "native_cpu_ns": 8203937,
+      "native_wall_ns": 8204622,
+      "repeat": 0,
+      "rust_cpu_ns": 2824,
+      "rust_wall_ns": 3495
+    },
+    {
+      "case": 181,
+      "first": "rust",
+      "native_cpu_ns": 8332043,
+      "native_wall_ns": 8332544,
+      "repeat": 0,
+      "rust_cpu_ns": 2955,
+      "rust_wall_ns": 3770
+    },
+    {
+      "case": 182,
+      "first": "native",
+      "native_cpu_ns": 8277878,
+      "native_wall_ns": 8278678,
+      "repeat": 0,
+      "rust_cpu_ns": 2858,
+      "rust_wall_ns": 3585
+    },
+    {
+      "case": 183,
+      "first": "rust",
+      "native_cpu_ns": 7746046,
+      "native_wall_ns": 7746542,
+      "repeat": 0,
+      "rust_cpu_ns": 2999,
+      "rust_wall_ns": 3899
+    },
+    {
+      "case": 184,
+      "first": "native",
+      "native_cpu_ns": 8150493,
+      "native_wall_ns": 8151430,
+      "repeat": 0,
+      "rust_cpu_ns": 2810,
+      "rust_wall_ns": 3545
+    },
+    {
+      "case": 185,
+      "first": "rust",
+      "native_cpu_ns": 8750691,
+      "native_wall_ns": 8751169,
+      "repeat": 0,
+      "rust_cpu_ns": 3000,
+      "rust_wall_ns": 3856
+    },
+    {
+      "case": 186,
+      "first": "native",
+      "native_cpu_ns": 8765928,
+      "native_wall_ns": 8823512,
+      "repeat": 0,
+      "rust_cpu_ns": 3192,
+      "rust_wall_ns": 3921
+    },
+    {
+      "case": 187,
+      "first": "rust",
+      "native_cpu_ns": 8118827,
+      "native_wall_ns": 8119465,
+      "repeat": 0,
+      "rust_cpu_ns": 2708,
+      "rust_wall_ns": 3608
+    },
+    {
+      "case": 188,
+      "first": "native",
+      "native_cpu_ns": 9118123,
+      "native_wall_ns": 9118883,
+      "repeat": 0,
+      "rust_cpu_ns": 2770,
+      "rust_wall_ns": 3466
+    },
+    {
+      "case": 189,
+      "first": "rust",
+      "native_cpu_ns": 7712158,
+      "native_wall_ns": 7712836,
+      "repeat": 0,
+      "rust_cpu_ns": 2936,
+      "rust_wall_ns": 3863
+    },
+    {
+      "case": 190,
+      "first": "native",
+      "native_cpu_ns": 6931523,
+      "native_wall_ns": 6932230,
+      "repeat": 0,
+      "rust_cpu_ns": 2796,
+      "rust_wall_ns": 3470
+    },
+    {
+      "case": 191,
+      "first": "rust",
+      "native_cpu_ns": 8676699,
+      "native_wall_ns": 8677474,
+      "repeat": 0,
+      "rust_cpu_ns": 2656,
+      "rust_wall_ns": 3515
+    },
+    {
+      "case": 192,
+      "first": "native",
+      "native_cpu_ns": 8305993,
+      "native_wall_ns": 8306738,
+      "repeat": 0,
+      "rust_cpu_ns": 2930,
+      "rust_wall_ns": 3640
+    },
+    {
+      "case": 193,
+      "first": "rust",
+      "native_cpu_ns": 9542485,
+      "native_wall_ns": 9543233,
+      "repeat": 0,
+      "rust_cpu_ns": 2701,
+      "rust_wall_ns": 3600
+    },
+    {
+      "case": 194,
+      "first": "native",
+      "native_cpu_ns": 8701459,
+      "native_wall_ns": 8755566,
+      "repeat": 0,
+      "rust_cpu_ns": 2844,
+      "rust_wall_ns": 3545
+    },
+    {
+      "case": 195,
+      "first": "rust",
+      "native_cpu_ns": 8808331,
+      "native_wall_ns": 8808972,
+      "repeat": 0,
+      "rust_cpu_ns": 3284,
+      "rust_wall_ns": 4226
+    },
+    {
+      "case": 196,
+      "first": "native",
+      "native_cpu_ns": 9446605,
+      "native_wall_ns": 9447492,
+      "repeat": 0,
+      "rust_cpu_ns": 2825,
+      "rust_wall_ns": 3517
+    },
+    {
+      "case": 197,
+      "first": "rust",
+      "native_cpu_ns": 7648859,
+      "native_wall_ns": 7649397,
+      "repeat": 0,
+      "rust_cpu_ns": 2626,
+      "rust_wall_ns": 3479
+    },
+    {
+      "case": 198,
+      "first": "native",
+      "native_cpu_ns": 8851851,
+      "native_wall_ns": 8852699,
+      "repeat": 0,
+      "rust_cpu_ns": 2836,
+      "rust_wall_ns": 3565
+    },
+    {
+      "case": 199,
+      "first": "rust",
+      "native_cpu_ns": 8468712,
+      "native_wall_ns": 8469232,
+      "repeat": 0,
+      "rust_cpu_ns": 2883,
+      "rust_wall_ns": 3746
+    },
+    {
+      "case": 200,
+      "first": "native",
+      "native_cpu_ns": 8791220,
+      "native_wall_ns": 8792251,
+      "repeat": 0,
+      "rust_cpu_ns": 3175,
+      "rust_wall_ns": 3871
+    },
+    {
+      "case": 201,
+      "first": "rust",
+      "native_cpu_ns": 8669625,
+      "native_wall_ns": 8717897,
+      "repeat": 0,
+      "rust_cpu_ns": 3022,
+      "rust_wall_ns": 3899
+    },
+    {
+      "case": 202,
+      "first": "native",
+      "native_cpu_ns": 8045370,
+      "native_wall_ns": 8046164,
+      "repeat": 0,
+      "rust_cpu_ns": 2557,
+      "rust_wall_ns": 3231
+    },
+    {
+      "case": 203,
+      "first": "rust",
+      "native_cpu_ns": 8731984,
+      "native_wall_ns": 8732607,
+      "repeat": 0,
+      "rust_cpu_ns": 3089,
+      "rust_wall_ns": 3921
+    },
+    {
+      "case": 204,
+      "first": "native",
+      "native_cpu_ns": 8216834,
+      "native_wall_ns": 8217643,
+      "repeat": 0,
+      "rust_cpu_ns": 2842,
+      "rust_wall_ns": 3534
+    },
+    {
+      "case": 205,
+      "first": "rust",
+      "native_cpu_ns": 8788436,
+      "native_wall_ns": 8789094,
+      "repeat": 0,
+      "rust_cpu_ns": 3046,
+      "rust_wall_ns": 3907
+    },
+    {
+      "case": 206,
+      "first": "native",
+      "native_cpu_ns": 9072445,
+      "native_wall_ns": 9073201,
+      "repeat": 0,
+      "rust_cpu_ns": 2732,
+      "rust_wall_ns": 3409
+    },
+    {
+      "case": 207,
+      "first": "rust",
+      "native_cpu_ns": 8039072,
+      "native_wall_ns": 8039675,
+      "repeat": 0,
+      "rust_cpu_ns": 2750,
+      "rust_wall_ns": 3598
+    },
+    {
+      "case": 208,
+      "first": "native",
+      "native_cpu_ns": 8365796,
+      "native_wall_ns": 8366511,
+      "repeat": 0,
+      "rust_cpu_ns": 2876,
+      "rust_wall_ns": 3565
+    },
+    {
+      "case": 209,
+      "first": "rust",
+      "native_cpu_ns": 8873173,
+      "native_wall_ns": 8903761,
+      "repeat": 0,
+      "rust_cpu_ns": 2970,
+      "rust_wall_ns": 3850
+    },
+    {
+      "case": 210,
+      "first": "native",
+      "native_cpu_ns": 8260929,
+      "native_wall_ns": 8261767,
+      "repeat": 0,
+      "rust_cpu_ns": 2745,
+      "rust_wall_ns": 3455
+    },
+    {
+      "case": 211,
+      "first": "rust",
+      "native_cpu_ns": 8977940,
+      "native_wall_ns": 8978477,
+      "repeat": 0,
+      "rust_cpu_ns": 2791,
+      "rust_wall_ns": 3687
+    },
+    {
+      "case": 212,
+      "first": "native",
+      "native_cpu_ns": 8125619,
+      "native_wall_ns": 8126395,
+      "repeat": 0,
+      "rust_cpu_ns": 2745,
+      "rust_wall_ns": 3390
+    },
+    {
+      "case": 213,
+      "first": "rust",
+      "native_cpu_ns": 8862921,
+      "native_wall_ns": 8863478,
+      "repeat": 0,
+      "rust_cpu_ns": 2694,
+      "rust_wall_ns": 3559
+    },
+    {
+      "case": 214,
+      "first": "native",
+      "native_cpu_ns": 8864607,
+      "native_wall_ns": 8865500,
+      "repeat": 0,
+      "rust_cpu_ns": 2887,
+      "rust_wall_ns": 3576
+    },
+    {
+      "case": 215,
+      "first": "rust",
+      "native_cpu_ns": 8229572,
+      "native_wall_ns": 8230174,
+      "repeat": 0,
+      "rust_cpu_ns": 2708,
+      "rust_wall_ns": 3526
+    },
+    {
+      "case": 216,
+      "first": "native",
+      "native_cpu_ns": 9104752,
+      "native_wall_ns": 9134511,
+      "repeat": 0,
+      "rust_cpu_ns": 2666,
+      "rust_wall_ns": 3374
+    },
+    {
+      "case": 217,
+      "first": "rust",
+      "native_cpu_ns": 8896322,
+      "native_wall_ns": 8897368,
+      "repeat": 0,
+      "rust_cpu_ns": 3047,
+      "rust_wall_ns": 3887
+    },
+    {
+      "case": 218,
+      "first": "native",
+      "native_cpu_ns": 8660804,
+      "native_wall_ns": 8661679,
+      "repeat": 0,
+      "rust_cpu_ns": 3007,
+      "rust_wall_ns": 3640
+    },
+    {
+      "case": 219,
+      "first": "rust",
+      "native_cpu_ns": 7976296,
+      "native_wall_ns": 7977095,
+      "repeat": 0,
+      "rust_cpu_ns": 2487,
+      "rust_wall_ns": 3268
+    },
+    {
+      "case": 220,
+      "first": "native",
+      "native_cpu_ns": 8997730,
+      "native_wall_ns": 8998654,
+      "repeat": 0,
+      "rust_cpu_ns": 2818,
+      "rust_wall_ns": 3506
+    },
+    {
+      "case": 221,
+      "first": "rust",
+      "native_cpu_ns": 8713700,
+      "native_wall_ns": 8714332,
+      "repeat": 0,
+      "rust_cpu_ns": 2676,
+      "rust_wall_ns": 3521
+    },
+    {
+      "case": 222,
+      "first": "native",
+      "native_cpu_ns": 8739322,
+      "native_wall_ns": 8740091,
+      "repeat": 0,
+      "rust_cpu_ns": 2704,
+      "rust_wall_ns": 3371
+    },
+    {
+      "case": 223,
+      "first": "rust",
+      "native_cpu_ns": 8594310,
+      "native_wall_ns": 8665872,
+      "repeat": 0,
+      "rust_cpu_ns": 2779,
+      "rust_wall_ns": 3561
+    },
+    {
+      "case": 224,
+      "first": "native",
+      "native_cpu_ns": 9050691,
+      "native_wall_ns": 9051778,
+      "repeat": 0,
+      "rust_cpu_ns": 2861,
+      "rust_wall_ns": 3557
+    },
+    {
+      "case": 225,
+      "first": "rust",
+      "native_cpu_ns": 8950199,
+      "native_wall_ns": 8950814,
+      "repeat": 0,
+      "rust_cpu_ns": 2804,
+      "rust_wall_ns": 3665
+    },
+    {
+      "case": 226,
+      "first": "native",
+      "native_cpu_ns": 6653900,
+      "native_wall_ns": 6654773,
+      "repeat": 0,
+      "rust_cpu_ns": 2484,
+      "rust_wall_ns": 3091
+    },
+    {
+      "case": 227,
+      "first": "rust",
+      "native_cpu_ns": 8521174,
+      "native_wall_ns": 8521648,
+      "repeat": 0,
+      "rust_cpu_ns": 2599,
+      "rust_wall_ns": 3411
+    },
+    {
+      "case": 228,
+      "first": "native",
+      "native_cpu_ns": 8032826,
+      "native_wall_ns": 8033784,
+      "repeat": 0,
+      "rust_cpu_ns": 3127,
+      "rust_wall_ns": 3837
+    },
+    {
+      "case": 229,
+      "first": "rust",
+      "native_cpu_ns": 8999423,
+      "native_wall_ns": 9000008,
+      "repeat": 0,
+      "rust_cpu_ns": 2958,
+      "rust_wall_ns": 3837
+    },
+    {
+      "case": 230,
+      "first": "native",
+      "native_cpu_ns": 8035156,
+      "native_wall_ns": 8035868,
+      "repeat": 0,
+      "rust_cpu_ns": 2434,
+      "rust_wall_ns": 3048
+    },
+    {
+      "case": 231,
+      "first": "rust",
+      "native_cpu_ns": 6473918,
+      "native_wall_ns": 6493266,
+      "repeat": 0,
+      "rust_cpu_ns": 2377,
+      "rust_wall_ns": 3143
+    },
+    {
+      "case": 232,
+      "first": "native",
+      "native_cpu_ns": 8919707,
+      "native_wall_ns": 8920436,
+      "repeat": 0,
+      "rust_cpu_ns": 2839,
+      "rust_wall_ns": 3495
+    },
+    {
+      "case": 0,
+      "first": "rust",
+      "native_cpu_ns": 89615,
+      "native_wall_ns": 90386,
+      "repeat": 1,
+      "rust_cpu_ns": 2459,
+      "rust_wall_ns": 3318
+    },
+    {
+      "case": 1,
+      "first": "native",
+      "native_cpu_ns": 8226450,
+      "native_wall_ns": 8227315,
+      "repeat": 1,
+      "rust_cpu_ns": 2931,
+      "rust_wall_ns": 3623
+    },
+    {
+      "case": 2,
+      "first": "rust",
+      "native_cpu_ns": 8213567,
+      "native_wall_ns": 8214027,
+      "repeat": 1,
+      "rust_cpu_ns": 2606,
+      "rust_wall_ns": 3532
+    },
+    {
+      "case": 3,
+      "first": "native",
+      "native_cpu_ns": 8161566,
+      "native_wall_ns": 8162206,
+      "repeat": 1,
+      "rust_cpu_ns": 2289,
+      "rust_wall_ns": 2935
+    },
+    {
+      "case": 4,
+      "first": "rust",
+      "native_cpu_ns": 8503385,
+      "native_wall_ns": 8504058,
+      "repeat": 1,
+      "rust_cpu_ns": 2676,
+      "rust_wall_ns": 3522
+    },
+    {
+      "case": 5,
+      "first": "native",
+      "native_cpu_ns": 8410262,
+      "native_wall_ns": 8411017,
+      "repeat": 1,
+      "rust_cpu_ns": 2496,
+      "rust_wall_ns": 3186
+    },
+    {
+      "case": 6,
+      "first": "rust",
+      "native_cpu_ns": 8380782,
+      "native_wall_ns": 8381426,
+      "repeat": 1,
+      "rust_cpu_ns": 2556,
+      "rust_wall_ns": 3366
+    },
+    {
+      "case": 7,
+      "first": "native",
+      "native_cpu_ns": 8406933,
+      "native_wall_ns": 8458882,
+      "repeat": 1,
+      "rust_cpu_ns": 2730,
+      "rust_wall_ns": 3443
+    },
+    {
+      "case": 8,
+      "first": "rust",
+      "native_cpu_ns": 105015,
+      "native_wall_ns": 105667,
+      "repeat": 1,
+      "rust_cpu_ns": 2445,
+      "rust_wall_ns": 3371
+    },
+    {
+      "case": 9,
+      "first": "native",
+      "native_cpu_ns": 137682,
+      "native_wall_ns": 138506,
+      "repeat": 1,
+      "rust_cpu_ns": 1881,
+      "rust_wall_ns": 2491
+    },
+    {
+      "case": 10,
+      "first": "rust",
+      "native_cpu_ns": 167275,
+      "native_wall_ns": 168056,
+      "repeat": 1,
+      "rust_cpu_ns": 2115,
+      "rust_wall_ns": 2903
+    },
+    {
+      "case": 11,
+      "first": "native",
+      "native_cpu_ns": 295786,
+      "native_wall_ns": 296680,
+      "repeat": 1,
+      "rust_cpu_ns": 2025,
+      "rust_wall_ns": 2699
+    },
+    {
+      "case": 12,
+      "first": "rust",
+      "native_cpu_ns": 2202729,
+      "native_wall_ns": 2203481,
+      "repeat": 1,
+      "rust_cpu_ns": 2532,
+      "rust_wall_ns": 3330
+    },
+    {
+      "case": 13,
+      "first": "native",
+      "native_cpu_ns": 2294995,
+      "native_wall_ns": 2296016,
+      "repeat": 1,
+      "rust_cpu_ns": 2107,
+      "rust_wall_ns": 2714
+    },
+    {
+      "case": 14,
+      "first": "rust",
+      "native_cpu_ns": 2359046,
+      "native_wall_ns": 2359694,
+      "repeat": 1,
+      "rust_cpu_ns": 2646,
+      "rust_wall_ns": 3613
+    },
+    {
+      "case": 15,
+      "first": "native",
+      "native_cpu_ns": 2431308,
+      "native_wall_ns": 2432312,
+      "repeat": 1,
+      "rust_cpu_ns": 2463,
+      "rust_wall_ns": 3165
+    },
+    {
+      "case": 16,
+      "first": "rust",
+      "native_cpu_ns": 2156447,
+      "native_wall_ns": 2157170,
+      "repeat": 1,
+      "rust_cpu_ns": 2677,
+      "rust_wall_ns": 3654
+    },
+    {
+      "case": 17,
+      "first": "native",
+      "native_cpu_ns": 2354219,
+      "native_wall_ns": 2355431,
+      "repeat": 1,
+      "rust_cpu_ns": 2523,
+      "rust_wall_ns": 3195
+    },
+    {
+      "case": 18,
+      "first": "rust",
+      "native_cpu_ns": 2340183,
+      "native_wall_ns": 2340918,
+      "repeat": 1,
+      "rust_cpu_ns": 2595,
+      "rust_wall_ns": 3458
+    },
+    {
+      "case": 19,
+      "first": "native",
+      "native_cpu_ns": 2419658,
+      "native_wall_ns": 2420573,
+      "repeat": 1,
+      "rust_cpu_ns": 2288,
+      "rust_wall_ns": 2987
+    },
+    {
+      "case": 20,
+      "first": "rust",
+      "native_cpu_ns": 2183286,
+      "native_wall_ns": 2183959,
+      "repeat": 1,
+      "rust_cpu_ns": 2764,
+      "rust_wall_ns": 3609
+    },
+    {
+      "case": 21,
+      "first": "native",
+      "native_cpu_ns": 2251054,
+      "native_wall_ns": 2251928,
+      "repeat": 1,
+      "rust_cpu_ns": 2345,
+      "rust_wall_ns": 3043
+    },
+    {
+      "case": 22,
+      "first": "rust",
+      "native_cpu_ns": 2220776,
+      "native_wall_ns": 2221604,
+      "repeat": 1,
+      "rust_cpu_ns": 2645,
+      "rust_wall_ns": 3495
+    },
+    {
+      "case": 23,
+      "first": "native",
+      "native_cpu_ns": 2437700,
+      "native_wall_ns": 2438601,
+      "repeat": 1,
+      "rust_cpu_ns": 2179,
+      "rust_wall_ns": 2844
+    },
+    {
+      "case": 24,
+      "first": "rust",
+      "native_cpu_ns": 4917820,
+      "native_wall_ns": 4918520,
+      "repeat": 1,
+      "rust_cpu_ns": 2642,
+      "rust_wall_ns": 3465
+    },
+    {
+      "case": 25,
+      "first": "native",
+      "native_cpu_ns": 5039953,
+      "native_wall_ns": 5040718,
+      "repeat": 1,
+      "rust_cpu_ns": 2495,
+      "rust_wall_ns": 3189
+    },
+    {
+      "case": 26,
+      "first": "rust",
+      "native_cpu_ns": 4910567,
+      "native_wall_ns": 4911177,
+      "repeat": 1,
+      "rust_cpu_ns": 2535,
+      "rust_wall_ns": 3376
+    },
+    {
+      "case": 27,
+      "first": "native",
+      "native_cpu_ns": 5896650,
+      "native_wall_ns": 5897873,
+      "repeat": 1,
+      "rust_cpu_ns": 3270,
+      "rust_wall_ns": 4029
+    },
+    {
+      "case": 28,
+      "first": "rust",
+      "native_cpu_ns": 4871496,
+      "native_wall_ns": 4872433,
+      "repeat": 1,
+      "rust_cpu_ns": 2827,
+      "rust_wall_ns": 3846
+    },
+    {
+      "case": 29,
+      "first": "native",
+      "native_cpu_ns": 4958903,
+      "native_wall_ns": 4994351,
+      "repeat": 1,
+      "rust_cpu_ns": 2870,
+      "rust_wall_ns": 3563
+    },
+    {
+      "case": 30,
+      "first": "rust",
+      "native_cpu_ns": 4926451,
+      "native_wall_ns": 4927122,
+      "repeat": 1,
+      "rust_cpu_ns": 2763,
+      "rust_wall_ns": 3731
+    },
+    {
+      "case": 31,
+      "first": "native",
+      "native_cpu_ns": 5121962,
+      "native_wall_ns": 5122992,
+      "repeat": 1,
+      "rust_cpu_ns": 2667,
+      "rust_wall_ns": 3329
+    },
+    {
+      "case": 32,
+      "first": "rust",
+      "native_cpu_ns": 4801257,
+      "native_wall_ns": 4802035,
+      "repeat": 1,
+      "rust_cpu_ns": 2603,
+      "rust_wall_ns": 3513
+    },
+    {
+      "case": 33,
+      "first": "native",
+      "native_cpu_ns": 4973079,
+      "native_wall_ns": 4973934,
+      "repeat": 1,
+      "rust_cpu_ns": 2399,
+      "rust_wall_ns": 3067
+    },
+    {
+      "case": 34,
+      "first": "rust",
+      "native_cpu_ns": 4842054,
+      "native_wall_ns": 4842668,
+      "repeat": 1,
+      "rust_cpu_ns": 2658,
+      "rust_wall_ns": 3468
+    },
+    {
+      "case": 35,
+      "first": "native",
+      "native_cpu_ns": 5144945,
+      "native_wall_ns": 5146143,
+      "repeat": 1,
+      "rust_cpu_ns": 2725,
+      "rust_wall_ns": 3433
+    },
+    {
+      "case": 36,
+      "first": "rust",
+      "native_cpu_ns": 7646183,
+      "native_wall_ns": 7646836,
+      "repeat": 1,
+      "rust_cpu_ns": 2822,
+      "rust_wall_ns": 3740
+    },
+    {
+      "case": 37,
+      "first": "native",
+      "native_cpu_ns": 8048994,
+      "native_wall_ns": 8049729,
+      "repeat": 1,
+      "rust_cpu_ns": 2363,
+      "rust_wall_ns": 3014
+    },
+    {
+      "case": 38,
+      "first": "rust",
+      "native_cpu_ns": 7926410,
+      "native_wall_ns": 7927030,
+      "repeat": 1,
+      "rust_cpu_ns": 2514,
+      "rust_wall_ns": 3354
+    },
+    {
+      "case": 39,
+      "first": "native",
+      "native_cpu_ns": 7978174,
+      "native_wall_ns": 7996221,
+      "repeat": 1,
+      "rust_cpu_ns": 2679,
+      "rust_wall_ns": 3433
+    },
+    {
+      "case": 40,
+      "first": "rust",
+      "native_cpu_ns": 8017758,
+      "native_wall_ns": 8018351,
+      "repeat": 1,
+      "rust_cpu_ns": 2827,
+      "rust_wall_ns": 3773
+    },
+    {
+      "case": 41,
+      "first": "native",
+      "native_cpu_ns": 8308612,
+      "native_wall_ns": 8309421,
+      "repeat": 1,
+      "rust_cpu_ns": 2761,
+      "rust_wall_ns": 3459
+    },
+    {
+      "case": 42,
+      "first": "rust",
+      "native_cpu_ns": 8200076,
+      "native_wall_ns": 8200636,
+      "repeat": 1,
+      "rust_cpu_ns": 2729,
+      "rust_wall_ns": 3678
+    },
+    {
+      "case": 43,
+      "first": "native",
+      "native_cpu_ns": 8288392,
+      "native_wall_ns": 8300579,
+      "repeat": 1,
+      "rust_cpu_ns": 2417,
+      "rust_wall_ns": 3081
+    },
+    {
+      "case": 44,
+      "first": "rust",
+      "native_cpu_ns": 2115294,
+      "native_wall_ns": 2116085,
+      "repeat": 1,
+      "rust_cpu_ns": 2435,
+      "rust_wall_ns": 3308
+    },
+    {
+      "case": 45,
+      "first": "native",
+      "native_cpu_ns": 2391385,
+      "native_wall_ns": 2392213,
+      "repeat": 1,
+      "rust_cpu_ns": 2235,
+      "rust_wall_ns": 2910
+    },
+    {
+      "case": 46,
+      "first": "rust",
+      "native_cpu_ns": 2461495,
+      "native_wall_ns": 2462213,
+      "repeat": 1,
+      "rust_cpu_ns": 2449,
+      "rust_wall_ns": 3291
+    },
+    {
+      "case": 47,
+      "first": "native",
+      "native_cpu_ns": 2511782,
+      "native_wall_ns": 2512612,
+      "repeat": 1,
+      "rust_cpu_ns": 2022,
+      "rust_wall_ns": 2649
+    },
+    {
+      "case": 48,
+      "first": "rust",
+      "native_cpu_ns": 4588273,
+      "native_wall_ns": 4588893,
+      "repeat": 1,
+      "rust_cpu_ns": 2299,
+      "rust_wall_ns": 3042
+    },
+    {
+      "case": 49,
+      "first": "native",
+      "native_cpu_ns": 5028343,
+      "native_wall_ns": 5029551,
+      "repeat": 1,
+      "rust_cpu_ns": 2759,
+      "rust_wall_ns": 3452
+    },
+    {
+      "case": 50,
+      "first": "rust",
+      "native_cpu_ns": 5014836,
+      "native_wall_ns": 5015525,
+      "repeat": 1,
+      "rust_cpu_ns": 2675,
+      "rust_wall_ns": 3546
+    },
+    {
+      "case": 51,
+      "first": "native",
+      "native_cpu_ns": 5192796,
+      "native_wall_ns": 5193591,
+      "repeat": 1,
+      "rust_cpu_ns": 2570,
+      "rust_wall_ns": 3279
+    },
+    {
+      "case": 52,
+      "first": "rust",
+      "native_cpu_ns": 9214823,
+      "native_wall_ns": 9291880,
+      "repeat": 1,
+      "rust_cpu_ns": 2790,
+      "rust_wall_ns": 3691
+    },
+    {
+      "case": 53,
+      "first": "native",
+      "native_cpu_ns": 9480377,
+      "native_wall_ns": 9481192,
+      "repeat": 1,
+      "rust_cpu_ns": 2818,
+      "rust_wall_ns": 3527
+    },
+    {
+      "case": 54,
+      "first": "rust",
+      "native_cpu_ns": 9539503,
+      "native_wall_ns": 9560497,
+      "repeat": 1,
+      "rust_cpu_ns": 2819,
+      "rust_wall_ns": 3745
+    },
+    {
+      "case": 55,
+      "first": "native",
+      "native_cpu_ns": 9546074,
+      "native_wall_ns": 9546898,
+      "repeat": 1,
+      "rust_cpu_ns": 3425,
+      "rust_wall_ns": 4122
+    },
+    {
+      "case": 56,
+      "first": "rust",
+      "native_cpu_ns": 8184026,
+      "native_wall_ns": 8184739,
+      "repeat": 1,
+      "rust_cpu_ns": 2815,
+      "rust_wall_ns": 3733
+    },
+    {
+      "case": 57,
+      "first": "native",
+      "native_cpu_ns": 8241120,
+      "native_wall_ns": 8241872,
+      "repeat": 1,
+      "rust_cpu_ns": 2972,
+      "rust_wall_ns": 3667
+    },
+    {
+      "case": 58,
+      "first": "rust",
+      "native_cpu_ns": 8289019,
+      "native_wall_ns": 8289543,
+      "repeat": 1,
+      "rust_cpu_ns": 2821,
+      "rust_wall_ns": 3676
+    },
+    {
+      "case": 59,
+      "first": "native",
+      "native_cpu_ns": 8196444,
+      "native_wall_ns": 8316609,
+      "repeat": 1,
+      "rust_cpu_ns": 2982,
+      "rust_wall_ns": 3683
+    },
+    {
+      "case": 60,
+      "first": "rust",
+      "native_cpu_ns": 8123937,
+      "native_wall_ns": 8124498,
+      "repeat": 1,
+      "rust_cpu_ns": 2793,
+      "rust_wall_ns": 3705
+    },
+    {
+      "case": 61,
+      "first": "native",
+      "native_cpu_ns": 8189326,
+      "native_wall_ns": 8190292,
+      "repeat": 1,
+      "rust_cpu_ns": 2919,
+      "rust_wall_ns": 3589
+    },
+    {
+      "case": 62,
+      "first": "rust",
+      "native_cpu_ns": 8160388,
+      "native_wall_ns": 8160975,
+      "repeat": 1,
+      "rust_cpu_ns": 2706,
+      "rust_wall_ns": 3597
+    },
+    {
+      "case": 63,
+      "first": "native",
+      "native_cpu_ns": 8259590,
+      "native_wall_ns": 8260308,
+      "repeat": 1,
+      "rust_cpu_ns": 2605,
+      "rust_wall_ns": 3313
+    },
+    {
+      "case": 64,
+      "first": "rust",
+      "native_cpu_ns": 8211947,
+      "native_wall_ns": 8212627,
+      "repeat": 1,
+      "rust_cpu_ns": 2950,
+      "rust_wall_ns": 3849
+    },
+    {
+      "case": 65,
+      "first": "native",
+      "native_cpu_ns": 8272946,
+      "native_wall_ns": 8274117,
+      "repeat": 1,
+      "rust_cpu_ns": 3490,
+      "rust_wall_ns": 4138
+    },
+    {
+      "case": 66,
+      "first": "rust",
+      "native_cpu_ns": 8350351,
+      "native_wall_ns": 8449341,
+      "repeat": 1,
+      "rust_cpu_ns": 3026,
+      "rust_wall_ns": 3911
+    },
+    {
+      "case": 67,
+      "first": "native",
+      "native_cpu_ns": 8108550,
+      "native_wall_ns": 8109789,
+      "repeat": 1,
+      "rust_cpu_ns": 3070,
+      "rust_wall_ns": 3682
+    },
+    {
+      "case": 68,
+      "first": "rust",
+      "native_cpu_ns": 4938334,
+      "native_wall_ns": 4938994,
+      "repeat": 1,
+      "rust_cpu_ns": 2726,
+      "rust_wall_ns": 3532
+    },
+    {
+      "case": 69,
+      "first": "native",
+      "native_cpu_ns": 8100275,
+      "native_wall_ns": 8101110,
+      "repeat": 1,
+      "rust_cpu_ns": 2913,
+      "rust_wall_ns": 3638
+    },
+    {
+      "case": 70,
+      "first": "rust",
+      "native_cpu_ns": 5081667,
+      "native_wall_ns": 5082349,
+      "repeat": 1,
+      "rust_cpu_ns": 3265,
+      "rust_wall_ns": 4174
+    },
+    {
+      "case": 71,
+      "first": "native",
+      "native_cpu_ns": 8213427,
+      "native_wall_ns": 8214138,
+      "repeat": 1,
+      "rust_cpu_ns": 2594,
+      "rust_wall_ns": 3282
+    },
+    {
+      "case": 72,
+      "first": "rust",
+      "native_cpu_ns": 5091546,
+      "native_wall_ns": 5092405,
+      "repeat": 1,
+      "rust_cpu_ns": 2700,
+      "rust_wall_ns": 3641
+    },
+    {
+      "case": 73,
+      "first": "native",
+      "native_cpu_ns": 9314764,
+      "native_wall_ns": 9315570,
+      "repeat": 1,
+      "rust_cpu_ns": 3240,
+      "rust_wall_ns": 3861
+    },
+    {
+      "case": 74,
+      "first": "rust",
+      "native_cpu_ns": 8533828,
+      "native_wall_ns": 8534821,
+      "repeat": 1,
+      "rust_cpu_ns": 2696,
+      "rust_wall_ns": 3447
+    },
+    {
+      "case": 75,
+      "first": "native",
+      "native_cpu_ns": 9041594,
+      "native_wall_ns": 9105534,
+      "repeat": 1,
+      "rust_cpu_ns": 4056,
+      "rust_wall_ns": 4770
+    },
+    {
+      "case": 76,
+      "first": "rust",
+      "native_cpu_ns": 8203956,
+      "native_wall_ns": 8205332,
+      "repeat": 1,
+      "rust_cpu_ns": 2977,
+      "rust_wall_ns": 3875
+    },
+    {
+      "case": 77,
+      "first": "native",
+      "native_cpu_ns": 8919485,
+      "native_wall_ns": 8920646,
+      "repeat": 1,
+      "rust_cpu_ns": 3325,
+      "rust_wall_ns": 4084
+    },
+    {
+      "case": 78,
+      "first": "rust",
+      "native_cpu_ns": 8316724,
+      "native_wall_ns": 8317249,
+      "repeat": 1,
+      "rust_cpu_ns": 2972,
+      "rust_wall_ns": 3881
+    },
+    {
+      "case": 79,
+      "first": "native",
+      "native_cpu_ns": 8784486,
+      "native_wall_ns": 8785521,
+      "repeat": 1,
+      "rust_cpu_ns": 3117,
+      "rust_wall_ns": 3818
+    },
+    {
+      "case": 80,
+      "first": "rust",
+      "native_cpu_ns": 9255094,
+      "native_wall_ns": 9255942,
+      "repeat": 1,
+      "rust_cpu_ns": 3051,
+      "rust_wall_ns": 3993
+    },
+    {
+      "case": 81,
+      "first": "native",
+      "native_cpu_ns": 8232128,
+      "native_wall_ns": 8233236,
+      "repeat": 1,
+      "rust_cpu_ns": 3527,
+      "rust_wall_ns": 4276
+    },
+    {
+      "case": 82,
+      "first": "rust",
+      "native_cpu_ns": 8088383,
+      "native_wall_ns": 8089255,
+      "repeat": 1,
+      "rust_cpu_ns": 3071,
+      "rust_wall_ns": 3961
+    },
+    {
+      "case": 83,
+      "first": "native",
+      "native_cpu_ns": 8225737,
+      "native_wall_ns": 8278051,
+      "repeat": 1,
+      "rust_cpu_ns": 3625,
+      "rust_wall_ns": 4368
+    },
+    {
+      "case": 84,
+      "first": "rust",
+      "native_cpu_ns": 9027075,
+      "native_wall_ns": 9027817,
+      "repeat": 1,
+      "rust_cpu_ns": 3063,
+      "rust_wall_ns": 4073
+    },
+    {
+      "case": 85,
+      "first": "native",
+      "native_cpu_ns": 6858197,
+      "native_wall_ns": 6859261,
+      "repeat": 1,
+      "rust_cpu_ns": 3182,
+      "rust_wall_ns": 3862
+    },
+    {
+      "case": 86,
+      "first": "rust",
+      "native_cpu_ns": 8350574,
+      "native_wall_ns": 8351193,
+      "repeat": 1,
+      "rust_cpu_ns": 2783,
+      "rust_wall_ns": 3632
+    },
+    {
+      "case": 87,
+      "first": "native",
+      "native_cpu_ns": 9093929,
+      "native_wall_ns": 9095153,
+      "repeat": 1,
+      "rust_cpu_ns": 3832,
+      "rust_wall_ns": 4626
+    },
+    {
+      "case": 88,
+      "first": "rust",
+      "native_cpu_ns": 8976623,
+      "native_wall_ns": 8977214,
+      "repeat": 1,
+      "rust_cpu_ns": 2993,
+      "rust_wall_ns": 3894
+    },
+    {
+      "case": 89,
+      "first": "native",
+      "native_cpu_ns": 6232530,
+      "native_wall_ns": 6233668,
+      "repeat": 1,
+      "rust_cpu_ns": 2854,
+      "rust_wall_ns": 3500
+    },
+    {
+      "case": 90,
+      "first": "rust",
+      "native_cpu_ns": 8721696,
+      "native_wall_ns": 8788399,
+      "repeat": 1,
+      "rust_cpu_ns": 2786,
+      "rust_wall_ns": 3626
+    },
+    {
+      "case": 91,
+      "first": "native",
+      "native_cpu_ns": 8981120,
+      "native_wall_ns": 8982006,
+      "repeat": 1,
+      "rust_cpu_ns": 3239,
+      "rust_wall_ns": 3939
+    },
+    {
+      "case": 92,
+      "first": "rust",
+      "native_cpu_ns": 8228394,
+      "native_wall_ns": 8228920,
+      "repeat": 1,
+      "rust_cpu_ns": 2913,
+      "rust_wall_ns": 3768
+    },
+    {
+      "case": 93,
+      "first": "native",
+      "native_cpu_ns": 9035761,
+      "native_wall_ns": 9036763,
+      "repeat": 1,
+      "rust_cpu_ns": 3042,
+      "rust_wall_ns": 3700
+    },
+    {
+      "case": 94,
+      "first": "rust",
+      "native_cpu_ns": 8979373,
+      "native_wall_ns": 8980196,
+      "repeat": 1,
+      "rust_cpu_ns": 2740,
+      "rust_wall_ns": 3558
+    },
+    {
+      "case": 95,
+      "first": "native",
+      "native_cpu_ns": 8059631,
+      "native_wall_ns": 8060479,
+      "repeat": 1,
+      "rust_cpu_ns": 3216,
+      "rust_wall_ns": 3932
+    },
+    {
+      "case": 96,
+      "first": "rust",
+      "native_cpu_ns": 7789794,
+      "native_wall_ns": 7790585,
+      "repeat": 1,
+      "rust_cpu_ns": 3056,
+      "rust_wall_ns": 3925
+    },
+    {
+      "case": 97,
+      "first": "native",
+      "native_cpu_ns": 8900344,
+      "native_wall_ns": 8901754,
+      "repeat": 1,
+      "rust_cpu_ns": 5373,
+      "rust_wall_ns": 6495
+    },
+    {
+      "case": 98,
+      "first": "rust",
+      "native_cpu_ns": 9145950,
+      "native_wall_ns": 9213178,
+      "repeat": 1,
+      "rust_cpu_ns": 3032,
+      "rust_wall_ns": 3909
+    },
+    {
+      "case": 99,
+      "first": "native",
+      "native_cpu_ns": 8683187,
+      "native_wall_ns": 8683962,
+      "repeat": 1,
+      "rust_cpu_ns": 3289,
+      "rust_wall_ns": 3990
+    },
+    {
+      "case": 100,
+      "first": "rust",
+      "native_cpu_ns": 7966981,
+      "native_wall_ns": 7967873,
+      "repeat": 1,
+      "rust_cpu_ns": 2914,
+      "rust_wall_ns": 3815
+    },
+    {
+      "case": 101,
+      "first": "native",
+      "native_cpu_ns": 8742543,
+      "native_wall_ns": 8743621,
+      "repeat": 1,
+      "rust_cpu_ns": 3133,
+      "rust_wall_ns": 3834
+    },
+    {
+      "case": 102,
+      "first": "rust",
+      "native_cpu_ns": 8877759,
+      "native_wall_ns": 8878298,
+      "repeat": 1,
+      "rust_cpu_ns": 3261,
+      "rust_wall_ns": 4123
+    },
+    {
+      "case": 103,
+      "first": "native",
+      "native_cpu_ns": 8231370,
+      "native_wall_ns": 8232196,
+      "repeat": 1,
+      "rust_cpu_ns": 3299,
+      "rust_wall_ns": 4023
+    },
+    {
+      "case": 104,
+      "first": "rust",
+      "native_cpu_ns": 8951668,
+      "native_wall_ns": 8970724,
+      "repeat": 1,
+      "rust_cpu_ns": 3041,
+      "rust_wall_ns": 3964
+    },
+    {
+      "case": 105,
+      "first": "native",
+      "native_cpu_ns": 8451988,
+      "native_wall_ns": 8538512,
+      "repeat": 1,
+      "rust_cpu_ns": 2992,
+      "rust_wall_ns": 3661
+    },
+    {
+      "case": 106,
+      "first": "rust",
+      "native_cpu_ns": 8267849,
+      "native_wall_ns": 8269163,
+      "repeat": 1,
+      "rust_cpu_ns": 3003,
+      "rust_wall_ns": 3845
+    },
+    {
+      "case": 107,
+      "first": "native",
+      "native_cpu_ns": 9841952,
+      "native_wall_ns": 9842960,
+      "repeat": 1,
+      "rust_cpu_ns": 3531,
+      "rust_wall_ns": 4253
+    },
+    {
+      "case": 108,
+      "first": "rust",
+      "native_cpu_ns": 8771279,
+      "native_wall_ns": 8771971,
+      "repeat": 1,
+      "rust_cpu_ns": 6540,
+      "rust_wall_ns": 27823
+    },
+    {
+      "case": 109,
+      "first": "native",
+      "native_cpu_ns": 8617006,
+      "native_wall_ns": 8634976,
+      "repeat": 1,
+      "rust_cpu_ns": 2668,
+      "rust_wall_ns": 3273
+    },
+    {
+      "case": 110,
+      "first": "rust",
+      "native_cpu_ns": 7940357,
+      "native_wall_ns": 7941011,
+      "repeat": 1,
+      "rust_cpu_ns": 5693,
+      "rust_wall_ns": 21566
+    },
+    {
+      "case": 111,
+      "first": "native",
+      "native_cpu_ns": 8858093,
+      "native_wall_ns": 8880167,
+      "repeat": 1,
+      "rust_cpu_ns": 2965,
+      "rust_wall_ns": 3573
+    },
+    {
+      "case": 112,
+      "first": "rust",
+      "native_cpu_ns": 8599175,
+      "native_wall_ns": 8722127,
+      "repeat": 1,
+      "rust_cpu_ns": 2158,
+      "rust_wall_ns": 2796
+    },
+    {
+      "case": 113,
+      "first": "native",
+      "native_cpu_ns": 9228091,
+      "native_wall_ns": 9228804,
+      "repeat": 1,
+      "rust_cpu_ns": 8030,
+      "rust_wall_ns": 8717
+    },
+    {
+      "case": 114,
+      "first": "rust",
+      "native_cpu_ns": 8352783,
+      "native_wall_ns": 8353505,
+      "repeat": 1,
+      "rust_cpu_ns": 2957,
+      "rust_wall_ns": 3822
+    },
+    {
+      "case": 115,
+      "first": "native",
+      "native_cpu_ns": 7642164,
+      "native_wall_ns": 7642843,
+      "repeat": 1,
+      "rust_cpu_ns": 2571,
+      "rust_wall_ns": 3289
+    },
+    {
+      "case": 116,
+      "first": "rust",
+      "native_cpu_ns": 8049854,
+      "native_wall_ns": 8050641,
+      "repeat": 1,
+      "rust_cpu_ns": 2698,
+      "rust_wall_ns": 3443
+    },
+    {
+      "case": 117,
+      "first": "native",
+      "native_cpu_ns": 7147246,
+      "native_wall_ns": 7148173,
+      "repeat": 1,
+      "rust_cpu_ns": 2607,
+      "rust_wall_ns": 3288
+    },
+    {
+      "case": 118,
+      "first": "rust",
+      "native_cpu_ns": 8991397,
+      "native_wall_ns": 8991866,
+      "repeat": 1,
+      "rust_cpu_ns": 2866,
+      "rust_wall_ns": 3679
+    },
+    {
+      "case": 119,
+      "first": "native",
+      "native_cpu_ns": 7754915,
+      "native_wall_ns": 7755738,
+      "repeat": 1,
+      "rust_cpu_ns": 2532,
+      "rust_wall_ns": 3174
+    },
+    {
+      "case": 120,
+      "first": "rust",
+      "native_cpu_ns": 7422047,
+      "native_wall_ns": 7422630,
+      "repeat": 1,
+      "rust_cpu_ns": 2512,
+      "rust_wall_ns": 3296
+    },
+    {
+      "case": 121,
+      "first": "native",
+      "native_cpu_ns": 7696862,
+      "native_wall_ns": 7697546,
+      "repeat": 1,
+      "rust_cpu_ns": 2474,
+      "rust_wall_ns": 3096
+    },
+    {
+      "case": 122,
+      "first": "rust",
+      "native_cpu_ns": 8527262,
+      "native_wall_ns": 8527801,
+      "repeat": 1,
+      "rust_cpu_ns": 2432,
+      "rust_wall_ns": 3186
+    },
+    {
+      "case": 123,
+      "first": "native",
+      "native_cpu_ns": 8342888,
+      "native_wall_ns": 8343445,
+      "repeat": 1,
+      "rust_cpu_ns": 2602,
+      "rust_wall_ns": 3210
+    },
+    {
+      "case": 124,
+      "first": "rust",
+      "native_cpu_ns": 7916793,
+      "native_wall_ns": 7917334,
+      "repeat": 1,
+      "rust_cpu_ns": 2492,
+      "rust_wall_ns": 3235
+    },
+    {
+      "case": 125,
+      "first": "native",
+      "native_cpu_ns": 7952537,
+      "native_wall_ns": 7953310,
+      "repeat": 1,
+      "rust_cpu_ns": 2793,
+      "rust_wall_ns": 3478
+    },
+    {
+      "case": 126,
+      "first": "rust",
+      "native_cpu_ns": 8141904,
+      "native_wall_ns": 8142436,
+      "repeat": 1,
+      "rust_cpu_ns": 2923,
+      "rust_wall_ns": 3793
+    },
+    {
+      "case": 127,
+      "first": "native",
+      "native_cpu_ns": 8841196,
+      "native_wall_ns": 8842186,
+      "repeat": 1,
+      "rust_cpu_ns": 2986,
+      "rust_wall_ns": 3661
+    },
+    {
+      "case": 128,
+      "first": "rust",
+      "native_cpu_ns": 8694457,
+      "native_wall_ns": 8694997,
+      "repeat": 1,
+      "rust_cpu_ns": 3043,
+      "rust_wall_ns": 3888
+    },
+    {
+      "case": 129,
+      "first": "native",
+      "native_cpu_ns": 7826865,
+      "native_wall_ns": 7827968,
+      "repeat": 1,
+      "rust_cpu_ns": 2879,
+      "rust_wall_ns": 3589
+    },
+    {
+      "case": 130,
+      "first": "rust",
+      "native_cpu_ns": 8192709,
+      "native_wall_ns": 8193213,
+      "repeat": 1,
+      "rust_cpu_ns": 3046,
+      "rust_wall_ns": 3942
+    },
+    {
+      "case": 131,
+      "first": "native",
+      "native_cpu_ns": 8908654,
+      "native_wall_ns": 8909505,
+      "repeat": 1,
+      "rust_cpu_ns": 3289,
+      "rust_wall_ns": 4019
+    },
+    {
+      "case": 132,
+      "first": "rust",
+      "native_cpu_ns": 8971580,
+      "native_wall_ns": 8972229,
+      "repeat": 1,
+      "rust_cpu_ns": 3182,
+      "rust_wall_ns": 4067
+    },
+    {
+      "case": 133,
+      "first": "native",
+      "native_cpu_ns": 8372934,
+      "native_wall_ns": 8373782,
+      "repeat": 1,
+      "rust_cpu_ns": 3213,
+      "rust_wall_ns": 3908
+    },
+    {
+      "case": 134,
+      "first": "rust",
+      "native_cpu_ns": 8820704,
+      "native_wall_ns": 8821607,
+      "repeat": 1,
+      "rust_cpu_ns": 2933,
+      "rust_wall_ns": 3843
+    },
+    {
+      "case": 135,
+      "first": "native",
+      "native_cpu_ns": 8209445,
+      "native_wall_ns": 8210315,
+      "repeat": 1,
+      "rust_cpu_ns": 3803,
+      "rust_wall_ns": 4523
+    },
+    {
+      "case": 136,
+      "first": "rust",
+      "native_cpu_ns": 9263278,
+      "native_wall_ns": 9354618,
+      "repeat": 1,
+      "rust_cpu_ns": 2956,
+      "rust_wall_ns": 3835
+    },
+    {
+      "case": 137,
+      "first": "native",
+      "native_cpu_ns": 7601068,
+      "native_wall_ns": 7601873,
+      "repeat": 1,
+      "rust_cpu_ns": 3323,
+      "rust_wall_ns": 3933
+    },
+    {
+      "case": 138,
+      "first": "rust",
+      "native_cpu_ns": 7968144,
+      "native_wall_ns": 7968661,
+      "repeat": 1,
+      "rust_cpu_ns": 2539,
+      "rust_wall_ns": 3309
+    },
+    {
+      "case": 139,
+      "first": "native",
+      "native_cpu_ns": 8224300,
+      "native_wall_ns": 8225226,
+      "repeat": 1,
+      "rust_cpu_ns": 2750,
+      "rust_wall_ns": 3440
+    },
+    {
+      "case": 140,
+      "first": "rust",
+      "native_cpu_ns": 8326360,
+      "native_wall_ns": 8326950,
+      "repeat": 1,
+      "rust_cpu_ns": 2874,
+      "rust_wall_ns": 3747
+    },
+    {
+      "case": 141,
+      "first": "native",
+      "native_cpu_ns": 8167806,
+      "native_wall_ns": 8168518,
+      "repeat": 1,
+      "rust_cpu_ns": 3077,
+      "rust_wall_ns": 3764
+    },
+    {
+      "case": 142,
+      "first": "rust",
+      "native_cpu_ns": 6019672,
+      "native_wall_ns": 6020279,
+      "repeat": 1,
+      "rust_cpu_ns": 2695,
+      "rust_wall_ns": 3589
+    },
+    {
+      "case": 143,
+      "first": "native",
+      "native_cpu_ns": 7741435,
+      "native_wall_ns": 7742077,
+      "repeat": 1,
+      "rust_cpu_ns": 2636,
+      "rust_wall_ns": 3290
+    },
+    {
+      "case": 144,
+      "first": "rust",
+      "native_cpu_ns": 8420691,
+      "native_wall_ns": 8478016,
+      "repeat": 1,
+      "rust_cpu_ns": 2841,
+      "rust_wall_ns": 3713
+    },
+    {
+      "case": 145,
+      "first": "native",
+      "native_cpu_ns": 7449474,
+      "native_wall_ns": 7450242,
+      "repeat": 1,
+      "rust_cpu_ns": 2383,
+      "rust_wall_ns": 3002
+    },
+    {
+      "case": 146,
+      "first": "rust",
+      "native_cpu_ns": 7996894,
+      "native_wall_ns": 7997657,
+      "repeat": 1,
+      "rust_cpu_ns": 2531,
+      "rust_wall_ns": 3287
+    },
+    {
+      "case": 147,
+      "first": "native",
+      "native_cpu_ns": 8468876,
+      "native_wall_ns": 8469526,
+      "repeat": 1,
+      "rust_cpu_ns": 2781,
+      "rust_wall_ns": 3433
+    },
+    {
+      "case": 148,
+      "first": "rust",
+      "native_cpu_ns": 8076081,
+      "native_wall_ns": 8076617,
+      "repeat": 1,
+      "rust_cpu_ns": 2811,
+      "rust_wall_ns": 3662
+    },
+    {
+      "case": 149,
+      "first": "native",
+      "native_cpu_ns": 7715538,
+      "native_wall_ns": 7716351,
+      "repeat": 1,
+      "rust_cpu_ns": 2722,
+      "rust_wall_ns": 3388
+    },
+    {
+      "case": 150,
+      "first": "rust",
+      "native_cpu_ns": 8819028,
+      "native_wall_ns": 8819716,
+      "repeat": 1,
+      "rust_cpu_ns": 2599,
+      "rust_wall_ns": 3413
+    },
+    {
+      "case": 151,
+      "first": "native",
+      "native_cpu_ns": 8592597,
+      "native_wall_ns": 8628156,
+      "repeat": 1,
+      "rust_cpu_ns": 3432,
+      "rust_wall_ns": 4152
+    },
+    {
+      "case": 152,
+      "first": "rust",
+      "native_cpu_ns": 8156192,
+      "native_wall_ns": 8156911,
+      "repeat": 1,
+      "rust_cpu_ns": 2908,
+      "rust_wall_ns": 3741
+    },
+    {
+      "case": 153,
+      "first": "native",
+      "native_cpu_ns": 8335043,
+      "native_wall_ns": 8335927,
+      "repeat": 1,
+      "rust_cpu_ns": 2941,
+      "rust_wall_ns": 3612
+    },
+    {
+      "case": 154,
+      "first": "rust",
+      "native_cpu_ns": 8190642,
+      "native_wall_ns": 8191249,
+      "repeat": 1,
+      "rust_cpu_ns": 2770,
+      "rust_wall_ns": 3567
+    },
+    {
+      "case": 155,
+      "first": "native",
+      "native_cpu_ns": 4883636,
+      "native_wall_ns": 4884432,
+      "repeat": 1,
+      "rust_cpu_ns": 2606,
+      "rust_wall_ns": 3277
+    },
+    {
+      "case": 156,
+      "first": "rust",
+      "native_cpu_ns": 8235494,
+      "native_wall_ns": 8236102,
+      "repeat": 1,
+      "rust_cpu_ns": 5282,
+      "rust_wall_ns": 18010
+    },
+    {
+      "case": 157,
+      "first": "native",
+      "native_cpu_ns": 8888979,
+      "native_wall_ns": 8905517,
+      "repeat": 1,
+      "rust_cpu_ns": 2804,
+      "rust_wall_ns": 3479
+    },
+    {
+      "case": 158,
+      "first": "rust",
+      "native_cpu_ns": 7298054,
+      "native_wall_ns": 7298595,
+      "repeat": 1,
+      "rust_cpu_ns": 5050,
+      "rust_wall_ns": 18513
+    },
+    {
+      "case": 159,
+      "first": "native",
+      "native_cpu_ns": 5808193,
+      "native_wall_ns": 5820213,
+      "repeat": 1,
+      "rust_cpu_ns": 2574,
+      "rust_wall_ns": 3263
+    },
+    {
+      "case": 160,
+      "first": "rust",
+      "native_cpu_ns": 6105895,
+      "native_wall_ns": 6152595,
+      "repeat": 1,
+      "rust_cpu_ns": 5391,
+      "rust_wall_ns": 21622
+    },
+    {
+      "case": 161,
+      "first": "native",
+      "native_cpu_ns": 7932984,
+      "native_wall_ns": 7947388,
+      "repeat": 1,
+      "rust_cpu_ns": 14886,
+      "rust_wall_ns": 15580
+    },
+    {
+      "case": 162,
+      "first": "rust",
+      "native_cpu_ns": 7357873,
+      "native_wall_ns": 7358503,
+      "repeat": 1,
+      "rust_cpu_ns": 5741,
+      "rust_wall_ns": 18970
+    },
+    {
+      "case": 163,
+      "first": "native",
+      "native_cpu_ns": 8989579,
+      "native_wall_ns": 9004932,
+      "repeat": 1,
+      "rust_cpu_ns": 2774,
+      "rust_wall_ns": 3458
+    },
+    {
+      "case": 164,
+      "first": "rust",
+      "native_cpu_ns": 7948271,
+      "native_wall_ns": 7948960,
+      "repeat": 1,
+      "rust_cpu_ns": 5617,
+      "rust_wall_ns": 19544
+    },
+    {
+      "case": 165,
+      "first": "native",
+      "native_cpu_ns": 8076490,
+      "native_wall_ns": 8091320,
+      "repeat": 1,
+      "rust_cpu_ns": 2885,
+      "rust_wall_ns": 3600
+    },
+    {
+      "case": 166,
+      "first": "rust",
+      "native_cpu_ns": 7457054,
+      "native_wall_ns": 7457635,
+      "repeat": 1,
+      "rust_cpu_ns": 5359,
+      "rust_wall_ns": 18589
+    },
+    {
+      "case": 167,
+      "first": "native",
+      "native_cpu_ns": 8020105,
+      "native_wall_ns": 8060683,
+      "repeat": 1,
+      "rust_cpu_ns": 2591,
+      "rust_wall_ns": 3203
+    },
+    {
+      "case": 168,
+      "first": "rust",
+      "native_cpu_ns": 7726134,
+      "native_wall_ns": 7772809,
+      "repeat": 1,
+      "rust_cpu_ns": 5289,
+      "rust_wall_ns": 26561
+    },
+    {
+      "case": 169,
+      "first": "native",
+      "native_cpu_ns": 8630890,
+      "native_wall_ns": 8657426,
+      "repeat": 1,
+      "rust_cpu_ns": 2575,
+      "rust_wall_ns": 3206
+    },
+    {
+      "case": 170,
+      "first": "rust",
+      "native_cpu_ns": 7092343,
+      "native_wall_ns": 7093311,
+      "repeat": 1,
+      "rust_cpu_ns": 2376,
+      "rust_wall_ns": 3167
+    },
+    {
+      "case": 171,
+      "first": "native",
+      "native_cpu_ns": 8968285,
+      "native_wall_ns": 8969269,
+      "repeat": 1,
+      "rust_cpu_ns": 3116,
+      "rust_wall_ns": 3811
+    },
+    {
+      "case": 172,
+      "first": "rust",
+      "native_cpu_ns": 9123823,
+      "native_wall_ns": 9124403,
+      "repeat": 1,
+      "rust_cpu_ns": 3311,
+      "rust_wall_ns": 4263
+    },
+    {
+      "case": 173,
+      "first": "native",
+      "native_cpu_ns": 8472778,
+      "native_wall_ns": 8473452,
+      "repeat": 1,
+      "rust_cpu_ns": 2478,
+      "rust_wall_ns": 3085
+    },
+    {
+      "case": 174,
+      "first": "rust",
+      "native_cpu_ns": 6378729,
+      "native_wall_ns": 6379473,
+      "repeat": 1,
+      "rust_cpu_ns": 2483,
+      "rust_wall_ns": 3298
+    },
+    {
+      "case": 175,
+      "first": "native",
+      "native_cpu_ns": 7338409,
+      "native_wall_ns": 7339187,
+      "repeat": 1,
+      "rust_cpu_ns": 2735,
+      "rust_wall_ns": 3424
+    },
+    {
+      "case": 176,
+      "first": "rust",
+      "native_cpu_ns": 9177751,
+      "native_wall_ns": 9240826,
+      "repeat": 1,
+      "rust_cpu_ns": 2815,
+      "rust_wall_ns": 3718
+    },
+    {
+      "case": 177,
+      "first": "native",
+      "native_cpu_ns": 8764410,
+      "native_wall_ns": 8765125,
+      "repeat": 1,
+      "rust_cpu_ns": 2527,
+      "rust_wall_ns": 3149
+    },
+    {
+      "case": 178,
+      "first": "rust",
+      "native_cpu_ns": 9092294,
+      "native_wall_ns": 9092840,
+      "repeat": 1,
+      "rust_cpu_ns": 2532,
+      "rust_wall_ns": 3300
+    },
+    {
+      "case": 179,
+      "first": "native",
+      "native_cpu_ns": 8305126,
+      "native_wall_ns": 8305815,
+      "repeat": 1,
+      "rust_cpu_ns": 2687,
+      "rust_wall_ns": 3361
+    },
+    {
+      "case": 180,
+      "first": "rust",
+      "native_cpu_ns": 7645138,
+      "native_wall_ns": 7645716,
+      "repeat": 1,
+      "rust_cpu_ns": 2761,
+      "rust_wall_ns": 3598
+    },
+    {
+      "case": 181,
+      "first": "native",
+      "native_cpu_ns": 8052568,
+      "native_wall_ns": 8053515,
+      "repeat": 1,
+      "rust_cpu_ns": 2706,
+      "rust_wall_ns": 3329
+    },
+    {
+      "case": 182,
+      "first": "rust",
+      "native_cpu_ns": 7889806,
+      "native_wall_ns": 7890486,
+      "repeat": 1,
+      "rust_cpu_ns": 2553,
+      "rust_wall_ns": 3326
+    },
+    {
+      "case": 183,
+      "first": "native",
+      "native_cpu_ns": 7781539,
+      "native_wall_ns": 7782461,
+      "repeat": 1,
+      "rust_cpu_ns": 2594,
+      "rust_wall_ns": 3226
+    },
+    {
+      "case": 184,
+      "first": "rust",
+      "native_cpu_ns": 8348234,
+      "native_wall_ns": 8371625,
+      "repeat": 1,
+      "rust_cpu_ns": 2556,
+      "rust_wall_ns": 3349
+    },
+    {
+      "case": 185,
+      "first": "native",
+      "native_cpu_ns": 8844000,
+      "native_wall_ns": 8844748,
+      "repeat": 1,
+      "rust_cpu_ns": 3110,
+      "rust_wall_ns": 3790
+    },
+    {
+      "case": 186,
+      "first": "rust",
+      "native_cpu_ns": 8728609,
+      "native_wall_ns": 8729203,
+      "repeat": 1,
+      "rust_cpu_ns": 2856,
+      "rust_wall_ns": 3844
+    },
+    {
+      "case": 187,
+      "first": "native",
+      "native_cpu_ns": 8289905,
+      "native_wall_ns": 8291018,
+      "repeat": 1,
+      "rust_cpu_ns": 3752,
+      "rust_wall_ns": 4487
+    },
+    {
+      "case": 188,
+      "first": "rust",
+      "native_cpu_ns": 9191243,
+      "native_wall_ns": 9191744,
+      "repeat": 1,
+      "rust_cpu_ns": 3303,
+      "rust_wall_ns": 4349
+    },
+    {
+      "case": 189,
+      "first": "native",
+      "native_cpu_ns": 7707131,
+      "native_wall_ns": 7708389,
+      "repeat": 1,
+      "rust_cpu_ns": 3052,
+      "rust_wall_ns": 3751
+    },
+    {
+      "case": 190,
+      "first": "rust",
+      "native_cpu_ns": 6943599,
+      "native_wall_ns": 6944167,
+      "repeat": 1,
+      "rust_cpu_ns": 8604,
+      "rust_wall_ns": 9532
+    },
+    {
+      "case": 191,
+      "first": "native",
+      "native_cpu_ns": 8638999,
+      "native_wall_ns": 8660102,
+      "repeat": 1,
+      "rust_cpu_ns": 2850,
+      "rust_wall_ns": 3535
+    },
+    {
+      "case": 192,
+      "first": "rust",
+      "native_cpu_ns": 8336294,
+      "native_wall_ns": 8336816,
+      "repeat": 1,
+      "rust_cpu_ns": 2921,
+      "rust_wall_ns": 3804
+    },
+    {
+      "case": 193,
+      "first": "native",
+      "native_cpu_ns": 9513409,
+      "native_wall_ns": 9514185,
+      "repeat": 1,
+      "rust_cpu_ns": 3091,
+      "rust_wall_ns": 3719
+    },
+    {
+      "case": 194,
+      "first": "rust",
+      "native_cpu_ns": 8468693,
+      "native_wall_ns": 8469283,
+      "repeat": 1,
+      "rust_cpu_ns": 2546,
+      "rust_wall_ns": 3342
+    },
+    {
+      "case": 195,
+      "first": "native",
+      "native_cpu_ns": 8664310,
+      "native_wall_ns": 8665185,
+      "repeat": 1,
+      "rust_cpu_ns": 2639,
+      "rust_wall_ns": 3293
+    },
+    {
+      "case": 196,
+      "first": "rust",
+      "native_cpu_ns": 9250170,
+      "native_wall_ns": 9250732,
+      "repeat": 1,
+      "rust_cpu_ns": 2823,
+      "rust_wall_ns": 3677
+    },
+    {
+      "case": 197,
+      "first": "native",
+      "native_cpu_ns": 7602265,
+      "native_wall_ns": 7602996,
+      "repeat": 1,
+      "rust_cpu_ns": 2720,
+      "rust_wall_ns": 3345
+    },
+    {
+      "case": 198,
+      "first": "rust",
+      "native_cpu_ns": 8847530,
+      "native_wall_ns": 8848115,
+      "repeat": 1,
+      "rust_cpu_ns": 2736,
+      "rust_wall_ns": 3468
+    },
+    {
+      "case": 199,
+      "first": "native",
+      "native_cpu_ns": 8446594,
+      "native_wall_ns": 8533837,
+      "repeat": 1,
+      "rust_cpu_ns": 3021,
+      "rust_wall_ns": 3725
+    },
+    {
+      "case": 200,
+      "first": "rust",
+      "native_cpu_ns": 8698973,
+      "native_wall_ns": 8699541,
+      "repeat": 1,
+      "rust_cpu_ns": 2888,
+      "rust_wall_ns": 3811
+    },
+    {
+      "case": 201,
+      "first": "native",
+      "native_cpu_ns": 8769789,
+      "native_wall_ns": 8770538,
+      "repeat": 1,
+      "rust_cpu_ns": 4426,
+      "rust_wall_ns": 5079
+    },
+    {
+      "case": 202,
+      "first": "rust",
+      "native_cpu_ns": 8083445,
+      "native_wall_ns": 8084145,
+      "repeat": 1,
+      "rust_cpu_ns": 2629,
+      "rust_wall_ns": 3496
+    },
+    {
+      "case": 203,
+      "first": "native",
+      "native_cpu_ns": 8884853,
+      "native_wall_ns": 8885942,
+      "repeat": 1,
+      "rust_cpu_ns": 4272,
+      "rust_wall_ns": 4949
+    },
+    {
+      "case": 204,
+      "first": "rust",
+      "native_cpu_ns": 8389440,
+      "native_wall_ns": 8390532,
+      "repeat": 1,
+      "rust_cpu_ns": 2872,
+      "rust_wall_ns": 3788
+    },
+    {
+      "case": 205,
+      "first": "native",
+      "native_cpu_ns": 9054762,
+      "native_wall_ns": 9065758,
+      "repeat": 1,
+      "rust_cpu_ns": 4906,
+      "rust_wall_ns": 5654
+    },
+    {
+      "case": 206,
+      "first": "rust",
+      "native_cpu_ns": 9250281,
+      "native_wall_ns": 9270997,
+      "repeat": 1,
+      "rust_cpu_ns": 3445,
+      "rust_wall_ns": 4452
+    },
+    {
+      "case": 207,
+      "first": "native",
+      "native_cpu_ns": 8012270,
+      "native_wall_ns": 8013052,
+      "repeat": 1,
+      "rust_cpu_ns": 3726,
+      "rust_wall_ns": 4368
+    },
+    {
+      "case": 208,
+      "first": "rust",
+      "native_cpu_ns": 8357582,
+      "native_wall_ns": 8358068,
+      "repeat": 1,
+      "rust_cpu_ns": 2673,
+      "rust_wall_ns": 3480
+    },
+    {
+      "case": 209,
+      "first": "native",
+      "native_cpu_ns": 9021127,
+      "native_wall_ns": 9043263,
+      "repeat": 1,
+      "rust_cpu_ns": 4526,
+      "rust_wall_ns": 5370
+    },
+    {
+      "case": 210,
+      "first": "rust",
+      "native_cpu_ns": 8407998,
+      "native_wall_ns": 8409296,
+      "repeat": 1,
+      "rust_cpu_ns": 5779,
+      "rust_wall_ns": 31793
+    },
+    {
+      "case": 211,
+      "first": "native",
+      "native_cpu_ns": 9070991,
+      "native_wall_ns": 9107818,
+      "repeat": 1,
+      "rust_cpu_ns": 4339,
+      "rust_wall_ns": 5032
+    },
+    {
+      "case": 212,
+      "first": "rust",
+      "native_cpu_ns": 8397934,
+      "native_wall_ns": 8398842,
+      "repeat": 1,
+      "rust_cpu_ns": 6248,
+      "rust_wall_ns": 30349
+    },
+    {
+      "case": 213,
+      "first": "native",
+      "native_cpu_ns": 8980549,
+      "native_wall_ns": 9076776,
+      "repeat": 1,
+      "rust_cpu_ns": 4256,
+      "rust_wall_ns": 4971
+    },
+    {
+      "case": 214,
+      "first": "rust",
+      "native_cpu_ns": 8835613,
+      "native_wall_ns": 8870707,
+      "repeat": 1,
+      "rust_cpu_ns": 2728,
+      "rust_wall_ns": 3463
+    },
+    {
+      "case": 215,
+      "first": "native",
+      "native_cpu_ns": 8243547,
+      "native_wall_ns": 8244337,
+      "repeat": 1,
+      "rust_cpu_ns": 5298,
+      "rust_wall_ns": 6161
+    },
+    {
+      "case": 216,
+      "first": "rust",
+      "native_cpu_ns": 9349776,
+      "native_wall_ns": 9351219,
+      "repeat": 1,
+      "rust_cpu_ns": 2820,
+      "rust_wall_ns": 3758
+    },
+    {
+      "case": 217,
+      "first": "native",
+      "native_cpu_ns": 8749273,
+      "native_wall_ns": 8750590,
+      "repeat": 1,
+      "rust_cpu_ns": 5361,
+      "rust_wall_ns": 6099
+    },
+    {
+      "case": 218,
+      "first": "rust",
+      "native_cpu_ns": 8965010,
+      "native_wall_ns": 8966536,
+      "repeat": 1,
+      "rust_cpu_ns": 3148,
+      "rust_wall_ns": 4189
+    },
+    {
+      "case": 219,
+      "first": "native",
+      "native_cpu_ns": 8194360,
+      "native_wall_ns": 8195465,
+      "repeat": 1,
+      "rust_cpu_ns": 4690,
+      "rust_wall_ns": 5394
+    },
+    {
+      "case": 220,
+      "first": "rust",
+      "native_cpu_ns": 9056348,
+      "native_wall_ns": 9057242,
+      "repeat": 1,
+      "rust_cpu_ns": 3131,
+      "rust_wall_ns": 4026
+    },
+    {
+      "case": 221,
+      "first": "native",
+      "native_cpu_ns": 8980626,
+      "native_wall_ns": 9035791,
+      "repeat": 1,
+      "rust_cpu_ns": 6173,
+      "rust_wall_ns": 6911
+    },
+    {
+      "case": 222,
+      "first": "rust",
+      "native_cpu_ns": 9091998,
+      "native_wall_ns": 9093307,
+      "repeat": 1,
+      "rust_cpu_ns": 3134,
+      "rust_wall_ns": 4062
+    },
+    {
+      "case": 223,
+      "first": "native",
+      "native_cpu_ns": 8735018,
+      "native_wall_ns": 8736691,
+      "repeat": 1,
+      "rust_cpu_ns": 5163,
+      "rust_wall_ns": 5890
+    },
+    {
+      "case": 224,
+      "first": "rust",
+      "native_cpu_ns": 9298758,
+      "native_wall_ns": 9299394,
+      "repeat": 1,
+      "rust_cpu_ns": 3027,
+      "rust_wall_ns": 3946
+    },
+    {
+      "case": 225,
+      "first": "native",
+      "native_cpu_ns": 9379860,
+      "native_wall_ns": 9381179,
+      "repeat": 1,
+      "rust_cpu_ns": 5446,
+      "rust_wall_ns": 6091
+    },
+    {
+      "case": 226,
+      "first": "rust",
+      "native_cpu_ns": 6726825,
+      "native_wall_ns": 6727773,
+      "repeat": 1,
+      "rust_cpu_ns": 2874,
+      "rust_wall_ns": 3704
+    },
+    {
+      "case": 227,
+      "first": "native",
+      "native_cpu_ns": 8610371,
+      "native_wall_ns": 8612140,
+      "repeat": 1,
+      "rust_cpu_ns": 4875,
+      "rust_wall_ns": 5613
+    },
+    {
+      "case": 228,
+      "first": "rust",
+      "native_cpu_ns": 8364071,
+      "native_wall_ns": 8424977,
+      "repeat": 1,
+      "rust_cpu_ns": 2960,
+      "rust_wall_ns": 3819
+    },
+    {
+      "case": 229,
+      "first": "native",
+      "native_cpu_ns": 9320858,
+      "native_wall_ns": 9335965,
+      "repeat": 1,
+      "rust_cpu_ns": 4960,
+      "rust_wall_ns": 5796
+    },
+    {
+      "case": 230,
+      "first": "rust",
+      "native_cpu_ns": 8570314,
+      "native_wall_ns": 8580045,
+      "repeat": 1,
+      "rust_cpu_ns": 3465,
+      "rust_wall_ns": 4874
+    },
+    {
+      "case": 231,
+      "first": "native",
+      "native_cpu_ns": 6808817,
+      "native_wall_ns": 6810341,
+      "repeat": 1,
+      "rust_cpu_ns": 5009,
+      "rust_wall_ns": 5893
+    },
+    {
+      "case": 232,
+      "first": "rust",
+      "native_cpu_ns": 8957427,
+      "native_wall_ns": 8958102,
+      "repeat": 1,
+      "rust_cpu_ns": 3232,
+      "rust_wall_ns": 4183
+    },
+    {
+      "case": 0,
+      "first": "native",
+      "native_cpu_ns": 78811,
+      "native_wall_ns": 79900,
+      "repeat": 2,
+      "rust_cpu_ns": 2737,
+      "rust_wall_ns": 3472
+    },
+    {
+      "case": 1,
+      "first": "rust",
+      "native_cpu_ns": 8584323,
+      "native_wall_ns": 8585837,
+      "repeat": 2,
+      "rust_cpu_ns": 3252,
+      "rust_wall_ns": 4086
+    },
+    {
+      "case": 2,
+      "first": "native",
+      "native_cpu_ns": 8440899,
+      "native_wall_ns": 8442092,
+      "repeat": 2,
+      "rust_cpu_ns": 4890,
+      "rust_wall_ns": 5635
+    },
+    {
+      "case": 3,
+      "first": "rust",
+      "native_cpu_ns": 8454165,
+      "native_wall_ns": 8454875,
+      "repeat": 2,
+      "rust_cpu_ns": 3005,
+      "rust_wall_ns": 3952
+    },
+    {
+      "case": 4,
+      "first": "native",
+      "native_cpu_ns": 8576327,
+      "native_wall_ns": 8612831,
+      "repeat": 2,
+      "rust_cpu_ns": 4807,
+      "rust_wall_ns": 5505
+    },
+    {
+      "case": 5,
+      "first": "rust",
+      "native_cpu_ns": 8702285,
+      "native_wall_ns": 8708691,
+      "repeat": 2,
+      "rust_cpu_ns": 2663,
+      "rust_wall_ns": 3711
+    },
+    {
+      "case": 6,
+      "first": "native",
+      "native_cpu_ns": 8574786,
+      "native_wall_ns": 8576144,
+      "repeat": 2,
+      "rust_cpu_ns": 4405,
+      "rust_wall_ns": 5103
+    },
+    {
+      "case": 7,
+      "first": "rust",
+      "native_cpu_ns": 8599848,
+      "native_wall_ns": 8600698,
+      "repeat": 2,
+      "rust_cpu_ns": 2716,
+      "rust_wall_ns": 3565
+    },
+    {
+      "case": 8,
+      "first": "native",
+      "native_cpu_ns": 79517,
+      "native_wall_ns": 80487,
+      "repeat": 2,
+      "rust_cpu_ns": 2980,
+      "rust_wall_ns": 3676
+    },
+    {
+      "case": 9,
+      "first": "rust",
+      "native_cpu_ns": 160182,
+      "native_wall_ns": 160981,
+      "repeat": 2,
+      "rust_cpu_ns": 2480,
+      "rust_wall_ns": 3307
+    },
+    {
+      "case": 10,
+      "first": "native",
+      "native_cpu_ns": 159505,
+      "native_wall_ns": 160371,
+      "repeat": 2,
+      "rust_cpu_ns": 2094,
+      "rust_wall_ns": 2790
+    },
+    {
+      "case": 11,
+      "first": "rust",
+      "native_cpu_ns": 332252,
+      "native_wall_ns": 333415,
+      "repeat": 2,
+      "rust_cpu_ns": 2349,
+      "rust_wall_ns": 3190
+    },
+    {
+      "case": 12,
+      "first": "native",
+      "native_cpu_ns": 2173398,
+      "native_wall_ns": 2174409,
+      "repeat": 2,
+      "rust_cpu_ns": 3780,
+      "rust_wall_ns": 4547
+    },
+    {
+      "case": 13,
+      "first": "rust",
+      "native_cpu_ns": 2327781,
+      "native_wall_ns": 2328722,
+      "repeat": 2,
+      "rust_cpu_ns": 2531,
+      "rust_wall_ns": 3400
+    },
+    {
+      "case": 14,
+      "first": "native",
+      "native_cpu_ns": 2379300,
+      "native_wall_ns": 2380359,
+      "repeat": 2,
+      "rust_cpu_ns": 2538,
+      "rust_wall_ns": 3237
+    },
+    {
+      "case": 15,
+      "first": "rust",
+      "native_cpu_ns": 2547725,
+      "native_wall_ns": 2548443,
+      "repeat": 2,
+      "rust_cpu_ns": 2464,
+      "rust_wall_ns": 3341
+    },
+    {
+      "case": 16,
+      "first": "native",
+      "native_cpu_ns": 2298678,
+      "native_wall_ns": 2300035,
+      "repeat": 2,
+      "rust_cpu_ns": 3272,
+      "rust_wall_ns": 3989
+    },
+    {
+      "case": 17,
+      "first": "rust",
+      "native_cpu_ns": 2399174,
+      "native_wall_ns": 2400308,
+      "repeat": 2,
+      "rust_cpu_ns": 2752,
+      "rust_wall_ns": 3645
+    },
+    {
+      "case": 18,
+      "first": "native",
+      "native_cpu_ns": 2385046,
+      "native_wall_ns": 2386410,
+      "repeat": 2,
+      "rust_cpu_ns": 2897,
+      "rust_wall_ns": 3621
+    },
+    {
+      "case": 19,
+      "first": "rust",
+      "native_cpu_ns": 2528364,
+      "native_wall_ns": 2529369,
+      "repeat": 2,
+      "rust_cpu_ns": 2560,
+      "rust_wall_ns": 3461
+    },
+    {
+      "case": 20,
+      "first": "native",
+      "native_cpu_ns": 2206511,
+      "native_wall_ns": 2207462,
+      "repeat": 2,
+      "rust_cpu_ns": 2737,
+      "rust_wall_ns": 3391
+    },
+    {
+      "case": 21,
+      "first": "rust",
+      "native_cpu_ns": 2407385,
+      "native_wall_ns": 2408214,
+      "repeat": 2,
+      "rust_cpu_ns": 2754,
+      "rust_wall_ns": 3586
+    },
+    {
+      "case": 22,
+      "first": "native",
+      "native_cpu_ns": 2349107,
+      "native_wall_ns": 2350168,
+      "repeat": 2,
+      "rust_cpu_ns": 2647,
+      "rust_wall_ns": 3370
+    },
+    {
+      "case": 23,
+      "first": "rust",
+      "native_cpu_ns": 2547048,
+      "native_wall_ns": 2568704,
+      "repeat": 2,
+      "rust_cpu_ns": 2501,
+      "rust_wall_ns": 3406
+    },
+    {
+      "case": 24,
+      "first": "native",
+      "native_cpu_ns": 4989072,
+      "native_wall_ns": 4990131,
+      "repeat": 2,
+      "rust_cpu_ns": 3779,
+      "rust_wall_ns": 4485
+    },
+    {
+      "case": 25,
+      "first": "rust",
+      "native_cpu_ns": 5220862,
+      "native_wall_ns": 5221794,
+      "repeat": 2,
+      "rust_cpu_ns": 2712,
+      "rust_wall_ns": 3564
+    },
+    {
+      "case": 26,
+      "first": "native",
+      "native_cpu_ns": 5150970,
+      "native_wall_ns": 5152055,
+      "repeat": 2,
+      "rust_cpu_ns": 3638,
+      "rust_wall_ns": 4355
+    },
+    {
+      "case": 27,
+      "first": "rust",
+      "native_cpu_ns": 5294141,
+      "native_wall_ns": 5294743,
+      "repeat": 2,
+      "rust_cpu_ns": 2792,
+      "rust_wall_ns": 3640
+    },
+    {
+      "case": 28,
+      "first": "native",
+      "native_cpu_ns": 4948584,
+      "native_wall_ns": 4949630,
+      "repeat": 2,
+      "rust_cpu_ns": 3299,
+      "rust_wall_ns": 4019
+    },
+    {
+      "case": 29,
+      "first": "rust",
+      "native_cpu_ns": 5232787,
+      "native_wall_ns": 5233945,
+      "repeat": 2,
+      "rust_cpu_ns": 2817,
+      "rust_wall_ns": 3690
+    },
+    {
+      "case": 30,
+      "first": "native",
+      "native_cpu_ns": 5207064,
+      "native_wall_ns": 5208936,
+      "repeat": 2,
+      "rust_cpu_ns": 15697,
+      "rust_wall_ns": 16448
+    },
+    {
+      "case": 31,
+      "first": "rust",
+      "native_cpu_ns": 5290608,
+      "native_wall_ns": 5291595,
+      "repeat": 2,
+      "rust_cpu_ns": 2677,
+      "rust_wall_ns": 3596
+    },
+    {
+      "case": 32,
+      "first": "native",
+      "native_cpu_ns": 4894715,
+      "native_wall_ns": 4895664,
+      "repeat": 2,
+      "rust_cpu_ns": 3605,
+      "rust_wall_ns": 4307
+    },
+    {
+      "case": 33,
+      "first": "rust",
+      "native_cpu_ns": 5093293,
+      "native_wall_ns": 5094302,
+      "repeat": 2,
+      "rust_cpu_ns": 2805,
+      "rust_wall_ns": 3683
+    },
+    {
+      "case": 34,
+      "first": "native",
+      "native_cpu_ns": 5026714,
+      "native_wall_ns": 5027724,
+      "repeat": 2,
+      "rust_cpu_ns": 3304,
+      "rust_wall_ns": 4016
+    },
+    {
+      "case": 35,
+      "first": "rust",
+      "native_cpu_ns": 5210500,
+      "native_wall_ns": 5211205,
+      "repeat": 2,
+      "rust_cpu_ns": 2768,
+      "rust_wall_ns": 3678
+    },
+    {
+      "case": 36,
+      "first": "native",
+      "native_cpu_ns": 8190562,
+      "native_wall_ns": 8259504,
+      "repeat": 2,
+      "rust_cpu_ns": 3814,
+      "rust_wall_ns": 4519
+    },
+    {
+      "case": 37,
+      "first": "rust",
+      "native_cpu_ns": 8317703,
+      "native_wall_ns": 8318537,
+      "repeat": 2,
+      "rust_cpu_ns": 2787,
+      "rust_wall_ns": 3674
+    },
+    {
+      "case": 38,
+      "first": "native",
+      "native_cpu_ns": 8287618,
+      "native_wall_ns": 8288650,
+      "repeat": 2,
+      "rust_cpu_ns": 4479,
+      "rust_wall_ns": 5355
+    },
+    {
+      "case": 39,
+      "first": "rust",
+      "native_cpu_ns": 8501596,
+      "native_wall_ns": 8502349,
+      "repeat": 2,
+      "rust_cpu_ns": 2580,
+      "rust_wall_ns": 3535
+    },
+    {
+      "case": 40,
+      "first": "native",
+      "native_cpu_ns": 8282826,
+      "native_wall_ns": 8283760,
+      "repeat": 2,
+      "rust_cpu_ns": 4117,
+      "rust_wall_ns": 4928
+    },
+    {
+      "case": 41,
+      "first": "rust",
+      "native_cpu_ns": 8326283,
+      "native_wall_ns": 8327112,
+      "repeat": 2,
+      "rust_cpu_ns": 2803,
+      "rust_wall_ns": 3774
+    },
+    {
+      "case": 42,
+      "first": "native",
+      "native_cpu_ns": 8362167,
+      "native_wall_ns": 8363289,
+      "repeat": 2,
+      "rust_cpu_ns": 4843,
+      "rust_wall_ns": 5612
+    },
+    {
+      "case": 43,
+      "first": "rust",
+      "native_cpu_ns": 8419891,
+      "native_wall_ns": 8429987,
+      "repeat": 2,
+      "rust_cpu_ns": 2978,
+      "rust_wall_ns": 3842
+    },
+    {
+      "case": 44,
+      "first": "native",
+      "native_cpu_ns": 2517788,
+      "native_wall_ns": 2519968,
+      "repeat": 2,
+      "rust_cpu_ns": 3936,
+      "rust_wall_ns": 4651
+    },
+    {
+      "case": 45,
+      "first": "rust",
+      "native_cpu_ns": 2482252,
+      "native_wall_ns": 2483155,
+      "repeat": 2,
+      "rust_cpu_ns": 2789,
+      "rust_wall_ns": 3691
+    },
+    {
+      "case": 46,
+      "first": "native",
+      "native_cpu_ns": 2443027,
+      "native_wall_ns": 2444463,
+      "repeat": 2,
+      "rust_cpu_ns": 2561,
+      "rust_wall_ns": 3251
+    },
+    {
+      "case": 47,
+      "first": "rust",
+      "native_cpu_ns": 2538979,
+      "native_wall_ns": 2539832,
+      "repeat": 2,
+      "rust_cpu_ns": 2487,
+      "rust_wall_ns": 3310
+    },
+    {
+      "case": 48,
+      "first": "native",
+      "native_cpu_ns": 5064954,
+      "native_wall_ns": 5066274,
+      "repeat": 2,
+      "rust_cpu_ns": 3481,
+      "rust_wall_ns": 4210
+    },
+    {
+      "case": 49,
+      "first": "rust",
+      "native_cpu_ns": 5200123,
+      "native_wall_ns": 5200929,
+      "repeat": 2,
+      "rust_cpu_ns": 2774,
+      "rust_wall_ns": 3704
+    },
+    {
+      "case": 50,
+      "first": "native",
+      "native_cpu_ns": 5141986,
+      "native_wall_ns": 5142996,
+      "repeat": 2,
+      "rust_cpu_ns": 3207,
+      "rust_wall_ns": 3924
+    },
+    {
+      "case": 51,
+      "first": "rust",
+      "native_cpu_ns": 5258958,
+      "native_wall_ns": 5259685,
+      "repeat": 2,
+      "rust_cpu_ns": 2767,
+      "rust_wall_ns": 3667
+    },
+    {
+      "case": 52,
+      "first": "native",
+      "native_cpu_ns": 9129360,
+      "native_wall_ns": 9130559,
+      "repeat": 2,
+      "rust_cpu_ns": 3257,
+      "rust_wall_ns": 3991
+    },
+    {
+      "case": 53,
+      "first": "rust",
+      "native_cpu_ns": 9574856,
+      "native_wall_ns": 9575478,
+      "repeat": 2,
+      "rust_cpu_ns": 2866,
+      "rust_wall_ns": 3757
+    },
+    {
+      "case": 54,
+      "first": "native",
+      "native_cpu_ns": 9349855,
+      "native_wall_ns": 9350737,
+      "repeat": 2,
+      "rust_cpu_ns": 2965,
+      "rust_wall_ns": 3644
+    },
+    {
+      "case": 55,
+      "first": "rust",
+      "native_cpu_ns": 9318215,
+      "native_wall_ns": 9384270,
+      "repeat": 2,
+      "rust_cpu_ns": 13206,
+      "rust_wall_ns": 14114
+    },
+    {
+      "case": 56,
+      "first": "native",
+      "native_cpu_ns": 7798464,
+      "native_wall_ns": 7799270,
+      "repeat": 2,
+      "rust_cpu_ns": 2775,
+      "rust_wall_ns": 3392
+    },
+    {
+      "case": 57,
+      "first": "rust",
+      "native_cpu_ns": 8124615,
+      "native_wall_ns": 8125235,
+      "repeat": 2,
+      "rust_cpu_ns": 2447,
+      "rust_wall_ns": 3208
+    },
+    {
+      "case": 58,
+      "first": "native",
+      "native_cpu_ns": 7835200,
+      "native_wall_ns": 7835837,
+      "repeat": 2,
+      "rust_cpu_ns": 2449,
+      "rust_wall_ns": 3060
+    },
+    {
+      "case": 59,
+      "first": "rust",
+      "native_cpu_ns": 7745175,
+      "native_wall_ns": 7745689,
+      "repeat": 2,
+      "rust_cpu_ns": 2407,
+      "rust_wall_ns": 3220
+    },
+    {
+      "case": 60,
+      "first": "native",
+      "native_cpu_ns": 8058226,
+      "native_wall_ns": 8059068,
+      "repeat": 2,
+      "rust_cpu_ns": 2498,
+      "rust_wall_ns": 3105
+    },
+    {
+      "case": 61,
+      "first": "rust",
+      "native_cpu_ns": 7969938,
+      "native_wall_ns": 7970698,
+      "repeat": 2,
+      "rust_cpu_ns": 2685,
+      "rust_wall_ns": 3530
+    },
+    {
+      "case": 62,
+      "first": "native",
+      "native_cpu_ns": 8061407,
+      "native_wall_ns": 8062279,
+      "repeat": 2,
+      "rust_cpu_ns": 2784,
+      "rust_wall_ns": 3460
+    },
+    {
+      "case": 63,
+      "first": "rust",
+      "native_cpu_ns": 8323850,
+      "native_wall_ns": 8367810,
+      "repeat": 2,
+      "rust_cpu_ns": 2584,
+      "rust_wall_ns": 3414
+    },
+    {
+      "case": 64,
+      "first": "native",
+      "native_cpu_ns": 8151431,
+      "native_wall_ns": 8152514,
+      "repeat": 2,
+      "rust_cpu_ns": 13415,
+      "rust_wall_ns": 14110
+    },
+    {
+      "case": 65,
+      "first": "rust",
+      "native_cpu_ns": 8268409,
+      "native_wall_ns": 8269094,
+      "repeat": 2,
+      "rust_cpu_ns": 2674,
+      "rust_wall_ns": 3542
+    },
+    {
+      "case": 66,
+      "first": "native",
+      "native_cpu_ns": 8162199,
+      "native_wall_ns": 8162872,
+      "repeat": 2,
+      "rust_cpu_ns": 2388,
+      "rust_wall_ns": 2993
+    },
+    {
+      "case": 67,
+      "first": "rust",
+      "native_cpu_ns": 8343336,
+      "native_wall_ns": 8344078,
+      "repeat": 2,
+      "rust_cpu_ns": 2468,
+      "rust_wall_ns": 3273
+    },
+    {
+      "case": 68,
+      "first": "native",
+      "native_cpu_ns": 5152738,
+      "native_wall_ns": 5153934,
+      "repeat": 2,
+      "rust_cpu_ns": 3169,
+      "rust_wall_ns": 3863
+    },
+    {
+      "case": 69,
+      "first": "rust",
+      "native_cpu_ns": 8359600,
+      "native_wall_ns": 8360591,
+      "repeat": 2,
+      "rust_cpu_ns": 2802,
+      "rust_wall_ns": 3701
+    },
+    {
+      "case": 70,
+      "first": "native",
+      "native_cpu_ns": 5216846,
+      "native_wall_ns": 5217966,
+      "repeat": 2,
+      "rust_cpu_ns": 2983,
+      "rust_wall_ns": 3700
+    },
+    {
+      "case": 71,
+      "first": "rust",
+      "native_cpu_ns": 8394503,
+      "native_wall_ns": 8423509,
+      "repeat": 2,
+      "rust_cpu_ns": 3090,
+      "rust_wall_ns": 4039
+    },
+    {
+      "case": 72,
+      "first": "native",
+      "native_cpu_ns": 5202108,
+      "native_wall_ns": 5203202,
+      "repeat": 2,
+      "rust_cpu_ns": 2750,
+      "rust_wall_ns": 3461
+    },
+    {
+      "case": 73,
+      "first": "rust",
+      "native_cpu_ns": 9572769,
+      "native_wall_ns": 9573627,
+      "repeat": 2,
+      "rust_cpu_ns": 3084,
+      "rust_wall_ns": 3965
+    },
+    {
+      "case": 74,
+      "first": "native",
+      "native_cpu_ns": 8590887,
+      "native_wall_ns": 8602287,
+      "repeat": 2,
+      "rust_cpu_ns": 3234,
+      "rust_wall_ns": 3939
+    },
+    {
+      "case": 75,
+      "first": "rust",
+      "native_cpu_ns": 9183754,
+      "native_wall_ns": 9184456,
+      "repeat": 2,
+      "rust_cpu_ns": 2984,
+      "rust_wall_ns": 3879
+    },
+    {
+      "case": 76,
+      "first": "native",
+      "native_cpu_ns": 8133603,
+      "native_wall_ns": 8134542,
+      "repeat": 2,
+      "rust_cpu_ns": 3200,
+      "rust_wall_ns": 3919
+    },
+    {
+      "case": 77,
+      "first": "rust",
+      "native_cpu_ns": 9198747,
+      "native_wall_ns": 9199623,
+      "repeat": 2,
+      "rust_cpu_ns": 3129,
+      "rust_wall_ns": 4079
+    },
+    {
+      "case": 78,
+      "first": "native",
+      "native_cpu_ns": 8416661,
+      "native_wall_ns": 8417759,
+      "repeat": 2,
+      "rust_cpu_ns": 3370,
+      "rust_wall_ns": 4081
+    },
+    {
+      "case": 79,
+      "first": "rust",
+      "native_cpu_ns": 8913247,
+      "native_wall_ns": 8972017,
+      "repeat": 2,
+      "rust_cpu_ns": 3033,
+      "rust_wall_ns": 3912
+    },
+    {
+      "case": 80,
+      "first": "native",
+      "native_cpu_ns": 9153292,
+      "native_wall_ns": 9154171,
+      "repeat": 2,
+      "rust_cpu_ns": 2934,
+      "rust_wall_ns": 3629
+    },
+    {
+      "case": 81,
+      "first": "rust",
+      "native_cpu_ns": 7759572,
+      "native_wall_ns": 7760174,
+      "repeat": 2,
+      "rust_cpu_ns": 2898,
+      "rust_wall_ns": 3725
+    },
+    {
+      "case": 82,
+      "first": "native",
+      "native_cpu_ns": 8059785,
+      "native_wall_ns": 8060702,
+      "repeat": 2,
+      "rust_cpu_ns": 2983,
+      "rust_wall_ns": 3731
+    },
+    {
+      "case": 83,
+      "first": "rust",
+      "native_cpu_ns": 8253343,
+      "native_wall_ns": 8254092,
+      "repeat": 2,
+      "rust_cpu_ns": 3105,
+      "rust_wall_ns": 4031
+    },
+    {
+      "case": 84,
+      "first": "native",
+      "native_cpu_ns": 9230069,
+      "native_wall_ns": 9231468,
+      "repeat": 2,
+      "rust_cpu_ns": 3356,
+      "rust_wall_ns": 4060
+    },
+    {
+      "case": 85,
+      "first": "rust",
+      "native_cpu_ns": 7110318,
+      "native_wall_ns": 7111217,
+      "repeat": 2,
+      "rust_cpu_ns": 2861,
+      "rust_wall_ns": 3797
+    },
+    {
+      "case": 86,
+      "first": "native",
+      "native_cpu_ns": 8612018,
+      "native_wall_ns": 8732847,
+      "repeat": 2,
+      "rust_cpu_ns": 3072,
+      "rust_wall_ns": 3756
+    },
+    {
+      "case": 87,
+      "first": "rust",
+      "native_cpu_ns": 9292716,
+      "native_wall_ns": 9293527,
+      "repeat": 2,
+      "rust_cpu_ns": 2903,
+      "rust_wall_ns": 3803
+    },
+    {
+      "case": 88,
+      "first": "native",
+      "native_cpu_ns": 9302028,
+      "native_wall_ns": 9303053,
+      "repeat": 2,
+      "rust_cpu_ns": 3361,
+      "rust_wall_ns": 4092
+    },
+    {
+      "case": 89,
+      "first": "rust",
+      "native_cpu_ns": 6447077,
+      "native_wall_ns": 6448225,
+      "repeat": 2,
+      "rust_cpu_ns": 3068,
+      "rust_wall_ns": 3969
+    },
+    {
+      "case": 90,
+      "first": "native",
+      "native_cpu_ns": 8828245,
+      "native_wall_ns": 8829103,
+      "repeat": 2,
+      "rust_cpu_ns": 2824,
+      "rust_wall_ns": 3471
+    },
+    {
+      "case": 91,
+      "first": "rust",
+      "native_cpu_ns": 9266151,
+      "native_wall_ns": 9266879,
+      "repeat": 2,
+      "rust_cpu_ns": 2610,
+      "rust_wall_ns": 3370
+    },
+    {
+      "case": 92,
+      "first": "native",
+      "native_cpu_ns": 7845732,
+      "native_wall_ns": 7846592,
+      "repeat": 2,
+      "rust_cpu_ns": 2616,
+      "rust_wall_ns": 3236
+    },
+    {
+      "case": 93,
+      "first": "rust",
+      "native_cpu_ns": 8271473,
+      "native_wall_ns": 8271954,
+      "repeat": 2,
+      "rust_cpu_ns": 2591,
+      "rust_wall_ns": 3361
+    },
+    {
+      "case": 94,
+      "first": "native",
+      "native_cpu_ns": 8541532,
+      "native_wall_ns": 8631072,
+      "repeat": 2,
+      "rust_cpu_ns": 2787,
+      "rust_wall_ns": 3406
+    },
+    {
+      "case": 95,
+      "first": "rust",
+      "native_cpu_ns": 8510659,
+      "native_wall_ns": 8511523,
+      "repeat": 2,
+      "rust_cpu_ns": 2580,
+      "rust_wall_ns": 3384
+    },
+    {
+      "case": 96,
+      "first": "native",
+      "native_cpu_ns": 7818919,
+      "native_wall_ns": 7820161,
+      "repeat": 2,
+      "rust_cpu_ns": 4853,
+      "rust_wall_ns": 5818
+    },
+    {
+      "case": 97,
+      "first": "rust",
+      "native_cpu_ns": 9184692,
+      "native_wall_ns": 9202396,
+      "repeat": 2,
+      "rust_cpu_ns": 3385,
+      "rust_wall_ns": 4365
+    },
+    {
+      "case": 98,
+      "first": "native",
+      "native_cpu_ns": 8874013,
+      "native_wall_ns": 8875091,
+      "repeat": 2,
+      "rust_cpu_ns": 2987,
+      "rust_wall_ns": 3682
+    },
+    {
+      "case": 99,
+      "first": "rust",
+      "native_cpu_ns": 8595109,
+      "native_wall_ns": 8595717,
+      "repeat": 2,
+      "rust_cpu_ns": 3133,
+      "rust_wall_ns": 4083
+    },
+    {
+      "case": 100,
+      "first": "native",
+      "native_cpu_ns": 7865522,
+      "native_wall_ns": 7866176,
+      "repeat": 2,
+      "rust_cpu_ns": 3100,
+      "rust_wall_ns": 3758
+    },
+    {
+      "case": 101,
+      "first": "rust",
+      "native_cpu_ns": 8848820,
+      "native_wall_ns": 8910288,
+      "repeat": 2,
+      "rust_cpu_ns": 2697,
+      "rust_wall_ns": 3655
+    },
+    {
+      "case": 102,
+      "first": "native",
+      "native_cpu_ns": 8802519,
+      "native_wall_ns": 8803328,
+      "repeat": 2,
+      "rust_cpu_ns": 3478,
+      "rust_wall_ns": 4194
+    },
+    {
+      "case": 103,
+      "first": "rust",
+      "native_cpu_ns": 8367943,
+      "native_wall_ns": 8368858,
+      "repeat": 2,
+      "rust_cpu_ns": 2963,
+      "rust_wall_ns": 3868
+    },
+    {
+      "case": 104,
+      "first": "native",
+      "native_cpu_ns": 8882083,
+      "native_wall_ns": 8882821,
+      "repeat": 2,
+      "rust_cpu_ns": 3453,
+      "rust_wall_ns": 4117
+    },
+    {
+      "case": 105,
+      "first": "rust",
+      "native_cpu_ns": 8467021,
+      "native_wall_ns": 8467511,
+      "repeat": 2,
+      "rust_cpu_ns": 2752,
+      "rust_wall_ns": 3580
+    },
+    {
+      "case": 106,
+      "first": "native",
+      "native_cpu_ns": 8284970,
+      "native_wall_ns": 8285900,
+      "repeat": 2,
+      "rust_cpu_ns": 3050,
+      "rust_wall_ns": 3745
+    },
+    {
+      "case": 107,
+      "first": "rust",
+      "native_cpu_ns": 9577053,
+      "native_wall_ns": 9577650,
+      "repeat": 2,
+      "rust_cpu_ns": 2823,
+      "rust_wall_ns": 3702
+    },
+    {
+      "case": 108,
+      "first": "native",
+      "native_cpu_ns": 8793970,
+      "native_wall_ns": 8794936,
+      "repeat": 2,
+      "rust_cpu_ns": 3467,
+      "rust_wall_ns": 4167
+    },
+    {
+      "case": 109,
+      "first": "rust",
+      "native_cpu_ns": 8724472,
+      "native_wall_ns": 8781527,
+      "repeat": 2,
+      "rust_cpu_ns": 2946,
+      "rust_wall_ns": 3791
+    },
+    {
+      "case": 110,
+      "first": "native",
+      "native_cpu_ns": 8537087,
+      "native_wall_ns": 8538495,
+      "repeat": 2,
+      "rust_cpu_ns": 3151,
+      "rust_wall_ns": 3852
+    },
+    {
+      "case": 111,
+      "first": "rust",
+      "native_cpu_ns": 9505594,
+      "native_wall_ns": 9506128,
+      "repeat": 2,
+      "rust_cpu_ns": 2912,
+      "rust_wall_ns": 3789
+    },
+    {
+      "case": 112,
+      "first": "native",
+      "native_cpu_ns": 8598881,
+      "native_wall_ns": 8599775,
+      "repeat": 2,
+      "rust_cpu_ns": 3027,
+      "rust_wall_ns": 3806
+    },
+    {
+      "case": 113,
+      "first": "rust",
+      "native_cpu_ns": 9007703,
+      "native_wall_ns": 9008182,
+      "repeat": 2,
+      "rust_cpu_ns": 2983,
+      "rust_wall_ns": 4004
+    },
+    {
+      "case": 114,
+      "first": "native",
+      "native_cpu_ns": 8192737,
+      "native_wall_ns": 8193422,
+      "repeat": 2,
+      "rust_cpu_ns": 2496,
+      "rust_wall_ns": 3440
+    },
+    {
+      "case": 115,
+      "first": "rust",
+      "native_cpu_ns": 7742368,
+      "native_wall_ns": 7743177,
+      "repeat": 2,
+      "rust_cpu_ns": 2733,
+      "rust_wall_ns": 3542
+    },
+    {
+      "case": 116,
+      "first": "native",
+      "native_cpu_ns": 8139419,
+      "native_wall_ns": 8218099,
+      "repeat": 2,
+      "rust_cpu_ns": 3191,
+      "rust_wall_ns": 3834
+    },
+    {
+      "case": 117,
+      "first": "rust",
+      "native_cpu_ns": 7445049,
+      "native_wall_ns": 7445649,
+      "repeat": 2,
+      "rust_cpu_ns": 2641,
+      "rust_wall_ns": 3470
+    },
+    {
+      "case": 118,
+      "first": "native",
+      "native_cpu_ns": 9030639,
+      "native_wall_ns": 9056037,
+      "repeat": 2,
+      "rust_cpu_ns": 2663,
+      "rust_wall_ns": 3307
+    },
+    {
+      "case": 119,
+      "first": "rust",
+      "native_cpu_ns": 7995194,
+      "native_wall_ns": 7995711,
+      "repeat": 2,
+      "rust_cpu_ns": 2600,
+      "rust_wall_ns": 3428
+    },
+    {
+      "case": 120,
+      "first": "native",
+      "native_cpu_ns": 7679835,
+      "native_wall_ns": 7680697,
+      "repeat": 2,
+      "rust_cpu_ns": 2840,
+      "rust_wall_ns": 3521
+    },
+    {
+      "case": 121,
+      "first": "rust",
+      "native_cpu_ns": 7983890,
+      "native_wall_ns": 7984388,
+      "repeat": 2,
+      "rust_cpu_ns": 2977,
+      "rust_wall_ns": 3891
+    },
+    {
+      "case": 122,
+      "first": "native",
+      "native_cpu_ns": 9081080,
+      "native_wall_ns": 9081802,
+      "repeat": 2,
+      "rust_cpu_ns": 2826,
+      "rust_wall_ns": 3556
+    },
+    {
+      "case": 123,
+      "first": "rust",
+      "native_cpu_ns": 8837477,
+      "native_wall_ns": 8838045,
+      "repeat": 2,
+      "rust_cpu_ns": 2993,
+      "rust_wall_ns": 3877
+    },
+    {
+      "case": 124,
+      "first": "native",
+      "native_cpu_ns": 8527573,
+      "native_wall_ns": 8600878,
+      "repeat": 2,
+      "rust_cpu_ns": 2836,
+      "rust_wall_ns": 3449
+    },
+    {
+      "case": 125,
+      "first": "rust",
+      "native_cpu_ns": 8242239,
+      "native_wall_ns": 8242866,
+      "repeat": 2,
+      "rust_cpu_ns": 2533,
+      "rust_wall_ns": 3363
+    },
+    {
+      "case": 126,
+      "first": "native",
+      "native_cpu_ns": 8244529,
+      "native_wall_ns": 8245252,
+      "repeat": 2,
+      "rust_cpu_ns": 2982,
+      "rust_wall_ns": 3717
+    },
+    {
+      "case": 127,
+      "first": "rust",
+      "native_cpu_ns": 9121086,
+      "native_wall_ns": 9121969,
+      "repeat": 2,
+      "rust_cpu_ns": 2958,
+      "rust_wall_ns": 3838
+    },
+    {
+      "case": 128,
+      "first": "native",
+      "native_cpu_ns": 8889974,
+      "native_wall_ns": 8891019,
+      "repeat": 2,
+      "rust_cpu_ns": 3210,
+      "rust_wall_ns": 3902
+    },
+    {
+      "case": 129,
+      "first": "rust",
+      "native_cpu_ns": 7967684,
+      "native_wall_ns": 7968461,
+      "repeat": 2,
+      "rust_cpu_ns": 3007,
+      "rust_wall_ns": 3880
+    },
+    {
+      "case": 130,
+      "first": "native",
+      "native_cpu_ns": 8439522,
+      "native_wall_ns": 8440446,
+      "repeat": 2,
+      "rust_cpu_ns": 3248,
+      "rust_wall_ns": 3940
+    },
+    {
+      "case": 131,
+      "first": "rust",
+      "native_cpu_ns": 9124489,
+      "native_wall_ns": 9184082,
+      "repeat": 2,
+      "rust_cpu_ns": 3084,
+      "rust_wall_ns": 4050
+    },
+    {
+      "case": 132,
+      "first": "native",
+      "native_cpu_ns": 9028105,
+      "native_wall_ns": 9047254,
+      "repeat": 2,
+      "rust_cpu_ns": 3630,
+      "rust_wall_ns": 4342
+    },
+    {
+      "case": 133,
+      "first": "rust",
+      "native_cpu_ns": 8320888,
+      "native_wall_ns": 8321525,
+      "repeat": 2,
+      "rust_cpu_ns": 6339,
+      "rust_wall_ns": 24912
+    },
+    {
+      "case": 134,
+      "first": "native",
+      "native_cpu_ns": 8346180,
+      "native_wall_ns": 8361733,
+      "repeat": 2,
+      "rust_cpu_ns": 2781,
+      "rust_wall_ns": 3424
+    },
+    {
+      "case": 135,
+      "first": "rust",
+      "native_cpu_ns": 8010033,
+      "native_wall_ns": 8010613,
+      "repeat": 2,
+      "rust_cpu_ns": 6011,
+      "rust_wall_ns": 39432
+    },
+    {
+      "case": 136,
+      "first": "native",
+      "native_cpu_ns": 8878767,
+      "native_wall_ns": 8893177,
+      "repeat": 2,
+      "rust_cpu_ns": 2708,
+      "rust_wall_ns": 3370
+    },
+    {
+      "case": 137,
+      "first": "rust",
+      "native_cpu_ns": 7463171,
+      "native_wall_ns": 7463809,
+      "repeat": 2,
+      "rust_cpu_ns": 5215,
+      "rust_wall_ns": 21220
+    },
+    {
+      "case": 138,
+      "first": "native",
+      "native_cpu_ns": 8110014,
+      "native_wall_ns": 8122792,
+      "repeat": 2,
+      "rust_cpu_ns": 2357,
+      "rust_wall_ns": 2977
+    },
+    {
+      "case": 139,
+      "first": "rust",
+      "native_cpu_ns": 8843981,
+      "native_wall_ns": 8956793,
+      "repeat": 2,
+      "rust_cpu_ns": 4726,
+      "rust_wall_ns": 16710
+    },
+    {
+      "case": 140,
+      "first": "native",
+      "native_cpu_ns": 9067571,
+      "native_wall_ns": 9083092,
+      "repeat": 2,
+      "rust_cpu_ns": 2780,
+      "rust_wall_ns": 3466
+    },
+    {
+      "case": 141,
+      "first": "rust",
+      "native_cpu_ns": 8649701,
+      "native_wall_ns": 8650287,
+      "repeat": 2,
+      "rust_cpu_ns": 5424,
+      "rust_wall_ns": 20273
+    },
+    {
+      "case": 142,
+      "first": "native",
+      "native_cpu_ns": 6317229,
+      "native_wall_ns": 6333399,
+      "repeat": 2,
+      "rust_cpu_ns": 2599,
+      "rust_wall_ns": 3272
+    },
+    {
+      "case": 143,
+      "first": "rust",
+      "native_cpu_ns": 8302946,
+      "native_wall_ns": 8303466,
+      "repeat": 2,
+      "rust_cpu_ns": 5215,
+      "rust_wall_ns": 18214
+    },
+    {
+      "case": 144,
+      "first": "native",
+      "native_cpu_ns": 9001319,
+      "native_wall_ns": 9002188,
+      "repeat": 2,
+      "rust_cpu_ns": 2912,
+      "rust_wall_ns": 3618
+    },
+    {
+      "case": 145,
+      "first": "rust",
+      "native_cpu_ns": 8265708,
+      "native_wall_ns": 8266252,
+      "repeat": 2,
+      "rust_cpu_ns": 5485,
+      "rust_wall_ns": 22118
+    },
+    {
+      "case": 146,
+      "first": "native",
+      "native_cpu_ns": 8524405,
+      "native_wall_ns": 8538286,
+      "repeat": 2,
+      "rust_cpu_ns": 2810,
+      "rust_wall_ns": 3505
+    },
+    {
+      "case": 147,
+      "first": "rust",
+      "native_cpu_ns": 9024240,
+      "native_wall_ns": 9038662,
+      "repeat": 2,
+      "rust_cpu_ns": 5994,
+      "rust_wall_ns": 22598
+    },
+    {
+      "case": 148,
+      "first": "native",
+      "native_cpu_ns": 8256719,
+      "native_wall_ns": 8269819,
+      "repeat": 2,
+      "rust_cpu_ns": 2765,
+      "rust_wall_ns": 3501
+    },
+    {
+      "case": 149,
+      "first": "rust",
+      "native_cpu_ns": 7836404,
+      "native_wall_ns": 7837012,
+      "repeat": 2,
+      "rust_cpu_ns": 5882,
+      "rust_wall_ns": 22528
+    },
+    {
+      "case": 150,
+      "first": "native",
+      "native_cpu_ns": 8284952,
+      "native_wall_ns": 8297701,
+      "repeat": 2,
+      "rust_cpu_ns": 2374,
+      "rust_wall_ns": 2984
+    },
+    {
+      "case": 151,
+      "first": "rust",
+      "native_cpu_ns": 8288864,
+      "native_wall_ns": 8289575,
+      "repeat": 2,
+      "rust_cpu_ns": 4722,
+      "rust_wall_ns": 17346
+    },
+    {
+      "case": 152,
+      "first": "native",
+      "native_cpu_ns": 8359836,
+      "native_wall_ns": 8376815,
+      "repeat": 2,
+      "rust_cpu_ns": 2784,
+      "rust_wall_ns": 3449
+    },
+    {
+      "case": 153,
+      "first": "rust",
+      "native_cpu_ns": 7952796,
+      "native_wall_ns": 7953339,
+      "repeat": 2,
+      "rust_cpu_ns": 5044,
+      "rust_wall_ns": 17833
+    },
+    {
+      "case": 154,
+      "first": "native",
+      "native_cpu_ns": 7971243,
+      "native_wall_ns": 7986426,
+      "repeat": 2,
+      "rust_cpu_ns": 2774,
+      "rust_wall_ns": 3433
+    },
+    {
+      "case": 155,
+      "first": "rust",
+      "native_cpu_ns": 4937483,
+      "native_wall_ns": 4938331,
+      "repeat": 2,
+      "rust_cpu_ns": 5083,
+      "rust_wall_ns": 18863
+    },
+    {
+      "case": 156,
+      "first": "native",
+      "native_cpu_ns": 7757969,
+      "native_wall_ns": 7780181,
+      "repeat": 2,
+      "rust_cpu_ns": 2759,
+      "rust_wall_ns": 3400
+    },
+    {
+      "case": 157,
+      "first": "rust",
+      "native_cpu_ns": 8689387,
+      "native_wall_ns": 8690043,
+      "repeat": 2,
+      "rust_cpu_ns": 5676,
+      "rust_wall_ns": 24835
+    },
+    {
+      "case": 158,
+      "first": "native",
+      "native_cpu_ns": 7251580,
+      "native_wall_ns": 7281103,
+      "repeat": 2,
+      "rust_cpu_ns": 2865,
+      "rust_wall_ns": 3585
+    },
+    {
+      "case": 159,
+      "first": "rust",
+      "native_cpu_ns": 5886677,
+      "native_wall_ns": 5887392,
+      "repeat": 2,
+      "rust_cpu_ns": 5745,
+      "rust_wall_ns": 22680
+    },
+    {
+      "case": 160,
+      "first": "native",
+      "native_cpu_ns": 6367138,
+      "native_wall_ns": 6406457,
+      "repeat": 2,
+      "rust_cpu_ns": 2947,
+      "rust_wall_ns": 3685
+    },
+    {
+      "case": 161,
+      "first": "rust",
+      "native_cpu_ns": 8148303,
+      "native_wall_ns": 8149015,
+      "repeat": 2,
+      "rust_cpu_ns": 6287,
+      "rust_wall_ns": 27072
+    },
+    {
+      "case": 162,
+      "first": "native",
+      "native_cpu_ns": 7606499,
+      "native_wall_ns": 7623471,
+      "repeat": 2,
+      "rust_cpu_ns": 8163,
+      "rust_wall_ns": 8858
+    },
+    {
+      "case": 163,
+      "first": "rust",
+      "native_cpu_ns": 8988865,
+      "native_wall_ns": 9047065,
+      "repeat": 2,
+      "rust_cpu_ns": 6599,
+      "rust_wall_ns": 20493
+    },
+    {
+      "case": 164,
+      "first": "native",
+      "native_cpu_ns": 8203722,
+      "native_wall_ns": 8204786,
+      "repeat": 2,
+      "rust_cpu_ns": 3002,
+      "rust_wall_ns": 3696
+    },
+    {
+      "case": 165,
+      "first": "rust",
+      "native_cpu_ns": 8822100,
+      "native_wall_ns": 8822628,
+      "repeat": 2,
+      "rust_cpu_ns": 5912,
+      "rust_wall_ns": 23147
+    },
+    {
+      "case": 166,
+      "first": "native",
+      "native_cpu_ns": 7970369,
+      "native_wall_ns": 7984152,
+      "repeat": 2,
+      "rust_cpu_ns": 2872,
+      "rust_wall_ns": 3577
+    },
+    {
+      "case": 167,
+      "first": "rust",
+      "native_cpu_ns": 8480535,
+      "native_wall_ns": 8481094,
+      "repeat": 2,
+      "rust_cpu_ns": 5914,
+      "rust_wall_ns": 22653
+    },
+    {
+      "case": 168,
+      "first": "native",
+      "native_cpu_ns": 8015877,
+      "native_wall_ns": 8029532,
+      "repeat": 2,
+      "rust_cpu_ns": 2770,
+      "rust_wall_ns": 3454
+    },
+    {
+      "case": 169,
+      "first": "rust",
+      "native_cpu_ns": 8482356,
+      "native_wall_ns": 8483167,
+      "repeat": 2,
+      "rust_cpu_ns": 5958,
+      "rust_wall_ns": 22668
+    },
+    {
+      "case": 170,
+      "first": "native",
+      "native_cpu_ns": 7560242,
+      "native_wall_ns": 7587690,
+      "repeat": 2,
+      "rust_cpu_ns": 3420,
+      "rust_wall_ns": 4111
+    },
+    {
+      "case": 171,
+      "first": "rust",
+      "native_cpu_ns": 9364356,
+      "native_wall_ns": 9417722,
+      "repeat": 2,
+      "rust_cpu_ns": 5406,
+      "rust_wall_ns": 22336
+    },
+    {
+      "case": 172,
+      "first": "native",
+      "native_cpu_ns": 8871493,
+      "native_wall_ns": 8890874,
+      "repeat": 2,
+      "rust_cpu_ns": 2824,
+      "rust_wall_ns": 3535
+    },
+    {
+      "case": 173,
+      "first": "rust",
+      "native_cpu_ns": 8644716,
+      "native_wall_ns": 8645452,
+      "repeat": 2,
+      "rust_cpu_ns": 5491,
+      "rust_wall_ns": 21811
+    },
+    {
+      "case": 174,
+      "first": "native",
+      "native_cpu_ns": 6726309,
+      "native_wall_ns": 6743680,
+      "repeat": 2,
+      "rust_cpu_ns": 2982,
+      "rust_wall_ns": 3689
+    },
+    {
+      "case": 175,
+      "first": "rust",
+      "native_cpu_ns": 7506438,
+      "native_wall_ns": 7507020,
+      "repeat": 2,
+      "rust_cpu_ns": 5479,
+      "rust_wall_ns": 20213
+    },
+    {
+      "case": 176,
+      "first": "native",
+      "native_cpu_ns": 9174973,
+      "native_wall_ns": 9188000,
+      "repeat": 2,
+      "rust_cpu_ns": 2730,
+      "rust_wall_ns": 3406
+    },
+    {
+      "case": 177,
+      "first": "rust",
+      "native_cpu_ns": 8585278,
+      "native_wall_ns": 8585898,
+      "repeat": 2,
+      "rust_cpu_ns": 5418,
+      "rust_wall_ns": 21398
+    },
+    {
+      "case": 178,
+      "first": "native",
+      "native_cpu_ns": 9673895,
+      "native_wall_ns": 9742968,
+      "repeat": 2,
+      "rust_cpu_ns": 2671,
+      "rust_wall_ns": 3346
+    },
+    {
+      "case": 179,
+      "first": "rust",
+      "native_cpu_ns": 8776548,
+      "native_wall_ns": 8777070,
+      "repeat": 2,
+      "rust_cpu_ns": 5635,
+      "rust_wall_ns": 21830
+    },
+    {
+      "case": 180,
+      "first": "native",
+      "native_cpu_ns": 8105944,
+      "native_wall_ns": 8118445,
+      "repeat": 2,
+      "rust_cpu_ns": 2868,
+      "rust_wall_ns": 3529
+    },
+    {
+      "case": 181,
+      "first": "rust",
+      "native_cpu_ns": 7963573,
+      "native_wall_ns": 7964092,
+      "repeat": 2,
+      "rust_cpu_ns": 5496,
+      "rust_wall_ns": 21240
+    },
+    {
+      "case": 182,
+      "first": "native",
+      "native_cpu_ns": 8094164,
+      "native_wall_ns": 8106792,
+      "repeat": 2,
+      "rust_cpu_ns": 2417,
+      "rust_wall_ns": 3059
+    },
+    {
+      "case": 183,
+      "first": "rust",
+      "native_cpu_ns": 7624166,
+      "native_wall_ns": 7624791,
+      "repeat": 2,
+      "rust_cpu_ns": 4812,
+      "rust_wall_ns": 17365
+    },
+    {
+      "case": 184,
+      "first": "native",
+      "native_cpu_ns": 7683579,
+      "native_wall_ns": 7698526,
+      "repeat": 2,
+      "rust_cpu_ns": 2665,
+      "rust_wall_ns": 3339
+    },
+    {
+      "case": 185,
+      "first": "rust",
+      "native_cpu_ns": 8571241,
+      "native_wall_ns": 8571873,
+      "repeat": 2,
+      "rust_cpu_ns": 5189,
+      "rust_wall_ns": 17688
+    },
+    {
+      "case": 186,
+      "first": "native",
+      "native_cpu_ns": 8396869,
+      "native_wall_ns": 8439036,
+      "repeat": 2,
+      "rust_cpu_ns": 2773,
+      "rust_wall_ns": 3498
+    },
+    {
+      "case": 187,
+      "first": "rust",
+      "native_cpu_ns": 7703330,
+      "native_wall_ns": 7703915,
+      "repeat": 2,
+      "rust_cpu_ns": 5466,
+      "rust_wall_ns": 20059
+    },
+    {
+      "case": 188,
+      "first": "native",
+      "native_cpu_ns": 9129865,
+      "native_wall_ns": 9141926,
+      "repeat": 2,
+      "rust_cpu_ns": 3034,
+      "rust_wall_ns": 3727
+    },
+    {
+      "case": 189,
+      "first": "rust",
+      "native_cpu_ns": 7735389,
+      "native_wall_ns": 7735999,
+      "repeat": 2,
+      "rust_cpu_ns": 5899,
+      "rust_wall_ns": 22599
+    },
+    {
+      "case": 190,
+      "first": "native",
+      "native_cpu_ns": 6772955,
+      "native_wall_ns": 6786457,
+      "repeat": 2,
+      "rust_cpu_ns": 2747,
+      "rust_wall_ns": 3354
+    },
+    {
+      "case": 191,
+      "first": "rust",
+      "native_cpu_ns": 8487956,
+      "native_wall_ns": 8488575,
+      "repeat": 2,
+      "rust_cpu_ns": 4763,
+      "rust_wall_ns": 16698
+    },
+    {
+      "case": 192,
+      "first": "native",
+      "native_cpu_ns": 8157795,
+      "native_wall_ns": 8174039,
+      "repeat": 2,
+      "rust_cpu_ns": 2881,
+      "rust_wall_ns": 3572
+    },
+    {
+      "case": 193,
+      "first": "rust",
+      "native_cpu_ns": 9351261,
+      "native_wall_ns": 9351935,
+      "repeat": 2,
+      "rust_cpu_ns": 5408,
+      "rust_wall_ns": 18713
+    },
+    {
+      "case": 194,
+      "first": "native",
+      "native_cpu_ns": 8720594,
+      "native_wall_ns": 8758914,
+      "repeat": 2,
+      "rust_cpu_ns": 3839,
+      "rust_wall_ns": 4511
+    },
+    {
+      "case": 195,
+      "first": "rust",
+      "native_cpu_ns": 8818233,
+      "native_wall_ns": 8818828,
+      "repeat": 2,
+      "rust_cpu_ns": 5685,
+      "rust_wall_ns": 21901
+    },
+    {
+      "case": 196,
+      "first": "native",
+      "native_cpu_ns": 9412318,
+      "native_wall_ns": 9429416,
+      "repeat": 2,
+      "rust_cpu_ns": 3266,
+      "rust_wall_ns": 3977
+    },
+    {
+      "case": 197,
+      "first": "rust",
+      "native_cpu_ns": 7728355,
+      "native_wall_ns": 7729278,
+      "repeat": 2,
+      "rust_cpu_ns": 5531,
+      "rust_wall_ns": 26458
+    },
+    {
+      "case": 198,
+      "first": "native",
+      "native_cpu_ns": 9135943,
+      "native_wall_ns": 9154906,
+      "repeat": 2,
+      "rust_cpu_ns": 3909,
+      "rust_wall_ns": 4638
+    },
+    {
+      "case": 199,
+      "first": "rust",
+      "native_cpu_ns": 8353764,
+      "native_wall_ns": 8359769,
+      "repeat": 2,
+      "rust_cpu_ns": 7456,
+      "rust_wall_ns": 46893
+    },
+    {
+      "case": 200,
+      "first": "native",
+      "native_cpu_ns": 8859589,
+      "native_wall_ns": 8878372,
+      "repeat": 2,
+      "rust_cpu_ns": 3370,
+      "rust_wall_ns": 4058
+    },
+    {
+      "case": 201,
+      "first": "rust",
+      "native_cpu_ns": 8815197,
+      "native_wall_ns": 8883429,
+      "repeat": 2,
+      "rust_cpu_ns": 6723,
+      "rust_wall_ns": 42378
+    },
+    {
+      "case": 202,
+      "first": "native",
+      "native_cpu_ns": 8202597,
+      "native_wall_ns": 8217664,
+      "repeat": 2,
+      "rust_cpu_ns": 2797,
+      "rust_wall_ns": 3516
+    },
+    {
+      "case": 203,
+      "first": "rust",
+      "native_cpu_ns": 8872047,
+      "native_wall_ns": 8872572,
+      "repeat": 2,
+      "rust_cpu_ns": 6004,
+      "rust_wall_ns": 22658
+    },
+    {
+      "case": 204,
+      "first": "native",
+      "native_cpu_ns": 8369817,
+      "native_wall_ns": 8384438,
+      "repeat": 2,
+      "rust_cpu_ns": 3050,
+      "rust_wall_ns": 3746
+    },
+    {
+      "case": 205,
+      "first": "rust",
+      "native_cpu_ns": 8704821,
+      "native_wall_ns": 8705327,
+      "repeat": 2,
+      "rust_cpu_ns": 8635,
+      "rust_wall_ns": 35268
+    },
+    {
+      "case": 206,
+      "first": "native",
+      "native_cpu_ns": 9413962,
+      "native_wall_ns": 9427328,
+      "repeat": 2,
+      "rust_cpu_ns": 2993,
+      "rust_wall_ns": 3679
+    },
+    {
+      "case": 207,
+      "first": "rust",
+      "native_cpu_ns": 8380026,
+      "native_wall_ns": 8381193,
+      "repeat": 2,
+      "rust_cpu_ns": 5549,
+      "rust_wall_ns": 20825
+    },
+    {
+      "case": 208,
+      "first": "native",
+      "native_cpu_ns": 8497247,
+      "native_wall_ns": 8568389,
+      "repeat": 2,
+      "rust_cpu_ns": 3990,
+      "rust_wall_ns": 4673
+    },
+    {
+      "case": 209,
+      "first": "rust",
+      "native_cpu_ns": 9316871,
+      "native_wall_ns": 9337896,
+      "repeat": 2,
+      "rust_cpu_ns": 2387,
+      "rust_wall_ns": 3090
+    },
+    {
+      "case": 210,
+      "first": "native",
+      "native_cpu_ns": 8445640,
+      "native_wall_ns": 8446718,
+      "repeat": 2,
+      "rust_cpu_ns": 3008,
+      "rust_wall_ns": 3686
+    },
+    {
+      "case": 211,
+      "first": "rust",
+      "native_cpu_ns": 9029521,
+      "native_wall_ns": 9030229,
+      "repeat": 2,
+      "rust_cpu_ns": 2835,
+      "rust_wall_ns": 3713
+    },
+    {
+      "case": 212,
+      "first": "native",
+      "native_cpu_ns": 8062577,
+      "native_wall_ns": 8063425,
+      "repeat": 2,
+      "rust_cpu_ns": 3221,
+      "rust_wall_ns": 3920
+    },
+    {
+      "case": 213,
+      "first": "rust",
+      "native_cpu_ns": 8717454,
+      "native_wall_ns": 8718130,
+      "repeat": 2,
+      "rust_cpu_ns": 2994,
+      "rust_wall_ns": 3867
+    },
+    {
+      "case": 214,
+      "first": "native",
+      "native_cpu_ns": 8859958,
+      "native_wall_ns": 8861088,
+      "repeat": 2,
+      "rust_cpu_ns": 3122,
+      "rust_wall_ns": 3835
+    },
+    {
+      "case": 215,
+      "first": "rust",
+      "native_cpu_ns": 8273563,
+      "native_wall_ns": 8274157,
+      "repeat": 2,
+      "rust_cpu_ns": 3110,
+      "rust_wall_ns": 4048
+    },
+    {
+      "case": 216,
+      "first": "native",
+      "native_cpu_ns": 9062618,
+      "native_wall_ns": 9063675,
+      "repeat": 2,
+      "rust_cpu_ns": 2883,
+      "rust_wall_ns": 3528
+    },
+    {
+      "case": 217,
+      "first": "rust",
+      "native_cpu_ns": 8707259,
+      "native_wall_ns": 8707849,
+      "repeat": 2,
+      "rust_cpu_ns": 2822,
+      "rust_wall_ns": 3616
+    },
+    {
+      "case": 218,
+      "first": "native",
+      "native_cpu_ns": 8950063,
+      "native_wall_ns": 8950980,
+      "repeat": 2,
+      "rust_cpu_ns": 3224,
+      "rust_wall_ns": 3894
+    },
+    {
+      "case": 219,
+      "first": "rust",
+      "native_cpu_ns": 8254060,
+      "native_wall_ns": 8254587,
+      "repeat": 2,
+      "rust_cpu_ns": 2986,
+      "rust_wall_ns": 3910
+    },
+    {
+      "case": 220,
+      "first": "native",
+      "native_cpu_ns": 9119112,
+      "native_wall_ns": 9119997,
+      "repeat": 2,
+      "rust_cpu_ns": 3452,
+      "rust_wall_ns": 4158
+    },
+    {
+      "case": 221,
+      "first": "rust",
+      "native_cpu_ns": 8941718,
+      "native_wall_ns": 8942261,
+      "repeat": 2,
+      "rust_cpu_ns": 2897,
+      "rust_wall_ns": 3735
+    },
+    {
+      "case": 222,
+      "first": "native",
+      "native_cpu_ns": 9020593,
+      "native_wall_ns": 9021373,
+      "repeat": 2,
+      "rust_cpu_ns": 3129,
+      "rust_wall_ns": 3780
+    },
+    {
+      "case": 223,
+      "first": "rust",
+      "native_cpu_ns": 8746771,
+      "native_wall_ns": 8822613,
+      "repeat": 2,
+      "rust_cpu_ns": 2877,
+      "rust_wall_ns": 3710
+    },
+    {
+      "case": 224,
+      "first": "native",
+      "native_cpu_ns": 9318156,
+      "native_wall_ns": 9318925,
+      "repeat": 2,
+      "rust_cpu_ns": 3538,
+      "rust_wall_ns": 4262
+    },
+    {
+      "case": 225,
+      "first": "rust",
+      "native_cpu_ns": 9270357,
+      "native_wall_ns": 9270988,
+      "repeat": 2,
+      "rust_cpu_ns": 3052,
+      "rust_wall_ns": 3993
+    },
+    {
+      "case": 226,
+      "first": "native",
+      "native_cpu_ns": 6537172,
+      "native_wall_ns": 6538016,
+      "repeat": 2,
+      "rust_cpu_ns": 2626,
+      "rust_wall_ns": 3320
+    },
+    {
+      "case": 227,
+      "first": "rust",
+      "native_cpu_ns": 8398768,
+      "native_wall_ns": 8399397,
+      "repeat": 2,
+      "rust_cpu_ns": 2815,
+      "rust_wall_ns": 3662
+    },
+    {
+      "case": 228,
+      "first": "native",
+      "native_cpu_ns": 7905965,
+      "native_wall_ns": 7906678,
+      "repeat": 2,
+      "rust_cpu_ns": 3048,
+      "rust_wall_ns": 3748
+    },
+    {
+      "case": 229,
+      "first": "rust",
+      "native_cpu_ns": 9050359,
+      "native_wall_ns": 9050895,
+      "repeat": 2,
+      "rust_cpu_ns": 2814,
+      "rust_wall_ns": 3719
+    },
+    {
+      "case": 230,
+      "first": "native",
+      "native_cpu_ns": 8190866,
+      "native_wall_ns": 8191989,
+      "repeat": 2,
+      "rust_cpu_ns": 3211,
+      "rust_wall_ns": 3911
+    },
+    {
+      "case": 231,
+      "first": "rust",
+      "native_cpu_ns": 6474326,
+      "native_wall_ns": 6491660,
+      "repeat": 2,
+      "rust_cpu_ns": 2730,
+      "rust_wall_ns": 3629
+    },
+    {
+      "case": 232,
+      "first": "native",
+      "native_cpu_ns": 8919686,
+      "native_wall_ns": 8920711,
+      "repeat": 2,
+      "rust_cpu_ns": 3097,
+      "rust_wall_ns": 3796
+    }
+  ],
+  "authority": "HOLD_M17_FULL_REPORT_COST",
+  "calls_per_arm_per_group": 4,
+  "current_commit": "dfd8865efda5812b4cb7e1f2bdc9f65bb0176a49",
+  "current_tree": "696316831b0342d46699c7cf6b09d834fb1fca54",
+  "default_activation_changed": false,
+  "distinct_original_rows": 233,
+  "exact_public_source_and_archive": {
+    "current_published_sources": {
+      "hia/platform/bench_profile_report_v1/build_static.py": {
+        "bytes": 3623,
+        "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+      },
+      "hia/src/bench/profile.hepta": {
+        "bytes": 41715,
+        "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+      },
+      "hia/tests/rust_bench_profile_reference.rs": {
+        "bytes": 4774,
+        "sha256": "efa262045cec9587f6818b242b12b3dc759f11a1c16ca898c5c0d7645dde00d6"
+      },
+      "hia/tests/test_bench_profile.py": {
+        "bytes": 34286,
+        "sha256": "ebe549655a654362cf7007b26741ff740be6685348783e59d93d9e673e80e575"
+      },
+      "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+        "bytes": 754309,
+        "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+      },
+      "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+        "bytes": 12332,
+        "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+      },
+      "trillionnium/crates/trnm-executor/src/lib.rs": {
+        "bytes": 260802,
+        "sha256": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+      }
+    },
+    "exact_retained_fragments": {
+      "original_adapter.rs": {
+        "bytes": 3765,
+        "sha256": "0074c9521abdcc00aaf786b09df34a1935f9143a3bafca9edb68a48bb3a03476"
+      },
+      "original_grouping_profile.rs": {
+        "bytes": 9966,
+        "sha256": "7a3c4fca7073c7de19b118ff9c41d684f0911b36372730fdd6a54183af4c39ee"
+      },
+      "original_native_bridge.rs": {
+        "bytes": 1789,
+        "sha256": "ca8d5d60a75fc62068d157bee36244b2c00c1be20e3439f6e209d12348b03432"
+      },
+      "profile_inputs_original.py": {
+        "bytes": 1274,
+        "sha256": "4175f1fde28be03d3c52e307f3654b02c9d2343a29a4fc801982602faa9aed2c"
+      }
+    },
+    "numeric_profile_object": {
+      "bytes": 93608,
+      "sha256": "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+    },
+    "published_archive": {
+      "bytes": 377154,
+      "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+    }
+  },
+  "formatted_mismatches": 0,
+  "full_report_cost_blocker_closed": false,
+  "interpretation": "Measured overhead of this separate BPRO projection stage under a matched synthetic profile corpus, not the entire CLI or report residual. Original CLI also constructs human-readable diagnostic fields but the relative share in an end-to-end run cannot be inferred from this benchmark.",
+  "matched_groups": 699,
+  "paired_order": "alternating by fixed row and repeat, three repeats all 233 rows, all rows retained",
+  "production_activation": false,
+  "raw_mismatches": 0,
+  "same_process_single_cpu": true,
+  "schema": "trnm.m17.r3.derived-profile-stage-matched-cost.v1",
+  "status": "PASS_MATCHED_BPRO_STAGE_COST_ONLY_FULL_REPORT_HOLD",
+  "timed_scope": "same BPRO0001 144-byte frame creation, same exact retained native wrapper with its input/output/scratch allocation and checks, and same 51 numeric outputs in BPROOUT1 416-byte frame; only actual native Selfhost projection vs Rust original methods adapter differs. Complete byte equality checked outside every arm. No report rendering or owner path. Private scratch algorithms differ, public output and wrapper work are matched.",
+  "whole_chain_native": false
+}

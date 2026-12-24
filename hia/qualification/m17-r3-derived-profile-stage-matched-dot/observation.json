@@ -1,0 +1,101 @@
+{
+  "actual_binary": {
+    "bytes": 4631744,
+    "sha256": "0003d1871c20d1f4fee23b8a272eebdb1ae37d179e8020c1680bac503403fd96"
+  },
+  "actual_driver": {
+    "bytes": 3964,
+    "sha256": "ccf4922bb4f1275bc08343c5c87f10bda9fe4345a52f391403582ef52606ecec"
+  },
+  "actual_field_pairs": 11883,
+  "actual_fixed_derived_payload_bytes": 416,
+  "actual_native_original_pairs": 233,
+  "actual_public_original_corpus": {
+    "bytes": 67337,
+    "sha256": "04ea5c7bf5a558101f6a989f85ce2867f63e4d82f03dd89761737334ea864974"
+  },
+  "actual_results": {
+    "bytes": 642741,
+    "sha256": "9f5746e0ce2faab78c93ab2449e502837446e04f5127b1ce63d2c303fc3f9bc6"
+  },
+  "actual_rust_harness": {
+    "bytes": 1955,
+    "sha256": "7f158abf64128a0d96428d4cdc376db386e39acea72c924d627218a6d6b69167"
+  },
+  "authority": "HOLD_M17_FULL_REPORT_COST",
+  "current_commit": "dfd8865efda5812b4cb7e1f2bdc9f65bb0176a49",
+  "current_tree": "696316831b0342d46699c7cf6b09d834fb1fca54",
+  "formatted_mismatch_details": [],
+  "formatted_text_mismatches": 0,
+  "measurement_performed": false,
+  "native_bridge_exact_existing_input_canary_checks_retained": true,
+  "raw_bit_mismatches": 0,
+  "raw_mismatch_details": [],
+  "raw_mismatch_fields": {},
+  "rust_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.m17.r3.derived-profile-stage-identity-parity.v1",
+  "scope": "ordinary 51-word derived GroupingProfile diagnostics, exact existing public profile_inputs only. Actual original retained typed profile methods and public selected R3 object; original bridge native fragment retained. No report rendering, typed report frame, external owner, security behavior, allocation optimization, or default activation. A raw mismatch cannot support matched bit-identical cost comparison; formatted equality is distinct.",
+  "source_receipt": {
+    "bytes": 2103,
+    "sha256": "51227958e8f164d48cfcd5f22ef1f6825fa7f1bebb3dd18ea733bcb94bfc2fc6"
+  },
+  "sources": {
+    "current_published_sources": {
+      "hia/platform/bench_profile_report_v1/build_static.py": {
+        "bytes": 3623,
+        "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+      },
+      "hia/src/bench/profile.hepta": {
+        "bytes": 41715,
+        "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+      },
+      "hia/tests/rust_bench_profile_reference.rs": {
+        "bytes": 4774,
+        "sha256": "efa262045cec9587f6818b242b12b3dc759f11a1c16ca898c5c0d7645dde00d6"
+      },
+      "hia/tests/test_bench_profile.py": {
+        "bytes": 34286,
+        "sha256": "ebe549655a654362cf7007b26741ff740be6685348783e59d93d9e673e80e575"
+      },
+      "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+        "bytes": 754309,
+        "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+      },
+      "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+        "bytes": 12332,
+        "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+      },
+      "trillionnium/crates/trnm-executor/src/lib.rs": {
+        "bytes": 260802,
+        "sha256": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+      }
+    },
+    "exact_retained_fragments": {
+      "original_adapter.rs": {
+        "bytes": 3765,
+        "sha256": "0074c9521abdcc00aaf786b09df34a1935f9143a3bafca9edb68a48bb3a03476"
+      },
+      "original_grouping_profile.rs": {
+        "bytes": 9966,
+        "sha256": "7a3c4fca7073c7de19b118ff9c41d684f0911b36372730fdd6a54183af4c39ee"
+      },
+      "original_native_bridge.rs": {
+        "bytes": 1789,
+        "sha256": "ca8d5d60a75fc62068d157bee36244b2c00c1be20e3439f6e209d12348b03432"
+      },
+      "profile_inputs_original.py": {
+        "bytes": 1274,
+        "sha256": "4175f1fde28be03d3c52e307f3654b02c9d2343a29a4fc801982602faa9aed2c"
+      }
+    },
+    "numeric_profile_object": {
+      "bytes": 93608,
+      "sha256": "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+    },
+    "published_archive": {
+      "bytes": 377154,
+      "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+    }
+  },
+  "status": "PASS_EXACT_RAW_PARITY_ELIGIBLE_FOR_MATCHED_COST"
+}

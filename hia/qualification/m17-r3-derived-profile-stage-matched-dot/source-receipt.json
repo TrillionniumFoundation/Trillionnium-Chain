@@ -1,0 +1,58 @@
+{
+  "current_published_sources": {
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "bytes": 3623,
+      "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+    },
+    "hia/src/bench/profile.hepta": {
+      "bytes": 41715,
+      "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+    },
+    "hia/tests/rust_bench_profile_reference.rs": {
+      "bytes": 4774,
+      "sha256": "efa262045cec9587f6818b242b12b3dc759f11a1c16ca898c5c0d7645dde00d6"
+    },
+    "hia/tests/test_bench_profile.py": {
+      "bytes": 34286,
+      "sha256": "ebe549655a654362cf7007b26741ff740be6685348783e59d93d9e673e80e575"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "bytes": 754309,
+      "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+    },
+    "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+      "bytes": 12332,
+      "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+    },
+    "trillionnium/crates/trnm-executor/src/lib.rs": {
+      "bytes": 260802,
+      "sha256": "d5cf48dfe4daa00bd739b39bd3dbbc2148f6bddf171eb0e356b0f1df434db5f4"
+    }
+  },
+  "exact_retained_fragments": {
+    "original_adapter.rs": {
+      "bytes": 3765,
+      "sha256": "0074c9521abdcc00aaf786b09df34a1935f9143a3bafca9edb68a48bb3a03476"
+    },
+    "original_grouping_profile.rs": {
+      "bytes": 9966,
+      "sha256": "7a3c4fca7073c7de19b118ff9c41d684f0911b36372730fdd6a54183af4c39ee"
+    },
+    "original_native_bridge.rs": {
+      "bytes": 1789,
+      "sha256": "ca8d5d60a75fc62068d157bee36244b2c00c1be20e3439f6e209d12348b03432"
+    },
+    "profile_inputs_original.py": {
+      "bytes": 1274,
+      "sha256": "4175f1fde28be03d3c52e307f3654b02c9d2343a29a4fc801982602faa9aed2c"
+    }
+  },
+  "numeric_profile_object": {
+    "bytes": 93608,
+    "sha256": "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"
+  },
+  "published_archive": {
+    "bytes": 377154,
+    "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+  }
+}
