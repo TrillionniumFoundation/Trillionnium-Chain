@@ -71,13 +71,13 @@
     "no_reexecution": true
   },
   "model_result_archive": {
-    "archive_path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/model-result-01/model-result.tar.gz",
+    "archive_path": "/redacted/local-path-1",
     "bytes": null,
     "collector_sha256": "74f84af648d84973736ae60d89cb9c005628b7abdb15847977ad8a8d4dfbddc3",
     "complete_local_copy": false,
     "initial_start_response": "MCP request timed out; retained",
     "known_job_state": "launched",
-    "receipt_path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/model-result-01/receipt.json",
+    "receipt_path": "/redacted/local-path-2",
     "request_sha256": "446f45fe41537b1eb0dd95d5e223b0440a8bd89bb8bd11a2726ef984eedd9a66",
     "same_key_reconciliation_job_id": "1a1cf655c98-2564-1a11",
     "sha256": null,
@@ -88,8 +88,8 @@
     "actual_native_stdout_stderr_fully_retrieved_locally": false,
     "controller_3710_byte_stdout_is_different_from_native_stdout": true,
     "native_stdout_source_contract": "The unchanged B native entry prints the same report object serialized into native-result.json; its exact stream bytes are still pending retrieval.",
-    "stderr_remote_path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/real-native-env2-bf34a669dc4b3617-attempt01-wrapper/native.stderr",
-    "stdout_remote_path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/real-native-env2-bf34a669dc4b3617-attempt01-wrapper/native.stdout"
+    "stderr_remote_path": "/redacted/local-path-3",
+    "stdout_remote_path": "/redacted/local-path-4"
   },
   "operation": "bf34a669dc4b3617d97bee356f1cadf3504f3c5993999c5136ce1d6b0cd6f9c2",
   "preceding_scope_record_sha256": "1761e804ae707f01a0879e1ba7fafe0273f9d9f43ecac7dec1720f73cb7aa135",
@@ -107,7 +107,7 @@
     "gzip": {
       "bytes": 642201,
       "complete_local_copy": false,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/final-model-bindings-01/final-model-bindings.tar.gz",
+      "path": "/redacted/local-path-5",
       "sha256_from_remote_receipt": "2f1815b9461394cf920f68fe0018b563c4a7f0d5be7d2c2f4c6a89a0ebfdfd36"
     },
     "large_archive_source_files_extracted_locally": false,
@@ -116,7 +116,7 @@
       "complete_local_copy": false,
       "deferred_files": 104,
       "included_source_files": 96,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/final-model-bindings-01/manifest.json",
+      "path": "/redacted/local-path-6",
       "sha256_from_remote_receipt": "56389873c819c5c641f069e593144fcad6f9765b30b2b5ee0f9e76c38b3f9916",
       "uncompressed_included_bytes": 7310873
     },
@@ -144,7 +144,7 @@
     ],
     "paused_pagination_note": "Some successful page metadata was observed before a local read loop was terminated; its uncommitted store values are not counted as retained file bytes. The immutable controller payloads remain resumable.",
     "status_read_errors_retained": [
-      "remote helper failed with 255; Connection closed by 10.77.0.2 port 22",
+      "remote helper failed with 255; Connection closed by [REDACTED_PRIVATE_IP] port 22",
       "MCP request timed out"
     ],
     "xz": {
@@ -158,7 +158,7 @@
           "sha256": "f472897645a210d3cc830c1cf9d5ef9b216cd625aec90b444579d856f0e7530e"
         }
       ],
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/final-model-bindings-01/final-model-bindings.tar.xz",
+      "path": "/redacted/local-path-7",
       "sha256_from_remote_receipt": "5bf9c756c3cc09f66031ee58b65193e6a4da73825d7df8266f2f1ede255fffbb",
       "version": "66306:48806791:268836:1794480059087665709:1794480059087665709"
     },
@@ -166,7 +166,7 @@
       "authoritative_terminal_status_not_yet_retrieved": true,
       "job_id": "1a1cf58aa41-2564-19f8",
       "original_gzip_unchanged_reported": true,
-      "path": "/home/qq/work/chain-bt-4a0b-frozen02-validation/checkpoints/final-model-bindings-01/transport-xz.json",
+      "path": "/redacted/local-path-8",
       "same_tar_bytes_reported": true,
       "stdout_bytes": 819,
       "stdout_sha256": "74d47a1b2199cb9ebc758df966f353d994ded815a77bc133fd97f03e111b8394"

@@ -1,0 +1,152 @@
+{
+  "schema": "public-evidence-redaction.v1",
+  "scope": "Public evidence view only; historical run results and original SHA256 identify original privately retained byte streams. Redacted files are derivatives, not exact raw originals.",
+  "source_backup_verified": true,
+  "source_ref": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+  "redactions": [
+    {
+      "path": "docs/audit/20261114-m4-closed-exec-gate/original-failure-extract.json",
+      "source_sha256": "c59d9e7fcd3fb25f84199bdb066ef5f4fc563d3e2edeff0d92c761c0debf73c7",
+      "redacted_sha256": "d4142b747c2a0aa879f06a17b6439550d3baaf3e4f20031a30f07b35298351c1",
+      "source_bytes": 6337,
+      "redacted_bytes": 5808,
+      "redactions": {
+        "path": 6,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "docs/audit/20261114-m4-closed-exec-gate/original-run-EVIDENCE_INDEX.json",
+      "source_sha256": "d9be663934186c7c79b68f408841a2bc686b33a47dfba569307c3ad5f436b66e",
+      "redacted_sha256": "3292fb92c0a6635705b1d5e8fcffdfdaf1e653f4daa66d7b5cc0a612dd62257c",
+      "source_bytes": 14929,
+      "redacted_bytes": 11047,
+      "redactions": {
+        "path": 41,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "docs/audit/20261114-m4-closed-exec-gate/original-run-copy-verification.json",
+      "source_sha256": "f296c259e471a0bf1fce198b36482cba809f0bb784007242803000bc9507e4c1",
+      "redacted_sha256": "85f2c7af2bf529cff2f8b9f0f9679b4acb75f5776e1d7190fc718c7d037a4752",
+      "source_bytes": 2793,
+      "redacted_bytes": 2269,
+      "redactions": {
+        "path": 4,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "docs/audit/20261114-m4-closed-exec-gate/original-run-package-summary.json",
+      "source_sha256": "bff939e4545e35a75cb31991a4e2864c41dde622f097562901aec40be3415dcf",
+      "redacted_sha256": "ccb792c1592384a4e2af2b3da7280b255624fe502571e68ef28ea89c4d0ecb39",
+      "source_bytes": 1111,
+      "redacted_bytes": 877,
+      "redactions": {
+        "path": 2,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/remote/remote-ref-and-open-pr-inventory-0208-v1/open-pulls-page-4.stderr",
+      "source_sha256": "0c3213f6066cd8b1ea61664fda55e566e1497a6304994b1889631b3653ccd68f",
+      "redacted_sha256": "0b96f0d865bdcad916f3a4e0535eaacc91ccff590aa8b1fee676a8d181fbb367",
+      "source_bytes": 79,
+      "redacted_bytes": 87,
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      },
+      "backup_verified": true,
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/remote/remote-ref-and-open-pr-inventory-0208-v1/open-pulls-page-5.stderr",
+      "source_sha256": "18a31b3139046135e933960bae09e2b2ae375f1fcd8e173e9cd2443a97e26509",
+      "redacted_sha256": "54ec4258e84e573975802f97c6aa1e01f3cf557e97f40cd60a3dfab84165c3c0",
+      "source_bytes": 79,
+      "redacted_bytes": 87,
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      },
+      "backup_verified": true,
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/branch-consolidation-20261114/remote/remote-ref-and-open-pr-inventory-0208-v1/open-pulls-page-6.stderr",
+      "source_sha256": "372a6be50c609e33f3c14de1bfca707d30e195afb5fb811b8c31a1834eb9ff72",
+      "redacted_sha256": "635d5c334ad11720c533f5fc267672007ab3e45ca0e86afdac2121330a1d50b3",
+      "source_bytes": 79,
+      "redacted_bytes": 87,
+      "redactions": {
+        "path": 0,
+        "ip": 1
+      },
+      "backup_verified": true,
+      "json_shape_preserved": false
+    },
+    {
+      "path": "evidence/cell-bt-owner-convergence-20261112/recovery/remote-collection-scope.json",
+      "source_sha256": "72251343682c614ad885184bfdae71e43fb54fa314e2b909a44c0fdfbaab8294",
+      "redacted_sha256": "6d258249e74d9bbdcd0626c16b58b3c3aa49269d136e4a7b3ac2aeb6183299f4",
+      "source_bytes": 8863,
+      "redacted_bytes": 8222,
+      "redactions": {
+        "path": 8,
+        "ip": 1
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/pon-business-gates-readback-20261107/ci-d26/w1-observer-attempts/w1-component-artifact-read-v1/source-bindings-addendum-snapshot-v1.json",
+      "source_sha256": "124b387b2d645b9d61a2fd0d528943b6362ddd2aff3fb854df24785821abe386",
+      "redacted_sha256": "3f5598dcff8647801a379776217770d811600257bbc00f2dcb6cf5f1fb9d92aa",
+      "source_bytes": 24533,
+      "redacted_bytes": 21873,
+      "redactions": {
+        "path": 22,
+        "ip": 2
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/cell-bt-owner-convergence-20261112/remote/private-runtime02-projection/private-python-probe.json",
+      "source_sha256": "2f39466078a44753c590cf58958dfba55a78eda92add55b9e27736524ed7479a",
+      "redacted_sha256": "5117390ed2584489f212f6c810c3f825c3623827db8567f69d0d847a722bfd1a",
+      "source_bytes": 28197,
+      "redacted_bytes": 19041,
+      "redactions": {
+        "path": 189,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": true
+    },
+    {
+      "path": "evidence/cell-bt-owner-convergence-20261112/remote/private-runtime02-projection/private-python-probe.maps",
+      "source_sha256": "6ee5d27fcfdf9ec0ebe61445e0655cdb9b59d2ee6221ba18c26e66e9fc0f5ac2",
+      "redacted_sha256": "52cc051dfbd5e6581fe3531e6dd6996f56a65c64bb9f66c06548f167cf2f3d7e",
+      "source_bytes": 6031,
+      "redacted_bytes": 5809,
+      "redactions": {
+        "path": 6,
+        "ip": 0
+      },
+      "backup_verified": true,
+      "json_shape_preserved": false
+    }
+  ],
+  "limitations": "Historical Git commits, tags, PR refs, archives and caches may retain original content; normal ref update does not purge history."
+}
