@@ -232,12 +232,12 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 Ran 43 tests in 1.864s
 
 OK
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-f5dnx2hk/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-cdwjo1cs/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-uyncg0_s/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-55g88hz1/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-nuzcbxey/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-nuzcbxey/.git/receipt-FAIL", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043541", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043537", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043555", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043526", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043551", "result": "PASS"}
+{"receipt": "/redacted/host-path-00043550", "result": "FAIL"}
 {"activation": false, "head": "1e9574c9a452a811408e5143615d80fa458681de", "local_links": 6125, "normal_dependency_edges": 27, "result": "PASS", "runtime_implemented": false, "rust_files": 1390, "source_state": "committed-clean", "tree": "1788c62b2f190b3460904abc95e29a12a02b7a11", "workspace_packages": 26}
 warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RUSTC must be absolute
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s

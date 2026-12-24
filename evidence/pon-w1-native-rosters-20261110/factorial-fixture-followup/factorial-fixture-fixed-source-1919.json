@@ -15,7 +15,7 @@
   "argv": [
     "/bin/bash",
     "-ec",
-    "\nbash scripts/project-preflight.sh\npython3 scripts/ci/test_w1_factorial_native_gate.py\npython3 scripts/ci/test_w1_native_roster.py\npython3 scripts/ci/check_ci_contract.py\npython3 scripts/ci/test_ci_contract.py\npython3 scripts/ci/test_ci_source_integrity.py\npython3 scripts/ci/check_repository.py\ncargo metadata --locked --offline --manifest-path trillionnium/Cargo.toml --format-version 1 > /home/qq/work/chain-w1-native-rosters-20261110-checks/factorial-fixed-workspace-metadata.json\ncargo metadata --locked --offline --manifest-path tests/fuzz/Cargo.toml --format-version 1 > /home/qq/work/chain-w1-native-rosters-20261110-checks/factorial-fixed-fuzz-metadata.json\ncargo fmt --manifest-path trillionnium/Cargo.toml --all -- --check\ncargo clippy --locked --offline --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings\n"
+    "\nbash scripts/project-preflight.sh\npython3 scripts/ci/test_w1_factorial_native_gate.py\npython3 scripts/ci/test_w1_native_roster.py\npython3 scripts/ci/check_ci_contract.py\npython3 scripts/ci/test_ci_contract.py\npython3 scripts/ci/test_ci_source_integrity.py\npython3 scripts/ci/check_repository.py\ncargo metadata --locked --offline --manifest-path trillionnium/Cargo.toml --format-version 1 > /redacted/host-path-00044684\ncargo metadata --locked --offline --manifest-path tests/fuzz/Cargo.toml --format-version 1 > /redacted/host-path-00044683\ncargo fmt --manifest-path trillionnium/Cargo.toml --all -- --check\ncargo clippy --locked --offline --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings\n"
   ],
   "before": {
     "base": null,
@@ -30,13 +30,13 @@
     "tracked_entries": 26630,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qq/work/chain-w1-native-rosters-20261110",
+  "cwd": "/redacted/host-path-00044681",
   "elapsed_ns": 41830558947,
   "environment": {
     "CARGO_BUILD_JOBS": "2",
     "CARGO_ENCODED_RUSTFLAGS": null,
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qq/work/chain-four-qrom-composed-20261110-checks/native-target",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00043485",
     "GITHUB_RUN_ATTEMPT": null,
     "GITHUB_RUN_ID": null,
     "OPENSSL_DIR": null,

@@ -12,14 +12,14 @@
     "cancellation_schema": "TRNM-W1-CANCELLATION-HANDOFF1",
     "cleanup_errors": [],
     "command": [
-      "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/target-native/release/w1-verify-v2",
-      "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/evidence/pon-w1-full-v2-20261105/succinct.bin",
-      "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/evidence/pon-w1-full-v2-20261105/header.bin",
-      "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo/evidence/pon-w1-full-v2-20261105/expected-artifacts.bin"
+      "/redacted/host-path-00028252",
+      "/redacted/host-path-00027998",
+      "/redacted/host-path-00027996",
+      "/redacted/host-path-00027994"
     ],
     "complete_proof_claim": false,
     "completion_observed_before_deadline": true,
-    "cwd": "/home/qian-qi/work/chain-w1-postwin-runtime-20261107-recovery/repo",
+    "cwd": "/redacted/host-path-00027992",
     "deadline_exhausted_at_snapshot": false,
     "effective_deadline_monotonic": 1150563.858641758,
     "effective_remaining_seconds": 583.538728332147,

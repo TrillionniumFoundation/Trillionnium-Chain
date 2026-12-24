@@ -230,12 +230,12 @@ test_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_r
 Ran 43 tests in 1.776s
 
 OK
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-0rannj52/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-12k1hy6r/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-ybp_5_jw/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-467pld47/.git/receipt", "result": "FAIL"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-be3v152k/.git/receipt-PASS", "result": "PASS"}
-{"receipt": "/home/qq/work/chain-four-qrom-composed-20261110-checks/tmp/trnm-ci-raw-source-be3v152k/.git/receipt-FAIL", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043520", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043521", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043558", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043525", "result": "FAIL"}
+{"receipt": "/redacted/host-path-00043535", "result": "PASS"}
+{"receipt": "/redacted/host-path-00043534", "result": "FAIL"}
 {"activation": false, "head": "5187622d810feb57a9b5f5ee8e8e9b6a811f5003", "local_links": 6125, "normal_dependency_edges": 27, "result": "PASS", "runtime_implemented": false, "rust_files": 1390, "source_state": "committed-clean", "tree": "eba7b64f030ee3511eb8c3c654f5dccc0e2c6c1c", "workspace_packages": 26}
    Compiling find-msvc-tools v0.1.9
    Compiling shlex v1.3.0
@@ -245,7 +245,7 @@ OK
     Checking typenum v1.20.1
     Checking cfg-if v1.0.4
    Compiling sha2-asm v0.6.4
-    Checking trnm-mempool v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-mempool)
+    Checking trnm-mempool v0.1.0 (/redacted/host-path-00044786)
     Checking crypto-common v0.1.7
     Checking block-buffer v0.10.4
     Checking cpufeatures v0.2.17
@@ -296,7 +296,7 @@ OK
     Checking module-lattice v0.2.3
     Checking signature v3.0.0
    Compiling anyhow v1.0.103
-    Checking trnm-protocol v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-protocol)
+    Checking trnm-protocol v0.1.0 (/redacted/host-path-00045121)
     Checking der v0.8.3
     Checking spki v0.8.1
     Checking pkcs8 v0.11.0
@@ -310,7 +310,7 @@ OK
     Checking once_cell v1.21.4
     Checking tempfile v3.27.0
    Compiling libsqlite3-sys v0.37.0
-    Checking trnm-crypto-primitives v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-crypto-primitives)
+    Checking trnm-crypto-primitives v0.1.0 (/redacted/host-path-00044722)
     Checking foldhash v0.2.0
     Checking hashbrown v0.16.1
     Checking hashlink v0.11.1
@@ -329,19 +329,19 @@ OK
    Compiling borsh v1.8.0
     Checking fs2 v0.4.3
    Compiling borsh-derive v1.8.0
-    Checking trnm-verification-profiles v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-verification-profiles)
-    Checking trnm-mvcc-fee v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-mvcc-fee)
-    Checking trnm-data-availability v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-data-availability)
-   Compiling trnm-sqlite-io-boundary v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-sqlite-io-boundary)
-    Checking trnm-task-kernel v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-task-kernel)
+    Checking trnm-verification-profiles v0.1.0 (/redacted/host-path-00045188)
+    Checking trnm-mvcc-fee v0.1.0 (/redacted/host-path-00044954)
+    Checking trnm-data-availability v0.1.0 (/redacted/host-path-00044754)
+   Compiling trnm-sqlite-io-boundary v0.1.0 (/redacted/host-path-00045144)
+    Checking trnm-task-kernel v0.1.0 (/redacted/host-path-00045155)
 warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RUSTC must be absolute
    Compiling nix v0.30.1
-    Checking trnm-transport v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-transport)
-    Checking trnm-service-settlement v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-service-settlement)
-    Checking trnm-release-bundle v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-release-bundle)
-    Checking trnm-types v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-types)
-    Checking trnm-peer-lease v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-peer-lease)
-    Checking trnm-pon-node v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-pon-node)
+    Checking trnm-transport v0.1.0 (/redacted/host-path-00045162)
+    Checking trnm-service-settlement v0.1.0 (/redacted/host-path-00045140)
+    Checking trnm-release-bundle v0.1.0 (/redacted/host-path-00045130)
+    Checking trnm-types v0.1.0 (/redacted/host-path-00045167)
+    Checking trnm-peer-lease v0.1.0 (/redacted/host-path-00044986)
+    Checking trnm-pon-node v0.1.0 (/redacted/host-path-00045000)
     Checking utf8parse v0.2.2
     Checking anstyle-parse v1.0.0
     Checking anstyle-query v1.1.5
@@ -349,24 +349,24 @@ warning: trnm-sqlite-io-boundary@0.1.0: trnm SQLite I/O boundary UNQUALIFIED: RU
     Checking is_terminal_polyfill v1.70.2
     Checking anstyle v1.0.14
     Checking anstream v1.0.0
-    Checking trnm-checkpoint-types v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-checkpoint-types)
+    Checking trnm-checkpoint-types v0.1.0 (/redacted/host-path-00044714)
    Compiling heck v0.5.0
     Checking clap_lex v1.1.0
     Checking strsim v0.11.1
     Checking clap_builder v4.6.0
    Compiling clap_derive v4.6.0
     Checking clap v4.6.0
-    Checking trnm-checkpoint-store v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-checkpoint-store)
+    Checking trnm-checkpoint-store v0.1.0 (/redacted/host-path-00044705)
     Checking wait-timeout v0.2.1
     Checking shell-escape v0.1.5
-    Checking trnm-audit-events v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-audit-events)
-    Checking trnm-executor v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-executor)
-    Checking trnm-research-protocol v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-research-protocol)
-    Checking trnm-bench v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-bench)
-    Checking trnm-governance-guard v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-governance-guard)
-    Checking trnm-escrow-vault v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-escrow-vault)
-    Checking trnm-worker-agent v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-worker-agent)
-    Checking trnm-state-import v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-state-import)
-    Checking trnm-oracle v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-oracle)
-    Checking trnm-control-plane v0.1.0 (/home/qq/work/chain-w1-native-rosters-20261110/trillionnium/crates/trnm-control-plane)
+    Checking trnm-audit-events v0.1.0 (/redacted/host-path-00044697)
+    Checking trnm-executor v0.1.0 (/redacted/host-path-00044778)
+    Checking trnm-research-protocol v0.1.0 (/redacted/host-path-00045134)
+    Checking trnm-bench v0.1.0 (/redacted/host-path-00044701)
+    Checking trnm-governance-guard v0.1.0 (/redacted/host-path-00044782)
+    Checking trnm-escrow-vault v0.1.0 (/redacted/host-path-00044774)
+    Checking trnm-worker-agent v0.1.0 (/redacted/host-path-00045195)
+    Checking trnm-state-import v0.1.0 (/redacted/host-path-00045151)
+    Checking trnm-oracle v0.1.0 (/redacted/host-path-00044982)
+    Checking trnm-control-plane v0.1.0 (/redacted/host-path-00044718)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 58.23s
