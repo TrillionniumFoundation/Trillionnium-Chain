@@ -1,0 +1,52 @@
+{
+  "alignment_residues": 8,
+  "backends": {
+    "direct": {
+      "abi_raw_status": {
+        "input_oversize": 0,
+        "old_scratch_32768": 4294967293,
+        "output_oversize": 0,
+        "output_short": 4294967293,
+        "scratch_oversize": 0,
+        "sentinel_short": 4294967293
+      },
+      "abi_refusals": 6,
+      "matched": 29386,
+      "shared_sha256": "abd29f07fca5a83b107554af2222bf44755de1ebf18903ed2ddbe6675e7d0c54"
+    },
+    "selfhost": {
+      "abi_raw_status": {
+        "input_oversize": 4294967293,
+        "old_scratch_32768": 4294967293,
+        "output_oversize": 4294967293,
+        "output_short": 4294967293,
+        "scratch_oversize": 4294967293,
+        "sentinel_short": 4294967293
+      },
+      "abi_refusals": 6,
+      "matched": 29386,
+      "shared_sha256": "a31dff44a0ac4e1df3f2c61aad8b68fccadb1a8bdb965564246eee248cfce588"
+    }
+  },
+  "corpus": {
+    "all_hint_bytes": 15616,
+    "all_z_positions_exact_boundaries": 10240,
+    "each_signature_byte": 3309,
+    "width": 11,
+    "wycheproof": 210
+  },
+  "cryptographic_authority": false,
+  "fixture_sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+  "guards_input_output_scratch_checked": true,
+  "original_executable_sha256": "281e46104d10ba714fd004fd1b3882b6b8447dff1a09839bca54e258c366800e",
+  "original_input_sha256": "a3948acef59211afc98e795a457a3a91be6258c43e1d8bfc645245046c439f2c",
+  "original_output_sha256": "14191b5510cd55879d777dbde610261a965a61737c09d732e0af1a793407efc8",
+  "production_activation": false,
+  "schema": "trnm.pq.public-encoding-shape-probe.differential.v1",
+  "scope": "public signature encoding and strict coefficient norm predicate only, not signature verification",
+  "total": 29386,
+  "verdicts": {
+    "0": 9699,
+    "2": 19687
+  }
+}

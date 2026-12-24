@@ -1,0 +1,58 @@
+//! Pure public signature encoding cost; never verifies signatures or owners.
+use ml_dsa::{MlDsa65,Signature};
+use serde_json::{json,Value};
+use std::{fs,hint::black_box,time::Instant};
+unsafe extern "C"{fn trnm_public_signature_shape_probe_v1(i:*const u8,il:usize,o:*mut u8,ol:usize,w:*mut u8,wl:usize)->u32;}
+const G:usize=16;const W:usize=32768;const O:usize=64;const B:u64=200_000_000;
+fn cpu()->u64{let mut t=libc::timespec{tv_sec:0,tv_nsec:0};assert_eq!(unsafe{libc::clock_gettime(libc::CLOCK_THREAD_CPUTIME_ID,&mut t)},0);t.tv_sec as u64*1_000_000_000+t.tv_nsec as u64}
+fn q(mut x:Vec<u64>)->Value{x.sort_unstable();let n=x.len();json!({"n":n,"p50_ns":x[(n-1)/2],"p95_ns":x[(95*n).div_ceil(100)-1],"min_ns":x[0],"max_ns":x[n-1]})}
+fn measure(mut f:impl FnMut()->bool,expect:bool)->Value{
+ let batch=64usize;
+ for _ in 0..batch*8{assert_eq!(black_box(f()),expect)}
+ let mut cp=Vec::new();let mut wp=Vec::new();
+ for _ in 0..100{let c=cpu();let w=Instant::now();for _ in 0..batch{assert_eq!(black_box(f()),expect)}wp.push(w.elapsed().as_nanos() as u64);cp.push(cpu()-c);}
+ let tc:u64=cp.iter().sum();let tw:u64=wp.iter().sum();
+ let c=cpu();let w=Instant::now();let mut count=0;
+ while cpu()-c<B{for _ in 0..batch{assert_eq!(black_box(f()),expect)}count+=batch;}
+ let end=cpu()-c;
+ json!({"fixed_operations":batch*100,"fixed_cpu_ns":tc,"fixed_wall_ns":tw,"cpu_per_op":q(cp.into_iter().map(|x|x/batch as u64).collect()),"wall_per_op":q(wp.into_iter().map(|x|x/batch as u64).collect()),"budget_target_ns":B,"budget_actual_cpu_ns":end,"budget_wall_ns":w.elapsed().as_nanos() as u64,"budget_ops":count})
+}
+fn guard(v:&[u8],n:usize)->bool{v.len()==G+n+G&&v[..G].iter().chain(&v[G+n..]).all(|&x|x==0xa5)}
+struct Native{input:Vec<u8>,before:Vec<u8>,out:Vec<u8>,work:Vec<u8>,n:usize}
+impl Native{
+ fn new(sig:&[u8])->Self{let mut input=vec![0xa5;G+sig.len()+G];input[G..G+sig.len()].copy_from_slice(sig);Self{before:input.clone(),input,out:vec![0xa5;G+O+G],work:vec![0xa5;G+W+G],n:sig.len()}}
+ fn verify(&mut self)->bool{
+  let status=unsafe{trnm_public_signature_shape_probe_v1(self.input[G..].as_ptr(),self.n,self.out[G..].as_mut_ptr(),O,self.work[G..].as_mut_ptr(),W)};
+  assert_eq!(status,24);
+  assert!(self.input==self.before&&guard(&self.out,O)&&guard(&self.work,W));
+  let reply=&self.out[G..G+O];
+  assert!(reply[8..24].iter().all(|&x|x==0)&&reply[24..].iter().all(|&x|x==0xa5));
+  assert!(self.work[G..G+W].iter().all(|&x|x==if self.n==3309{0}else{0xa5}));
+  let code=u64::from_le_bytes(reply[..8].try_into().unwrap());assert!(code==0||code==2);
+  code==0
+ }
+}
+fn main(){
+ let args:Vec<_>=std::env::args().collect();let raw=fs::read(&args[1]).unwrap();let v:Value=serde_json::from_slice(&raw).unwrap();
+ let mut rows=Vec::new();
+ for (idx,tc) in [135,140,1,21].into_iter().enumerate(){
+  let sig=v["testGroups"].as_array().unwrap().iter().flat_map(|g|g["tests"].as_array().unwrap()).find(|t|t["tcId"]==tc).unwrap();
+  let good=hex::decode(sig["sig"].as_str().unwrap()).unwrap();
+  let mut changed=good.clone();changed[0]^=1;
+  let mut norm=good.clone();norm[48]=0;norm[49]=0;norm[50]&=0xf0;
+  let mut hint=good.clone();hint[3308]=56;
+  let short=good[..3308].to_vec();
+  for(j,(label,s,expect)) in [("valid",good,true),("challenge_changed_shape_only",changed,true),("norm_boundary_control",norm,false),("hint_count_over55",hint,false),("width3308",short,false)].into_iter().enumerate(){
+    assert_eq!(Signature::<MlDsa65>::try_from(s.as_slice()).is_ok(),expect);
+    let mut methods=["rust_original_parser","native_shape_guarded","native_shape_preallocated"];methods.rotate_left((idx+j)%3);
+    for round in 0..2{if round==1{methods.reverse();}
+      for method in methods{
+        let mut reuse=Native::new(&s);
+        let st=measure(|| match method{"rust_original_parser"=>Signature::<MlDsa65>::try_from(black_box(s.as_slice())).is_ok(),"native_shape_guarded"=>Native::new(black_box(&s)).verify(),"native_shape_preallocated"=>reuse.verify(),_=>unreachable!()},expect);
+        rows.push(json!({"tcId":tc,"stratum":label,"signature_bytes":s.len(),"expected_shape":expect,"method":method,"round":round,"stats":st}));
+      }
+    }
+  }
+ }
+ fs::write(&args[2],serde_json::to_string_pretty(&json!({"schema":"trnm.pq.public-shape-local-cost.v1","cpu_timer":"CLOCK_THREAD_CPUTIME_ID","cpu_budget_ns":B,"rows":rows,"authorizes_signature":false,"production_timing_qualified":false})).unwrap()+"\n").unwrap();
+}

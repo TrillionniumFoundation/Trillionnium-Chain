@@ -1,0 +1,6105 @@
+{
+  "budget_target_ns": 200000000,
+  "cached_diagnostic": {
+    "cache_bytes": 36992,
+    "cache_never_deserialized": true,
+    "guarded_cache_unchanged": true,
+    "scratch_bytes": 32768,
+    "wrong_packet_identity_refusal": true,
+    "wrong_pin_refusal": true
+  },
+  "cpu_timer": "CLOCK_THREAD_CPUTIME_ID",
+  "deadline_changed": false,
+  "fixed_selection": "minimum valid empty-context Wycheproof tcId per message width; original public mutation and width-only controls",
+  "key_preparation": [
+    {
+      "message_bytes": 0,
+      "method": "rust_prepare_original",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200083258,
+        "cpu_budget_ops": 2267,
+        "cpu_budget_overshoot_ns": 83258,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200092605,
+        "cpu_per_op": {
+          "max_ns": 204483,
+          "mean_ns": 110134.84375,
+          "min_ns": 74079,
+          "n": 64,
+          "p50_ns": 111699,
+          "p95_ns": 120695
+        },
+        "fixed_cpu_total_ns": 7048630,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 7013479,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 204112,
+          "mean_ns": 109585.609375,
+          "min_ns": 73909,
+          "n": 64,
+          "p50_ns": 111369,
+          "p95_ns": 118692
+        }
+      },
+      "tcId": 135
+    },
+    {
+      "message_bytes": 0,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 202408950,
+        "cpu_budget_ops": 22,
+        "cpu_budget_overshoot_ns": 2408950,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202425600,
+        "cpu_per_op": {
+          "max_ns": 11153384,
+          "mean_ns": 9132244.0625,
+          "min_ns": 6495521,
+          "n": 64,
+          "p50_ns": 9145758,
+          "p95_ns": 10834557
+        },
+        "fixed_cpu_total_ns": 584463620,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 584435028,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 11150726,
+          "mean_ns": 9131797.3125,
+          "min_ns": 6493715,
+          "n": 64,
+          "p50_ns": 9143571,
+          "p95_ns": 10832771
+        }
+      },
+      "tcId": 135
+    },
+    {
+      "message_bytes": 0,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 207461461,
+        "cpu_budget_ops": 24,
+        "cpu_budget_overshoot_ns": 7461461,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207461689,
+        "cpu_per_op": {
+          "max_ns": 10271504,
+          "mean_ns": 8630905.34375,
+          "min_ns": 7171565,
+          "n": 64,
+          "p50_ns": 8740070,
+          "p95_ns": 9689055
+        },
+        "fixed_cpu_total_ns": 552377942,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 552224699,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 10268787,
+          "mean_ns": 8628510.921875,
+          "min_ns": 7170131,
+          "n": 64,
+          "p50_ns": 8737913,
+          "p95_ns": 9686538
+        }
+      },
+      "tcId": 135
+    },
+    {
+      "message_bytes": 0,
+      "method": "rust_prepare_original",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200065967,
+        "cpu_budget_ops": 1833,
+        "cpu_budget_overshoot_ns": 65967,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200160063,
+        "cpu_per_op": {
+          "max_ns": 199954,
+          "mean_ns": 116890.078125,
+          "min_ns": 97954,
+          "n": 64,
+          "p50_ns": 109986,
+          "p95_ns": 156623
+        },
+        "fixed_cpu_total_ns": 7480965,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 7453163,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 199674,
+          "mean_ns": 116455.671875,
+          "min_ns": 97643,
+          "n": 64,
+          "p50_ns": 109575,
+          "p95_ns": 156032
+        }
+      },
+      "tcId": 135
+    },
+    {
+      "message_bytes": 8,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 208833177,
+        "cpu_budget_ops": 22,
+        "cpu_budget_overshoot_ns": 8833177,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209012625,
+        "cpu_per_op": {
+          "max_ns": 11522846,
+          "mean_ns": 8750879.5,
+          "min_ns": 6353355,
+          "n": 64,
+          "p50_ns": 8709833,
+          "p95_ns": 10868010
+        },
+        "fixed_cpu_total_ns": 560056288,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 560365776,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 11520959,
+          "mean_ns": 8755715.25,
+          "min_ns": 6352633,
+          "n": 64,
+          "p50_ns": 8707898,
+          "p95_ns": 10866405
+        }
+      },
+      "tcId": 140
+    },
+    {
+      "message_bytes": 8,
+      "method": "rust_prepare_original",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200034888,
+        "cpu_budget_ops": 2179,
+        "cpu_budget_overshoot_ns": 34888,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200051864,
+        "cpu_per_op": {
+          "max_ns": 154329,
+          "mean_ns": 94538.953125,
+          "min_ns": 84589,
+          "n": 64,
+          "p50_ns": 85851,
+          "p95_ns": 135173
+        },
+        "fixed_cpu_total_ns": 6050493,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 6033482,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 153998,
+          "mean_ns": 94273.15625,
+          "min_ns": 84388,
+          "n": 64,
+          "p50_ns": 85380,
+          "p95_ns": 134251
+        }
+      },
+      "tcId": 140
+    },
+    {
+      "message_bytes": 8,
+      "method": "rust_prepare_original",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200010262,
+        "cpu_budget_ops": 2053,
+        "cpu_budget_overshoot_ns": 10262,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202106948,
+        "cpu_per_op": {
+          "max_ns": 133870,
+          "mean_ns": 99363.171875,
+          "min_ns": 71794,
+          "n": 64,
+          "p50_ns": 103063,
+          "p95_ns": 111198
+        },
+        "fixed_cpu_total_ns": 6359243,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 6339278,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 133430,
+          "mean_ns": 99051.21875,
+          "min_ns": 71604,
+          "n": 64,
+          "p50_ns": 102742,
+          "p95_ns": 110647
+        }
+      },
+      "tcId": 140
+    },
+    {
+      "message_bytes": 8,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 205551376,
+        "cpu_budget_ops": 25,
+        "cpu_budget_overshoot_ns": 5551376,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210346090,
+        "cpu_per_op": {
+          "max_ns": 9733438,
+          "mean_ns": 7905160.21875,
+          "min_ns": 6249822,
+          "n": 64,
+          "p50_ns": 7913464,
+          "p95_ns": 9137263
+        },
+        "fixed_cpu_total_ns": 505930254,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 519626989,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 12336725,
+          "mean_ns": 8119171.703125,
+          "min_ns": 6249449,
+          "n": 64,
+          "p50_ns": 7924072,
+          "p95_ns": 10918492
+        }
+      },
+      "tcId": 140
+    },
+    {
+      "message_bytes": 11,
+      "method": "rust_prepare_original",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200088899,
+        "cpu_budget_ops": 2049,
+        "cpu_budget_overshoot_ns": 88899,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203084119,
+        "cpu_per_op": {
+          "max_ns": 136786,
+          "mean_ns": 123680.859375,
+          "min_ns": 105688,
+          "n": 64,
+          "p50_ns": 125364,
+          "p95_ns": 133730
+        },
+        "fixed_cpu_total_ns": 7915575,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 7887804,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 136505,
+          "mean_ns": 123246.9375,
+          "min_ns": 105397,
+          "n": 64,
+          "p50_ns": 124893,
+          "p95_ns": 132207
+        }
+      },
+      "tcId": 1
+    },
+    {
+      "message_bytes": 11,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200881622,
+        "cpu_budget_ops": 23,
+        "cpu_budget_overshoot_ns": 881622,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209898767,
+        "cpu_per_op": {
+          "max_ns": 11810744,
+          "mean_ns": 9849212.375,
+          "min_ns": 6776256,
+          "n": 64,
+          "p50_ns": 10387321,
+          "p95_ns": 11575945
+        },
+        "fixed_cpu_total_ns": 630349592,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 632380753,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 11994887,
+          "mean_ns": 9880949.265625,
+          "min_ns": 6775864,
+          "n": 64,
+          "p50_ns": 10384344,
+          "p95_ns": 11644552
+        }
+      },
+      "tcId": 1
+    },
+    {
+      "message_bytes": 11,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 206137545,
+        "cpu_budget_ops": 25,
+        "cpu_budget_overshoot_ns": 6137545,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206164062,
+        "cpu_per_op": {
+          "max_ns": 9457702,
+          "mean_ns": 8169623.90625,
+          "min_ns": 6202363,
+          "n": 64,
+          "p50_ns": 8301860,
+          "p95_ns": 9196574
+        },
+        "fixed_cpu_total_ns": 522855930,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 534712194,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 11718008,
+          "mean_ns": 8354878.03125,
+          "min_ns": 6654698,
+          "n": 64,
+          "p50_ns": 8369104,
+          "p95_ns": 9456207
+        }
+      },
+      "tcId": 1
+    },
+    {
+      "message_bytes": 11,
+      "method": "rust_prepare_original",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200043928,
+        "cpu_budget_ops": 2264,
+        "cpu_budget_overshoot_ns": 43928,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201513984,
+        "cpu_per_op": {
+          "max_ns": 218008,
+          "mean_ns": 97686.96875,
+          "min_ns": 78517,
+          "n": 64,
+          "p50_ns": 84167,
+          "p95_ns": 155160
+        },
+        "fixed_cpu_total_ns": 6251966,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 6231135,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 217066,
+          "mean_ns": 97361.484375,
+          "min_ns": 78337,
+          "n": 64,
+          "p50_ns": 83927,
+          "p95_ns": 153708
+        }
+      },
+      "tcId": 1
+    },
+    {
+      "message_bytes": 32,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 207115447,
+        "cpu_budget_ops": 25,
+        "cpu_budget_overshoot_ns": 7115447,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 215357542,
+        "cpu_per_op": {
+          "max_ns": 11066111,
+          "mean_ns": 9249006.203125,
+          "min_ns": 6552237,
+          "n": 64,
+          "p50_ns": 9360591,
+          "p95_ns": 10976453
+        },
+        "fixed_cpu_total_ns": 591936397,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 593185324,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 11064317,
+          "mean_ns": 9268520.6875,
+          "min_ns": 6551805,
+          "n": 64,
+          "p50_ns": 9358396,
+          "p95_ns": 10974699
+        }
+      },
+      "tcId": 21
+    },
+    {
+      "message_bytes": 32,
+      "method": "rust_prepare_original",
+      "round": 0,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200028055,
+        "cpu_budget_ops": 1815,
+        "cpu_budget_overshoot_ns": 28055,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200038246,
+        "cpu_per_op": {
+          "max_ns": 138500,
+          "mean_ns": 102458.234375,
+          "min_ns": 84157,
+          "n": 64,
+          "p50_ns": 85120,
+          "p95_ns": 135072
+        },
+        "fixed_cpu_total_ns": 6557327,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 6536788,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 137547,
+          "mean_ns": 102137.3125,
+          "min_ns": 83957,
+          "n": 64,
+          "p50_ns": 84909,
+          "p95_ns": 134572
+        }
+      },
+      "tcId": 21
+    },
+    {
+      "message_bytes": 32,
+      "method": "rust_prepare_original",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200056097,
+        "cpu_budget_ops": 2158,
+        "cpu_budget_overshoot_ns": 56097,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209572963,
+        "cpu_per_op": {
+          "max_ns": 118381,
+          "mean_ns": 108480.875,
+          "min_ns": 93294,
+          "n": 64,
+          "p50_ns": 108293,
+          "p95_ns": 116317
+        },
+        "fixed_cpu_total_ns": 6942776,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 6918932,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 118090,
+          "mean_ns": 108108.3125,
+          "min_ns": 93024,
+          "n": 64,
+          "p50_ns": 108002,
+          "p95_ns": 115967
+        }
+      },
+      "tcId": 21
+    },
+    {
+      "message_bytes": 32,
+      "method": "native_prepare_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 209088784,
+        "cpu_budget_ops": 22,
+        "cpu_budget_overshoot_ns": 9088784,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211790510,
+        "cpu_per_op": {
+          "max_ns": 11713321,
+          "mean_ns": 8082217.890625,
+          "min_ns": 5901580,
+          "n": 64,
+          "p50_ns": 7323210,
+          "p95_ns": 11144568
+        },
+        "fixed_cpu_total_ns": 517261945,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 550581287,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 16174285,
+          "mean_ns": 8602832.609375,
+          "min_ns": 6166224,
+          "n": 64,
+          "p50_ns": 8563729,
+          "p95_ns": 11372764
+        }
+      },
+      "tcId": 21
+    }
+  ],
+  "private_key_or_signing": false,
+  "production_timing_qualified": false,
+  "public_vector_sha256": "1ca235f61928421a173a171780beb00264ae9155dc33c52a11e1766cc7979034",
+  "rust_parse_only": [
+    {
+      "message_bytes": 0,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200044016,
+        "cpu_budget_ops": 52416,
+        "cpu_budget_overshoot_ns": 44016,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200057087,
+        "cpu_per_op": {
+          "max_ns": 4355,
+          "mean_ns": 4061.71,
+          "min_ns": 3393,
+          "n": 100,
+          "p50_ns": 4133,
+          "p95_ns": 4269
+        },
+        "fixed_cpu_total_ns": 25998540,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 25963589,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4348,
+          "mean_ns": 4056.29,
+          "min_ns": 3389,
+          "n": 100,
+          "p50_ns": 4129,
+          "p95_ns": 4264
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "message_bytes": 0,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200161636,
+        "cpu_budget_ops": 70400,
+        "cpu_budget_overshoot_ns": 161636,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200183948,
+        "cpu_per_op": {
+          "max_ns": 4817,
+          "mean_ns": 3725.53,
+          "min_ns": 2730,
+          "n": 100,
+          "p50_ns": 4017,
+          "p95_ns": 4347
+        },
+        "fixed_cpu_total_ns": 23846534,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 23812827,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4805,
+          "mean_ns": 3720.28,
+          "min_ns": 2727,
+          "n": 100,
+          "p50_ns": 4007,
+          "p95_ns": 4333
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "message_bytes": 0,
+      "original_encoding_accepted": false,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000464,
+        "cpu_budget_ops": 27166912,
+        "cpu_budget_overshoot_ns": 464,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200412998,
+        "cpu_per_op": {
+          "max_ns": 22,
+          "mean_ns": 6.64,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 6,
+          "p95_ns": 10
+        },
+        "fixed_cpu_total_ns": 47501,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 25791,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 7,
+          "mean_ns": 3.22,
+          "min_ns": 3,
+          "n": 100,
+          "p50_ns": 3,
+          "p95_ns": 4
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "message_bytes": 8,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200114246,
+        "cpu_budget_ops": 60224,
+        "cpu_budget_overshoot_ns": 114246,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204431713,
+        "cpu_per_op": {
+          "max_ns": 4239,
+          "mean_ns": 3884.19,
+          "min_ns": 3676,
+          "n": 100,
+          "p50_ns": 3860,
+          "p95_ns": 4114
+        },
+        "fixed_cpu_total_ns": 24861760,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 24810850,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4229,
+          "mean_ns": 3876.18,
+          "min_ns": 3671,
+          "n": 100,
+          "p50_ns": 3853,
+          "p95_ns": 4108
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "message_bytes": 8,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200046839,
+        "cpu_budget_ops": 59840,
+        "cpu_budget_overshoot_ns": 46839,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 215684827,
+        "cpu_per_op": {
+          "max_ns": 6937,
+          "mean_ns": 3265.93,
+          "min_ns": 2515,
+          "n": 100,
+          "p50_ns": 2713,
+          "p95_ns": 4062
+        },
+        "fixed_cpu_total_ns": 20905336,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 20871113,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 6906,
+          "mean_ns": 3260.59,
+          "min_ns": 2512,
+          "n": 100,
+          "p50_ns": 2710,
+          "p95_ns": 4057
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "message_bytes": 8,
+      "original_encoding_accepted": false,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000425,
+        "cpu_budget_ops": 25125888,
+        "cpu_budget_overshoot_ns": 425,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204787444,
+        "cpu_per_op": {
+          "max_ns": 34,
+          "mean_ns": 9.11,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 14
+        },
+        "fixed_cpu_total_ns": 61413,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 36035,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 11,
+          "mean_ns": 5.22,
+          "min_ns": 4,
+          "n": 100,
+          "p50_ns": 5,
+          "p95_ns": 9
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "message_bytes": 11,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200100020,
+        "cpu_budget_ops": 59328,
+        "cpu_budget_overshoot_ns": 100020,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200100395,
+        "cpu_per_op": {
+          "max_ns": 4091,
+          "mean_ns": 3298.97,
+          "min_ns": 2503,
+          "n": 100,
+          "p50_ns": 3592,
+          "p95_ns": 4010
+        },
+        "fixed_cpu_total_ns": 21116354,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 21081806,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4046,
+          "mean_ns": 3293.55,
+          "min_ns": 2494,
+          "n": 100,
+          "p50_ns": 3588,
+          "p95_ns": 4005
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "message_bytes": 11,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200178659,
+        "cpu_budget_ops": 53632,
+        "cpu_budget_overshoot_ns": 178659,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200209444,
+        "cpu_per_op": {
+          "max_ns": 5585,
+          "mean_ns": 3307.49,
+          "min_ns": 2437,
+          "n": 100,
+          "p50_ns": 3700,
+          "p95_ns": 3984
+        },
+        "fixed_cpu_total_ns": 21171392,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 21134907,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 5582,
+          "mean_ns": 3301.83,
+          "min_ns": 2433,
+          "n": 100,
+          "p50_ns": 3694,
+          "p95_ns": 3980
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "message_bytes": 11,
+      "original_encoding_accepted": false,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000945,
+        "cpu_budget_ops": 25719168,
+        "cpu_budget_overshoot_ns": 945,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200001677,
+        "cpu_per_op": {
+          "max_ns": 123,
+          "mean_ns": 10.48,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 9,
+          "p95_ns": 12
+        },
+        "fixed_cpu_total_ns": 70472,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 42580,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 119,
+          "mean_ns": 6.13,
+          "min_ns": 4,
+          "n": 100,
+          "p50_ns": 5,
+          "p95_ns": 5
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "message_bytes": 32,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200016774,
+        "cpu_budget_ops": 60224,
+        "cpu_budget_overshoot_ns": 16774,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 213199253,
+        "cpu_per_op": {
+          "max_ns": 8641,
+          "mean_ns": 3264.09,
+          "min_ns": 2597,
+          "n": 100,
+          "p50_ns": 2755,
+          "p95_ns": 4100
+        },
+        "fixed_cpu_total_ns": 20893349,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 20856262,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 8598,
+          "mean_ns": 3258.33,
+          "min_ns": 2594,
+          "n": 100,
+          "p50_ns": 2752,
+          "p95_ns": 4095
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "message_bytes": 32,
+      "original_encoding_accepted": true,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200119788,
+        "cpu_budget_ops": 59200,
+        "cpu_budget_overshoot_ns": 119788,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203132295,
+        "cpu_per_op": {
+          "max_ns": 4506,
+          "mean_ns": 3745.78,
+          "min_ns": 2693,
+          "n": 100,
+          "p50_ns": 4134,
+          "p95_ns": 4345
+        },
+        "fixed_cpu_total_ns": 23976349,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 23939771,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4502,
+          "mean_ns": 3740.08,
+          "min_ns": 2690,
+          "n": 100,
+          "p50_ns": 4130,
+          "p95_ns": 4341
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "message_bytes": 32,
+      "original_encoding_accepted": false,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000423,
+        "cpu_budget_ops": 26417216,
+        "cpu_budget_overshoot_ns": 423,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 213097588,
+        "cpu_per_op": {
+          "max_ns": 26,
+          "mean_ns": 6.49,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 6,
+          "p95_ns": 8
+        },
+        "fixed_cpu_total_ns": 45905,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 24635,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 4,
+          "mean_ns": 3.03,
+          "min_ns": 3,
+          "n": 100,
+          "p50_ns": 3,
+          "p95_ns": 3
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    }
+  ],
+  "schema": "trnm.pq.public-only-local-cost-observation.v1",
+  "selected_public_cases": [
+    {
+      "message_bytes": 0,
+      "public_spki_sha256": "66963f1e9e434e46a6e4ae8049247b3981f4796d9bd6882092f75bd568b6b550",
+      "signature_sha256": "f8b6031054989ec716b2f51f5d0cc688bb69ba13898443008463c278919c128a",
+      "tcId": 135
+    },
+    {
+      "message_bytes": 8,
+      "public_spki_sha256": "74a967da48075517e7e93c468a90724f4e96ce11ff30c3288c4b708583d711e0",
+      "signature_sha256": "a2d3e5b8a7723b7d778e1f2c38e8b59f10804466f402c25a595e75f768e92db5",
+      "tcId": 140
+    },
+    {
+      "message_bytes": 11,
+      "public_spki_sha256": "79c1e1be76b51a329f3d04908e7f231842279894f71206967b68eeede3f1795d",
+      "signature_sha256": "39fbbb0d97a52c79844213b325af823a7f16a174e00a5b3daeb3e6e6d1c89681",
+      "tcId": 1
+    },
+    {
+      "message_bytes": 32,
+      "public_spki_sha256": "79c1e1be76b51a329f3d04908e7f231842279894f71206967b68eeede3f1795d",
+      "signature_sha256": "54dffec43b1410c8f11bd3f9534830dd2cb98fcd3809a2af3634a89d936954d9",
+      "tcId": 21
+    }
+  ],
+  "signature": [
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200063793,
+        "cpu_budget_ops": 1079,
+        "cpu_budget_overshoot_ns": 63793,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200084332,
+        "cpu_per_op": {
+          "max_ns": 322353,
+          "mean_ns": 197126.21875,
+          "min_ns": 137026,
+          "n": 64,
+          "p50_ns": 199954,
+          "p95_ns": 231623
+        },
+        "fixed_cpu_total_ns": 12616078,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 12585125,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 321862,
+          "mean_ns": 196642.578125,
+          "min_ns": 136796,
+          "n": 64,
+          "p50_ns": 199233,
+          "p95_ns": 230160
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200022495,
+        "cpu_budget_ops": 2920,
+        "cpu_budget_overshoot_ns": 22495,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200023237,
+        "cpu_per_op": {
+          "max_ns": 100118,
+          "mean_ns": 91131.84375,
+          "min_ns": 48852,
+          "n": 64,
+          "p50_ns": 95830,
+          "p95_ns": 99827
+        },
+        "fixed_cpu_total_ns": 5832438,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5807482,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 99827,
+          "mean_ns": 90741.90625,
+          "min_ns": 48641,
+          "n": 64,
+          "p50_ns": 95489,
+          "p95_ns": 99516
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200429517,
+        "cpu_budget_ops": 20,
+        "cpu_budget_overshoot_ns": 429517,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200430119,
+        "cpu_per_op": {
+          "max_ns": 14679280,
+          "mean_ns": 11873921.65625,
+          "min_ns": 8636065,
+          "n": 64,
+          "p50_ns": 11658149,
+          "p95_ns": 14195384
+        },
+        "fixed_cpu_total_ns": 759930986,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 759979352,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14677894,
+          "mean_ns": 11874677.375,
+          "min_ns": 8633638,
+          "n": 64,
+          "p50_ns": 11656351,
+          "p95_ns": 14193407
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 206427036,
+        "cpu_budget_ops": 17,
+        "cpu_budget_overshoot_ns": 6427036,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206428070,
+        "cpu_per_op": {
+          "max_ns": 14217907,
+          "mean_ns": 11459307.546875,
+          "min_ns": 9058435,
+          "n": 64,
+          "p50_ns": 11411127,
+          "p95_ns": 13568012
+        },
+        "fixed_cpu_total_ns": 733395683,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 734106808,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14216070,
+          "mean_ns": 11470418.875,
+          "min_ns": 9056218,
+          "n": 64,
+          "p50_ns": 11408057,
+          "p95_ns": 13698581
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 202091957,
+        "cpu_budget_ops": 56,
+        "cpu_budget_overshoot_ns": 2091957,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202104994,
+        "cpu_per_op": {
+          "max_ns": 4314381,
+          "mean_ns": 3693427.125,
+          "min_ns": 2436017,
+          "n": 64,
+          "p50_ns": 3933739,
+          "p95_ns": 4227959
+        },
+        "fixed_cpu_total_ns": 236379336,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 236269560,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 4311685,
+          "mean_ns": 3691711.875,
+          "min_ns": 2435836,
+          "n": 64,
+          "p50_ns": 3932234,
+          "p95_ns": 4226365
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203582565,
+        "cpu_budget_ops": 57,
+        "cpu_budget_overshoot_ns": 3582565,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203725355,
+        "cpu_per_op": {
+          "max_ns": 5045278,
+          "mean_ns": 3214595.90625,
+          "min_ns": 2411180,
+          "n": 64,
+          "p50_ns": 2847486,
+          "p95_ns": 4405231
+        },
+        "fixed_cpu_total_ns": 205734138,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 205650909,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 5040357,
+          "mean_ns": 3213295.453125,
+          "min_ns": 2410990,
+          "n": 64,
+          "p50_ns": 2845001,
+          "p95_ns": 4403567
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 207911793,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 7911793,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 208255849,
+        "cpu_per_op": {
+          "max_ns": 14021840,
+          "mean_ns": 11689929.859375,
+          "min_ns": 7775836,
+          "n": 64,
+          "p50_ns": 12257200,
+          "p95_ns": 13612024
+        },
+        "fixed_cpu_total_ns": 748155511,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 748698119,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14018750,
+          "mean_ns": 11698408.109375,
+          "min_ns": 7775573,
+          "n": 64,
+          "p50_ns": 12264369,
+          "p95_ns": 13610277
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 207074877,
+        "cpu_budget_ops": 17,
+        "cpu_budget_overshoot_ns": 7074877,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207447589,
+        "cpu_per_op": {
+          "max_ns": 13730635,
+          "mean_ns": 11508027.875,
+          "min_ns": 7961995,
+          "n": 64,
+          "p50_ns": 12281284,
+          "p95_ns": 13571217
+        },
+        "fixed_cpu_total_ns": 736513784,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 738608107,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 13767491,
+          "mean_ns": 11540751.671875,
+          "min_ns": 8088439,
+          "n": 64,
+          "p50_ns": 12279718,
+          "p95_ns": 13569751
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200039837,
+        "cpu_budget_ops": 2671,
+        "cpu_budget_overshoot_ns": 39837,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200216574,
+        "cpu_per_op": {
+          "max_ns": 113612,
+          "mean_ns": 85648.59375,
+          "min_ns": 61314,
+          "n": 64,
+          "p50_ns": 80120,
+          "p95_ns": 105448
+        },
+        "fixed_cpu_total_ns": 5481510,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5457980,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 110607,
+          "mean_ns": 85280.9375,
+          "min_ns": 61075,
+          "n": 64,
+          "p50_ns": 79870,
+          "p95_ns": 103805
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200157719,
+        "cpu_budget_ops": 1095,
+        "cpu_budget_overshoot_ns": 157719,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200177562,
+        "cpu_per_op": {
+          "max_ns": 223848,
+          "mean_ns": 212619.8125,
+          "min_ns": 195786,
+          "n": 64,
+          "p50_ns": 213800,
+          "p95_ns": 220292
+        },
+        "fixed_cpu_total_ns": 13607668,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 13581353,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 223558,
+          "mean_ns": 212208.640625,
+          "min_ns": 195325,
+          "n": 64,
+          "p50_ns": 213088,
+          "p95_ns": 219981
+        }
+      },
+      "stratum": "valid",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200002557,
+        "cpu_budget_ops": 2861,
+        "cpu_budget_overshoot_ns": 2557,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200003236,
+        "cpu_per_op": {
+          "max_ns": 99205,
+          "mean_ns": 90101.515625,
+          "min_ns": 81142,
+          "n": 64,
+          "p50_ns": 90089,
+          "p95_ns": 96641
+        },
+        "fixed_cpu_total_ns": 5766497,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5744129,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 98063,
+          "mean_ns": 89752.015625,
+          "min_ns": 80180,
+          "n": 64,
+          "p50_ns": 89728,
+          "p95_ns": 96380
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 210119082,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 10119082,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210131671,
+        "cpu_per_op": {
+          "max_ns": 14237474,
+          "mean_ns": 10636814.953125,
+          "min_ns": 7790053,
+          "n": 64,
+          "p50_ns": 10449618,
+          "p95_ns": 13691793
+        },
+        "fixed_cpu_total_ns": 680756157,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 681526134,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14404061,
+          "mean_ns": 10648845.84375,
+          "min_ns": 7789830,
+          "n": 64,
+          "p50_ns": 10539333,
+          "p95_ns": 13690026
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200056618,
+        "cpu_budget_ops": 3231,
+        "cpu_budget_overshoot_ns": 56618,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200283742,
+        "cpu_per_op": {
+          "max_ns": 135894,
+          "mean_ns": 76558.3125,
+          "min_ns": 48851,
+          "n": 64,
+          "p50_ns": 80130,
+          "p95_ns": 112561
+        },
+        "fixed_cpu_total_ns": 4899732,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 4865855,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 134752,
+          "mean_ns": 76028.984375,
+          "min_ns": 48651,
+          "n": 64,
+          "p50_ns": 77114,
+          "p95_ns": 112030
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201446389,
+        "cpu_budget_ops": 61,
+        "cpu_budget_overshoot_ns": 1446389,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201453560,
+        "cpu_per_op": {
+          "max_ns": 3909804,
+          "mean_ns": 3361271.25,
+          "min_ns": 2446696,
+          "n": 64,
+          "p50_ns": 3394520,
+          "p95_ns": 3869339
+        },
+        "fixed_cpu_total_ns": 215121360,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 215025769,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 3915113,
+          "mean_ns": 3359777.640625,
+          "min_ns": 2446235,
+          "n": 64,
+          "p50_ns": 3392946,
+          "p95_ns": 3866683
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200177976,
+        "cpu_budget_ops": 1352,
+        "cpu_budget_overshoot_ns": 177976,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200186110,
+        "cpu_per_op": {
+          "max_ns": 289521,
+          "mean_ns": 168838.046875,
+          "min_ns": 117259,
+          "n": 64,
+          "p50_ns": 161753,
+          "p95_ns": 258183
+        },
+        "fixed_cpu_total_ns": 10805635,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 10779733,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 288770,
+          "mean_ns": 168433.328125,
+          "min_ns": 117079,
+          "n": 64,
+          "p50_ns": 161392,
+          "p95_ns": 256560
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200113135,
+        "cpu_budget_ops": 1175,
+        "cpu_budget_overshoot_ns": 113135,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200135486,
+        "cpu_per_op": {
+          "max_ns": 236322,
+          "mean_ns": 170179.21875,
+          "min_ns": 116488,
+          "n": 64,
+          "p50_ns": 172152,
+          "p95_ns": 214601
+        },
+        "fixed_cpu_total_ns": 10891470,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 10865290,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 235921,
+          "mean_ns": 169770.15625,
+          "min_ns": 116317,
+          "n": 64,
+          "p50_ns": 171911,
+          "p95_ns": 213840
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201603072,
+        "cpu_budget_ops": 55,
+        "cpu_budget_overshoot_ns": 1603072,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201631955,
+        "cpu_per_op": {
+          "max_ns": 4887352,
+          "mean_ns": 3698007.125,
+          "min_ns": 2400811,
+          "n": 64,
+          "p50_ns": 3798004,
+          "p95_ns": 4166114
+        },
+        "fixed_cpu_total_ns": 236672456,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 236583960,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 4884557,
+          "mean_ns": 3696624.375,
+          "min_ns": 2400239,
+          "n": 64,
+          "p50_ns": 3803724,
+          "p95_ns": 4164459
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200020843,
+        "cpu_budget_ops": 2739,
+        "cpu_budget_overshoot_ns": 20843,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200137060,
+        "cpu_per_op": {
+          "max_ns": 142727,
+          "mean_ns": 81169.46875,
+          "min_ns": 47459,
+          "n": 64,
+          "p50_ns": 90880,
+          "p95_ns": 96751
+        },
+        "fixed_cpu_total_ns": 5194846,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5166559,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 141384,
+          "mean_ns": 80727.484375,
+          "min_ns": 47278,
+          "n": 64,
+          "p50_ns": 90319,
+          "p95_ns": 96400
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 205203477,
+        "cpu_budget_ops": 21,
+        "cpu_budget_overshoot_ns": 5203477,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 205552910,
+        "cpu_per_op": {
+          "max_ns": 13326780,
+          "mean_ns": 10762766.40625,
+          "min_ns": 7503597,
+          "n": 64,
+          "p50_ns": 10964491,
+          "p95_ns": 12952621
+        },
+        "fixed_cpu_total_ns": 688817050,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 689427075,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 13324652,
+          "mean_ns": 10772298.046875,
+          "min_ns": 7503064,
+          "n": 64,
+          "p50_ns": 10962725,
+          "p95_ns": 13011807
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200054606,
+        "cpu_budget_ops": 3642,
+        "cpu_budget_overshoot_ns": 54606,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200154523,
+        "cpu_per_op": {
+          "max_ns": 152004,
+          "mean_ns": 57279.40625,
+          "min_ns": 45736,
+          "n": 64,
+          "p50_ns": 47519,
+          "p95_ns": 108503
+        },
+        "fixed_cpu_total_ns": 3665882,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3644273,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 150652,
+          "mean_ns": 56941.765625,
+          "min_ns": 45555,
+          "n": 64,
+          "p50_ns": 47319,
+          "p95_ns": 108042
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000484,
+        "cpu_budget_ops": 1170534,
+        "cpu_budget_overshoot_ns": 484,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200011355,
+        "cpu_per_op": {
+          "max_ns": 1032,
+          "mean_ns": 309.0625,
+          "min_ns": 260,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 671
+        },
+        "fixed_cpu_total_ns": 19780,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2393,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 70,
+          "mean_ns": 37.390625,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 40
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000374,
+        "cpu_budget_ops": 1183486,
+        "cpu_budget_overshoot_ns": 374,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200020412,
+        "cpu_per_op": {
+          "max_ns": 1773,
+          "mean_ns": 365.171875,
+          "min_ns": 210,
+          "n": 64,
+          "p50_ns": 311,
+          "p95_ns": 571
+        },
+        "fixed_cpu_total_ns": 23371,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3026,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 140,
+          "mean_ns": 47.28125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 110
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000344,
+        "cpu_budget_ops": 1018688,
+        "cpu_budget_overshoot_ns": 344,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200000916,
+        "cpu_per_op": {
+          "max_ns": 872,
+          "mean_ns": 270.078125,
+          "min_ns": 210,
+          "n": 64,
+          "p50_ns": 240,
+          "p95_ns": 461
+        },
+        "fixed_cpu_total_ns": 17285,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2114,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 80,
+          "mean_ns": 33.03125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 40
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000233,
+        "cpu_budget_ops": 1145084,
+        "cpu_budget_overshoot_ns": 233,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200016726,
+        "cpu_per_op": {
+          "max_ns": 1152,
+          "mean_ns": 278.5,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 241,
+          "p95_ns": 401
+        },
+        "fixed_cpu_total_ns": 17824,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2494,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 80,
+          "mean_ns": 38.96875,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000444,
+        "cpu_budget_ops": 962385,
+        "cpu_budget_overshoot_ns": 444,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200000977,
+        "cpu_per_op": {
+          "max_ns": 852,
+          "mean_ns": 278.09375,
+          "min_ns": 240,
+          "n": 64,
+          "p50_ns": 251,
+          "p95_ns": 450
+        },
+        "fixed_cpu_total_ns": 17798,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2364,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 80,
+          "mean_ns": 36.9375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 41
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000383,
+        "cpu_budget_ops": 982728,
+        "cpu_budget_overshoot_ns": 383,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200972424,
+        "cpu_per_op": {
+          "max_ns": 1092,
+          "mean_ns": 346.453125,
+          "min_ns": 281,
+          "n": 64,
+          "p50_ns": 311,
+          "p95_ns": 511
+        },
+        "fixed_cpu_total_ns": 22173,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2951,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 46.109375,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 50,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000413,
+        "cpu_budget_ops": 966243,
+        "cpu_budget_overshoot_ns": 413,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200012749,
+        "cpu_per_op": {
+          "max_ns": 992,
+          "mean_ns": 308.375,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 271,
+          "p95_ns": 481
+        },
+        "fixed_cpu_total_ns": 19736,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2824,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 110,
+          "mean_ns": 44.125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 60
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000384,
+        "cpu_budget_ops": 1137607,
+        "cpu_budget_overshoot_ns": 384,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200001048,
+        "cpu_per_op": {
+          "max_ns": 982,
+          "mean_ns": 327.96875,
+          "min_ns": 240,
+          "n": 64,
+          "p50_ns": 291,
+          "p95_ns": 601
+        },
+        "fixed_cpu_total_ns": 20990,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2638,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 41.21875,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000455,
+        "cpu_budget_ops": 1185846,
+        "cpu_budget_overshoot_ns": 455,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200018430,
+        "cpu_per_op": {
+          "max_ns": 951,
+          "mean_ns": 311.953125,
+          "min_ns": 270,
+          "n": 64,
+          "p50_ns": 280,
+          "p95_ns": 491
+        },
+        "fixed_cpu_total_ns": 19965,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2879,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 110,
+          "mean_ns": 44.984375,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 51
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": false,
+      "message_bytes": 0,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000334,
+        "cpu_budget_ops": 1105973,
+        "cpu_budget_overshoot_ns": 334,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200000807,
+        "cpu_per_op": {
+          "max_ns": 1122,
+          "mean_ns": 339.296875,
+          "min_ns": 290,
+          "n": 64,
+          "p50_ns": 301,
+          "p95_ns": 520
+        },
+        "fixed_cpu_total_ns": 21715,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2819,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 100,
+          "mean_ns": 44.046875,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 51
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 135
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200007638,
+        "cpu_budget_ops": 3484,
+        "cpu_budget_overshoot_ns": 7638,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212006576,
+        "cpu_per_op": {
+          "max_ns": 100999,
+          "mean_ns": 64465.03125,
+          "min_ns": 47528,
+          "n": 64,
+          "p50_ns": 48029,
+          "p95_ns": 93244
+        },
+        "fixed_cpu_total_ns": 4125762,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 4102285,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 97623,
+          "mean_ns": 64098.203125,
+          "min_ns": 47349,
+          "n": 64,
+          "p50_ns": 47829,
+          "p95_ns": 92523
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 202784652,
+        "cpu_budget_ops": 20,
+        "cpu_budget_overshoot_ns": 2784652,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204858266,
+        "cpu_per_op": {
+          "max_ns": 13556519,
+          "mean_ns": 10371425.734375,
+          "min_ns": 7773191,
+          "n": 64,
+          "p50_ns": 9839546,
+          "p95_ns": 13053959
+        },
+        "fixed_cpu_total_ns": 663771247,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 679660871,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 15475216,
+          "mean_ns": 10619701.109375,
+          "min_ns": 7772538,
+          "n": 64,
+          "p50_ns": 10755127,
+          "p95_ns": 13360420
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203601369,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 3601369,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 215610338,
+        "cpu_per_op": {
+          "max_ns": 13692314,
+          "mean_ns": 10835412.578125,
+          "min_ns": 7983926,
+          "n": 64,
+          "p50_ns": 10943172,
+          "p95_ns": 13387364
+        },
+        "fixed_cpu_total_ns": 693466405,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 710945882,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 17067685,
+          "mean_ns": 11108529.40625,
+          "min_ns": 7981559,
+          "n": 64,
+          "p50_ns": 11668356,
+          "p95_ns": 13690908
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200463069,
+        "cpu_budget_ops": 56,
+        "cpu_budget_overshoot_ns": 463069,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203476072,
+        "cpu_per_op": {
+          "max_ns": 4461276,
+          "mean_ns": 3596085.40625,
+          "min_ns": 2467245,
+          "n": 64,
+          "p50_ns": 3865911,
+          "p95_ns": 4331021
+        },
+        "fixed_cpu_total_ns": 230149466,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 236057105,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 7270930,
+          "mean_ns": 3688392.265625,
+          "min_ns": 2466483,
+          "n": 64,
+          "p50_ns": 3929359,
+          "p95_ns": 4393518
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200125719,
+        "cpu_budget_ops": 1055,
+        "cpu_budget_overshoot_ns": 125719,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212144376,
+        "cpu_per_op": {
+          "max_ns": 277078,
+          "mean_ns": 155280.890625,
+          "min_ns": 124413,
+          "n": 64,
+          "p50_ns": 132318,
+          "p95_ns": 239148
+        },
+        "fixed_cpu_total_ns": 9937977,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 9918425,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 276868,
+          "mean_ns": 154975.390625,
+          "min_ns": 124222,
+          "n": 64,
+          "p50_ns": 132117,
+          "p95_ns": 238576
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200159411,
+        "cpu_budget_ops": 1139,
+        "cpu_budget_overshoot_ns": 159411,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202554498,
+        "cpu_per_op": {
+          "max_ns": 220042,
+          "mean_ns": 140259.828125,
+          "min_ns": 118421,
+          "n": 64,
+          "p50_ns": 123471,
+          "p95_ns": 214892
+        },
+        "fixed_cpu_total_ns": 8976629,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 8959087,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 219020,
+          "mean_ns": 139985.734375,
+          "min_ns": 118241,
+          "n": 64,
+          "p50_ns": 123291,
+          "p95_ns": 214502
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201215066,
+        "cpu_budget_ops": 62,
+        "cpu_budget_overshoot_ns": 1215066,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201245171,
+        "cpu_per_op": {
+          "max_ns": 4596949,
+          "mean_ns": 3157235.328125,
+          "min_ns": 2457487,
+          "n": 64,
+          "p50_ns": 2935952,
+          "p95_ns": 4457078
+        },
+        "fixed_cpu_total_ns": 202063061,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 211296672,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6704049,
+          "mean_ns": 3301510.5,
+          "min_ns": 2456815,
+          "n": 64,
+          "p50_ns": 2933397,
+          "p95_ns": 4595075
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203960832,
+        "cpu_budget_ops": 17,
+        "cpu_budget_overshoot_ns": 3960832,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203980628,
+        "cpu_per_op": {
+          "max_ns": 13511125,
+          "mean_ns": 11350929.171875,
+          "min_ns": 8098260,
+          "n": 64,
+          "p50_ns": 11477540,
+          "p95_ns": 13283138
+        },
+        "fixed_cpu_total_ns": 726459467,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 744537510,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 18755111,
+          "mean_ns": 11633398.59375,
+          "min_ns": 8096935,
+          "n": 64,
+          "p50_ns": 11727385,
+          "p95_ns": 13349841
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 210774549,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 10774549,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210961897,
+        "cpu_per_op": {
+          "max_ns": 13893681,
+          "mean_ns": 11510774.15625,
+          "min_ns": 8116463,
+          "n": 64,
+          "p50_ns": 11913506,
+          "p95_ns": 13681954
+        },
+        "fixed_cpu_total_ns": 736689546,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 751544416,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 16153264,
+          "mean_ns": 11742881.5,
+          "min_ns": 8116221,
+          "n": 64,
+          "p50_ns": 12122896,
+          "p95_ns": 14541289
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200057781,
+        "cpu_budget_ops": 2870,
+        "cpu_budget_overshoot_ns": 57781,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 215078627,
+        "cpu_per_op": {
+          "max_ns": 102181,
+          "mean_ns": 92016.984375,
+          "min_ns": 82434,
+          "n": 64,
+          "p50_ns": 91932,
+          "p95_ns": 95789
+        },
+        "fixed_cpu_total_ns": 5889087,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5866011,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 100508,
+          "mean_ns": 91656.421875,
+          "min_ns": 82134,
+          "n": 64,
+          "p50_ns": 91681,
+          "p95_ns": 95469
+        }
+      },
+      "stratum": "valid",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203012567,
+        "cpu_budget_ops": 20,
+        "cpu_budget_overshoot_ns": 3012567,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209006270,
+        "cpu_per_op": {
+          "max_ns": 12564865,
+          "mean_ns": 10372319.34375,
+          "min_ns": 8089582,
+          "n": 64,
+          "p50_ns": 10400826,
+          "p95_ns": 11900411
+        },
+        "fixed_cpu_total_ns": 663828438,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 676580791,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 15004315,
+          "mean_ns": 10571574.859375,
+          "min_ns": 8093759,
+          "n": 64,
+          "p50_ns": 10398671,
+          "p95_ns": 13947549
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200011634,
+        "cpu_budget_ops": 3551,
+        "cpu_budget_overshoot_ns": 11634,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206049932,
+        "cpu_per_op": {
+          "max_ns": 99606,
+          "mean_ns": 61376.5,
+          "min_ns": 46637,
+          "n": 64,
+          "p50_ns": 57597,
+          "p95_ns": 88816
+        },
+        "fixed_cpu_total_ns": 3928096,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3906258,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 99276,
+          "mean_ns": 61035.28125,
+          "min_ns": 46456,
+          "n": 64,
+          "p50_ns": 57368,
+          "p95_ns": 87724
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203200500,
+        "cpu_budget_ops": 58,
+        "cpu_budget_overshoot_ns": 3200500,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203201214,
+        "cpu_per_op": {
+          "max_ns": 4972192,
+          "mean_ns": 3475579.734375,
+          "min_ns": 2447839,
+          "n": 64,
+          "p50_ns": 3507481,
+          "p95_ns": 4105390
+        },
+        "fixed_cpu_total_ns": 222437103,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 230445083,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6665738,
+          "mean_ns": 3600704.421875,
+          "min_ns": 2446636,
+          "n": 64,
+          "p50_ns": 3512300,
+          "p95_ns": 4969896
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200075244,
+        "cpu_budget_ops": 1212,
+        "cpu_budget_overshoot_ns": 75244,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206277147,
+        "cpu_per_op": {
+          "max_ns": 268422,
+          "mean_ns": 192553.34375,
+          "min_ns": 157795,
+          "n": 64,
+          "p50_ns": 189063,
+          "p95_ns": 242474
+        },
+        "fixed_cpu_total_ns": 12323414,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 12283369,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 267620,
+          "mean_ns": 191927.640625,
+          "min_ns": 157494,
+          "n": 64,
+          "p50_ns": 188733,
+          "p95_ns": 242133
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200065806,
+        "cpu_budget_ops": 3182,
+        "cpu_budget_overshoot_ns": 65806,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200417387,
+        "cpu_per_op": {
+          "max_ns": 52519,
+          "mean_ns": 43517.84375,
+          "min_ns": 42700,
+          "n": 64,
+          "p50_ns": 42880,
+          "p95_ns": 46898
+        },
+        "fixed_cpu_total_ns": 2785142,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2771063,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 52318,
+          "mean_ns": 43297.859375,
+          "min_ns": 42529,
+          "n": 64,
+          "p50_ns": 42690,
+          "p95_ns": 46718
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200021333,
+        "cpu_budget_ops": 2985,
+        "cpu_budget_overshoot_ns": 21333,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200021947,
+        "cpu_per_op": {
+          "max_ns": 84698,
+          "mean_ns": 69720.71875,
+          "min_ns": 59822,
+          "n": 64,
+          "p50_ns": 67586,
+          "p95_ns": 82134
+        },
+        "fixed_cpu_total_ns": 4462126,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 4443526,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 84458,
+          "mean_ns": 69430.09375,
+          "min_ns": 59611,
+          "n": 64,
+          "p50_ns": 67366,
+          "p95_ns": 81903
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200101303,
+        "cpu_budget_ops": 1155,
+        "cpu_budget_overshoot_ns": 101303,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200165586,
+        "cpu_per_op": {
+          "max_ns": 209782,
+          "mean_ns": 154919.65625,
+          "min_ns": 119413,
+          "n": 64,
+          "p50_ns": 122158,
+          "p95_ns": 205284
+        },
+        "fixed_cpu_total_ns": 9914858,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 9890382,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 209472,
+          "mean_ns": 154537.21875,
+          "min_ns": 119244,
+          "n": 64,
+          "p50_ns": 121988,
+          "p95_ns": 204973
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201446128,
+        "cpu_budget_ops": 55,
+        "cpu_budget_overshoot_ns": 1446128,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 219453704,
+        "cpu_per_op": {
+          "max_ns": 4670908,
+          "mean_ns": 3507946.65625,
+          "min_ns": 2439263,
+          "n": 64,
+          "p50_ns": 3727964,
+          "p95_ns": 4351560
+        },
+        "fixed_cpu_total_ns": 224508586,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 238795942,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6868828,
+          "mean_ns": 3731186.59375,
+          "min_ns": 2439073,
+          "n": 64,
+          "p50_ns": 3913370,
+          "p95_ns": 5587071
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200011414,
+        "cpu_budget_ops": 3631,
+        "cpu_budget_overshoot_ns": 11414,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200012089,
+        "cpu_per_op": {
+          "max_ns": 53039,
+          "mean_ns": 50058.953125,
+          "min_ns": 48851,
+          "n": 64,
+          "p50_ns": 50014,
+          "p95_ns": 52348
+        },
+        "fixed_cpu_total_ns": 3203773,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3188320,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 52839,
+          "mean_ns": 49817.5,
+          "min_ns": 48651,
+          "n": 64,
+          "p50_ns": 49813,
+          "p95_ns": 52168
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 204780065,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 4780065,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207731961,
+        "cpu_per_op": {
+          "max_ns": 13586957,
+          "mean_ns": 11053996.296875,
+          "min_ns": 8193648,
+          "n": 64,
+          "p50_ns": 11305108,
+          "p95_ns": 13356405
+        },
+        "fixed_cpu_total_ns": 707455763,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 713518950,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14803420,
+          "mean_ns": 11148733.59375,
+          "min_ns": 8191673,
+          "n": 64,
+          "p50_ns": 11368315,
+          "p95_ns": 13429440
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000283,
+        "cpu_budget_ops": 1228362,
+        "cpu_budget_overshoot_ns": 283,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210125568,
+        "cpu_per_op": {
+          "max_ns": 1443,
+          "mean_ns": 303.421875,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 260,
+          "p95_ns": 461
+        },
+        "fixed_cpu_total_ns": 19419,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2341,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 36.578125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 31,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000183,
+        "cpu_budget_ops": 1169500,
+        "cpu_budget_overshoot_ns": 183,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201103131,
+        "cpu_per_op": {
+          "max_ns": 1182,
+          "mean_ns": 286.359375,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 250,
+          "p95_ns": 471
+        },
+        "fixed_cpu_total_ns": 18327,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2184,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 34.125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 40
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000323,
+        "cpu_budget_ops": 1064083,
+        "cpu_budget_overshoot_ns": 323,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211963827,
+        "cpu_per_op": {
+          "max_ns": 1393,
+          "mean_ns": 249.640625,
+          "min_ns": 200,
+          "n": 64,
+          "p50_ns": 210,
+          "p95_ns": 400
+        },
+        "fixed_cpu_total_ns": 15977,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2291,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 35.796875,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 40
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000302,
+        "cpu_budget_ops": 1156183,
+        "cpu_budget_overshoot_ns": 302,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200010569,
+        "cpu_per_op": {
+          "max_ns": 1342,
+          "mean_ns": 331.703125,
+          "min_ns": 250,
+          "n": 64,
+          "p50_ns": 291,
+          "p95_ns": 521
+        },
+        "fixed_cpu_total_ns": 21229,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2581,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 110,
+          "mean_ns": 40.328125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200001514,
+        "cpu_budget_ops": 1160761,
+        "cpu_budget_overshoot_ns": 1514,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212097858,
+        "cpu_per_op": {
+          "max_ns": 1303,
+          "mean_ns": 313.609375,
+          "min_ns": 270,
+          "n": 64,
+          "p50_ns": 280,
+          "p95_ns": 491
+        },
+        "fixed_cpu_total_ns": 20071,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2505,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 39.140625,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 41
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000323,
+        "cpu_budget_ops": 1120769,
+        "cpu_budget_overshoot_ns": 323,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 205997226,
+        "cpu_per_op": {
+          "max_ns": 1423,
+          "mean_ns": 224.640625,
+          "min_ns": 180,
+          "n": 64,
+          "p50_ns": 190,
+          "p95_ns": 411
+        },
+        "fixed_cpu_total_ns": 14377,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 1914,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 60,
+          "mean_ns": 29.90625,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 31
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000293,
+        "cpu_budget_ops": 1129546,
+        "cpu_budget_overshoot_ns": 293,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200031979,
+        "cpu_per_op": {
+          "max_ns": 1563,
+          "mean_ns": 299.96875,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 261,
+          "p95_ns": 381
+        },
+        "fixed_cpu_total_ns": 19198,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2466,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 81,
+          "mean_ns": 38.53125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 41
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000294,
+        "cpu_budget_ops": 957079,
+        "cpu_budget_overshoot_ns": 294,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200090519,
+        "cpu_per_op": {
+          "max_ns": 1934,
+          "mean_ns": 325.390625,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 271,
+          "p95_ns": 511
+        },
+        "fixed_cpu_total_ns": 20825,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2775,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 70,
+          "mean_ns": 43.359375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000257,
+        "cpu_budget_ops": 1175805,
+        "cpu_budget_overshoot_ns": 257,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 225436960,
+        "cpu_per_op": {
+          "max_ns": 1593,
+          "mean_ns": 332.375,
+          "min_ns": 240,
+          "n": 64,
+          "p50_ns": 301,
+          "p95_ns": 421
+        },
+        "fixed_cpu_total_ns": 21272,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2614,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 81,
+          "mean_ns": 40.84375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": false,
+      "message_bytes": 8,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000303,
+        "cpu_budget_ops": 1206895,
+        "cpu_budget_overshoot_ns": 303,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 222389108,
+        "cpu_per_op": {
+          "max_ns": 1753,
+          "mean_ns": 257.921875,
+          "min_ns": 200,
+          "n": 64,
+          "p50_ns": 210,
+          "p95_ns": 421
+        },
+        "fixed_cpu_total_ns": 16507,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2332,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 70,
+          "mean_ns": 36.4375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 40
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 140
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 204835098,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 4835098,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207894460,
+        "cpu_per_op": {
+          "max_ns": 12938894,
+          "mean_ns": 10466742.578125,
+          "min_ns": 8223604,
+          "n": 64,
+          "p50_ns": 10554614,
+          "p95_ns": 11410305
+        },
+        "fixed_cpu_total_ns": 669871525,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 686358983,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 13798601,
+          "mean_ns": 10724359.109375,
+          "min_ns": 8220617,
+          "n": 64,
+          "p50_ns": 10752322,
+          "p95_ns": 12994446
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 202607551,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 2607551,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 205815001,
+        "cpu_per_op": {
+          "max_ns": 13824982,
+          "mean_ns": 11189467.96875,
+          "min_ns": 7643509,
+          "n": 64,
+          "p50_ns": 11287816,
+          "p95_ns": 13262500
+        },
+        "fixed_cpu_total_ns": 716125950,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 754444678,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 18685110,
+          "mean_ns": 11788198.09375,
+          "min_ns": 7642064,
+          "n": 64,
+          "p50_ns": 11835338,
+          "p95_ns": 15845890
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 203023420,
+        "cpu_budget_ops": 57,
+        "cpu_budget_overshoot_ns": 3023420,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204609367,
+        "cpu_per_op": {
+          "max_ns": 4022995,
+          "mean_ns": 3323918.828125,
+          "min_ns": 2235822,
+          "n": 64,
+          "p50_ns": 3574567,
+          "p95_ns": 4001726
+        },
+        "fixed_cpu_total_ns": 212730805,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 227568348,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 7003019,
+          "mean_ns": 3555755.4375,
+          "min_ns": 2232807,
+          "n": 64,
+          "p50_ns": 3651570,
+          "p95_ns": 5387988
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200058873,
+        "cpu_budget_ops": 1406,
+        "cpu_budget_overshoot_ns": 58873,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 213539320,
+        "cpu_per_op": {
+          "max_ns": 311573,
+          "mean_ns": 168082.84375,
+          "min_ns": 113453,
+          "n": 64,
+          "p50_ns": 176350,
+          "p95_ns": 225602
+        },
+        "fixed_cpu_total_ns": 10757302,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 10730201,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 309830,
+          "mean_ns": 167659.390625,
+          "min_ns": 113282,
+          "n": 64,
+          "p50_ns": 175929,
+          "p95_ns": 225000
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200023234,
+        "cpu_budget_ops": 3633,
+        "cpu_budget_overshoot_ns": 23234,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212542325,
+        "cpu_per_op": {
+          "max_ns": 91922,
+          "mean_ns": 75693.78125,
+          "min_ns": 42128,
+          "n": 64,
+          "p50_ns": 81713,
+          "p95_ns": 84418
+        },
+        "fixed_cpu_total_ns": 4844402,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 7814629,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 3057388,
+          "mean_ns": 122103.578125,
+          "min_ns": 41949,
+          "n": 64,
+          "p50_ns": 81542,
+          "p95_ns": 84248
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200003810,
+        "cpu_budget_ops": 3650,
+        "cpu_budget_overshoot_ns": 3810,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203030022,
+        "cpu_per_op": {
+          "max_ns": 68959,
+          "mean_ns": 44200.90625,
+          "min_ns": 41788,
+          "n": 64,
+          "p50_ns": 42019,
+          "p95_ns": 57868
+        },
+        "fixed_cpu_total_ns": 2828858,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2815867,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 68739,
+          "mean_ns": 43997.921875,
+          "min_ns": 41568,
+          "n": 64,
+          "p50_ns": 41828,
+          "p95_ns": 57627
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200098628,
+        "cpu_budget_ops": 1300,
+        "cpu_budget_overshoot_ns": 98628,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 213893243,
+        "cpu_per_op": {
+          "max_ns": 135884,
+          "mean_ns": 114387.0625,
+          "min_ns": 110516,
+          "n": 64,
+          "p50_ns": 114383,
+          "p95_ns": 119143
+        },
+        "fixed_cpu_total_ns": 7320772,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 7303990,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 134942,
+          "mean_ns": 114124.84375,
+          "min_ns": 110367,
+          "n": 64,
+          "p50_ns": 114214,
+          "p95_ns": 118412
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201841437,
+        "cpu_budget_ops": 66,
+        "cpu_budget_overshoot_ns": 1841437,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 225824120,
+        "cpu_per_op": {
+          "max_ns": 4416341,
+          "mean_ns": 3487947.203125,
+          "min_ns": 2460944,
+          "n": 64,
+          "p50_ns": 3721051,
+          "p95_ns": 4305874
+        },
+        "fixed_cpu_total_ns": 223228621,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 223149267,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 4414657,
+          "mean_ns": 3486707.296875,
+          "min_ns": 2460753,
+          "n": 64,
+          "p50_ns": 3719046,
+          "p95_ns": 4303380
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 210673260,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 10673260,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211284574,
+        "cpu_per_op": {
+          "max_ns": 14140593,
+          "mean_ns": 10843568.890625,
+          "min_ns": 7950523,
+          "n": 64,
+          "p50_ns": 10538093,
+          "p95_ns": 13821866
+        },
+        "fixed_cpu_total_ns": 693988409,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 699925144,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 15531703,
+          "mean_ns": 10936330.375,
+          "min_ns": 7949590,
+          "n": 64,
+          "p50_ns": 10536509,
+          "p95_ns": 14105044
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 208869996,
+        "cpu_budget_ops": 21,
+        "cpu_budget_overshoot_ns": 8869996,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 217869423,
+        "cpu_per_op": {
+          "max_ns": 13860639,
+          "mean_ns": 11082097.453125,
+          "min_ns": 7905599,
+          "n": 64,
+          "p50_ns": 11120273,
+          "p95_ns": 13587497
+        },
+        "fixed_cpu_total_ns": 709254237,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 743705387,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14909879,
+          "mean_ns": 11620396.671875,
+          "min_ns": 8161346,
+          "n": 64,
+          "p50_ns": 11909137,
+          "p95_ns": 13859054
+        }
+      },
+      "stratum": "valid",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200029949,
+        "cpu_budget_ops": 2893,
+        "cpu_budget_overshoot_ns": 29949,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 213726083,
+        "cpu_per_op": {
+          "max_ns": 90509,
+          "mean_ns": 57369.09375,
+          "min_ns": 44112,
+          "n": 64,
+          "p50_ns": 44894,
+          "p95_ns": 84638
+        },
+        "fixed_cpu_total_ns": 3671622,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3653325,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90289,
+          "mean_ns": 57083.203125,
+          "min_ns": 43922,
+          "n": 64,
+          "p50_ns": 44423,
+          "p95_ns": 84318
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201547108,
+        "cpu_budget_ops": 65,
+        "cpu_budget_overshoot_ns": 1547108,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202717742,
+        "cpu_per_op": {
+          "max_ns": 4639409,
+          "mean_ns": 3449247.21875,
+          "min_ns": 2427080,
+          "n": 64,
+          "p50_ns": 3333987,
+          "p95_ns": 4570961
+        },
+        "fixed_cpu_total_ns": 220751822,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 236369615,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6725781,
+          "mean_ns": 3693275.234375,
+          "min_ns": 2426910,
+          "n": 64,
+          "p50_ns": 3574937,
+          "p95_ns": 5648496
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200029208,
+        "cpu_budget_ops": 1148,
+        "cpu_budget_overshoot_ns": 29208,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 214571265,
+        "cpu_per_op": {
+          "max_ns": 280845,
+          "mean_ns": 219732.9375,
+          "min_ns": 137167,
+          "n": 64,
+          "p50_ns": 220622,
+          "p95_ns": 228838
+        },
+        "fixed_cpu_total_ns": 14062908,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 14029848,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 280255,
+          "mean_ns": 219216.375,
+          "min_ns": 136916,
+          "n": 64,
+          "p50_ns": 220292,
+          "p95_ns": 228437
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200035299,
+        "cpu_budget_ops": 2886,
+        "cpu_budget_overshoot_ns": 35299,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203032652,
+        "cpu_per_op": {
+          "max_ns": 66384,
+          "mean_ns": 51819.171875,
+          "min_ns": 48250,
+          "n": 64,
+          "p50_ns": 49031,
+          "p95_ns": 65532
+        },
+        "fixed_cpu_total_ns": 3316427,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3301324,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 66144,
+          "mean_ns": 51583.1875,
+          "min_ns": 48060,
+          "n": 64,
+          "p50_ns": 48811,
+          "p95_ns": 64170
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 206688696,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 6688696,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 208423456,
+        "cpu_per_op": {
+          "max_ns": 12773896,
+          "mean_ns": 10700812.8125,
+          "min_ns": 7968166,
+          "n": 64,
+          "p50_ns": 10719332,
+          "p95_ns": 12186006
+        },
+        "fixed_cpu_total_ns": 684852020,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 707963875,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 16687936,
+          "mean_ns": 11061935.546875,
+          "min_ns": 7965129,
+          "n": 64,
+          "p50_ns": 10877306,
+          "p95_ns": 13710276
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 202786436,
+        "cpu_budget_ops": 17,
+        "cpu_budget_overshoot_ns": 2786436,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202787124,
+        "cpu_per_op": {
+          "max_ns": 13002403,
+          "mean_ns": 11080358.34375,
+          "min_ns": 8290398,
+          "n": 64,
+          "p50_ns": 11277998,
+          "p95_ns": 12525180
+        },
+        "fixed_cpu_total_ns": 709142934,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 710664671,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 12999246,
+          "mean_ns": 11104135.484375,
+          "min_ns": 8287292,
+          "n": 64,
+          "p50_ns": 11283787,
+          "p95_ns": 12522374
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200048725,
+        "cpu_budget_ops": 2755,
+        "cpu_budget_overshoot_ns": 48725,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207904457,
+        "cpu_per_op": {
+          "max_ns": 84769,
+          "mean_ns": 72681.015625,
+          "min_ns": 63799,
+          "n": 64,
+          "p50_ns": 72356,
+          "p95_ns": 79649
+        },
+        "fixed_cpu_total_ns": 4651585,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 4628600,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 83155,
+          "mean_ns": 72321.875,
+          "min_ns": 63558,
+          "n": 64,
+          "p50_ns": 72065,
+          "p95_ns": 79398
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200016583,
+        "cpu_budget_ops": 1108,
+        "cpu_budget_overshoot_ns": 16583,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203030240,
+        "cpu_per_op": {
+          "max_ns": 228507,
+          "mean_ns": 217920.78125,
+          "min_ns": 188884,
+          "n": 64,
+          "p50_ns": 218699,
+          "p95_ns": 225192
+        },
+        "fixed_cpu_total_ns": 13946930,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 13918136,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 228136,
+          "mean_ns": 217470.875,
+          "min_ns": 188533,
+          "n": 64,
+          "p50_ns": 218299,
+          "p95_ns": 224831
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201542419,
+        "cpu_budget_ops": 65,
+        "cpu_budget_overshoot_ns": 1542419,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207532242,
+        "cpu_per_op": {
+          "max_ns": 5119737,
+          "mean_ns": 3692940.9375,
+          "min_ns": 2627415,
+          "n": 64,
+          "p50_ns": 3789839,
+          "p95_ns": 4464762
+        },
+        "fixed_cpu_total_ns": 236348220,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 239718470,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6384222,
+          "mean_ns": 3745601.09375,
+          "min_ns": 2626924,
+          "n": 64,
+          "p50_ns": 3873174,
+          "p95_ns": 4493326
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200077820,
+        "cpu_budget_ops": 3010,
+        "cpu_budget_overshoot_ns": 77820,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206007549,
+        "cpu_per_op": {
+          "max_ns": 74289,
+          "mean_ns": 50322.046875,
+          "min_ns": 46507,
+          "n": 64,
+          "p50_ns": 47379,
+          "p95_ns": 70191
+        },
+        "fixed_cpu_total_ns": 3220611,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3204879,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 74008,
+          "mean_ns": 50076.234375,
+          "min_ns": 46336,
+          "n": 64,
+          "p50_ns": 47108,
+          "p95_ns": 69570
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000193,
+        "cpu_budget_ops": 1056150,
+        "cpu_budget_overshoot_ns": 193,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203000053,
+        "cpu_per_op": {
+          "max_ns": 1343,
+          "mean_ns": 226.40625,
+          "min_ns": 180,
+          "n": 64,
+          "p50_ns": 190,
+          "p95_ns": 271
+        },
+        "fixed_cpu_total_ns": 14490,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 1911,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 60,
+          "mean_ns": 29.859375,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 30
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000304,
+        "cpu_budget_ops": 1053585,
+        "cpu_budget_overshoot_ns": 304,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206846699,
+        "cpu_per_op": {
+          "max_ns": 1773,
+          "mean_ns": 303.390625,
+          "min_ns": 210,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 511
+        },
+        "fixed_cpu_total_ns": 19417,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2574,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 81,
+          "mean_ns": 40.21875,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000163,
+        "cpu_budget_ops": 1251188,
+        "cpu_budget_overshoot_ns": 163,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211686023,
+        "cpu_per_op": {
+          "max_ns": 1723,
+          "mean_ns": 257.671875,
+          "min_ns": 190,
+          "n": 64,
+          "p50_ns": 201,
+          "p95_ns": 461
+        },
+        "fixed_cpu_total_ns": 16491,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 1878,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 70,
+          "mean_ns": 29.34375,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 31
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000292,
+        "cpu_budget_ops": 1276398,
+        "cpu_budget_overshoot_ns": 292,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212499605,
+        "cpu_per_op": {
+          "max_ns": 1393,
+          "mean_ns": 206.640625,
+          "min_ns": 170,
+          "n": 64,
+          "p50_ns": 171,
+          "p95_ns": 230
+        },
+        "fixed_cpu_total_ns": 13225,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 1763,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 60,
+          "mean_ns": 27.546875,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 31
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000374,
+        "cpu_budget_ops": 1139555,
+        "cpu_budget_overshoot_ns": 374,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203737965,
+        "cpu_per_op": {
+          "max_ns": 1633,
+          "mean_ns": 332.921875,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 271,
+          "p95_ns": 551
+        },
+        "fixed_cpu_total_ns": 21307,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2641,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 41.265625,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000344,
+        "cpu_budget_ops": 1188918,
+        "cpu_budget_overshoot_ns": 344,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 227416397,
+        "cpu_per_op": {
+          "max_ns": 1402,
+          "mean_ns": 310.984375,
+          "min_ns": 241,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 471
+        },
+        "fixed_cpu_total_ns": 19903,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2677,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 80,
+          "mean_ns": 41.828125,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000153,
+        "cpu_budget_ops": 1213697,
+        "cpu_budget_overshoot_ns": 153,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 208271365,
+        "cpu_per_op": {
+          "max_ns": 1623,
+          "mean_ns": 273.140625,
+          "min_ns": 171,
+          "n": 64,
+          "p50_ns": 220,
+          "p95_ns": 501
+        },
+        "fixed_cpu_total_ns": 17481,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2133,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 120,
+          "mean_ns": 33.328125,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000324,
+        "cpu_budget_ops": 1141504,
+        "cpu_budget_overshoot_ns": 324,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200349738,
+        "cpu_per_op": {
+          "max_ns": 1302,
+          "mean_ns": 211.640625,
+          "min_ns": 170,
+          "n": 64,
+          "p50_ns": 180,
+          "p95_ns": 371
+        },
+        "fixed_cpu_total_ns": 13545,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 1762,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 40,
+          "mean_ns": 27.53125,
+          "min_ns": 20,
+          "n": 64,
+          "p50_ns": 30,
+          "p95_ns": 30
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000334,
+        "cpu_budget_ops": 1101392,
+        "cpu_budget_overshoot_ns": 334,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200041932,
+        "cpu_per_op": {
+          "max_ns": 1372,
+          "mean_ns": 311.84375,
+          "min_ns": 211,
+          "n": 64,
+          "p50_ns": 260,
+          "p95_ns": 641
+        },
+        "fixed_cpu_total_ns": 19958,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2844,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 211,
+          "mean_ns": 44.4375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": false,
+      "message_bytes": 11,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000322,
+        "cpu_budget_ops": 1020223,
+        "cpu_budget_overshoot_ns": 322,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200040860,
+        "cpu_per_op": {
+          "max_ns": 1352,
+          "mean_ns": 303.484375,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 371
+        },
+        "fixed_cpu_total_ns": 19423,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2345,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 80,
+          "mean_ns": 36.640625,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 41
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 1
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 204542231,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 4542231,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210565752,
+        "cpu_per_op": {
+          "max_ns": 13175778,
+          "mean_ns": 10631279.4375,
+          "min_ns": 8651384,
+          "n": 64,
+          "p50_ns": 10726306,
+          "p95_ns": 12549306
+        },
+        "fixed_cpu_total_ns": 680401884,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 688102152,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14704816,
+          "mean_ns": 10751596.125,
+          "min_ns": 8649730,
+          "n": 64,
+          "p50_ns": 10722077,
+          "p95_ns": 12708993
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200314411,
+        "cpu_budget_ops": 60,
+        "cpu_budget_overshoot_ns": 314411,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 208388800,
+        "cpu_per_op": {
+          "max_ns": 3830756,
+          "mean_ns": 3166485.90625,
+          "min_ns": 2462507,
+          "n": 64,
+          "p50_ns": 3180450,
+          "p95_ns": 3657301
+        },
+        "fixed_cpu_total_ns": 202655098,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 202535930,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 3827850,
+          "mean_ns": 3164623.90625,
+          "min_ns": 2462176,
+          "n": 64,
+          "p50_ns": 3179358,
+          "p95_ns": 3655027
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200056460,
+        "cpu_budget_ops": 1328,
+        "cpu_budget_overshoot_ns": 56460,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206053591,
+        "cpu_per_op": {
+          "max_ns": 197439,
+          "mean_ns": 128696.203125,
+          "min_ns": 109394,
+          "n": 64,
+          "p50_ns": 118161,
+          "p95_ns": 184425
+        },
+        "fixed_cpu_total_ns": 8236557,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 11207194,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 3155082,
+          "mean_ns": 175112.40625,
+          "min_ns": 109235,
+          "n": 64,
+          "p50_ns": 117901,
+          "p95_ns": 186179
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200006235,
+        "cpu_budget_ops": 3184,
+        "cpu_budget_overshoot_ns": 6235,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203028563,
+        "cpu_per_op": {
+          "max_ns": 71273,
+          "mean_ns": 46899.921875,
+          "min_ns": 42570,
+          "n": 64,
+          "p50_ns": 44253,
+          "p95_ns": 60794
+        },
+        "fixed_cpu_total_ns": 3001595,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2985308,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 71012,
+          "mean_ns": 46645.4375,
+          "min_ns": 42409,
+          "n": 64,
+          "p50_ns": 44072,
+          "p95_ns": 60573
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 211202400,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 11202400,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 214197025,
+        "cpu_per_op": {
+          "max_ns": 14163826,
+          "mean_ns": 11678984.21875,
+          "min_ns": 8767881,
+          "n": 64,
+          "p50_ns": 11837845,
+          "p95_ns": 13639936
+        },
+        "fixed_cpu_total_ns": 747454990,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 779255847,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 19312004,
+          "mean_ns": 12175872.609375,
+          "min_ns": 8766849,
+          "n": 64,
+          "p50_ns": 12057795,
+          "p95_ns": 14985662
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 209000649,
+        "cpu_budget_ops": 17,
+        "cpu_budget_overshoot_ns": 9000649,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 215588269,
+        "cpu_per_op": {
+          "max_ns": 14255266,
+          "mean_ns": 11725108.671875,
+          "min_ns": 8188388,
+          "n": 64,
+          "p50_ns": 12141994,
+          "p95_ns": 13893060
+        },
+        "fixed_cpu_total_ns": 750406955,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 762113502,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 16140994,
+          "mean_ns": 11908023.46875,
+          "min_ns": 8187916,
+          "n": 64,
+          "p50_ns": 12243122,
+          "p95_ns": 14093252
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200016834,
+        "cpu_budget_ops": 2980,
+        "cpu_budget_overshoot_ns": 16834,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200017303,
+        "cpu_per_op": {
+          "max_ns": 97032,
+          "mean_ns": 58626.3125,
+          "min_ns": 49994,
+          "n": 64,
+          "p50_ns": 51095,
+          "p95_ns": 80922
+        },
+        "fixed_cpu_total_ns": 3752084,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3733718,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 96671,
+          "mean_ns": 58339.34375,
+          "min_ns": 49793,
+          "n": 64,
+          "p50_ns": 50795,
+          "p95_ns": 80630
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200079912,
+        "cpu_budget_ops": 1102,
+        "cpu_budget_overshoot_ns": 79912,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211968849,
+        "cpu_per_op": {
+          "max_ns": 300382,
+          "mean_ns": 182811.921875,
+          "min_ns": 127318,
+          "n": 64,
+          "p50_ns": 178935,
+          "p95_ns": 257181
+        },
+        "fixed_cpu_total_ns": 11699963,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 11672666,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 300132,
+          "mean_ns": 182385.40625,
+          "min_ns": 127128,
+          "n": 64,
+          "p50_ns": 178674,
+          "p95_ns": 256870
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201590959,
+        "cpu_budget_ops": 60,
+        "cpu_budget_overshoot_ns": 1590959,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204594805,
+        "cpu_per_op": {
+          "max_ns": 4360026,
+          "mean_ns": 3344417.0625,
+          "min_ns": 2315482,
+          "n": 64,
+          "p50_ns": 3241714,
+          "p95_ns": 4274385
+        },
+        "fixed_cpu_total_ns": 214042692,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 219945633,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 7080805,
+          "mean_ns": 3436650.515625,
+          "min_ns": 2314249,
+          "n": 64,
+          "p50_ns": 3289484,
+          "p95_ns": 4323317
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": true,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 204929083,
+        "cpu_budget_ops": 18,
+        "cpu_budget_overshoot_ns": 4929083,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 219965960,
+        "cpu_per_op": {
+          "max_ns": 13933776,
+          "mean_ns": 11276183.1875,
+          "min_ns": 7724731,
+          "n": 64,
+          "p50_ns": 11639734,
+          "p95_ns": 13256047
+        },
+        "fixed_cpu_total_ns": 721675724,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 741177494,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 15261739,
+          "mean_ns": 11580898.34375,
+          "min_ns": 7822914,
+          "n": 64,
+          "p50_ns": 11755470,
+          "p95_ns": 13931410
+        }
+      },
+      "stratum": "valid",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 201858210,
+        "cpu_budget_ops": 57,
+        "cpu_budget_overshoot_ns": 1858210,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204871345,
+        "cpu_per_op": {
+          "max_ns": 4299223,
+          "mean_ns": 3408261.140625,
+          "min_ns": 2457397,
+          "n": 64,
+          "p50_ns": 3663844,
+          "p95_ns": 4012867
+        },
+        "fixed_cpu_total_ns": 218128713,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 223991670,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 6443634,
+          "mean_ns": 3499869.84375,
+          "min_ns": 2456916,
+          "n": 64,
+          "p50_ns": 3694982,
+          "p95_ns": 4134394
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200178697,
+        "cpu_budget_ops": 1160,
+        "cpu_budget_overshoot_ns": 178697,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206185232,
+        "cpu_per_op": {
+          "max_ns": 140323,
+          "mean_ns": 129454.5625,
+          "min_ns": 126858,
+          "n": 64,
+          "p50_ns": 127950,
+          "p95_ns": 136014
+        },
+        "fixed_cpu_total_ns": 8285092,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 8268981,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 138499,
+          "mean_ns": 129202.828125,
+          "min_ns": 126637,
+          "n": 64,
+          "p50_ns": 127749,
+          "p95_ns": 135043
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000905,
+        "cpu_budget_ops": 2999,
+        "cpu_budget_overshoot_ns": 905,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203698601,
+        "cpu_per_op": {
+          "max_ns": 94016,
+          "mean_ns": 87114.703125,
+          "min_ns": 76544,
+          "n": 64,
+          "p50_ns": 87564,
+          "p95_ns": 91501
+        },
+        "fixed_cpu_total_ns": 5575341,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5552184,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 93756,
+          "mean_ns": 86752.875,
+          "min_ns": 76102,
+          "n": 64,
+          "p50_ns": 87283,
+          "p95_ns": 91201
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200925755,
+        "cpu_budget_ops": 19,
+        "cpu_budget_overshoot_ns": 925755,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203938541,
+        "cpu_per_op": {
+          "max_ns": 13898549,
+          "mean_ns": 11440544.5,
+          "min_ns": 7866205,
+          "n": 64,
+          "p50_ns": 11648781,
+          "p95_ns": 13511084
+        },
+        "fixed_cpu_total_ns": 732194848,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 737529261,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 14354151,
+          "mean_ns": 11523894.703125,
+          "min_ns": 7865183,
+          "n": 64,
+          "p50_ns": 11712409,
+          "p95_ns": 13538575
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200042983,
+        "cpu_budget_ops": 3078,
+        "cpu_budget_overshoot_ns": 42983,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203051932,
+        "cpu_per_op": {
+          "max_ns": 98324,
+          "mean_ns": 87874.515625,
+          "min_ns": 61976,
+          "n": 64,
+          "p50_ns": 87715,
+          "p95_ns": 93094
+        },
+        "fixed_cpu_total_ns": 5623969,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 5596840,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 97903,
+          "mean_ns": 87450.625,
+          "min_ns": 61725,
+          "n": 64,
+          "p50_ns": 87384,
+          "p95_ns": 92433
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200017277,
+        "cpu_budget_ops": 3206,
+        "cpu_budget_overshoot_ns": 17277,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200027836,
+        "cpu_per_op": {
+          "max_ns": 80130,
+          "mean_ns": 47855.328125,
+          "min_ns": 40496,
+          "n": 64,
+          "p50_ns": 41287,
+          "p95_ns": 74299
+        },
+        "fixed_cpu_total_ns": 3062741,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3048103,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 79889,
+          "mean_ns": 47626.609375,
+          "min_ns": 40345,
+          "n": 64,
+          "p50_ns": 40917,
+          "p95_ns": 74069
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 208988306,
+        "cpu_budget_ops": 21,
+        "cpu_budget_overshoot_ns": 8988306,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212056598,
+        "cpu_per_op": {
+          "max_ns": 12793493,
+          "mean_ns": 9768959.171875,
+          "min_ns": 7575492,
+          "n": 64,
+          "p50_ns": 9705636,
+          "p95_ns": 11135992
+        },
+        "fixed_cpu_total_ns": 625213387,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 630605648,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 13174184,
+          "mean_ns": 9853213.25,
+          "min_ns": 7575241,
+          "n": 64,
+          "p50_ns": 9718640,
+          "p95_ns": 11306550
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200015210,
+        "cpu_budget_ops": 3642,
+        "cpu_budget_overshoot_ns": 15210,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203019673,
+        "cpu_per_op": {
+          "max_ns": 61054,
+          "mean_ns": 47775.640625,
+          "min_ns": 43962,
+          "n": 64,
+          "p50_ns": 44944,
+          "p95_ns": 59732
+        },
+        "fixed_cpu_total_ns": 3057641,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3041816,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 60813,
+          "mean_ns": 47528.375,
+          "min_ns": 43782,
+          "n": 64,
+          "p50_ns": 44723,
+          "p95_ns": 58820
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200061719,
+        "cpu_budget_ops": 1351,
+        "cpu_budget_overshoot_ns": 61719,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201947477,
+        "cpu_per_op": {
+          "max_ns": 235511,
+          "mean_ns": 156023.15625,
+          "min_ns": 113783,
+          "n": 64,
+          "p50_ns": 151884,
+          "p95_ns": 224250
+        },
+        "fixed_cpu_total_ns": 9985482,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 9961927,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 235270,
+          "mean_ns": 155655.109375,
+          "min_ns": 113593,
+          "n": 64,
+          "p50_ns": 151713,
+          "p95_ns": 223028
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3309,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200263196,
+        "cpu_budget_ops": 62,
+        "cpu_budget_overshoot_ns": 263196,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204760039,
+        "cpu_per_op": {
+          "max_ns": 4093427,
+          "mean_ns": 3201299.046875,
+          "min_ns": 2413375,
+          "n": 64,
+          "p50_ns": 3206658,
+          "p95_ns": 3671939
+        },
+        "fixed_cpu_total_ns": 204883139,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 205260335,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 4586249,
+          "mean_ns": 3207192.734375,
+          "min_ns": 2412883,
+          "n": 64,
+          "p50_ns": 3204715,
+          "p95_ns": 3668673
+        }
+      },
+      "stratum": "challenge_changed_public_control",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000342,
+        "cpu_budget_ops": 1033375,
+        "cpu_budget_overshoot_ns": 342,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 202699485,
+        "cpu_per_op": {
+          "max_ns": 1503,
+          "mean_ns": 345.90625,
+          "min_ns": 281,
+          "n": 64,
+          "p50_ns": 301,
+          "p95_ns": 441
+        },
+        "fixed_cpu_total_ns": 22138,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3023,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 100,
+          "mean_ns": 47.234375,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 50,
+          "p95_ns": 51
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000283,
+        "cpu_budget_ops": 1037244,
+        "cpu_budget_overshoot_ns": 283,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 211974836,
+        "cpu_per_op": {
+          "max_ns": 1113,
+          "mean_ns": 313.921875,
+          "min_ns": 260,
+          "n": 64,
+          "p50_ns": 280,
+          "p95_ns": 521
+        },
+        "fixed_cpu_total_ns": 20091,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2625,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 91,
+          "mean_ns": 41.015625,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 41
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000395,
+        "cpu_budget_ops": 1044715,
+        "cpu_budget_overshoot_ns": 395,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 212006515,
+        "cpu_per_op": {
+          "max_ns": 1833,
+          "mean_ns": 340.09375,
+          "min_ns": 280,
+          "n": 64,
+          "p50_ns": 291,
+          "p95_ns": 501
+        },
+        "fixed_cpu_total_ns": 21766,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2675,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 41.796875,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000354,
+        "cpu_budget_ops": 1035083,
+        "cpu_budget_overshoot_ns": 354,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200034150,
+        "cpu_per_op": {
+          "max_ns": 1282,
+          "mean_ns": 305.1875,
+          "min_ns": 220,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 391
+        },
+        "fixed_cpu_total_ns": 19532,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2483,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 81,
+          "mean_ns": 38.796875,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 0,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000384,
+        "cpu_budget_ops": 1023321,
+        "cpu_budget_overshoot_ns": 384,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206881780,
+        "cpu_per_op": {
+          "max_ns": 1532,
+          "mean_ns": 314.734375,
+          "min_ns": 240,
+          "n": 64,
+          "p50_ns": 271,
+          "p95_ns": 491
+        },
+        "fixed_cpu_total_ns": 20143,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2495,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 81,
+          "mean_ns": 38.984375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 51
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_cached_guarded_diagnostic",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000354,
+        "cpu_budget_ops": 1236101,
+        "cpu_budget_overshoot_ns": 354,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200024312,
+        "cpu_per_op": {
+          "max_ns": 1913,
+          "mean_ns": 335.296875,
+          "min_ns": 260,
+          "n": 64,
+          "p50_ns": 290,
+          "p95_ns": 491
+        },
+        "fixed_cpu_total_ns": 21459,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2567,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 40.109375,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000413,
+        "cpu_budget_ops": 1004250,
+        "cpu_budget_overshoot_ns": 413,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200036635,
+        "cpu_per_op": {
+          "max_ns": 1773,
+          "mean_ns": 330.1875,
+          "min_ns": 240,
+          "n": 64,
+          "p50_ns": 270,
+          "p95_ns": 521
+        },
+        "fixed_cpu_total_ns": 21132,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2562,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 100,
+          "mean_ns": 40.03125,
+          "min_ns": 30,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "native_static_guarded",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000424,
+        "cpu_budget_ops": 1097059,
+        "cpu_budget_overshoot_ns": 424,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 205998669,
+        "cpu_per_op": {
+          "max_ns": 1263,
+          "mean_ns": 346.8125,
+          "min_ns": 290,
+          "n": 64,
+          "p50_ns": 310,
+          "p95_ns": 441
+        },
+        "fixed_cpu_total_ns": 22196,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2780,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 43.4375,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_cached",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000293,
+        "cpu_budget_ops": 1125263,
+        "cpu_budget_overshoot_ns": 293,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200014384,
+        "cpu_per_op": {
+          "max_ns": 1453,
+          "mean_ns": 335.078125,
+          "min_ns": 270,
+          "n": 64,
+          "p50_ns": 290,
+          "p95_ns": 511
+        },
+        "fixed_cpu_total_ns": 21445,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 2710,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 90,
+          "mean_ns": 42.34375,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 40,
+          "p95_ns": 50
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    },
+    {
+      "expected": false,
+      "message_bytes": 32,
+      "method": "rust_raw",
+      "round": 1,
+      "signature_bytes": 3308,
+      "stats": {
+        "batch": 1,
+        "cpu_budget_actual_ns": 200000224,
+        "cpu_budget_ops": 1001523,
+        "cpu_budget_overshoot_ns": 224,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200027208,
+        "cpu_per_op": {
+          "max_ns": 1463,
+          "mean_ns": 367.5625,
+          "min_ns": 310,
+          "n": 64,
+          "p50_ns": 321,
+          "p95_ns": 531
+        },
+        "fixed_cpu_total_ns": 23524,
+        "fixed_operations": 64,
+        "fixed_wall_total_ns": 3187,
+        "samples": 64,
+        "wall_per_op": {
+          "max_ns": 110,
+          "mean_ns": 49.796875,
+          "min_ns": 40,
+          "n": 64,
+          "p50_ns": 50,
+          "p95_ns": 51
+        }
+      },
+      "stratum": "signature_width_3308",
+      "tcId": 21
+    }
+  ],
+  "spki_id": [
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200063984,
+        "cpu_budget_ops": 136384,
+        "cpu_budget_overshoot_ns": 63984,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200084866,
+        "cpu_per_op": {
+          "max_ns": 1763,
+          "mean_ns": 1643.04,
+          "min_ns": 1317,
+          "n": 100,
+          "p50_ns": 1665,
+          "p95_ns": 1727
+        },
+        "fixed_cpu_total_ns": 10518657,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 10483293,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 1759,
+          "mean_ns": 1637.54,
+          "min_ns": 1315,
+          "n": 100,
+          "p50_ns": 1660,
+          "p95_ns": 1723
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 208293878,
+        "cpu_budget_ops": 448,
+        "cpu_budget_overshoot_ns": 8293878,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 220463972,
+        "cpu_per_op": {
+          "max_ns": 711529,
+          "mean_ns": 532877.0,
+          "min_ns": 360422,
+          "n": 100,
+          "p50_ns": 538166,
+          "p95_ns": 638406
+        },
+        "fixed_cpu_total_ns": 3410415801,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 3456635853,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 735288,
+          "mean_ns": 540098.86,
+          "min_ns": 360378,
+          "n": 100,
+          "p50_ns": 547657,
+          "p95_ns": 676067
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 202063412,
+        "cpu_budget_ops": 384,
+        "cpu_budget_overshoot_ns": 2063412,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 210966910,
+        "cpu_per_op": {
+          "max_ns": 686077,
+          "mean_ns": 534315.77,
+          "min_ns": 412666,
+          "n": 100,
+          "p50_ns": 519733,
+          "p95_ns": 654328
+        },
+        "fixed_cpu_total_ns": 3419623991,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 3473025822,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 687866,
+          "mean_ns": 542659.78,
+          "min_ns": 412629,
+          "n": 100,
+          "p50_ns": 532433,
+          "p95_ns": 665564
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 205699985,
+        "cpu_budget_ops": 384,
+        "cpu_budget_overshoot_ns": 5699985,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 205742120,
+        "cpu_per_op": {
+          "max_ns": 702287,
+          "mean_ns": 548980.41,
+          "min_ns": 366794,
+          "n": 100,
+          "p50_ns": 560333,
+          "p95_ns": 660314
+        },
+        "fixed_cpu_total_ns": 3513477936,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 3653663287,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 757922,
+          "mean_ns": 570884.4,
+          "min_ns": 376708,
+          "n": 100,
+          "p50_ns": 575004,
+          "p95_ns": 702246
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 206683906,
+        "cpu_budget_ops": 384,
+        "cpu_budget_overshoot_ns": 6683906,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 208723530,
+        "cpu_per_op": {
+          "max_ns": 648551,
+          "mean_ns": 516289.66,
+          "min_ns": 391209,
+          "n": 100,
+          "p50_ns": 519156,
+          "p95_ns": 617302
+        },
+        "fixed_cpu_total_ns": 3304256769,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 3390339749,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 695241,
+          "mean_ns": 529740.1,
+          "min_ns": 391276,
+          "n": 100,
+          "p50_ns": 526876,
+          "p95_ns": 627757
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": true,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200099950,
+        "cpu_budget_ops": 161536,
+        "cpu_budget_overshoot_ns": 99950,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200866111,
+        "cpu_per_op": {
+          "max_ns": 1587,
+          "mean_ns": 1254.51,
+          "min_ns": 1121,
+          "n": 100,
+          "p50_ns": 1232,
+          "p95_ns": 1429
+        },
+        "fixed_cpu_total_ns": 8032016,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 8000339,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 1582,
+          "mean_ns": 1249.57,
+          "min_ns": 1118,
+          "n": 100,
+          "p50_ns": 1229,
+          "p95_ns": 1425
+        }
+      },
+      "stratum": "valid_der"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 203089914,
+        "cpu_budget_ops": 4352,
+        "cpu_budget_overshoot_ns": 3089914,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209396730,
+        "cpu_per_op": {
+          "max_ns": 60933,
+          "mean_ns": 42836.85,
+          "min_ns": 29291,
+          "n": 100,
+          "p50_ns": 43535,
+          "p95_ns": 52359
+        },
+        "fixed_cpu_total_ns": 274159009,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 291780461,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 91541,
+          "mean_ns": 45590.18,
+          "min_ns": 29283,
+          "n": 100,
+          "p50_ns": 43924,
+          "p95_ns": 74996
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000323,
+        "cpu_budget_ops": 17226112,
+        "cpu_budget_overshoot_ns": 323,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 207035554,
+        "cpu_per_op": {
+          "max_ns": 31,
+          "mean_ns": 14.92,
+          "min_ns": 12,
+          "n": 100,
+          "p50_ns": 15,
+          "p95_ns": 16
+        },
+        "fixed_cpu_total_ns": 98304,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 69964,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 12,
+          "mean_ns": 10.41,
+          "min_ns": 9,
+          "n": 100,
+          "p50_ns": 10,
+          "p95_ns": 11
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000805,
+        "cpu_budget_ops": 16872640,
+        "cpu_budget_overshoot_ns": 805,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200146627,
+        "cpu_per_op": {
+          "max_ns": 25,
+          "mean_ns": 10.73,
+          "min_ns": 9,
+          "n": 100,
+          "p50_ns": 10,
+          "p95_ns": 12
+        },
+        "fixed_cpu_total_ns": 71250,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 47857,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 10,
+          "mean_ns": 7.02,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 9
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000366,
+        "cpu_budget_ops": 22344576,
+        "cpu_budget_overshoot_ns": 366,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 206039681,
+        "cpu_per_op": {
+          "max_ns": 104,
+          "mean_ns": 13.89,
+          "min_ns": 11,
+          "n": 100,
+          "p50_ns": 12,
+          "p95_ns": 17
+        },
+        "fixed_cpu_total_ns": 92326,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 64764,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 100,
+          "mean_ns": 9.62,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 10
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000304,
+        "cpu_budget_ops": 18731456,
+        "cpu_budget_overshoot_ns": 304,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 218233843,
+        "cpu_per_op": {
+          "max_ns": 31,
+          "mean_ns": 14.06,
+          "min_ns": 12,
+          "n": 100,
+          "p50_ns": 14,
+          "p95_ns": 16
+        },
+        "fixed_cpu_total_ns": 93384,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 65699,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 17,
+          "mean_ns": 9.92,
+          "min_ns": 8,
+          "n": 100,
+          "p50_ns": 10,
+          "p95_ns": 10
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1974,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200030861,
+        "cpu_budget_ops": 4416,
+        "cpu_budget_overshoot_ns": 30861,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200031532,
+        "cpu_per_op": {
+          "max_ns": 64742,
+          "mean_ns": 43292.47,
+          "min_ns": 29115,
+          "n": 100,
+          "p50_ns": 43365,
+          "p95_ns": 54075
+        },
+        "fixed_cpu_total_ns": 277075214,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 276941298,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 64718,
+          "mean_ns": 43271.58,
+          "min_ns": 29109,
+          "n": 100,
+          "p50_ns": 43339,
+          "p95_ns": 54051
+        }
+      },
+      "stratum": "prefix_changed_public_control"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200001125,
+        "cpu_budget_ops": 19377024,
+        "cpu_budget_overshoot_ns": 1125,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 203181415,
+        "cpu_per_op": {
+          "max_ns": 26,
+          "mean_ns": 11.43,
+          "min_ns": 10,
+          "n": 100,
+          "p50_ns": 11,
+          "p95_ns": 13
+        },
+        "fixed_cpu_total_ns": 76284,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 52641,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 10,
+          "mean_ns": 7.67,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 9
+        }
+      },
+      "stratum": "wrong_width_1973"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000244,
+        "cpu_budget_ops": 23307776,
+        "cpu_budget_overshoot_ns": 244,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200019169,
+        "cpu_per_op": {
+          "max_ns": 33,
+          "mean_ns": 13.02,
+          "min_ns": 11,
+          "n": 100,
+          "p50_ns": 12,
+          "p95_ns": 16
+        },
+        "fixed_cpu_total_ns": 86333,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 54110,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 9,
+          "mean_ns": 7.95,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 8,
+          "p95_ns": 9
+        }
+      },
+      "stratum": "wrong_width_1973"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 0,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200902633,
+        "cpu_budget_ops": 5440,
+        "cpu_budget_overshoot_ns": 902633,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 209886859,
+        "cpu_per_op": {
+          "max_ns": 57906,
+          "mean_ns": 40709.7,
+          "min_ns": 29127,
+          "n": 100,
+          "p50_ns": 40940,
+          "p95_ns": 54155
+        },
+        "fixed_cpu_total_ns": 260544955,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 267330554,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 93475,
+          "mean_ns": 41769.94,
+          "min_ns": 29124,
+          "n": 100,
+          "p50_ns": 41581,
+          "p95_ns": 55209
+        }
+      },
+      "stratum": "wrong_width_1973"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "native_guarded_diagnostic",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 201022967,
+        "cpu_budget_ops": 5312,
+        "cpu_budget_overshoot_ns": 1022967,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 204041314,
+        "cpu_per_op": {
+          "max_ns": 59330,
+          "mean_ns": 40145.43,
+          "min_ns": 26820,
+          "n": 100,
+          "p50_ns": 40029,
+          "p95_ns": 54794
+        },
+        "fixed_cpu_total_ns": 256933936,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 286929961,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 99431,
+          "mean_ns": 44832.34,
+          "min_ns": 26816,
+          "n": 100,
+          "p50_ns": 42210,
+          "p95_ns": 92855
+        }
+      },
+      "stratum": "wrong_width_1973"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "rust_keyid",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000393,
+        "cpu_budget_ops": 25884672,
+        "cpu_budget_overshoot_ns": 393,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 201855266,
+        "cpu_per_op": {
+          "max_ns": 31,
+          "mean_ns": 11.6,
+          "min_ns": 10,
+          "n": 100,
+          "p50_ns": 11,
+          "p95_ns": 12
+        },
+        "fixed_cpu_total_ns": 78079,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 51168,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 9,
+          "mean_ns": 7.22,
+          "min_ns": 6,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 8
+        }
+      },
+      "stratum": "wrong_width_1973"
+    },
+    {
+      "der_bytes": 1973,
+      "expected": false,
+      "fixture_distinct_keys": 17,
+      "method": "selected_rust_then_native",
+      "round": 1,
+      "stats": {
+        "batch": 64,
+        "cpu_budget_actual_ns": 200000624,
+        "cpu_budget_ops": 21662912,
+        "cpu_budget_overshoot_ns": 624,
+        "cpu_budget_target_ns": 200000000,
+        "cpu_budget_wall_ns": 200090244,
+        "cpu_per_op": {
+          "max_ns": 20,
+          "mean_ns": 7.33,
+          "min_ns": 7,
+          "n": 100,
+          "p50_ns": 7,
+          "p95_ns": 9
+        },
+        "fixed_cpu_total_ns": 49221,
+        "fixed_operations": 6400,
+        "fixed_wall_total_ns": 31080,
+        "samples": 100,
+        "wall_per_op": {
+          "max_ns": 5,
+          "mean_ns": 4.04,
+          "min_ns": 4,
+          "n": 100,
+          "p50_ns": 4,
+          "p95_ns": 4
+        }
+      },
+      "stratum": "wrong_width_1973"
+    }
+  ],
+  "wall_timer": "Instant monotonic"
+}

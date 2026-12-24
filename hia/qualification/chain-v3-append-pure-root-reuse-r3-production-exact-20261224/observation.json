@@ -1,0 +1,164 @@
+{
+  "actual_commands": [
+    {
+      "elapsed_seconds": 1082.587989629712,
+      "label": "original-large-legacy-auth-fixture",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 351,
+        "sha256": "e1ed52223c1eaada96f8c5a6649136ecf57689fb4ef7945605ad1210fdae747d"
+      },
+      "stdout": {
+        "bytes": 70445,
+        "sha256": "471b7f4b97a5a887e46dcc8cccb5a2026058259cd4945689b9431797eafe6e95"
+      },
+      "test_summaries": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1579 filtered out; finished in 55.37s"
+      ]
+    },
+    {
+      "elapsed_seconds": 20.789862181060016,
+      "label": "new-append-trigger-cancellation",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 215,
+        "sha256": "6a318cf324de2943fdfadb227c99bc873d87260b5144812b550e46cbb72fb3aa"
+      },
+      "stdout": {
+        "bytes": 235,
+        "sha256": "f6b37b9c54ddfe13bfdf403f80fb51ead08dd53231970fa66e0c8280fd42b581"
+      },
+      "test_summaries": [
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1579 filtered out; finished in 18.97s"
+      ]
+    },
+    {
+      "elapsed_seconds": 5.178410780150443,
+      "label": "original-legacy-reorg-root-controls",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 215,
+        "sha256": "935aadce6c955756475063f55982720b9625b4c1fc6fa727f338891995261edb"
+      },
+      "stdout": {
+        "bytes": 674,
+        "sha256": "56cf907f9f0e557eaa2bb7da789db3be969d251aebf25e9666f139e70225505c"
+      },
+      "test_summaries": [
+        "test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 1575 filtered out; finished in 4.90s"
+      ]
+    },
+    {
+      "elapsed_seconds": 109.30058897286654,
+      "label": "strict-clippy",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 207,
+        "sha256": "568697639a2b7777c79f7b8e11d269980ad1cba551afb70866f18965daa0d0cf"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_summaries": []
+    }
+  ],
+  "actual_large_fixture_both_backends": [
+    {
+      "actual_cpu": {
+        "accounting_unavailable": false,
+        "finished_workers": 2,
+        "known_workers": 2,
+        "live_paid_cpu_ns": 1627086771,
+        "live_refused": false,
+        "owner_cpu_ns": 1625885876,
+        "residual_cpu_ns": 11061,
+        "schema": "service-owner-scoped-thread-cpu-settlement-v1",
+        "scoped_worker_cpu_ns": 1211956,
+        "spawned_workers": 2,
+        "started_workers": 2,
+        "total_cpu_ns": 1627097832
+      },
+      "authenticated_backend": false,
+      "native_result": {
+        "Ok": "ok"
+      }
+    },
+    {
+      "actual_cpu": {
+        "accounting_unavailable": false,
+        "finished_workers": 2,
+        "known_workers": 2,
+        "live_paid_cpu_ns": 2350956391,
+        "live_refused": false,
+        "owner_cpu_ns": 2349817595,
+        "residual_cpu_ns": 9692,
+        "schema": "service-owner-scoped-thread-cpu-settlement-v1",
+        "scoped_worker_cpu_ns": 1148488,
+        "spawned_workers": 2,
+        "started_workers": 2,
+        "total_cpu_ns": 2350966083
+      },
+      "authenticated_backend": true,
+      "native_result": {
+        "Ok": "ok"
+      }
+    }
+  ],
+  "actual_qualified_test_elf": {
+    "bytes": 668897832,
+    "sha256": "29c09ab70e58afbb99cc1e2e2045f83d8cc20bee7ee64e5163002c005d31593d"
+  },
+  "actual_r3_patch": {
+    "bytes": 8147,
+    "sha256": "6c593f9e4b66a95e373a1f196f250d50355171404633eab2337e0b22cf3ca2c9"
+  },
+  "actual_terminal_receipt": {
+    "bytes": 3303,
+    "sha256": "118e03e6124c6ae90d473eb61b627b4207db462124f6f836003017ce7be5a1de"
+  },
+  "exact_source_delta": {
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "original": {
+        "bytes": 403675,
+        "sha256": "57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb"
+      },
+      "r3": {
+        "bytes": 405003,
+        "sha256": "294552f743601cb2f449e2f0a906c8afc3b451e63140f358599bded8864a360f"
+      }
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/detached_admission/tests.rs": {
+      "original": {
+        "bytes": 54959,
+        "sha256": "39384382a8b91296528c606910397dd2103d69f3d68a0afccde56b3aeb1bc326"
+      },
+      "r3": {
+        "bytes": 59614,
+        "sha256": "81c75a187a135f38ed0f04fa03a8be79866baff0f6ded45f364cd8434857dbcb"
+      }
+    }
+  },
+  "guards_unchanged": true,
+  "prior_evidence": [
+    "hia/qualification/chain-v3-ordinary-default-complete-runtime-20261224/observation.json",
+    "hia/qualification/chain-v3-plain-large-parent-original-metered-stage-diagnostic-20261224/observation.json",
+    "hia/qualification/chain-v3-append-pure-root-reuse-r2-diagnostic-20261224/observation.json",
+    "hia/qualification/chain-v3-append-pure-root-arithmetic-differential-20261224/observation.json"
+  ],
+  "production_activation": false,
+  "production_only_source_fidelity": {
+    "actual_complete_physical_donor_delta_equals_two_paths": true,
+    "original_donor_unchanged": true,
+    "prior_r2_source_and_elf_preserved": true,
+    "r3_source_unchanged": true,
+    "test_only_observer_restored_original": {
+      "bytes": 5106,
+      "sha256": "d0ade11bcbc3a83e9500e2d92b4d7c0c70061ea89f57516b8cf4a32b3306d020"
+    }
+  },
+  "schema": "trnm.node.v3.append-pure-root-reuse-r3-production-only-exact-actual-qualification.v1",
+  "scope": "Exact formatted production patch on original V3 source; original test-only phase observer removed by full physical source comparison. Actual original large legacy/auth fixture and real post-active-update corrupted/invalid SQL trigger rollback, final callback cancellation, exact root/reopen; all original legacy reorg root controls and strict all-target Clippy0. Reuse of existing bounded pure legacy arithmetic only; original row readback, continuity, current record root, ancestry, generation, cancellation, commit and CPU limits remain. Original full default unit/integration failures remain immutable historical observations. This does not establish current V7/V8 full graph or whole Node qualification. Later source-bound current parent rebind and native selected full qualification remain required.",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "source_parent_tree": "2166c0caddd901d579d204031c1d0f50818bf45d"
+}

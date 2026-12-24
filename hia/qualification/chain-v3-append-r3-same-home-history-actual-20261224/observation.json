@@ -1,0 +1,91 @@
+{
+  "actual_candidate_receipt": {
+    "bytes": 1134,
+    "sha256": "733f64e1d0f21d98f4b9380ac05d7fb606186af401d44a94082f980b58ec9033"
+  },
+  "exact_production_only_r3_candidate": {
+    "actual_integration_elf": {
+      "bytes": 273228624,
+      "sha256": "57ca719f87c622a37083e242ceb26edd75e16db8dcc6043eedcf3b41cc7e3432"
+    },
+    "actual_r3_original_unit_receipt": {
+      "bytes": 3303,
+      "sha256": "118e03e6124c6ae90d473eb61b627b4207db462124f6f836003017ce7be5a1de"
+    },
+    "actual_r3_unit_elf": {
+      "bytes": 668897832,
+      "sha256": "29c09ab70e58afbb99cc1e2e2045f83d8cc20bee7ee64e5163002c005d31593d"
+    },
+    "actual_result_not_original_v3_relabel": true,
+    "actual_summary": "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 21.66s",
+    "guards_unchanged": true,
+    "observer_restored_original": true,
+    "prior_r3_unit_elf_unchanged": true,
+    "returncode": 0,
+    "same_original_physical_home_volume": true,
+    "source_unchanged": true,
+    "state": "terminal",
+    "stderr": {
+      "bytes": 349,
+      "sha256": "3e5c46d92c4d2572c092a2ff3afe7fee6646954ed5b3f1d950b9a2f33daf9324"
+    },
+    "stdout": {
+      "bytes": 199,
+      "sha256": "de8fde8bc8b103a0b093a3230eb161856de0fedb0f5ce718a5e5feb1be35128a"
+    },
+    "test": "test_full_transaction_pages_use_byte_limits_and_recover_all_native_state"
+  },
+  "original_fixture_source": {
+    "bytes": 62584,
+    "path": "trillionnium/crates/trnm-pon-node/tests/native_node.rs",
+    "sha256": "733aa817d0aa25a915576ab85acd50acc21166afbff526e54895c3ca0ec6b05c"
+  },
+  "prior_evidence": [
+    "hia/qualification/chain-v3-ordinary-default-complete-runtime-20261224/observation.json",
+    "hia/qualification/chain-v3-full-history-physical-volume-diagnostic-20261224/observation.json",
+    "hia/qualification/chain-v3-append-pure-root-reuse-r3-production-exact-20261224/observation.json"
+  ],
+  "prior_original_other_physical_volume_success": {
+    "actual_elf": {
+      "bytes": 273224016,
+      "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+    },
+    "actual_receipt": {
+      "bytes": 1491,
+      "sha256": "90ff39ae475bdccca370a6b526354c4af876ed03be984bb26a0d6bbe42c3ab26"
+    },
+    "returncode": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 198,
+      "sha256": "df556835fc05f6e2bdb94ea113482eb3f939ade0850891629b07ea7e817d0de5"
+    }
+  },
+  "prior_original_same_home_focused_failure": {
+    "actual_elf": {
+      "bytes": 273224016,
+      "sha256": "ef54493e8182b256067cc9661aa504cae8fa035a25d1cb00eb1e793005b5fbfe"
+    },
+    "actual_error": "PUBLIC_MUTATION_CPU_UNAVAILABLE",
+    "actual_receipt": {
+      "bytes": 707,
+      "sha256": "487b9413bb08b93bf40c615ca0f1240852d42a717f96a0f84d8a7a34da94cd84"
+    },
+    "returncode": 101,
+    "stderr": {
+      "bytes": 660,
+      "sha256": "97cde9f116cbd34b50aff060fb2e5ff0dd397e46746c35135c57d9b61f257472"
+    },
+    "stdout": {
+      "bytes": 305,
+      "sha256": "353b5b3afd59f1492355641f8584f4484f555d2077f2865dbce52da68232dcb6"
+    }
+  },
+  "production_activation": false,
+  "schema": "trnm.node.v3.append-pure-root-reuse-r3-same-home-original-history-actual-observation.v1",
+  "scope": "Same original History transaction-page fixture, actual original loopback socket sync and page byte limits, exact R3 production-only source on same original physical /home temporary volume. Original prior same-context failed, alternate context passed; R3 actual same context now passed with original guards and exact source/ELF interval. Does not establish sole causal relation or eliminate historical failure; current V8 final graph and selected complete Node still separate.",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45"
+}
