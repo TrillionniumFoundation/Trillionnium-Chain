@@ -1,0 +1,152 @@
+{
+  "biased_draw_control": {
+    "commits": 7,
+    "draw_count": 32,
+    "exposure_count": 283,
+    "final": "ruled_out",
+    "missing_ancestor": "refused",
+    "pure_equivalence": true,
+    "unauthorized_effects": 0
+  },
+  "crashes": {
+    "after-first-object": {
+      "anchor_count": 1,
+      "exit": 79,
+      "outcome": "recovered",
+      "published_objects": 1,
+      "spending_after_retry": 1,
+      "spending_before_retry": 0
+    },
+    "before-cas": {
+      "anchor_count": 1,
+      "exit": 80,
+      "outcome": "recovered",
+      "published_objects": 2,
+      "spending_after_retry": 1,
+      "spending_before_retry": 0
+    },
+    "before-objects": {
+      "anchor_count": 1,
+      "exit": 78,
+      "outcome": "recovered",
+      "published_objects": 0,
+      "spending_after_retry": 1,
+      "spending_before_retry": 0
+    },
+    "exit-after-export": {
+      "anchor_count": 2,
+      "exit": 82,
+      "outcome": "recovered",
+      "published_objects": 2,
+      "spending_after_retry": 1,
+      "spending_before_retry": 1
+    },
+    "exit-before-export": {
+      "anchor_count": 1,
+      "exit": 81,
+      "outcome": "unknown",
+      "published_objects": 2,
+      "spending_after_retry": null
+    }
+  },
+  "distinct_races": [
+    {
+      "acknowledgements": 1,
+      "committed_manifests": 1,
+      "compare_refusals": 1,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 1,
+      "committed_manifests": 1,
+      "compare_refusals": 1,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 1,
+      "committed_manifests": 1,
+      "compare_refusals": 1,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 1,
+      "committed_manifests": 1,
+      "compare_refusals": 1,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    }
+  ],
+  "exclusions": {
+    "attempts": 2,
+    "blocked_reuses": 4,
+    "commits": 7,
+    "exposed": 285,
+    "historical_retry_generation": 1,
+    "retained_alpha_ppm": 50000
+  },
+  "fixed": {
+    "commits": 7,
+    "draw_count": 0,
+    "exposure_count": 283,
+    "final": "ruled_out",
+    "missing_ancestor": "refused",
+    "pure_equivalence": true,
+    "unauthorized_effects": 0
+  },
+  "identical_races": [
+    {
+      "acknowledgements": 2,
+      "committed_manifests": 1,
+      "compare_refusals": 0,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 2,
+      "committed_manifests": 1,
+      "compare_refusals": 0,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 2,
+      "committed_manifests": 1,
+      "compare_refusals": 0,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    },
+    {
+      "acknowledgements": 2,
+      "committed_manifests": 1,
+      "compare_refusals": 0,
+      "exposed": 283,
+      "spent_attempts": 1,
+      "workers": 2
+    }
+  ],
+  "protocol": "b3c956d45ff27e28d8631a6458fd45bc53032e36abc5ca320b42c4e00c6d4823",
+  "rollback": {
+    "correct_spend": 1,
+    "independent_custody_authenticated": false,
+    "only_native_snapshot": "refused",
+    "rolled_back_spend": 0,
+    "same_request_id_different_branch": true,
+    "same_snapshot_including_anchor": "accepted_old_state"
+  },
+  "schema": "trajectory-useful-learning/capacity-v3/finite-synthetic-owner-v1/process-controls",
+  "source_sha256": {
+    "capacity_v3_owner.py": "a6d69ff917aad7856a357afbfb0850a69d3880d236834b217e7c96fa34a71045",
+    "capacity_v3_owner_experiment.py": "e6a55c67f59ed01a656733f8fa86e1880bfefdf478ced0956fe1c415f1d44c6f",
+    "capacity_v3_owner_probe.rs": "7484648e91c7040c2b6c572e68e4f12a63a2ff7d1e0bff2877e2ab906a08707f"
+  }
+}
