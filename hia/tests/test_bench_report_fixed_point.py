@@ -27,7 +27,9 @@ from hia.tests.test_bench_report import ORIGINAL, ROOT
 
 FIXTURE = Path(__file__).with_name("fixtures") / "bench_report_fixed_point_v1.json"
 CAPTURED_CARGO_LOCK = "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
-CURRENT_CARGO_LOCK = "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+HISTORICAL_MAIN = FIXTURE.with_name("bench_report_original_main_b15def.rs.txt")
+EPOCH_SUCCESSOR = FIXTURE.with_name("bench_report_fixed_point_successor_epoch_text_v1.json")
+SUCCESSOR = FIXTURE.with_name("bench_report_fixed_point_successor_full_report_v1.json")
 BODY_MARK = b"schedule_semantics=reader-high-water-v1\n"
 PATH = b"profile.report.path="
 BASENAME = b"profile.report.artifact_basename="
@@ -72,12 +74,45 @@ class BenchReportFixedPoint(unittest.TestCase):
     def test_both_report_versions_and_all_persistence_states_are_stateless(self):
         witness = json.loads(FIXTURE.read_text(encoding="utf-8"))
         self.assertEqual(witness["schema"], "bench.stateless-persist-fixed-point-witness.v1")
-        rust_source = ORIGINAL.read_bytes()
-        self.assertEqual(sha(rust_source), witness["original_bench_source_sha256"])
+        historical_source = HISTORICAL_MAIN.read_bytes()
+        self.assertEqual(sha(historical_source), witness["original_bench_source_sha256"])
         self.assertEqual(witness["cargo_lock_sha256"], CAPTURED_CARGO_LOCK)
-        self.assertEqual(sha((ROOT/"trillionnium/Cargo.lock").read_bytes()), CURRENT_CARGO_LOCK)
+        successor = json.loads(SUCCESSOR.read_text(encoding="utf-8"))
+        self.assertEqual(successor["schema"], "bench.stateless-persist-fixed-point-source-rebinding.full-report.v1")
+        prior = json.loads(EPOCH_SUCCESSOR.read_text(encoding="utf-8"))
+        self.assertEqual(prior["schema"], "bench.stateless-persist-fixed-point-source-rebinding.epoch-text.v1")
+        self.assertEqual(successor["historical_epoch_successor_sha256"], sha(EPOCH_SUCCESSOR.read_bytes()))
+        self.assertEqual(successor["historical_epoch_main_sha256"], prior["current_bench_source_sha256"])
+        self.assertEqual(prior["historical_witness_sha256"], sha(FIXTURE.read_bytes()))
+        self.assertEqual(prior["historical_bench_source_sha256"], sha(historical_source))
+        self.assertEqual(prior["arithmetic_block_sha256"], successor["arithmetic_block_sha256"])
+        self.assertEqual(successor["historical_witness_sha256"], sha(FIXTURE.read_bytes()))
+        self.assertEqual(successor["historical_bench_source_sha256"], sha(historical_source))
+        self.assertTrue(successor["historical_fixture_unchanged"])
+        self.assertTrue(successor["arithmetic_exactly_unchanged"])
+        self.assertFalse(successor["production_qualified"])
+        rust_source = ORIGINAL.read_bytes()
+        self.assertEqual(sha(rust_source), successor["current_bench_source_sha256"])
+        current = json.loads(SUCCESSOR.with_name("bench_report_fixed_point_successor_serde157_v2.json").read_bytes())
+        self.assertEqual(current["schema"], "bench.stateless-persist-fixed-point-source-rebinding.serde157.v2")
+        self.assertEqual(current["historical_epoch_successor_sha256"], sha(EPOCH_SUCCESSOR.read_bytes()))
+        self.assertEqual(current["historical_full_report_successor_sha256"], sha(SUCCESSOR.read_bytes()))
+        self.assertEqual(current["historical_workspace_lock_sha256"], successor["current_cargo_lock_sha256"])
+        self.assertEqual(current["current_workspace_lock_sha256"], "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae")
+        self.assertEqual(current["current_bench_source_sha256"], successor["current_bench_source_sha256"])
+        self.assertEqual(current["current_executor_source_sha256"], successor["current_executor_source_sha256"])
+        self.assertEqual(current["arithmetic_block_sha256"], successor["arithmetic_block_sha256"])
+        self.assertEqual((current["old_serde_json_version"], current["new_serde_json_version"]), ("1.0.149", "1.0.157"))
+        self.assertEqual((current["old_registry_checksum"], current["new_registry_checksum"]),
+                         ("83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+                          "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"))
+        self.assertTrue(current["historical_fixtures_unchanged"])
+        self.assertFalse(current["production_qualified"])
+        self.assertEqual(sha((ROOT/"trillionnium/Cargo.lock").read_bytes()), current["current_workspace_lock_sha256"])
         arithmetic = rust_fixed_point(rust_source)
+        self.assertEqual(arithmetic, rust_fixed_point(historical_source))
         self.assertEqual(sha(arithmetic), witness["rust_arithmetic_block_sha256"])
+        self.assertEqual(sha(arithmetic), successor["arithmetic_block_sha256"])
         self.assertEqual([case["version"] for case in witness["witnesses"]], ["BRPT0001","BRPT0002"])
         legacy, corrected = witness["witnesses"]
         self.assertTrue(legacy["original_rust_cli"])
@@ -88,10 +123,11 @@ class BenchReportFixedPoint(unittest.TestCase):
         self.assertEqual(provenance["original_sources"]["Cargo.lock"], CAPTURED_CARGO_LOCK)
         self.assertTrue(provenance["test_only"] and provenance["tracked_original_untouched"])
         self.assertEqual((provenance["semantics"], provenance["reader_map_updates"]), ("reader-high-water-v1",4))
-        self.assertEqual(provenance["original_sources"]["crates/trnm-bench/src/main.rs"], sha(rust_source))
+        self.assertEqual(provenance["original_sources"]["crates/trnm-bench/src/main.rs"], sha(historical_source))
         executor = (ROOT/"trillionnium/crates/trnm-executor/src/lib.rs").read_bytes()
         self.assertEqual(provenance["original_sources"]["crates/trnm-executor/src/lib.rs"], sha(executor))
         self.assertNotEqual(provenance["corrected_executor_sha256"], sha(executor))
+        self.assertEqual(successor["current_executor_source_sha256"], sha(executor))
 
         oracle = b"""
 use std::io::{self, BufRead};
@@ -207,6 +243,9 @@ fn main() {
         sink = os.environ.get("HIA_BENCH_FIXED_POINT_REPORT")
         if sink:
             report = {"fixture_sha256":sha(FIXTURE.read_bytes()),"rust_source_sha256":sha(rust_source),
+                      "historical_rust_source_sha256":sha(historical_source),
+                      "successor_sha256":sha(SUCCESSOR.read_bytes()),
+                      "historical_epoch_successor_sha256":sha(EPOCH_SUCCESSOR.read_bytes()),
                       "arithmetic_sha256":sha(arithmetic),"oracle_sha256":sha(oracle),
                       "oracle_candidate_files":len(rust_results),"stateless_cases":len(records),
                       "backend_reads":{k:v.artifact_sha256 for k,v in modules.items()},

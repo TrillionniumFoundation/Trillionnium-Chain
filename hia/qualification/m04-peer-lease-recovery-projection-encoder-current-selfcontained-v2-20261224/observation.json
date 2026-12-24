@@ -1,0 +1,122 @@
+{
+  "canonical_source_bindings": {
+    "hia/components.json": {
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "git_blob": "94b234b26a3a094f496829ef8bafdeb4ea7c8732",
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/peer_lease/values.hepta": {
+      "git_blob": "82cb0ed7f8be4e2480ed409387a3b7c445164456",
+      "sha256": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+    },
+    "hia/tests/native_support.py": {
+      "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tools/toolchain.py": {
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_01_types.rs": {
+      "git_blob": "b2491209d5c0bbe9c4a6f9a1a89f2c6942a8ecbe",
+      "sha256": "3415bc599dea90db2cce1596b711463ee772bbf45083a70ddc19439d0fe1350a"
+    },
+    "trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_06_projection.rs": {
+      "git_blob": "dabea8e3d05c2dce0aa9d98548bf8c12be2e7ed0",
+      "sha256": "9ba0fe4f0f4405d1c53f43ad5f0f6c136a084af69f80c551f05c642e39316f4b"
+    },
+    "trillionnium/crates/trnm-peer-lease/src/payload_recovery/part_07_socket.rs": {
+      "git_blob": "0bc58c59abbcf50d72d02ac0fc2a5b2b66eef0c9",
+      "sha256": "636d8768b57b8d34d450176c60c05068f7a4a11c48bf8cb2dde08db0475ecaaa"
+    }
+  },
+  "composition": {
+    "composition_test_passed": true,
+    "exact_canonical_owned_function_bytes": true,
+    "owned_prefix_sha256": "39d49208d9491e90a3773aad32e2d0122c241ea49d82cb8e5dc95cb292e5a50c",
+    "peer_helper_functions": [
+      "pl_read",
+      "pl_be",
+      "pl_copy",
+      "pl_mcopy",
+      "pl_hash",
+      "pl_domain_projection",
+      "pl_zero"
+    ],
+    "selfcontained_no_component_entry": true,
+    "sha_helper_functions": [
+      "tr_sha_init",
+      "tr_sha_compress",
+      "tr_sha_rotr",
+      "tr_get",
+      "tr_put"
+    ]
+  },
+  "current_native_source_sha256": {
+    "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593",
+    "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6",
+    "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
+  },
+  "global_components_changed": false,
+  "global_components_sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b",
+  "native_backends": {
+    "direct": {
+      "artifact_sha256": "4c5b2a48d68fb13841da0853244a18e6a766375fbba4d777fc5e4f6c1b9e2bf5",
+      "capacity_refusals": 10,
+      "malformed_typed_input_refusals": 11,
+      "output_atomic_on_refusal": true,
+      "positive_exact_matches": 9,
+      "prior_artifact_identity_equal": true,
+      "scratch_tail_and_input_preserved": true
+    },
+    "selfhost": {
+      "artifact_sha256": "2c74c873b4691607b3f1fe44ccb2262bf2609dfcd1a8c73951b15a0337b90f8c",
+      "capacity_refusals": 10,
+      "malformed_typed_input_refusals": 11,
+      "output_atomic_on_refusal": true,
+      "positive_exact_matches": 9,
+      "prior_artifact_identity_equal": true,
+      "scratch_tail_and_input_preserved": true
+    }
+  },
+  "ordinary_caller_hold": "Only the original Status and post-Recover request routes share the same guarded Rust response serializer. No independent ordinary status-only external caller; adding a duplicate observer or changing shared response authority is not a selected owner qualification.",
+  "original_reference": {
+    "actual_seeded_owner_status_snapshot": 1,
+    "git_identity_checked_original_source_files": 2263,
+    "original_binary_sha256": "7b3b50ca47f8e41692f4f96d2b61f8cadb474bf3df53aff1b22953a8e877fa03",
+    "owner_status_remained_unchanged": true,
+    "prior_original_capture_sha256_equal": true,
+    "private_constructor_witness_passed": 1,
+    "retained_original_tests_passed": 5,
+    "synthetic_capture_sha256": "f3b26f392ac9e82d3cb7ceb3d629dd41fe4ba66e233aab29c4ffc3411582904b",
+    "synthetic_typed_status_shapes": 8,
+    "valid_original_reference_rows": 9
+  },
+  "producer": {
+    "hia_upstream_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "rust": "1.95.0"
+  },
+  "schema": "trnm.hia.peer-lease-recovery-projection-encoder-current-selfcontained.v2",
+  "source_commit": "7a1c66298be501d59d2663a1903304aec99970ea",
+  "source_scope": "isolated exact current published parent source; no remote mutation",
+  "truth_boundary": {
+    "atomic_with_core": false,
+    "candidate_only": true,
+    "historical_evidence_changed": false,
+    "ordinary_caller_selected": false,
+    "owner_replaced": false,
+    "production_activation": false,
+    "rust_default_changed": false,
+    "socket_authority_changed": false,
+    "wal_persistence_changed": false
+  },
+  "workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+}

@@ -546,9 +546,9 @@
       "bytes": 9040,
       "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
     },
-    ".github/workflows/hia-current-cargo-graph-v51.yml": {
-      "bytes": 5966,
-      "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+    ".github/workflows/hia-current-cargo-graph-v52.yml": {
+      "bytes": 6278,
+      "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
     },
     ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
       "bytes": 4509,
@@ -639,8 +639,8 @@
       "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
     },
     "config/hia-migration-additions-v2.json": {
-      "bytes": 293146,
-      "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+      "bytes": 298035,
+      "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
     },
     "config/hia-migration-v1.json": {
       "bytes": 613313,
@@ -709,6 +709,10 @@
     "config/pon/hia-current-cargo-graph-v51.json": {
       "bytes": 158094,
       "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+    },
+    "config/pon/hia-current-cargo-graph-v52.json": {
+      "bytes": 154237,
+      "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
     },
     "config/pon/integer-factor-candidate-v2.json": {
       "bytes": 977,
@@ -807,8 +811,8 @@
       "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
     },
     "config/pon/pq-cross-branch-corpus-v1.json": {
-      "bytes": 920096,
-      "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+      "bytes": 925439,
+      "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
     },
     "config/pon/pq-initial-root-material-required-tests-v1.json": {
       "bytes": 11991,
@@ -1107,8 +1111,8 @@
       "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
     },
     "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-      "bytes": 1896092,
-      "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+      "bytes": 1898797,
+      "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
     },
     "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
       "bytes": 7023,
@@ -1210,6 +1214,22 @@
       "bytes": 6993,
       "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
     },
+    "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+      "bytes": 1776,
+      "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+    },
+    "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+      "bytes": 4852,
+      "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+    },
+    "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+      "bytes": 197554,
+      "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+    },
+    "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+      "bytes": 27139,
+      "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+    },
     "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
       "bytes": 13714,
       "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -1249,6 +1269,22 @@
     "hia/platform/bench/main_build.py": {
       "bytes": 20825,
       "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+    },
+    "hia/platform/bench_profile_epoch_text_v1/README.md": {
+      "bytes": 1339,
+      "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+    },
+    "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+      "bytes": 3276,
+      "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+    },
+    "hia/platform/bench_profile_report_v1/README.md": {
+      "bytes": 2417,
+      "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+    },
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "bytes": 3623,
+      "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
     },
     "hia/platform/build.py": {
       "bytes": 11808,
@@ -1817,6 +1853,38 @@
     "hia/platform/node_initialization_successor_v1/rebind.py": {
       "bytes": 20135,
       "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+    },
+    "hia/platform/node_initialization_successor_v10/README.md": {
+      "bytes": 709,
+      "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+    },
+    "hia/platform/node_initialization_successor_v10/admission.py": {
+      "bytes": 17130,
+      "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+    },
+    "hia/platform/node_initialization_successor_v10/baseline.py": {
+      "bytes": 14905,
+      "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+    },
+    "hia/platform/node_initialization_successor_v10/new_roles.py": {
+      "bytes": 4979,
+      "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+    },
+    "hia/platform/node_initialization_successor_v10/rebind.py": {
+      "bytes": 14318,
+      "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+    },
+    "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+      "bytes": 5211,
+      "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+    },
+    "hia/platform/node_initialization_successor_v10/scope.json": {
+      "bytes": 137907,
+      "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+    },
+    "hia/platform/node_initialization_successor_v10/source_census.py": {
+      "bytes": 4380,
+      "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
     },
     "hia/platform/node_initialization_successor_v2/README.md": {
       "bytes": 2092,
@@ -3202,6 +3270,18 @@
       "bytes": 11982,
       "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
     },
+    "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+      "bytes": 5883,
+      "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+    },
+    "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+      "bytes": 5413,
+      "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+    },
+    "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+      "bytes": 11751,
+      "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+    },
     "hia/platform/worker_journal_read/README.md": {
       "bytes": 14749,
       "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -4546,6 +4626,26 @@
       "bytes": 19261,
       "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
     },
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+      "bytes": 2075,
+      "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+    },
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+      "bytes": 4468,
+      "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+    },
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+      "bytes": 5546,
+      "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+    },
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+      "bytes": 8838,
+      "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+    },
+    "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+      "bytes": 686696,
+      "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+    },
     "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
       "bytes": 2889,
       "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -4581,6 +4681,14 @@
     "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
       "bytes": 13574,
       "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+    },
+    "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+      "bytes": 1815,
+      "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+    },
+    "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+      "bytes": 5492,
+      "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
     },
     "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
       "bytes": 5725,
@@ -4630,6 +4738,10 @@
       "bytes": 220614,
       "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
     },
+    "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+      "bytes": 5966,
+      "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+    },
     "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
       "bytes": 521268,
       "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -4637,6 +4749,14 @@
     "hia/qualification/current-cargo-graph-v51/observation.json": {
       "bytes": 187496,
       "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+    },
+    "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+      "bytes": 521558,
+      "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+    },
+    "hia/qualification/current-cargo-graph-v52/observation.json": {
+      "bytes": 197981,
+      "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
     },
     "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
       "bytes": 6869,
@@ -4698,6 +4818,14 @@
       "bytes": 10681,
       "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
     },
+    "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+      "bytes": 2236,
+      "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+    },
+    "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+      "bytes": 22141,
+      "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+    },
     "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
       "bytes": 58525,
       "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -4705,6 +4833,10 @@
     "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
       "bytes": 8138,
       "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+    },
+    "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+      "bytes": 5566,
+      "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
     },
     "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
       "bytes": 10743,
@@ -5058,6 +5190,10 @@
       "bytes": 75687,
       "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
     },
+    "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+      "bytes": 10729,
+      "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+    },
     "hia/qualification/worker-shell-program-20261224-dot/report.json": {
       "bytes": 2316,
       "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -5069,6 +5205,30 @@
     "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
       "bytes": 21855,
       "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+    },
+    "hia/src/bench/decimal.hepta": {
+      "bytes": 30272,
+      "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+    },
+    "hia/src/bench/format_fixed.hepta": {
+      "bytes": 10208,
+      "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+    },
+    "hia/src/bench/format_value.hepta": {
+      "bytes": 4024,
+      "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+    },
+    "hia/src/bench/logarithm.hepta": {
+      "bytes": 24593,
+      "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+    },
+    "hia/src/bench/profile.hepta": {
+      "bytes": 41715,
+      "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+    },
+    "hia/src/bench/report.hepta": {
+      "bytes": 190088,
+      "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
     },
     "hia/src/bench/text.hepta": {
       "bytes": 15039,
@@ -5170,6 +5330,10 @@
       "bytes": 19160,
       "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
     },
+    "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+      "bytes": 113556,
+      "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+    },
     "hia/src/math/binary64.hepta": {
       "bytes": 21416,
       "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -5181,6 +5345,10 @@
     "hia/src/oracle/values.hepta": {
       "bytes": 180671,
       "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+      "bytes": 121791,
+      "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
     },
     "hia/src/protocol/state_root_partition_projection.hepta": {
       "bytes": 10261,
@@ -5534,6 +5702,10 @@
       "bytes": 22133,
       "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
     },
+    "hia/tests/benchmark_da_cell_tensor_stream.py": {
+      "bytes": 4385,
+      "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+    },
     "hia/tests/cell_held_rows_original.py": {
       "bytes": 8847,
       "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -5550,6 +5722,30 @@
       "bytes": 13798,
       "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
     },
+    "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+      "bytes": 802,
+      "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+    },
+    "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+      "bytes": 1012,
+      "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+    },
+    "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+      "bytes": 1156,
+      "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+    },
+    "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+      "bytes": 14587,
+      "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+    },
+    "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+      "bytes": 46481,
+      "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+    },
+    "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+      "bytes": 7946,
+      "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+    },
     "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
       "bytes": 38660,
       "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -5561,6 +5757,14 @@
     "hia/tests/m05_local_pool_policy_current_v2.py": {
       "bytes": 15029,
       "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+    },
+    "hia/tests/measure_bench_profile_report_cli.py": {
+      "bytes": 4757,
+      "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+    },
+    "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+      "bytes": 5359,
+      "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
     },
     "hia/tests/native_support.py": {
       "bytes": 11826,
@@ -5642,6 +5846,10 @@
       "bytes": 6238,
       "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
     },
+    "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+      "bytes": 326,
+      "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+    },
     "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
       "bytes": 8840,
       "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -5657,6 +5865,14 @@
     "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
       "bytes": 8368,
       "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+    },
+    "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+      "bytes": 2975,
+      "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+    },
+    "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+      "bytes": 4216,
+      "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
     },
     "hia/tests/rust_mempool_pop_reference.rs": {
       "bytes": 3159,
@@ -5697,6 +5913,10 @@
     "hia/tests/rust_node_init_schema_validation_boundary.rs": {
       "bytes": 18951,
       "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+    },
+    "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+      "bytes": 5089,
+      "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
     },
     "hia/tests/rust_pq_public_spki_id_reference.rs": {
       "bytes": 881,
@@ -5746,6 +5966,26 @@
       "bytes": 15803,
       "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
     },
+    "hia/tests/tensor_layout_original.py": {
+      "bytes": 5675,
+      "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+    },
+    "hia/tests/tensor_stream_readback_composed_v2.py": {
+      "bytes": 5388,
+      "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+    },
+    "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+      "bytes": 4158,
+      "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+    },
+    "hia/tests/test_bench_report.py": {
+      "bytes": 31398,
+      "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+    },
+    "hia/tests/test_bench_report_fixed_point.py": {
+      "bytes": 14963,
+      "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+    },
     "hia/tests/test_cell_held_rows.py": {
       "bytes": 7851,
       "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -5753,6 +5993,10 @@
     "hia/tests/test_cell_original_source_v2.py": {
       "bytes": 1532,
       "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+    },
+    "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+      "bytes": 2408,
+      "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
     },
     "hia/tests/test_component_partition.py": {
       "bytes": 238790,
@@ -5789,6 +6033,22 @@
     "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
       "bytes": 7324,
       "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+    },
+    "hia/tests/test_da_cell_tensor_reader_framing.py": {
+      "bytes": 10151,
+      "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+    },
+    "hia/tests/test_da_cell_tensor_stream_readback.py": {
+      "bytes": 5935,
+      "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+    },
+    "hia/tests/test_da_chunk_inclusion_path.py": {
+      "bytes": 11257,
+      "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+    },
+    "hia/tests/test_da_protocol_context.py": {
+      "bytes": 7605,
+      "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
     },
     "hia/tests/test_ed25519.py": {
       "bytes": 16584,
@@ -5938,6 +6198,10 @@
       "bytes": 3459,
       "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
     },
+    "hia/tests/test_node_initialization_successor_v10.py": {
+      "bytes": 826,
+      "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+    },
     "hia/tests/test_node_initialization_successor_v2.py": {
       "bytes": 5102,
       "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -5989,6 +6253,10 @@
     "hia/tests/test_oracle_current_v2.py": {
       "bytes": 37312,
       "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+    },
+    "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+      "bytes": 9698,
+      "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
     },
     "hia/tests/test_platform_cleanup.py": {
       "bytes": 9301,
@@ -6598,6 +6866,10 @@
       "bytes": 7293,
       "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
     },
+    "hia/tools/run_checkpoint_cli_candidate.py": {
+      "bytes": 6332,
+      "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+    },
     "hia/tools/test_batch_ci.py": {
       "bytes": 26192,
       "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -6631,8 +6903,8 @@
       "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
     },
     "scripts/ci/check_pq_research_integration.py": {
-      "bytes": 125549,
-      "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+      "bytes": 125826,
+      "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
     },
     "scripts/ci/ci_job.sh": {
       "bytes": 47615,
@@ -6657,6 +6929,10 @@
     "scripts/ci/hia_exact_ci_graph_v51.py": {
       "bytes": 21560,
       "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+    },
+    "scripts/ci/hia_exact_ci_graph_v52.py": {
+      "bytes": 16249,
+      "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
     },
     "scripts/ci/hia_m00_market_reputation_native_replay.py": {
       "bytes": 17513,
@@ -6773,6 +7049,10 @@
     "scripts/ci/test_hia_exact_ci_graph_v51.py": {
       "bytes": 9022,
       "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+    },
+    "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+      "bytes": 11064,
+      "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
     },
     "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
       "bytes": 4330,
@@ -6901,6 +7181,10 @@
     "scripts/ci/test_w1_qrom_closure_current_controls.py": {
       "bytes": 73407,
       "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+    },
+    "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+      "bytes": 1343,
+      "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
     },
     "scripts/decode_llm_public_boolq_parquet.py": {
       "bytes": 2241,
@@ -7091,12 +7375,40 @@
       "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
     },
     "trillionnium/crates/trnm-bench/Cargo.toml": {
-      "bytes": 341,
-      "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+      "bytes": 568,
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 12542,
+      "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+      "bytes": 38897,
+      "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "bytes": 733269,
+      "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
     },
     "trillionnium/crates/trnm-bench/src/main.rs": {
-      "bytes": 46481,
-      "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+      "bytes": 54918,
+      "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+    },
+    "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+      "bytes": 4163,
+      "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+    },
+    "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+      "bytes": 11235,
+      "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+    },
+    "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+      "bytes": 3498,
+      "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+    },
+    "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+      "bytes": 5067,
+      "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
     },
     "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
       "bytes": 1076,
@@ -15919,9 +16231,9 @@
         "bytes": 9040,
         "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
       },
-      ".github/workflows/hia-current-cargo-graph-v51.yml": {
-        "bytes": 5966,
-        "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+      ".github/workflows/hia-current-cargo-graph-v52.yml": {
+        "bytes": 6278,
+        "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
       },
       ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
         "bytes": 4509,
@@ -16012,8 +16324,8 @@
         "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
       },
       "config/hia-migration-additions-v2.json": {
-        "bytes": 293146,
-        "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+        "bytes": 298035,
+        "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
       },
       "config/hia-migration-v1.json": {
         "bytes": 613313,
@@ -16082,6 +16394,10 @@
       "config/pon/hia-current-cargo-graph-v51.json": {
         "bytes": 158094,
         "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+      },
+      "config/pon/hia-current-cargo-graph-v52.json": {
+        "bytes": 154237,
+        "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
       },
       "config/pon/integer-factor-candidate-v2.json": {
         "bytes": 977,
@@ -16180,8 +16496,8 @@
         "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
       },
       "config/pon/pq-cross-branch-corpus-v1.json": {
-        "bytes": 920096,
-        "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+        "bytes": 925439,
+        "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
       },
       "config/pon/pq-initial-root-material-required-tests-v1.json": {
         "bytes": 11991,
@@ -16480,8 +16796,8 @@
         "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
       },
       "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-        "bytes": 1896092,
-        "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+        "bytes": 1898797,
+        "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
       },
       "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
         "bytes": 7023,
@@ -16583,6 +16899,22 @@
         "bytes": 6993,
         "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
       },
+      "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+        "bytes": 1776,
+        "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+      },
+      "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+        "bytes": 4852,
+        "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+      },
+      "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+        "bytes": 197554,
+        "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+      },
+      "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+        "bytes": 27139,
+        "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+      },
       "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
         "bytes": 13714,
         "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -16622,6 +16954,22 @@
       "hia/platform/bench/main_build.py": {
         "bytes": 20825,
         "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+      },
+      "hia/platform/bench_profile_epoch_text_v1/README.md": {
+        "bytes": 1339,
+        "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+      },
+      "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+        "bytes": 3276,
+        "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+      },
+      "hia/platform/bench_profile_report_v1/README.md": {
+        "bytes": 2417,
+        "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+      },
+      "hia/platform/bench_profile_report_v1/build_static.py": {
+        "bytes": 3623,
+        "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
       },
       "hia/platform/build.py": {
         "bytes": 11808,
@@ -17190,6 +17538,38 @@
       "hia/platform/node_initialization_successor_v1/rebind.py": {
         "bytes": 20135,
         "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+      },
+      "hia/platform/node_initialization_successor_v10/README.md": {
+        "bytes": 709,
+        "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+      },
+      "hia/platform/node_initialization_successor_v10/admission.py": {
+        "bytes": 17130,
+        "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+      },
+      "hia/platform/node_initialization_successor_v10/baseline.py": {
+        "bytes": 14905,
+        "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+      },
+      "hia/platform/node_initialization_successor_v10/new_roles.py": {
+        "bytes": 4979,
+        "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+      },
+      "hia/platform/node_initialization_successor_v10/rebind.py": {
+        "bytes": 14318,
+        "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+      },
+      "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+        "bytes": 5211,
+        "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+      },
+      "hia/platform/node_initialization_successor_v10/scope.json": {
+        "bytes": 137907,
+        "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+      },
+      "hia/platform/node_initialization_successor_v10/source_census.py": {
+        "bytes": 4380,
+        "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
       },
       "hia/platform/node_initialization_successor_v2/README.md": {
         "bytes": 2092,
@@ -18575,6 +18955,18 @@
         "bytes": 11982,
         "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
       },
+      "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+        "bytes": 5883,
+        "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+      },
+      "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+        "bytes": 5413,
+        "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+      },
+      "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+        "bytes": 11751,
+        "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+      },
       "hia/platform/worker_journal_read/README.md": {
         "bytes": 14749,
         "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -19919,6 +20311,26 @@
         "bytes": 19261,
         "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
       },
+      "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+        "bytes": 2075,
+        "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+      },
+      "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+        "bytes": 4468,
+        "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+      },
+      "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+        "bytes": 5546,
+        "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+      },
+      "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+        "bytes": 8838,
+        "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+      },
+      "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+        "bytes": 686696,
+        "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+      },
       "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
         "bytes": 2889,
         "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -19954,6 +20366,14 @@
       "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
         "bytes": 13574,
         "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+      },
+      "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+        "bytes": 1815,
+        "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+      },
+      "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+        "bytes": 5492,
+        "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
       },
       "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
         "bytes": 5725,
@@ -20003,6 +20423,10 @@
         "bytes": 220614,
         "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
       },
+      "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+        "bytes": 5966,
+        "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+      },
       "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
         "bytes": 521268,
         "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -20010,6 +20434,14 @@
       "hia/qualification/current-cargo-graph-v51/observation.json": {
         "bytes": 187496,
         "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+      },
+      "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+        "bytes": 521558,
+        "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+      },
+      "hia/qualification/current-cargo-graph-v52/observation.json": {
+        "bytes": 197981,
+        "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
       },
       "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
         "bytes": 6869,
@@ -20071,6 +20503,14 @@
         "bytes": 10681,
         "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
       },
+      "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+        "bytes": 2236,
+        "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+      },
+      "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+        "bytes": 22141,
+        "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+      },
       "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
         "bytes": 58525,
         "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -20078,6 +20518,10 @@
       "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
         "bytes": 8138,
         "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+      },
+      "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+        "bytes": 5566,
+        "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
       },
       "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
         "bytes": 10743,
@@ -20431,6 +20875,10 @@
         "bytes": 75687,
         "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
       },
+      "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+        "bytes": 10729,
+        "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+      },
       "hia/qualification/worker-shell-program-20261224-dot/report.json": {
         "bytes": 2316,
         "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -20442,6 +20890,30 @@
       "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
         "bytes": 21855,
         "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+      },
+      "hia/src/bench/decimal.hepta": {
+        "bytes": 30272,
+        "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+      },
+      "hia/src/bench/format_fixed.hepta": {
+        "bytes": 10208,
+        "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+      },
+      "hia/src/bench/format_value.hepta": {
+        "bytes": 4024,
+        "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+      },
+      "hia/src/bench/logarithm.hepta": {
+        "bytes": 24593,
+        "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+      },
+      "hia/src/bench/profile.hepta": {
+        "bytes": 41715,
+        "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+      },
+      "hia/src/bench/report.hepta": {
+        "bytes": 190088,
+        "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
       },
       "hia/src/bench/text.hepta": {
         "bytes": 15039,
@@ -20543,6 +21015,10 @@
         "bytes": 19160,
         "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
       },
+      "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+        "bytes": 113556,
+        "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+      },
       "hia/src/math/binary64.hepta": {
         "bytes": 21416,
         "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -20554,6 +21030,10 @@
       "hia/src/oracle/values.hepta": {
         "bytes": 180671,
         "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+      },
+      "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+        "bytes": 121791,
+        "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
       },
       "hia/src/protocol/state_root_partition_projection.hepta": {
         "bytes": 10261,
@@ -20907,6 +21387,10 @@
         "bytes": 22133,
         "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
       },
+      "hia/tests/benchmark_da_cell_tensor_stream.py": {
+        "bytes": 4385,
+        "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+      },
       "hia/tests/cell_held_rows_original.py": {
         "bytes": 8847,
         "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -20923,6 +21407,30 @@
         "bytes": 13798,
         "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
       },
+      "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+        "bytes": 802,
+        "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+      },
+      "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+        "bytes": 1012,
+        "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+      },
+      "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+        "bytes": 1156,
+        "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+      },
+      "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+        "bytes": 14587,
+        "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+      },
+      "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+        "bytes": 46481,
+        "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+      },
+      "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+        "bytes": 7946,
+        "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+      },
       "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
         "bytes": 38660,
         "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -20934,6 +21442,14 @@
       "hia/tests/m05_local_pool_policy_current_v2.py": {
         "bytes": 15029,
         "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+      },
+      "hia/tests/measure_bench_profile_report_cli.py": {
+        "bytes": 4757,
+        "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+      },
+      "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+        "bytes": 5359,
+        "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
       },
       "hia/tests/native_support.py": {
         "bytes": 11826,
@@ -21015,6 +21531,10 @@
         "bytes": 6238,
         "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
       },
+      "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+        "bytes": 326,
+        "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+      },
       "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
         "bytes": 8840,
         "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -21030,6 +21550,14 @@
       "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
         "bytes": 8368,
         "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+      },
+      "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+        "bytes": 2975,
+        "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+      },
+      "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+        "bytes": 4216,
+        "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
       },
       "hia/tests/rust_mempool_pop_reference.rs": {
         "bytes": 3159,
@@ -21070,6 +21598,10 @@
       "hia/tests/rust_node_init_schema_validation_boundary.rs": {
         "bytes": 18951,
         "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+      },
+      "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+        "bytes": 5089,
+        "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
       },
       "hia/tests/rust_pq_public_spki_id_reference.rs": {
         "bytes": 881,
@@ -21119,6 +21651,26 @@
         "bytes": 15803,
         "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
       },
+      "hia/tests/tensor_layout_original.py": {
+        "bytes": 5675,
+        "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+      },
+      "hia/tests/tensor_stream_readback_composed_v2.py": {
+        "bytes": 5388,
+        "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+      },
+      "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+        "bytes": 4158,
+        "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+      },
+      "hia/tests/test_bench_report.py": {
+        "bytes": 31398,
+        "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+      },
+      "hia/tests/test_bench_report_fixed_point.py": {
+        "bytes": 14963,
+        "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+      },
       "hia/tests/test_cell_held_rows.py": {
         "bytes": 7851,
         "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -21126,6 +21678,10 @@
       "hia/tests/test_cell_original_source_v2.py": {
         "bytes": 1532,
         "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+      },
+      "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+        "bytes": 2408,
+        "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
       },
       "hia/tests/test_component_partition.py": {
         "bytes": 238790,
@@ -21162,6 +21718,22 @@
       "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
         "bytes": 7324,
         "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+      },
+      "hia/tests/test_da_cell_tensor_reader_framing.py": {
+        "bytes": 10151,
+        "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+      },
+      "hia/tests/test_da_cell_tensor_stream_readback.py": {
+        "bytes": 5935,
+        "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+      },
+      "hia/tests/test_da_chunk_inclusion_path.py": {
+        "bytes": 11257,
+        "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+      },
+      "hia/tests/test_da_protocol_context.py": {
+        "bytes": 7605,
+        "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
       },
       "hia/tests/test_ed25519.py": {
         "bytes": 16584,
@@ -21311,6 +21883,10 @@
         "bytes": 3459,
         "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
       },
+      "hia/tests/test_node_initialization_successor_v10.py": {
+        "bytes": 826,
+        "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+      },
       "hia/tests/test_node_initialization_successor_v2.py": {
         "bytes": 5102,
         "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -21362,6 +21938,10 @@
       "hia/tests/test_oracle_current_v2.py": {
         "bytes": 37312,
         "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+      },
+      "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+        "bytes": 9698,
+        "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
       },
       "hia/tests/test_platform_cleanup.py": {
         "bytes": 9301,
@@ -21971,6 +22551,10 @@
         "bytes": 7293,
         "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
       },
+      "hia/tools/run_checkpoint_cli_candidate.py": {
+        "bytes": 6332,
+        "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+      },
       "hia/tools/test_batch_ci.py": {
         "bytes": 26192,
         "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -22004,8 +22588,8 @@
         "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
       },
       "scripts/ci/check_pq_research_integration.py": {
-        "bytes": 125549,
-        "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+        "bytes": 125826,
+        "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
       },
       "scripts/ci/ci_job.sh": {
         "bytes": 47615,
@@ -22030,6 +22614,10 @@
       "scripts/ci/hia_exact_ci_graph_v51.py": {
         "bytes": 21560,
         "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+      },
+      "scripts/ci/hia_exact_ci_graph_v52.py": {
+        "bytes": 16249,
+        "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
       },
       "scripts/ci/hia_m00_market_reputation_native_replay.py": {
         "bytes": 17513,
@@ -22146,6 +22734,10 @@
       "scripts/ci/test_hia_exact_ci_graph_v51.py": {
         "bytes": 9022,
         "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+      },
+      "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+        "bytes": 11064,
+        "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
       },
       "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
         "bytes": 4330,
@@ -22274,6 +22866,10 @@
       "scripts/ci/test_w1_qrom_closure_current_controls.py": {
         "bytes": 73407,
         "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+      },
+      "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+        "bytes": 1343,
+        "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
       },
       "scripts/decode_llm_public_boolq_parquet.py": {
         "bytes": 2241,
@@ -22464,12 +23060,40 @@
         "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
       },
       "trillionnium/crates/trnm-bench/Cargo.toml": {
-        "bytes": 341,
-        "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+        "bytes": 568,
+        "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+      },
+      "trillionnium/crates/trnm-bench/build.rs": {
+        "bytes": 12542,
+        "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+      },
+      "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+        "bytes": 38897,
+        "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+      },
+      "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+        "bytes": 733269,
+        "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
       },
       "trillionnium/crates/trnm-bench/src/main.rs": {
-        "bytes": 46481,
-        "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+        "bytes": 54918,
+        "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+      },
+      "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+        "bytes": 4163,
+        "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+      },
+      "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+        "bytes": 11235,
+        "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+      },
+      "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+        "bytes": 3498,
+        "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+      },
+      "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+        "bytes": 5067,
+        "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
       },
       "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
         "bytes": 1076,
@@ -31221,9 +31845,9 @@
           "bytes": 9040,
           "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
         },
-        ".github/workflows/hia-current-cargo-graph-v51.yml": {
-          "bytes": 5966,
-          "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+        ".github/workflows/hia-current-cargo-graph-v52.yml": {
+          "bytes": 6278,
+          "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
         },
         ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
           "bytes": 4509,
@@ -31314,8 +31938,8 @@
           "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
         },
         "config/hia-migration-additions-v2.json": {
-          "bytes": 293146,
-          "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+          "bytes": 298035,
+          "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
         },
         "config/hia-migration-v1.json": {
           "bytes": 613313,
@@ -31384,6 +32008,10 @@
         "config/pon/hia-current-cargo-graph-v51.json": {
           "bytes": 158094,
           "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+        },
+        "config/pon/hia-current-cargo-graph-v52.json": {
+          "bytes": 154237,
+          "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
         },
         "config/pon/integer-factor-candidate-v2.json": {
           "bytes": 977,
@@ -31482,8 +32110,8 @@
           "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
         },
         "config/pon/pq-cross-branch-corpus-v1.json": {
-          "bytes": 920096,
-          "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+          "bytes": 925439,
+          "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
         },
         "config/pon/pq-initial-root-material-required-tests-v1.json": {
           "bytes": 11991,
@@ -31782,8 +32410,8 @@
           "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
         },
         "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-          "bytes": 1896092,
-          "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+          "bytes": 1898797,
+          "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
         },
         "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
           "bytes": 7023,
@@ -31885,6 +32513,22 @@
           "bytes": 6993,
           "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
         },
+        "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+          "bytes": 1776,
+          "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+        },
+        "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+          "bytes": 4852,
+          "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+        },
+        "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+          "bytes": 197554,
+          "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+        },
+        "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+          "bytes": 27139,
+          "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+        },
         "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
           "bytes": 13714,
           "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -31924,6 +32568,22 @@
         "hia/platform/bench/main_build.py": {
           "bytes": 20825,
           "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+        },
+        "hia/platform/bench_profile_epoch_text_v1/README.md": {
+          "bytes": 1339,
+          "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+        },
+        "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+          "bytes": 3276,
+          "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+        },
+        "hia/platform/bench_profile_report_v1/README.md": {
+          "bytes": 2417,
+          "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+        },
+        "hia/platform/bench_profile_report_v1/build_static.py": {
+          "bytes": 3623,
+          "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
         },
         "hia/platform/build.py": {
           "bytes": 11808,
@@ -32492,6 +33152,38 @@
         "hia/platform/node_initialization_successor_v1/rebind.py": {
           "bytes": 20135,
           "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+        },
+        "hia/platform/node_initialization_successor_v10/README.md": {
+          "bytes": 709,
+          "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+        },
+        "hia/platform/node_initialization_successor_v10/admission.py": {
+          "bytes": 17130,
+          "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+        },
+        "hia/platform/node_initialization_successor_v10/baseline.py": {
+          "bytes": 14905,
+          "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+        },
+        "hia/platform/node_initialization_successor_v10/new_roles.py": {
+          "bytes": 4979,
+          "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+        },
+        "hia/platform/node_initialization_successor_v10/rebind.py": {
+          "bytes": 14318,
+          "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+        },
+        "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+          "bytes": 5211,
+          "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+        },
+        "hia/platform/node_initialization_successor_v10/scope.json": {
+          "bytes": 137907,
+          "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+        },
+        "hia/platform/node_initialization_successor_v10/source_census.py": {
+          "bytes": 4380,
+          "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
         },
         "hia/platform/node_initialization_successor_v2/README.md": {
           "bytes": 2092,
@@ -33877,6 +34569,18 @@
           "bytes": 11982,
           "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
         },
+        "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+          "bytes": 5883,
+          "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+        },
+        "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+          "bytes": 5413,
+          "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+        },
+        "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+          "bytes": 11751,
+          "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+        },
         "hia/platform/worker_journal_read/README.md": {
           "bytes": 14749,
           "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -35221,6 +35925,26 @@
           "bytes": 19261,
           "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
         },
+        "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+          "bytes": 2075,
+          "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+        },
+        "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+          "bytes": 4468,
+          "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+        },
+        "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+          "bytes": 5546,
+          "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+        },
+        "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+          "bytes": 8838,
+          "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+        },
+        "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+          "bytes": 686696,
+          "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+        },
         "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
           "bytes": 2889,
           "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -35256,6 +35980,14 @@
         "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
           "bytes": 13574,
           "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+        },
+        "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+          "bytes": 1815,
+          "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+        },
+        "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+          "bytes": 5492,
+          "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
         },
         "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
           "bytes": 5725,
@@ -35305,6 +36037,10 @@
           "bytes": 220614,
           "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
         },
+        "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+          "bytes": 5966,
+          "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+        },
         "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
           "bytes": 521268,
           "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -35312,6 +36048,14 @@
         "hia/qualification/current-cargo-graph-v51/observation.json": {
           "bytes": 187496,
           "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+        },
+        "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+          "bytes": 521558,
+          "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+        },
+        "hia/qualification/current-cargo-graph-v52/observation.json": {
+          "bytes": 197981,
+          "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
         },
         "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
           "bytes": 6869,
@@ -35373,6 +36117,14 @@
           "bytes": 10681,
           "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
         },
+        "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+          "bytes": 2236,
+          "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+        },
+        "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+          "bytes": 22141,
+          "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+        },
         "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
           "bytes": 58525,
           "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -35380,6 +36132,10 @@
         "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
           "bytes": 8138,
           "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+        },
+        "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+          "bytes": 5566,
+          "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
         },
         "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
           "bytes": 10743,
@@ -35733,6 +36489,10 @@
           "bytes": 75687,
           "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
         },
+        "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+          "bytes": 10729,
+          "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+        },
         "hia/qualification/worker-shell-program-20261224-dot/report.json": {
           "bytes": 2316,
           "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -35744,6 +36504,30 @@
         "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
           "bytes": 21855,
           "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+        },
+        "hia/src/bench/decimal.hepta": {
+          "bytes": 30272,
+          "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+        },
+        "hia/src/bench/format_fixed.hepta": {
+          "bytes": 10208,
+          "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+        },
+        "hia/src/bench/format_value.hepta": {
+          "bytes": 4024,
+          "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+        },
+        "hia/src/bench/logarithm.hepta": {
+          "bytes": 24593,
+          "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+        },
+        "hia/src/bench/profile.hepta": {
+          "bytes": 41715,
+          "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+        },
+        "hia/src/bench/report.hepta": {
+          "bytes": 190088,
+          "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
         },
         "hia/src/bench/text.hepta": {
           "bytes": 15039,
@@ -35845,6 +36629,10 @@
           "bytes": 19160,
           "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
         },
+        "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+          "bytes": 113556,
+          "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+        },
         "hia/src/math/binary64.hepta": {
           "bytes": 21416,
           "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -35856,6 +36644,10 @@
         "hia/src/oracle/values.hepta": {
           "bytes": 180671,
           "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+        },
+        "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+          "bytes": 121791,
+          "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
         },
         "hia/src/protocol/state_root_partition_projection.hepta": {
           "bytes": 10261,
@@ -36209,6 +37001,10 @@
           "bytes": 22133,
           "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
         },
+        "hia/tests/benchmark_da_cell_tensor_stream.py": {
+          "bytes": 4385,
+          "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+        },
         "hia/tests/cell_held_rows_original.py": {
           "bytes": 8847,
           "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -36225,6 +37021,30 @@
           "bytes": 13798,
           "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
         },
+        "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+          "bytes": 802,
+          "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+        },
+        "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+          "bytes": 1012,
+          "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+        },
+        "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+          "bytes": 1156,
+          "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+        },
+        "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+          "bytes": 14587,
+          "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+        },
+        "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+          "bytes": 46481,
+          "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+        },
+        "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+          "bytes": 7946,
+          "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+        },
         "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
           "bytes": 38660,
           "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -36236,6 +37056,14 @@
         "hia/tests/m05_local_pool_policy_current_v2.py": {
           "bytes": 15029,
           "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+        },
+        "hia/tests/measure_bench_profile_report_cli.py": {
+          "bytes": 4757,
+          "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+        },
+        "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+          "bytes": 5359,
+          "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
         },
         "hia/tests/native_support.py": {
           "bytes": 11826,
@@ -36317,6 +37145,10 @@
           "bytes": 6238,
           "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
         },
+        "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+          "bytes": 326,
+          "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+        },
         "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
           "bytes": 8840,
           "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -36332,6 +37164,14 @@
         "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
           "bytes": 8368,
           "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+        },
+        "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+          "bytes": 2975,
+          "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+        },
+        "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+          "bytes": 4216,
+          "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
         },
         "hia/tests/rust_mempool_pop_reference.rs": {
           "bytes": 3159,
@@ -36372,6 +37212,10 @@
         "hia/tests/rust_node_init_schema_validation_boundary.rs": {
           "bytes": 18951,
           "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+        },
+        "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+          "bytes": 5089,
+          "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
         },
         "hia/tests/rust_pq_public_spki_id_reference.rs": {
           "bytes": 881,
@@ -36421,6 +37265,26 @@
           "bytes": 15803,
           "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
         },
+        "hia/tests/tensor_layout_original.py": {
+          "bytes": 5675,
+          "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+        },
+        "hia/tests/tensor_stream_readback_composed_v2.py": {
+          "bytes": 5388,
+          "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+        },
+        "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+          "bytes": 4158,
+          "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+        },
+        "hia/tests/test_bench_report.py": {
+          "bytes": 31398,
+          "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+        },
+        "hia/tests/test_bench_report_fixed_point.py": {
+          "bytes": 14963,
+          "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+        },
         "hia/tests/test_cell_held_rows.py": {
           "bytes": 7851,
           "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -36428,6 +37292,10 @@
         "hia/tests/test_cell_original_source_v2.py": {
           "bytes": 1532,
           "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+        },
+        "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+          "bytes": 2408,
+          "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
         },
         "hia/tests/test_component_partition.py": {
           "bytes": 238790,
@@ -36464,6 +37332,22 @@
         "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
           "bytes": 7324,
           "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+        },
+        "hia/tests/test_da_cell_tensor_reader_framing.py": {
+          "bytes": 10151,
+          "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+        },
+        "hia/tests/test_da_cell_tensor_stream_readback.py": {
+          "bytes": 5935,
+          "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+        },
+        "hia/tests/test_da_chunk_inclusion_path.py": {
+          "bytes": 11257,
+          "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+        },
+        "hia/tests/test_da_protocol_context.py": {
+          "bytes": 7605,
+          "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
         },
         "hia/tests/test_ed25519.py": {
           "bytes": 16584,
@@ -36613,6 +37497,10 @@
           "bytes": 3459,
           "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
         },
+        "hia/tests/test_node_initialization_successor_v10.py": {
+          "bytes": 826,
+          "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+        },
         "hia/tests/test_node_initialization_successor_v2.py": {
           "bytes": 5102,
           "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -36664,6 +37552,10 @@
         "hia/tests/test_oracle_current_v2.py": {
           "bytes": 37312,
           "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+        },
+        "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+          "bytes": 9698,
+          "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
         },
         "hia/tests/test_platform_cleanup.py": {
           "bytes": 9301,
@@ -37273,6 +38165,10 @@
           "bytes": 7293,
           "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
         },
+        "hia/tools/run_checkpoint_cli_candidate.py": {
+          "bytes": 6332,
+          "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+        },
         "hia/tools/test_batch_ci.py": {
           "bytes": 26192,
           "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -37306,8 +38202,8 @@
           "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
         },
         "scripts/ci/check_pq_research_integration.py": {
-          "bytes": 125549,
-          "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+          "bytes": 125826,
+          "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
         },
         "scripts/ci/ci_job.sh": {
           "bytes": 47615,
@@ -37332,6 +38228,10 @@
         "scripts/ci/hia_exact_ci_graph_v51.py": {
           "bytes": 21560,
           "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+        },
+        "scripts/ci/hia_exact_ci_graph_v52.py": {
+          "bytes": 16249,
+          "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
         },
         "scripts/ci/hia_m00_market_reputation_native_replay.py": {
           "bytes": 17513,
@@ -37448,6 +38348,10 @@
         "scripts/ci/test_hia_exact_ci_graph_v51.py": {
           "bytes": 9022,
           "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+        },
+        "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+          "bytes": 11064,
+          "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
         },
         "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
           "bytes": 4330,
@@ -37576,6 +38480,10 @@
         "scripts/ci/test_w1_qrom_closure_current_controls.py": {
           "bytes": 73407,
           "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+        },
+        "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+          "bytes": 1343,
+          "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
         },
         "scripts/decode_llm_public_boolq_parquet.py": {
           "bytes": 2241,
@@ -37766,12 +38674,40 @@
           "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
         },
         "trillionnium/crates/trnm-bench/Cargo.toml": {
-          "bytes": 341,
-          "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+          "bytes": 568,
+          "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+        },
+        "trillionnium/crates/trnm-bench/build.rs": {
+          "bytes": 12542,
+          "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+        },
+        "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+          "bytes": 38897,
+          "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+        },
+        "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+          "bytes": 733269,
+          "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
         },
         "trillionnium/crates/trnm-bench/src/main.rs": {
-          "bytes": 46481,
-          "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+          "bytes": 54918,
+          "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+        },
+        "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+          "bytes": 4163,
+          "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+        },
+        "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+          "bytes": 11235,
+          "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+        },
+        "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+          "bytes": 3498,
+          "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+        },
+        "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+          "bytes": 5067,
+          "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
         },
         "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
           "bytes": 1076,
@@ -46452,9 +47388,9 @@
             "bytes": 9040,
             "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
           },
-          ".github/workflows/hia-current-cargo-graph-v51.yml": {
-            "bytes": 5966,
-            "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+          ".github/workflows/hia-current-cargo-graph-v52.yml": {
+            "bytes": 6278,
+            "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
           },
           ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
             "bytes": 4509,
@@ -46545,8 +47481,8 @@
             "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
           },
           "config/hia-migration-additions-v2.json": {
-            "bytes": 293146,
-            "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+            "bytes": 298035,
+            "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
           },
           "config/hia-migration-v1.json": {
             "bytes": 613313,
@@ -46615,6 +47551,10 @@
           "config/pon/hia-current-cargo-graph-v51.json": {
             "bytes": 158094,
             "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+          },
+          "config/pon/hia-current-cargo-graph-v52.json": {
+            "bytes": 154237,
+            "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
           },
           "config/pon/integer-factor-candidate-v2.json": {
             "bytes": 977,
@@ -46713,8 +47653,8 @@
             "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
           },
           "config/pon/pq-cross-branch-corpus-v1.json": {
-            "bytes": 920096,
-            "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+            "bytes": 925439,
+            "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
           },
           "config/pon/pq-initial-root-material-required-tests-v1.json": {
             "bytes": 11991,
@@ -47013,8 +47953,8 @@
             "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
           },
           "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-            "bytes": 1896092,
-            "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+            "bytes": 1898797,
+            "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
           },
           "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
             "bytes": 7023,
@@ -47116,6 +48056,22 @@
             "bytes": 6993,
             "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
           },
+          "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+            "bytes": 1776,
+            "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+          },
+          "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+            "bytes": 4852,
+            "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+          },
+          "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+            "bytes": 197554,
+            "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+          },
+          "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+            "bytes": 27139,
+            "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+          },
           "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
             "bytes": 13714,
             "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -47155,6 +48111,22 @@
           "hia/platform/bench/main_build.py": {
             "bytes": 20825,
             "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+          },
+          "hia/platform/bench_profile_epoch_text_v1/README.md": {
+            "bytes": 1339,
+            "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+          },
+          "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+            "bytes": 3276,
+            "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+          },
+          "hia/platform/bench_profile_report_v1/README.md": {
+            "bytes": 2417,
+            "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+          },
+          "hia/platform/bench_profile_report_v1/build_static.py": {
+            "bytes": 3623,
+            "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
           },
           "hia/platform/build.py": {
             "bytes": 11808,
@@ -47723,6 +48695,38 @@
           "hia/platform/node_initialization_successor_v1/rebind.py": {
             "bytes": 20135,
             "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+          },
+          "hia/platform/node_initialization_successor_v10/README.md": {
+            "bytes": 709,
+            "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+          },
+          "hia/platform/node_initialization_successor_v10/admission.py": {
+            "bytes": 17130,
+            "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+          },
+          "hia/platform/node_initialization_successor_v10/baseline.py": {
+            "bytes": 14905,
+            "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+          },
+          "hia/platform/node_initialization_successor_v10/new_roles.py": {
+            "bytes": 4979,
+            "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+          },
+          "hia/platform/node_initialization_successor_v10/rebind.py": {
+            "bytes": 14318,
+            "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+          },
+          "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+            "bytes": 5211,
+            "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+          },
+          "hia/platform/node_initialization_successor_v10/scope.json": {
+            "bytes": 137907,
+            "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+          },
+          "hia/platform/node_initialization_successor_v10/source_census.py": {
+            "bytes": 4380,
+            "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
           },
           "hia/platform/node_initialization_successor_v2/README.md": {
             "bytes": 2092,
@@ -49108,6 +50112,18 @@
             "bytes": 11982,
             "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
           },
+          "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+            "bytes": 5883,
+            "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+          },
+          "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+            "bytes": 5413,
+            "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+          },
+          "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+            "bytes": 11751,
+            "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+          },
           "hia/platform/worker_journal_read/README.md": {
             "bytes": 14749,
             "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -50452,6 +51468,26 @@
             "bytes": 19261,
             "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
           },
+          "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+            "bytes": 2075,
+            "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+          },
+          "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+            "bytes": 4468,
+            "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+          },
+          "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+            "bytes": 5546,
+            "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+          },
+          "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+            "bytes": 8838,
+            "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+          },
+          "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+            "bytes": 686696,
+            "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+          },
           "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
             "bytes": 2889,
             "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -50487,6 +51523,14 @@
           "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
             "bytes": 13574,
             "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+          },
+          "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+            "bytes": 1815,
+            "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+          },
+          "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+            "bytes": 5492,
+            "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
           },
           "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
             "bytes": 5725,
@@ -50536,6 +51580,10 @@
             "bytes": 220614,
             "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
           },
+          "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+            "bytes": 5966,
+            "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+          },
           "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
             "bytes": 521268,
             "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -50543,6 +51591,14 @@
           "hia/qualification/current-cargo-graph-v51/observation.json": {
             "bytes": 187496,
             "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+          },
+          "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+            "bytes": 521558,
+            "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+          },
+          "hia/qualification/current-cargo-graph-v52/observation.json": {
+            "bytes": 197981,
+            "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
           },
           "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
             "bytes": 6869,
@@ -50604,6 +51660,14 @@
             "bytes": 10681,
             "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
           },
+          "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+            "bytes": 2236,
+            "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+          },
+          "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+            "bytes": 22141,
+            "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+          },
           "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
             "bytes": 58525,
             "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -50611,6 +51675,10 @@
           "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
             "bytes": 8138,
             "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+          },
+          "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+            "bytes": 5566,
+            "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
           },
           "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
             "bytes": 10743,
@@ -50964,6 +52032,10 @@
             "bytes": 75687,
             "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
           },
+          "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+            "bytes": 10729,
+            "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+          },
           "hia/qualification/worker-shell-program-20261224-dot/report.json": {
             "bytes": 2316,
             "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -50975,6 +52047,30 @@
           "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
             "bytes": 21855,
             "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+          },
+          "hia/src/bench/decimal.hepta": {
+            "bytes": 30272,
+            "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+          },
+          "hia/src/bench/format_fixed.hepta": {
+            "bytes": 10208,
+            "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+          },
+          "hia/src/bench/format_value.hepta": {
+            "bytes": 4024,
+            "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+          },
+          "hia/src/bench/logarithm.hepta": {
+            "bytes": 24593,
+            "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+          },
+          "hia/src/bench/profile.hepta": {
+            "bytes": 41715,
+            "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+          },
+          "hia/src/bench/report.hepta": {
+            "bytes": 190088,
+            "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
           },
           "hia/src/bench/text.hepta": {
             "bytes": 15039,
@@ -51076,6 +52172,10 @@
             "bytes": 19160,
             "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
           },
+          "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+            "bytes": 113556,
+            "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+          },
           "hia/src/math/binary64.hepta": {
             "bytes": 21416,
             "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -51087,6 +52187,10 @@
           "hia/src/oracle/values.hepta": {
             "bytes": 180671,
             "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+          },
+          "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+            "bytes": 121791,
+            "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
           },
           "hia/src/protocol/state_root_partition_projection.hepta": {
             "bytes": 10261,
@@ -51440,6 +52544,10 @@
             "bytes": 22133,
             "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
           },
+          "hia/tests/benchmark_da_cell_tensor_stream.py": {
+            "bytes": 4385,
+            "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+          },
           "hia/tests/cell_held_rows_original.py": {
             "bytes": 8847,
             "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -51456,6 +52564,30 @@
             "bytes": 13798,
             "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
           },
+          "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+            "bytes": 802,
+            "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+          },
+          "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+            "bytes": 1012,
+            "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+          },
+          "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+            "bytes": 1156,
+            "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+          },
+          "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+            "bytes": 14587,
+            "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+          },
+          "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+            "bytes": 46481,
+            "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+          },
+          "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+            "bytes": 7946,
+            "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+          },
           "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
             "bytes": 38660,
             "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -51467,6 +52599,14 @@
           "hia/tests/m05_local_pool_policy_current_v2.py": {
             "bytes": 15029,
             "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+          },
+          "hia/tests/measure_bench_profile_report_cli.py": {
+            "bytes": 4757,
+            "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+          },
+          "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+            "bytes": 5359,
+            "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
           },
           "hia/tests/native_support.py": {
             "bytes": 11826,
@@ -51548,6 +52688,10 @@
             "bytes": 6238,
             "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
           },
+          "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+            "bytes": 326,
+            "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+          },
           "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
             "bytes": 8840,
             "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -51563,6 +52707,14 @@
           "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
             "bytes": 8368,
             "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+          },
+          "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+            "bytes": 2975,
+            "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+          },
+          "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+            "bytes": 4216,
+            "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
           },
           "hia/tests/rust_mempool_pop_reference.rs": {
             "bytes": 3159,
@@ -51603,6 +52755,10 @@
           "hia/tests/rust_node_init_schema_validation_boundary.rs": {
             "bytes": 18951,
             "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+          },
+          "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+            "bytes": 5089,
+            "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
           },
           "hia/tests/rust_pq_public_spki_id_reference.rs": {
             "bytes": 881,
@@ -51652,6 +52808,26 @@
             "bytes": 15803,
             "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
           },
+          "hia/tests/tensor_layout_original.py": {
+            "bytes": 5675,
+            "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+          },
+          "hia/tests/tensor_stream_readback_composed_v2.py": {
+            "bytes": 5388,
+            "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+          },
+          "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+            "bytes": 4158,
+            "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+          },
+          "hia/tests/test_bench_report.py": {
+            "bytes": 31398,
+            "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+          },
+          "hia/tests/test_bench_report_fixed_point.py": {
+            "bytes": 14963,
+            "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+          },
           "hia/tests/test_cell_held_rows.py": {
             "bytes": 7851,
             "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -51659,6 +52835,10 @@
           "hia/tests/test_cell_original_source_v2.py": {
             "bytes": 1532,
             "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+          },
+          "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+            "bytes": 2408,
+            "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
           },
           "hia/tests/test_component_partition.py": {
             "bytes": 238790,
@@ -51695,6 +52875,22 @@
           "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
             "bytes": 7324,
             "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+          },
+          "hia/tests/test_da_cell_tensor_reader_framing.py": {
+            "bytes": 10151,
+            "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+          },
+          "hia/tests/test_da_cell_tensor_stream_readback.py": {
+            "bytes": 5935,
+            "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+          },
+          "hia/tests/test_da_chunk_inclusion_path.py": {
+            "bytes": 11257,
+            "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+          },
+          "hia/tests/test_da_protocol_context.py": {
+            "bytes": 7605,
+            "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
           },
           "hia/tests/test_ed25519.py": {
             "bytes": 16584,
@@ -51844,6 +53040,10 @@
             "bytes": 3459,
             "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
           },
+          "hia/tests/test_node_initialization_successor_v10.py": {
+            "bytes": 826,
+            "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+          },
           "hia/tests/test_node_initialization_successor_v2.py": {
             "bytes": 5102,
             "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -51895,6 +53095,10 @@
           "hia/tests/test_oracle_current_v2.py": {
             "bytes": 37312,
             "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+          },
+          "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+            "bytes": 9698,
+            "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
           },
           "hia/tests/test_platform_cleanup.py": {
             "bytes": 9301,
@@ -52504,6 +53708,10 @@
             "bytes": 7293,
             "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
           },
+          "hia/tools/run_checkpoint_cli_candidate.py": {
+            "bytes": 6332,
+            "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+          },
           "hia/tools/test_batch_ci.py": {
             "bytes": 26192,
             "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -52537,8 +53745,8 @@
             "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
           },
           "scripts/ci/check_pq_research_integration.py": {
-            "bytes": 125549,
-            "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+            "bytes": 125826,
+            "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
           },
           "scripts/ci/ci_job.sh": {
             "bytes": 47615,
@@ -52563,6 +53771,10 @@
           "scripts/ci/hia_exact_ci_graph_v51.py": {
             "bytes": 21560,
             "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+          },
+          "scripts/ci/hia_exact_ci_graph_v52.py": {
+            "bytes": 16249,
+            "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
           },
           "scripts/ci/hia_m00_market_reputation_native_replay.py": {
             "bytes": 17513,
@@ -52679,6 +53891,10 @@
           "scripts/ci/test_hia_exact_ci_graph_v51.py": {
             "bytes": 9022,
             "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+          },
+          "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+            "bytes": 11064,
+            "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
           },
           "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
             "bytes": 4330,
@@ -52807,6 +54023,10 @@
           "scripts/ci/test_w1_qrom_closure_current_controls.py": {
             "bytes": 73407,
             "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+          },
+          "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+            "bytes": 1343,
+            "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
           },
           "scripts/decode_llm_public_boolq_parquet.py": {
             "bytes": 2241,
@@ -52997,12 +54217,40 @@
             "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
           },
           "trillionnium/crates/trnm-bench/Cargo.toml": {
-            "bytes": 341,
-            "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+            "bytes": 568,
+            "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+          },
+          "trillionnium/crates/trnm-bench/build.rs": {
+            "bytes": 12542,
+            "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+          },
+          "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+            "bytes": 38897,
+            "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+          },
+          "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+            "bytes": 733269,
+            "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
           },
           "trillionnium/crates/trnm-bench/src/main.rs": {
-            "bytes": 46481,
-            "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+            "bytes": 54918,
+            "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+          },
+          "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+            "bytes": 4163,
+            "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+          },
+          "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+            "bytes": 11235,
+            "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+          },
+          "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+            "bytes": 3498,
+            "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+          },
+          "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+            "bytes": 5067,
+            "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
           },
           "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
             "bytes": 1076,
@@ -61612,9 +62860,9 @@
               "bytes": 9040,
               "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
             },
-            ".github/workflows/hia-current-cargo-graph-v51.yml": {
-              "bytes": 5966,
-              "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+            ".github/workflows/hia-current-cargo-graph-v52.yml": {
+              "bytes": 6278,
+              "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
             },
             ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
               "bytes": 4509,
@@ -61705,8 +62953,8 @@
               "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
             },
             "config/hia-migration-additions-v2.json": {
-              "bytes": 293146,
-              "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+              "bytes": 298035,
+              "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
             },
             "config/hia-migration-v1.json": {
               "bytes": 613313,
@@ -61775,6 +63023,10 @@
             "config/pon/hia-current-cargo-graph-v51.json": {
               "bytes": 158094,
               "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+            },
+            "config/pon/hia-current-cargo-graph-v52.json": {
+              "bytes": 154237,
+              "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
             },
             "config/pon/integer-factor-candidate-v2.json": {
               "bytes": 977,
@@ -61873,8 +63125,8 @@
               "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
             },
             "config/pon/pq-cross-branch-corpus-v1.json": {
-              "bytes": 920096,
-              "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+              "bytes": 925439,
+              "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
             },
             "config/pon/pq-initial-root-material-required-tests-v1.json": {
               "bytes": 11991,
@@ -62173,8 +63425,8 @@
               "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
             },
             "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-              "bytes": 1896092,
-              "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+              "bytes": 1898797,
+              "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
             },
             "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
               "bytes": 7023,
@@ -62276,6 +63528,22 @@
               "bytes": 6993,
               "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
             },
+            "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+              "bytes": 1776,
+              "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+            },
+            "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+              "bytes": 4852,
+              "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+            },
+            "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+              "bytes": 197554,
+              "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+            },
+            "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+              "bytes": 27139,
+              "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+            },
             "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
               "bytes": 13714,
               "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -62315,6 +63583,22 @@
             "hia/platform/bench/main_build.py": {
               "bytes": 20825,
               "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+            },
+            "hia/platform/bench_profile_epoch_text_v1/README.md": {
+              "bytes": 1339,
+              "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+            },
+            "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+              "bytes": 3276,
+              "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+            },
+            "hia/platform/bench_profile_report_v1/README.md": {
+              "bytes": 2417,
+              "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+            },
+            "hia/platform/bench_profile_report_v1/build_static.py": {
+              "bytes": 3623,
+              "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
             },
             "hia/platform/build.py": {
               "bytes": 11808,
@@ -62883,6 +64167,38 @@
             "hia/platform/node_initialization_successor_v1/rebind.py": {
               "bytes": 20135,
               "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+            },
+            "hia/platform/node_initialization_successor_v10/README.md": {
+              "bytes": 709,
+              "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+            },
+            "hia/platform/node_initialization_successor_v10/admission.py": {
+              "bytes": 17130,
+              "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+            },
+            "hia/platform/node_initialization_successor_v10/baseline.py": {
+              "bytes": 14905,
+              "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+            },
+            "hia/platform/node_initialization_successor_v10/new_roles.py": {
+              "bytes": 4979,
+              "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+            },
+            "hia/platform/node_initialization_successor_v10/rebind.py": {
+              "bytes": 14318,
+              "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+            },
+            "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+              "bytes": 5211,
+              "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+            },
+            "hia/platform/node_initialization_successor_v10/scope.json": {
+              "bytes": 137907,
+              "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+            },
+            "hia/platform/node_initialization_successor_v10/source_census.py": {
+              "bytes": 4380,
+              "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
             },
             "hia/platform/node_initialization_successor_v2/README.md": {
               "bytes": 2092,
@@ -64268,6 +65584,18 @@
               "bytes": 11982,
               "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
             },
+            "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+              "bytes": 5883,
+              "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+            },
+            "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+              "bytes": 5413,
+              "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+            },
+            "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+              "bytes": 11751,
+              "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+            },
             "hia/platform/worker_journal_read/README.md": {
               "bytes": 14749,
               "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -65612,6 +66940,26 @@
               "bytes": 19261,
               "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
             },
+            "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+              "bytes": 2075,
+              "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+            },
+            "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+              "bytes": 4468,
+              "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+            },
+            "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+              "bytes": 5546,
+              "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+            },
+            "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+              "bytes": 8838,
+              "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+            },
+            "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+              "bytes": 686696,
+              "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+            },
             "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
               "bytes": 2889,
               "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -65647,6 +66995,14 @@
             "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
               "bytes": 13574,
               "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+            },
+            "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+              "bytes": 1815,
+              "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+            },
+            "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+              "bytes": 5492,
+              "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
             },
             "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
               "bytes": 5725,
@@ -65696,6 +67052,10 @@
               "bytes": 220614,
               "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
             },
+            "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+              "bytes": 5966,
+              "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+            },
             "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
               "bytes": 521268,
               "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -65703,6 +67063,14 @@
             "hia/qualification/current-cargo-graph-v51/observation.json": {
               "bytes": 187496,
               "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+            },
+            "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+              "bytes": 521558,
+              "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+            },
+            "hia/qualification/current-cargo-graph-v52/observation.json": {
+              "bytes": 197981,
+              "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
             },
             "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
               "bytes": 6869,
@@ -65764,6 +67132,14 @@
               "bytes": 10681,
               "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
             },
+            "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+              "bytes": 2236,
+              "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+            },
+            "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+              "bytes": 22141,
+              "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+            },
             "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
               "bytes": 58525,
               "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -65771,6 +67147,10 @@
             "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
               "bytes": 8138,
               "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+            },
+            "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+              "bytes": 5566,
+              "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
             },
             "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
               "bytes": 10743,
@@ -66124,6 +67504,10 @@
               "bytes": 75687,
               "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
             },
+            "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+              "bytes": 10729,
+              "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+            },
             "hia/qualification/worker-shell-program-20261224-dot/report.json": {
               "bytes": 2316,
               "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -66135,6 +67519,30 @@
             "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
               "bytes": 21855,
               "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+            },
+            "hia/src/bench/decimal.hepta": {
+              "bytes": 30272,
+              "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+            },
+            "hia/src/bench/format_fixed.hepta": {
+              "bytes": 10208,
+              "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+            },
+            "hia/src/bench/format_value.hepta": {
+              "bytes": 4024,
+              "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+            },
+            "hia/src/bench/logarithm.hepta": {
+              "bytes": 24593,
+              "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+            },
+            "hia/src/bench/profile.hepta": {
+              "bytes": 41715,
+              "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+            },
+            "hia/src/bench/report.hepta": {
+              "bytes": 190088,
+              "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
             },
             "hia/src/bench/text.hepta": {
               "bytes": 15039,
@@ -66236,6 +67644,10 @@
               "bytes": 19160,
               "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
             },
+            "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+              "bytes": 113556,
+              "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+            },
             "hia/src/math/binary64.hepta": {
               "bytes": 21416,
               "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -66247,6 +67659,10 @@
             "hia/src/oracle/values.hepta": {
               "bytes": 180671,
               "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+            },
+            "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+              "bytes": 121791,
+              "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
             },
             "hia/src/protocol/state_root_partition_projection.hepta": {
               "bytes": 10261,
@@ -66600,6 +68016,10 @@
               "bytes": 22133,
               "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
             },
+            "hia/tests/benchmark_da_cell_tensor_stream.py": {
+              "bytes": 4385,
+              "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+            },
             "hia/tests/cell_held_rows_original.py": {
               "bytes": 8847,
               "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -66616,6 +68036,30 @@
               "bytes": 13798,
               "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
             },
+            "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+              "bytes": 802,
+              "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+            },
+            "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+              "bytes": 1012,
+              "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+            },
+            "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+              "bytes": 1156,
+              "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+            },
+            "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+              "bytes": 14587,
+              "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+            },
+            "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+              "bytes": 46481,
+              "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+            },
+            "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+              "bytes": 7946,
+              "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+            },
             "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
               "bytes": 38660,
               "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -66627,6 +68071,14 @@
             "hia/tests/m05_local_pool_policy_current_v2.py": {
               "bytes": 15029,
               "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+            },
+            "hia/tests/measure_bench_profile_report_cli.py": {
+              "bytes": 4757,
+              "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+            },
+            "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+              "bytes": 5359,
+              "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
             },
             "hia/tests/native_support.py": {
               "bytes": 11826,
@@ -66708,6 +68160,10 @@
               "bytes": 6238,
               "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
             },
+            "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+              "bytes": 326,
+              "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+            },
             "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
               "bytes": 8840,
               "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -66723,6 +68179,14 @@
             "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
               "bytes": 8368,
               "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+            },
+            "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+              "bytes": 2975,
+              "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+            },
+            "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+              "bytes": 4216,
+              "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
             },
             "hia/tests/rust_mempool_pop_reference.rs": {
               "bytes": 3159,
@@ -66763,6 +68227,10 @@
             "hia/tests/rust_node_init_schema_validation_boundary.rs": {
               "bytes": 18951,
               "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+            },
+            "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+              "bytes": 5089,
+              "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
             },
             "hia/tests/rust_pq_public_spki_id_reference.rs": {
               "bytes": 881,
@@ -66812,6 +68280,26 @@
               "bytes": 15803,
               "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
             },
+            "hia/tests/tensor_layout_original.py": {
+              "bytes": 5675,
+              "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+            },
+            "hia/tests/tensor_stream_readback_composed_v2.py": {
+              "bytes": 5388,
+              "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+            },
+            "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+              "bytes": 4158,
+              "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+            },
+            "hia/tests/test_bench_report.py": {
+              "bytes": 31398,
+              "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+            },
+            "hia/tests/test_bench_report_fixed_point.py": {
+              "bytes": 14963,
+              "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+            },
             "hia/tests/test_cell_held_rows.py": {
               "bytes": 7851,
               "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -66819,6 +68307,10 @@
             "hia/tests/test_cell_original_source_v2.py": {
               "bytes": 1532,
               "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+            },
+            "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+              "bytes": 2408,
+              "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
             },
             "hia/tests/test_component_partition.py": {
               "bytes": 238790,
@@ -66855,6 +68347,22 @@
             "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
               "bytes": 7324,
               "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+            },
+            "hia/tests/test_da_cell_tensor_reader_framing.py": {
+              "bytes": 10151,
+              "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+            },
+            "hia/tests/test_da_cell_tensor_stream_readback.py": {
+              "bytes": 5935,
+              "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+            },
+            "hia/tests/test_da_chunk_inclusion_path.py": {
+              "bytes": 11257,
+              "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+            },
+            "hia/tests/test_da_protocol_context.py": {
+              "bytes": 7605,
+              "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
             },
             "hia/tests/test_ed25519.py": {
               "bytes": 16584,
@@ -67004,6 +68512,10 @@
               "bytes": 3459,
               "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
             },
+            "hia/tests/test_node_initialization_successor_v10.py": {
+              "bytes": 826,
+              "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+            },
             "hia/tests/test_node_initialization_successor_v2.py": {
               "bytes": 5102,
               "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -67055,6 +68567,10 @@
             "hia/tests/test_oracle_current_v2.py": {
               "bytes": 37312,
               "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+            },
+            "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+              "bytes": 9698,
+              "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
             },
             "hia/tests/test_platform_cleanup.py": {
               "bytes": 9301,
@@ -67664,6 +69180,10 @@
               "bytes": 7293,
               "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
             },
+            "hia/tools/run_checkpoint_cli_candidate.py": {
+              "bytes": 6332,
+              "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+            },
             "hia/tools/test_batch_ci.py": {
               "bytes": 26192,
               "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -67697,8 +69217,8 @@
               "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
             },
             "scripts/ci/check_pq_research_integration.py": {
-              "bytes": 125549,
-              "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+              "bytes": 125826,
+              "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
             },
             "scripts/ci/ci_job.sh": {
               "bytes": 47615,
@@ -67723,6 +69243,10 @@
             "scripts/ci/hia_exact_ci_graph_v51.py": {
               "bytes": 21560,
               "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+            },
+            "scripts/ci/hia_exact_ci_graph_v52.py": {
+              "bytes": 16249,
+              "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
             },
             "scripts/ci/hia_m00_market_reputation_native_replay.py": {
               "bytes": 17513,
@@ -67839,6 +69363,10 @@
             "scripts/ci/test_hia_exact_ci_graph_v51.py": {
               "bytes": 9022,
               "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+            },
+            "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+              "bytes": 11064,
+              "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
             },
             "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
               "bytes": 4330,
@@ -67967,6 +69495,10 @@
             "scripts/ci/test_w1_qrom_closure_current_controls.py": {
               "bytes": 73407,
               "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+            },
+            "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+              "bytes": 1343,
+              "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
             },
             "scripts/decode_llm_public_boolq_parquet.py": {
               "bytes": 2241,
@@ -68157,12 +69689,40 @@
               "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
             },
             "trillionnium/crates/trnm-bench/Cargo.toml": {
-              "bytes": 341,
-              "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+              "bytes": 568,
+              "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+            },
+            "trillionnium/crates/trnm-bench/build.rs": {
+              "bytes": 12542,
+              "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+            },
+            "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+              "bytes": 38897,
+              "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+            },
+            "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+              "bytes": 733269,
+              "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
             },
             "trillionnium/crates/trnm-bench/src/main.rs": {
-              "bytes": 46481,
-              "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+              "bytes": 54918,
+              "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+            },
+            "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+              "bytes": 4163,
+              "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+            },
+            "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+              "bytes": 11235,
+              "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+            },
+            "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+              "bytes": 3498,
+              "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+            },
+            "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+              "bytes": 5067,
+              "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
             },
             "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
               "bytes": 1076,
@@ -76682,9 +78242,9 @@
                 "bytes": 9040,
                 "sha256": "50bb1d7e005aae32ee6c7c496b1ad19ba440c52b368008a5d5a2df950e4a6018"
               },
-              ".github/workflows/hia-current-cargo-graph-v51.yml": {
-                "bytes": 5966,
-                "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+              ".github/workflows/hia-current-cargo-graph-v52.yml": {
+                "bytes": 6278,
+                "sha256": "72c96d5f0f2348a0f17df5cb9f8e4fa6fb352b8c1f03b7fc22aea57ea4d08854"
               },
               ".github/workflows/hia-m00-market-reputation-native-replay.yml": {
                 "bytes": 4509,
@@ -76775,8 +78335,8 @@
                 "sha256": "0e16c664f1414d256bad31aadb201df508dbf6e52b340fe32a9da47adc79fc31"
               },
               "config/hia-migration-additions-v2.json": {
-                "bytes": 293146,
-                "sha256": "6206ddec9732bd21fed0f12e005f96106e3feaaadbccd1942d0287c4b72e0741"
+                "bytes": 298035,
+                "sha256": "7dd28a6683343a7c1aeb0634a91e2a33e2804d469a03328850a9477deb68ef83"
               },
               "config/hia-migration-v1.json": {
                 "bytes": 613313,
@@ -76845,6 +78405,10 @@
               "config/pon/hia-current-cargo-graph-v51.json": {
                 "bytes": 158094,
                 "sha256": "e476c2bdebdcbb60b415bc67122ce4da504da4dc2422f4f9168076785f4403a2"
+              },
+              "config/pon/hia-current-cargo-graph-v52.json": {
+                "bytes": 154237,
+                "sha256": "e1f300fe65fda5ce3a2084791790fd1f9b07e478d290d9164b8463770bda50f1"
               },
               "config/pon/integer-factor-candidate-v2.json": {
                 "bytes": 977,
@@ -76943,8 +78507,8 @@
                 "sha256": "b4927fe8a5308f347875ec068a82be58694136f16b39ce4d9168add7699d5f1a"
               },
               "config/pon/pq-cross-branch-corpus-v1.json": {
-                "bytes": 920096,
-                "sha256": "e02b3a3735bfe8ef5ce435cabc818cd8113b5fd3051bb46d4c1c1019ece566ec"
+                "bytes": 925439,
+                "sha256": "dc55395de43286814d9687c565a320e96016a7a45a02c21ddb2d8a60130ec3dc"
               },
               "config/pon/pq-initial-root-material-required-tests-v1.json": {
                 "bytes": 11991,
@@ -77243,8 +78807,8 @@
                 "sha256": "0cafe7760dbab1203f56b58aee5c6b8be6859622b52e8f194def15a191d038c6"
               },
               "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
-                "bytes": 1896092,
-                "sha256": "e8b3acddbb13993f58e92206c2382e481bab8da24e70cfef7d4711e4961ab624"
+                "bytes": 1898797,
+                "sha256": "473c8a261f1755cb85505c1e11e432bba49d6cef146a29fc969ffb2ce3b56909"
               },
               "evidence/model-loop-current-7854-20261224/B-frozen-public-task-roster.json": {
                 "bytes": 7023,
@@ -77346,6 +78910,22 @@
                 "bytes": 6993,
                 "sha256": "7412b08ebb1bbdfbdc6d2d6debeb006a8d1375e6a19061b11cc21f70fa1adb7d"
               },
+              "hia/artifacts/bench-profile-epoch-text-v1/static-emission.json": {
+                "bytes": 1776,
+                "sha256": "33ca47551204ba62d4080142cc214410afbd2b72c76142c0e41addb031f5d990"
+              },
+              "hia/artifacts/bench-profile-report-v1/static-emission.json": {
+                "bytes": 4852,
+                "sha256": "faa0867bece9d0fc882d25a88149ea4fbe3c8ddf21cedb783cae2878f17fd057"
+              },
+              "hia/artifacts/bench-profile-three-cost-v1/cost.json": {
+                "bytes": 197554,
+                "sha256": "1b7092a4be146900486f97c38e3d3a7fa313abc25783e86aaf268b16763e538f"
+              },
+              "hia/artifacts/bench-profile-three-cost-v1/observation.json": {
+                "bytes": 27139,
+                "sha256": "9780e2d0236d426642f30974bef05ea3acbd2000a5d4588f06c716c324f649e3"
+              },
               "hia/artifacts/m09-current-sha2-serde157-v1/current-sha2-projection.json": {
                 "bytes": 13714,
                 "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
@@ -77385,6 +78965,22 @@
               "hia/platform/bench/main_build.py": {
                 "bytes": 20825,
                 "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+              },
+              "hia/platform/bench_profile_epoch_text_v1/README.md": {
+                "bytes": 1339,
+                "sha256": "e504406b133e11f5921fcf82b4eda97130ec8d3b7cc0fad9182d7a7a0f9306c3"
+              },
+              "hia/platform/bench_profile_epoch_text_v1/build_static.py": {
+                "bytes": 3276,
+                "sha256": "49b84ba371162b78498b681f279bdc3215d3dd4e90a198ec03e457c0c58ea6d9"
+              },
+              "hia/platform/bench_profile_report_v1/README.md": {
+                "bytes": 2417,
+                "sha256": "891e8a6bffe4552687582c125d3b6fce6ef4c843ff6f3432ce8fe70a319b3850"
+              },
+              "hia/platform/bench_profile_report_v1/build_static.py": {
+                "bytes": 3623,
+                "sha256": "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b"
               },
               "hia/platform/build.py": {
                 "bytes": 11808,
@@ -77953,6 +79549,38 @@
               "hia/platform/node_initialization_successor_v1/rebind.py": {
                 "bytes": 20135,
                 "sha256": "9df093fb6489758f06c7f3175a6589ad82019a1beaa861fafbcec717f9b5c60e"
+              },
+              "hia/platform/node_initialization_successor_v10/README.md": {
+                "bytes": 709,
+                "sha256": "f8a0c2af38b78a1f9706319fc59d82ab89fb323d8fc2280bec36b9f42c88c9ab"
+              },
+              "hia/platform/node_initialization_successor_v10/admission.py": {
+                "bytes": 17130,
+                "sha256": "1d1d740e81acdc616fad89f0a7700bdc49b70429573a423e001851c186da1e2f"
+              },
+              "hia/platform/node_initialization_successor_v10/baseline.py": {
+                "bytes": 14905,
+                "sha256": "61e8e15b438f7c20f89bd5d7b5a5572f6908b1f47b6acbcf467b5d69defc04c6"
+              },
+              "hia/platform/node_initialization_successor_v10/new_roles.py": {
+                "bytes": 4979,
+                "sha256": "0bd6af2a8a206bc930a09a0dcb72ddf435f3617827cfcfba726f385a2950cf22"
+              },
+              "hia/platform/node_initialization_successor_v10/rebind.py": {
+                "bytes": 14318,
+                "sha256": "27430c70369d34f80b7c8ceb26b7efc36ff5fcd0a21d240083f34a3f76bee7d1"
+              },
+              "hia/platform/node_initialization_successor_v10/retained_roles.py": {
+                "bytes": 5211,
+                "sha256": "3cb3c4b33da28d5f86335428a89a4d1b1180f36fb0a2ead7c8ed8dad63566ef5"
+              },
+              "hia/platform/node_initialization_successor_v10/scope.json": {
+                "bytes": 137907,
+                "sha256": "79836b2c543c65105b7da580d3ef141479cbd0a28869779fad27a678f5043a57"
+              },
+              "hia/platform/node_initialization_successor_v10/source_census.py": {
+                "bytes": 4380,
+                "sha256": "b63a9f216a4e0ea12f482a09be3bf33e5941796d05ec9728781fbaabd72a3677"
               },
               "hia/platform/node_initialization_successor_v2/README.md": {
                 "bytes": 2092,
@@ -79338,6 +80966,18 @@
                 "bytes": 11982,
                 "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
               },
+              "hia/platform/worker_journal_owner_value_admission_current_v1/admission.py": {
+                "bytes": 5883,
+                "sha256": "ba71c9b53e8c75ffbccffac95911db700dc12a0a23952a4a915b2902ee508c91"
+              },
+              "hia/platform/worker_journal_owner_value_admission_current_v1/qualify.py": {
+                "bytes": 5413,
+                "sha256": "ee4eace3ffc7f664802458acb19375cc24ea401f048880048b6db25d7ba19cb5"
+              },
+              "hia/platform/worker_journal_owner_value_admission_current_v1/scope.json": {
+                "bytes": 11751,
+                "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+              },
               "hia/platform/worker_journal_read/README.md": {
                 "bytes": 14749,
                 "sha256": "3597a77e5d97d1b9f00427baa0e57b7e4709cfe699eab6bd1380cabf99d77c30"
@@ -80682,6 +82322,26 @@
                 "bytes": 19261,
                 "sha256": "f78eb787375b4c95a509dc8ed3930dbf07787418c605153108bc77cdcc34581b"
               },
+              "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/CONTRACT.md": {
+                "bytes": 2075,
+                "sha256": "44c99c0b10c2d7bfddc4526e2683d79a1bc009e15cbca52dd630a9d85cd7f6b9"
+              },
+              "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-cost.json": {
+                "bytes": 4468,
+                "sha256": "b32a62c63ecea302e30b558b01590561bf249c26fa59f9afbb5bd0e03da09dad"
+              },
+              "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/current-reference.json": {
+                "bytes": 5546,
+                "sha256": "23059aa46235eb6dc79e0a15b708a92fcede048940303ec4733e9b297dfe0938"
+              },
+              "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/observation.json": {
+                "bytes": 8838,
+                "sha256": "512cec6399910a9475efa1f38862531d453dadcfdaffb0880371566bd0c93c98"
+              },
+              "hia/qualification/chain-v10-m09-tensor-stream-selfcontained-serde157-20261224/original-copy-scope-roster.json": {
+                "bytes": 686696,
+                "sha256": "2e5d3a6c6078afd4602f044337f167501acc604429c9839df3c84174659e9362"
+              },
               "hia/qualification/chain-v3-existing-native-full-root-large-performance-20261224/observation.json": {
                 "bytes": 2889,
                 "sha256": "2ef693cd31ab18312e4852b1cc24106a86b1923765a924ac4a8da5578d79d312"
@@ -80717,6 +82377,14 @@
               "hia/qualification/chain-v3-witness-physical-volume-diagnostic-20261224/observation.json": {
                 "bytes": 13574,
                 "sha256": "fb29891664d06d443d867ee34ece39068e27156b4260a060564a3edb45ff5caa"
+              },
+              "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/CONTRACT.md": {
+                "bytes": 1815,
+                "sha256": "3a736a183174a2feee13d0f95ad767a4935c7b3aedadc6cd0b21c0f6046694af"
+              },
+              "hia/qualification/chain-v8-m09-tensor-stream-readback-20261224/observation.json": {
+                "bytes": 5492,
+                "sha256": "31a198a59a81552fd25205a7088217d2910bfbbad1f1d433dfe8df7f899755c6"
               },
               "hia/qualification/chain-v9-auth-adjacent-parent-encoding-narrow-production-candidate-actual-20261224/observation.json": {
                 "bytes": 5725,
@@ -80766,6 +82434,10 @@
                 "bytes": 220614,
                 "sha256": "201d86d9eaa8d78912bf0588d1943ca4aee8af21d0d0c8c925db24a48add0de5"
               },
+              "hia/qualification/current-cargo-graph-v51/historical-workflow.yml": {
+                "bytes": 5966,
+                "sha256": "1f9a3056c2009e302befd178b3c3ef79d980d2c0a52a9b1c036a13f9215f34da"
+              },
               "hia/qualification/current-cargo-graph-v51/normalized-graphs.json.gz": {
                 "bytes": 521268,
                 "sha256": "f0e206c96c1c695d1bfddef722773b57bb086f7d1f9bbe288e3f317d5c64fbc1"
@@ -80773,6 +82445,14 @@
               "hia/qualification/current-cargo-graph-v51/observation.json": {
                 "bytes": 187496,
                 "sha256": "38c39ae4ff0d3f2badbcafbea1f6c3899f94aa288d6bdadb0b6cd39ddb7cb35c"
+              },
+              "hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz": {
+                "bytes": 521558,
+                "sha256": "450a04837e448785639e1cc0a1b349f1678155ec1b1c752dbc6ddc86ada18d29"
+              },
+              "hia/qualification/current-cargo-graph-v52/observation.json": {
+                "bytes": 197981,
+                "sha256": "1b1e47d8cd8ec455dbf90c39374a675bc4680a319bee0422ffd5115821adc253"
               },
               "hia/qualification/current-rust-policy-serde157-v9-dot/observation.json": {
                 "bytes": 6869,
@@ -80834,6 +82514,14 @@
                 "bytes": 10681,
                 "sha256": "2aedfd297dde12fb8fbecb3216271a9816988d852ae60ebf73d19ed3e7f63782"
               },
+              "hia/qualification/m03-checkpoint-cli-explicit-development-selector-v10-20261224/observation.json": {
+                "bytes": 2236,
+                "sha256": "23627c0c1a04e17d47262989931da76665cbd40929caa5510faa704e1078eb89"
+              },
+              "hia/qualification/m03-checkpoint-store-current-serde157-v10-20261224/observation.json": {
+                "bytes": 22141,
+                "sha256": "a3b977f4ca36b28d8535cf24de064c86bf2a191d6258df1b0487e78bb1fea115"
+              },
               "hia/qualification/m04-current-serde157-v9-dot/observation.json": {
                 "bytes": 58525,
                 "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
@@ -80841,6 +82529,10 @@
               "hia/qualification/m04-current-serde157-v9-dot/runtime-observation.json": {
                 "bytes": 8138,
                 "sha256": "0425e93faae1d214bdf1038509bb00c864ccc163780d8fb93a1370335367eaff"
+              },
+              "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json": {
+                "bytes": 5566,
+                "sha256": "9d0ddf94cd80c43960c0b7e4e68dbed2fa3ec72ba858860d275d6f7e45b8dac8"
               },
               "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json": {
                 "bytes": 10743,
@@ -81194,6 +82886,10 @@
                 "bytes": 75687,
                 "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
               },
+              "hia/qualification/worker-owner-value-current-pure-role-v10-dot/observation.json": {
+                "bytes": 10729,
+                "sha256": "955c5d7a01ac2a0ed9458b8a36e7d068f7043f50bd009743a449ae41f1e46bd9"
+              },
               "hia/qualification/worker-shell-program-20261224-dot/report.json": {
                 "bytes": 2316,
                 "sha256": "be6272da608e4b892f742e7a91b491e2a4d2decca9a16ab25ccef3345d69883c"
@@ -81205,6 +82901,30 @@
               "hia/qualification/worker-six-profile-successor-20261224-dot/review.json": {
                 "bytes": 21855,
                 "sha256": "1b05d99b93b4a78bc69a8411126319ad3367b59e4a9f127986d5bf5e380ff4b3"
+              },
+              "hia/src/bench/decimal.hepta": {
+                "bytes": 30272,
+                "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+              },
+              "hia/src/bench/format_fixed.hepta": {
+                "bytes": 10208,
+                "sha256": "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98"
+              },
+              "hia/src/bench/format_value.hepta": {
+                "bytes": 4024,
+                "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+              },
+              "hia/src/bench/logarithm.hepta": {
+                "bytes": 24593,
+                "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+              },
+              "hia/src/bench/profile.hepta": {
+                "bytes": 41715,
+                "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+              },
+              "hia/src/bench/report.hepta": {
+                "bytes": 190088,
+                "sha256": "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965"
               },
               "hia/src/bench/text.hepta": {
                 "bytes": 15039,
@@ -81306,6 +83026,10 @@
                 "bytes": 19160,
                 "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
               },
+              "hia/src/data_availability/cell_tensor_stream_readback.hepta": {
+                "bytes": 113556,
+                "sha256": "1558b14c8078b9deaa9504902fee195bc27e0c31b9df2abd8acba4b69e8e04a6"
+              },
               "hia/src/math/binary64.hepta": {
                 "bytes": 21416,
                 "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
@@ -81317,6 +83041,10 @@
               "hia/src/oracle/values.hepta": {
                 "bytes": 180671,
                 "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+              },
+              "hia/src/peer_lease/recovery_projection_encoder_selfcontained_v2.hepta": {
+                "bytes": 121791,
+                "sha256": "706a7100d28f5471e094efc8e8fd575181733e80a5f639e5ba0ea7773a8b2593"
               },
               "hia/src/protocol/state_root_partition_projection.hepta": {
                 "bytes": 10261,
@@ -81670,6 +83398,10 @@
                 "bytes": 22133,
                 "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
               },
+              "hia/tests/benchmark_da_cell_tensor_stream.py": {
+                "bytes": 4385,
+                "sha256": "52a0f5f5c38b75b5715b37296edae9a69c6c3a4f5b75057182bc34bfff77babe"
+              },
               "hia/tests/cell_held_rows_original.py": {
                 "bytes": 8847,
                 "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
@@ -81686,6 +83418,30 @@
                 "bytes": 13798,
                 "sha256": "a2491cd4dc7b3e9599a0fc71c25781248fa867abadf1c9e2f7a1dfedb7a24c43"
               },
+              "hia/tests/fixtures/bench_report_fixed_point_successor_epoch_text_v1.json": {
+                "bytes": 802,
+                "sha256": "b7a8884f6df9a3b669f1a5bac8bf76a957e1c49ca0475508b4a2f7912e5b3655"
+              },
+              "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json": {
+                "bytes": 1012,
+                "sha256": "d5a339efabf403707573c8a6461f3f28871f15951eb1feaf142bcdf80b88117e"
+              },
+              "hia/tests/fixtures/bench_report_fixed_point_successor_serde157_v2.json": {
+                "bytes": 1156,
+                "sha256": "f9f7929cfc74c10fec36436a8f2c301f1830c25ba72281d6a80361df926d321c"
+              },
+              "hia/tests/fixtures/bench_report_fixed_point_v1.json": {
+                "bytes": 14587,
+                "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+              },
+              "hia/tests/fixtures/bench_report_original_main_b15def.rs.txt": {
+                "bytes": 46481,
+                "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+              },
+              "hia/tests/fixtures/cell_tensor_stream_readback_v1_entry.hepta.txt": {
+                "bytes": 7946,
+                "sha256": "e937bbd75e942d98ae8144693d1b9da42659f8d1b800d1ef312b0fecdee1f79d"
+              },
               "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz": {
                 "bytes": 38660,
                 "sha256": "cea38f6193a24089681ba861811bda21b8af7aa545d159bf82d88cf9a90da3b8"
@@ -81697,6 +83453,14 @@
               "hia/tests/m05_local_pool_policy_current_v2.py": {
                 "bytes": 15029,
                 "sha256": "f461e43dcc10699713d690c8d1bbac178dd0a473f5c97b6d2d4304b7519a0232"
+              },
+              "hia/tests/measure_bench_profile_report_cli.py": {
+                "bytes": 4757,
+                "sha256": "27f69e6c24389c8cf787e88671bae143fcb083a583d11268ccb90b02e3ba85f7"
+              },
+              "hia/tests/measure_bench_profile_report_three_profiles_v2.py": {
+                "bytes": 5359,
+                "sha256": "bb07434cc7d62bd429540a3d88fdb1c7aef5ea4ea97e0ceac102785f164cd8c1"
               },
               "hia/tests/native_support.py": {
                 "bytes": 11826,
@@ -81778,6 +83542,10 @@
                 "bytes": 6238,
                 "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
               },
+              "hia/tests/rust_bench_profile_epoch_basename_reference.rs": {
+                "bytes": 326,
+                "sha256": "aedf3392a9da3ae98c377a6b37b89673ebfd3988641971849533ad32d6fe0e7d"
+              },
               "hia/tests/rust_consensus_work_schedule_anchor_append_reference.rs": {
                 "bytes": 8840,
                 "sha256": "4a5a17147024880816c581dbe0cffad4aa277401181a40507e12c8616c0794c6"
@@ -81793,6 +83561,14 @@
               "hia/tests/rust_consensus_work_schedule_window_append_reference.rs": {
                 "bytes": 8368,
                 "sha256": "999566410901146bfe2df083838745be7402af0ae29b5a724c77c5faefc453ce"
+              },
+              "hia/tests/rust_da_cell_tensor_reader_layout_fixture.rs": {
+                "bytes": 2975,
+                "sha256": "3033da1288e3461ebe4a8fdf18062c2cbbe92f01cef003d51226f955c7c17988"
+              },
+              "hia/tests/rust_da_cell_tensor_stream_perf.rs": {
+                "bytes": 4216,
+                "sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe"
               },
               "hia/tests/rust_mempool_pop_reference.rs": {
                 "bytes": 3159,
@@ -81833,6 +83609,10 @@
               "hia/tests/rust_node_init_schema_validation_boundary.rs": {
                 "bytes": 18951,
                 "sha256": "984a1dc89c4b060ac031f12486e2fd7df2d4cf28f4ff0f13b36d741cbfa00e3e"
+              },
+              "hia/tests/rust_peer_lease_recovery_projection_encoder_current_v2_reference.rs": {
+                "bytes": 5089,
+                "sha256": "a5e59c80024cf2e3b7b8e5cec2ccdd0885ebb300d128cf4542b7a7efc407a9c6"
               },
               "hia/tests/rust_pq_public_spki_id_reference.rs": {
                 "bytes": 881,
@@ -81882,6 +83662,26 @@
                 "bytes": 15803,
                 "sha256": "206c1b672cebabd0db40c83d0eaf4eb273933a0031e363916c309de97ea9e726"
               },
+              "hia/tests/tensor_layout_original.py": {
+                "bytes": 5675,
+                "sha256": "cff4604275315bfcd9397de6d3368dd50b84cbcfa9544862067a0eb05fb5dccd"
+              },
+              "hia/tests/tensor_stream_readback_composed_v2.py": {
+                "bytes": 5388,
+                "sha256": "8582576c294ccd96c13aa81d870e887901244eec3fd750a5c03b00298bbcfce9"
+              },
+              "hia/tests/test_bench_profile_epoch_basename_differential.py": {
+                "bytes": 4158,
+                "sha256": "b4d08e094d3cf540c27918535c066830a2f31c3f4de87b0e06b9bb344fe95629"
+              },
+              "hia/tests/test_bench_report.py": {
+                "bytes": 31398,
+                "sha256": "8a227c1be142bcd683741c3746c2c54f94ed25012661d888c4f43fa41e37ca73"
+              },
+              "hia/tests/test_bench_report_fixed_point.py": {
+                "bytes": 14963,
+                "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+              },
               "hia/tests/test_cell_held_rows.py": {
                 "bytes": 7851,
                 "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
@@ -81889,6 +83689,10 @@
               "hia/tests/test_cell_original_source_v2.py": {
                 "bytes": 1532,
                 "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+              },
+              "hia/tests/test_checkpoint_cli_candidate_selection.py": {
+                "bytes": 2408,
+                "sha256": "28698a9d2944900373d16f88cf39863b5a1ae08893c2ac9758dac9d9b143dbb6"
               },
               "hia/tests/test_component_partition.py": {
                 "bytes": 238790,
@@ -81925,6 +83729,22 @@
               "hia/tests/test_da_cell_tensor_header_json_serde157_current.py": {
                 "bytes": 7324,
                 "sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+              },
+              "hia/tests/test_da_cell_tensor_reader_framing.py": {
+                "bytes": 10151,
+                "sha256": "aa874c19ffb9d53ec35a1accd2d6da33695954b6c4fa736570489c3b4d7a1e72"
+              },
+              "hia/tests/test_da_cell_tensor_stream_readback.py": {
+                "bytes": 5935,
+                "sha256": "df0c99fd4581894274ce55223b88db1accf2877725ef4f3ed196f4f81615e562"
+              },
+              "hia/tests/test_da_chunk_inclusion_path.py": {
+                "bytes": 11257,
+                "sha256": "ca14b0d8bad6edcda5a5790a7045d35b443377c41a33ae12f98be5ef4bb6940c"
+              },
+              "hia/tests/test_da_protocol_context.py": {
+                "bytes": 7605,
+                "sha256": "6d512c4c37bf72f27c0c91fadb73db2761598987049c21a6db35b771d078bb6f"
               },
               "hia/tests/test_ed25519.py": {
                 "bytes": 16584,
@@ -82074,6 +83894,10 @@
                 "bytes": 3459,
                 "sha256": "cd66b5080481dd2d1fdf5e6a6900cb28c3000565a4e4b601f20918d587d16a8d"
               },
+              "hia/tests/test_node_initialization_successor_v10.py": {
+                "bytes": 826,
+                "sha256": "d4096541bab9daec4a28bbd064d615b65c05e747b0755283b1a1466c0dc34b64"
+              },
               "hia/tests/test_node_initialization_successor_v2.py": {
                 "bytes": 5102,
                 "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
@@ -82125,6 +83949,10 @@
               "hia/tests/test_oracle_current_v2.py": {
                 "bytes": 37312,
                 "sha256": "9101939c578467087ebaf6ff40cd8142e26b2b521bd7ccf2765478a37b6f73a0"
+              },
+              "hia/tests/test_peer_lease_recovery_projection_encoder_current_v2.py": {
+                "bytes": 9698,
+                "sha256": "d665ca878d6168afab007fe04faae77613f4d996ae9ecafe6f17e37f9b9a4b6c"
               },
               "hia/tests/test_platform_cleanup.py": {
                 "bytes": 9301,
@@ -82734,6 +84562,10 @@
                 "bytes": 7293,
                 "sha256": "5a2f66dd804dc8f1f87de9b52e91838765e6b3b2868c8c000843fabbc71506bd"
               },
+              "hia/tools/run_checkpoint_cli_candidate.py": {
+                "bytes": 6332,
+                "sha256": "8de2c4995c605f07d5328493f51d82d785337d94ed13fb138e6c5faa91a6de4f"
+              },
               "hia/tools/test_batch_ci.py": {
                 "bytes": 26192,
                 "sha256": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
@@ -82767,8 +84599,8 @@
                 "sha256": "51cf10a7168aa00932bbc3b79d9948689fb1884678d2ec1a686e39c1ce45de62"
               },
               "scripts/ci/check_pq_research_integration.py": {
-                "bytes": 125549,
-                "sha256": "f95b30d2f0221aeb891482295834c02140bd7135f9c884fc1e78fc4559122f94"
+                "bytes": 125826,
+                "sha256": "a92df1a37cb9ed587ce24d238dc866313597cced2ee96bcf41a60401a9efd674"
               },
               "scripts/ci/ci_job.sh": {
                 "bytes": 47615,
@@ -82793,6 +84625,10 @@
               "scripts/ci/hia_exact_ci_graph_v51.py": {
                 "bytes": 21560,
                 "sha256": "234979f80bf67d611aa73ecb47b31ed5ca920810a7860d006fbb6e13dcd78a9e"
+              },
+              "scripts/ci/hia_exact_ci_graph_v52.py": {
+                "bytes": 16249,
+                "sha256": "4e15cec8d5c3cd9cd0659e9d98a67ae48e35130ab1e9c8e9068fcb49c5ce2c44"
               },
               "scripts/ci/hia_m00_market_reputation_native_replay.py": {
                 "bytes": 17513,
@@ -82909,6 +84745,10 @@
               "scripts/ci/test_hia_exact_ci_graph_v51.py": {
                 "bytes": 9022,
                 "sha256": "b41a6c9cda32ed05e47bea67f08eb451e087154c45f8f4d9a1d36ed518297b8d"
+              },
+              "scripts/ci/test_hia_exact_ci_graph_v52.py": {
+                "bytes": 11064,
+                "sha256": "10f07453c379dcfdeee52273fbae123250f5e6b90196bb78ddc3f5d93016f4d9"
               },
               "scripts/ci/test_hia_m00_market_reputation_native_replay.py": {
                 "bytes": 4330,
@@ -83037,6 +84877,10 @@
               "scripts/ci/test_w1_qrom_closure_current_controls.py": {
                 "bytes": 73407,
                 "sha256": "932c3917821301c2cf703dafca8aae0d9642eca0bc604a4d1a40701e97b79bed"
+              },
+              "scripts/ci/test_worker_owner_value_current_admission_v1.py": {
+                "bytes": 1343,
+                "sha256": "a76a4e6dc67c83a181fb26499be05d8e13aab0594f9ac0ced1b334c98f676293"
               },
               "scripts/decode_llm_public_boolq_parquet.py": {
                 "bytes": 2241,
@@ -83227,12 +85071,40 @@
                 "sha256": "ef8f10252e5e585a278b384aa5cb2ecb20965e0216eea698d58a90df3afcf556"
               },
               "trillionnium/crates/trnm-bench/Cargo.toml": {
-                "bytes": 341,
-                "sha256": "cf2a27c3fd866bb156da9798f2a261d3b53e765c53522d9876e8b468f104d9a3"
+                "bytes": 568,
+                "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+              },
+              "trillionnium/crates/trnm-bench/build.rs": {
+                "bytes": 12542,
+                "sha256": "9ee6bb2873d8a8fc31bf1b6abe0339027def5f157fd7062cf5220cb1d0050e29"
+              },
+              "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex": {
+                "bytes": 38897,
+                "sha256": "d44b1a0f97987d802559c5014becb7494c2d338a2808e20a6385fe88bf700c08"
+              },
+              "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+                "bytes": 733269,
+                "sha256": "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637"
               },
               "trillionnium/crates/trnm-bench/src/main.rs": {
-                "bytes": 46481,
-                "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+                "bytes": 54918,
+                "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+              },
+              "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs": {
+                "bytes": 4163,
+                "sha256": "1fa92a1e8825d4f68fb89bfc0e07e0a49e26fa5eab2f12ca039182108b0d682f"
+              },
+              "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+                "bytes": 11235,
+                "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+              },
+              "trillionnium/crates/trnm-bench/tests/profile_epoch_text_cli.rs": {
+                "bytes": 3498,
+                "sha256": "a7e0c643c670fd75e535a6532fc385fb3c3f7e7768d4e2b1ec67babbe01ba103"
+              },
+              "trillionnium/crates/trnm-bench/tests/profile_report_cli.rs": {
+                "bytes": 5067,
+                "sha256": "2c47d50ef6e10e70a4c9550476adeba03d91bc4ac2e88446f7d902c41051636a"
               },
               "trillionnium/crates/trnm-checkpoint-store/Cargo.toml": {
                 "bytes": 1076,

@@ -4,10 +4,17 @@ use std::fs;
 use std::path::PathBuf;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 use trnm_executor::{
-    auto_adaptive_decision, build_parallel_groups_profile_with_strategy, GroupingStrategy,
+    GroupingStrategy, auto_adaptive_decision, build_parallel_groups_profile_with_strategy,
 };
 use trnm_types::{ObjectRef, Tx};
 
+#[cfg(feature = "hia-profile-epoch-text-native")]
+mod profile_epoch_text_native;
+
+#[cfg(feature = "hia-profile-report-native")]
+mod profile_report_native;
+
+const PROFILE_EPOCH_TEXT_PROFILE: &str = "TRNM_BENCH_PROFILE_EPOCH_TEXT_PROFILE";
 const MAX_DETERMINISM_REPEATS: usize = 1_000;
 
 #[derive(Debug, Clone, Copy, clap::ValueEnum)]
@@ -521,6 +528,8 @@ fn main() {
             retry_stage_mix_entropy
         ));
 
+        #[cfg(feature = "hia-profile-report-native")]
+        let mut report_adaptive = None;
         if matches!(args.strategy, StrategyArg::AutoAdaptive) {
             let d = auto_adaptive_decision(&txs);
             lines.extend([
@@ -541,10 +550,30 @@ fn main() {
                     d.min_expected_gain_score
                 ),
             ]);
+            #[cfg(feature = "hia-profile-report-native")]
+            {
+                report_adaptive = Some(d);
+            }
         }
 
         if args.persist_profile {
-            match persist_profile_report(&mut lines, capture_started_at_epoch) {
+            match persist_profile_report(
+                &mut lines,
+                capture_started_at_epoch,
+                #[cfg(feature = "hia-profile-report-native")]
+                &profile_report_native::ReportInput {
+                    args: &args,
+                    profile: &profile,
+                    adaptive: report_adaptive.as_ref(),
+                    epoch: capture_started_at_epoch,
+                    elapsed: dt.as_millis(),
+                    groups: groups.len(),
+                    grouped,
+                    replay: determinism_replay_match,
+                    input_hash: &input_sha256,
+                    groups_hash: &groups_sha256,
+                },
+            ) {
                 Ok(_) => {}
                 Err(err) => lines.push(format!("profile.report.persist_error={err}")),
             }
@@ -621,8 +650,29 @@ fn default_bench_output_dir() -> PathBuf {
 fn persist_profile_report(
     lines: &mut Vec<String>,
     capture_started_at_epoch: u64,
+    #[cfg(feature = "hia-profile-report-native")] report_input: &profile_report_native::ReportInput<
+        '_,
+    >,
 ) -> std::io::Result<PathBuf> {
-    persist_profile_report_into(lines, &default_bench_output_dir(), capture_started_at_epoch)
+    let out_dir = default_bench_output_dir();
+    let profile = std::env::var_os(PROFILE_EPOCH_TEXT_PROFILE);
+    match profile.as_deref() {
+        #[cfg(feature = "hia-profile-report-native")]
+        Some(profile) if profile == "selfhost-linux-x64-report-v1" => persist_profile_report_owner(
+            lines,
+            &out_dir,
+            capture_started_at_epoch,
+            Some(profile),
+            Some(report_input),
+        ),
+        None => persist_profile_report_into(lines, &out_dir, capture_started_at_epoch),
+        Some(profile) => persist_profile_report_into_selected(
+            lines,
+            &out_dir,
+            capture_started_at_epoch,
+            Some(profile),
+        ),
+    }
 }
 
 fn persist_profile_report_into(
@@ -630,10 +680,86 @@ fn persist_profile_report_into(
     out_dir: &std::path::Path,
     capture_started_at_epoch: u64,
 ) -> std::io::Result<PathBuf> {
+    persist_profile_report_into_selected(lines, out_dir, capture_started_at_epoch, None)
+}
+
+fn profile_artifact_basename(
+    capture_started_at_epoch: u64,
+    profile: Option<&std::ffi::OsStr>,
+) -> std::io::Result<String> {
+    match profile {
+        None => Ok(format!(
+            "executor-profile-summary-{capture_started_at_epoch}.txt"
+        )),
+        Some(value) if value == "rust-v1" => Ok(format!(
+            "executor-profile-summary-{capture_started_at_epoch}.txt"
+        )),
+        Some(value) if value == "selfhost-linux-x64-v1" => {
+            #[cfg(feature = "hia-profile-epoch-text-native")]
+            {
+                let decimal = profile_epoch_text_native::format_epoch(capture_started_at_epoch)?;
+                Ok(format!("executor-profile-summary-{decimal}.txt"))
+            }
+            #[cfg(not(feature = "hia-profile-epoch-text-native"))]
+            {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::Unsupported,
+                    "profile epoch text native profile unavailable",
+                ))
+            }
+        }
+        Some(value) if value == "selfhost-linux-x64-report-v1" => {
+            #[cfg(feature = "hia-profile-report-native")]
+            {
+                let decimal = profile_epoch_text_native::format_epoch(capture_started_at_epoch)?;
+                Ok(format!("executor-profile-summary-{decimal}.txt"))
+            }
+            #[cfg(not(feature = "hia-profile-report-native"))]
+            {
+                Err(std::io::Error::new(
+                    std::io::ErrorKind::Unsupported,
+                    "profile report native profile unavailable",
+                ))
+            }
+        }
+        Some(_) => Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidInput,
+            "profile epoch text profile invalid",
+        )),
+    }
+}
+
+fn persist_profile_report_into_selected(
+    lines: &mut Vec<String>,
+    out_dir: &std::path::Path,
+    capture_started_at_epoch: u64,
+    profile: Option<&std::ffi::OsStr>,
+) -> std::io::Result<PathBuf> {
+    persist_profile_report_owner(
+        lines,
+        out_dir,
+        capture_started_at_epoch,
+        profile,
+        #[cfg(feature = "hia-profile-report-native")]
+        None,
+    )
+}
+
+fn persist_profile_report_owner(
+    lines: &mut Vec<String>,
+    out_dir: &std::path::Path,
+    capture_started_at_epoch: u64,
+    profile: Option<&std::ffi::OsStr>,
+    #[cfg(feature = "hia-profile-report-native")] report: Option<
+        &profile_report_native::ReportInput<'_>,
+    >,
+) -> std::io::Result<PathBuf> {
+    // The original directory owner and failure order are unchanged.
     fs::create_dir_all(out_dir)?;
-    let out_path = out_dir.join(format!(
-        "executor-profile-summary-{capture_started_at_epoch}.txt"
-    ));
+    let out_path = out_dir.join(profile_artifact_basename(
+        capture_started_at_epoch,
+        profile,
+    )?);
     let resolved_path = fs::canonicalize(out_dir)
         .unwrap_or_else(|_| out_dir.to_path_buf())
         .join(
@@ -648,6 +774,24 @@ fn persist_profile_report_into(
         .unwrap_or_else(|| out_path.display().to_string());
     lines.push(format!("profile.report.path={}", resolved_path.display()));
     lines.push(format!("profile.report.artifact_basename={basename}"));
+
+    #[cfg(feature = "hia-profile-report-native")]
+    if profile == Some(std::ffi::OsStr::new("selfhost-linux-x64-report-v1")) {
+        let report = report.ok_or_else(|| {
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                "profile report context unavailable",
+            )
+        })?;
+        let bytes = profile_report_native::render(
+            report,
+            &resolved_path.display().to_string(),
+            &basename,
+            lines,
+        )?;
+        fs::write(&out_path, bytes)?;
+        return fs::canonicalize(&out_path).or(Ok(out_path));
+    }
 
     let line_count_prefix = "profile.report.output_line_count=";
     let byte_count_prefix = "profile.report.output_bytes=";
@@ -822,8 +966,11 @@ mod tests {
             .expect("isolated output dir should canonicalize after persistence");
 
         assert!(path.starts_with(&resolved_out_dir));
-        assert!(content
-            .contains("profile.report.artifact_basename=executor-profile-summary-1700000000.txt"));
+        assert!(
+            content.contains(
+                "profile.report.artifact_basename=executor-profile-summary-1700000000.txt"
+            )
+        );
         assert!(content.contains(&format!("profile.report.path={}", path.display())));
         assert!(content.contains(&format!(
             "profile.report.output_line_count={}",
@@ -832,6 +979,91 @@ mod tests {
         assert!(content.contains(&format!("profile.report.output_bytes={}", content.len())));
 
         fs::remove_dir_all(&out_dir).expect("temp bench profile dir should be removable");
+    }
+
+    #[test]
+    fn profile_epoch_text_default_and_explicit_rust_preserve_basename() {
+        for epoch in [0, 10, 1700000000, u64::MAX] {
+            let original = format!("executor-profile-summary-{epoch}.txt");
+            assert_eq!(
+                super::profile_artifact_basename(epoch, None).unwrap(),
+                original
+            );
+            assert_eq!(
+                super::profile_artifact_basename(epoch, Some(std::ffi::OsStr::new("rust-v1")))
+                    .unwrap(),
+                original
+            );
+        }
+    }
+
+    #[test]
+    fn selected_profile_preserves_directory_error_before_text_selection() {
+        let out = unique_temp_dir("epoch-profile-error");
+        fs::write(&out, b"existing file").unwrap();
+        let impossible = out.join("child");
+        let mut original = vec!["one".to_string()];
+        let mut selected = original.clone();
+        let old = persist_profile_report_into(&mut original, &impossible, 17).unwrap_err();
+        let new = super::persist_profile_report_into_selected(
+            &mut selected,
+            &impossible,
+            17,
+            Some(std::ffi::OsStr::new("selfhost-linux-x64-v1")),
+        )
+        .unwrap_err();
+        assert_eq!(old.raw_os_error(), new.raw_os_error());
+        assert_eq!(selected, original);
+        fs::remove_file(out).unwrap();
+    }
+
+    #[cfg(feature = "hia-profile-epoch-text-native")]
+    #[test]
+    fn actual_selected_persistence_original_bytes_and_write_error_order() {
+        let out = unique_temp_dir("epoch-profile-selected");
+        let epoch = u64::MAX;
+        let initial = vec!["report".to_string(), "é\r\n二\n".to_string()];
+        let mut original = initial.clone();
+        let path = persist_profile_report_into(&mut original, &out, epoch).unwrap();
+        let content = fs::read(&path).unwrap();
+        let mut selected = initial.clone();
+        let selected_path = super::persist_profile_report_into_selected(
+            &mut selected,
+            &out,
+            epoch,
+            Some(std::ffi::OsStr::new("selfhost-linux-x64-v1")),
+        )
+        .unwrap();
+        assert_eq!(selected_path, path);
+        assert_eq!(selected, original);
+        assert_eq!(fs::read(&path).unwrap(), content);
+
+        fs::remove_file(&path).unwrap();
+        fs::create_dir(&path).unwrap();
+        let mut old_failure = initial.clone();
+        let mut selected_failure = initial;
+        let old_error = persist_profile_report_into(&mut old_failure, &out, epoch).unwrap_err();
+        let selected_error = super::persist_profile_report_into_selected(
+            &mut selected_failure,
+            &out,
+            epoch,
+            Some(std::ffi::OsStr::new("selfhost-linux-x64-v1")),
+        )
+        .unwrap_err();
+        assert_eq!(old_error.raw_os_error(), selected_error.raw_os_error());
+        assert_eq!(selected_failure, old_failure);
+        assert!(
+            selected_failure
+                .iter()
+                .any(|s| s.starts_with("profile.report.path="))
+        );
+        assert!(
+            selected_failure
+                .iter()
+                .any(|s| s.starts_with("profile.report.artifact_basename="))
+        );
+        assert!(path.is_dir());
+        fs::remove_dir_all(out).unwrap();
     }
 
     #[test]

@@ -6,8 +6,17 @@ edition.workspace = true
 license.workspace = true
 authors.workspace = true
 
+[features]
+default = []
+# Explicit development-only epoch text in the original report owner.
+hia-profile-epoch-text-native = []
+hia-profile-report-native = ["hia-profile-epoch-text-native"]
+
 [dependencies]
 clap = { version = "4", features = ["derive"] }
 sha2 = "0.10"
 trnm-executor = { version = "0.1.0", path = "../trnm-executor" }
 trnm-types = { version = "0.1.0", path = "../trnm-types" }
+
+[build-dependencies]
+sha2 = "0.10"
