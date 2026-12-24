@@ -4,7 +4,7 @@
     "-B",
     "scripts/ci/check_repository.py"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 101.24740721005946,
   "exit_code": 0,
   "finished_unix_seconds": 1794130225.9215922,
@@ -12,12 +12,12 @@
   "logs": {
     "repository-links.stderr.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/repository-links.stderr.log",
+      "path": "/redacted/host-path-00022453",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "repository-links.stdout.log": {
       "bytes": 307,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/repository-links.stdout.log",
+      "path": "/redacted/host-path-00022454",
       "sha256": "73f448b4ac3d439ac5d9da4ca8501822ba651b87e534fc714ed97725a3fb4b4a"
     }
   },

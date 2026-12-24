@@ -13,7 +13,7 @@
     "tracked_worktree_verified": true
   },
   "argv": [
-    "/home/qian/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "/redacted/host-path-00033350",
     "-Vv"
   ],
   "before": {
@@ -29,19 +29,19 @@
     "tracked_entries": 7533,
     "tracked_worktree_verified": true
   },
-  "cwd": "/home/qian/pq-witness-6f4fef89e370",
+  "cwd": "/redacted/host-path-00033365",
   "elapsed_ns": 9140490096,
   "environment": {
     "CARGO_BUILD_JOBS": "1",
     "CARGO_ENCODED_RUSTFLAGS": null,
     "CARGO_INCREMENTAL": "0",
-    "CARGO_TARGET_DIR": "/home/qian/pq-witness-target-6f4fef89e370",
+    "CARGO_TARGET_DIR": "/redacted/host-path-00033826",
     "GITHUB_RUN_ATTEMPT": null,
     "GITHUB_RUN_ID": null,
     "OPENSSL_DIR": null,
     "OPENSSL_STATIC": null,
     "RUNNER_ARCH": null,
-    "RUSTC": "/home/qian/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTC": "/redacted/host-path-00033350",
     "RUSTC_WORKSPACE_WRAPPER": null,
     "RUSTC_WRAPPER": null,
     "RUSTFLAGS": null,

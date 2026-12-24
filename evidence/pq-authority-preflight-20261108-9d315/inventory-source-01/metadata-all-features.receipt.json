@@ -1,6 +1,6 @@
 {
   "argv": [
-    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "/redacted/host-path-00002239",
     "metadata",
     "--locked",
     "--offline",
@@ -10,7 +10,7 @@
     "--format-version",
     "1"
   ],
-  "cwd": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/repo",
+  "cwd": "/redacted/host-path-00021600",
   "elapsed_seconds": 0.24270530603826046,
   "exit_code": 0,
   "finished_unix_seconds": 1794129164.3312855,
@@ -18,12 +18,12 @@
   "logs": {
     "metadata-all-features.stderr.log": {
       "bytes": 0,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/metadata-all-features.stderr.log",
+      "path": "/redacted/host-path-00022423",
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     "metadata-all-features.stdout.log": {
       "bytes": 852909,
-      "path": "/home/qian-qi/work/chain-pq-authority-20261108-9d315/validation/inventory-source-01/metadata-all-features.stdout.log",
+      "path": "/redacted/host-path-00022424",
       "sha256": "2dbcbefa7a5054e63b9f489fd5479bac0cada5f7ef30a4d522e93b744f71f7d3"
     }
   },
