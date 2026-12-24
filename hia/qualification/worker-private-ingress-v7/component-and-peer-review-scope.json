@@ -1,0 +1,100 @@
+{
+  "cold_package_construction_seconds": 900,
+  "complete_original_load_and_direct_functions_isolated": true,
+  "component_records": {
+    "ack-lookup-final-native-build": {
+      "compressed": {
+        "bytes": 16800,
+        "sha256": "0d2c57904cac743d6bf74bce44a74c42f630b9ff7eff251bc63dfd90f1288ff5"
+      },
+      "raw": {
+        "bytes": 146232,
+        "sha256": "3ab442a49ea4105159767d4df8f5e2a2cd76d20cad427efc5ba133c68228f4d8"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    },
+    "ack-lookup-final-static-composition": {
+      "compressed": {
+        "bytes": 17840,
+        "sha256": "d86a304e6c3228516963d1f9435db6d2997dd303851fdcf82b46ac4bdc08c43c"
+      },
+      "raw": {
+        "bytes": 432837,
+        "sha256": "d3a986ca8775be88169b071d8db89af4a1c6cc77e8cd63a0e56ac040880979ff"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    },
+    "ack-lookup-final-static-owner": {
+      "compressed": {
+        "bytes": 13680,
+        "sha256": "7113998b2c6821949298cb00852d6cc7a4317584da8989e1722aebad588d10b3"
+      },
+      "raw": {
+        "bytes": 52646,
+        "sha256": "0f880b86913a13cf0df3697c4606c68da8004931aa181376d2c0fed0e811a139"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    },
+    "ack-lookup-observed-native-build": {
+      "compressed": {
+        "bytes": 16700,
+        "sha256": "fcfc5aa2cb3a8c2a43fcac0cfc0781c25413aef7069963d28fca2b8b8f58c456"
+      },
+      "raw": {
+        "bytes": 145369,
+        "sha256": "75ac26fd1344431d52fa4ca107b0d919d4871ba6824b8413b150a8ccd6e08730"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    },
+    "ack-lookup-original-build": {
+      "compressed": {
+        "bytes": 11636,
+        "sha256": "26bb02c6b7d004e8ec65be3d9713b413c4cc5c35b8b3f610153cb5da6fc812db"
+      },
+      "raw": {
+        "bytes": 50336,
+        "sha256": "46849e26208f4610bc8a5349eb6af0619db682fdb7475e9443d969eb1baab9c3"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    },
+    "complete-ack-lookup-original-comparison": {
+      "compressed": {
+        "bytes": 562768,
+        "sha256": "a8f696e4b2baa002da19699bf35f7270d04a76abda4c1723161539dfca3dda11"
+      },
+      "raw": {
+        "bytes": 10866301,
+        "sha256": "2539fc7d2531d3f295d58d17e61517c7f1faff8eab180fc5086aa88a798a869f"
+      },
+      "scope": "Exact recorded component interval; actual ordinary Worker pair remains a separate complete gate."
+    }
+  },
+  "composer_sources": 9,
+  "earlier_failed_observations_relabelled": false,
+  "expected_candidate_worker_tests": 443,
+  "expected_native_globals": 114,
+  "expected_native_objects": 47,
+  "expected_original_worker_tests": 390,
+  "frozen_ack_log_gate_unchanged": true,
+  "lookup_rust_boundary_shares_one_gate": true,
+  "native_sources": 33,
+  "new_actual_worker_lookup_tests": 8,
+  "ordinary_worker_runtime_accepted_by_preparation": false,
+  "original_worker_deadlines": {
+    "flush_bounded_runtime": 60,
+    "private_submit_stdio": 60,
+    "trnm-worker-agent": 1200
+  },
+  "persisted_hash_load_ack_records_remains_original_rust": true,
+  "production_activation": false,
+  "retained_v6_runtime_pair_only": [
+    "1a98882002c512c90ed289b6d934f41cca8d07a7",
+    "885d8fd75f5ba0f57a71e464ed05eeec1f2f27b4"
+  ],
+  "retained_worker_test_names": 435,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-ack-lookup-v2-composition-preparation.v7",
+  "whole_chain_native": false,
+  "whole_repository_markdown_pass_claimed": false,
+  "whole_worker_native": false
+}

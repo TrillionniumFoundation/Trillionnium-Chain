@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_component_partition.ComponentPartitions.test_all_partitions_execute_every_fixture_exactly_once",
+    "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+    "hia.tests.test_component_partition.ComponentPartitions.test_native_owner_linker_and_build_metadata_are_source_bound",
+    "hia.tests.test_component_partition.ComponentReadback.test_new_owner_source_and_test_bytes_are_mandatory",
+    "hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence"
+  ],
+  "base": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3",
+  "exit_code": 0,
+  "schema": "trnm.journal-parser-integrated-controls.v1",
+  "scope": "five actual discovery/workflow/source gates; parser33 and whole Worker execution remain separate",
+  "seconds": 1.552373845999682,
+  "selected_methods": 5,
+  "source_count": 4883,
+  "source_sha256": "e21b203b5559501904919099236304431378f3a781f257541e573837dd24fe80",
+  "source_unchanged": true,
+  "status": "PASS"
+}

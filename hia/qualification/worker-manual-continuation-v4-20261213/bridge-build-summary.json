@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "source_unchanged": true,
+  "archive": {
+    "bytes": 1381714,
+    "sha256": "324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7"
+  },
+  "sources": 371,
+  "package_files": [
+    "libtrnm_worker_private_owner_bridge.a",
+    "native",
+    "private_owner_bridge_binding.rs",
+    "private_owner_bridge_sections.ld",
+    "private_owner_bridge_selfhost.hex",
+    "private_owner_bridge_source.json",
+    "result.json",
+    "source-after.json",
+    "source-before.json"
+  ],
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06413074675947428,
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "package",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "hia.platform.worker_private_owner_bridge.package",
+        "--output",
+        "/home/qq/chain-90ce-work/private-bridge-manual-v4-remote-v1/package"
+      ],
+      "exit_code": 0,
+      "seconds": 10.947143351659179,
+      "stdout": {
+        "bytes": 184,
+        "sha256": "8fa8c92d04e49f7ff09e4f9f01a76bee2fb5c94f92dd9de351faf58557f17d6d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

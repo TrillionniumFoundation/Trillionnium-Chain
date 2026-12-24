@@ -1,0 +1,39 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "hia/tools/qualify.py",
+    "--require-rust-oracle",
+    "--shard",
+    "general-worker",
+    "--output",
+    "/home/qq/trnm-chain-c70609a5/general-worker-v1/qualification.json"
+  ],
+  "exit_code": 1,
+  "hosted_ci": false,
+  "reported_wall_seconds": 453.7784841139801,
+  "seconds": 454.4399623302743,
+  "source_inputs": 4504,
+  "source_unchanged": true,
+  "status": "FAIL",
+  "stderr_sha256": "7c3c3bcda89aff130357e896c33ed2c55d57a07d7f0e0e9d5b7f8de6760a2171",
+  "stdout_sha256": "654bc9ab6ed90f2cc9da3a0a8f158286c2a48c5099d7f7f371f4dec46b2e2517",
+  "tests": {
+    "errors": [
+      [
+        "setUpClass (hia.tests.test_worker_child_snapshot.WorkerChildSnapshotTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_child_snapshot.py\", line 33, in setUpClass\n    cls.proof = qualify(cls.directory / \"qualification\", prepared=cls.prepared)\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_child_snapshot/qualify.py\", line 688, in qualify\n    session.execute()\n    ~~~~~~~~~~~~~~~^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_child_snapshot/qualify.py\", line 618, in execute\n    self.compare_executables(f\"normal-{kind}-{value}\", fault=(kind, value))\n    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_child_snapshot/qualify.py\", line 433, in compare_executables\n    require(equivalent(native[\"native\"], original[\"original\"]), \"Complete child_ids mismatch: \" + name)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_child_snapshot/qualify.py\", line 42, in require\n    raise ValueError(message)\nValueError: Complete child_ids mismatch: normal-stat-and-close-13\n"
+      ],
+      [
+        "setUpClass (hia.tests.test_worker_subreaper_install.WorkerSubreaperInstallTests)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_subreaper_install.py\", line 30, in setUpClass\n    cls.proof = qualify(cls.directory / \"qualification\")\n                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_install/qualify.py\", line 447, in qualify\n    session.execute()\n    ~~~~~~~~~~~~~~~^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_install/qualify.py\", line 401, in execute\n    self.history(\"failed-opendir-close-eio-overrides-stat-eacces\", [1, 1],\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                 fault=(\"task-stat-and-close\", errno.EACCES), expected_failure=(1, 5, errno.EIO))\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_install/qualify.py\", line 259, in history\n    require(projection(actual) == expected, f\"Complete original install mismatch: {name}/{ordinal}\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_subreaper_install/qualify.py\", line 33, in require\n    raise ValueError(message)\nValueError: Complete original install mismatch: failed-opendir-close-eio-overrides-stat-eacces/1\n"
+      ]
+    ],
+    "failures": [],
+    "run": 116,
+    "skipped": []
+  },
+  "timed_out": false,
+  "timeout_seconds": 1100,
+  "whole_chain_native": false
+}

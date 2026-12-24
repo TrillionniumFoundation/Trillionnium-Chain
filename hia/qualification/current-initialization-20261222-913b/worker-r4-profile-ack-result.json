@@ -1,0 +1,2971 @@
+{
+  "actual_image_identities": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/flush_bounded_runtime-847eb3a311f39624": {
+      "bytes": 1318568,
+      "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/private_submit_stdio-ec6254e058163fa7": {
+      "bytes": 1636440,
+      "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/trnm_worker_agent-d3ec9c6e581725c2": {
+      "bytes": 7005128,
+      "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/trnm-worker-agent": {
+      "bytes": 5757848,
+      "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+    }
+  },
+  "actual_test_paths": {
+    "flush_bounded_runtime": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/flush_bounded_runtime-847eb3a311f39624",
+    "private_submit_stdio": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/private_submit_stdio-ec6254e058163fa7",
+    "trnm-worker-agent": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/deps/trnm_worker_agent-d3ec9c6e581725c2"
+  },
+  "actual_worker_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/trnm-worker-agent",
+  "build_scripts": [
+    {
+      "identity": {
+        "bytes": 1086176,
+        "sha256": "3a8003ccd4a9e664b40ce8d2adca30cefb2c60c497389a91548d26d3dc4bade0"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/ack/debug/build/trnm-worker-task-state-boundary-8bf4dd1d2f33427b/build-script-build"
+    }
+  ],
+  "cargo_test_worker": {
+    "current_profile_load_regions": [
+      {
+        "address": 3878912,
+        "bytes": 49152,
+        "file_offset": 3866624,
+        "identity": {
+          "bytes": 49152,
+          "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+        },
+        "region": ".wja_read_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 49152,
+        "segment_file_offset": 3866624,
+        "segment_flags": 5,
+        "segment_header_offset": 400,
+        "segment_index": 6
+      },
+      {
+        "address": 3928064,
+        "bytes": 4096,
+        "file_offset": 3915776,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wja_read_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 3915776,
+        "segment_flags": 6,
+        "segment_header_offset": 456,
+        "segment_index": 7
+      },
+      {
+        "address": 2243459,
+        "bytes": 1397,
+        "file_offset": 2239363,
+        "identity": {
+          "bytes": 1397,
+          "sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+        },
+        "region": "ack/ack-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2244856,
+        "bytes": 2681,
+        "file_offset": 2240760,
+        "identity": {
+          "bytes": 2681,
+          "sha256": "25e5af0311aebc7b1b14386083786d003fba4019381575aae409d3add5edf73b"
+        },
+        "region": "ack/append-shared.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2247552,
+        "bytes": 153659,
+        "file_offset": 2243456,
+        "identity": {
+          "bytes": 153659,
+          "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+        },
+        "region": "ack/append-policy.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2401216,
+        "bytes": 65234,
+        "file_offset": 2397120,
+        "identity": {
+          "bytes": 65234,
+          "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+        },
+        "region": "ack/ack-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2466450,
+        "bytes": 228,
+        "file_offset": 2462354,
+        "identity": {
+          "bytes": 228,
+          "sha256": "ebcde72e89d415e1cb0b15be30247b9d4d2f80fc12adec2189f00f1d6be2966a"
+        },
+        "region": "ack/clock-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2466688,
+        "bytes": 6709,
+        "file_offset": 2462592,
+        "identity": {
+          "bytes": 6709,
+          "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+        },
+        "region": "ack/clock-millis.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2753520,
+        "segment_file_offset": 979776,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      }
+    ],
+    "decisions": {
+      "all_unselected_decision_entries_absent": true,
+      "artifact": {
+        "bytes": 5757848,
+        "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 2466521,
+            "got_address": 3869952,
+            "plt_address": 3737376,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 2466581,
+            "symbol": "wnow_millis_hia",
+            "target_address": 2466688
+          },
+          {
+            "call_address": 2466625,
+            "got_address": 3869944,
+            "plt_address": 3737360,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 983872,
+              "file_bytes": 2753520,
+              "file_offset": 979776,
+              "flags": "R-X",
+              "memory_bytes": 2753520
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 2466450
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 983872,
+              "file_bytes": 2753520,
+              "file_offset": 979776,
+              "flags": "R-X",
+              "memory_bytes": 2753520
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 2466688
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "clock_owner": "ack_append",
+      "objects": [],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_index_group_wig2_hia_v1",
+        "trnm_worker_audit_index_validate_hia_v1",
+        "trnm_worker_audit_index_wire_hia_v1",
+        "trnm_worker_audit_index_wire_measure_hia_v1",
+        "trnm_worker_audit_jsonl_line_hia_v1",
+        "trnm_worker_audit_jsonl_line_measure_hia_v1",
+        "trnm_worker_audit_lookup_hia_v1",
+        "trnm_worker_audit_path_format_hia_v1",
+        "trnm_worker_audit_provenance_hia_v1",
+        "trnm_worker_audit_query_layout_hia_v1",
+        "trnm_worker_audit_query_layout_measure_hia_v1",
+        "trnm_worker_audit_query_offsets_hia_v1",
+        "trnm_worker_audit_query_row_hia_v1",
+        "trnm_worker_audit_query_row_measure_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "selected": false,
+      "shared_clock_objects": {
+        "clock-adapter.o": {
+          "identity": {
+            "bytes": 1368,
+            "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+          ]
+        },
+        "clock-millis.o": {
+          "identity": {
+            "bytes": 7304,
+            "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+          ]
+        }
+      }
+    },
+    "ingress": {
+      "artifact": {
+        "bytes": 5757848,
+        "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+      },
+      "complete_native_objects": 0,
+      "symbols": []
+    },
+    "journal": {
+      "ack": {
+        "append_projection": {
+          "address": 2244856,
+          "all_retained_bytes_read_back": true,
+          "linked_text": {
+            "bytes": 2681,
+            "sha256": "25e5af0311aebc7b1b14386083786d003fba4019381575aae409d3add5edf73b"
+          },
+          "resolved_relocations": [
+            {
+              "addend": -4,
+              "offset": 218,
+              "relative": 2474,
+              "symbol": "f0",
+              "target_address": 2247552,
+              "type": 4
+            },
+            {
+              "addend": 42724,
+              "offset": 432,
+              "relative": 1676348,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 44260,
+              "offset": 456,
+              "relative": 1677860,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 45028,
+              "offset": 475,
+              "relative": 1678609,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 3044,
+              "offset": 507,
+              "relative": 1636593,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 5092,
+              "offset": 585,
+              "relative": 1638563,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": -4,
+              "offset": 721,
+              "relative": 1971,
+              "symbol": "f0",
+              "target_address": 2247552,
+              "type": 4
+            },
+            {
+              "addend": 45028,
+              "offset": 942,
+              "relative": 1678142,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 5860,
+              "offset": 1174,
+              "relative": 1638742,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 46052,
+              "offset": 1213,
+              "relative": 1678895,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 47588,
+              "offset": 1559,
+              "relative": 1680085,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 49148,
+              "offset": 2488,
+              "relative": 1680716,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2548,
+              "relative": 1680655,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2562,
+              "relative": 1680641,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2599,
+              "relative": 1680604,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2608,
+              "relative": 1680595,
+              "symbol": "wja_reader_image",
+              "target_address": 3878912,
+              "type": 2
+            }
+          ],
+          "status": "PASS"
+        },
+        "artifact": {
+          "bytes": 5757848,
+          "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+        },
+        "executable_stack": false,
+        "immediate_binding": true,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "reader_image_exact": true,
+        "relro": true,
+        "rwx": false,
+        "single_embedded_reader_cache": true,
+        "text": {
+          "ack-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 186,
+                "relative": 222801,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2466450,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 420,
+                "relative": 157333,
+                "symbol": "wjaa_encode_hia",
+                "target_address": 2401216,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 502,
+                "relative": 891,
+                "symbol": "trnm_worker_journal_append_v1",
+                "target_address": 2244856,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 1049,
+                "relative": 221938,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2466450,
+                "type": 4
+              }
+            ],
+            "text_bytes": 1397,
+            "text_sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+          },
+          "ack-encoder.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 65234,
+            "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+          },
+          "append-policy.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 153659,
+            "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+          },
+          "append-shared.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 218,
+                "relative": 2474,
+                "symbol": "f0",
+                "target_address": 2247552,
+                "type": 4
+              },
+              {
+                "addend": 42724,
+                "offset": 432,
+                "relative": 1676348,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 44260,
+                "offset": 456,
+                "relative": 1677860,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 45028,
+                "offset": 475,
+                "relative": 1678609,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 3044,
+                "offset": 507,
+                "relative": 1636593,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 5092,
+                "offset": 585,
+                "relative": 1638563,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": -4,
+                "offset": 721,
+                "relative": 1971,
+                "symbol": "f0",
+                "target_address": 2247552,
+                "type": 4
+              },
+              {
+                "addend": 45028,
+                "offset": 942,
+                "relative": 1678142,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 5860,
+                "offset": 1174,
+                "relative": 1638742,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 46052,
+                "offset": 1213,
+                "relative": 1678895,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 47588,
+                "offset": 1559,
+                "relative": 1680085,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 49148,
+                "offset": 2488,
+                "relative": 1680716,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2548,
+                "relative": 1680655,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2562,
+                "relative": 1680641,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2599,
+                "relative": 1680604,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2608,
+                "relative": 1680595,
+                "symbol": "wja_reader_image",
+                "target_address": 3878912,
+                "type": 2
+              }
+            ],
+            "text_bytes": 2681,
+            "text_sha256": "25e5af0311aebc7b1b14386083786d003fba4019381575aae409d3add5edf73b"
+          },
+          "clock-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "relative": 1270850,
+                "symbol": "clock_gettime",
+                "target_address": 3737376,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "relative": 102,
+                "symbol": "wnow_millis_hia",
+                "target_address": 2466688,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "relative": 1270730,
+                "symbol": "__errno_location",
+                "target_address": 3737360,
+                "type": 4
+              }
+            ],
+            "text_bytes": 228,
+            "text_sha256": "ebcde72e89d415e1cb0b15be30247b9d4d2f80fc12adec2189f00f1d6be2966a"
+          },
+          "clock-millis.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 6709,
+            "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+          }
+        }
+      },
+      "complete_log_native_objects": 0,
+      "log_symbols": []
+    },
+    "task_lock": {
+      "artifact": {
+        "bytes": 5757848,
+        "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+      },
+      "task_lock_sections": [],
+      "task_lock_symbols": []
+    }
+  },
+  "local_dependency_roster": [
+    "trnm-types",
+    "trnm-worker-agent",
+    "trnm-worker-task-state-boundary"
+  ],
+  "mode": "ack",
+  "preserved_test_worker": {
+    "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a.elf.xz",
+    "original": {
+      "bytes": 5757848,
+      "sha256": "c2015ff224897391a7061b2cb8329e78c4bb7953dc6b8f2f3141a71adaf77d4a"
+    },
+    "stored": {
+      "bytes": 1337280,
+      "sha256": "fe4b055eadfa5c6166d93ff54707c81540991950a98cac8fe7527480970227cc"
+    }
+  },
+  "preserved_worker": {
+    "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b.elf.xz",
+    "original": {
+      "bytes": 5801184,
+      "sha256": "d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b"
+    },
+    "stored": {
+      "bytes": 1343772,
+      "sha256": "311aee5337f2876e20151a25ef14f4c2946d9c8766583128989837d4f0e51ee0"
+    }
+  },
+  "selected_profiles": {
+    "TRNM_WORKER_ACK_APPEND_PROFILE": "selfhost"
+  },
+  "status": "PASS",
+  "strict_clippy": {
+    "exit_code": 0,
+    "status": "PASS"
+  },
+  "suites": {
+    "flush_bounded_runtime": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {},
+        "passed": 5,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [],
+        "decisions": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+          },
+          "artifact_role": "ordinary",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+          },
+          "complete_native_objects": 0,
+          "symbols": []
+        },
+        "journal": {
+          "ack": {
+            "ack_sections": [],
+            "ack_symbols": [],
+            "artifact": {
+              "bytes": 1318568,
+              "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+            },
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ]
+          },
+          "complete_log_native_objects": 0,
+          "log_symbols": []
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 1318568,
+            "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+          },
+          "task_lock_sections": [],
+          "task_lock_symbols": []
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b.elf.xz",
+        "original": {
+          "bytes": 1318568,
+          "sha256": "c11ff548d6b36cac4dcfc4f9ff7692406ad7f404afa98e1a80c2bfb1ae4c0d9b"
+        },
+        "stored": {
+          "bytes": 428052,
+          "sha256": "7de60ee57ecedc0ff38fa6a97e1c13d503b27ac5fc08491cc6d110a31bcc37b4"
+        }
+      },
+      "roster": [
+        "fifo_replay_is_rejected_without_waiting_for_a_writer",
+        "real_commit_timeout_stops_without_retry_or_reveal",
+        "real_reveal_timeout_stops_without_retry_or_acknowledgement",
+        "real_transaction_adapter_output_limit_is_enforced",
+        "replay_byte_and_record_limits_precede_adapter_effects"
+      ]
+    },
+    "private_submit_stdio": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {},
+        "passed": 5,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "5",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [],
+        "decisions": {
+          "artifact": {
+            "bytes": 1636440,
+            "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+          },
+          "artifact_role": "ordinary",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 1636440,
+            "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+          },
+          "complete_native_objects": 0,
+          "symbols": []
+        },
+        "journal": {
+          "ack": {
+            "ack_sections": [],
+            "ack_symbols": [],
+            "artifact": {
+              "bytes": 1636440,
+              "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+            },
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ]
+          },
+          "complete_log_native_objects": 0,
+          "log_symbols": []
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 1636440,
+            "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+          },
+          "task_lock_sections": [],
+          "task_lock_symbols": []
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76.elf.xz",
+        "original": {
+          "bytes": 1636440,
+          "sha256": "fc724c497cdc3327cd1ce590f19bd4cc181a52d97727cb8c6990c297a59f0c76"
+        },
+        "stored": {
+          "bytes": 517104,
+          "sha256": "161b50c71248dded5e5f55e1283407cb2fe8f496982383ab14ac1cca67822de6"
+        }
+      },
+      "roster": [
+        "automatic_commit_flush_dry_run_redacts_private_salt_in_real_cli_output",
+        "automatic_submit_keeps_reveal_secret_only_in_private_journal",
+        "explicit_manual_submit_hides_reveal_template_but_retains_chosen_salt",
+        "explicit_non_submit_workflow_keeps_existing_manual_reveal_output",
+        "manual_commit_flush_dry_run_redacts_chosen_salt_in_real_cli_output"
+      ]
+    },
+    "trnm-worker-agent": {
+      "execution": {
+        "complete_roster_executed": true,
+        "exit_code": 0,
+        "failed": 0,
+        "failed_names": [],
+        "log_branch_observations": {
+          "already_acked_after_lock-error": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_after_lock-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "already_acked_after_lock-success": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_after_lock-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"already_acked_after_lock\"}\n"
+          },
+          "already_acked_skip-error": {
+            "ack_exists": false,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_skip-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "already_acked_skip-success": {
+            "ack_exists": false,
+            "acked": [
+              42
+            ],
+            "case": "already_acked_skip-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"already_acked_skip\"}\n"
+          },
+          "concurrent_replay_skip-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "concurrent_replay_skip-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "concurrent_replay_skip-success": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "concurrent_replay_skip-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"pending\",\"note\":\"concurrent_replay_skip\"}\n"
+          },
+          "dry_run_only-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "dry_run_only-error",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": null
+          },
+          "dry_run_only-success": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "dry_run_only-success",
+            "commands": null,
+            "event": null,
+            "ingress": "must remain unread\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"pending\",\"note\":\"dry_run_only\"}\n"
+          },
+          "event-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "event-error",
+            "commands": "commit\nreveal\n",
+            "event": null,
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 2,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n"
+          },
+          "final-progress-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "final-progress-error",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"accepted\",\"reason_code\":\"idempotent_ok\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "x\n"
+          },
+          "ingress-error": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "ingress-error",
+            "commands": "commit\nreveal\n",
+            "event": null,
+            "ingress": "x\n",
+            "now_calls": 1,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n"
+          },
+          "processing-error": {
+            "ack_exists": false,
+            "acked": [],
+            "case": "processing-error",
+            "commands": null,
+            "event": null,
+            "ingress": null,
+            "now_calls": 1,
+            "progress": "x\n"
+          },
+          "terminal-nohash": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "terminal-nohash",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"failed\",\"reason_code\":\"missing_tx_hash_receipt\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"FAILED_SUBMISSION\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"failed\",\"resolution_code\":\"missing_tx_hash_receipt\",\"commit_tx_hash\":null,\"reveal_tx_hash\":null,\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"failed\",\"note\":\"missing_tx_hash_receipt\"}\n"
+          },
+          "terminal-ok": {
+            "ack_exists": true,
+            "acked": [
+              42
+            ],
+            "case": "terminal-ok",
+            "commands": "commit\nreveal\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"accepted\",\"reason_code\":\"idempotent_ok\",\"commit_rc\":0,\"reveal_rc\":0}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REVEAL_SUBMITTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"accepted\",\"resolution_code\":\"idempotent_ok\",\"commit_tx_hash\":\"c0ffee01\",\"reveal_tx_hash\":\"decaf001\",\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"done\",\"note\":\"idempotent_ok\"}\n"
+          },
+          "terminal-reject": {
+            "ack_exists": true,
+            "acked": [],
+            "case": "terminal-reject",
+            "commands": "commit\n",
+            "event": "{\"ts_unix_ms\":79228162514264337593543950345,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"event_type\":\"ack_written\",\"task_id\":42,\"status\":\"rejected\",\"reason_code\":\"commit_rejected_skip_reveal\",\"commit_rc\":10,\"reveal_rc\":-1}\n",
+            "ingress": "{\"request_id\":\"log-request\",\"task_id\":42,\"channel\":\"fixture\",\"user_id\":\"u\",\"session_id\":\"s\",\"text\":\"owned fixture\",\"idempotency_key\":\"once\",\"status\":\"REJECTED\",\"created_at_unix_ms\":0,\"assigned_worker\":null,\"assigned_at_unix_ms\":null,\"model_output\":null,\"provider_request_id\":null,\"provenance_schema_version\":null,\"llm_provenance\":null,\"result_hash\":null,\"verifier_status\":\"rejected\",\"resolution_code\":\"commit_rejected_skip_reveal\",\"commit_tx_hash\":null,\"reveal_tx_hash\":null,\"adapter_error\":null,\"reputation_delta\":null}\n",
+            "now_calls": 3,
+            "progress": "{\"ts_unix_ms\":79228162514264337593543950344,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"processing\",\"note\":\"adapter=$OWNED/adapter retries=0 backoff_ms=0\"}\n{\"ts_unix_ms\":79228162514264337593543950346,\"run_id\":\"log-run\\\"\\\\\\n\u6c49\\u0000\",\"task_id\":42,\"state\":\"rejected\",\"note\":\"commit_rejected_skip_reveal\"}\n"
+          }
+        },
+        "passed": 423,
+        "status": "PASS",
+        "summary": [
+          [
+            "ok",
+            "423",
+            "0",
+            "0",
+            "0",
+            "0"
+          ]
+        ],
+        "timed_out": false
+      },
+      "filtered": false,
+      "inspection": {
+        "current_profile_load_regions": [
+          {
+            "address": 5046272,
+            "bytes": 49152,
+            "file_offset": 5033984,
+            "identity": {
+              "bytes": 49152,
+              "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+            },
+            "region": ".wja_read_rx",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 49152,
+            "segment_file_offset": 5033984,
+            "segment_flags": 5,
+            "segment_header_offset": 400,
+            "segment_index": 6
+          },
+          {
+            "address": 5095424,
+            "bytes": 4096,
+            "file_offset": 5083136,
+            "identity": {
+              "bytes": 4096,
+              "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+            },
+            "region": ".wja_read_rw",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 4096,
+            "segment_file_offset": 5083136,
+            "segment_flags": 6,
+            "segment_header_offset": 456,
+            "segment_index": 7
+          },
+          {
+            "address": 4008755,
+            "bytes": 1397,
+            "file_offset": 4004659,
+            "identity": {
+              "bytes": 1397,
+              "sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+            },
+            "region": "ack/ack-adapter.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4010152,
+            "bytes": 2681,
+            "file_offset": 4006056,
+            "identity": {
+              "bytes": 2681,
+              "sha256": "ccd7a9ea0b42c4245ad06dcab7bef94b5cb41d0465ba3d9327fd9db276e58b22"
+            },
+            "region": "ack/append-shared.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4012848,
+            "bytes": 153659,
+            "file_offset": 4008752,
+            "identity": {
+              "bytes": 153659,
+              "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+            },
+            "region": "ack/append-policy.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4166512,
+            "bytes": 65234,
+            "file_offset": 4162416,
+            "identity": {
+              "bytes": 65234,
+              "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+            },
+            "region": "ack/ack-encoder.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4231746,
+            "bytes": 228,
+            "file_offset": 4227650,
+            "identity": {
+              "bytes": 228,
+              "sha256": "57282ed731dfc84222e58df1ea898cfd7c7bf0bfc67e83b61e610327b791ee76"
+            },
+            "region": "ack/clock-adapter.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          },
+          {
+            "address": 4231984,
+            "bytes": 6709,
+            "file_offset": 4227888,
+            "identity": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "region": "ack/clock-millis.o",
+            "segment_alignment": 4096,
+            "segment_file_bytes": 3512080,
+            "segment_file_offset": 1263648,
+            "segment_flags": 5,
+            "segment_header_offset": 232,
+            "segment_index": 3
+          }
+        ],
+        "decisions": {
+          "all_unselected_decision_entries_absent": true,
+          "artifact": {
+            "bytes": 7005128,
+            "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+          },
+          "artifact_role": "unit-test",
+          "clock": {
+            "calls": [
+              {
+                "call_address": 4231817,
+                "got_address": 5037912,
+                "plt_address": 4779808,
+                "relocation_type": 7,
+                "symbol": "clock_gettime"
+              },
+              {
+                "call_address": 4231877,
+                "symbol": "wnow_millis_hia",
+                "target_address": 4231984
+              },
+              {
+                "call_address": 4231921,
+                "got_address": 5037904,
+                "plt_address": 4779792,
+                "relocation_type": 7,
+                "symbol": "__errno_location"
+              }
+            ],
+            "full_genuine_conversion_text": true,
+            "objects": [
+              {
+                "code": {
+                  "bytes": 228,
+                  "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+                },
+                "complete_native_object": true,
+                "load_segment": {
+                  "address": 1267744,
+                  "file_bytes": 3512080,
+                  "file_offset": 1263648,
+                  "flags": "R-X",
+                  "memory_bytes": 3512080
+                },
+                "relocation_slots": [
+                  {
+                    "addend": -4,
+                    "offset": 72,
+                    "symbol": "clock_gettime",
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 132,
+                    "symbol": "wnow_millis_hia",
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 176,
+                    "symbol": "__errno_location",
+                    "type": 4
+                  }
+                ],
+                "role": "clock_platform",
+                "symbol": "trnm_worker_now_ms_v1",
+                "text_address": 4231746
+              },
+              {
+                "code": {
+                  "bytes": 6709,
+                  "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+                },
+                "complete_native_object": true,
+                "load_segment": {
+                  "address": 1267744,
+                  "file_bytes": 3512080,
+                  "file_offset": 1263648,
+                  "flags": "R-X",
+                  "memory_bytes": 3512080
+                },
+                "relocation_slots": [],
+                "role": "clock_millis",
+                "symbol": "wnow_millis_hia",
+                "text_address": 4231984
+              }
+            ],
+            "undeclared_instruction_changes": false
+          },
+          "clock_owner": "ack_append",
+          "objects": [],
+          "required_symbols": [
+            "trnm_worker_ack_flush_verdict_hia_v1",
+            "trnm_worker_adapter_attempt_transition_hia_v1",
+            "trnm_worker_adapter_error_truncate_hia_v2",
+            "trnm_worker_adapter_retry_config_hia_v2",
+            "trnm_worker_adapter_retry_policy_hia_v1",
+            "trnm_worker_adapter_terminal_strip_hia_v1",
+            "trnm_worker_assigned_eligibility_hia_v1",
+            "trnm_worker_audit_cell_fragment_hia_v1",
+            "trnm_worker_audit_display_labels_hia_v1",
+            "trnm_worker_audit_index_group_wig2_hia_v1",
+            "trnm_worker_audit_index_validate_hia_v1",
+            "trnm_worker_audit_index_wire_hia_v1",
+            "trnm_worker_audit_index_wire_measure_hia_v1",
+            "trnm_worker_audit_jsonl_line_hia_v1",
+            "trnm_worker_audit_jsonl_line_measure_hia_v1",
+            "trnm_worker_audit_lookup_hia_v1",
+            "trnm_worker_audit_path_format_hia_v1",
+            "trnm_worker_audit_provenance_hia_v1",
+            "trnm_worker_audit_query_layout_hia_v1",
+            "trnm_worker_audit_query_layout_measure_hia_v1",
+            "trnm_worker_audit_query_offsets_hia_v1",
+            "trnm_worker_audit_query_row_hia_v1",
+            "trnm_worker_audit_query_row_measure_hia_v1",
+            "trnm_worker_audit_reputation_fragment_hia_v1",
+            "trnm_worker_audit_reputation_hia_v1",
+            "trnm_worker_audit_select_hia_v1",
+            "trnm_worker_audit_table_tokens_hia_v1",
+            "trnm_worker_llm_attempt_transition_hia_v1",
+            "trnm_worker_model_output_hia_v1",
+            "trnm_worker_workflow_templates_hia_v1"
+          ],
+          "selected": false,
+          "shared_clock_objects": {
+            "clock-adapter.o": {
+              "identity": {
+                "bytes": 1368,
+                "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+              },
+              "paths": [
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+              ]
+            },
+            "clock-millis.o": {
+              "identity": {
+                "bytes": 7304,
+                "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+              },
+              "paths": [
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+                "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+              ]
+            }
+          }
+        },
+        "ingress": {
+          "artifact": {
+            "bytes": 7005128,
+            "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+          },
+          "complete_native_objects": 0,
+          "symbols": []
+        },
+        "journal": {
+          "ack": {
+            "append_projection": {
+              "address": 4010152,
+              "all_retained_bytes_read_back": true,
+              "linked_text": {
+                "bytes": 2681,
+                "sha256": "ccd7a9ea0b42c4245ad06dcab7bef94b5cb41d0465ba3d9327fd9db276e58b22"
+              },
+              "resolved_relocations": [
+                {
+                  "addend": -4,
+                  "offset": 218,
+                  "relative": 2474,
+                  "symbol": "f0",
+                  "target_address": 4012848,
+                  "type": 4
+                },
+                {
+                  "addend": 42724,
+                  "offset": 432,
+                  "relative": 1078412,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 44260,
+                  "offset": 456,
+                  "relative": 1079924,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 45028,
+                  "offset": 475,
+                  "relative": 1080673,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 3044,
+                  "offset": 507,
+                  "relative": 1038657,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 5092,
+                  "offset": 585,
+                  "relative": 1040627,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": -4,
+                  "offset": 721,
+                  "relative": 1971,
+                  "symbol": "f0",
+                  "target_address": 4012848,
+                  "type": 4
+                },
+                {
+                  "addend": 45028,
+                  "offset": 942,
+                  "relative": 1080206,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 5860,
+                  "offset": 1174,
+                  "relative": 1040806,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 46052,
+                  "offset": 1213,
+                  "relative": 1080959,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 47588,
+                  "offset": 1559,
+                  "relative": 1082149,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 49148,
+                  "offset": 2488,
+                  "relative": 1082780,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2548,
+                  "relative": 1082719,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2562,
+                  "relative": 1082705,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2599,
+                  "relative": 1082668,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                },
+                {
+                  "addend": 49147,
+                  "offset": 2608,
+                  "relative": 1082659,
+                  "symbol": "wja_reader_image",
+                  "target_address": 5046272,
+                  "type": 2
+                }
+              ],
+              "status": "PASS"
+            },
+            "artifact": {
+              "bytes": 7005128,
+              "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+            },
+            "executable_stack": false,
+            "immediate_binding": true,
+            "needed": [
+              "libgcc_s.so.1",
+              "libc.so.6",
+              "ld-linux-x86-64.so.2"
+            ],
+            "reader_image_exact": true,
+            "relro": true,
+            "rwx": false,
+            "single_embedded_reader_cache": true,
+            "text": {
+              "ack-adapter.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 186,
+                    "relative": 222801,
+                    "symbol": "trnm_worker_now_ms_v1",
+                    "target_address": 4231746,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 420,
+                    "relative": 157333,
+                    "symbol": "wjaa_encode_hia",
+                    "target_address": 4166512,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 502,
+                    "relative": 891,
+                    "symbol": "trnm_worker_journal_append_v1",
+                    "target_address": 4010152,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 1049,
+                    "relative": 221938,
+                    "symbol": "trnm_worker_now_ms_v1",
+                    "target_address": 4231746,
+                    "type": 4
+                  }
+                ],
+                "text_bytes": 1397,
+                "text_sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+              },
+              "ack-encoder.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 65234,
+                "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+              },
+              "append-policy.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 153659,
+                "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+              },
+              "append-shared.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 218,
+                    "relative": 2474,
+                    "symbol": "f0",
+                    "target_address": 4012848,
+                    "type": 4
+                  },
+                  {
+                    "addend": 42724,
+                    "offset": 432,
+                    "relative": 1078412,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 44260,
+                    "offset": 456,
+                    "relative": 1079924,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 45028,
+                    "offset": 475,
+                    "relative": 1080673,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 3044,
+                    "offset": 507,
+                    "relative": 1038657,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 5092,
+                    "offset": 585,
+                    "relative": 1040627,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 721,
+                    "relative": 1971,
+                    "symbol": "f0",
+                    "target_address": 4012848,
+                    "type": 4
+                  },
+                  {
+                    "addend": 45028,
+                    "offset": 942,
+                    "relative": 1080206,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 5860,
+                    "offset": 1174,
+                    "relative": 1040806,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 46052,
+                    "offset": 1213,
+                    "relative": 1080959,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 47588,
+                    "offset": 1559,
+                    "relative": 1082149,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49148,
+                    "offset": 2488,
+                    "relative": 1082780,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2548,
+                    "relative": 1082719,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2562,
+                    "relative": 1082705,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2599,
+                    "relative": 1082668,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  },
+                  {
+                    "addend": 49147,
+                    "offset": 2608,
+                    "relative": 1082659,
+                    "symbol": "wja_reader_image",
+                    "target_address": 5046272,
+                    "type": 2
+                  }
+                ],
+                "text_bytes": 2681,
+                "text_sha256": "ccd7a9ea0b42c4245ad06dcab7bef94b5cb41d0465ba3d9327fd9db276e58b22"
+              },
+              "clock-adapter.o": {
+                "all_bytes_read_back": true,
+                "relocations": [
+                  {
+                    "addend": -4,
+                    "offset": 72,
+                    "relative": 547986,
+                    "symbol": "clock_gettime",
+                    "target_address": 4779808,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 132,
+                    "relative": 102,
+                    "symbol": "wnow_millis_hia",
+                    "target_address": 4231984,
+                    "type": 4
+                  },
+                  {
+                    "addend": -4,
+                    "offset": 176,
+                    "relative": 547866,
+                    "symbol": "__errno_location",
+                    "target_address": 4779792,
+                    "type": 4
+                  }
+                ],
+                "text_bytes": 228,
+                "text_sha256": "57282ed731dfc84222e58df1ea898cfd7c7bf0bfc67e83b61e610327b791ee76"
+              },
+              "clock-millis.o": {
+                "all_bytes_read_back": true,
+                "relocations": [],
+                "text_bytes": 6709,
+                "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+              }
+            }
+          },
+          "complete_log_native_objects": 0,
+          "log_symbols": []
+        },
+        "task_lock": {
+          "artifact": {
+            "bytes": 7005128,
+            "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+          },
+          "task_lock_sections": [],
+          "task_lock_symbols": []
+        }
+      },
+      "preserved": {
+        "lossless_path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/artifacts/7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c.elf.xz",
+        "original": {
+          "bytes": 7005128,
+          "sha256": "7ec21cf04b11b340326869ba23092a28f001c798b559f96953951c2d470f293c"
+        },
+        "stored": {
+          "bytes": 1651396,
+          "sha256": "ff2815e297b2ecd12c5751838e7eb4a277b70e58b36bf156bc9301119a9db53d"
+        }
+      },
+      "roster": [
+        "assigned::tests::format_skip_summary_keeps_reason_counts_sorted_for_grep_stability",
+        "assigned::tests::format_skip_summary_preserves_none_sentinel_for_zero_skip_runs",
+        "assigned::tests::run_assigned_summary_line_keeps_operator_visible_handoff_tokens_stable",
+        "audit::artifact::tests::a_live_writer_lock_is_not_reported_as_an_empty_artifact",
+        "audit::artifact::tests::exact_stream_bound_includes_eof_and_limits_a_growing_reader",
+        "audit::artifact::tests::fifo_without_a_writer_is_refused_by_nonblocking_regular_file_check",
+        "audit::artifact::tests::path_aliases_nonregular_inputs_and_untrusted_permissions_are_refused",
+        "audit::artifact::tests::pretty_index_and_jsonl_keep_original_format_and_missing_file_errors",
+        "audit::artifact::tests::query_bounds_both_export_and_pretty_index_before_reporting_records",
+        "audit::artifact::tests::replacement_growth_and_same_length_metadata_change_after_open_are_refused",
+        "audit::artifact::tests::sparse_oversize_invalid_utf8_and_oversize_record_fail_closed",
+        "audit::artifact::tests::validation_to_lock_hardlink_change_is_refused",
+        "audit::artifact::tests::validation_to_lock_permission_change_is_refused",
+        "command_runtime_exec::tests::real_llm_caller_parses_json_above_pipe_capacity",
+        "command_runtime_exec::tests::successful_leader_still_cleans_descendants_that_close_their_pipes",
+        "command_runtime_exec::tests::worker_deadline_includes_descendant_pipe_lifetime",
+        "command_runtime_exec::tests::worker_drains_both_streams_above_pipe_capacity",
+        "command_runtime_exec::tests::worker_rejects_aggregate_output_over_budget",
+        "command_runtime_exec::tests::worker_stdin_is_eof_and_nonzero_status_is_preserved",
+        "command_runtime_exec::tests::worker_timeout_kills_group_before_delayed_effect",
+        "command_runtime_exec::tests::worker_zero_deadline_refuses_before_spawn",
+        "command_runtime_exec::unix::descendant_owner::tests::concurrent_groups_do_not_reap_an_unrelated_direct_child",
+        "command_runtime_exec::unix::descendant_owner::tests::malformed_proc_numeric_snapshot_retries_without_accepting_partial_ownership",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_identity_uses_last_comm_parenthesis_and_exact_starttime",
+        "command_runtime_exec::unix::descendant_owner::tests::proc_snapshot_retry_preserves_wait_errors_permissions_and_deadline",
+        "command_runtime_exec::unix::descendant_owner::tests::successful_leader_reaps_two_ordinary_descendant_generations",
+        "command_runtime_exec::unix::descendant_owner::tests::vanished_pidfd_race_refuses_live_or_reused_process_identity",
+        "command_runtime_exec::unix::permission_failure_is_never_excused_for_a_live_child",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_ack_deadline_preserves_history_and_releases_outer_lock",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_followup_failure_retains_the_completed_native_ack",
+        "flush_submission::native_ack_append::consumer_tests::actual_flush_writes_complete_native_ack_before_followup_effects",
+        "flush_submission::native_ack_append::error_tests::nul_path_error_preserves_all_original_standard_observations",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::all_reachable_history_reasons_preserve_original_serde_and_anyhow_errors",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::final_possible_history_column_uses_constant_prefix_storage_with_linear_work",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::generic_public_factory_covers_the_other_four_reasons_without_admitting_them_to_ack",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::invalid_reasons_categories_phases_and_positions_refuse_before_prefix_reads",
+        "flush_submission::native_ack_append::native_ack_json_error::tests::virtual_prefix_preserves_real_positions_including_multibyte_input_columns",
+        "flush_submission::native_log_append::consumer_tests::flush_all_early_progress_branches_match_original_bytes_and_clock_counts",
+        "flush_submission::native_log_append::consumer_tests::flush_all_early_progress_errors_preserve_original_effect_order",
+        "flush_submission::native_log_append::consumer_tests::flush_event_failure_keeps_ack_and_ingress_before_final_progress",
+        "flush_submission::native_log_append::consumer_tests::flush_final_progress_failure_keeps_ack_ingress_event_and_three_calls",
+        "flush_submission::native_log_append::consumer_tests::flush_ingress_failure_keeps_ack_and_prevents_event_and_final_progress",
+        "flush_submission::native_log_append::consumer_tests::flush_processing_error_prevents_command_ack_and_later_timestamps",
+        "flush_submission::native_log_append::consumer_tests::flush_terminal_states_write_event_final_progress_and_three_original_timestamps",
+        "flush_submission::tests::classify_flush_ack_does_not_reuse_persisted_reveal_hash_without_duplicate_receipt",
+        "flush_submission::tests::classify_flush_ack_keeps_blank_persisted_commit_receipt_fail_closed_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_keeps_blank_persisted_reveal_receipt_fail_closed_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_prefers_rejection_on_terminal_commit",
+        "flush_submission::tests::classify_flush_ack_reports_idempotent_when_hashes_present",
+        "flush_submission::tests::classify_flush_ack_reuses_trimmed_persisted_hashes_during_duplicate_resume",
+        "flush_submission::tests::classify_flush_ack_treats_blank_live_receipt_hashes_as_missing_evidence",
+        "flush_submission::tests::normalize_adapter_tx_hash_trims_bom_and_zero_width_fillers",
+        "flush_submission::tests::receipt_hash_observed_only_reuses_trimmed_previous_hash_for_duplicates",
+        "flush_submission::tests::stage_tx_hash_for_ack_canonicalizes_boundary_fillers_in_persisted_duplicate_receipts",
+        "flush_submission::tests::stage_tx_hash_for_ack_does_not_reuse_previous_hash_for_non_duplicate_blank_receipt",
+        "flush_submission::tests::stage_tx_hash_for_ack_prefers_fresh_duplicate_receipt_over_persisted_hash",
+        "flush_submission::tests::stage_tx_hash_for_ack_reuses_previous_hash_when_duplicate_receipt_has_only_invisible_fillers",
+        "flush_submission::tests::stage_tx_hash_for_ack_reuses_previous_hash_when_duplicate_receipt_is_blank",
+        "flush_submission::tests::verifier_status_mapping_keeps_retryable_flush_failures_distinct_from_rejections",
+        "proof_adapter::terminal_control_tests::selected_auditable_values_preserve_original_none_empty_and_controls",
+        "proof_adapter::terminal_control_tests::selected_standard_response_parser_preserves_original_fields_and_errors",
+        "proof_adapter::terminal_control_tests::selected_terminal_cleanup_matches_original_unicode_and_states",
+        "proof_adapter::tests::adapter_label_normalization_peels_nested_and_shell_escaped_quote_wrappers",
+        "proof_adapter::tests::adapter_label_normalization_peels_smart_and_localized_quote_wrappers",
+        "proof_adapter::tests::build_proof_adapter_accepts_default_and_fraud_and_tee_receipt_and_zk_aliases",
+        "proof_adapter::tests::build_proof_adapter_accepts_separator_aliases_for_receipt_modes",
+        "proof_adapter::tests::last_balanced_json_object_ignores_braces_inside_strings",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_crlf_fenced_multiline_json_payload",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_apc_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_csi_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_dcs_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_osc_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_ansi_pm_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_after_raw_control_byte_noise",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_embedded_in_log_line",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_prefix_before_trailing_logs",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_raw_control_byte_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_utf8_bom_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_whitespace_then_bom_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_json_with_zero_width_filler_prefix",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_last_json_line_after_noise",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_accepts_multiline_json_payload",
+        "proof_adapter::tests::standard_proof_adapter_parse_response_rejects_without_json_line",
+        "proof_adapter::tests::standard_proof_adapter_reports_verifier_decision_and_reason_code",
+        "proof_adapter::tests::tee_receipt_adapter_parse_response_requires_auditable_fields",
+        "proof_adapter::tests::zk_receipt_adapter_parse_response_requires_auditable_fields",
+        "tests::adapter_error_classification_enforces_contract_precedence_for_ambiguous_contexts",
+        "tests::adapter_error_classification_is_unified_failed_adapter",
+        "tests::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes",
+        "tests::adapter_error_signal_maps_retryability_to_penalty_tier",
+        "tests::assigned_skip_reason_reports_devnet_smoke_gating_causes",
+        "tests::attach_llm_provenance_accepts_agent_protocol_aliases",
+        "tests::attach_llm_provenance_drops_overlong_and_controlled_v1_labels",
+        "tests::attach_llm_provenance_drops_unsupported_agent_protocol",
+        "tests::attach_llm_provenance_keeps_schema_empty_without_structured_fields",
+        "tests::attach_llm_provenance_keeps_v1_when_v2_fields_are_invalid",
+        "tests::attach_llm_provenance_normalizes_agent_protocol_casing",
+        "tests::attach_llm_provenance_normalizes_compliance_profile_casing",
+        "tests::attach_llm_provenance_normalizes_space_separated_compliance_profile",
+        "tests::attach_llm_provenance_persists_provider_request_id",
+        "tests::attach_llm_provenance_rejects_boundary_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_rejects_invalid_compliance_profile_chars",
+        "tests::attach_llm_provenance_rejects_invisible_fillers_in_v1_labels",
+        "tests::attach_llm_provenance_rejects_mixed_adjacent_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_rejects_non_ascii_or_invisible_agent_protocol_aliases",
+        "tests::attach_llm_provenance_rejects_non_canonical_provider_request_id",
+        "tests::attach_llm_provenance_rejects_repeated_separators_in_compliance_profile",
+        "tests::attach_llm_provenance_trims_whitespace_and_drops_empty_fields",
+        "tests::attach_llm_provenance_uses_v2_when_protocol_or_compliance_present",
+        "tests::backoff_delay_is_exponential_and_saturating",
+        "tests::backoff_delay_keeps_63rd_shift_for_small_base_before_saturating",
+        "tests::backoff_delay_saturates_at_attempt_64_even_for_small_base",
+        "tests::backoff_delay_stays_monotonic_after_saturation",
+        "tests::bounded_state_log_loaders_reject_oversized_and_malformed_input",
+        "tests::config_defaults_apply_when_cli_and_env_missing",
+        "tests::config_invalid_values_fallback_to_default",
+        "tests::deterministic_rejection_codes_are_stable",
+        "tests::duplicate_commit_still_executes_reveal_gate",
+        "tests::enterprise_audit_export_accepts_case_and_whitespace_drift_for_v2_schema",
+        "tests::enterprise_audit_export_accepts_separator_aliases_for_schema_version",
+        "tests::enterprise_audit_export_accepts_separator_aliases_for_v1_schema_version",
+        "tests::enterprise_audit_export_drops_v2_only_fields_when_schema_is_not_v2",
+        "tests::enterprise_audit_export_fail_closed_on_noncanonical_schema_tag",
+        "tests::enterprise_audit_export_flattens_v2_provenance_for_agent_and_compliance",
+        "tests::enterprise_audit_export_gates_fingerprint_when_schema_exists_without_labels",
+        "tests::enterprise_audit_export_keeps_backward_compat_when_provenance_absent",
+        "tests::enterprise_audit_export_normalizes_mcp_sse_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_normalizes_mcp_streamable_http_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_normalizes_mcp_websocket_aliases_for_v2_schema",
+        "tests::enterprise_audit_export_re_normalizes_legacy_persisted_provenance_fields",
+        "tests::enterprise_audit_export_re_normalizes_legacy_provider_request_id",
+        "tests::enterprise_audit_export_trims_boundary_bom_from_provider_request_id",
+        "tests::exp_backoff_delay_keeps_63rd_shift_for_small_base_before_saturating",
+        "tests::exp_backoff_delay_saturates_at_attempt_64_even_for_small_base",
+        "tests::exp_backoff_delay_saturates_without_overflow",
+        "tests::export_audit_detects_markdown_output_extension",
+        "tests::export_audit_index_contains_task_status_provider_model_and_fingerprint_keys",
+        "tests::export_audit_index_drops_non_ascii_or_controlled_fingerprints",
+        "tests::export_audit_index_normalizes_agent_protocol_aliases_to_canonical_keys",
+        "tests::export_audit_index_normalizes_compliance_profile_aliases_to_canonical_keys",
+        "tests::export_audit_index_normalizes_uppercase_fingerprint_variants",
+        "tests::export_audit_index_trims_and_drops_blank_provider_model_or_fingerprint_values",
+        "tests::export_audit_markdown_contains_provenance_fingerprint_fields",
+        "tests::export_audit_markdown_normalizes_multiline_cells_to_single_line",
+        "tests::flush_submissions_requires_tx_hash_receipts_for_terminal_acceptance",
+        "tests::flush_submissions_reuses_persisted_reveal_tx_hash_for_duplicate_reveal_resume",
+        "tests::flush_submissions_reuses_persisted_tx_hash_for_duplicate_resume_acceptance",
+        "tests::idempotent_only_accepts_duplicate",
+        "tests::is_task_acked_only_true_for_accepted_records",
+        "tests::llm_adapter_accepts_last_json_line_when_stdout_has_noise",
+        "tests::llm_adapter_non_retriable_fails_fast",
+        "tests::llm_adapter_non_timeout_path_is_ok",
+        "tests::llm_adapter_policy_rejects_zero_timeout_and_falls_back_to_default",
+        "tests::llm_adapter_prompt_shell_chars_are_treated_as_plain_text",
+        "tests::llm_adapter_rejects_stdout_without_any_json_line",
+        "tests::llm_adapter_retry_budget_exhausted_returns_last_error",
+        "tests::llm_adapter_retry_skips_zero_backoff_sleep_between_retriable_attempts",
+        "tests::llm_adapter_retry_succeeds_within_budget",
+        "tests::llm_adapter_tee_receipt_path_uses_adapter_parse_response_validation",
+        "tests::llm_adapter_timeout_triggers",
+        "tests::market_verification_reputation_tiers_remain_strictly_ordered",
+        "tests::message_ingress_backward_compat_defaults_provider_request_id",
+        "tests::normalized_agent_protocol_accepts_future_version_suffixes",
+        "tests::normalized_agent_protocol_accepts_punctuation_variants_for_aliases",
+        "tests::normalized_agent_protocol_accepts_websocket_aliases",
+        "tests::normalized_agent_protocol_rejects_oversized_alias_input",
+        "tests::normalized_compliance_profile_accepts_64_char_boundary",
+        "tests::normalized_compliance_profile_accepts_alphanumeric_when_contains_alpha",
+        "tests::normalized_compliance_profile_accepts_backslash_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_dot_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_slash_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_accepts_space_separators_and_normalizes_to_hyphen",
+        "tests::normalized_compliance_profile_canonicalizes_underscore_to_hyphen",
+        "tests::normalized_compliance_profile_rejects_adjacent_dot_separators",
+        "tests::normalized_compliance_profile_rejects_adjacent_mixed_path_separators",
+        "tests::normalized_compliance_profile_rejects_adjacent_space_separators",
+        "tests::normalized_compliance_profile_rejects_control_whitespace_separators",
+        "tests::normalized_compliance_profile_rejects_newline_separators",
+        "tests::normalized_compliance_profile_rejects_numeric_only_values",
+        "tests::normalized_compliance_profile_rejects_over_64_chars",
+        "tests::normalized_compliance_profile_rejects_single_token_values",
+        "tests::normalized_compliance_profile_rejects_values_starting_with_digit",
+        "tests::normalized_provenance_label_accepts_ascii_audit_text",
+        "tests::normalized_provenance_label_rejects_embedded_control_characters",
+        "tests::normalized_provenance_label_rejects_non_ascii_homoglyphs",
+        "tests::normalized_provider_request_id_accepts_boundary_and_rejects_overflow",
+        "tests::normalized_provider_request_id_rejects_colon_and_non_alnum_edges",
+        "tests::parse_command_spec_accepts_non_shell_binary",
+        "tests::parse_command_spec_rejects_invalid_quote",
+        "tests::parse_command_spec_rejects_shell_interpreter_programs",
+        "tests::parse_tx_hash_accepts_128_char_receipts_for_real_cli_compat",
+        "tests::parse_tx_hash_accepts_angle_bracket_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_backtick_wrapped_receipt_keys",
+        "tests::parse_tx_hash_accepts_colon_style_receipts",
+        "tests::parse_tx_hash_accepts_fullwidth_bracket_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_fullwidth_delimiter_receipts",
+        "tests::parse_tx_hash_accepts_hyphenated_json_receipt_keys",
+        "tests::parse_tx_hash_accepts_json_receipts_embedded_in_log_lines",
+        "tests::parse_tx_hash_accepts_json_receipts_without_quotes_around_hash",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_newlines_and_tabs_around_colon",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_whitespace_after_colon",
+        "tests::parse_tx_hash_accepts_json_style_receipts_with_whitespace_before_colon",
+        "tests::parse_tx_hash_accepts_localized_quote_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_mixed_case_json_alias_receipts",
+        "tests::parse_tx_hash_accepts_nested_shell_escaped_and_localized_quote_wrapped_receipts",
+        "tests::parse_tx_hash_accepts_quoted_and_trailing_punctuated_tokens",
+        "tests::parse_tx_hash_accepts_shell_escaped_quote_wrapped_receipt_values",
+        "tests::parse_tx_hash_accepts_short_failure_receipts_without_0x_prefix",
+        "tests::parse_tx_hash_accepts_single_quoted_json_style_receipts",
+        "tests::parse_tx_hash_accepts_smart_quoted_receipt_keys",
+        "tests::parse_tx_hash_accepts_smart_quoted_receipts",
+        "tests::parse_tx_hash_accepts_smart_quoted_transaction_hash_alias_with_fullwidth_colon",
+        "tests::parse_tx_hash_accepts_space_separated_receipt_keys",
+        "tests::parse_tx_hash_accepts_space_separated_receipt_keys_with_tab_delimiter_padding",
+        "tests::parse_tx_hash_accepts_transaction_hash_alias_receipts",
+        "tests::parse_tx_hash_accepts_unicode_dash_receipt_keys",
+        "tests::parse_tx_hash_accepts_uppercase_receipt_keys",
+        "tests::parse_tx_hash_ignores_invisible_fillers_inside_receipt_key",
+        "tests::parse_tx_hash_rejects_malformed_or_partial_values",
+        "tests::parse_tx_hash_rejects_receipts_over_128_chars",
+        "tests::parse_tx_hash_strips_bom_and_zero_width_fillers_around_receipt_value",
+        "tests::persisted_ack_hashes_for_task_canonicalizes_legacy_wrapped_hex_receipts",
+        "tests::persisted_ack_hashes_for_task_canonicalizes_shell_escaped_quote_wrapped_hex_receipts",
+        "tests::persisted_ack_hashes_for_task_extracts_tx_hash_from_receipt_blob_entries",
+        "tests::persisted_ack_hashes_for_task_ignores_blank_wrapped_hash_entries",
+        "tests::persisted_ack_hashes_for_task_ignores_newer_other_task_records",
+        "tests::persisted_ack_hashes_for_task_merges_hashes_across_failed_resume_attempts",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_deeply_nested_quotes",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_outer_quote_wrappers_before_validation",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_quoted_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_repeated_nested_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_repeated_shell_escaped_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_shell_escaped_outer_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_accepts_very_deep_quote_wrappers",
+        "tests::query_audit_export_by_provenance_fingerprint_normalizes_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_rejects_blank_or_oversized_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_trims_boundary_bom_before_lookup",
+        "tests::query_audit_export_by_provenance_fingerprint_trims_fillers_after_quote_peeling",
+        "tests::query_audit_export_by_task_id_uses_index_offsets",
+        "tests::query_audit_output_serializes_normalized_fingerprint_only_when_present",
+        "tests::query_audit_rejects_markdown_exports_fail_closed",
+        "tests::reputation_delta_maps_market_penalty_and_reward_signals",
+        "tests::reputation_label_round_trips_back_to_canonical_signal_and_impact",
+        "tests::reputation_score_impact_pair_round_trips_fail_closed_on_hybrid_tuples",
+        "tests::reputation_surface_axes_fail_closed_on_cross_signal_hybrids",
+        "tests::reputation_surface_axes_round_trip_back_to_canonical_signal_and_impact",
+        "tests::reputation_tier_round_trips_back_to_canonical_signal_and_impact",
+        "tests::run_adapter_with_retry_does_not_sleep_after_deterministic_terminal_rejection",
+        "tests::run_adapter_with_retry_does_not_sleep_after_retry_budget_exhaustion",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_duplicate_hash_is_malformed",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_slo_violation_hash_is_malformed",
+        "tests::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_success_hash_is_malformed",
+        "tests::run_adapter_with_retry_ignores_malformed_duplicate_receipt_hash_and_keeps_last_seen_hash",
+        "tests::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+        "tests::run_adapter_with_retry_keeps_last_seen_tx_hash_after_retriable_exhaustion",
+        "tests::run_adapter_with_retry_prefers_latest_success_receipt_hash_over_prior_retry_hash",
+        "tests::run_adapter_with_retry_prefers_newest_tx_hash_from_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+        "tests::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_successful_retry",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_after_successful_retry",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_duplicate_terminal_stop",
+        "tests::run_adapter_with_retry_preserves_last_seen_tx_hash_before_slo_violation_terminal_stop",
+        "tests::run_adapter_with_retry_retries_with_exponential_backoff_schedule",
+        "tests::run_adapter_with_retry_skips_zero_backoff_sleep_between_retriable_attempts",
+        "tests::run_adapter_with_retry_stops_after_duplicate_terminal_receipt",
+        "tests::run_adapter_with_retry_stops_after_nonce_rejected_terminal_receipt",
+        "tests::run_adapter_with_retry_stops_after_slo_violation_terminal_receipt",
+        "tests::slo_violation_commit_skips_reveal_execution_gate",
+        "tests::task_lock_prevents_parallel_replay_for_same_task",
+        "tests::terminal_commit_reject_skips_reveal_execution_gate",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_maps::tests_adapter_path_classification_error_maps_core::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes_core",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_maps::tests_adapter_path_classification_error_maps_tail::adapter_error_classification_maps_mv2_fail_closed_receipt_contract_codes_tail",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_precedence::adapter_error_classification_enforces_contract_precedence_for_ambiguous_contexts",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_error::tests_adapter_path_classification_error_unified::adapter_error_classification_is_unified_failed_adapter",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_output::verify_model_output_enforces_trimmed_empty_and_char_limit_boundaries",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::adapter_error_signal_maps_retryability_to_penalty_tier",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::apply_reputation_signal_updates_record_via_single_mapping_path",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_impact_table_matches_signal_order_and_mapping_helpers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_signal_order_matches_descending_tier_and_delta",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_export_single_deterministic_table",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_form_a_strictly_descending_score_ladder",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_surfaces_keep_all_score_axes_unique_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_table_keeps_dense_tiers_and_unit_penalty_steps",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_table_keeps_label_delta_and_tier_lookups_one_to_one",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::canonical_reputation_weight_bps_descends_monotonically_with_tiers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::market_verification_reputation_tiers_remain_strictly_ordered",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_delta_maps_market_penalty_and_reward_signals",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_delta_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_impact_exposes_stable_labels_deltas_and_tiers",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_label_lookup_accepts_benign_formatting_variants",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_label_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_rank_ordinal_matches_canonical_signal_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_exposes_stable_labels_and_deltas",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_pair_round_trips_fail_closed_on_hybrid_tuples",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_score_impact_remains_one_to_one_across_signals",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_surface_exposes_label_delta_tier_and_weight_via_single_mapping_path",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_surface_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tier_delta_and_label_ordering_stay_monotonic",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tier_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_tiers_match_score_ordering",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_weight_bps_exposes_dense_deterministic_rank_surface",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::reputation_weight_bps_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation::verifier_rejection_penalty_sits_between_retryable_and_non_retriable_adapter_failures",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_exposes_deterministic_distance_from_accepted",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_best_stays_strictly_increasing_across_canonical_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_exposes_deterministic_distance_from_lowest_surface",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_bps_from_worst_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_pair_lookup_fails_closed_on_cross_signal_hybrids",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_gap_pair_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_numeric_surface_exports_stay_one_to_one_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_rank_gap_and_score_axes_stay_in_lockstep",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_lookup_fails_closed_on_non_canonical_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_normalizes_canonical_deltas_into_signed_basis_points",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_round_trips_back_to_canonical_signal_and_impact",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_score_bps::reputation_score_bps_stays_strictly_descending_across_canonical_order",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_fail_closed_on_cross_signal_hybrids",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_keep_strictly_descending_score_bps",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_keep_unique_score_bps_per_signal",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_reputation_surface_export::exported_canonical_reputation_surfaces_round_trip_through_all_helper_axes",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::exp_backoff_delay_saturates_without_overflow",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::exp_backoff_delay_stays_monotonic_across_shift_cap_and_saturation",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_non_retriable_fails_fast",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_retry_budget_exhausted_returns_last_error",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::llm_adapter_retry_succeeds_within_budget",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_falls_back_to_stderr_tx_hash_when_stdout_nonce_rejected_hash_is_malformed",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_ignores_malformed_nonce_rejected_receipt_hash_and_keeps_last_seen_hash",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_nonce_rejected_receipt_hash_and_stops",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_latest_slo_violation_receipt_hash_and_stops",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_nonce_rejected_terminal_receipt",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_prefers_stdout_tx_hash_over_stderr_on_slo_violation_terminal_receipt",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_stops_after_retriable_failure_followed_by_deterministic_rejection",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::run_adapter_with_retry_zero_backoff_retries_successfully",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_backoff_delay_saturates_without_overflow",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_backoff_delay_stays_monotonic_across_shift_cap_and_saturation",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_falls_back_per_field_when_other_env_value_is_invisible_filler_only",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_mixes_partial_cli_overrides_with_env_fallbacks",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_strips_bidi_isolates_and_variation_selectors_inside_env_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_strips_invisible_fillers_around_env_values",
+        "tests::tests_adapter_path_classification::tests_adapter_path_classification_retry::tx_retry_policy_treats_invisible_filler_only_env_values_as_missing",
+        "tests::transition_request_status_accepts_benign_formatting_variants",
+        "tests::transition_request_status_rejects_malformed_state_with_stable_diagnostic",
+        "tests::truncate_for_error_marks_truncated_payloads",
+        "tests::tx_retry_policy_accepts_fullwidth_digits_and_signs_from_env_values",
+        "tests::tx_retry_policy_accepts_zero_and_cli_overrides_invalid_env",
+        "tests::tx_retry_policy_allows_per_field_cli_override_while_preserving_other_env_value",
+        "tests::tx_retry_policy_falls_back_per_field_when_only_one_env_value_is_invalid",
+        "tests::tx_retry_policy_ignores_embedded_bom_fillers_in_env_values",
+        "tests::tx_retry_policy_ignores_embedded_control_wrappers_in_env_values",
+        "tests::tx_retry_policy_ignores_embedded_invisible_fillers_in_env_values",
+        "tests::tx_retry_policy_reads_process_env_and_preserves_cli_precedence",
+        "tests::tx_retry_policy_rejects_negative_env_values_per_field",
+        "tests::tx_retry_policy_rejects_negative_fullwidth_env_values",
+        "tests::tx_retry_policy_rejects_negative_unicode_minus_env_values",
+        "tests::tx_retry_policy_resolves_cli_and_env_sources_without_process_env_mutation",
+        "tests::tx_retry_policy_treats_blank_env_values_as_missing",
+        "tests::tx_retry_policy_trims_bom_and_invisible_fillers_around_env_values",
+        "tests::tx_retry_policy_trims_control_wrappers_around_env_values",
+        "tests::tx_retry_policy_trims_fullwidth_spaces_around_unicode_env_values",
+        "tests::tx_retry_policy_trims_quote_wrapped_env_values",
+        "tests::tx_retry_policy_trims_unicode_quotes_wrapped_env_values",
+        "tests::tx_retry_policy_trims_whitespace_wrapped_env_values",
+        "tests::validate_audit_export_index_accepts_current_version",
+        "tests::validate_audit_export_index_rejects_out_of_bounds_offsets_fail_closed",
+        "tests::validate_audit_export_index_rejects_total_record_mismatch_fail_closed",
+        "tests::validate_audit_export_index_rejects_unknown_version_fail_closed",
+        "tests::verifier_rejection_penalty_sits_between_retryable_and_non_retriable_adapter_failures",
+        "tests::verify_model_output_enforces_trimmed_empty_and_char_limit_boundaries",
+        "tests::zero_backoff_delay_remains_zero_across_retries",
+        "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
+        "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
+        "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order",
+        "tests_adapter_retry::selected_transaction_transition_matches_original_receipt_priority",
+        "tests_clock::active_clock_preserves_original_observation",
+        "tests_commit_salt_security::durable::competing_local_threads_reuse_one_kernel_locked_journal",
+        "tests_commit_salt_security::durable::conflicting_result_or_worker_cannot_invent_second_commitment",
+        "tests_commit_salt_security::durable::corrupted_incomplete_and_publicly_readable_logs_fail_closed",
+        "tests_commit_salt_security::durable::excessive_existing_log_is_not_read_into_unbounded_memory",
+        "tests_commit_salt_security::durable::first_private_commit_survives_restart_and_keeps_exact_bytes_without_new_row",
+        "tests_commit_salt_security::durable::manual_submit_keeps_explicit_salt_and_creates_an_owner_only_synced_log",
+        "tests_commit_salt_security::durable::manual_submit_rejects_public_symlink_hardlink_and_incomplete_logs",
+        "tests_commit_salt_security::durable::private_replay_quotes_untrusted_worker_without_changing_commit_identity",
+        "tests_commit_salt_security::durable::retained_identity_mutation_or_link_alias_never_overwrites_original_bytes",
+        "tests_commit_salt_security::durable::symlink_input_never_opens_or_mutates_a_target",
+        "tests_commit_salt_security::equal_public_task_identity_does_not_predict_unrevealed_commit_salts",
+        "tests_error_truncate::selected_diagnostic_text_matches_original_scalars_and_large_inputs",
+        "tests_error_truncate::selected_failed_adapter_stderr_matches_original_diagnostic",
+        "tests_error_truncate::selected_invalid_adapter_stdout_matches_original_diagnostic",
+        "tests_journal_security::append_refuses_an_incomplete_or_corrupt_prior_record",
+        "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen",
+        "tests_journal_security::corrupt_ack_refuses_flush_before_any_adapter_or_progress",
+        "tests_journal_security::exhausted_task_identity_refuses_without_panic_or_rewinding",
+        "tests_journal_security::journal_replay_limits_refuse_before_record_allocation",
+        "tests_journal_security::lock_owner_child_exits_without_running_destructors",
+        "tests_journal_security::malformed_ingress_refuses_instead_of_dropping_records",
+        "tests_journal_security::nonregular_ack_path_is_an_error_not_empty_history",
+        "tests_journal_security::oversized_task_state_and_lock_deadline_refuse_without_mutation",
+        "tests_journal_security::stable_task_lock_inode_and_symlink_refusal",
+        "tests_journal_security::stale_ingress_snapshot_refuses_without_losing_committed_updates",
+        "tests_journal_security::task_lock_is_recoverable_after_process_exit",
+        "tests_numeric_config::selected_numeric_config_borrows_large_utf8_and_preserves_cli_short_circuit",
+        "tests_numeric_config::selected_numeric_config_preserves_actual_transaction_policy_caller",
+        "tests_numeric_config::selected_numeric_resolvers_match_original_full_width_precedence",
+        "worker_journal::task_identity_directory_sync_tests::later_identity_finishes_while_prior_directory_sync_is_pending",
+        "worker_journal::task_identity_directory_sync_tests::prior_directory_sync_error_propagates_after_later_success",
+        "worker_journal::task_identity_directory_sync_tests::rename_error_keeps_the_original_target_and_releases_the_guard",
+        "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+        "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+        "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+        "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry",
+        "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+        "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+        "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode",
+        "workflow_ops::tests::build_commit_and_reveal_templates_are_stable",
+        "workflow_ops::tests::build_run_once_output_carries_expected_fields",
+        "workflow_ops::tests::command_templates_quote_entire_untrusted_shell_arguments",
+        "workflow_ops::tests::compute_commit_hash_stays_deterministic",
+        "workflow_ops::tests::compute_result_and_salt_matches_core_payload_hashing",
+        "workflow_ops::tests::submit_log_contract_line_keeps_operator_handoff_tokens_stable"
+      ]
+    }
+  },
+  "worker": {
+    "current_profile_load_regions": [
+      {
+        "address": 3907584,
+        "bytes": 49152,
+        "file_offset": 3895296,
+        "identity": {
+          "bytes": 49152,
+          "sha256": "d9dab1692594e1f09b7a6fefdea362dff59f9afae253ee7a9458e4bb535bf8d6"
+        },
+        "region": ".wja_read_rx",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 49152,
+        "segment_file_offset": 3895296,
+        "segment_flags": 5,
+        "segment_header_offset": 400,
+        "segment_index": 6
+      },
+      {
+        "address": 3956736,
+        "bytes": 4096,
+        "file_offset": 3944448,
+        "identity": {
+          "bytes": 4096,
+          "sha256": "ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7"
+        },
+        "region": ".wja_read_rw",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 4096,
+        "segment_file_offset": 3944448,
+        "segment_flags": 6,
+        "segment_header_offset": 456,
+        "segment_index": 7
+      },
+      {
+        "address": 2252307,
+        "bytes": 1397,
+        "file_offset": 2248211,
+        "identity": {
+          "bytes": 1397,
+          "sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+        },
+        "region": "ack/ack-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2253704,
+        "bytes": 2681,
+        "file_offset": 2249608,
+        "identity": {
+          "bytes": 2681,
+          "sha256": "98047d410899755112d0c4869188cfb557d019a35af05c67614360e0d2c96d86"
+        },
+        "region": "ack/append-shared.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2256400,
+        "bytes": 153659,
+        "file_offset": 2252304,
+        "identity": {
+          "bytes": 153659,
+          "sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+        },
+        "region": "ack/append-policy.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2410064,
+        "bytes": 65234,
+        "file_offset": 2405968,
+        "identity": {
+          "bytes": 65234,
+          "sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+        },
+        "region": "ack/ack-encoder.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2475298,
+        "bytes": 228,
+        "file_offset": 2471202,
+        "identity": {
+          "bytes": 228,
+          "sha256": "264cbe416727e67354bc6ac9bdfa8867f22ad754bfa4effe06a9b9d1c32503b6"
+        },
+        "region": "ack/clock-adapter.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      },
+      {
+        "address": 2475536,
+        "bytes": 6709,
+        "file_offset": 2471440,
+        "identity": {
+          "bytes": 6709,
+          "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+        },
+        "region": "ack/clock-millis.o",
+        "segment_alignment": 4096,
+        "segment_file_bytes": 2773904,
+        "segment_file_offset": 988832,
+        "segment_flags": 5,
+        "segment_header_offset": 232,
+        "segment_index": 3
+      }
+    ],
+    "decisions": {
+      "all_unselected_decision_entries_absent": true,
+      "artifact": {
+        "bytes": 5801184,
+        "sha256": "d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 2475369,
+            "got_address": 3900320,
+            "plt_address": 3766816,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 2475429,
+            "symbol": "wnow_millis_hia",
+            "target_address": 2475536
+          },
+          {
+            "call_address": 2475473,
+            "got_address": 3900312,
+            "plt_address": 3766800,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 992928,
+              "file_bytes": 2773904,
+              "file_offset": 988832,
+              "flags": "R-X",
+              "memory_bytes": 2773904
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 2475298
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 992928,
+              "file_bytes": 2773904,
+              "file_offset": 988832,
+              "flags": "R-X",
+              "memory_bytes": 2773904
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 2475536
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "clock_owner": "ack_append",
+      "objects": [],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_index_group_wig2_hia_v1",
+        "trnm_worker_audit_index_validate_hia_v1",
+        "trnm_worker_audit_index_wire_hia_v1",
+        "trnm_worker_audit_index_wire_measure_hia_v1",
+        "trnm_worker_audit_jsonl_line_hia_v1",
+        "trnm_worker_audit_jsonl_line_measure_hia_v1",
+        "trnm_worker_audit_lookup_hia_v1",
+        "trnm_worker_audit_path_format_hia_v1",
+        "trnm_worker_audit_provenance_hia_v1",
+        "trnm_worker_audit_query_layout_hia_v1",
+        "trnm_worker_audit_query_layout_measure_hia_v1",
+        "trnm_worker_audit_query_offsets_hia_v1",
+        "trnm_worker_audit_query_row_hia_v1",
+        "trnm_worker_audit_query_row_measure_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "selected": false,
+      "shared_clock_objects": {
+        "clock-adapter.o": {
+          "identity": {
+            "bytes": 1368,
+            "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-adapter.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/adapter.o"
+          ]
+        },
+        "clock-millis.o": {
+          "identity": {
+            "bytes": 7304,
+            "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+          },
+          "paths": [
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/ack_append/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4/four-native/log_append/ack/objects/clock-millis.o",
+            "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/clock/conversion-renamed.o"
+          ]
+        }
+      }
+    },
+    "ingress": {
+      "artifact": {
+        "bytes": 5801184,
+        "sha256": "d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b"
+      },
+      "complete_native_objects": 0,
+      "symbols": []
+    },
+    "journal": {
+      "ack": {
+        "append_projection": {
+          "address": 2253704,
+          "all_retained_bytes_read_back": true,
+          "linked_text": {
+            "bytes": 2681,
+            "sha256": "98047d410899755112d0c4869188cfb557d019a35af05c67614360e0d2c96d86"
+          },
+          "resolved_relocations": [
+            {
+              "addend": -4,
+              "offset": 218,
+              "relative": 2474,
+              "symbol": "f0",
+              "target_address": 2256400,
+              "type": 4
+            },
+            {
+              "addend": 42724,
+              "offset": 432,
+              "relative": 1696172,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 44260,
+              "offset": 456,
+              "relative": 1697684,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 45028,
+              "offset": 475,
+              "relative": 1698433,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 3044,
+              "offset": 507,
+              "relative": 1656417,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 5092,
+              "offset": 585,
+              "relative": 1658387,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": -4,
+              "offset": 721,
+              "relative": 1971,
+              "symbol": "f0",
+              "target_address": 2256400,
+              "type": 4
+            },
+            {
+              "addend": 45028,
+              "offset": 942,
+              "relative": 1697966,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 5860,
+              "offset": 1174,
+              "relative": 1658566,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 46052,
+              "offset": 1213,
+              "relative": 1698719,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 47588,
+              "offset": 1559,
+              "relative": 1699909,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 49148,
+              "offset": 2488,
+              "relative": 1700540,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2548,
+              "relative": 1700479,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2562,
+              "relative": 1700465,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2599,
+              "relative": 1700428,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            },
+            {
+              "addend": 49147,
+              "offset": 2608,
+              "relative": 1700419,
+              "symbol": "wja_reader_image",
+              "target_address": 3907584,
+              "type": 2
+            }
+          ],
+          "status": "PASS"
+        },
+        "artifact": {
+          "bytes": 5801184,
+          "sha256": "d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b"
+        },
+        "executable_stack": false,
+        "immediate_binding": true,
+        "needed": [
+          "libgcc_s.so.1",
+          "libc.so.6",
+          "ld-linux-x86-64.so.2"
+        ],
+        "reader_image_exact": true,
+        "relro": true,
+        "rwx": false,
+        "single_embedded_reader_cache": true,
+        "text": {
+          "ack-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 186,
+                "relative": 222801,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2475298,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 420,
+                "relative": 157333,
+                "symbol": "wjaa_encode_hia",
+                "target_address": 2410064,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 502,
+                "relative": 891,
+                "symbol": "trnm_worker_journal_append_v1",
+                "target_address": 2253704,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 1049,
+                "relative": 221938,
+                "symbol": "trnm_worker_now_ms_v1",
+                "target_address": 2475298,
+                "type": 4
+              }
+            ],
+            "text_bytes": 1397,
+            "text_sha256": "54c630096c7d022207012c9a7a77664a1dbe46fb786718e9f84b4636d5793069"
+          },
+          "ack-encoder.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 65234,
+            "text_sha256": "8e41082b973e2a11625a5f775938d6f6d38e8024a80484caadef310fa7ef5b4a"
+          },
+          "append-policy.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 153659,
+            "text_sha256": "c6e52fb08f8ccfd8fd64b0db72acabe9f8985ec506d43d4b13292aad261a84f7"
+          },
+          "append-shared.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 218,
+                "relative": 2474,
+                "symbol": "f0",
+                "target_address": 2256400,
+                "type": 4
+              },
+              {
+                "addend": 42724,
+                "offset": 432,
+                "relative": 1696172,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 44260,
+                "offset": 456,
+                "relative": 1697684,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 45028,
+                "offset": 475,
+                "relative": 1698433,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 3044,
+                "offset": 507,
+                "relative": 1656417,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 5092,
+                "offset": 585,
+                "relative": 1658387,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": -4,
+                "offset": 721,
+                "relative": 1971,
+                "symbol": "f0",
+                "target_address": 2256400,
+                "type": 4
+              },
+              {
+                "addend": 45028,
+                "offset": 942,
+                "relative": 1697966,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 5860,
+                "offset": 1174,
+                "relative": 1658566,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 46052,
+                "offset": 1213,
+                "relative": 1698719,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 47588,
+                "offset": 1559,
+                "relative": 1699909,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 49148,
+                "offset": 2488,
+                "relative": 1700540,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2548,
+                "relative": 1700479,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2562,
+                "relative": 1700465,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2599,
+                "relative": 1700428,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              },
+              {
+                "addend": 49147,
+                "offset": 2608,
+                "relative": 1700419,
+                "symbol": "wja_reader_image",
+                "target_address": 3907584,
+                "type": 2
+              }
+            ],
+            "text_bytes": 2681,
+            "text_sha256": "98047d410899755112d0c4869188cfb557d019a35af05c67614360e0d2c96d86"
+          },
+          "clock-adapter.o": {
+            "all_bytes_read_back": true,
+            "relocations": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "relative": 1291442,
+                "symbol": "clock_gettime",
+                "target_address": 3766816,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "relative": 102,
+                "symbol": "wnow_millis_hia",
+                "target_address": 2475536,
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "relative": 1291322,
+                "symbol": "__errno_location",
+                "target_address": 3766800,
+                "type": 4
+              }
+            ],
+            "text_bytes": 228,
+            "text_sha256": "264cbe416727e67354bc6ac9bdfa8867f22ad754bfa4effe06a9b9d1c32503b6"
+          },
+          "clock-millis.o": {
+            "all_bytes_read_back": true,
+            "relocations": [],
+            "text_bytes": 6709,
+            "text_sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+          }
+        }
+      },
+      "complete_log_native_objects": 0,
+      "log_symbols": []
+    },
+    "task_lock": {
+      "artifact": {
+        "bytes": 5801184,
+        "sha256": "d6e06d86ed2519509f43bedd0f59ad347fbc5ecf94d3a7fa22cb51337b1f732b"
+      },
+      "task_lock_sections": [],
+      "task_lock_symbols": []
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "ordinary_worker_executed": false,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "profiles": {
+    "ack_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/four-native/ack_append",
+      "manifest": {
+        "bytes": 46297,
+        "sha256": "d863b698d0a5a519118b7e65fab8f1b225567d65b53a724bff5b8b1419b3329a"
+      },
+      "native_archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 225,
+      "status": "PASS"
+    },
+    "ingress_flush_update": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/four-native/ingress_flush_update",
+      "manifest": {
+        "bytes": 18482,
+        "sha256": "0496a4e259e26bb1171828119aec4f2829e23c22dc5de6f30ede03bfb66e237c"
+      },
+      "native_archive": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 97,
+      "status": "PASS"
+    },
+    "log_append": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/four-native/log_append",
+      "manifest": {
+        "bytes": 47660,
+        "sha256": "21f841791d3b5b3d7990d28e7ddce8b23fb4942e3baa3a8c5bfe8039f4353327"
+      },
+      "native_archive": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 254,
+      "status": "PASS"
+    },
+    "task_lock": {
+      "directory": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r5/four-native/task_lock",
+      "manifest": {
+        "bytes": 28189,
+        "sha256": "94c3f109b2e4278f65e099e56b1ac76ffb042b44bc321ca8823d11e4a4731dd3"
+      },
+      "native_archive": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "scope": "actual native producer and its original static gates; ordinary Worker qualification remains separate",
+      "source_count": 155,
+      "status": "PASS"
+    }
+  },
+  "schema": "trnm.worker-four-profiles-current-production.v1",
+  "source_unchanged": true,
+  "standalone_and_log_shared_ack_byte_equal": true,
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

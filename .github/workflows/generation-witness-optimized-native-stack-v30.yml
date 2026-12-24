@@ -1,0 +1,222 @@
+# Explicit historical execution only. Current obligations run in the V42 routes.
+# The original bytes and their immutable historical digest are preserved separately.
+name: Historical source / Current V33/V37 optimized native signing and Linux Witness composition
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-generation-witness-optimized-native-stack-current-v1-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  historical-native-witness-stack-v30:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.ref == 'refs/heads/feature/chain-hia-native'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: chain
+    env:
+      EXPECTED_HEAD: 523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b
+      ROUTING_HEAD: ${{ github.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Bind historical scope after runner allocation
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          printf 'HISTORICAL_SCOPE=%s/historical-scope-%s-%s-native-witness-stack-v30\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_ENV"
+      - name: Checkout the triggering routing authority
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.ROUTING_HEAD }}
+          path: routing
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/
+            /scripts/ci/hia_current_profile_v42.py
+            /scripts/ci/hia_current_profiles_v42.json
+            /scripts/ci/hia_workflow_source_scope_v42.py
+      - name: Bind fresh runtime and evidence directories
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'EVIDENCE=%s/generation-witness-optimized-native-stack-current-v1-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            printf 'INPUT_RUNTIME=%s/generation-witness-optimized-native-stack-current-v1-inputs-%s-%s\n' "$RUNNER_TEMP" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_ENV"
+          evidence="$RUNNER_TEMP/generation-witness-optimized-native-stack-current-v1-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -m 700 "$evidence"
+          printf '%s\n' "exact_head=$EXPECTED_HEAD" "run_id=$GITHUB_RUN_ID" "run_attempt=$GITHUB_RUN_ATTEMPT" > "$evidence/trigger.txt"
+      - name: Checkout exact current native producer source scope
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPECTED_HEAD }}
+          path: chain
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Bind the exact producer to its local development branch
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test -z "$(git status --porcelain)"
+          producer_tree="$(git rev-parse 'HEAD^{tree}')"
+          git switch --create feature/chain-hia-native "$EXPECTED_HEAD"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_HEAD"
+          test "$(git rev-parse 'HEAD^{tree}')" = "$producer_tree"
+          test -z "$(git status --porcelain)"
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout separate genuine original Node source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 44741f8fbd3315f1a2abdc567d715149cbdac898
+          path: witness-original
+          fetch-depth: 0
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.githooks/
+            /.github/
+            /config/
+            /scripts/
+            /tests/
+            /trillionnium/
+            /formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json
+            /formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json
+            /hia/
+            !/hia/qualification/
+            /hia/qualification/compiler-binding.json
+            /hia/qualification/compiler-cold.json
+            /hia/qualification/compiler-cold-full.json.xz
+      - name: Verify the genuine original source identity and branch
+        working-directory: witness-original
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 44741f8fbd3315f1a2abdc567d715149cbdac898
+          test "$(git rev-parse HEAD:trillionnium)" = 590c080d68b458b7cfc574ed368bb7bfc271a63c
+          test -z "$(git status --porcelain)"
+          git switch --create feature/chain-hia-native 44741f8fbd3315f1a2abdc567d715149cbdac898
+          bash scripts/project-preflight.sh --dev
+      - name: Checkout genuine public pinned Hepta source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: TrillionniumFoundation/Hepta
+          ref: f33d8da316de8fdf27b504371f1a5310997ff548
+          path: hia-toolchain
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: |
+            hepta
+            tools
+            examples/hia_bootstrap
+            docs
+      - name: Verify canonical Python CLI identity and original argument preservation
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/test_hia_exact_ci_python.py -v > "$EVIDENCE/canonical-python-controls.stdout.raw" 2> "$EVIDENCE/canonical-python-controls.stderr.raw"
+      - name: Verify complete current graph and retained V30 adapter source before preparation
+        run: |
+          set -euo pipefail
+          test -z "${TRNM_V33_GRAPH_TEST_BASELINE-}"
+          python3 -B scripts/ci/test_hia_current_graph_compat_v37.py --graph-documents -v > "$EVIDENCE/current-graph-documents.stdout.raw" 2> "$EVIDENCE/current-graph-documents.stderr.raw"
+          python3 -B scripts/ci/test_generation_witness_optimized_native_stack_current_v1.py -v > "$EVIDENCE/current-adapter-source.stdout.raw" 2> "$EVIDENCE/current-adapter-source.stderr.raw"
+      - name: Admit genuine historical source scope
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-witness-optimized-native-stack-v30.yml \
+            --job native-witness-stack-v30 \
+            --phase before --output "$HISTORICAL_SCOPE/historical-source-scope-before.json"
+      - name: Prepare exact current graph Rust registry and ordinary compiler fixed point
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_exact_ci_inputs_v32.py prepare \
+            --root "$PWD" --hepta "$GITHUB_WORKSPACE/hia-toolchain" \
+            --expected-head "$EXPECTED_HEAD" --output "$EVIDENCE/inputs" \
+            --inputs "$INPUT_RUNTIME"
+      - name: Reject optimized authority substitution and frozen observer drift
+        env:
+          HIA_TOOLCHAIN_ROOT: ${{ github.workspace }}/hia-toolchain
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest hia.tests.test_generation_witness_optimized_native_stack_v30 -v > "$EVIDENCE/optimized-source-controls.stdout.raw" 2> "$EVIDENCE/optimized-source-controls.stderr.raw"
+      - name: Execute fresh optimized signing and native Linux I/O with independent original Witness
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/run_generation_witness_optimized_native_stack_current_v1.py \
+            --inputs "$EVIDENCE/inputs/inputs.json" --expected-head "$EXPECTED_HEAD" \
+            --original-root "$GITHUB_WORKSPACE/witness-original" \
+            --output "$EVIDENCE/native-signing-and-linux-io"
+      - name: Recheck historical source scope without current qualification
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          python3 -B routing/scripts/ci/hia_workflow_source_scope_v42.py \
+            --routing-root "$GITHUB_WORKSPACE/routing" --trigger-head "$ROUTING_HEAD" \
+            --historical-root "$GITHUB_WORKSPACE/chain" --workflow .github/workflows/generation-witness-optimized-native-stack-v30.yml \
+            --job native-witness-stack-v30 \
+            --phase after --output "$HISTORICAL_SCOPE/historical-source-scope-after.json"
+      - name: Package every retained success and failure observation
+        if: always()
+        working-directory: ${{ github.workspace }}
+        run: |
+          set -euo pipefail
+          if test -f chain/scripts/ci/hia_exact_ci_inputs.py; then
+            python3 -B chain/scripts/ci/hia_exact_ci_inputs.py archive --output "$EVIDENCE"
+          else
+            python3 -B - <<'PY'
+          import hashlib, os, pathlib, tarfile
+          root = pathlib.Path(os.environ['EVIDENCE'])
+          root.mkdir(parents=True, exist_ok=True)
+          (root / 'checkout-failure.txt').write_text('Exact producer checkout was unavailable; no native qualification was performed.\n')
+          archive = pathlib.Path(str(root) + '.tar.gz')
+          with tarfile.open(archive, 'w:gz') as output:
+              output.add(root, arcname=root.name)
+          digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+          pathlib.Path(str(archive) + '.sha256').write_text(digest + '  ' + archive.name + '\n')
+          PY
+          fi
+      - name: Retain complete exact-source qualification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-generation-witness-optimized-native-stack-current-v1-${{ env.EXPECTED_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ env.EVIDENCE }}.tar.gz
+            ${{ env.EVIDENCE }}.tar.gz.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Retain explicit historical source scope
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-source-scope-native-witness-stack-v30-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.HISTORICAL_SCOPE }}
+          if-no-files-found: error
+          retention-days: 14

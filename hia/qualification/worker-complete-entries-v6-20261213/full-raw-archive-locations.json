@@ -1,0 +1,23 @@
+{
+  "archives": [
+    {
+      "role": "automatic-v5",
+      "host": "ai395",
+      "path": "/home/qq/chain-90ce-work/validation/automatic-continuation-v5-handoff-v2/automatic-continuation-v5-complete-evidence.tar.xz",
+      "bytes": 62365836,
+      "sha256": "cbbfab182418cc666158f847c5ba7ec553a27403e8a7884488284e4f0f74637f",
+      "root_complete_archive_bytes_reverified": true
+    },
+    {
+      "role": "facade-v6",
+      "host": "ai395",
+      "path": "/home/qq/chain-90ce-work/validation/submission-facade-v6-handoff-v1/submission-facade-v6-complete-evidence.tar.xz",
+      "bytes": 28802076,
+      "sha256": "4561166686f04689588d82f204a8da4a59d7642c74224b7ce81c829148dc8d9b",
+      "root_complete_archive_bytes_reverified": true
+    }
+  ],
+  "factory_original_gate_directory": "/home/qq/chain-90ce-work/automatic-poison-error-v5/gate-r1",
+  "whole_chain_native": false,
+  "production_activation": false
+}

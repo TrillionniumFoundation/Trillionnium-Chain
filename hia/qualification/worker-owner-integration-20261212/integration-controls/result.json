@@ -1,0 +1,107 @@
+{
+  "blocking_gate_states": {
+    "OPEN": 9
+  },
+  "environment": {
+    "HIA_NATIVE_COMPILER": "/workspace/scratch/a73dad494e26/hia-bootstrap-complete/native-compiler",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/workspace/scratch/a73dad494e26/hepta-pinned",
+    "HIA_WORKER_SUITE_EVIDENCE": "/workspace/scratch/2e3296a9463b/fresh-validation/integration-controls-v2/worker-process-evidence",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "expected_inventory": true,
+  "finished_utc": "2026-12-12T17:38:24.030066+00:00",
+  "head_after": "40402c9f023cc0c143d13b297503746c79f7c8e1",
+  "head_before": "40402c9f023cc0c143d13b297503746c79f7c8e1",
+  "head_unchanged": true,
+  "migration": {
+    "argv": [
+      "python3",
+      "-B",
+      "hia/tools/check_migration.py"
+    ],
+    "cwd": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+    "exit_code": 0,
+    "seconds": 1.0714520170004107,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 685,
+      "sha256": "9081e88714a23fb1d951e0c37cab03b9ba2c3626686a6e4bb711bd04d091608c"
+    },
+    "timed_out": false,
+    "timeout_seconds": 1200
+  },
+  "migration_result": {
+    "all_hia_source_files": 988,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 186,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "root": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+  "seconds": 162.33926243199676,
+  "source_after": {
+    "bytes": 624699,
+    "sha256": "e825a557b6c2cf2a2afa7260b14f7aa8f8c8ed988482c01364c48c3cfeee58e6"
+  },
+  "source_before": {
+    "bytes": 624699,
+    "sha256": "e825a557b6c2cf2a2afa7260b14f7aa8f8c8ed988482c01364c48c3cfeee58e6"
+  },
+  "source_inputs": 4965,
+  "source_mutations_performed": false,
+  "source_unchanged": true,
+  "started_utc": "2026-12-12T17:35:41.690787+00:00",
+  "status": "PASS",
+  "tests_run": 88,
+  "unittest": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_migration_inventory",
+      "hia.tests.test_component_partition",
+      "hia.tests.test_worker_suite"
+    ],
+    "cwd": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+    "exit_code": 0,
+    "seconds": 158.67767150199506,
+    "stderr": {
+      "bytes": 17460,
+      "sha256": "ad64186b7d6a21afade6899bd2f822f96c19f0094f79de7a48e5c710ce89e095"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": false,
+    "timeout_seconds": 1200
+  },
+  "unittest_reported_seconds": 158.271
+}

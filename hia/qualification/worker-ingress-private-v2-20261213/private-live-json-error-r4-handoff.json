@@ -1,0 +1,153 @@
+{
+  "all_native_error_categories_adapted": false,
+  "allocator_diagnostic_time_equivalence": false,
+  "base_commit": "eddc71ef032a9ca61ed47e83c5dfe54b44f80e23",
+  "command_count": 14,
+  "corpus": {
+    "all_original_ordinary_decoder_cases_retained": true,
+    "all_original_ordinary_replay_cases_retained": true,
+    "cases": 24750,
+    "files": 1,
+    "groups": {
+      "diagnostic-owned-history": 12,
+      "original-decoder-depth": 6,
+      "original-decoder-large": 2,
+      "original-decoder-ordinary": 24224,
+      "original-decoder-pipeline": 137,
+      "original-decoder-wide": 6,
+      "original-ordinary-replay": 363
+    },
+    "identity": {
+      "bytes": 38570201,
+      "sha256": "6bb15263633dd075049e5458cd6f15e91c2f3e7f1b81358963832ea44335e7a8"
+    },
+    "original_full_capacity_suites_changed": false
+  },
+  "coverage": {
+    "all_corpus_rows_accounted": true,
+    "all_reachable_original_json_codes": true,
+    "codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "explicit_scope_exclusions": 7452,
+    "live_owned_json_pairs": 17298,
+    "original_complete_function_used": true,
+    "original_corpus_cases": 24750
+  },
+  "evidence_root": "/home/agent/chain-90ce-private-error-work/cloud-r4",
+  "execution": {
+    "complete_roster_executed": true,
+    "exit_code": 0,
+    "failed": 0,
+    "failed_names": [],
+    "passed": 10,
+    "status": "PASS",
+    "summary": [
+      [
+        "ok",
+        "10",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ],
+    "timed_out": false
+  },
+  "frozen_factory": {
+    "serde_error.rs": {
+      "bytes": 11279,
+      "sha256": "0b2d444f97aeb23bb93af049ae9ee57fc49cc50367a8899c6c233896b0dd4465"
+    },
+    "serde_error_tests.rs": {
+      "bytes": 13974,
+      "sha256": "86f9ceab66357210c8328773b56836993944c3dc40ea75a7041b2a7f05682766"
+    }
+  },
+  "genuine_serde_and_anyhow_observations_equal": true,
+  "live_owned_diagnostic_used": true,
+  "native_mapping_actually_released": true,
+  "native_test_roster": [
+    "adapter::genuine::tests::all_reachable_syntax_and_eof_codes_match_original_derive",
+    "adapter::genuine::tests::malformed_or_unreachable_native_diagnostics_are_rejected",
+    "adapter::genuine::tests::missing_duplicate_and_sequence_errors_match_original_derive",
+    "adapter::genuine::tests::synthetic_position_preserves_original_byte_columns_without_original_input",
+    "adapter::genuine::tests::typed_numbers_null_boolean_and_container_diagnostics_match_original",
+    "adapter::genuine::tests::unexpected_strings_keep_unicode_controls_and_original_debug_escaping",
+    "adapter::tests::copied_invalid_diagnostic_fields_are_refused_without_mutating_the_owner",
+    "adapter::tests::decoded_tokens_and_genuine_errors_survive_replacement_move_and_release",
+    "adapter::tests::live_owned_json_errors_match_unchanged_complete_automatic_calls",
+    "adapter::tests::unrelated_and_released_outcomes_are_not_normalized_into_json_errors"
+  ],
+  "original_rows_passed_to_factory": false,
+  "package_reproduction_scope": "Exact eddc71ef portable package v1 on the same Cloud host; not a cross-host portability claim. New qualifier delegates generation to the current package module and compares current package.FILES exactly; no v1 schema or Ack partial-object hash is hard-coded.",
+  "panic_poisoning_clock_equivalence": false,
+  "patch": {
+    "bytes": 56134,
+    "sha256": "2984f96dc652eaa9eeadc1d92f2cbc639fefb37eec2868e142e782794bfbfa09"
+  },
+  "prior_failures_retained": [
+    "cloud-r1 projected Cargo lock assumption",
+    "cloud-r2 numeric observation sorting",
+    "cloud-r3 generated build.rs strict-Clippy print_literal"
+  ],
+  "production_activation": false,
+  "ptrace_invoked": false,
+  "rust_runtime_dependencies": [
+    "libgcc_s.so.1",
+    "libc.so.6",
+    "ld-linux-x86-64.so.2"
+  ],
+  "schema": "trnm.worker-private-owner-live-json-error-bridge.v1",
+  "source_files": {
+    "hia/platform/worker_private_owner_error_bridge/README.md": {
+      "bytes": 5061,
+      "sha256": "c2db242049d0679bbf183c3426823c6caf797d9e5dfa9908c368e0b7817b2d12"
+    },
+    "hia/platform/worker_private_owner_error_bridge/adapter.rs": {
+      "bytes": 7256,
+      "sha256": "b8f8ffe7f7a1782d2f70ad89811479afccaf64d97b2851a7ca565caadd30cda3"
+    },
+    "hia/platform/worker_private_owner_error_bridge/adapter_tests.rs": {
+      "bytes": 17293,
+      "sha256": "1939c88bc0a726f1d9df4975696791cf7eb0b674da6e894a599324814acaf8ae"
+    },
+    "hia/platform/worker_private_owner_error_bridge/qualify.py": {
+      "bytes": 22992,
+      "sha256": "551375ff6f3c5dc073529f1a5aaeb4d69a33a6f27d3bbdc51caf976c570d58c8"
+    },
+    "hia/tests/test_worker_private_owner_error_bridge.py": {
+      "bytes": 1013,
+      "sha256": "2eac5957b00178780c5350e54d1f5ba24264fab1505b7398b2a3b629088df66d"
+    }
+  },
+  "source_root": "/home/agent/chain-90ce-private-error-local",
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_clippy": true,
+  "worker_consumer_selected": false
+}

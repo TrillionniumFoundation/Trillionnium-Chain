@@ -1,3 +1,5183 @@
+## 2026-12-18 — Current G47 execution routing V48
+
+The three active workflow entrances now use one V48 current-source contract.
+Their original V45 source pins rejected the completed G47 implementation;
+V48 preserves the exact ten published routing predecessors and admits the
+unchanged 69 production sources and eight Cargo authorities. The complete
+31-context consumers, 27 native jobs, 25 profile drivers, original test rosters,
+Cargo profiles and historical task obligations remain intact.
+
+All 404 affected source/refusal controls pass. The new common helper freshly
+executes Direct and Selfhost readback, checkpoint and recovery-digest components
+for 61,752 native calls, checks all G47 streams against hashlib, and reads 16
+actual common archive rows. All 364 original Cargo artifact identities remain
+unchanged. Independent readback also accepts the four previously executed
+M12/provider ELFs with their original identities. These observations preserve
+their actual source intervals; they do not create a new Rust or Node execution.
+
+See the [routing and component observations](../../evidence/current-g47-routing-v48-20261218/README.md)
+and [current execution contract](../../scripts/ci/README-hia-current-execution-v48.md).
+The original missing-history and incomplete-smoke-input failures are retained.
+Complete current Node, profile and 31-context execution, cross-target support,
+whole-chain Rust retirement and production activation remain separate gates.
+
+## 2026-12-18 — Whole-system audit and immutable Cell loader metadata reuse
+
+The concurrent V47 recovery-digest commits are retained by normal merge.
+Their changes are outside the reviewed DA dependency closure; the audit records
+exact source identities and does not relabel old native runs as new executions.
+Two CI workflows now use the existing genuine-donor/current carrier before the
+original native lanes. The original historical manifests, platform matrices,
+features, commands and deadlines remain unchanged. See the
+[source-routing review](specs/pon/system-audit-20261218-3cf44/source-inventory-ci-routing.zh-CN.md)
+for the real prior carrier success, pure-source checks and remaining current CI gates.
+
+The [fixed-source audit](specs/pon/system-audit-20261218-3cf44/audit.zh-CN.md)
+separates current implementations, this session's executions, historical evidence,
+conditional derivations and open product obligations. It covers the PoN work and
+Nakamoto chain rules, current CI provenance, throughput, complete-version Cell/BT
+storage, Hepta standard executable integration and post-quantum composition.
+This section remains part of the sole development plan; the linked documents
+are evidence and proposed interface contracts, not competing development plans.
+
+A private Cell complete-release session now reuses only a successful metadata
+validation of the same immutable version and exactly equal model/environment
+owner inputs. Original deadline/cancellation/plan checks remain first; changed
+inputs call the original verifier. Full payload hashing/readback, admission,
+wire accounting and FinalUse are unchanged. No signed domain, stored schema,
+Cargo manifest, dependency or feature is changed.
+
+On the four exact source files retained in the
+[raw validation package](../../evidence/cell-loader-cache-20261218-3cf44/README.md),
+Rust/Cargo 1.95.0 with original dev/test settings and --locked dependencies passes
+workspace formatting, all 15 complete-release module tests (13 original plus
+2 added), and default-feature all-targets strict Clippy. The unchanged normal
+observer passes six cases / twelve cold-warm phases, with every original
+120-second case deadline retained and zero new network bytes on warm reuse.
+The final case takes 48.001017 seconds cold and 68.218408 seconds warm; that slow
+observation is retained. Metadata-only timing is not an end-to-end acceleration
+or public-network TPS claim. The other 988 data-availability package tests,
+whole workspace, all feature contexts and other platforms are not qualified by
+this limited run. The first formatting failure is preserved separately.
+
+The independent 29-path source scope has two added controls. The complete
+source-integrity suite passes 119/119 tests with seven unchanged Python inputs;
+the original project-boundary suite passes 28/28. The earlier 240-second outer
+timeout and the first candidate resource-stop are preserved. These unit results
+do not replace full-corpus reading, native tests or production acceptance.
+
+The [Cell receiver contract draft](specs/pon/system-audit-20261218-3cf44/cell-abi-contract-draft.zh-CN.md)
+and [15-stage evidence schema draft](specs/pon/system-audit-20261218-3cf44/cell-normal-path-evidence-schema-draft.json)
+identify exact current producer/consumer gaps and required real owner/driver
+bindings. They are DRAFT_NOT_IMPLEMENTED, not a working receiver or an accepted
+learning loop. The [qualification matrix](specs/pon/system-audit-20261218-3cf44/consensus-qualification-matrix.zh-CN.md)
+retains all eighteen M00-M17 product integration gates and thirteen open joint
+PoN obligations. Frozen provenance manifests and all activation/acceptance
+flags are preserved. Public WAN qualification, lifetime PQ bounds, current
+Hepta next-task use and full HIA product integration remain open.
+
+## 2026-12-18 — Repeatable native builds and complete M12 execution
+
+The exact retained Direct and Selfhost images each pass the complete M12 library
+with 225 active tests and the complete boundary library with 22 active tests on
+desktop Linux. The original M12 child fixture remains in its original ignored
+roster and is explicitly invoked by its parent test. The original socket-path
+test passes in both actual images; the earlier cloud EPERM observations remain
+preserved. The separate earlier default image passes all 136 active M12 tests.
+
+An ordinary Cargo rebuild exposed a populated V37 output directory. Its wrapper
+now recreates only its own `v37-bulk-prepare` child before the unchanged strict
+producer. Both prepopulated backends rebuild and pass strict Clippy without
+`cargo clean`. All 35 object/archive files per backend and all four complete
+test images remain byte-identical to the independently read and executed ones.
+See the [actual execution and repeated-build observations](../../evidence/generation-recovery-digests-v47-20261218/README.md).
+The new public 31-context route is triggered; its independent complete Node and
+cross-feature execution gates remain open. No original package is retired.
+
+## 2026-12-18 — Native recovery digests and prepared completion V47
+
+The current checked-bulk-fold consumer now links the existing HIA recovery
+context and checkpoint programs through two distinct G47 entries. Their V3
+signed domains, serialized values and overflow semantics remain unchanged.
+The original Rust algorithm bodies remain independently callable for default
+behavior and native comparisons. See the [V47 implementation and exact Cargo
+image readback](../../hia/platform/generation_recovery_digests_v47/README.md).
+The [additive V47 current consumer route](../../scripts/ci/README-hia-current-execution-v47.md)
+keeps the original four feature axes and Cargo authorities, requires both G47
+entries in the actual library images, and executes the complete boundary suite
+alongside M12 and Node. The V45 historical route retains its original bytes.
+
+All six mutating adapters acquire the recovery context, private digest workspace
+and error payload before owner callbacks or durable mutation. After observing
+this invocation's actual COMMIT, digest completion reuses those resources and
+records its own committed head before handling the original operation result.
+It does not reread a newer physical head, allocate a second work arena or replace
+an error with a successful fallback. The default and separately selected
+prepare/local profiles retain their original algorithms.
+
+The added provider regression exercises retained scratch after a subsequent
+constructor refusal. The five M12 digest regressions cover independent original
+Rust comparison, complete input-bit and sequence boundaries, preservation of
+SQLite/fences, preallocation refusal across every selected mutation, and a
+prepared context that survives later preparation refusal. The refusal fixtures
+are explicit test-only injected failures, not observations of system-wide OOM.
+The final consumer reader reproduces both source/Core objects and deterministic
+archives and checks both complete text sections and relocations in the actual
+Rust executable. Source, producer, executable and execution observations remain
+separate records; a build or readback alone does not qualify a full library.
+
+Preserve the original full-suite results, ignored tests, Cargo profiles and all
+failed observations. Complete current feature combinations, Node execution,
+cross-target support, whole-chain Rust retirement and production activation
+remain their own acceptance gates. No original package is retired by this change.
+
+## 2026-12-18 — Fresh current-v3 proof and independent verification
+
+The [new original proof evidence](../../evidence/pon-w1-risc0-current-v3-20261218/fresh-proof-c1/README.md)
+closes the fresh complete RISC0 3.2.0 proof and separate-process positive
+verification obligations for the frozen original W1 input. The original normal
+job completed successfully with a 256,990-byte succinct/Poseidon2 receipt,
+SHA-256 `25111b516783f7168ad5c0e0d45bdc3c3783c5feff35e5b4762aa546897dad77`.
+The independent process verified the full journal, external header/artifact
+commitments, work/image identities and current control root/parameters. Both
+actual job terminal records and all independent command streams are retained.
+
+The prove call took 4,753.89 seconds. Independent decode/public/crypto verification
+took 10.714414 ms inside the verifier and 11.795325 ms for the subprocess.
+These are single-instance observations. Final CPU/RSS totals are unavailable:
+the original transient unit had already been collected when read normally.
+The failed first resource query and the subsequent not-found result are kept.
+The 120 frozen source/input files and observed tools remained identical across
+verification. The unchanged original build stdout identifies Rust/Cargo 1.95.0;
+the earlier 1.100.0 documentation attribution is corrected explicitly.
+
+The actual funded owner migration, all current consumer feature contexts,
+immutable execution identity, retained-guest rebuild, full resource accounting,
+quantum work and independent production acceptance remain separate dependencies.
+This standalone proof predates any new funded prepare/intent and cannot be
+retroactively treated as that generation. Current-use and activation flags
+remain false. The next implementation gate is real current-v3 consumer execution
+followed by a complete original funding/recovery/settlement path.
+
+## 2026-12-18 - Borrowed HIA recovery checkpoint carrier V45
+
+The existing checked-bulk-fold dependency now selects G45 for every current
+nondefault generation feature. Cargo manifests, lockfile and four feature axes
+are unchanged. The borrowed Rust boundary transports read-only requests and
+decodes sequence/root; HIA performs replay, context/root hashing and read-COMMIT.
+Expected/committed fences remain ignored and unchanged, matching the original
+public method. The original Rust body remains for default behavior/comparisons.
+
+Direct run 04 passes 33 selected V41/V43/V44/V45 tests in its actual 197-test
+M12 payment image, with 164 explicitly filtered tests, original Rust settings
+and strict all-targets Clippy. Four G44/G45 archives and the executed ELF pass
+independent text/relocation readback; all 1,578 inputs stay stable during that
+run. Afterwards one test statement is formatted; the other 1,577 inputs,
+including native production sources, stay exact. The pre-format execution is
+not relabelled as formatted byte identity. Workspace formatting now passes.
+Complete-library Direct/Selfhost, Node and the new V45 31-context gate remain open.
+
+See [the actual observations](../../evidence/generation-checkpoint-v45-20261218/README.md).
+All 26 original packages and all nine OPEN whole-chain gates remain; no original
+package is retired and no production activation is granted.
+
+## 2026-12-18 - Current Worker V12 and separate Release V6 integration
+
+The integrated `c2b093ae` retains public `dca41bf0` and both complete histories.
+Worker V12 closes the source-admission mismatch while preserving both Worker
+job obligations. Public Release V5 retains its exact six source/driver/test
+files and genuine dca workflow archive; its V7/V41 historical entry remains
+separate. The complete local V8/V42 Release implementation now has the V6
+namespace, with all three independent current Release jobs and their original
+native commands, full suites, deadlines and raw comparison obligations.
+
+The exact integrated source passes 119 source/refusal controls and the original
+CI contract; 600 captured files are unchanged through the observations. Routing
+retains 29 historical workflows, 31 original jobs, 27 current native jobs and
+25 profiles, alongside the unchanged four-feature 31-context consumer route.
+These are source controls; native Worker/Release, current full M12/Node and all
+31 contexts retain their execution gates. The separate frozen b319 execution
+continues. V45 carrier development is not included in this publication.
+
+See [the actual commands and source observations](../../evidence/current-release-worker-routes-20261218/README.md).
+All 26 original packages remain, none are retired and all nine whole-chain
+gates remain OPEN. No production activation follows from this increment.
+
+## 2026-12-18 - V44 integrated execution, CI admission and open Worker scope
+
+The current candidate retains public `8eafe632` and both parent histories. The
+historical Witness V2 obligations now have a distinct current V3 route without
+changing their ordinary or Unix-error commands. A separate CI repair binds
+runner-dependent evidence paths in an actual run step; no job-level env mapping
+uses the unavailable runner context. All 25 existing current native job bodies,
+all archived historical workflow bytes and the complete 31-context selections
+remain unchanged by that repair. Exact `21b09953` passes 84 affected source and
+refusal controls, the original CI contract and complete workspace formatting.
+Its 143 native source inputs exactly match the actual Selfhost execution at
+`1136dc86`; this binding is not a new native execution.
+
+Two earlier full-library observations now have terminal evidence. On exact
+`25476c5d`, the complete M12 default and payment libraries pass 136 and 178 tests,
+respectively, each with one original ignored child fixture and no failures or
+filters. Both strict all-targets Clippy runs pass. Fresh GP41 and GR43 producers,
+both actual Cargo archives and the executed payment ELF pass machine readback.
+The earlier exact `1d8ec67d` default Node library passes 1,534 tests with 43
+original ignored tests, no failures and no filters. That old overall observation
+still fails later at the two original COMMIT-hook API errors; its failure remains
+retained separately from the subsequent fix. These versions do not qualify the
+new V44 complete M12 library, the five V44 Node tests or all 31 contexts.
+
+A current Worker blocker is now reproduced by its unchanged source guards:
+current source is rejected as a changed original Worker and changed original
+Cargo lock. The concurrent V11 candidate contains additional genuine donor
+transform and current-source obligations, so it cannot be silently replaced by
+the existing V42 adapter. A separate V12 current adapter is being implemented;
+its native execution remains open. All nine whole-chain gates remain OPEN,
+all 26 original packages remain and none are retired. No production activation
+is granted by these development observations.
+
+See the [integrated evidence](../../evidence/generation-readback-v44-20261218/README.md).
+
+## 2026-12-18 - V44 public comparison and actual Rust carrier execution
+
+The actual a78f public Rust readback executes all 60 cases with a newly compiled
+observer, original Rust 1.95 opt0/debug2/assertion/overflow profile and strict
+Clippy. Direct and Selfhost agree on all nine fields, full public bytes, typed
+Invalid results, persistent metadata and complete journal rows. Retained proof
+includes the actual ELF, 63 dep-info files, 20 compiled original sources and full
+registry maps. Relocation preserves native artifacts; it is not new execution.
+
+The Direct Rust carrier executes nine V44 tests with strict all-targets Clippy
+and actual archive/executed-ELF readback. Exact integrated source 1136dc86 also
+executes seven V41, eight V43 and nine V44 tests through pinned Selfhost, with
+the original profile, zero failed selected tests, strict Clippy and 143 unchanged
+source inputs. Both Cargo archives and linked machine text/relocations pass
+independent readback. The 164 other registered tests are explicitly filtered.
+The first Selfhost session completed successfully; its initially unavailable
+terminal response and resulting duplicate execution are documented without
+rewriting reports. The three Direct compile failures remain retained.
+
+A distinct V44 scope requires common readback, nine M12/five Node tests and
+actual archive/ELF verification across every existing nondefault context. The
+four Cargo axes, V8 input contract and V42 graph remain unchanged. Old V42
+reports cannot enter the V44 join. The integrated source passes 101 source/refusal
+controls. Whole-library, Node and all 31 contexts still require actual execution.
+The concurrent b84 Witness V2 source mismatch is being repaired separately while
+preserving its ordinary and Unix-error obligations.
+
+See [the retained observations](../../evidence/generation-readback-v44-20261218/README.md).
+All 26 original packages and all nine open whole-chain gates remain. No original
+package is retired and these observations grant no production activation.
+
+## 2026-12-18 — Borrowed-connection complete readback carrier V44
+
+The existing checked-bulk-fold profile now selects the HIA public readback
+coordinator for M12 and its Node consumers. All four current generation
+features inherit that same profile. The Cargo manifests, lockfile and 31
+feature selections are unchanged. The Rust boundary borrows the actual shared
+connection, transports read-only SQLite actions and decodes the nine original
+public field types. HIA owns replay, effective-fence priority, the completed
+read transaction, record lookup and the complete resource/public result.
+
+An actual Direct development observation builds the current M12 library with
+Rust 1.95, opt0/debug2, debug assertions and overflow checks. Its actual
+173-test registry contains the nine new tests; all nine selected tests pass,
+with 164 filtered tests explicitly retained in the record. Whole-package,
+all-targets strict Clippy passes. The complete 50,379,000-byte executed ELF has
+SHA-256 `3c1dc43645b874d96973ae5d84e71a1c3498377ac515369fd5a73df541118ca2`.
+Both actual Cargo readback archives pass independent raw normalization,
+archive membership, inert-byte refusal and executed-ELF text/relocation
+readback. All 143 captured build/source inputs and all 16 readback-reader
+inputs remain unchanged across their respective observations.
+
+The regressions compare the retained original method on actual SQLite. They
+cover all six history prefixes and nine fields, UTF-8 and binary boundaries,
+absent/zero/overrun measurements, cancellation, effective recovery fences,
+five physical refusal points, unknown-record ordering, a single real read
+COMMIT, preservation of the caller's pre-existing transaction and a complete
+181-record bank crossing. The locked rusqlite maps the actual COMMIT
+notification to Unknown; an explicit real-SQL probe checks that mapping before
+using it in refusal/transaction observations. Earlier compilation failures and
+their exact sources remain separate retained observations.
+
+Five additional Node regressions cover canonical payment and reorganization,
+signed checkpoints, cold recovery, lost acknowledgements, unavailable witness
+quarantine and a concurrent physical journal advance. Their source and
+formatting are checked; their actual Node execution is still pending. The
+complete current libraries, Selfhost carrier and joined 31-context validation
+remain separate gates from this selected Direct development run. All nine
+whole-chain gates remain OPEN and no original package is retired.
+
+## 2026-12-18 — Complete public readback producer V44
+
+The new single-snapshot coordinator implements the public readback result in
+68 HIA functions. Its native record-bank output contains the exact original
+Borsh bytes of all nine public fields. Full replay, the effective recovery
+fence and actual read COMMIT precede record lookup. Verified measurements,
+present failure measurements and the original reservation retain their exact
+priority; cancellation preserves earlier resource and historical-payment data.
+
+Fresh Direct and pinned Selfhost each execute 60 cases and 17,340 actual machine
+calls, with complete streams equal. Object normalization, archive membership,
+executed-image text/relocations and inert-byte refusal controls pass. The actual
+interval binds 74 source inputs and 24 observer/readback inputs. Twelve separate
+metadata and transport admission tests pass. The initial successful run lost
+its temporary raw artifacts when the execution host reconnected; that loss is
+recorded explicitly. A new complete execution reproduces the result, and all
+35 native artifacts plus their source bytes are retained in a persistent ZIP
+and the Library V44 readback package. The frozen original a78f public caller is
+prepared for independent nine-field comparison; its actual execution and the
+real M12/Node readback carrier remain separate acceptance steps.
+
+The complete V42 M12 rerun is now closed on exact remote commit
+`e44e3cdb5d8545759c40d20066072740c2b739cc`, tree
+`db84f067331c5974ebb1a9bb128a3c33e1f28194`. Default registers 137 tests with
+136 passing; settlement registers 171 with 170 passing. Each retains the same
+one original ignored child fixture, has zero failed tests and zero filters.
+Both actual strict Clippy invocations pass. Raw/object/archive/actual-ELF
+readback passes, and all 52,202 current files (8,138,057,146 bytes), 162 locked
+registry archives and unpacked sources retain exact before/after identities.
+The prior local socket EPERM and remote driver failures remain preserved.
+This M12 observation does not qualify Node or the new 31-context composition.
+
+The separately committed current route `1d8ec67df6d32436f0c003ec31e1c61aac6e496a`
+adds all 31 four-feature execution contexts. A scoped observation includes a
+fresh default, complete current libraries and strict Clippy, and cannot satisfy
+the full-group join. The actual default and all 15 nonempty Cargo metadata
+selections and the source/admission controls have passed; native full-context
+execution remains independently tracked. V43 same-connection transaction
+ownership has a dedicated consumer regression and awaits that exact consumer
+execution.
+
+The additive migration inventory now records 558 kernels, 235 foundations and
+1,093 HIA sources. All 26 original packages remain, none are retired and all
+nine whole-chain gates remain OPEN. Preserve the complete earlier plan, failed
+observations and historical source authorities.
+
+## 2026-12-18 — Settlement dependency source binding V5
+
+The independently selected V5 source map adds the reviewed settlement feature
+from carrier commit `3e92b5f8e2079175a98300bb68c979d094a8ce2d`. Exactly one of
+the 23 listed source identities changes: the Node Cargo manifest gains the
+opt-in settlement dependency. The lockfile and the other 22 identities remain
+byte-identical. V5 retains the same unproved research parameters, open
+obligations and HOLD_NO_GO result.
+
+All five earlier contract files retain their literal byte identities and
+selectors. The V4 positive regression now reads its actual published Node
+manifest from `9677fd9e5ace9b533ae5e026f7563248e0e71157` in a disposable test
+scope and verifies those bytes against Git. V4 still refuses the current
+settlement manifest. V5 checks every earlier contract both before and after
+composition and refuses old-map relabelling, self-repinning and mixed selectors.
+
+The source reader and 90 defensive controls pass; the current repository CI
+commands select V5, with three existing routing and omission controls passing.
+These observations concern the listed research source and CI command contract.
+The complete V42 M12 run still retains its local socket EPERM failure pending
+the isolated ai395 rerun. V43 consumer qualification, all 31 current feature
+contexts and all nine whole-chain retirement gates remain independent work.
+
+## 2026-12-18 — Current unsigned Release consumer and remaining feature owners
+
+The [new Release V5 route](../../hia/platform/release_unsigned_current_graph_v5/README.md)
+admits the actual V7/V41 graph through explicit reversible derivations of the
+complete retained V4 implementation. It preserves original command ASTs and
+deadlines, both complete 55-test Rust rosters, both zero-doctest commands,
+twelve ordinary/Selfhost cases, five existing Direct cases, all 29 raw pairs
+and original 168-byte projections. Seven Direct cases remain outside its
+existing extent. No old module state or test selection is modified.
+
+[The new source evidence](../../evidence/release-current-graph-v5-20261218/README.md)
+records ten passing namespace/derivation controls and all 65 original V41
+document/input-domain controls on 8eafe632. The four retained V4 control bodies
+are byte-correlated with their genuine 61e9e731 producer; this is not a claim
+that their historical suite has run in the current observation. The workflow
+executes that unchanged suite in its historical producer, separately from the
+current graph. Actual fresh native Release execution remains required.
+
+The next dependency is the complete current consumer graph, not a cumulative
+test count. GR43 already has independent producer and original-method evidence,
+but the current Cargo manifests do not yet declare its consumer feature or
+the corresponding complete CI contexts. The proposed 31 contexts cannot be
+recorded as an existing passing suite. The separate historical full-library,
+verify59 and payment40 comparison owners also remain required. A complete
+V41 run at b84fd5dd, if successful, will retain that exact source identity;
+it cannot confer runtime qualification on a later published head.
+
+## 2026-12-18 — Current Worker route and actual RISC Zero 3.2 build
+
+The new [Worker V11 consumer route](../../hia/platform/worker_ingress_graph_v11/README.md)
+keeps the complete original reference and candidate execution: 390/458 binary
+tests and both original five-test suites, with the 1200/60/60-second deadlines.
+It admits the existing V7/V41 source graph, runs the byte-pinned transform in
+its genuine d762 donor, preserves that transform's complete raw output, and
+requires its inverse to recover all seven current originals. Explicit source
+derivations and metadata projections retain the original V10 qualification
+logic without changing legacy module state. Ten new source controls, all
+three actual module command entries, and all 65 original V41 document/input
+domain controls pass. These checks do not stand in for complete native Worker
+execution or the separate 15-context M12/Node suites.
+
+The [isolated RISC Zero current-v3 migration](../security/RISC0_MIGRATION_CURRENT_V3_20261218.md)
+now has an actual 3.2.0 compiled profile and release verifier, an exact 309-node
+locked graph, four passing new profile tests, all ten original relation tests,
+strict all-target Clippy and formatting. The official backend's bytes and
+actual version were verified. The original 120 selected source/input files
+remain bound across the observed build intervals. The [raw build evidence](../../evidence/pon-w1-risc0-current-v3-20261218/README.md)
+retains the preceding Colab file-limit failure, first host temporary-directory
+failure and offline dependency failure alongside the successful commands.
+Correction from the unchanged original version stdout: this build used Rust/Cargo
+1.95.0. The former 1.100.0 attribution was a documentation error; the newer
+installed host toolchain did not compile this retained release binary.
+
+Fresh complete proof and separate process verification are distinct running
+work; this publication does not claim either completed. Guest source/lock
+lineage, actual migration consumers and original acceptance owners remain
+required. The frozen configuration is a candidate specification, not a
+mutable status record. Current-use, consensus, PQ and production flags remain
+false. The verified build and conditional mathematical results are published
+while independent native suites, normal proof and real-model work continue.
+
+## 2026-12-18 — Delivered-pacer reduction and tighter resource composition
+
+The [clipped-envelope refinement](../../formal/pon-nakamoto-v1/PACER_RESOURCE_ENVELOPE_REFINEMENT_V1.md)
+retains nonnegative honest progress in the initial window and reduces the
+priced resource offset to `beta+rho*(b+1/nu)`. It gives an explicit constrained
+buffer optimizer and inverse required-deficit formula. A separate reviewer
+derives the same result by allocating the failure budget between both tails;
+the rational and high-precision checks retain their actual source identities.
+
+The [delivered-pacer reduction](../../formal/pon-nakamoto-v1/DELIVERED_PACER_BRIDGE_V1.md)
+counts only paid pacers whose complete delivery deadline has strictly passed.
+It removes the global maximum-pacer-weight debit from this alternative native
+mapping and pays the delivery offset `rho*Delta` in the probability bound.
+The same-timestamp, zero-delay, initial-window, retained-baseline and original
+conditional-law obligations are explicit. The actual finite experiment covers
+3,180 score models, 62,620 frontier cuts and 182,995 shifted-progress cuts.
+[Raw results and independent review](../../evidence/pon-delivered-pacer-20261218/README.md)
+preserve the earlier observations and a formula-identical notation correction.
+These conditional mathematical components do not qualify unknown native rates,
+complete delivery, residual resources, quantum work or production activation.
+
+## 2026-12-18 — Paid-pacer composition and current Witness execution route
+
+The new conditional [paid-pacer resource bridge](../../formal/pon-nakamoto-v1/PACER_RESOURCE_BRIDGE_V1.md)
+combines complete-delivery waiting-time conditions with the original residual
+resource supermartingale. It includes the initial propagation/production
+window, paid selection lag, the common causal filtration and an explicit
+rate/buffer feasible region. Exact finite arithmetic and all 82 original
+mathematical tests pass. Independent review clarified the stopping cuts and
+conditional kernel assumptions while preserving all displayed formulas and
+code. [Execution and review evidence](../../evidence/pon-pacer-resource-20261218/README.md)
+retain distinct document identities. The 13 complete joint obligations and
+18 unknown native environment parameters are not upgraded by this conditional
+component or its illustrative numbers.
+
+The new Witness current V2 route admits only the V7/V41 graph and retains the
+original ordinary and fourteen-error execution, original source/lineage,
+Direct/Selfhost objects, receipt checks and complete observation intervals.
+Its prior qualify, retained_driver and main functions keep their exact ASTs;
+all old V1/V25 source stays unchanged. Nine namespace/preservation controls
+and YAML parsing pass. [The route evidence](../../evidence/witness-current-v2-20261218/README.zh-CN.md)
+also retains all 119 preceding V41 controls and their original failures during
+source recovery. Actual current Witness execution and the separate full
+15-context M12/Node qualification remain required.
+
+The primary audit now records the December 15 RISC Zero 3.2.0 repair boundary.
+The prior 3.1.0 release is historical and cannot be the new migration target.
+Fresh normal proof, compiled verifier/parameter binding, original relation and
+consumer/migration review remain separate work; no production flag changes.
+
+## 2026-12-18 — Unblock the current consumer observation controls
+
+Both original V41 jobs on `9677fd9e` completed input preparation and stopped
+before any consumer context in three short Unix-socket fixture checks. The
+prepared compiler TMPDIR exceeded the fixture's own socket budget. The repaired
+fixture explicitly uses a private temporary directory under `/tmp`; all 15
+original test methods, production path limits and refusal cases are unchanged.
+The complete original control suite passes under ordinary TMPDIR and an actual
+long TMPDIR. Original artifact identities, failures, commands and source checks
+are retained in [the fixture evidence](../../evidence/current-consumer-fixture-20261218/README.md).
+
+The actual 15-context current M12/Node suites and the remaining current consumer
+families still require execution on their exact source. Earlier fixed graph
+refusals remain visible. No global gate, production flag, cryptographic profile
+or original runtime test selection changes in this repair.
+
+## 2026-12-18 — Original-equivalent read-only payment reobservation
+
+The GR43 coordinator moves the original public reobserve_payment decision into
+70 HIA functions. It preserves two separate complete read snapshots and the
+owner invocation between them. The retained payment supplies the original
+source/subject/beneficiary/operation query. Context, anchor, complete binding
+and operation checks precede the second full replay and final sequence/root
+comparison. Existing recovery fences retain their original priority. Success
+returns all 321 bytes of the original observation. The method writes no event
+and does not update a durable committed checkpoint; independently committed
+owner-callback events survive a later refusal.
+
+Fresh Direct and pinned Selfhost producer qualification each executes all
+64 declared cases and 24,426 actual machine calls. Complete streams agree;
+raw-object, archive, executed-ELF and inert-byte refusal checks pass. Seventy-two
+source inputs and 22 observer/readback inputs, including the actual M12 schema
+source before extraction, remain unchanged through execution. The interrupted
+first native run remains a separate unqualified partial observation.
+
+The actual retained a78f public method executes the same 64 cases with the
+original Rust 1.95 opt0/debug2/assertions/overflow profile: ten successes,
+51 Invalid results and three original owner failures. Fifty-four actual owner
+calls include twelve externally appended events. Twenty original source files,
+63 compiled artifact dep-info files and 60 actually compiled registry packages
+are bound, the new caller is genuinely compiled, and strict Clippy passes.
+The original and both native backends agree on all persistent metadata and
+journal rows, all 321 returned bytes, typed errors and owner ordering. Explicit
+reuse of an ended target preserves all protected earlier images and inputs.
+
+The final comparison requires complete declared input rosters, canonical
+source paths, strict byte-count and SHA-256 identities, literal Boolean flags,
+the exact original compiler/profile, and both complete 64-case inventories.
+Fifteen metadata admission controls pass. Thirteen additional controls mutate
+copies of the actual retained observations or an input during the comparison;
+each refuses without publishing success. The untouched copied baseline passes
+64/64, and the actual original and native artifacts remain byte-identical.
+These reader checks are separate from native execution.
+
+The V41 current-consumer route adds complete original M12/Node library coverage
+for 15 current contexts with strict Clippy and actual executed-ELF readback.
+Its final archive join now reparses retained compiler dep-info and requires the
+exact checkout/fixture dependency union, including omission/undeclared-input
+refusals against an actual original M12 dependency fixture. Source-control
+passes do not claim those complete current suites have executed.
+
+The separately committed V42 carrier has seven selected native M12 tests,
+strict default/selected Clippy and full archive/ELF readback. Its complete local
+library run registers 171 tests and observes 169 passes, one original ignore,
+one Unix socket creation EPERM failure and zero filters; the full suite remains
+failed. A fresh isolated ai395 source and socket-capable environment is being
+used for the complete original-profile rerun. V43 real-consumer integration and
+the four-feature 31-context route remain independent work.
+
+The additive inventory now records 558 kernels, 234 foundations and 1,092 HIA
+source files. All 26 original packages remain, none are retired, and all nine
+whole-chain gates remain OPEN. Preserve the complete prior plan and concurrent
+8ece669b source-audit/diagnostic history, all original failures and immutable
+historical authorities. Full consumer, service-budget, cross-target, model-loop,
+consensus, cryptographic and retirement acceptance retain their own evidence.
+
+## 2026-12-18 — Payment consumer and original-equivalent settlement preparation
+
+The recovered V41 source was published as
+`f8b26a32b3767600c15be1167bf76b5dc7eb4a04`, with exact tree
+`97135abd9382f1f30fe19d671ea6eb140003cd41`. Both concurrent upstream audit and
+rectangular-noise research commits are preserved. The original push preflight
+passed on the actual API-created commit before the conditional nonforce ref
+update; independent API and ordinary Git readback confirmed the published ref.
+
+The new opt-in V41 payment consumer is integrated into the real M12 public
+record_payment method and exposed by the Node feature. Its mechanical adapter
+borrows the actual original NativeFundingOwnerV1 and SQLite connection, preserves
+the weaker funding-owner capability, and moves an original callback error only
+once. It supplies the exact 137-byte query and 321-byte typed observation to HIA,
+retains the original recovery fence and first-COMMIT observation, and allocates
+record banks lazily. Default features remain empty.
+
+Seven actual Selfhost M12 payment tests pass with zero failures and zero ignored
+tests, while 164 other tests are filtered in this selected run. The actual test
+binary registers 171 tests with one original ignored declaration. The selected
+tests include 44 original-method differential scenarios, an 181-record bank
+crossing, owner String/IO allocation identity, real SQLite BEGIN/INSERT/UPDATE
+refusal, COMMIT refusal and rollback/retry, postcommit readback failure and cold
+replay, and stale recovery-fence refusal. The original stale-fence fixture failure
+is retained; its corrected retry uses the acknowledged committed checkpoint.
+Strict original-profile M12 default/payment all-targets Clippy passes through the
+actual pinned Rust 1.95 driver. Independent archive/object and actual M12 ELF
+readback agrees across 402,180 machine-text bytes and all three retained archives.
+The three added signed Node recovery tests still require complete Node execution
+on the integrated candidate; selected M12 observations do not grant that result.
+
+The distinct GS42 component implements the original public prepare_settlement
+method in 116 HIA functions. Exact settlement-wire replay returns Pending or Done
+without an owner call. A new settlement retains verification/cancellation/failure
+fences, original clock and deadline checks, receipt-only funding, full repin
+equality, and the complete original owner wire before its size refusal. The
+137-byte typed query is checked before original context/anchor/settlement-fence
+ordering. The ordinary Settlement event is admitted by the unchanged V34 fold;
+its payload is placed at 720000 to avoid overlapping live coordinator fields.
+
+On the integrated source, fresh Direct and pinned Selfhost qualifications each
+execute 80 settlement cases and 18,785 native calls. Both complete streams agree,
+with independent raw-object, archive and actual ELF readback, inert-byte refusal,
+and unchanged 72 source inputs including 21 observer/readback/data inputs. The
+actual original public method at a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c executes
+the same 80 cases: 12 New, two Pending, one Done and 65 refusals. Its genuine
+original-profile Rust observer, 20 original source files, 60 actually compiled
+registry packages, generated caller/dep-info, immutable crate contents and strict
+Clippy pass. Complete persistent metadata, journal bytes, callback order, typed
+causes, decisions and 80-byte success packets match both native backends. The
+full original owner receives oversized wires up to 8192 bytes. The initial
+ENOSPC failure is retained separately from the successful complete rerun.
+
+Fresh integrated V41 qualifications also repeat 40 cases and 13,112 calls per
+backend and match the genuine original-03 observation. The payment comparison
+reader now binds every qualified source and the original caller through the end
+of comparison and requires exact 40-case integer counts and both named backends.
+Fourteen admission controls pass. Three further controls over the retained real
+streams change isolated copies of a HIA input, the extracted-schema Rust input,
+or the original observer during comparison; each is refused without a successful
+result. Retained native/original evidence bytes remain unchanged. These reader
+controls do not claim additional native execution.
+
+The ai395 exact-a40 default Node run has completed its whole original-profile
+library suite: 1,577 registered, 1,534 passed, zero failed, 43 original ignored,
+zero filtered, with unchanged source and registry intervals. The earlier short
+root M12 suite passed 136 with one original ignored and zero filtered. The frozen
+a40 runner still rejects the nested process-death output framing; its failed
+receipt remains intact, and the repaired current parser independently accepts
+the complete raw success logs while rejecting the retained failed M12 log. These
+actual default-a40 runs close the earlier compile-capability uncertainty; they
+do not qualify the new payment consumer or the 15 current feature contexts.
+
+The additive roster now contains 558 kernels, 233 foundations and 1,091 HIA
+sources. All 26 original packages remain, zero are retired, and all nine global
+gates remain OPEN. Complete current consumer suites, all current feature
+combinations, the real settlement consumer, payment reobservation, cross-target
+execution and performance acceptance retain their own required evidence. The
+next consumer qualification authority must select the exact current graph and
+join complete original suites and source intervals; historical graph refusals
+must remain visible and must never be converted into qualification by repinning.
+
+## 2026-12-18 — Recovered V41 native payment and current consumer coverage
+
+The executor replacement removed the prior local checkout and raw validation
+outputs. The verified a40 Git bundle recovered exactly the a40 source tree;
+missing earlier raw outputs are not reassigned to this checkout. V41 and the
+V40 observer-input capture fix are reconstructed source with fresh checks.
+A saved recovery checkpoint retains the exact a40 bundle and available original
+host receipts. The unpublished bd38343b61 and 3eb68c00bf objects are not claimed
+to have been published or recovered.
+
+The distinct GP41 component implements the original public record_payment
+method in 105 HIA functions. It preserves owner-free payment replay,
+settlement-before-owner refusal, the exact 137-byte owner query, 354-byte Payment
+event, original anchor/fence/binding precedence, complete journal and state replay,
+recovery-fence identity, compare-and-swap and first-COMMIT observation. The
+unchanged V34 fold admits the original Payment event. Payment recording adds
+no clock or preparation-deadline predicate.
+
+Fresh Direct and pinned Selfhost qualifications each execute 40 scenarios and
+13,112 native calls, including the 181-record bank crossing. Complete results
+agree. Independent raw-object, archive and actual final ELF readback, inert
+byte-corruption refusal and unchanged 72 captured source inputs pass on the
+reconstructed source. The 21 actual observer/readback/data inputs are captured,
+including the M12 source read to extract the original schema literals before
+derivation and throughout emission. The complete third native run retains the
+same actual 40 scenarios and 13,112 calls per backend with this additional binding.
+Full database metadata and journal bytes are compared; recovery tests use the
+same valid but stale fence as the original public API.
+
+A separately compiled external observer calls the actual original public Rust
+method at a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c. All 40 actual original results,
+owner query/call counts, typed reasons and complete persistent metadata/journal
+match both HIA backends. Actual dep-info binds 20 original Git source files;
+60 registry packages were compiled from 76 resolved original-lock packages.
+Every extracted file is compared directly with its immutable locked crate.
+The first attempt stopped on a missing Cargo-generated checksum file; the
+replacement checks actual archive contents. An initial Clippy launch selected
+a rustup shim incorrectly; the direct pinned Clippy driver passes. Both failures
+are retained. Independent review added capture of the generated caller source,
+manifest and lockfile plus their actual dep-info. The fresh complete third run
+passes the original build, all 40 actual public-method observations, caller/
+original/registry intervals and strict Clippy. Both native backends again match
+that strengthened reference, including the complete metadata and journal.
+The final comparison reader now requires successful native and original final
+statuses and strict true execution, source, registry, caller-capture and Clippy
+flags before admitting any case artifacts. Eleven refusal controls pass. The
+real second original run is refused without a successful result file; the
+complete third run still matches all 40 cases on each backend. Earlier failed
+reports and qualified artifact bytes remain unchanged.
+
+The additive roster contains 558 kernels, 232 foundations and 1,090 HIA sources.
+All 26 original packages remain present; zero have retirement acceptance and
+all nine global gates remain OPEN. V41 has no current M12/Node payment carrier
+or default activation. Settlement preparation, payment reobservation, full
+current consumer execution, cross-target and performance acceptance remain open.
+
+The restored V40 capture and additive seven-context current route have 163
+exact-commit controls passing. The route covers current default and Direct/
+Selfhost verify, dispatch and combined contexts, retaining complete unfiltered
+original library suites, original profiles, all ignored declarations, strict
+Clippy, source/registry intervals and independent archive/ELF readback.
+Historical V39 readers, workflows and gate claims keep their original bytes.
+Seven actual consumer executions remain separate from these control tests.
+
+On ai395, fresh exact-a40 default M12+Node all-targets strict Clippy passes.
+The first complete M12 run retains 135 passes, one failure and one ignored test;
+the failure is an overlong Unix socket path under the selected evidence root.
+The same source/profile under a shorter root passes 136 tests with the same
+one ignored declaration and zero filtered tests. The old reader still rejects
+the interrupted process-death result line; its failed receipt remains unchanged.
+The new current route separately parses the outer and nested libtest frames,
+requires an unambiguous named parent, preserves ignored declarations, rejects
+the original failed log, and preflights the actual Unix socket path and roundtrip.
+Its actual seven-context consumer execution remains a separate gate.
+
+The concurrent 686280f0 audit is incorporated without dropping its source
+coverage or findings. Its exact V1 and V2 joint source manifests remain frozen.
+The local current map is selected explicitly as V3, with independent literals
+and before/after checks on both preceding manifests. Current V3 and each
+historical fixture have 68 refusal/consistency controls passing. The actual
+current tree refuses the historical selectors; V3 continues to return HOLD
+and refuses qualification. CI explicitly selects V3 while retaining the native
+current/frozen source-carrier gate. Source consistency grants no production
+activation, consensus security, performance or Rust-retirement acceptance.
+
+## 2026-12-18 — V40 HIA BEGIN dispatch and explicit target diagnostics
+
+The new streaming dispatch V40 component moves the original M12 generation
+BEGIN decision into HIA. It folds the complete journal on the existing SQLite
+connection, preserves terminal-before-pending replay without owner calls, and
+retains clock, funding, full pin equality and durable claim ordering. HIA
+constructs the exact Intent event and performs the original state transition,
+append, compare-and-swap, complete readback and COMMIT observation. Context,
+stale-anchor and duplicate-operation refusals remain after the durable claim.
+The distinct GD40 entry and component imports leave frozen V32/V33/V34/V39
+programs and their historical qualifications unchanged.
+
+The 116-function composition builds with both Direct and the original pinned
+Selfhost E3 compiler. Each backend executes the same 40 SQLite scenarios and
+12,036 actual native calls. Complete results agree, including journal bytes,
+callback order, typed error representation, recovery fences and a 181-record
+bank-boundary case. Independent raw-object, normalized archive and final ELF
+readback and inert byte-corruption refusal controls pass. These producer
+observations remain separate from the real Rust consumer and full Node suites.
+The qualification driver also records source stability across both backends.
+
+The additive migration roster now accounts for 558 kernels, 231 foundations and
+1,089 HIA source files. All 26 original packages remain accounted for and none
+is retired. The original migration checker passes after its retained test and
+compiler-report inputs are present; it continues to report all nine global
+gates OPEN. Default activation, settlement preparation, payment reobservation,
+full Node migration, arbitrary crash coverage and cross-target execution retain
+their separate acceptance obligations.
+
+The published compiler-environment diagnostic rejects an unsupported native
+host before attempting the x86-64 LP64 bootstrap. Fifteen focused controls pass.
+This makes the ARM limitation explicit; it does not remove an ARM job, emulate
+a qualified target or claim ARM HIA execution. Direct and Selfhost execution
+evidence retains its actual Linux x86-64 target identity.
+
+The explicit nondefault M12 and Node feature now selects the V40 carrier. Six
+new M12 tests include a 50-case comparison with the retained original Rust
+method, owner error identity and actual SQLite BEGIN/INSERT/UPDATE refusals.
+All six pass. The complete original-profile M12 observations are 135 passed,
+one failed and one preexisting ignored by default; with dispatch they are 168
+passed, one failed and the same preexisting ignored. Both failures occur in the
+unchanged UnixListener sidecar test at bind with host EPERM. Both standard Node
+test builds were terminated with SIGKILL before a test executable was available.
+These failures remain retained and the complete consumer gate remains open.
+
+The separate V40 inputs.v6 and Cargo authority pass 64 document, source and
+actual offline metadata controls. The new current CI executes every registered
+M12 and Node library test in default, Direct dispatch and Selfhost dispatch
+contexts, preserving the original profiles and all existing test assertions.
+It requires source/registry intervals, actual Cargo archive-to-ELF readback,
+strict Clippy and the fresh two-backend component qualification. Its 27 controls
+pass and correctly refuse both actual failed M12 logs. The two current
+all-feature rosters explicitly include dispatch; their existing comparisons
+and refusal assertions remain. Historical V39 input and runner authorities
+retain their exact original bytes and do not confer V40 qualification.
+
+The current source distribution now has a separate native carrier for current
+and frozen donor bytes. On its own exact committed source it exports and
+independently reads back 10,652 files and 200,655,895 bytes, preserving all 31
+same-path differences between domains. The unchanged historical generator and
+its six getters pass against their genuine donor. Twenty-four native/source
+controls, Rust formatting and strict Clippy pass. These observations belong to
+that carrier commit; the integrated candidate needs its own source-interval
+check. No historical expected digest is replaced with current source bytes.
+
+## 2026-12-17 — All-feature compiler environment and joint Cell capacity audit
+
+The audit fixes missing pinned component-compiler initialization in seven current
+workflows, covering ten job steps. The existing helper, fixed Hepta source,
+compiler hashes, original commands, feature matrices, budgets and historical
+qualification predicates remain unchanged. All ten identified workflows now
+either retain or explicitly call the same component environment helper. This
+closes the reviewed environment wiring omission; fresh E3/Cargo execution and
+the unsupported ARM native boundary remain separate obligations.
+
+The [conditional Cell deadline capacity result](specs/pon/CELL_DEADLINE_CAPACITY_V1.md)
+derives an integral flow and exact cut criterion for a fixed complete version.
+The frozen finite reference checks 64,018 cases; an independent implementation
+checks 141,288 flow/cut equalities. These are conditional arithmetic experiments,
+not measured bandwidth or a deployed P2P network. Known-before-window failure
+sets may use different offline assignments; the explicit hidden-failure
+counterexample prevents an online guarantee from being inferred.
+
+All original Rust, HIA, Cargo manifests, lockfiles, signed domains and stored
+schemas are preserved. Only reviewed current-source corpus pins affected by this
+CI/document change are rebound. Historical source qualifications, the 13 open
+PoN obligations, the 18 unknown environment parameters and whole-chain PQ/release
+qualification remain unchanged.
+
+
+## 2026-12-17 — Current PQ source correspondence after the preserved merge
+
+The current register now records the complete 46 actual source inputs reviewed at `f4a34f1522368faf2e1f06c2eeb7c351ed0433ac`. The existing Node Cargo manifest already contains the V39 verify feature. This child updates that one source digest and the explicit review base; every production validator function remains unchanged.
+
+All 55 original current and historical refusal tests passed. Historical snapshots retain their original bases and exact digests, and the current validator continues refusing them. The preceding 28e5 pipeline and its last source-suite failure remain failed observations. No original receipt is renamed or promoted.
+
+This child changes the three register sources, this sole plan and their current corpus pins. All Rust, HIA, Cargo manifests and lockfiles remain equal to the actual f4a parent. The new commit still requires the full 301 source/C controls and fresh compilation, 42 DA tests, 11 component environment controls and independent artifact readback before publication. Source correspondence is not a PQ security, production or whole-chain claim.
+
+## 2026-12-17 — Explicit current verify feature roster
+
+The current Node Cargo feature list already contains `hia-generation-verify-native`. Two workspace workflows and their literal feature test now name that exact existing feature. All previous literal comparisons and rejection assertions remain; the complete 20 source/fixture controls passed.
+
+This child changes three CI files plus this plan and its current corpus pins. It leaves all Rust, HIA, Cargo manifests and lockfiles byte-identical to qualified b35. The 373 active V39 suite observations and public-method comparisons remain evidence for 1d3446aa; the fresh strict Clippy, 42 DA tests and 11 environment controls remain evidence for b35. The complete concurrent 587d review and history are preserved by the preceding normal merge. The final publication source and actual compiled-input correspondence are checked separately; this source fix does not claim a new native execution or full-chain retirement.
+
+## 2026-12-16：V39 HIA inventory 路径域的真实修正
+
+独立提交 633148bea64b813070de307facc1ba2b11aee10f 已实际通过
+M12 与 Node 的原生 feature 编译（--lib --no-run），并完成全新的
+inputs.v5、原 Rust 1.95 / 162 registry / E3 固定点与 OpenSSL 3.5.9
+构建和签验 smoke。正式四 contexts 的首轮在进入任何业务测试之前，
+被原 hia.tools.check_migration 拒绝：Escaping migration source/test path。
+完整原失败与源码/原生编译收据保留，不将该轮记作业务资格成功。
+
+原因是 V39 foundation 的 HIA inventory tests 列表误收了 4 个 scripts/ci
+文件和 2 个 trillionnium Rust 测试文件；原 schema 只接受 hia/ 路径。
+本次只将这 6 条非 HIA 引用移出该 inventory 字段，保留全部 15 个 HIA
+支撑/控制输入、42 个 additive foundations 与原 HIA 源集合。6 份真实
+CI/Rust 文件、完整 selectors、CI_FILES、Cargo features 与 source_snapshot
+准入均原字节保留。未改原 checker，也未移除或跳过任何实际测试。
+
+新 immutable head 必须重新准备其 inputs.v5、固定 PQ provider 并执行
+完整四 contexts。原 Rust retirement、重型 funded 操作、全链原生与整个
+Node 原生仍未由本次 metadata 修正宣称闭合。
+
+## 2026-12-16：V39 实际 Rust 编译的事务钩子接口修正
+
+42fa82ce7ff17af360478dd1969204e17344d323 首次真实编译保留为 FAIL：
+固定 Rust 1.95、默认完整 V39 Cargo 图、native PQ 162-package 图及格式门已通过，
+M12 lib test 编译在新故障测试的 TransactionOperation::Commit 处报 E0599。
+实际 rusqlite 0.41.1 没有该枚举项；SQLite COMMIT authorizer 事件映射为 Unknown。
+Node 尚未编译，没有任何测试或业务方法执行，源码、额外 include、Hepta、provider、
+registry 与工具六个区间全部一致；原失败和编译日志保持原提交身份。
+
+本 child 只把新测试钩子的枚举项改为真实 API，并注明先计 read COMMIT、再拒绝
+write COMMIT 的原意。所有断言、期望、生产 Rust / HIA、Core、锁文件和功能图
+均不变。新提交仍须实际格式检查、M12 / Node 编译、完整测试与独立机器读回；
+这个源码修正不宣告 Rust consumer、Node、funded 或全链迁移资格完成。
+
+
+## 2026-12-16：V39 原生 verification consumer 的独立候选
+
+本增量在正式 V37 61e9e73113653c23fc53e6dba5e8bd68a1a08577 基线上增加显式、
+非默认的 verification feature。M12 与 Node 仍保留原公开方法和全部旧测试；新
+carrier 借用调用者的 SQLite 连接、完整 statement / artifacts / receipt，并保留
+原 typed error 对象、owner / verifier 调用顺序、snapshot 与 update 两个 fence、
+事务回滚及独立 COMMIT 观察。实际入口为独立 g39 verify 对象，组合使用既有
+g34 fold、g32 prepare、g33 mutation；不以同名 Rust 包装冒充 HIA 业务实现。
+
+固定原 E3 的 128 函数上限曾真实拒绝 145 函数组合，失败保留。当前 HIA 原文已在
+独立开发域收敛到 128 函数，Direct / Selfhost 的真实静态编译和机器读回均完成。
+原 a78 public verify 59 场景已实际执行并与两后端对照；另外的私有桥接场景独立
+标记。完整 4,096-record 场景也有独立两后端证据。这些历史收据保持原源码身份，
+不能转给本提交的 Rust consumer，也不能替代 Node 或 funded 操作资格。
+
+本次发布采用冻结 cut09 的 53 个源文件，并仅为三个新文件清除末尾空行：工作流
+和 mechanical 各去 1 LF，qualify_verify 去 2 LF。Python AST / YAML 结构相同，
+50 个其他文件、全部 11 个 Rust 文件以及 HIA / Core 原文逐字未改；原 cut09 和
+旧空白门失败保留。migration foundations 只追加 1 项，41 到 42；components
+只追加 1 项到 736。inputs.v5 显式绑定 V39 图，旧 v3 / v4 域、原锁和原测试保留。
+
+候选阶段 131 项源码和数据控制通过；新的完整 Git 源码、实际 Cargo 图、格式、
+严格 Clippy、M12 / Node 全部保留测试、四个 fresh context、每份 archive 与
+最终 ELF、原 public 方法通过 Rust carrier 的差分及全部执行区间，仍须在本次
+真实提交上分别完成。当前提交不宣告这些待执行项通过；不激活默认生产路径，
+不退役原 Rust，不宣告全链 HIA、整个 Node、funded / performance 门已闭合。
+
+
+## 2026-12-16：V37 将 bulk fold 接入实际 generation consumer
+
+## V37：为并发 current CI 入口绑定明确的 V33 / V37 图
+
+ab4c7a6127f8198a057d9451126baaf7200bea9a 的独立 fresh 四上下文已经实际通过：
+reference-default 为 M12 18、Node 34；current-default 为 M12 18、Node 34、provider 21；
+Direct 与 Selfhost 各为 M12 45、Node 42、provider 21。独立读回重新解析 11 个实际
+测试 ELF 的原始注册与执行输出，共 341 次通过的测试函数执行；四个原有具名 ignored
+测试在四个上下文出现 16 次，均未执行且不计入资格。两个后端各重新对照 58 个原版
+Rust 方法场景并执行 31 个完整状态负控，源码、reference、registry、PQ provider、
+编译输入及 Python 六类区间闭合。这些实际收据仍只绑定 ab4，不转给后续提交。
+
+正常合并 e343 并发历史后，三条新 current CI 入口仍只接受 inputs.v3 / V33 图，
+unsigned Release 入口还固定旧 input reader 字节，不能据此接受当前 inputs.v4。
+本修复为 V25、V30 与 unsigned Release 共用精确的输入 schema、图 schema、默认
+metadata schema 和 authority 路径映射：只允许 v3/V33 与 v4/V37 两种已审配对。
+实际 input reader 先与触发 HEAD 的 Git blob、可执行位及两份已审源码身份核对；
+选定的原 graph authority 继续审验完整 Cargo 文档及真实 metadata。工作流按实际图
+选择原文档控制，交叉配对、外来 reader 或 authority 不得通过。
+
+旧 V3/V25/V30 driver、HIA builder、机器读回、原观察器与 250 ms 时限均未改。
+源码逆变换控制保留完整旧 driver 与命令参数，而非只比较测试数量。本次 30 项源码/
+数据控制已在独立候选实际通过；新提交还需完整 Git/source、实际 Cargo 图、格式、
+严格 Clippy、原观察器产物读回和 Markdown 检查。新的公开 fresh qualification
+仍按其真实运行单独报告；不能据本补丁宣告全链、全 Node、funded 重型域已闭合。
+
+
+## V37：正常合并并发的 V33 观察器与 legacy CI 增量
+
+本次合并保留 ab4c7a6127f8198a057d9451126baaf7200bea9a 与
+e343c402d7a6af5db47e149692526aa3e253ddcd 两条实际提交历史，未 force push、
+未替换已有业务源码或更改 Rust/Cargo/HIA 机器实现。并发分支的 V25 / V30 current
+入口、unsigned Release current-graph V4 入口及其工作流和测试按实际 Git 字节保留。
+这些入口各自的公开运行结果仍独立记录，不由本次合并宣告 native 资格。
+
+V33 两处重叠修改采用显式合并：保留原始观察器唯一 harness 根与外层真实 Git/
+额外输入准入、25 项数据控制以及 inputs.v3/v4 的明确图映射，同时保留并发修复
+新增的冻结 reader 独立 admission、实际 compiled 表逐值相等检查、完整读回收据、
+最终 captured 文件区间及独立临时 Git fixture。没有创建 reference 下的伪 main.rs，
+也没有用文件名搜索多个可能根来接纳相对 dep-info。
+
+ab4 的四上下文构建、测试和完整区间收据仍只绑定 ab4；本次合并不会把这些收据
+改名为新 HEAD。合并提交须完成其自身 source/graph/格式/严格 Clippy、变更 reader
+控制和真实旧观察器产物读回，并由新公开运行生成新 HEAD 的完整 fresh 资格。
+原 e92/1dc 失败、原四个具名 ignored funded 测试及未完成的全链迁移边界继续保留。
+
+
+## V37：补齐 Node 自身的 checked-fold feature 闭包
+
+提交 e92e6591358fc0aa29dc40ade9c246f19cf4ac0b 的新四上下文资格执行保留为真实 FAIL。
+本轮独立原版 Rust 58 场景及观察器编译输入准入已通过；reference-default 的 M12 18 项、
+Node 34 个实际执行项，以及 current-default 的 M12 18 项、Node 34 个实际执行项和
+provider 21 项均通过。Direct M12 45 项也实际通过。原 Node 四个具名 ignored 测试
+没有执行，不计入这些通过数。本轮最终六类源区间一致，没有超时或 OOM。
+
+新的具体阻断发生在 Direct Node 编译之后、测试执行之前：实际 Cargo artifact 只含
+Node 的 checked-bulk-fold 开关及 PQ 开关，缺少 Node 自身 prepare 和 local-mutation
+开关。M12 的依赖 feature 已启用相应原生方法，但不会反向启用 Node 的两个 cfg 测试
+子模块。因此原来的严格 feature 检查正确拒绝了这个不完整配置；本轮 Direct Node
+尚未执行，Selfhost 上下文尚未开始。原始失败收据和编译输出保留，不重标为通过。
+
+本修复只把 Node 的 checked-bulk-fold feature 显式连接到其自身 prepare、
+local-mutation 两个 feature 以及原 M12 checked-bulk-fold feature，并同步 V37 图准入
+的精确声明。既有 feature 定义、默认 feature、29 个 workspace 包、锁文件和 162 个
+registry 包均保持原样，业务 Rust/HIA、编译器、测试期望和四上下文读取器也没有放宽。
+
+33 项文档与数据控制实际通过，其中新增两个控制分别删除 Node 自身 prepare 或
+local-mutation 的连接，确认都会被拒绝。这些控制不代表修复后的 Cargo 或 Node 已执行。
+新提交仍须从实际提交生成新的 inputs.v4，重新构建并验证固定 OpenSSL 3.5.9，执行
+reference/default/Direct/Selfhost 四个独立上下文、原选择器全部保留测试、全工作区严格
+Clippy、真实对象和最终 ELF 读回，以及完整源/工具链/registry 执行区间。全链 HIA
+重写、整个 Node 原生化与原四个 funded 重型测试的资格不由本修复宣告完成。
+
+
+## V33/V37：独立原版观察器编译输入准入修复（2026-12-16）
+
+正式 V33 CI 与 V37 当前提交的资格执行均发现同一个读取器问题：
+独立原版 Rust 观察器的 dep-info 含相对路径 src/main.rs，而工作区
+读取器以原仓 trillionnium 目录解析该路径，因而在已经完成原版
+58 个场景后拒绝继续。原失败记录保留，不作为通过结果。
+
+新增适配器使用字节固定的原观察器读取器，在它自己的实际 Cargo
+workspace 内核验 manifest、metadata、锁定图、生成的唯一 main、
+真实 dep-info、原 Git 源码与 registry 输入；随后把原 Git 输入
+逐项绑定到外层完整源码快照与显式 include 快照，并核验执行区间。
+V33 与 V37 的公开入口同时接线该适配器。原 V33 读取器、V32
+工作区读取器、原 Rust/HIA、锁文件、期待结果均未改写。
+
+新增 25 项真实数据控制覆盖缺失/影子 main、越界相对路径、软硬
+链接、Git 字节改变、metadata/manifest 域错误、registry/生成文件
+变化和 dep-info 增删。这 25 项控制已在本地与固定 Docker 环境
+实际通过；对既有真实原版 58 场景编译产物的独立接线也实际通过，
+核验 73 份 dep-info、581 个编译输入及 20 个原 Git 输入。
+这些读取器结果不替代新提交的四个 M12/Node × Direct/Selfhost
+上下文；新提交仍须重新生成正式输入、构建 PQ provider 并执行全部
+上下文。全链 HIA 重写九项门仍保持未闭合，不能由本修复宣告完成。
+
+
+新增显式 feature `hia-generation-checked-bulk-fold-native`，将已实现的 V34
+bulk fold 与 V32 prepare 组合成独立静态库，并继续链接独立 V33 mutation 对象。
+M12 的新 feature 同时启用 prepare 与 local mutation，由 Node 转发；原默认路径、
+公开方法与原始测试保留。最终原生入口固定为 `g34_fold`、`g32_prepare`、
+`g33_mutate`，新组合拒绝误链接旧 `g32_fold` 或混入第三个 archive member。
+
+两个开发静态上下文均已真实执行 715,206 次调用，覆盖 0、1、180、181、512、
+4,096 records，完整 49,283,072 字节状态、SQLite fresh/replay 和各 31 项状态控制。
+Direct 与 Selfhost 的原始结果 SHA-256 分别为
+`2b519bf6144b2251fc524b6e5051853716e7791b8044887e92358cd59c3ae5de`、
+`e3001e3bd31772ee42862441a87dfc5565397ea4097944fb55151850dd213f41`。
+独立 reader 检查完整对象、archive 两成员顺序、linked text 和 relocation；
+额外第三成员的拒绝使用了实际构建的错误 archive。其结果仅归属对应冻结开发源码。
+
+新的 graph v37 和 inputs v4 只投影掉已逐项约束的六个非默认 feature 声明，
+完整依赖边、resolve、锁文件、29 个 workspace members 和默认 157 个 registry 包
+继续核对；native/PQ 场景另外核对全部 162 个 registry 包。原 graph v32/v33、
+旧共享 helper、历史冻结输入与结果保持原值。新增入口和 reader 的数据控制通过，
+不以静态调用结果代替当前 M12/Node 或公共工作流执行。
+
+[完整 consumer runner](../../scripts/ci/run_generation_checked_bulk_consumer_v37.py)
+要求 genuine a78 原参考、当前默认、Direct 和 Selfhost 四套独立实际构建，
+保留原 M12/Node 测试名单、四项 ignored funded heavy 的原状态、PQ provider 检查、
+58 组原方法结果对照、最终 ELF 和源码/registry/compiled-input 区间。
+[组件说明](../../hia/platform/generation_bulk_consumer_v37/README.md) 记录新 archive
+与原方法边界。发布前仍须以实际集成 commit 完成新门禁；本计划记录不宣称已执行它们。
+
+本增量基于已正常推送的 `b77f9783e0b8c6dfbfda4770347f9082ff5f9f54`，
+保留全部并发计划正文。只刷新已改现存文件在当前 corpus 中的身份，历史资格不重标，
+生产开关、完整错误/中断域、跨目标、26 原包退役和九个全项目门继续按原目标推进。
+
+## 2026-12-16：V33 本地变更进入实际 M12 与 Node 原生调用
+
+V33 将原公开方法 `bind_job`、`fail` 与 `cancel` 的事务阶段、恢复栅栏、
+错误选择和 journal 写入迁入 HIA，通过独立显式 feature
+`hia-generation-local-mutation-native` 接入 M12，并由 Node 转发。同步边界借用调用者
+现有的 SQLite connection；HIA 决定操作顺序，边界执行指定操作并保留实际原错误对象。
+三条方法不调用 clock、funding 或 claim owner；载体拒绝这些 action code。已有 COMMIT
+观察、提交后读回错误及原 rollback 顺序保持独立。
+
+本次实际开发资格分别使用 Direct 与 Selfhost，且分别执行 local-only 和与 V32 prepare
+组合的两种 feature 配置。每个配置均编译并运行自己的 M12 与 Node 测试二进制：
+
+| 原生配置 | 实际 M12 | 实际 Node | 附加检查 |
+| --- | --- | --- | --- |
+| Direct local-only | 37 通过 | 38 通过；原 4 项 funded heavy 保持 ignored | 全 workspace/all-targets strict Clippy、21 项原 PQ provider 测试、实际静态库与最终 ELF 读回均通过 |
+| Direct prepare + local mutation | 45 通过 | 42 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+| Selfhost local-only | 37 通过 | 38 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+| Selfhost prepare + local mutation | 45 通过 | 42 通过；原 4 项 funded heavy 保持 ignored | 同上 |
+
+四个配置的实际 Cargo 静态库均经独立 object normalization、archive member、完整 linked
+text 与 relocation 检查；每个配置均将原 58 个方法案例与实际 native entry 进行
+28,182 次调用比较，完整结果一致。案例包含 24 个成功结果、34 个精确无效结果与
+1,048,577 字节 UTF-8 job identifier。完整源码、独立 reader 与 162 个 registry 包的执行
+前后区间均一致。相关测试覆盖完整 4,096 records / 8,192 operations 域、冷重开、
+held writer、提交后错误、rollback 和 malformed-history 优先级。开发资格属于其冻结源码
+及实际执行 ELF；新发布 commit 和公共六配置工作流使用各自新的源码身份与产物。
+
+本增量保留已经发布的 V34 两个组件及全部 inventory 条目，新增一个 V33 组件后注册数为
+735，additional foundations 为 41。29-member Cargo workspace、主锁与所有依赖版本保持
+不变；只有三个已审查的 feature 声明加入图。旧共享
+`scripts/ci/hia_exact_ci_inputs.py` 保持其原 SHA-256
+`6258dfafe4cb04eff073b6bf374a34d3c66aa69186f56af27c7eb72ce1cdf7bc`。
+V32/V33 当前图通过版本化的 `hia_exact_ci_inputs_v32.py` 分派，独立 a78 原始参考进程仍
+加载旧共享 helper。V32 的其余 23 个函数和原参考快照保持不变。
+
+已发布 SDK 锁修复 `7a2e1e8a1f3ffcd6dcd339a015210e6d6a29b422` 也已在其真实
+10,612 文件源码上重新完成 prover、strict verifier release 构建及主 workspace 检查；
+两个 SDK 的 304 包依赖区间和源码区间均一致。它提供原四项 funded heavy 的真实构建
+前置，四项原测试的 body、ignore reason 和 deadline 均保留，证明执行资格单独验收。
+
+新增 [V33 组件与执行边界](../../hia/platform/generation_streaming_local_mutation_v33/README.md)、
+[原方法比较 reader](../../scripts/ci/hia_local_mutation_original_v33.py) 和
+[六配置公共工作流 runner](../../scripts/ci/run_generation_streaming_local_mutation_v33.py)。
+默认路径保持原实现；全包 Rust retirement、完整 fault/race/crash 与跨目标资格、
+GPU 资源记账和全链 production acceptance 仍按原目标继续推进。
+
+## 2026-12-16：W1 retained SDK 的独立锁修复及真实构建边界
+
+四项原 funded heavy 测试的前置检查发现一个真实可复现的构建阻断：在精确
+`8b55c9a1a4e644fddd93df2bb6bf86b7a007913e` 源码上，原 prover SDK 的
+`cargo fetch --locked` 返回 101。其独立 `w1_zkvm/Cargo.lock` 仍锁定
+`ed25519-dalek 2.2.0`，而实际路径依赖 `trnm-crypto-primitives/Cargo.toml`
+已经要求版本 3。原失败、原锁及原源码均保留；没有去掉正式命令的 `--locked`。
+
+本次唯一构建输入修改为
+`formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock`：由真正 Cargo 在独立诊断副本生成，
+SHA-256 为 `a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853`。
+更新四个必需的密码学依赖版本，新增 `block-buffer 0.12.1` 与 `sha2 0.11.1`，
+保留其余 295 个 registry 包的版本、来源和 checksum。原 RISC Zero SDK、guest、
+测试、构建 feature、资源限制和原测试断言均未修改；strict verifier 的独立锁
+完全未变，主 Node workspace 的 Cargo 图和锁也未变。
+
+在独立的完整源码域中，10,598 份实际 8b55 文件仅替换上述一个锁。两个 SDK
+合计 304 个锁定包已通过严格 `--locked` 获取、`--locked --offline` metadata，
+以及每个解包文件相对原 `.crate` 归档的字节和执行位核验。随后执行原 release
+构建入口，使用新的独立 target、Rust/Cargo 1.95.0、2 个 Cargo jobs、4 CPU/
+6 GiB 上限；每次构建前后全源码与 304 个依赖包均保持相同：
+
+| 实际构建 | 结果与证据范围 |
+| --- | --- |
+| `w1-staged-prover-v2 --features retained-v2-guest` | 严格 `--release --locked --offline` 成功，Cargo 82.09 秒；369 份实际 dep-info 覆盖 62 份 checkout 编译输入。原 375,928 字节 guest 的 SHA-256 和 SDK image ID 实际验证通过，没有重新编译 guest。封存 ELF SHA-256：`4a80a62b0d949440c3c902e05d36026eb4a73d46fec8b8cd1895769f276360ef`。 |
+| `w1-verify-v2` | 独立 target 严格 `--release --locked --offline` 成功，Cargo 37.17 秒；183 份实际 dep-info 覆盖 60 份 checkout 编译输入。封存 ELF SHA-256：`fa289f200c840ac30ec8fc328e85c7272f164e3a3d4c6b8d23c0f7db5c801987`。 |
+
+此前原 native-winner 入口已在精确 8b55 源码上完成 release 构建并封存；SDK 两项
+证据属于“精确 8b55 全源码加单一锁修复”的明确候选域，不能冒称修复发布后的新
+Git commit 已重新构建。发布后仍需绑定实际新 commit 的完整源码和最终 owner
+ELF，再创建全新的 owned operation，按原 fresh / cancel / cold / timeout 四个
+测试逐项真实执行。这四项原 ignored heavy 测试仍未取得资格，尚未启动 funded
+proof 或服务，GPU 计账、全链 HIA 和生产激活也仍未取得资格。
+
+## V34 checked bulk-copy fold and exact static qualification
+
+The additive V34 producer exports `trnm_g34_fold_step` from a one-object
+archive. Its two HIA units retain the original V32 journal and stored state
+domains, all 46 private banks, 4,096 records and 8,192 operations. The exact
+derivation changes only six owned copy calls and 34 owned output calls;
+imported reducers and same-owner copy operations keep their original source.
+The complete composition is
+`6ff351f260fcc97f2ad119718e8b4390500d9b71e05a2bb58b92d60db0860a45`;
+the Core is
+`4791b1aad06eb4e9c7dc495a911e91b50bc07e8edb21002b6c039aba98597b63`.
+
+Fresh development qualification of the final source cut passed separately
+in Direct and Selfhost: 131,036 native calls per backend, all six original
+capacity fixtures, complete 49,283,072-byte state comparisons, and the
+unchanged 31 private-state controls with each fold. Independent object
+normalization and actual archive-member readback accompany full linked-text,
+relocation, caller-target and dynamic/static public-entry verification.
+Each backend rejects 17 altered linked images and three changed normalized
+objects as data; altered images are never executed. Thirteen source-admission
+controls also pass. The final result SHA256 values are
+`79812da7d36e821faf4f81ed1905e5eeaa8e35bee6e4e78d55e9f4ebbd84b07b`
+(Direct) and
+`ea432bfee604edb037897d62f35301d05207a192fe61e6419c4844856d1c7448`
+(Selfhost). At 4,096 records this run observed 79.471 to 13.014 seconds for
+Direct and 80.649 to 13.976 seconds for Selfhost. These are complete fixture
+driver observations. Earlier observations, including the slower 180-record
+Selfhost case, remain retained.
+
+The new public workflow prepares exact current Git inputs and the original
+pinned compiler, then executes both fresh static contexts and retains all
+success and failure evidence. It uses `hia_exact_ci_inputs_v32.py` and
+preserves the historical shared helper and frozen legacy qualifications.
+Public Actions evidence, actual M12/Node integration of this new entry,
+cross-target qualification and service throughput remain open. This
+increment changes no Rust source, Cargo feature, Cargo graph, lockfile or
+default activation. Its inventory retains Node completion and Rust
+retirement as false.
+
+Source and executable scope:
+[fold](../../hia/platform/generation_streaming_bulk_fold_v34/README.md),
+[checked copy](../../hia/platform/checked_bulk_copy_v34/README.md),
+[public runner](../../scripts/ci/run_generation_streaming_bulk_fold_v34.py).
+
+## HIA streaming prepare V32 — original consumer migration
+
+V32 moves `NativeGenerationStoreV2::prepare` into statically linked HIA through
+the explicit M12 `hia-generation-prepare-native` feature, forwarded by Node.
+The Rust boundary borrows the original `rusqlite::Connection` and trusted owner;
+HIA owns journal replay, event decoding, prepare decisions, SQL order, transaction
+decisions and complete state comparison. The default Rust path and all 26 original
+packages remain present. This section supersedes the pending V31 runtime status
+below; it does not close whole-chain retirement or production gates.
+
+### Independently completed V31 public run
+
+Commit [`a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c`](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c)
+passed [official run 49911503258, attempt 1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49911503258).
+The downloaded artifact was independently read after completion: ZIP 323,505,971
+bytes, SHA-256 `2abd0886df593b70c61d737e991ae6497db751b1746148b9a0e2799c9225a8fd`;
+inner tar 323,505,379 bytes, SHA-256
+`cf04ca6ef1d7ad41190b01ad86723e084c17ee79242757bdbf28d609a19aa5b1`.
+Its actual `native-mutation/result.json` is 11,034 bytes with SHA-256
+`e35d012fb958c1c6aa20ecabd3f04c06254fe658da7ac0b05c86f6926046cbf1`.
+Both fresh backends passed native mutation, optimized signing/Linux I/O, factory
+ownership and the selected original error differentials. All 50 altered-receipt
+controls were refused. The original 250,000,000 ns Witness budget is unchanged.
+The report explicitly leaves complete error/concurrency/crash/performance,
+default Node ownership and whole-chain gates open.
+
+### V32 source and state domain
+
+Eight new HIA source units implement the separately named V32 profile. The fold
+retains the original 4,096-record, 8,192-operation, twelve-events-per-record and
+16,384-byte event domains. It streams the journal through two sets of up to 23
+record banks allocated on demand. Each 5,800-byte slot preserves all semantic
+record fields; omitted repeated fields are reconstructed only after their
+original equality checks. At the invocation's expected sequence, HIA compares
+the complete state by record ID, optional anchor and maps, then validates a
+concurrent legal suffix. The invocation's successful COMMIT observation remains
+separate from a later read failure or later writer's checkpoint.
+
+The boundary retains actual callback/SQLite/I/O objects exactly once. HIA selects
+original Borsh and UTF-8 failures in field order. Statement allocations remain
+stable until their cursors drop. Cleanup preserves the original first error and
+ROLLBACK attempt count; it cannot turn an abandoned invocation into success.
+Typed JSON fields preserve original type-error precedence without imposing a
+new total String, column-value or raw path limit.
+
+The 29-package producer has a separately versioned `inputs.v2` contract. It adds
+one auxiliary boundary, the M12 optional dependency, Node feature forwarding and
+the M12 test hook dependency. All 162 original registry packages, versions,
+checksums and locked dependency edges remain unchanged. Complete default Cargo
+metadata is checked against genuine a78 observations, including 157 active
+registry packages, their targets, source paths, dependencies, features and
+resolve nodes. Neither the original 28-package v1 receipt nor an arbitrary new
+graph can be relabelled as this producer.
+
+### Validation and remaining work
+
+The [V32 profile](../../hia/platform/generation_streaming_prepare_v32/README.md)
+documents reproducible development checks: 77,617 actual native codec cases and
+a separate 12,081-case comparison through the unchanged original public Rust
+loader. Full-capacity replay has 20,480 events and 8,761,344 payload bytes
+(9,744,384 including row transport, plus a separate 188-byte initialization).
+Thirty-one state refusal controls alter expected fields while retaining count
+and root; equivalent record order and a second writer's legal suffix are also
+exercised. These driver timings are not service performance measurements.
+
+Development failures remain retained. The first complete Direct M12 run passed
+36 of 37 tests and exposed string-valued `deadline` being mistaken for a private
+ABI failure. The numeric type check now precedes the fixed-width check for both
+`deadline` and `remaining`; the original error comparison covers 35 input cases.
+Strict Clippy also identified a test tuple's type complexity, resolved with named
+types and no lint suppression. These repairs require fresh executions rather
+than relabelling either failed observation.
+
+The repaired Direct and Selfhost M12 consumers each passed all 37 registered
+tests, including the full original capacity. The first Node execution retained two failures: two new
+fixtures reused a provider operation for a different task and were correctly
+refused by the original owner before reaching their intended CAS paths. The
+fixtures now use independent operation/request values; the lost-ack test also
+requires proof that its intended fault cut was consumed. The subsequent actual
+Direct and Selfhost Node executions each passed all 38 active tests, and the
+provider passed all 21 tests on both backends.
+Production state transitions and CAS/quarantine assertions were unchanged by
+that fixture repair. Default and both native workspace profiles passed strict
+Clippy with warnings denied.
+
+Four original funded W1 tests remain ignored with their exact original names,
+reasons and source body. They are reported separately as unqualified; they are
+not part of the 38 executed Node tests. Their closure needs the original fresh
+proof/cancellation/deadline resources and retained attempt, not a changed ignore
+attribute or a substituted fixture. The source admission also checked all 162
+registry archives and their actual extracted files, including the five packages
+activated by the native PQ feature; all fifteen registry-source admission tests
+passed.
+
+Independent validation of commit `420b6cbc2d9e4fad48b775474b37aca9b62e4c58`
+passed source, formatting, migration, actual Cargo graph and registry admission,
+reproducible fold generation, strict workspace Clippy and all 28 registered DA
+window tests. It exposed an omitted Q4 fixture in the original CI sparse scope.
+The follow-up gate explicitly binds 22 additional compiled inputs to genuine
+Git blobs, bytes and modes in both checkouts. Actual Rust dependency files from
+the default, Direct and Selfhost compilations confirmed this external input
+set, including seven cell vectors expanded through `concat!` and `env!`.
+Every future build context also checks its real compiler dependency roster
+against the admitted source sets. The initial missing-input failure and the
+intermediate fifteen-input observation remain retained. Public execution must
+be evaluated against the exact follow-up commit.
+
+The [public V32 workflow](../../.github/workflows/generation-streaming-prepare-v32.yml)
+builds an independent genuine a78 reference and fresh current-default, Direct
+and Selfhost contexts. It retains the original M12/Node test registries, checks
+the selected native additions, strict Clippy and formatting, and verifies actual
+compiler inputs, static archives and final ELF entries. Exact published-source
+qualification is a separate result; no prior report supplies its outcome.
+Default activation, the remaining generation methods and Node entry points,
+complete fault/race/crash/target/performance gates, and original Rust package
+retirement remain open. V33 work on `bind_job`, `fail` and `cancel` proceeds in a
+separate source namespace and does not inherit V32 execution results.
+
+## 2026-12-16 — V31 优化签名接入原生持久 mutation
+
+V31 新增独立的持久 mutation 组合，将 V30 的 V28 优化签名接入真实 Current／Advance、持锁 Prepare、写后 checkpoint 和最终 checkpoint 读取。构建先分别生成完整 V29 与 V30 依赖，再在最终镜像中用十三个 V30 对象替换十三个 V27 对象；其余 mutation、SQLite fence、checkpoint 与 provider 对象保留原指令和原语义。新组合仍采用六十二个既有公开接口，最终三十三个原生对象和三个 provider 对象必须逐项通过完整链接机器码与重定位检查。
+
+该 profile 使用新的 V31 构建和资格身份。冻结 V29 观察器继续对最终 V31 镜像执行两次新 successor、热 Replay、冷重开 Replay、六种错误及四种构造所有权场景；两后端均须与独立 genuine original Node 比较。原有 250 ms Witness 时限保持不变，任何实际超时或资格失败均保留。V31 重用现有 HIA 程序，不增加原生内核或 foundation 数量；迁移清单登记新的调用与验证路径。
+
+实现、源边界和实际执行分别记录。完整 Node 默认入口、生产 transaction owner、完整错误／竞态／崩溃域、跨平台、服务性能与二十六个原始 Rust 包退休继续按独立门槛推进。九个全链完成门槛保持开放。
+
+## 2026-12-16 — V25 owned typed Unix 传输与十四个真实错误场景
+
+V25 将独立 V23 physical-result 决策接入冻结 V16 authenticated Current／Advance 状态和 V17 同镜像原生 PQ owner。新增 HIA terminal 和原生 emitter 保留实际 errno、EOF、收发进度及原始绝对 250 ms 预算；完整回执仍须经过原生认证，进入传输后失败的 Advance 保留 CAS reconciliation。原始 Rust、冻结 V16／V17 和生产策略均未修改。物理 syscall callback 在本项中仍由真实 Unix 测试观察器提供。
+
+保留的 ai395 r3 开发资格重新构建两个 native generation backend 和独立 genuine original Node。普通域实际完成 14 次 native Current、6 次 native Advance、174 次 V16 调用、20 次 V23 和 20 次 terminal 调用、40 次原生加密作用、114 次物理 callback；独立 original 完成 7 次 Current 和 3 次 Advance。三次冷重开、30 次真实服务交换及 20 次完整 checkpoint／CAS 输出比较全部通过。
+
+错误域对 Current 和 Advance 各执行 EOF、partial EOF、EPIPE、deadline、partial deadline、context rejection、signature rejection，共每实现十四个固定场景。两个 native backend 合计 28 次 primary、28 次 invalid-checkpoint followup、28 次 unavailable followup，记录 256 次 V16、28 次 V23、84 次 terminal、140 次物理 callback 和 32 次原生加密作用。独立 original 完成十四次 primary 和各十四次 followup；共 42 次真实 Unix peer exchange、28 次完整 original 错误比较。28 次 owner close、28 次 physical release 和 140 次析构重入拒绝均通过。实际原始字节、errno、单调时钟、fd flags、SQLite 前后字节和行、输出保护区、transient 清理及失败后不发布 checkpoint 均由独立 reader 校验。
+
+r3 状态为 `OWNED_TYPED_UNIX_ORDINARY_AND_ERRORS_PASS`。两份实际镜像各包含十二个对象和 63 个公开接口；独立 readback 重新检查全部 24 个对象及完整链接机器码，并拒绝十四种范围、源码、映像、原始 fresh 构建、命令顺序、checkpoint、错误计数、errno、followup CAS、时钟和关闭计数篡改。readback 未新增 native 调用。精确 original 输入共 1,842 项，HEAD 为 `44741f8fbd3315f1a2abdc567d715149cbdac898`，Rust 子树为 `590c080d68b458b7cfc574ed368bb7bfc271a63c`；两侧实际源区间均保持不变。
+
+该开发结果归属于 genuine `9b17377f28ed62c2ba2c285c28bbd5c755d152fb` 加明确 V25 源覆盖层。原始资格和独立 readback 分别保留在 ai395 的 `/home/qq/trnm-hia-229737/v25-qualification-ai395-r3` 与 `/home/qq/trnm-hia-229737/v25-independent-readback-ai395-r3-attempt2`。最终 25 源文件包 SHA-256 为 `a02d30c346d415899eaea8751b739c8692d5287f7ebf1a78cbc7bdb133f0f1fb`。本次在公开 `38d70ae2c253fcc42db52f05d316fb16ab99b3b6` 上整合相同源字节，发布提交上的新资格仍须独立重新构建和执行，不能将覆盖层结果改标为该提交执行。
+
+r1 因 sparse checkout 未物化真实 compiler qualification 输入而失败，恢复原 Git blob 后保留失败并重跑。r2 的真实普通与十四错误执行均已完成，但独立 reader 错误要求 V16 historical transport-entered latch 清零，资格仍为 FAIL。冻结 V16 的 invalid／unavailable 早返回保留该 latch 的 1；修复只更正这一历史字段的预期，外层 terminal 当前 entered 仍必须为 0，且后续调用无物理 I/O、CAS latch 保持单调。完整 r3 随后重新构建与执行，原失败记录保持不变。
+
+完整错误域、真实 write-zero、继承 deadline 和迟到回执、250 ms 服务性能闭合、生产 syscall provider 退休、完整 original constructor 退休及独立权限管理继续开放。V24 签名缓存与 V26 原生物理 provider 的同镜像组合由下一项实际验收完成；持久 mutation／CAS、默认 Node 接线、跨平台、模型闭环、共识研究和原始二十六个 Rust 包退休仍须分别推进。全链九个完成门槛保持开放，未授予生产激活。
+
+## 2026-12-16 — V24 私有签名矩阵缓存与原生 owner 生命周期
+
+V24 在独立 HIA 程序中缓存一次私有签名调用内可复用的公开矩阵多项式，保留原始采样、拒绝顺序、签名字节编码和自验证。实际 owner emitter 使用扩展后的完整工作区并在开始、失败和退出边界清理；原有冻结实现仍作为独立对照输入。四个新增 HIA 单元纳入迁移清单，真实输出继续经过完整对象和链接机器码检查。
+
+恢复后 r2 开发验收已通过原始 Rust 加密库 231 项测试、两后端 2,350 次原生调用、200 次签名、32 项生命周期检查，以及每后端 50 组完整原始字节对照。该执行固定 57 项 producer 输入与 1,807 项原始输入；selfhost／direct 本轮最大签名及自验证 wall time 分别为 75.589552 ms 和 72.568323 ms。完整 Witness 服务还须保留原有 250 ms 限额进行组合验收。十一项源与证据边界控制覆盖实际 Cargo 主库位置和路径逃逸拒绝。
+
+该开发结果归属于 9b17377 加明确 V24 覆盖层的恢复工作树，完整历史未物化状态随真实结果保存；发布提交上的独立 CI 将重新构建与执行。首轮恢复验收曾因 reader 未接受 Cargo 实际的 debug/libtrnm_crypto_primitives.rlib 位置而失败，修复只增加该精确位置和既有 debug/deps 路径，保留失败记录并完成全新 r2 验收。早前临时环境丢失的原始文件仍明确记为未恢复。
+
+下一步将此缓存 owner、V25 typed owned 传输和已发布 V26 原生物理 provider 连接到同一实际镜像，验证完整 Current／Advance、冷重开与原始实现差分，再接回持久 mutation／CAS。全链九个完成门槛、默认 Node 接线、完整错误域和二十六个原始 Rust 包退休仍分别推进。
+
+## 2026-12-16 — V26 原生 Linux Witness I/O 与精确源码验收
+
+V26 新增独立 HIA 发射单元，产生 Linux x86-64 物理 provider 的完整机器码对象。五个公开接口承担独立 CLOEXEC socket 句柄、不可变单调时钟 epoch、内核熵、保留 errno／EOF／实际收发进度的 typed exchange，以及关闭和清理。调用方原始 fd 和状态标志保持原义；完整迟到回执交给后续认证判断，物理层不以长度代替认证。HIA 发射对象和最终链接文本逐字节对照独立汇编参考，最终 provider 无外部导入。
+
+已保存的实际开发验收在 genuine 9b17377 加明确源码覆盖层上执行。Selfhost 和 Direct 各完成六个真实 Unix socket 场景：blocking／nonblocking bulk、blocking／nonblocking fragmented、partial EOF 和进入前已超时，共十二次物理交换。两份实际最终镜像均为 13,440 字节，SHA-256 为 `a1c0a9d8d561afd9f7de40444a422a7232ec61fbc4d7922448c5b0e8b1f15b10`。原始命令流、输入、输出、对象、映像、源码副本及失败记录说明保存在 `hia/qualification/generation-witness-linux-io-v26-development-20261216/`；这组结果仍归属于其实际输入，后续发布提交须重新验收。
+
+新增独立 CI 绑定触发提交、完整生产输入、固定 Hepta 源和真实自编译固定点编译器。独立 reader 校验实际 emitter、核心输入、wire、原始对象、完整链接文本、命令流与场景输出；十七种 reader 负控分别检验伪造或缺失证据的拒绝。CI 从初始化起保留失败状态及原始日志，只有新的实际执行和源区间校验成功后才发布普通物理域通过结果。
+
+本项范围是原生 ISA adapter 和普通物理 I/O。V24 缓存签名、V25 typed owned 传输及随后同镜像组合仍须各自完成真实验收；完整错误域、250 ms 服务预算、实际持久 mutation／CAS、默认 Node 接线、跨平台、模型闭环、共识研究及原始包退休继续按独立门槛推进。全链九个完成门槛保持开放，原始二十六个 Rust 包尚未退休。
+
+## 2026-12-15 — V23 typed physical-result 独立 HIA 单元完成真实双后端验证
+
+新的 V23 descriptor 决策单元保留实际 errno、EOF、write-zero、已写／已读进度和原始超时优先级；进入传输后失败要求 unavailable，Advance额外要求CAS reconciliation；完整迟到回执只进入后续原生认证，绝不凭长度直接声明成功。冻结 V16/V17 callback 与owner均未更改。正式owned接线由V25独立推进。
+
+在 `73f76fa661bcfb6ff75e93836edc1b2b895cb687` 加明确V23覆盖层的发布工作树，fresh selfhost/direct各执行332个案例，共664次实际机器码调用；六个测试族零失败／错误／跳过。18项输入源运行区间未变。Selfhost实际镜像SHA-256 `8705c6b41a08a665be39af0be13b9a139c75271ac64f44fe0706526fa0499376`，Direct `6384734b86c15698fb2edf77ace610f1fdbaa3dcd34c45028c9eb678bedd5e6f`，均与此前独立agent执行一致。完整实际输入／输出、映像及源副本保存于 `hia/qualification/generation-witness-physical-result-v23-20261215/`。
+
+独立CI绑定其触发提交、pinned编译器、每一源字节和完整确定性结果集，重新构建并执行全部664次调用；CI reader另已拒绝八种范围、计数、复用、socket声明、corpus、原始输出、映像和源码篡改。这是descriptor unit资格，actual socket、owned adapter、完整original差分、服务预算、全链门槛和26包退休均继续开放。
+
+## 2026-12-15 — V21 公开 GCC13 观察器拒绝已完成指令审核与实际重链接验证
+
+精确 `b2f1a3c` 的公开 run49707619594 在 selfhost plain 普通域通过后，因旧 V7 检查器尚未审核 GCC13 的597字节 observer 机器码而失败。失败 artifact16957423895 及完整ZIP/tar摘要继续保留。新增仅属 V21 的 reader 接受该精确机器码，独立检查两处 FS:0x28 栈保护、21处重定位、全部实际PLT/GOT调用与只读选项；冻结V7、原observer C、原生业务源和编译器保护选项均不变。
+
+四项focused测试拒绝611种机器码／常量／重定位变更。实际公开CI observer对象与先前合格的两个backend对象重新链接后，真实执行每backend八个正常场景、七个拒绝和八次完整历史读取，共46次native调用及28次实际Node回调。发布者另行重读全部调用原始证据和链接观察器，结果一致。完整585个原始文件、两个实际映像与逐文件摘要保存在 `hia/qualification/generation-fenced-prepare-v21-gcc13-20261215/`。本次明确为保留对象重新链接后的实际执行；新版公开CI将按其触发提交重新构建236次核心调用与92次物理门槛，未把既有本地结果改标为该CI成功。
+
+V22真实checkpoint读取器 `dc56c2d` 已推远端。完整V22开发执行已达到实际新successor：selfhost首次完整Current／持锁prepare／actual-after／Advance／final-read通过，下一次热Replay在签名阶段触发250ms超时；direct新successor和一次Replay通过，第二次新提交后的Advance超时并隔离。独立原始实现六例通过。失败未隐藏，性能原因继续用V24独立原生优化与逐段实测解决；所有9个全链门槛保持开放。
+
+## 2026-12-15 — V22 真实 journal checkpoint 读取完成双后端独立对照
+
+V22 独立读取器已实际完成两轮 fresh 构建和执行。发布工作树在 `b2f1a3cbc9fa10c843239175f0d11c17fd96bcf5` 加明确的 checkpoint 源与 inventory 覆盖层上，重新构建 Selfhost/Direct 原生镜像，完成12次真实 SQLite 读取：8个完整72字节 checkpoint、4个不一致历史拒绝。同一路径连续切换4种历史，两个后端共观察到6次 checkpoint 变化。所有原生调用先于6次独立原始 Rust oracle 调用；全部有效checkpoint逐字节一致，拒绝时整个调用方输出保持不变。
+
+新读取器复用未修改的 V11 原生快照与完整journal replay，在请求 authenticated Current 的边界停止；新 HIA gate 检查实际continuation状态后发布checkpoint，不输入伪造Current。HIA实际发射的carrier与独立汇编参考对象一致；4个原生对象、3个物理provider对象的完整机器码和重定位均检查。它是完整mutation前、后和CAS后再次物理读取的基础，fixture写入仍仅用于测试。
+
+发布时187项实际producer源全部保持原字节；独立 clean44741f8 原始 checkout 的1754项源保持不变。Selfhost实际镜像SHA-256 `6d663060eb85453b90491488fa42ad25ee1e790d4feb6b234c1ca2ef7551a69c`，Direct为 `f808b5b220f2edc66c1d96ae2ac83656de613fb00ae8ad73688458205ba8f3de`，与先前独立执行的镜像一致。保留证据位于 `hia/qualification/generation-checkpoint-reader-v22-20261215/`。独立CI会从触发提交重新构建与执行，不把覆盖层执行改标为后续提交证据。
+
+当前公开CI事实分别保留：V20在精确80aa0e0和b2f1a3c均成功；V21的首次b2f1a3c公开CI失败，原始artifact正在分析，不能以本地完整通过覆盖该失败。V17/V18也保留最新公开失败；已经确认一条V17实际回执约259.4ms，超过原250ms限额后按协议拒绝。服务预算、完整错误域、新durable successor的owned mutation/CAS组合、Node默认接入、跨平台及26个原包退休继续推进。9个全链完成门槛保持开放。
+
+## 2026-12-15 — V21 Prepare 在实际 SQLite 写锁内验证完整恢复 checkpoint
+
+V21 新增独立 HIA frame/fence 单元，保留已达到128函数上限的 V12 协调器及其余四个原生单元。GP21捕获期望72字节checkpoint和完整journal/configuration；在首次真实 `BEGIN IMMEDIATE` 快照仍持锁时，重新计算原始SHA-512恢复context与checkpoint，逐字节比较后才进入原make、clock、funding、claim和写入步骤。失配返回121，调用方输出不变，旧provider reset/free释放持锁事务。
+
+实际基线 `85bc7c84ff688a777914300505b36be9b3e63163` 加V21明确源覆盖层上，fresh原始Rust Node库和四个新原生配置 selfhost/direct × plain/observed 全部通过。每配置8个Prepare/Replay普通场景与7个真实数据库拒绝场景，共32次正常owner、28次拒绝、32次完整历史原生读回，合计92次native调用；另有56次实际Node owner回调。普通输出九个完整字段与原始 `with_recovery_fence_v3` 路径一致；拒绝场景零Node回调、完整日志不变、输出保护区不变，并用busy_timeout=0重新取得writer确认锁已释放。观察型映像拒绝轨迹止于持锁快照；不会进入append或Node callback。源码区间不变。原生frame/fence单元另完成双后端236次检查，发布工作树又实际重跑两项原生单元测试通过。
+
+证据在 `hia/qualification/generation-fenced-prepare-v21-20261215/`。发布保留1952项实际运行/原始参考源码字节；唯一源清单差异是同时保留已发布V20的include entries，所有测试过的V21映射完全一致。独立CI在触发提交上重新构建并执行完整核心与四配置门槛，不复用本地成功结果，也不改标其基线。
+
+已闭合的是物理持锁事务中的期望checkpoint比较。调用方传入的expected仍不是认证；owned Witness与写后真实DB比较、CAS以及最终再读由V22继续组合。跨数据库原子性、完整错误域、Node默认接入、服务预算、跨平台及26个原包退休继续保留为开放项。
+
+## 2026-12-15 — V20 构造失败后的原生清理句柄可达并完成双后端验证
+
+V20 保持 V18 原有构造检查及错误优先级，在 readback 构造失败且内部 Witness close 暂时保留借用时，返回 `119 + cleanup-only handle`。调用方可查询原始构造错误并继续 close；普通 read/request/getter 在该状态返回119且不触碰调用方缓冲区。close107保留，close0/118消费。HIA cleanup 分类单元和实际 HIA 发射的 carrier 都链接入生产映像。
+
+两次独立完整运行均通过。集成后运行在基线 `85bc7c84ff688a777914300505b36be9b3e63163` 加明确 V20 源与清单覆盖层上，重新构建 selfhost/direct 两个实际镜像，完成12个普通构造／拒绝场景和8个单独的关闭注入场景。6个暂时保留的句柄经真实 V17 close 完成回收，20个物理上下文各释放一次；析构期间六个公共接口重入均返回107。生产链接不含注入包装器。源码区间前后一致。
+
+实际镜像 SHA-256：selfhost `32498cbd5501f1e06153cb2cc0407c39d8d3923fb239143ca2165f3448cbdc86`，direct `14956e0a40cc2393b5ffaf07675ba276d1e23886647b4776725e4f36c10c12e7`。本次源、构建和逐场景原始结果保存在 `hia/qualification/generation-recoverable-owner-v20-20261215/`。独立 workflow 在触发提交上重新执行，不把覆盖层运行改标成尚未运行的公开提交证据。
+
+此项关闭“失败返回空句柄、遗失仍存活 callback allocation”的缺口。完整 allocation/error 域、实际 service readback/request 域、新 durable successor 原生创建、V12 mutation 接入、默认 Node 激活和26个原包退休仍需分别完成。全链9个完成门槛继续保持开放。
+
+## 2026-12-15 — V18 owned Witness 与 SQLite readback 真实普通路径通过
+
+V18 attempt03 完整验证通过：两个新原生镜像实际完成14次readback、20次Current、6次有效服务生命周期内的matching CAS retry、52次同镜像原生加密操作，共78次真实服务交换。V11七个原始场景和V14十四个backend/case身份均逐项保留；四个owner真实析构回调的read、request、两个getter与close重入均返回busy107，保护区不变。证据位于 `hia/qualification/generation-owned-witness-readback-v18-20261215/`。
+
+运行producer为genuine447加显式V17/V18覆盖层，原始参考为独立clean447。发布集成以已发布e352为父，保留revision05全部23个源码文件并核对2,055个实际运行输入；不将这次运行重新标为e352精确提交的执行。原有88项源码控制保持原命令、原数量与原预算，独立检查发布输入。
+
+两次失败完整保留。attempt01的新observer错误要求冷重开后历史CAS retry成功；原始协议清除retry_from并拒绝该请求，因此只把第三个有效重试移到仍存活的warm owner，并在断言前保留公开返回值。attempt02的新checker混淆GRB8与WitnessPoint；修正使用未变更的原始publication解码器校验真实SQLite快照，Witness连续性仍独立检查。attempt03随后重新构建并执行全部镜像，没有把离线保留结果检查计作新调用。
+
+仍未闭合：完整构造失败资源回收、继承／迟到回执与错误路径等价、新durable successor原生创建、V12 owned SQLite prepare/mutation、原始Node写入与数据库创建退休、当前默认Node激活、独立生产权限管理及全链退休。历史冷重开CAS retry应按原协议拒绝，不将成功接受作为后续目标。原始实现、时限、场景清单、生产开关均未放宽。
+
+补充已核实的前驱公开CI：V17普通构造路径在精确提交0635dd3a的GitHub run49627515472/job152839287784成功，日志报告owned_constructor_normal_qualified=true。该事实不代表正在扩展的完整错误／时限路径已通过。
+
+## 2026-12-15 — unsigned release V3 current/original source qualification
+
+The unsigned release qualification now preserves the complete original reference and adds a separately built current Rust crate. This closes the source-admission problem that would otherwise prevent qualifying a current producer after unrelated Rust integration changes. The V2 generator, builder, checker and original-source requirements remain byte-for-byte intact; the new V3 contract binds the actual current tree independently from the genuine original and HIA donor.
+
+Actual execution used current source `641bfa435ce98cb0a859f8724180205d7e4fe274`, original source `017149cc83a910426d39eda5f1e63e515c7e8e2f`, and HIA donor `d7624f818394c5d365f5d610dbd125396aa3cf7d`. Fresh attempt `/var/tmp/c010-release-v3-gate-03` completed in 184.293490 seconds with status PASS (durable job `1a27b1e7feb-10ced-1e547`). Its retained result is 62,230 bytes, SHA-256 `e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a`.
+
+Both the original and actual current release crates passed all 55 original unit tests with identical test rosters. Both real doctest invocations completed with zero doctests. All 12 current Rust normal-case outputs matched the complete original 168-byte observations and the Selfhost observations; the five supported Direct cases also matched. Seven Direct cases remain outside the unchanged backend extent. The gate verifies the 29 original/native raw command pairs before and after the added current phase, as well as the actual source, tool and locked-registry intervals. It verified 162 locked and 157 resolved registry packages. It used the exact existing compiler and Rust toolchain and freshly built the tested native compositions and Rust programs.
+
+The five V3 source files are integrated on published `0635dd3a0c755860a90eb17e05ac5e222aade51f` without changing their tested bytes or modes. The new workflow runs the full source-pair gate on its triggering current commit. The local evidence remains attributed to its actual tested 641bfa source; a later public CI result is recorded against the commit it actually executes.
+
+Attempt 01 had an unobserved launch and was fenced; its historical execution remains unknown. The first observed full execution (attempt 02) failed while exporting a missing genuine historical corpus blob. Its failure, exact-object recovery and subsequent actual execution remain separate retained observations. No old PASS is relabeled. Signed same-call authority, complete ownership/accept-bundle semantics, service budgets, full Direct coverage, optional features, whole-workspace acceptance and Rust retirement remain outside this unsigned normal-case qualification. All 26 original packages remain, zero packages are retired, and all nine whole-chain completion gates remain open.
+
+## 2026-12-15 — Owned Witness construction and same-image native crypto v17
+
+The published predecessor is 44741f8fbd3315f1a2abdc567d715149cbdac898.
+The additive v17 owner composes the original canonical generation binding,
+independent binding/witness/writer authority pins, actual owned native PQ keys
+and private persistent v16 Current/advance request state. Signing, signing
+self-verification and reply verification execute inside the same native image.
+Its external provider performs clock, entropy and transport effects. Private
+inner owners are absent from the public dynamic exports.
+
+The fresh integrated gate passed under ai395 Runtime job
+1a27aeaca6b-10ced-1e372. It rebuilt actual current 44741f8f plus its explicit
+additive source/manifest overlay and separately built unchanged original Node
+libraries in a clean genuine 8ea9306 checkout. The original helper ran in that
+actual separate root, retaining its original whole-tree guard and implementation.
+No ROOT override or oracle-result substitution was used.
+
+Both backends completed 14 Current calls, six matching advance calls, 174 HIA
+steps, 40 native crypto effects and 114 physical callback calls. Three independent
+scenarios completed 33 real UnixStream/DurableWitness exchanges and three cold
+reopens. Full 72-byte checkpoints and complete durable SQLite rows matched the
+independent public Rust methods. Current/original source and compiler intervals
+closed unchanged.
+
+The actual new Selfhost image is 1,289,112 bytes, SHA256
+bae0f4ff6f8a0e7d497c6b92944de0f3909575595dd1ea2a5f9889cc46e13b1b.
+The actual new Direct generation image is 1,304,008 bytes, SHA256
+1182fb8e083f37737cdf7c9e6f36d35f9a81a455ac9f0721399464a8394e2efd.
+Both use the actual Selfhost PQ dependency. Their nine dependency objects
+remain byte-identical to the draft rosters, while both final linked images
+differ from their drafts. Earlier 29-constructor draft runs retain their own
+image identities; the final gate proves the freshly executed ordinary service
+composition and does not relabel those earlier constructor observations.
+
+The integrated archive retains 2,617 indexed files, both new native images,
+source capsules and original command/audit observations. Independent readback
+checked 1,910 current inputs, 1,839 original inputs, 1,754 genuine original Git
+blob/mode bindings, 18 native dependency objects, 50 command-stream pairs and
+676 native audit captures. Original Rust ELF bodies and Cargo targets remain
+explicitly retained on ai395. See
+[the v17 evidence](../../hia/qualification/generation-constructor-v17-20261215/README.md).
+
+The new CI driver requires a fresh exact-current native run and a separate
+genuine original checkout. Full inherited-deadline and error equivalence through
+the owned constructor, independent administration, Node activation and package
+retirement remain active work. All nine whole-chain gates remain open, all
+26 original Rust packages remain, and no production activation is claimed.
+The previous plan remains byte-for-byte below.
+
+---
+
+## 2026-12-15 — Native Witness Current/advance v16 and final v15 public execution
+
+The published predecessor is `8ea9306294c7afead9f3e34ea0ead65d10cb2ea6`.
+The additive v16 persistent HIA owner implements both Current and advance/CAS,
+exact previous/next/sequence/local-head validation order, inherited absolute
+`min(first actual clock + 250 ms, inherited)` deadlines, the unavailable latch,
+and retention of an authenticated matching CAS receipt after its deadline.
+A zero inherited instant is expired. Matching CAS success skips the final clock;
+Current retains it. A native-emitted private SysV carrier owns the state and
+copies the 168-byte request before physical effects. Original v13 and all
+original Rust implementations remain unchanged.
+
+Actual attempt06 passed under ai395 Runtime job `1a27aa3cc26-10ced-1e059` in
+458.373 seconds. Three independently executed profiles each completed 26 cases:
+52 native calls, 48 real UnixStream/DurableWitness exchanges and six delayed
+complete receipts. Both full checkpoints and six-column durable rows matched.
+The original safe Node oracle was freshly compiled in a private checkout with
+one explicitly recorded test-module declaration appended to tests.rs; its
+implementation and forbid(unsafe_code) stayed unchanged. The separate native
+FFI observer never weakens the original crate. Both images were freshly built.
+
+Root independently verified all 5,383 original evidence files, 35 final command
+stream pairs and 13 subsequent provenance-guard command pairs. The genuine
+f26884ed anchor and original Rust/formal-vector lineage passed after exact
+historical object recovery. Attempts01–03's compiler/setup failures and
+attempt05's missing-formal-include failure remain preserved; attempt04's older
+25-case result remains distinct. After attempt06 only the new README and
+qualifier gained stronger formal Git checks. The final source guard is separate
+from runtime evidence. The component manifest matches the actual-run bytes
+and retains the original key ordering.
+The new public workflow rebuilds and reruns the exact committed source. Details
+and original receipts are in [the v16 evidence](../../hia/qualification/generation-request-v16-20261215/README.md).
+
+The predecessor's final corrected v15 source now passed public run 49598354932,
+job 152734454673. The fresh gate took 79.003 seconds, with 27 original cases,
+54 native calls, 8 original persisted canonical rows and 4 original owned-client
+constructors. Root verified 468 indexed artifact files, 10,070 actual producer
+files against genuine Git blobs, 1,933 native-source records, 1,040 compiler
+interval records and 54 complete output comparisons. Public v14 run 49598354799
+also succeeded on exact 8ea9306. These are fresh exact-head observations, separate
+from the earlier overlays and metadata corrections.
+
+The actual source inventory is 558 kernels, 213 foundations, 1,047 HIA sources
+and 697 include mappings; all preceding records remain intact. Authenticated
+constructor custody, native crypto composition, Node integration, complete error
+domains and whole-chain retirement continue as active work. All nine whole-chain
+completion gates remain open, all 26 original Rust packages remain, and no
+production activation or package retirement is claimed. The prior plan remains
+byte-for-byte below.
+
+---
+
+## 2026-12-15 — Native generation binding v15 and complete exact-source CI results
+
+The published predecessor is `39952e27fe0e78d58ce1016eff0feb172a2d35c5`.
+The additive v15 primitive constructs the original 4,071-byte generation binding,
+computes its full SHA-512 identity and two domain-separated SHA-256 key IDs in
+actual HIA, preserves strict ML-DSA-65 SPKI admission and original validation
+order, and compares the writer pin with the actual signing-owner public key ID.
+Its one new HIA source uses existing native hash primitives and repository
+build tooling; original Rust implementations and v11/v13/v14 owners stay intact.
+
+The integrated standalone regression passed under ai395 Runtime job
+`1a27a9abe9a-10ced-1dfd4` in 62.908 seconds. It used genuine 7cc6ca99 plus the
+seventeen production files and additive manifests. Both native images and the
+actual original Node/oracle were freshly built. Twenty-seven original cases
+were compared with 54 actual native calls, including 46 binding calls and eight
+writer-pin calls. Eight original admitted bindings were registered with real
+DurableWitness, and canonical bytes came from those SQLite rows. Four original
+writer-pin cases used actual owned WitnessClient constructors. Native results
+preceded original acceptance observations; complete output bytes and guards
+were compared. The earlier draft result remains provenance, not an input to
+acceptance. The new public workflow binds a fresh gate to its triggering commit.
+
+Full constructor ownership and authentication, independent authority pins,
+crypto custody and transport remain explicit boundaries. This semantic primitive
+is not itself an authenticated opaque client. No old domain or schema changes.
+The initial integrated setup failure occurred before building because a genuine
+thin Git bundle needed one absent historical blob; that exact cloud Git object
+was restored through a new read-only alternate. Original bundles, failure and
+success are retained separately in the v15 qualification evidence.
+
+Three complete public CI observations are now independently verified in
+[the original CI evidence](../../hia/qualification/full-ci-20261215/README.md).
+On exact 7cc6ca99, run 49585018312 passed the full Worker source pair: 400
+reference and 468 native-selected candidate tests, with all original formatting,
+strict all-target Clippy, three complete native ELF inspections and 31 source
+intervals. The candidate is the real generated child 2358ef4c; acceptance of
+that composition does not install it as the published whole Worker. The same
+run passed the full unsigned profile: 55 original tests, actual zero-doctest
+invocation and twelve normal comparisons (Selfhost twelve; Direct five, with
+seven outside its retained 1 MiB guard).
+
+On exact 39952e27, run 49586880189 passed native readback/Current composition:
+14 native calls, 28 closed snapshots, 56 readback and 126 Current HIA stages,
+112 physical effects and 56 clocks. The original seven cases and nine fields
+matched, with unchanged 250 ms deadline. Independent audit checked every
+indexed artifact member, all 10,053 actual producer files against Git identities,
+1,950 normal source records and 686 raw/state pairs. The earlier 7cc native CI
+failed the original detached-branch preflight; its failure remains separate.
+The 39952e27 workflow fix preserves the exact commit/tree and clean source
+while selecting the required local branch. No original guard was weakened.
+
+The inventory is now 558 kernels, 212 native foundations and 696 include
+mappings. All old 695 include mappings and 211 foundation records are preserved.
+All 26 original Rust packages remain, with two migration auxiliaries and zero
+retirements. System I/O, persistent Node, cryptography, Node integration, service
+budget, cross-target behavior, model loop, consensus research and retirement
+remain open. After the native pass, original inventory admission found one new
+foundation test path outside its retained `hia/` boundary. Only that roster path
+and its matching additions entry were removed; the CI driver remains explicitly
+bound and executed. All other 1,931 native-run inputs are unchanged. The native
+receipt keeps its pre-correction metadata identity, and final exact-head CI is
+required. The actual full inventory now admits 558 kernels, 212 foundations and
+1,045 HIA sources. The prior plan is preserved below.
+
+---
+
+## 2026-12-15 — Native readback/Current composition v14 and exact Worker inspection domain
+
+The published predecessor is `ca487b195366da2b2aa3fb4f399dd6466783ee2a`.
+Its complete unsigned-release v2 public CI passed on run `49569043437`:
+55 unfiltered original crate tests, the actual zero-test doctest invocation,
+and twelve normal independent comparisons. Selfhost executed all twelve;
+Direct executed five, with the other seven explicitly outside its unchanged
+1 MiB input-extent guard. Original producer/donor/Rust identities, the exact
+compiler and ten before/after source/dependency pairs remained bound.
+Whole-crate, full Direct-domain, service-budget and retirement flags remain false.
+
+### Implemented native composition and actual normal execution
+
+The private v14 owner composes the unchanged native v11 SQLite readback and
+v13 Witness Current owners. A genuine HIA packet adapter forwards the actual
+full status and authenticated point. Its HIA-emitted SysV carrier owns both
+handles, preserves their close order and retains state across repeated reads.
+The readback caller no longer supplies an authenticated Current policy callback.
+Canonical authority construction and actual crypto/Unix transport remain explicit
+providers. Constructor inputs must derive from the same independently pinned
+generation context.
+
+The actual normal regression passed in 91.996 seconds under ai395 job
+`1a27a4c3439-10ced-1dc19`. Both native backends ran before the unchanged,
+separately compiled original public oracle. Actual totals are fourteen native
+Current/readback calls, twenty-eight complete closed SQLite snapshots, 56
+readback and 126 Current HIA stages, 112 physical effects, 56 clock reads,
+and fourteen real sign/selfverify, reply-verification and transport operations.
+Seven independent original comparisons cover all nine fields. All 1,950 source
+records remained unchanged, with the original 250 ms Current limit intact.
+
+That execution used genuine b328 plus the published ca487 workflow and staged
+v14 sources/CI. All twenty-two owned v14 files match the actual executed source
+map. The seven original JSON receipts and all three source-control outputs are
+retained in [the v14 qualification record](../../hia/qualification/native-current-v14-20261215/README.md).
+The complete original execution directory remains on ai395. The new public
+workflow prepares exact inputs and executes this normal gate on its own
+triggering commit, retaining complete success and failure output.
+
+The unchanged migration and component-partition suites passed all 88 tests in
+191.001 seconds after exact missing original inputs and the fixed compiler
+source environment were restored. Both earlier preparation failures remain
+recorded. No test, partition, original oracle or native predecessor was weakened.
+
+### Full Worker source-pair execution and inspection correction
+
+The same public CI run completed the original Worker reference: all 390 unit,
+five flush and five stdio tests passed, with workspace formatting and strict
+Worker all-target Clippy. Fourteen original command streams and fourteen
+source intervals were independently checked. Native package construction passed.
+The selected candidate then stopped at the original persisted native inspector;
+its complete candidate test suites had not executed.
+
+The exact persisted source roster contains 28 paths. Twenty-seven match, and
+the sole difference is the intentionally extended `hia/components.json`:
+the immutable native package belongs to the genuine d762 donor, while the old
+inspection call resolved its expected source roster in the current candidate.
+The additive v10 correction executes the unchanged complete inspector in a
+fresh process rooted at the actual verified donor, binding the full native
+source map, candidate ELF, manifest, inspection parameters and before/after
+source observations. It also retains real Worker/test executables before
+inspection, so a future refusal preserves the binary that reached the check.
+The original inspector, manifest, native object roster, test suites and budgets
+remain unchanged. Fresh selected-candidate and complete source-pair results are
+separate required observations; the failed ca487 run remains FAIL.
+
+The focused correction was then exercised on a real fresh candidate rebuilt
+from the retained genuine CI bundle, using exact Rust and the unchanged offline
+two-job build. The 10,011,632-byte ELF first reproduced the original refusal,
+then passed the corrected helper's unchanged donor inspector: all nine roles,
+49 native objects, 116 globals, and complete section/relocation/cache checks.
+The donor's full before/after snapshots and the native manifest/ELF identities
+were unchanged. [The original regression receipts](../../hia/qualification/current-graph-v10-20261215/regression.json)
+retain both observations. This focused run did not execute the complete
+selected-candidate suites; the fresh public source-pair gate remains required.
+
+The inventory now has 558 registered kernels, 211 native foundations and 695
+component include mappings. All 26 original Rust packages remain, alongside
+the two migration auxiliary packages. Zero packages are retired. System I/O,
+persistent Node, cryptography, Node integration, service budget, cross-target
+behavior, model loop, consensus research and retirement remain open. Existing
+plan bytes are preserved below.
+
+---
+
+## HIA checkpoint — Witness Current v13 native owner and confirmed K publication — 2026-12-15
+
+Implemented an additive persistent HIA owner for the original public WitnessClient::current path with original=None and no CAS. HIA owns the original request/reply framing and domains, challenge/context checks, full 72-byte checkpoint, monotonic last_verified state, final deadline admission and post-transport unavailable latch. Two HIA sources add 21 functions: 14 owner functions and 7 object-emitter functions. The readable Linux x86-64 carrier is emitted by HIA and verified against the independent assembler object; it remains a platform-specific carrier.
+
+The unchanged original normal unittest passed in the independent v13 checkout at base f26884ed65c3cc80163e36230ae949d92dedd395: 1 test, 62.090 seconds, both Selfhost and Direct, 1839 unchanged source observations. Actual totals are 14 native Current calls, 126 HIA stages, 112 physical effects, 56 real Instant reads, 14 sign/selfverify operations, 14 reply verifications and 14 actual UnixStream exchanges. Comparison covers all 72 checkpoint bytes and all six durable columns. Seven independent original comparison calls plus three original cold-pin fixture calls give ten actual original Current calls; nine original CAS fixture advances bring total service exchanges to 33. The old raw ordering flag concerns only the final independent comparison process. Original cold pins also execute during fixture preparation; their calls are not native migration evidence.
+
+The complete normal archive retains all 1222 payload files, including actual images, objects, signed transcripts, databases, complete before/after source observations and unchanged original stdout/stderr. Its SHA256 is a1958a8705f6a25d91a88e4bb3b92fab247c8fcc4ae2d5eb72927e3f84ece36d. Integration validates every member hash and every non-graph source observation. The graph difference from the executed checkout is exactly the three already published v12 prepare-owner include entries. A fresh native gate at the newly committed integration head is still required.
+
+K publication is confirmed: ee47a339d0d26ff0491608c60429fcf12c80f59e was pushed normally to feature/chain-hia-native at 2026-12-15T13:08:57.635589Z. The exact 88 source checks and original pre-push check passed; independent GitHub ref, tree 98c9dc8228e9833c160b5df9b419a48028f24ca2 and sole parent 417660b3e8cba897b5dcf23a3bd0a2463404c6c3 match. This is the eleventh confirmed normal push in this session. K's fresh full Worker gate is separate and remains pending; the earlier J failure remains preserved.
+
+Original canonical SPKI/binding admission and independent authority pin, ML-DSA primitives, physical transport, DurableWitness and fixture APIs remain Rust. Advance, inherited deadlines, late CAS handling, full constructor replacement, v11 callback composition, complete error equivalence and production activation remain open. No Rust package is retired. Inventory after this addition is 558 native source units, 210 foundations, 1042 HIA source files, 26 Rust packages, zero retirements and nine open gates. The frozen migration baseline, component partitioner and both CI workflows are unchanged. Existing plan bytes are preserved below.
+
+## 2026-12-15 continuation: exact prepare-owner publication and Worker interpreter identity
+
+The tenth normal publication in this continuation is commit `417660b3e8cba897b5dcf23a3bd0a2463404c6c3` (tree `9d0ba331c9ecfb196888ab2b8601f36b5be333ef`, direct parent `f26884ed65c3cc80163e36230ae949d92dedd395`). ProfHepta pushed it normally at 2026-12-15T12:43:56.476777Z; independent GitHub ref, tree and unique-parent readback matched. The first attempt timed out in the 120-second pre-push ls-remote query before any push; that attempt remains a failure in the publication record. The retry retained all original identity, permission and fast-forward checks.
+
+The exact committed J checkout passed the unchanged 88 source-control tests (70.71 seconds; 6,168 source observations unchanged). Its original v12 unittest then passed in 110.210 seconds with four fresh Selfhost/Direct and plain/observed builds: 32 physical owner calls, 32 independent native history-validation calls, 32 original public prepare calls, 56 actual Node callbacks, 16 physical provider traces and 28 callback-time trace prefixes. All nine readback fields and all 1,924 source observations matched. The complete 1,392-member raw archive retains actual linked images, source snapshots and operator logs. These observations belong to exact J; subsequent source-control-only commits do not relabel them as a new native execution.
+
+The first complete Worker current-graph attempt on genuine J stopped at candidate admission after constructing the original native package and materializing the candidate. It did not execute the complete Worker test suites, formatting or strict Clippy. The separately retained source-getter records agree in the complete source catalogue and the 150,706-byte stdout identity (`793b32185deaff9a6a134237c9eb53b25cf4fe9dcc262abf780bdd84408d31a2`); their sole difference is the actual Python argv path. The original command runner resolves `/usr/bin/python3` to `/usr/bin/python3.14`, while the outer getter previously recorded the alias. The new qualifier now resolves its own executable before both executing and recording the original donor getter. The whole metadata equality check, frozen donor, original getter, original command runner, source pins, 2 Cargo jobs and original budgets remain intact.
+
+A fresh complete Worker qualification must run on the newly committed source. The retained J01 result remains FAIL. Both CI workflows remain unchanged at this checkpoint; the new Worker workflow draft stays outside the repository until the complete runtime gate passes. The original public CI input preparation and public driver have not been executed by the local direct gate and are not claimed as accepted.
+
+The inventory remains 558 native source units, 209 native foundations, 1,040 HIA source files and 26 retained Rust packages, with zero retired packages. All nine original gates remain open: system I/O, persistent Node, cryptography, Node integration, original service budget, cross-target behavior, model loop, consensus research and retirement. The current parallel source work targets Witness Current protocol ownership and the independently authorized Node task-claim transaction; whole-chain native completion and production activation are not accepted.
+
+# 2026-12-15 — Native Prepare/Replay SQLite owner v12 and current-graph Worker source
+
+## Implemented owner
+
+The new `generation_sqlite_prepare_owner_v12` uses five HIA sources and an actually HIA-emitted Linux x86-64 carrier. One real BEGIN IMMEDIATE holds the same SQLite connection through complete history capture and actual external Node clock, funding and durable-claim calls. Prepare hands that existing snapshot into the original HIA append/write-owner sequence, including changed-row checks, old-head CAS, transaction-local replay, COMMIT and postcommit full-history readback. Replay validates the same writer snapshot, performs a real COMMIT prepare/step/finalize continuation, and closes through the original snapshot path without append/CAS.
+
+The successful ABI returns 72 bytes after actual CLOSE and provider reset/free; the private 4,702,880-byte arena is then wiped and freed. The sequence/root identify this invocation. The real Node owner and its separate durable claim store remain external authority, so this private ABI does not create a transaction spanning two independent stores. Original SQLite/libc/provider boundaries remain explicit.
+
+## Actual qualification and exact-commit publication sequence
+
+The original v12 unittest completed normally in 112.290 seconds, with no skips, under durable job `1a279a41d13-10ced-1d61e`. Selfhost/Direct and plain/observed profiles each executed eight normal cases: reserved Prepare, prepared Replay, receipt Prepare, wide-field Prepare, Replay after other records, cancelled-record Replay, closed-source Replay and cold-owner receipt Replay. The actual totals are 32 native physical-owner calls, 32 independent native readback calls, 32 independent original public prepare calls and 56 real Node callbacks. All nine original fields matched. The observed profiles retain 16 provider traces and 28 callback prefixes inside the original writer transaction. These 64 native ABI calls are not a count of internal HIA steps.
+
+All 1,924 source observations remained unchanged. The first execution used fixed G plus staged v12 sources. Integration revalidates all 1,923 non-graph observations and preserves the one independently published v11 graph entry. The complete native archive and all executable images are retained. A fresh original v12 unittest on the clean new commit, original 88 source controls and exact pre-push admission are required before publication.
+
+The graph appends three include entries while preserving all 690 existing entries. One foundation is appended. The inventory becomes 558 source units, 209 foundations and 1,040 HIA files. All 26 Rust packages remain, zero packages are retired and all nine repository retirement gates remain open.
+
+## Worker current-graph source, with runtime qualification pending
+
+Six new files provide `worker_ingress_graph_v10` and its public CI entry. They retain the original phase through seven exact adaptations checked against its fixed SHA-256. The genuine donor satisfies the unchanged whole-graph pin. Actual current bytes are separately bound, all old include mappings remain unchanged and every added closure is admitted by the original parser. The donor's actual source getter is executed in its own Python source domain. The original 23-source transform, seven recovered originals, 43 candidate Git changes, 49 native objects, 116 native globals, complete reference 390+5+5 and candidate 458+5+5 suites, formatting, strict Clippy and original budgets remain required.
+
+Only source admission has been exercised for these six files. The source package preserves both failed metadata attempts and the successful catalogue comparison. It does not report native construction or complete Worker tests as passed. The original helper's reference/candidate worktrees share a verified immutable Git object-store closure; the outer producer and donor use separate canonical clones. Both existing workflow files remain unchanged here. After the real new commit exists, execute the complete new Worker qualification with that exact producer and the genuine donor, then wire CI only after its actual result.
+
+## Confirmed previous publication
+
+I (`f26884ed65c3cc80163e36230ae949d92dedd395`) was normally pushed at 2026-12-15T12:19:16.157061Z. GitHub independently returned tree `856efb49fd2778e326b72db25d59197dda7840f1` and unique parent H. Its 88 source controls passed over 6,134 unchanged inputs. The exact-I v11 original unittest passed in 87.512 seconds with all 1,908 source observations unchanged; both final native images matched the earlier qualified images byte-for-byte. Its complete 13,426,088-byte native archive and publication/source-control/transport records are included here. An initial followup-archive caller-schema error is preserved separately from these already completed runtime and publication results.
+
+Continue replacing the remaining Witness Current protocol state, constructor and Node authority boundaries, and complete the Worker runtime qualification. Previous checkpoints below remain byte-for-byte intact.
+
+---
+
+# 2026-12-15 — HIA current-readback v11 integration and exact-H unsigned qualification
+
+## Implemented in this checkpoint
+
+The additive `generation_sqlite_readback_current_v11` owner moves the current-readback coordinator into two HIA sources (26 functions). The native owner reads and closes a complete physical SQLite snapshot, folds the original full journal, derives the original SHA-512 recovery context/checkpoint, compares the authenticated Witness Current checkpoint, obtains and closes a second independent complete snapshot, checks its checkpoint, and projects all nine original Borsh fields. The owner retains its private quarantine state across calls. Its emitted Linux x86-64 carrier manages the concrete provider and callback lifetimes; the authenticated client, ML-DSA implementation, witness service, authority provisioning and original V3 construction remain explicit Rust boundaries.
+
+The source package contains 21 new files. The component graph receives one include entry; all 689 earlier entries retain their original values and layout. One foundation is appended. The inventory becomes 558 source units, 208 foundations and 1,035 HIA files, with 26 Rust packages, zero retired packages and all nine retirement gates still open. The original partition and both workflow files remain byte-identical.
+
+## Actual v11 source qualification, and the next exact-commit gate
+
+Durable job `1a27994e5bd-10ced-1d56f` completed the original unittest with one test, no skips, in 85.884 seconds. Selfhost and Direct each executed seven calls. The combined execution records 14 native current reads, 56 HIA coordinator stages, 900 actual readonly leaf calls, four owner constructors, 28 separately closed snapshots, 14 real Witness Current callbacks and seven independent original public current-readback comparisons. All nine Borsh fields matched. Prepared, repeat, append, cancel, cold, valid unknown and known-after-unknown were exercised; valid unknown did not quarantine the owner.
+
+The candidates completed before the independent original oracle. Each backend produced 16 actual signed service exchanges and the original oracle produced another 16, using real ML-DSA-65, UnixStream and DurableWitness. Both HIA backends emitted the same carrier object SHA-256 `cd1abd9ab6968597a027fbc684cf20714493934a9e1cbe00e760287b88991532`. All 1,908 observed source inputs remained unchanged. The full 22,027,740-byte archive is retained in the repository, including executable images, source intervals, SQL fixtures, states, signed frames and command receipts.
+
+That original execution used F (`29062d0a67869a9d524c595e898cb8d4748604a2`) plus the staged v11 sources. The integration revalidates every non-graph observation and proves that the only independent graph extension is the two previously published v10 entries. It does not relabel F's execution as a run of the new commit. After committing this integration, run the original 88 source controls and the original v11 unittest on the exact clean new commit, followed by original pre-push admission before publication.
+
+## Completed exact-H unsigned gate
+
+H (`c7e2f81f332cc40c4294729cb1529bc71ab85b97`) was normally pushed at 2026-12-15T12:00:32.393789Z and independently reread from GitHub with tree `a92e63a3ec611f72bd8cb32bf350de73129db7f7`. Its original 88 source controls and original pre-push admission passed.
+
+The separate exact-H unsigned v2 job `1a2798ebae3-10ced-1d515` completed successfully in 123.123 seconds. It executed all 55 unfiltered original crate unit tests, the original zero-test doctest invocation, and all 12 normal differential cases. Selfhost covered all 12; Direct covered the five cases within the original buffer budget, with seven explicitly outside that original Direct capacity. All 13 stages and nine final interval checks passed. The genuine H producer, pinned HIA donor and original Rust source domain remained separately checked throughout. The historical G01 test-list failure and the one-argument list-format fix remain preserved.
+
+The 7,875,426-byte H audit archive is included here with the complete 2,983-file path/size/hash index. The 148,146,146-byte full output archive remains at the recorded ai395 path with SHA-256 `cfd2fa606d1c715a876bea1f44dd972133d37d63c5b10017c7e6555ca08e98d4`. This is an actual local exact-H qualification, not a claim that a queued hosted workflow has passed.
+
+## Continuing implementation
+
+Complete the native v12 Prepare/Replay SQLite transaction owner and the Worker qualification that preserves the historical donor while admitting an extended producer graph. Constructor replacement, the remaining retained owners, broad error equivalence, production activation and the nine repository retirement gates require their own implementation and evidence. Original source intervals and prior checkpoints below remain intact.
+
+---
+
+## 2026-12-15 — Prepare/Replay 精确提交实测与 unsigned 完整资格入口修复
+
+本检查点保持 HIA 全量重写目标。已正常发布的第七批是
+`02242d87035de1b0bdb971821e99dad3074e55b6`，父提交
+`29062d0a67869a9d524c595e898cb8d4748604a2`，文件树
+`15b3b688e52874f2d60317eabfd953360758269d`。ProfHepta 普通推送于
+2026-12-15T11:47:18.433718Z 完成，独立 GitHub 回读确认以上身份。首次推送在
+身份核验网络超时处退出；失败记录与第二次成功记录一并保存。
+
+### 已执行的精确 G 提交验证
+
+- 原有迁移清单和分区检查 88/88 PASS；6,113 项来源前后不变。
+- 原 Prepare/Replay 正常场景测试在同一干净 G 提交实际 PASS：
+  76 次 HIA 调用、16 次原公开 prepare 调用、28 次真实 Node owner 回调；
+  1,847 项运行来源前后不变。
+- Direct 与 Selfhost 的 make/history 四个镜像均与先前成功区间逐字一致。
+  全部原始记录、真实 Rust 可执行文件和原生镜像在
+  `hia/qualification/owner-carriers-20261215/prepare-v10-exact-02242d87.tar.xz`
+  保留。正常场景调用覆盖不扩张为全错误域、完整 Node owner 或全链资格。
+
+### unsigned v2 首次执行发现并修复的入口问题
+
+实际 G01 执行使用干净 G producer、独立真实 d762 HIA donor 和固定 017 原 Rust
+导出。三域来源、原始依赖、全部新 include closure、Direct/Selfhost 构建以及完整
+原 Rust reference 构建均已执行。新驱动随后因 `--list --format=terse` 没有尾部
+汇总而拒绝测试名单；结果保留 FAIL，原单元测试及正常差分尚未执行。
+
+使用同一真实 Cargo 测试可执行文件的 `--list --format=pretty` 实测输出
+`55 tests, 0 benchmarks`，55 个名称与原 terse 输出逐项相同，可执行文件前后身份
+不变。本次只将新 v2 驱动该格式实参改成 pretty，保持名单及执行汇总检查、原测试、
+原业务代码、旧 source pins 和时间预算。列出测试不作为执行测试。
+
+现有独立 Worker/unsigned workflow 接入 v2 驱动，并单独检出固定真实 d762 donor，
+保留相同有效来源范围及原始准备、证据归档流程。Worker job 内容逐字不变，两项任务
+仍各有原有 240 分钟预算；原 v1 驱动、原生成器、原检查器及 native-migration
+workflow 均不变。该接线须随本候选精确提交完成原 88 项检查和完整 v2 执行后发布；
+写入本检查点时后者尚未执行，不提前记录 PASS。
+
+当前统计仍为 558 个 native source units、207 个 native foundations、1,033 个 HIA
+来源，26 个 Rust package、0 个退休包，9 项全链门槛保持 OPEN。下一实现批继续推进
+真实 witness 当前读取和 SQLite Prepare 写事务 owner；完整资格与 Rust 退休以实际
+运行结果为准。
+
+---
+
+## 2026-12-15 UTC — Native Prepare/Replay semantic core with actual Node owner comparison
+
+The new generation_sqlite_prepare_v10 module moves statement encoding, original record identity, complete retained journal folding, deterministic local admission, Prepare/Replay selection and next-event/root construction into HIA. It adds two HIA sources with 33 functions and one additive migration foundation. Actual Node funding and durable task claims, together with the same-write-lock Rust SQLite transaction carrier, remain explicit dependencies.
+
+The actual original public prepare method returns a record hash. A new record observes the monotonic clock and actual funding, completes local admission, then performs the real durable claim; an identical existing record performs the claim directly. The HIA continuation follows these original branches using typed field and actual owner response bytes. It does not take an externally supplied Prepare/Replay decision. Complete native history validation precedes insertion and follows the committed snapshot.
+
+The qualified development-Node normal interval ran eight ordinary cases on each actual backend: reserved and receipt-backed Prepare, wider normal fields, and five Replay situations including a generation cancellation, a genuinely closed native task source and a cold-opened owner. It performed 76 HIA calls, 16 original public prepares and 28 actual Node-owner callbacks. Every candidate operation completed before original prepare outputs were obtained. All nine original public readback fields, IDs, counts, owner request/response bytes and callback order were compared. Each event retained its own actual CLOCK_MONOTONIC checkpoint; different observations are not reported as identical clock bytes. Proof callbacks remained unused.
+
+The first normal attempt compiled its fresh original Node reference, then failed at the original Selfhost single-f0 image interface before business native execution. The repair changed only the new module interface, retaining the original builder, normal roster and budgets. The successful interval uses a separate exact frozen v8 history image and the v10 make image. Both attempts and their complete source intervals remain in the compact raw archive; its two omitted Rust executables are retained in the separately identified complete archive.
+
+The prior sixth publication is independently confirmed at 29062d0a67869a9d524c595e898cb8d4748604a2, tree 238d4b5e27c3bb65bd5c0876170bcd8e910a0dbc, normally pushed by ProfHepta at 2026-12-15T11:27:29.157447Z. All original 88 source-control tests passed on that exact commit in 70.472 seconds with 6,101 unchanged source identities. Its source controls, original push stderr, version-bound transport and actual publication are retained with the next continuation.
+
+The registered graph adds exactly two entries to the sixth publication and retains every prior entry. The earlier v10 executed graph lacked the independent v9 readonly-owner entry; its original 1,847 source observations remain preserved, and every other source identity is compared directly to this integration. The original source-control suites and a fresh actual v10 normal gate will run on the exact integrated commit before publication. Full physical Prepare/Replay ownership, live readback_current/recovery authority, all public errors, alternate Node profiles, original service budgets, other targets, production activation and Rust retirement remain open.
+
+### Separate unsigned-release v2 qualification source
+
+This same candidate adds a new qualification contract, a dedicated CI driver and their documentation. These three new files have source review and static identity checks only at this checkpoint. The v1 checker, generator, builder, 14-input binding and historical failure remain unchanged. The new contract retains three real source directories: the exact current committed producer, the genuine d7624f818394c5d365f5d610dbd125396aa3cf7d HIA donor, and the original 017149cc83a910426d39eda5f1e63e515c7e8e2f Rust export. It proves every old include entry unchanged with type-preserving JSON comparison, admits each added closure through the original parser, and uses the real original donor parameter. It requires an actual separately built complete default-feature crate test binary, its full unfiltered suite and doctests, the original native differential, and all final source/tool/dependency/artifact checks before any PASS. The pinned crate has default = []; optional pq-root-v3 coverage remains separate. This new driver is not yet connected to the central hosted workflow and does not claim runtime qualification before execution.
+
+The unchanged Git formatting check found one extra terminal blank line in each of five new v10 source/document files. Only those final blank lines are removed. The original source ZIP, failed check and exact before/after identities remain preserved; the actual HIA source bytes are unchanged. The exact committed v10 normal gate will qualify the resulting wrapper and reference source interval.
+
+## 2026-12-15 UTC — Historical readback value and physical owner, with actual CI evidence retention
+
+The historical GenerationReadback path now has two additive native layers: the v8 full-history HIA value core and the v9 Linux x86-64 physical readonly owner. Their five HIA sources contain 36 functions. The component graph adds exactly three include entries, retaining every original entry and top-level field. The migration extension adds two foundations; all 26 original Rust packages remain retained, and all nine whole-chain gates remain open.
+
+The v8 core captures the raw journal, validates full framing, sequence, hashing and semantic replay, and projects all nine original public readback fields from that same captured history. It preserves measured zero and unclipped resource charges, cancellation costs, original Unicode/opaque values and each historical payment's own anchor. Its named gr8_readback entry composes directly with the new physical owner.
+
+The v9 owner uses the frozen readonly fenced snapshot path, including actual SQLite open, full history capture and CLOSE. The HIA coordinator constructs its own GRQ8 request, validates the complete GRB8 reply, and retains output privately. Its reviewed SysV carrier is emitted by real Selfhost and Direct HIA execution; independent assembler bytes, linked text and relocations are checked. Provider reset/free and private wipe precede external publication. The carrier's handwritten ISA and remaining SQLite/libc/provider dependencies are explicit platform boundaries.
+
+The latest real normal gate ran the two unchanged algorithm cores through their new persistent CI entrypoints without profile-specific evidence variables. Both selected RUNNER_TEMP/hia-observations. The v8 interval passed 18 histories and 36 native calls against fresh original public readback, 18 public replay checks and one payment reobservation. The v9 interval passed four actual configurations and 76 native calls, including a valid complete history with an absent query. All nine fields, actual cleanup, no remaining fixture descriptors and identical backend provider streams were checked. The two complete source intervals and current integration bytes are compared directly; the exact component manifest used by the executions is retained. The small source/evidence packages retain raw records and map omitted large binaries to their separately retained identities. Lossless xz records preserve twelve raw inspection outputs without editing their bytes. These copied observations remain evidence of their actual execution intervals.
+
+The previous fifth publication is independently confirmed at 844531f92cd1243bcb9aae4744c8106bca4b6602, tree 5914718ec648abc657d95730f64cb15219580852, by a normal ProfHepta push at 2026-12-15T11:03:22.679586Z. Its original 88 source-control tests passed in 70.842 seconds with 5,678 source identities unchanged. The preceding 86/88 failed candidate remains in history with its failure evidence. Publication, exact pre-push, source controls and version-bound transport are preserved under hia/qualification/owner-carriers-20261215.
+
+This step implements bounded historical value and physical ownership through private byte ABIs. Live readback_current and recovery authority, full public method and error equivalence, allocation/interruption/power-loss behavior, service budgets, other targets, Node activation and Rust retirement remain open. The original partition, workflow, source-control tests, compiler pin, Cargo inputs and budgets are unchanged. The original 88 controls will be executed on this exact integration commit before publication.
+
+## 当前验收检查点 — 正常回归执行与历史分片兼容性修复（2026-12-15）
+
+第五批候选 `43e89841128c0a1f4db93e508c40a1c4ca0aa663` 的新 PQ 回归入口已实际执行 Selfhost／Direct，四项 unittest 全通过、0 skipped，用时 48.71 秒。未设置专用证据目录变量时，入口实际选择已有 `RUNNER_TEMP/hia-observations/pq-prepared-owner-v2`，原 uploader 可收集完整记录。两个 native image 的 SHA256 分别仍为 `ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4` 与 `0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5`。见 [实际正常执行与原始记录](../../hia/qualification/owner-carriers-20261215/README.md)。
+
+该候选的原 88 项检查中 86 项通过、2 项失败：把新模块加入全局 PQ 映射，使历史固定的 78 项方法并集增加四项。两个失败完整保留，候选当时未推送。本次恢复原 `component_partition.py` 完整字节，保留所有历史计划和固定名单；新模块通过原有 discovery 与默认规则进入现存 `general-b`，其四项方法仍须全部执行。工作流保持原 489,946 字节、原 490,000 字节上限和 20 分钟 job 限额。原测试、源码检查和原 Rust prerequisites 均保持原样。调整后重新执行原 88 项检查，实际结果独立登记。
+
+本次保留前一个候选作为本地父提交，使失败及修复均可追溯；发布动作以修复后通过检查的 head 为准。实际正常执行属于 `43e89841` 的完整来源区间；本次逐项重新核对其运行源码、构建输入与全部产物，文档和分片修复没有重编译或冒充新一次原生执行。下面的 1,602,603 字节历史计划完整保留。
+
+第一批 A 的两项完整托管资格失败也已 [读取原始 artifact 并核对](../../hia/qualification/owner-continuation-20261215/hosted-a-49502734411-failure-audit/README.md)：Worker 在冻结 source-family admission 处拒绝当前 `hia/components.json`；unsigned-release 在冻结 generator-check 处拒绝同一组件图。两个完整业务 suite 当次均未执行。原 checks、pin 和预算继续保留；新的完整资格必须在独立版本化来源合同及真实执行后才能登记。该记录不以已通过的局部正常域或其他历史 CI 结果代替失败。
+
+库存仍为 **558 kernels、204 native foundations、1026 HIA source files**；26 个 Rust 包保留，0 退役，九个项目门继续 OPEN。SQLite 历史 readback 核心、物理只读 owner 与真实 Node Prepare／Replay 的开发和验证分别继续推进。
+
+## 当前验收检查点 — PQ 原生准备 owner 的双后端持续回归（2026-12-15）
+
+第四批提交 `90d7679ef03b09b810e04f5b1e547e1fe48c65ce` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `ec00a9d102a522bf450a1e3d2b746f57c0e96a28` 及父提交。该精确提交的原 88 项检查通过，5,673 项源码来源前后相同；[发布及原始检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 包含完整 source-controls、实际 pre-push、原 stderr、传输与不确定启动的核对记录。下面的 1,599,511 字节历史计划完整保留。
+
+[Prepared release owner v2 的持续回归入口](../../hia/platform/pq_release_prepared_owner_v2/REGRESSION.md) 每次实际构建并执行 Selfhost／Direct 两个后端。输入从两个固定 Git 历史档案恢复，只读取三个精确 JSON 数据；原 Rust 观察作为保留对照，运行代码来自当前源码。每个后端执行五次同调用 bundle accept、两次普通 accept、一次 root rotation 和八事件 recovery，比较十个公开状态与七个返回投影，并观察真实 map 引用 3→2→1 和最终零个公开 handle。两个新平台桥的真实 HIA 发射对象分别与独立 GNU as 对象逐字节比较，完整区间内重新检查构建输入、观察程序、产物与固定编译器。
+
+独立先行验证实际通过四个 unittest，0 skipped，用时 49.589 秒；两后端构建及正常执行均发生在该次真实进程内。[完整原始证据](../../hia/platform/pq_release_prepared_owner_v2/qualification/normal-regression-20261215/README.md) 保存 972 个记录，包括实际 native images、原始命令输出、输入和所有报告，以及先前未确定启动的记录。它验证正常域持续回归；全量原 Rust 重跑、完整 PQ 分片、跨容量、并发、常数时间、全资源失败与完整清理验收仍分别需要真实结果。
+
+本次将新测试模块加入现有 `pq-release` 映射。测试入口优先接受显式证据目录；在已有 GitHub `RUNNER_TEMP` 环境下自动保存到 `hia-observations/pq-prepared-owner-v2`，由原 uploader 收集。原工作流 489,946 字节保持原样，490,000 字节上限和 20 分钟 job 限额保留。最初增加环境行使文件超过原上限 56 字节的 staged 拒绝完整留存；随后只调整新测试的目录选择并执行新的真实验证。原有测试、compiler bootstrap、完整原 Rust prerequisites、来源前后检查和分片计划保持不变。已有 v2 foundation 增列两个真实测试入口；运行桥源码、中央 components、冻结 migration v1 均保持不变。
+
+库存维持 **558 kernels、204 native foundations、1026 HIA source files**；26 个 Rust 包保留，0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个项目门继续 OPEN。GitHub 自动工作流是否完成、单个模块的正常域结果以及全链验收分别按实际证据记载。
+
+## 当前验收检查点 — SQLite 既有日志写入的 HIA 原生载体（2026-12-15）
+
+第三批提交 `721950c904be822655c597293fcdc355a6e0c75c` 已由 HeptaRuntime／ProfHepta 正常推送到 `feature/chain-hia-native`，独立 GitHub 回读确认 tree `a3683e08c21924e370e61f5813481a3fb849e2a9` 及父提交。该精确提交的原 88 项检查全通过，5,599 项源码来源前后不变；[发布与检查证据](../../hia/qualification/owner-carriers-20261215/README.md) 保留最初稀疏 checkout 缺文件的失败、从同一 Git 对象补齐 18 个必需 formal 输入和随后真实通过记录。下列更新之后的 1,595,842 字节历史计划完整保留。
+
+[Generation SQLite owner v7](../../hia/platform/generation_sqlite_owner_v7/README.md) 补齐已有数据库后续 raw Event 操作的运行载体。两个真正编译并执行的 HIA 发射器生成独立 GNU as 逐字节相同的 SysV 对象；13 个新 HIA 函数替代冻结 v4 C17 carrier 的实际分配、七步协调、196,736 步 leaf 上限、真实 provider／连接传递、phase／action 不确定性边界、reset／free、2,280,116 字节私有擦除和清理后的 40 字节输出。原三套 HIA 重放、快照和 append 状态机保持源绑定与改名后的机器字节一致。这个平台 ISA 载体的生命周期没有冒充直接用可移植 HIA SSA 表达；SQLite、libc 和 provider 依赖继续保留。
+
+- **四配置完成 52 次真实正常操作。** Direct／Selfhost 各 plain／observed 使用 fresh provider；支付、失败 Event、取消三条正常历史覆盖原八种 Event。每步原 Rust cold reopen 检查 checkpoint 和 record flags，原 public bind_job／cancel 的完整事件前缀及 root 与 native 相同。此处“失败 Event”是业务历史分支，不是注入资源或网络故障。
+- **原始观察与真实来源已封存。** 最终 normal SHA256 为 `7b0def21b135c4430d4955f6c98468833410fd965b38e527ae1b6e14c29a0d9f`，53 项源输入前后相同，两后端的 13 对 observed provider stream 相同，见 [原始结果](../../hia/platform/generation_sqlite_owner_v7/qualification/normal-fresh02/normal.json) 和 [结果索引](../../hia/platform/generation_sqlite_owner_v7/qualification/validation-summary.json)。plain／observed 的复用 HIA 文本在各后端内部相同；没有把未取得的旧 v4 二进制当作比较依据。
+- **新平台栈保护保持启用。** 首轮 Direct/plain 的 13 次操作通过，随后 observed 构建被原导入检查拒绝，该次失败及原始源码保留。新 v7 reader 只接受原 import roster 或完整固定的 GCC15 guarded profile：607 字节 observer 文本、两处 FS:0x28 canary 序列、跳转、真实 `__stack_chk_fail` 目标及六个只读选项字符串全部读回检查。冻结 observer 源和旧 checker 未改；fresh02 才取得四配置正常域 PASS。
+
+本次只增加 v7 foundation、两个 standalone HIA 源和真实正常测试入口，不改中央 components 与冻结 migration v1。库存增加至 **558 kernels、204 native foundations、1026 HIA source files**；26 原 Rust 包保留，0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。v6 首次初始化与 v7 后续写入均已有独立正常验收，完整 public make／Replay、九字段历史 readback、外部 owner callbacks、recovery authority、全部容量和资源失败语义、服务预算、其他目标及 Node 接入继续各自推进。新 PQ CI 入口和 readback 纯 HIA 核心的后续实际验证不计入本检查点。
+
+## 当前验收检查点 — PQ 缓存所有者移除 C 运行桥（2026-12-15）
+
+第二批提交 `889c57071fff1c1a124d4aa51583f34b6496cf4d` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，独立 GitHub ref、commit、parent 和 tree 回读一致，tree 为 `e31a648c2927c4e340f62f37680ba40d2c104de5`。该精确提交的原 88 项源码控制全通过，5,566 项来源前后不变；实际推送与源码记录见 [持续交付证据](../../hia/qualification/owner-carriers-20261215/README.md)。本段之后的 1,592,511 字节旧计划完整保留。
+
+- **Prepared PQ owner v2 的两处运行时 C 桥已被替换。** [实现与重现说明](../../hia/platform/pq_release_prepared_owner_v2/README.md) 中的手写 Linux x86-64 SysV ISA 由两个实际执行的 HIA 发射器生成对象，逐字节等于独立 GNU as 输出。真实 cache allocation、map/verifier/slot/generation 绑定、签名回调、typed bundle continuation 与清理继续使用原数学和状态语义。21 个新 HIA 函数、20 个实际 HIA 单元、六个对象发射器与 112 个最终导出已读回。两处旧 C 行为参考未编译或链接；这一目标相关 ISA 载体与可移植高层 HIA 所有权实现分别登记。
+- **两后端正常签名对照均实际完成。** Selfhost 与 ai395 上的 Direct 各自执行五次同次 bundle 接受、两次普通接受、一次根轮换及八事件恢复；十个公开状态、七个返回投影和 root 返回等于保留的原 Rust 公共 API 观察。实际共享 map 引用数为 3→2→1，最终公开句柄为零；PASS 在实际清理完成后产生。原 Rust 观察是既有独立运行的保留记录，本次未新跑原签名 Rust，也未取得完整原 crate 资格。
+- **原始结果与执行区间保留。** Selfhost normal SHA256 为 `e29ba3a8769d9cd090b8d37f41db3911947ae7864e88ae9a52b1f6a46f9585ba`；ai395 Direct normal 为 `e1e0ef59bece2764402657bd5745379432971b03f82603e052b01d9fe67842a6`。Direct 实际 image 为 2,031,112 字节，SHA256 `0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5`。两后端新增对象、公开返回和 cache snapshot 身份相同。此前 authoring／路径错误保留为失败；云端 Direct 被环境重启中断的那次保持 UNKNOWN，由新的 ai395 运行单独取得正常域 PASS。
+
+本批新增一项 foundation 和两个 standalone HIA 源，中央 components、冻结 migration v1 和原 Rust 代码保持原样。登记目标为 **558 kernels、203 native foundations、1024 HIA source files**，须由原库存检查确认；26 原 Rust 包保留，0 退役。新模块接入既有 PQ CI 分片的正常验证入口作为独立增量继续实现，不把当前的历史运行记录记作未来 CI 已通过。
+
+system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。完整错误与资源失败语义、并发和最终所有者生命周期、全接受容量服务预算、常数时间资格、其他目标、Node 实际接入与 Rust 退役仍需各自的实现及验收。SQLite 现有 journal 的运行 carrier 和完整历史 public readback 正在独立推进。此检查点只更新唯一 plan blob pin，其余 corpus pins 与历史计划字节保持不变。
+
+## 当前验收检查点 — SQLite 首事件系统 ABI 载体移除 C 编译依赖（2026-12-15）
+
+首批 owner 提交 `19e2d770576b0cd4fe9d9060b4a6493c88f92667` 已经由 HeptaRuntime 的 ProfHepta 账号正常推送，并由独立 GitHub ref／commit／tree 回读确认；tree 为 `440f9dbfd7adb6d48543ff84595f88cc25841f86`。本次在其上登记 [generation SQLite owner v6](../../hia/platform/generation_sqlite_owner_v6/README.md)，后附 1,588,900 字节旧计划完整保留。
+
+- **已关闭限定首 Event operation 的 C17 carrier 运行依赖。** v6 以审阅的 Linux x86-64 SysV ISA 和两个真实执行的 HIA emitter，替代 v5 carrier 的分配、擦除、完整 64 位 ABI 检查、initializer／owner／leaf 调度、真实连接与句柄传递、COMMIT-attempt 后不确定状态、provider reset／free 和最终 72 字节发布。五个已有 HIA journal 状态机完整复用。这里是手写 ISA 经源绑定 HIA 发射器生成原生对象；没有把常量对象发射器称为纯可移植 HIA 所有权实现，也没有给上游 HIA 增加通用 FFI 或跨目标承诺。SQLite 与 libc 仍是实际依赖，observed profile 的 observer 仅用于测试。
+- **四个真实正常实例已经通过。** Direct／Selfhost 各 plain／observed，均使用 fresh provider，真实 WAL、journal identity、Event／root、guard 和清理行为通过；原 Rust 四次 cold reopen 及四次 public Prepare replay→Begin→Bind 续写通过。原 Rust 继续操作证明互操作性，不能记成公共 make／Replay 已被原生替代。两份 observed stream 各有 128 次调用，与 v5 的固定轨迹逐字节相等。
+- **发射、链接和来源已逐项读回。** 两个新 HIA emitter 各九个函数，实际发射 4,656／4,888 字节对象，与独立 GNU as 对象相同；最终 carrier 完整指令字节及 20／22 个重定位目标已检查，五个复用状态机的机器字节等于 v5。59 对实际 source-before／source-after 相同，四份 build receipts、21 份原收据和 60 成员 native-emission 原包保留。正常结果 SHA256 为 `fabf6228a3b61b798f0b4484b4898c802b675777fad6ae4a3955828fe8d42c45`，见 [原始观察](../../hia/platform/generation_sqlite_owner_v6/observations/README.md)。
+
+[本批发布与源码控制记录](../../hia/qualification/owner-carriers-20261215/README.md) 同时保留首批提交的实际推送，以及该精确 `19e2d770` 上原 88 项 source controls 全通过、5,539 项来源前后不变的记录。此前 ready01 的 14 项空间配额错误仍为 FAIL，未改原 roster／检查；通过只改变测试临时目录。第三次环境恢复仍实际生成同 SHA 的 673,903 字节 E3；恢复不冒充完整冷工具链资格，也不把旧 source-control 运行归到后续提交。
+
+本次只追加一个 foundation、两个 standalone HIA 源，不改中央 components 和冻结 v1。实际库存为 **558 kernels、202 native foundations、1022 HIA source files**；26 原 Rust 包全部保留、0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。现有 journal 继续写入的 C carrier、完整 public readback／make／Replay、外部 owner callbacks／claims、recovery authority、全容量／资源失败域、原服务预算、跨目标和 Node 接入仍须逐项完成。当前 PQ 缓存 C 桥移除继续单独取得两个后端的完整原始记录后再登记。此段只更新唯一 plan blob pin，其余 corpus pins 与历史字节保持不变。
+
+
+## 当前验收检查点 — PQ 缓存所有权、SQLite 首次持久化与完整 Worker v9（2026-12-15）
+
+本次从固定 producer `d7624f818394c5d365f5d610dbd125396aa3cf7d` 增加两个实际 native owner，补全原 crate unsigned 正常差分，并独立读回既有 CI 的完整 Worker v9。各次运行分别绑定真实源码与产物；新发布提交不替历史运行取得新源码资格。后附 1,582,897 字节原计划完整保留。
+
+- **Prepared PQ 缓存进入真实 verifier-map 所有权。** 新 [prepared owner v1](../../hia/platform/pq_release_prepared_owner_v1/README.md) 在每个实际 slot 持有 36,992 字节 HIA 派生公钥缓存，绑定 verifier、map 与 root generation。构造、共享引用、最终释放、双 quorum rotation 和事件恢复使用同一规则；普通 accept 与同次 bundle callback 执行真正 cached HIA 验签后才进入原状态／checkpoint 续体。两个后端各运行五次 bundle、两次普通 accept、一次 rotation 与八事件恢复，完整状态及缓存读回相等；十个公开状态、七个返回投影和 root 返回等于保留的独立完整原 Rust API 观察，本轮未重跑原签名 Rust 参考。四个新 HIA 源共 93 函数，18 个实际 HIA 单元、四个 native emitter、111 个最终公开导出通过构建；C17 allocation/lifetime 与 typed transport 仍保留。
+- **SQLite 初始化与首事件贯通同一连接。** 新 [generation SQLite owner v5](../../hia/platform/generation_sqlite_owner_v5/README.md) 接收原 configuration、raw Event 与 path；HIA 保留实际生成的 journal ID 和初始化连接，进入未改动的 v3 held owner。schema、randomblob identity、WAL、完整前后 replay、COMMIT 与清理后 72 字节输出均实际执行。最终源码 fresh provider 在 Direct／Selfhost 的 plain／observed 四组合通过；四个原 Rust cold reopen、四个原 public Prepare replay→Begin→Bind 续写通过，保持同一 identity 并到达三事件。两份 observed trace 各 128 行，恰好一次 OPEN 与最终一次 CLOSE。首轮收据在 VM 重启中丢失，幸存 tool summary 明确标注；最终 fresh 原始收据已重新实际产生。初始化 COMMIT 后失败仍保留持久状态不确定边界，不承诺自动删除或自行重试。
+- **Unsigned 发布包取得完整原 crate 正常差分。** 从真实原始 commit `017149cc83a910426d39eda5f1e63e515c7e8e2f` 构建完整 `trnm-release-bundle` library，调用原公共 API；1,830 个源码输入、157 个锁定 registry 包及产物有前后绑定。Selfhost 12 个原数量域规格、Direct 原 1 MiB 域内五规格共 17 次完整 168 字节输出均等于原 crate，最大输入 196,495,935 字节。Direct 另七项保持 NOT_RUN；完整 crate suite、签名授权和外层 CI preparation 不在本地正常差分内。原 CI module 的实际 snapshot/differential 检查通过，见 [unsigned 原始证据](../../hia/qualification/owner-continuation-20261215/unsigned-normal-differential.json)。
+- **完整 Worker v9 已有独立 CI PASS。** 既有 [run 49479886270](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49479886270) 的 producer/reference 为 `d7624f8`，实际 candidate 为 `b187b440e81c5815ece099797f1d88fc13f04ceb`，tree 为 `3e959636c261de9e7a80807ea9f573ce6115c4b0`。reference 390/5/5、candidate 458/5/5 全通过，六套完整且不筛选，双方 fmt／strict Clippy 通过，原 qualifier 和固定 wrapper 均 `full_worker_accepted: true`。实际九角色、49 objects／116 globals 与四域来源 SHA 区间均未变；7,296 个 active source 原 byte/Git binding 相同，候选仅有准入的 43 项差异。838 项 package sources、756 项 composition inputs、9,110 项 native interval 已精确读回。此既有运行不覆盖本轮新增 owner，`whole_worker_native` 与整链退役仍未取得资格。
+
+同一 producer 的本地完整 Worker 仍为 **FAIL**：真实 candidate `0b9f17b9c7dd4a24216421809cc459c218342339` 主测试 414 通过／44 失败，reference 为 350／40；双方 flush suite 各 4／1，private-submit 各 5／0。全部 roster 实际执行，双方 fmt／Clippy 和 source/native 区间通过，但不能覆盖 runtime 失败。日志保留 descendant reaping timeout；恢复环境只读观测确认 stable task 的 stat 前后存在而 children 为 ENOENT，不能据此声称所有失败均已归因。未修改 deadline、减少测试或改写 gate；既有 CI PASS 与本地 FAIL 分别登记。
+
+[本批证据](../../hia/qualification/owner-continuation-20261215/README.md) 保留正常收据、初始构建／source preparation 失败、独立 CI readback 与本地 Worker 原始记录。原始归档 432 成员、6,045,336 压缩字节，SHA256 `73c05aac3c062d5dc99fd30ca47485d6bbea09c0ee0de5a344f354bf55973b87`，VM 重启后压缩身份相同。最终 SQLite fresh 原始结果 SHA256 为 `941fd9781ed24cb84db38eb7b3c8a30805ec4626ea8d67f199018072d373a08f`。
+
+本次在 additions-v2 登记两项基础模块与八个新 HIA 文件，冻结 v1 原字节不变。原 migration checker 实际 PASS：**558 kernels、201 native foundations、1020 HIA source files**。固定 producer 实际已有 199 foundations／1012 HIA files；下方旧检查点的 197／1008 早于后续注册。26 原 Rust 包全部保留、0 退役，system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。
+
+后续推进真实 durable Node 调用链、SQLite public make／Replay 与 owner callbacks、完整 accepted-capacity 和资源失败域、原服务预算及跨目标验收。PQ 的 C17 lifetime／typed bridge 和 SQLite 的机械 C17 carrier 仍是迁移对象。现有通过允许继续实现，不允许删除尚无替代资格的旧整套。本段仅更新 PQ corpus 中唯一 plan blob pin，其余 pins、历史原文和 production/retirement flags 保持原值。
+
+
+## 当前验收检查点 — 完整 Ack 值路径与发布包原数量域（2026-12-14）
+
+本段以已经正常发布并精确读回的 `0365b9e62bb1dc3e692ed4405abf8a6fc7473949` 为 Worker 源码检查点，并记录随后新增发布包 unsigned 源码的实际有限验收。后附历史原文逐字保留；每次运行的真实 reference、candidate 和 source identity 各自保留，不把后续文档或证据提交视为新的运行。
+
+- **v7 完整 Worker 已实际通过。** 原始 reference 为 `017149cc83a910426d39eda5f1e63e515c7e8e2f`，实际 candidate 为 `13efbd384f83d02e62e9be275eda8fac37bedc2c`；主测试 390 → 443、双方两组各 5/5 的集成测试、原格式与 strict Clippy、八角色 47 objects / 114 globals 的最终 ELF，以及全部原始／候选／native 来源区间均通过。完整 187 成员原始报告在 [v7 实际证据](../../hia/qualification/worker-private-ingress-v7/runtime-acc7/README.md)，该证据已随 `f11f84e83efb62e46dd8e1b23fc58fb041af00ec` 发布。
+- **v8 尚未通过完整 Worker 门。** 新 typed Ack 记录接口已去除该选择路径上的 host JSON 重解析。run03 在 native 构建写入 `/tmp` 时触发真实配额失败；run04 native package 已通过并进入完整候选测试，但候选主测试实际为 410 通过／41 失败，失败保留原 `QuotaExceeded` 记录。双方 source/native 区间未变，候选两组集成各 5/5 不覆盖这 41 项失败。没有修改原 fixture 的 `/tmp` 规则、减少 roster 或把该运行改记 PASS。
+- **v9 已实现完整持久化 Ack 值的 HIA 测量、规范化及选择。** 同一不可变 typed RecordsView 贯穿 measure → 实际大小分配 → select；Rust 负责所有权与有边界的结果物化。九角色、49 objects / 116 globals 的完整实际 Worker 仍待运行。10 项源码控制、33 组普通边界／165 次查询及精确原 Rust 函数差分已有真实证据，包括完整 UTF-8／opaque 值、100000 记录和 64 MiB 合法输入范围；见 [v9 源与差分证据](../../hia/qualification/worker-persisted-ack-values-v2/runtime-acc7/README.md)。这些结果不冒充完整 Worker、服务预算或包退役。
+- **发布包 unsigned 新路径覆盖原数量域。** [release_unsigned_full_v1](../../hia/platform/release_unsigned_full_v1/README.md) 以真实 HIA 实现 4096 artifacts、100000 SBOM packages、100000 build inputs 和无独立数量上限的 required-key 列表，使用 u64 数量与实际大小的排序／transcript 工作区。精确 native03 source 为 `69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2`。Selfhost 的 12 个合法规格和 Direct 原 1 MiB 域内的 5 个规格已执行，17 次完整 168 字节结果均等于独立 Python 规范预期，输入及所有 guard、source/library identity 不变。最大真实输入为 196495935 字节／workspace 4803232 字节；完整 [正常容量证据](../../hia/qualification/release-unsigned-full-v1/runtime-acc7/README.md) 保留全部产物和逐成员校验。
+
+unsigned 的这 17 次运行**不是完整原 Rust crate 差分**，也没有取得签名授权。完整原 crate 参考编译／差分与同一次实际 PQ authority 的验签、状态／checkpoint 原子续体分别推进；新 owner 不得接受外部“已验证”布尔值或可重用 quorum token。旧 rotation/recovery 路径和 frozen sources 保持原值。Direct 未执行的 7 个大规格不算通过，组件耗时也不关闭原服务预算。
+
+本批实际 migration 检查为 558 native source units、197 native foundations、1008 HIA source files，26 原 Rust 包全部保留、0 退役。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九个全项目门继续 OPEN。下一步必须取得同一真实来源的完整 Worker v9 和原 crate 发布包差分，再分别推进持久节点、全链调用与原部署预算；不能据组件数量删除旧整套。
+
+本次仅在唯一总计划前增加此检查点，并更新当前 PQ corpus 中这一 plan Git blob pin。后附历史字节、其他 corpus pins、原研究限制与全部 production/retirement flags 保留。
+
+
+## 当前验收检查点 — 七模块 Worker 与五角色源码载体
+
+本段记录在 source `1a98882002c512c90ed289b6d934f41cca8d07a7` 上复核的实际结果，优先于后附历史检查点中的旧状态。每项运行只归属下表真实 reference/candidate；本次计划和来源 pin 更新不取得新的 runtime 资格。原计划 1,571,810 字节完整保留为逐字不变的后缀，历史“完整新验收器尚须运行”继续作为当时的观察保留。
+
+| 已完成的实际 Worker 门 | Reference | Candidate | 原主测试 → 候选主测试 |
+| --- | --- | --- | --- |
+| v3，四角色 | `08b341421cbec84a97d08fef63ff46f592149793` | `b526c4a926495b57e513af9b50ad9e9ceef87f60` | 390 → 418 |
+| v4，五角色 | `a4050df0354ad5465d10a43be632be5b7803ea9d` | `f32d47f808f633f4986e593a943273accab45bbf` | 390 → 423 |
+| v5，六角色 | `d9cff48de6245f95ccaa989b6d8b74ee2b2b3921` | `c311b6f8a6b2c984f83c8100c24f50d257670b89` | 390 → 431 |
+| v6，七角色 | `1a98882002c512c90ed289b6d934f41cca8d07a7` | `885d8fd75f5ba0f57a71e464ed05eeec1f2f27b4` | 390 → 435 |
+
+每一行双方另各通过 `flush_bounded_runtime` 与 `private_submit_stdio` 两组 5/5，双方原格式、strict Clippy 和全部已绑定 source/native 区间均通过。v6 另保持 registry 区间不变，真实最终 ELF 组合为 40 objects / 95 globals，来源绑定含 749 项 original inputs 和 693 项 native inputs。v3 为 30 objects / 75 globals，v4 为 32 / 79，v5 为 38 / 91。可核对 [v3 runtime scope](../../hia/qualification/worker-private-ingress-v3/runtime-scope.json)、[v4 runtime scope](../../hia/qualification/worker-private-ingress-v4/runtime-scope.json) 与 [v5 runtime scope](../../hia/qualification/worker-private-ingress-v5/runtime-scope.json)。
+
+v5 原始结果为 1,008,062 字节，SHA256 `582fda11ee3408c13484e76bdf25544890886c1efb19e6f7ef26bcf01653ccc0`，已保存在 [v5 压缩原始结果](../../hia/qualification/worker-private-ingress-v5/runtime-result.json.xz)，并有 [正常发布回执](../../hia/qualification/worker-private-ingress-v5/publication-receipt.json)。v6 的真实完整结果来自 `composed-qualification-v6-r2/result.json`：1,077,378 字节，SHA256 `de4af5de9041ad024302f3b4feb591131fc5137240a88b7d12aba9805d7f4071`；其实际 candidate manifest 为 387,664 字节，SHA256 `8e759366eb1ec23d094060224f0dc1aedf899f2857cc96894dc9528c00bfa29c`。本检查点以这些真实原始身份和 [v6 source commit](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/1a98882002c512c90ed289b6d934f41cca8d07a7) 为准，不把后续证据提交归为另一次执行。
+
+v6 首轮 source `09ccb027ee87796bbfc6048369a13a5beaf7db0c` 在 native package 的原 300 秒冷构建上限超时，尚未进入 Worker；该失败和历史材料未物化的准备失败保留在 [v6 资格目录](../../hia/qualification/worker-private-ingress-v6/)。修订只把 package 冷构建上限设为 900 秒，实际 package 用时 422.185602 秒；Worker 和 service 的原运行预算未改。该修订后的完整通过只属于表内 `1a988820 → 885d8fd7`，不重标首轮失败。
+
+五角色 selected source carrier v4 保持独立三域：R=`a4050df0354ad5465d10a43be632be5b7803ea9d`，C=`f32d47f808f633f4986e593a943273accab45bbf`，K=`c52665054667cec41fa4b6cad0f865ca8b945c52`。K 的 34 项控制、真实提取／写包／解包／读回相等、无 Git/HIA 编译器的 portable reader，以及从提取树执行 locked/offline Cargo build、workspace fmt、strict all-target Clippy 和同一最终 ELF 的五组件检查均已实际通过。最终 ELF 为 8,519,792 字节，SHA256 `a94a2edcf4b8153b920a3ec264a97867480f1d41ee7d285f11c45ea694a889a0`；28 workspace / 157 registry 的来源区间保持不变。此次 delivery 没有重新执行 Worker runtime，不给 K 新运行时归属；v5/v6 的通过也不扩大该 v4 载体原来的五角色范围。
+
+K 与紧凑证据 child `5f0d6e4278769dd89ddae4057ecb586ecf11a407` 已由 ProfHepta 正常推送至 `feature/chain-private-ingress-carrier-v4-qualified`，API 与 Git 远端均精确读回；见 [固定 carrier README](https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/5f0d6e4278769dd89ddae4057ecb586ecf11a407/hia/qualification/worker-composed-source-carrier-v4/README.md)。首次 EOF 格式失败、早期非 fresh-build 探针、冻结 v1 来源与 pin 均保留；此独立发布不要求改写 R/C。
+
+原 service-budget 仍 OPEN，保持 0.25 CPU、2 GiB、zero swap、256 PIDs、四秒业务窗口和原 16-worker 条件。它验收 `trnm-pon-node` 的真实业务确认，Worker 普通测试、ELF 或载体构建不能替代。三个原 CI workflow 均 active，并已有真实 runner／原 Host 准入记录；本地 Desktop 缺原固定 parent，原只读 Host 校验仍为 BLOCKED，未做本地 provisioning。
+
+[原 A405 W1 CI artifact](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49241798450/artifacts/16734499140) 已完整读回并核验 6,791,954 字节／SHA256 `06e1d2a50f7d8037e4797a139fb1560b7dd7268f51337d79fee649b7d3734d6e`：Host 与来源区间通过，但原 confirmation reader 拒绝 `CONFIRMATION_TARGET`，fresh 测试实际失败；两者无压力基线约 1.79 秒确认一笔，原压力相均未在四秒内确认。原／fresh 的最后独立 history replay 分别在 index 3／1 记录 `PUBLIC_REQUEST_DEADLINE`。原 native 退出 0 仅表示它所测的不变量通过，不能覆盖原业务结果读取器的失败。
+
+[原 005 cross-arch CI run](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49233783166) 的既有 artifact 另保留同源不同平台结果：x64 的五项 named tests 均退出 0，但原 confirmation reader 仍失败；arm64 的原五项与原读取器实际通过，压力相在 2.811 秒确认一笔。该 arm64 结果仅属于 `005bd4e0a95346eada867971e2f99befa71c3b0b` 的原运行，不把 x64 或新 HIA Node 的 service gate 标记通过。当前工作仅分析这些既有证据及诚实 history/replay 路径；没有重跑攻击、放宽 deadline、跳过 Host 检查或替换 oracle。
+
+[原 migration 清单](../../config/hia-migration-v1.json) 中九个全项目门 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 继续保持 OPEN。26 个原 Rust 包全部保留、0 个退役；组件和局部 Worker 候选的通过不直接关闭整链门。整仓 Markdown 的精确历史目标恢复仍单独跟踪，不能因本段链接检查而记为全仓 PASS；本批未修改 main、未激活生产。
+
+本次仅在唯一总计划前增加本段，并同步 PQ corpus 中这一个 plan Git blob pin。原后缀、其他 2,612 个 pin、研究 HOLD 和全部 acceptance flags 保持原值。
+
+## 2026-12-13 — 同次读取 UTF-8 所有权与完整实际 Worker 验收器
+
+首批十九对象／三入口增量已正常推送至 `feature/chain-hia-native`，远端精确读回
+`3754e84d37902afc5af1a9e6544ddd6264c74ca6`。独立实际 Worker 候选分支
+`feature/chain-private-v6-worker-candidate` 也已正常推送并读回
+`73515e91f678af2e34844b356b373f1a37999f41`；这两项是发布事实，不把其中保留的失败
+或部分验收改写成完整 Worker／整链 PASS。
+
+新增[同次读取 snapshot v3](../../hia/platform/worker_journal_ingress_snapshot_v3/README.md)
+保留实际失败读取的 mmap 和同一次真正 HIA UTF-8 验证产生的诊断。映射变为只读，
+实际 File 在发布前释放；新 sealed loan 绑定该所有者并构造真正 `Utf8Error`／Anyhow。
+构造标准错误需要对保留字节额外执行标准 UTF-8 校验，这项成本明确计入，不声称
+原路径时间、allocator、unwind、保护／释放失败或回溯位置等价。全部十九个 v2
+来源保持原字节，新两个 HIA 文件仅为平台构造器，不计作新增业务内核。
+
+作者来源门 49.544 秒 PASS；整合 CI 证据保留路径之后，根来源重新执行完整门
+44.705 秒 PASS，197 个输入前后不变。实际 816 对 UTF-8 输入、完整 64 MiB history、
+三项 unlink／release／reuse 历史、3,133 个真实 Serde 错误、318 个成功、五项 JSON
+生命周期、64 次安全并发读取、十六项所有权编译／链接拒绝和四个 C／C++ consumer
+均通过。native artifact 为 840,056 字节，SHA256
+`2759d68403c83b2c5ba863016d850664d8c76d0cb8fb27f3ed0799b5a2608201`。
+v2 原组合 60 秒时限失败仍单独 OPEN，新 v3 结果不追溯关闭它。
+
+新增[完整 consumer v3 验收器](../../hia/platform/worker_private_consumer_v3_qualification/README.md)
+要求干净、真实 producer，创建真正 reference checkout 和恰有四修改／五新增的 child
+commit。435 原始输入、440 候选有效输入、四项 bridge 工件、完整 Git tree 及验收器
+自身分别绑定。两域实际执行 390／398 个单测和各两套五项集成测试；单测失败后仍运行
+两套集成，任意非零、超时、不完整 roster 或来源漂移均使整门 FAIL。最终 ELF、锁定图、
+strict Clippy 和全 workspace fmt 保持原约束。独立审查修正了 root tests/ 物化范围，
+使 ordinary node 的真实 fuzz support 路径参与 fmt；原代码和 Cargo 图不变。
+十二项验收器控制及十四项迁移控制通过，独立 sparse checkout 的实际 fmt 也通过。
+完整新验收器尚须在该干净提交上运行；此前 d465／735 Worker 观察不冒充这个运行。
+
+CI 继续动态发现全部新 wrapper，保留三十七外层组及二十分钟期限；新证据继承既有
+always-upload 目录，不增加未实测预算声明。原始／作者／根来源和原始流范围详见
+[本批证据](../../hia/qualification/worker-native-v6-20261213/ingress-v3/README.md)。
+库存实际为 558 kernels、190 foundations、998 HIA 文件；26 原 Rust 包、0 退役和
+九项全局 OPEN 不变。ordinary ingress／flush 选择、selected 分布式源码包、完整
+持久节点、模型闭环、跨目标及生产退役仍各按其实际验收推进。
+
+## 2026-12-13 — 十九对象静态提交、实际三入口 Worker 候选与同次解码诊断
+
+从远端 `d0b9e9954893150f142757b56b3cba202a57e09c` 继续；原始 Rust、TaskLock、
+Ack、Log 及旧 private owner 的冻结来源保持原字节。本增量实现三个具体缺口，
+不把已有组件数量或局部门通过等同于整链重写完成。
+
+[完整静态提交 v6](../../hia/platform/worker_private_submission_static_v6/README.md)
+包含十九个对象、二十三个公开符号和十一段真正 HIA 业务文本，覆盖 raw、typed、
+automatic 的完整续体。逐成员抽取、实际重定位、确定性归档、最终 Rust ELF 和
+冻结 Ack 部分链接均实际检查。归档为 1,405,708 字节，SHA256
+`1ae3857c117013f3a3dfd2ba31494cd3060dfb497140d7d3df7d41882c589e2e`。
+独立静态门完成 68 个历史、77 对完整原函数、136 个新进程、三个真实调用者编译拒绝；
+两个 Rust observer 均未加载 private owner 动态库。真实 poisoned guard 在三种入口的
+72 字节 Anyhow 错误分配时仍被持有。428 输入的原始结果和后续包装来源变化分别保存；
+最终源码的资格结果须独立记录，不把前一来源区间的 PASS 迁移到新源码。
+
+[可逆三入口 consumer v3](../../hia/platform/worker_private_consumer_v3/README.md)
+显式同时选择三个实际 Worker 调用点、原 `now_ms` 和同一 custodian。四个既有文件的
+变换可逆，另外五个生成文件独立计入候选域；二十八个 workspace 包及 Cargo.lock 不变。
+新包绑定 435 个原始输入和九个候选输入；四个归档相关文件均在 Cargo warm-build
+依赖中登记。原有 owner/profile 没有被静默替换。独立真实候选提交
+`5b0aba4a7cfd7e911d8ecf31cf453027078984ea` 的八项实际接入测试已通过；完整原测试、
+strict Clippy、格式与锁定图结果另列，候选不冒充普通默认 Worker 或生产已启用。
+
+[同次解码诊断 snapshot v2](../../hia/platform/worker_journal_ingress_snapshot_v2/README.md)
+从真正失败的 HIA 解码调用捕获诊断头、原始行位置和可选的 unexpected string，
+区分 `Some("")` 与无字符串。失败诊断具有独立只读映射及释放接口，原文件被移除
+之后仍可借用；成功路径只返回 snapshot，失败路径只返回诊断，不重新读文件或解码。
+初次完整门覆盖 87 对原始 Rust／native 输入、六项释放／路径生命周期、59 项 capture
+容量和四个 C11／C++17 consumer。捕获对象 8,000 字节，平台对象 60,000 字节；
+共享映像 SHA256 `dd39097fe0a85b4852b621c629113e09ba5311bc4e19f8ee49bb8c6cdb79dd17`。
+独立审查发现的子测试失败汇总问题已修复，并在当前来源重新执行原生三项门。
+随后真实 Rust 所有权与错误工厂完成 3,133 对错误、318 对成功、28 个可达诊断码、
+五项释放后生命周期、64 次并发安全入口读取和八项所有权编译拒绝；174 个输入前后相同，
+完整 wrapper 64.634 秒，strict Clippy／rustfmt 通过。原错误内联保存的 320 字节枚举
+有明确的尺寸 lint 例外，避免增加 Box 分配，不覆盖原复制模块的 lint。
+最大已测捕获长度为 1,048,579 字节，不宣称完整 64 MiB 已验收。
+
+本轮原始 Worker 在当前环境完整执行 390 项单测，350 通过、40 失败；两个原始
+集成二进制分别为 4/5、5/5。失败原始流、名字、时限和 procfs 观察保留，未删测、
+过滤或放宽期限，不能写作整门 PASS。最终候选须与该完整失败集合分别比较，
+相同环境失败不等于合格。此前被拒绝的 inode 观察不改权限、不换机器重试。
+
+实际 r3 最终 ELF 曾正确拒绝被 Rust section GC 裁去的 clock 符号，strict Clippy
+也暴露新 library 的重复测试 harness 问题。已显式保留全部 43 个真实 native globals，
+仅为新增的无测试 library 拒绝额外 `cfg(test)` harness，原独立 component 和 Worker
+测试均保留。重新生成的 r4 manifest 为
+`e00b1bf8c6568e828bffe1d0b3ee4ac03f39e2f3d7e9f248367efabac28d7204`，归档不变。
+实际 r4 候选 `73515e91f678af2e34844b356b373f1a37999f41` 的八项接入、strict Clippy、
+完整 workspace fmt、锁定 28 成员／185 resolved packages 图和两个最终 ELF 均 PASS。
+候选 398 单测为 358 PASS／40 FAIL；全部 400 个原始单测及集成用例的逐项状态与
+原始域相同，无 ignored／filtered，完整门仍为 FAIL。444 个输入／工件前后一致。
+
+旧 private bridge 仍绑定 613,313 字节的 `hia-migration-v1.json`，SHA256
+`143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34`。
+新增 owner 和 caller 采用独立 `hia-migration-additions-v2.json`，检查器先认证原字节，
+再拒绝替换 owner、重复字段／调用者及未经验收的退休／集成声明。旧 371 个来源全部相同。
+实际库存为 558 kernels、189 foundations、996 个 HIA 文件；二十项库存与 consumer
+源码拒绝控制通过。26 个原 Rust 包保留、0 个退役、九项全局门仍 OPEN。
+任意分配／unwind／cleanup、完整持久节点、跨目标、模型闭环、原始服务预算及研究
+安全门仍须原验收；本增量没有 production、whole-chain-native 或 retirement 声明。
+
+随后审查补上唯一 Rust owner 的强符号约束：重复 include 和两个独立 rlib 不能各自
+创建一把锁去访问同一个 native cache。独立 Rust 范围的十项所有权／重复链接拒绝
+及原五项运行时方法通过；它不验收多个动态加载的 Rust owner。完整组合门两次超过
+原 60 秒 native 子进程期限，均保持 FAIL；单独 native 三项门的 91.662 秒 PASS 和
+单独 Rust 的 17.280 秒 PASS 不关闭该组合时限。
+
+本轮最终静态复验在保留输出时遭遇 ENOSPC，后续执行环境重启清空了临时文件系统。
+Git 工作区、原始／r3／r4 Worker 回执及已经校验上传的 Git 包保留；丢失的临时 raw
+和测试二进制没有被重新描述为可用或重建成旧结果。[当前证据索引](../../hia/qualification/worker-native-v6-20261213/README.md)
+包含原始失败、四百项逐项比较、最终 ELF 观察以及明确的可用性／范围记录。
+完整 Worker 与最终静态门继续要求独立实际复验。选中 private candidate 的分布式
+源码包路线尚未实现；原始域的完整 439 路径清单不冒充该选中路线的验收。
+
+## 2026-12-13：automatic v5／完整三入口 façade v6 的独立资格与待整合边界
+
+**当前结论：已发布基线 `00ad9febdbdc614aac174415b843f939c59c3370` 的精确全局、原生及双域完整 Worker 门已通过；automatic v5、真实 poison factory、完整三入口 façade v6 已取得各自作者来源绑定的资格结果。根整合提交尚须单独记录最终 HEAD/tree、完整来源映射及实际门禁结果，不能把作者 PASS 提前归到该未来提交。** 本批证据目录为 [worker-complete-entries-v6-20261213](../../hia/qualification/worker-complete-entries-v6-20261213/README.md)。
+
+### 本批实现与作者结果
+
+- `worker_private_automatic_continuation_v5` 通过唯一、受检的 splice 派生冻结 v3 Rust 边界。真正的失败 `Mutex::lock` 返回值 `PoisonError<MutexGuard>` 保存在 Pending 的 `PoisonedHeld` 中；sealed loan 让真实 Anyhow poison error 在同一把 poisoned guard 尚持有时构造。该分支不取得 native File/context；原 native v3 协议、11 个 HIA 业务文本及 manual-v4 组合保持原样，共用实际 Rust custodian。作者上下文是 `fe3c47f0979d2b1a0f0c1c643464d387ca905438` 加捕获的新增源码、414 个实际输入，不能视为仅该 commit 的干净完整树。最终作者门 **28 histories / 37 完整原函数 pairs / 56 fresh history processes、14 个真实 ownership 编译拒绝**，另有一对独立 allocator observer，wrapper **42.246653 s PASS**。
+
+- `worker_private_automatic_poison_error_bridge` 仅接受真实借用的 failed-lock guard，保留普通错误工厂 `d55def49…` 原字节。广门派生测试工件只把原测试源中唯一 `.prepare_automatic(` 改为 `.prepare_automatic_v5(`，明确标记派生，不宣称工件仍是原测试原字节。作者门在 `b21583faaf238fc345db3ce389899c3aaa07defd`／tree `7f6a1ff6c99048f15201738b681e85876085d866` 加 captured additions 的 **441 输入**上执行；**22/22 Rust tests、17,992 正常完整 pairs、另列 3 poisoned-owner pairs、10 ownership refusals PASS**。17,992 = JSON 17,298 + UTF-8 650 + I/O 16 + literal 28；JSON 总 corpus 24,750 中另列 7,452 exclusions。28 copied-diagnostic / 16 copied-status refusals 和 3 个 std constructor controls 不冒充真实 native branch pairs。该 factory gate 的 poison 来自真实 guard-unwind primitive，不冒称它执行原 clock-error history 或观测 allocator 次数；相关完整 clock/allocator 证据属于 v5/v6 门。六文件随后提交为 `47ee0c3a2fabe8827a8e145ee6ad416596f4a1af`／tree `47d3a2c93cd88007dd29c865b9cd13fedbec9cb1`；`gate_captured_before_commit=true` 保留。26 命令的 **143.708441 s 是求和，不是 wrapper wall**。
+
+- `worker_private_submission_facade_v6` 新增独立安全入口 `append_raw`、`append_typed`、`journal_automatic`，只在自己的资格 observer 中调用，不修改或激活 ordinary Worker。三者驱动原有 raw/typed v4 与 automatic v5 到结束，共用实际 custodian，返回 `Result<anyhow::Result<T>, RefusedPrivateEntry>`。内层保留原业务错误的 concrete type/完整 chain，外层显式表示 protocol/factory refusal，调用者不得静默 fallback 或压平为原业务错误。正常错误与 owned salt 在 Pending cleanup 前完成构造，资源随后按既有顺序释放。`fn() -> u128` 类型拒绝 captured environment；后续实际 Worker source contract 仍须单独绑定它确为原 `now_ms`。作者 `fe3c47f0… + captured additions`、**422 输入**上完整门 **68 histories / 77 完整原函数 pairs / 136 fresh history processes、3 个真实 caller 编译拒绝**，另有一对 allocator observer，wrapper **54.288740 s PASS**。所有 native 侧观察均调用 public façade；完整原函数、chain Debug/downcast、时钟计数、实际 owner 状态、文件系统 bytes/mode 均列入比较。
+
+三项资格使用的 native image 均为 **1,397,952 B / SHA-256 `676226a6498e15007a3886e7d627a45df1eb6e7df64939a6e7c96c732b2838ff`**，11 个 genuine HIA 文本逐字检查；源码间隔、strict Clippy、格式检查和旧 C11/C++17／ownership 门继续各自保留。作者来源清单、原始输出、完整文件系统证据和 readback 哈希由证据 README 索引；compact review 包不冒充完整 payload。
+
+### 已缩小的边界与仍为 OPEN 的义务
+
+真实 allocator observer 确认 raw、typed、被选择的 automatic 构造 **72 B poisoned-owner error** 时均持有真正 poisoned guard。两个记录同时保留 `all_allocation_sequences_equal=false`；typed/automatic 的准备分配仍不同。因此本批只缩小这一具体 guard/错误构造时序边界，不验收任意分配失败、unwind、cleanup failure、调试位置或回溯一致性。冻结 automatic v3 的旧时序差异继续按原结果保存，未被新入口追溯改写。
+
+ordinary Worker 三入口接线仍须另起受检、可逆的显式 source version；当前 TaskLock/Ack/Log 双域版本只接受既有 main/include 与七路径变换，不准顺带扩大到 private dispatch。接线时必须一次选择三个入口、原始时钟与同一 custodian，保留真实 reference/candidate Git 域、原 109/138/167 清单与旧 raw gates，执行完整原测试和最终 HIA ELF 验证。当前 **16-object bridge 不能冒充完整 19-object continuation static 包**，后者资格另列。旧 v1/v2/v3 bypass、任意 allocation/unwind/cleanup、跨进程/crash、跨目标、原 500 ms 并发门和此前被拒绝的 inode 观察均 OPEN。不得改权限或换主机重试该拒绝操作。production、whole-Worker-native、retirement 标志保持 false。
+
+根当前待整合登记为 **20 个新 caller、994 HIA sources / 558 kernels / 188 foundations、26 Rust packages / 0 retired / 9 OPEN**。这些是源码归属与前置条件登记，不是全量 HIA 完成证据；最终值须由实际提交重新审计，不下调 OPEN 数或提高完成状态。
+
+### 失败、基线和 CI 时限原样保留
+
+v5 首轮新 qualifier 的 successful-followup 检查错误地要求进程累计 clock counter 为零，而同进程前一 typed 调用已经采样。原版／native 完整观察一致，原失败来源间隔未变化；窄修只比较当前操作起点计数，仍要求 commitment 前新增调用为零、之后保持原唯一时钟调用。原 FAIL、前后 qualifier 与 diagnosis 全保留，未改 producer、原函数、fixture 或 deadline。
+
+根新整合 checkout 的原 migration checker 曾正确拒绝稀疏树缺历史索引；随后正常 `git sparse-checkout disable` 用 **28.893 s** 补齐实际文件，pending 源 bytes、双 parent 与状态未变，原 checker 和 3 项 CI 控制通过。原拒绝仍保存。另一次 `00ad9feb` 摘要导出器出现 `launch_unknown` 并已正式 fence；未知仅属于导出器，原完整门有 authoritative success。v2 仅重新读取／导出既存 raw，不把未知写成成功，也不借此重跑原完整门。
+
+已发布 `00ad9feb…`／tree `d98a34b21c0ae646b6fa58448b41a15f023faca7` 已正常快进及精确 GitHub 读回：**47,840 tracked / 7,803,214,167 B；9,850 / 9,752 source domains；2,118 entries / 42,431,448 B source pack；global 46 + 43 PASS，20 个原生命令全部 PASS**。manual **45.635865 s**、manual error **53.696918 s**、Clippy **68.976570 s**，原 Clippy **240 s** 未改。Desktop 完整双域 main-split wrapper **750.415772 s PASS**，两域各 **390 + 5 + 5** 全部执行，source-after 与 HEAD 一致。它验收的是已发布基线，不能替代新增 v5/v6 根提交的精确复验。
+
+已发布 `00ad9feb` 基线 CI 为 **37 外层组、Worker 111 modules / 377 tests、并发 2 和 20 分钟组预算**；本批另登记三个完整资格 wrapper，最终数量以实际整合 roster 为准。完整 split 位于 index 99 的排程风险已单列；core 正准备调度修复，但尚未合入／实测时不得写预算 PASS。作者单门时间、独立 Desktop 时间或命令求和都不能替代实际组 wall。保留全部既有 roster、失败、分组与时限；新批次最终提交及其 exact native/global/source-pack/CI 回执由根整合后单独登记。
+
+## 2026-12-13 — 完整 raw／typed 提交续体与真实 Pending 错误工厂
+
+已正常推送 `364551244e173a088b867ac3507b441b5e8c41ad`，远端提交与 tree
+`b686a7072a3e7a6b89827df5bbc509e4cce33398` 已读回核对。该精确提交的完整全局门、
+十八条原生命令、46 项源码／CI／库存回归与 43 项来源完整性回归均通过；
+47799 个跟踪文件／7802388476 字节在门前后保持一致。独立 Desktop 完整拆分门
+800.659320 秒通过：真实 reference 和 candidate 分别执行 390＋5＋5，均包含
+fmt、strict Clippy、完整来源区间和旧 TaskLock 精确拒绝。候选真实提交为
+`8518b24da8e3696ba5560d48e87bfd0521ca3358`；全部外层及两个域命令的原始流已再次核验。
+这些新结果不改写 cad22414 的 Git transport FAIL、早期 r4 的错误期望 FAIL 或原 Worker 500ms FAIL。
+[完整精确回执](../../hia/qualification/worker-manual-continuation-v4-20261213/36455124-exact-summary.json)与
+[双域回执](../../hia/qualification/worker-manual-continuation-v4-20261213/36455124-main-split-exact-summary.json)分别保留。
+
+新增[手动续体 v4](../../hia/platform/worker_private_manual_continuation_v4/README.md)，
+完整 raw／typed 操作继续调用既有真实 HIA admission、templates、record、encoder 与追加持久化逻辑。
+typed 准备和一次原 Rust u128 时钟在创建 parent 和取锁之前执行；
+native File／context 先释放，真实 Rust guard 随后析构，typed 外层映射最后销毁。
+实际 PoisonError 内部的真实 guard 保持在 Pending 内，覆盖借用错误构造期间。
+同一 Rust custodian 与 native context／cache 支持混合完整调用；未递归重入旧完整 owner。
+
+独立 v4 完整门 48.774 秒通过：43 个历史、52 对完整原函数／原生操作、86 个新进程，
+404 个源码输入前后不变，14 项所有权编译拒绝，C11／C++17 各 22 项控制，
+11 个原 HIA 完整 text 与 strict Clippy／fmt。观察覆盖 64 MiB 边界、容量、混合历史、
+typed 时钟 panic 后三个完整成功 followup，以及 automatic 时钟 panic 后三个真实 poisoned 错误。
+raw／typed 的最后一次 72 字节 Anyhow 分配观察到真实 guard 仍被持有且已 poisoned。
+这项有限分配阶段观察不是任意 allocator、cleanup 或 backtrace 等价证明；
+冻结 automatic v3 的 poison-error 分配时序差异仍 OPEN。
+
+另合入真实提交 `b21583faaf238fc345db3ce389899c3aaa07defd` 的
+[手动 Pending 错误工厂](../../hia/platform/worker_private_manual_pending_error_bridge/README.md)：
+32 I/O＋22 literal 共 54 对正常错误、4 项真实借用／释放／复用、2 对新进程 poisoned-owner、
+323 项复制状态拒绝及 10 项所有权编译拒绝。完整 r4 为 26 命令／15 项 Rust 测试，
+428 源码输入不变，命令累计 50.766740 秒。它显式拒绝未经资格验证的准备、分配、时钟和未知阶段。
+r1／r3 的启动状态未知，已进行未来启动隔离；其历史执行和 quiescence 仍 UNKNOWN，
+不能改写为 PASS 或 FAIL。r4 实际测试环境是 fe3 加精确源文件，后续真实提交不冒充测试时 HEAD。
+
+整合保持 37 CI 组和原期限，增加两个完整 wrapper 的证据目录；
+重新实际构建 371 输入桥，1381714 字节 archive 与已合格版本完全相同。
+仅新增平台 ISA 构造器，业务仍由原 HIA text 执行；当前 558 kernels／188 foundations／994 HIA，
+26 原 Rust 包保留、0 退役、九门 OPEN。两处新 Python 文件只有明确记录的末尾空行／说明文字调整；
+最终整合提交另跑精确全局、原生与完整 Worker 门。原 private 选择、旧 bypass、跨目标、
+任意 allocator／cleanup、denied inode 门和整链接受条件均未被这批组件覆盖。
+[源身份、原始回执和边界](../../hia/qualification/worker-manual-continuation-v4-20261213/README.md)。
+
+## 2026-12-13 — 真实 Git 对象库接线与完整提交验证
+
+`cad22414ba234c1d6c62f1aff5857e0e99f274ef` 的完整全局门和十八条原生命令通过，
+跟踪来源 47791 文件／7802175724 字节前后一致；实际源码域 9830／9752，源码包
+2118 文件／42428991 字节。自动续体完整门 39.375707 秒、持锁真实错误工厂完整门
+108.864318 秒、strict workspace Clippy 73.228695 秒／原 240 秒。JSON v2 的
+逐层真实 chain Debug 比较通过，所有全局／原生命令原始流均重新读回核验。
+精确 [PASS 回执](../../hia/qualification/worker-ingress-private-v2-20261213/cad22414-exact-summary.json)
+只涵盖上述范围；独立 [Desktop 拆分 FAIL](../../hia/qualification/worker-ingress-private-v2-20261213/cad22414-main-split-failure.json)
+原样保留：真实 partial clone 的 upload-pack 试图打包未物化归档 blob，exit 128，
+尚未进入 Rust 编译。原 r4 错误诊断期望失败及原 Worker 500ms 失败也未改写。
+
+新的 [checkout 实现](../../hia/platform/worker_private_main_split_v2/README.md)正常 git init，
+记录真实对象库传递闭包与各 alternates 的原始字节、哈希及持有 inode 版本，按最深依赖
+优先创建独占 alternates，再正常检出真实提交。只复制来源中原本存在的 canonical-origin
+promisor 对；拒绝循环、非支持编码、软链接与共享 metadata inode，检出／preflight 后
+再次核对来源闭包。实际当前来源、整个 Git tree、正常 staged preflight／commit／bundle
+仍分别核验。八层真实 blob 读取与三类拒绝控制通过，现有六项边界控制全保留；46 项
+源码／CI／库存回归 12.530 秒通过，37 CI 组及所有原期限保持不变。
+
+作者的七路径新候选真实物化已通过，原来源不变、231 输入并集及十六旧门保持原字节；
+该观察不替代本次两路径最终提交的完整 Worker 门。新完整门仍要求 reference／candidate
+各实际执行 390＋5＋5、严格 Clippy／fmt、完整来源区间和旧 TaskLock 精确拒绝。
+另独立读回自动续体 raw review archive 的全部 776 个 payload 和 manifest，保留两轮
+FAIL 与最终 PASS；9374654 字节 payload 全部哈希匹配，大型文件系统 payload 仍分别
+保留于已核验完整／compact 归档。详见 [资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+当前仍 558 kernels／188 foundations／993 HIA、26 原 Rust 包保留、0 退役、九门 OPEN。
+
+## 2026-12-13 — 完整自动提交续体与持锁真实错误工厂
+
+新增[自动续体 v3](../../hia/platform/worker_private_automatic_continuation_v3/README.md)与
+[真实借用错误工厂](../../hia/platform/worker_private_pending_error_bridge/README.md)，整合二十个
+实际作者文件及各自完整 CI wrapper。请求校验和 parent 创建保持在 Rust custodian 初始化前；
+真实 Rust guard 先于 native context／File 获取。retained 分支零次 clock，新记录先执行原
+HIA replay／commitment，持有同一 File／context 后暂停，直接调用一次原 Rust u128 时钟，
+再恢复原 HIA record／append／fsync。错误工厂在真实 Pending 借用期间构造真正的 Rust 错误，
+随后先释放 native 资源，再由真实 Rust guard 析构自然产生 poisoning。
+
+独立自动续体整门一项 wrapper 41.180 秒通过：26 对完整原函数／原生操作、52 个新进程，
+逐层 chain Debug、panic hook 中 File／flock／guard、实际时钟与三种共享 guard followup，
+十项真实所有权编译拒绝、C11／C++17 各十五项 ABI 控制及 strict Clippy／fmt 全过。
+388 个来源前后一致，native image 为 1390760 字节，SHA256
+`a429402ccb25edc317d48abd300a05bd995711c67ddefedb07b60e29b21e37bc`。
+这些 raw／typed poison followup 使用资源前置接口；完整 raw／typed v3 操作仍单独实现。
+
+独立错误工厂 r3 完整门 21 命令／21 项 Rust 测试通过，414 来源不变，实际 17992 对完整操作：
+17298 JSON、650 UTF-8、16 automatic I/O、28 literal-domain。JSON corpus 的 24750 行全部
+记账，7452 行明确排除；三项实际 mapping 生命周期、28＋16 复制诊断／状态拒绝、五项
+借用释放／Send／Sync／Clone／伪造编译拒绝、11 个完整 HIA text、strict Clippy／fmt 均过。
+UTF-8 直接使用同次持有的真实 history，不再分配合成位置 buffer；原 Serde factory 保持
+原字节，具体 Result::context 保留逐层 Debug。r1 的链差异／poison 连带 FAIL 与 r2 的
+producer Clippy FAIL 均保留，不能将 r2 的 21 项通过冒充整门通过。上述两个独立资格均为
+fe3 基线加精确作者文件，本次最终整合提交另做完整门，见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+可逆拆分 r4 的 reference／candidate 各完整 390＋5＋5、fmt／strict Clippy 全通过，来源
+9787／9788 不变，795.467 秒原总门仍 FAIL：新验收脚本误预期旧 TaskLock 的 SHA 诊断，
+实际旧守卫先以 byte-count／left 70047／right 70819、exit 101 拒绝。此次只修正新脚本的
+精确期望并保留原 stderr 身份；未修改旧守卫。有限实际原 build-script 复验及四项错误
+诊断拒绝通过，原总门仍保留 FAIL。修正后的最终整合提交执行新的完整双源码域门。
+`bc88d1098f61700abe1113687f3bf6b5484e9ffe` 的完整来源、仓库、PQ、42 项源码／CI／库存、
+43 项来源回归已通过；它尚不单独声称完整拆分资格。
+
+整合再次实际重建 371 输入桥，原 1381714 字节 archive 完全相同；42 项登记与源码回归
+通过，CI 仍为 37 组和 Worker 20 分钟，workflow 为 489919 字节。默认无 env 的 Pending
+wrapper 改为保留临时目录，成功和失败均留下实际证据。新增 HIA 构造器仅构造平台 ISA，
+业务运算继续由原独立绑定的 HIA 执行，不将构造器算作新增业务内核。
+当前 558 kernels／188 foundations／993 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+旧 v1／v2 custodian bypass、任意 allocator／cleanup、完整 raw／typed、普通 Worker
+private 选择、旧完整 Worker 500ms 失败和原 denied inode 门均未接受退役或生产结论。
+
+## 2026-12-13 — 真实可逆入口拆分与 JSON 错误链修正
+
+已正常发布 `a6776cccf44c709e41fb8add417655aa03e87800`。该精确提交的完整全局门和
+16 条原生命令均通过：安全桥、双源码域、live JSON、I/O、资源托管、领域／UTF-8、
+实际源码包、两种 Cargo 图、fmt 和 strict workspace Clippy。领域门 31.208787 秒，
+Clippy 70.656854 秒／原 240 秒；完整跟踪来源 47749 文件／7801562660 字节前后一致。
+实际源码域 9800／9752，源码包 2118 文件／42425625 字节。690 个领域／UTF-8 完整对照、
+17298 个既有 JSON 对照和 48 个 I/O 对照分别保留各自观察范围。全局和原生命令流重新
+读取并核验哈希，见[精确回执](../../hia/qualification/worker-ingress-private-v2-20261213/a6776ccc-exact-summary.json)。
+
+新增[真实可逆入口拆分门](../../hia/platform/worker_private_main_split_v2/README.md)。
+运行器从真实父提交建立独立 reference 和真正两文件 child commit：提取原完整
+813 字节 append_submission，在原位置放入 include，逆变换恢复全部 70819 字节原 main。
+实际根仓 main 尚未替换。整个 Git tree 只能有这两处差异，旧 231 输入并集、11 个原
+binding／archive／layout 与 16 个 raw-main 守卫保留，旧守卫必须拒绝真实 changed main。
+真实 partial clone 的子仓继承其既有 canonical-origin promisor 元数据，使用正常 Git
+提交；不把缺失对象伪造为存在，不向旧门输入重建的参考字节冒充当前候选。
+
+新 CI wrapper 要求 reference／candidate 各自实际编译并执行完整 390＋5＋5 Worker
+测试、9 个拒绝控制、格式与严格 Clippy；来源、生成的真实 candidate bundle、完整命令
+及失败记录全部保留。42 项纯源码／CI／库存回归已通过；整合后的完整执行另绑定精确提交。
+CI 保留 37 组、Worker 20 分钟和 490000 字节上限，只删去重复说明注释腾出新增 env。
+371 输入桥实际重建，archive 的 1381714 字节及 SHA256 与原资格完全相同。
+
+新的 held-resource 错误门实测发现 Anyhow chain 首层 Debug 差异：原函数对具体
+Serde Error 的 Result 调用 context；先转为 Anyhow 再附加 context 的路径显示不同。
+首次 21 项执行为 15 PASS／6 FAIL：首个完整链断言失败，另五项因实际持锁 unwind
+自然 poisoning 连带失败，[原失败](../../hia/qualification/worker-ingress-private-v2-20261213/private-pending-error-r1-failure.json)保留。
+已发布 returned-outcome JSON 适配使用同一构造顺序，本增量同步改为具体 Result::context。
+原 factory 原字节不变；新 v2 门在全部实际 JSON 对照中增加两个 chain entry 的 Debug
+比较，既有 v1 PASS 只保留其较窄观察含义，不声称覆盖新性质。
+
+本增量不接受普通 Worker private 选择或生产启用。任意分配／异常时序、完整自动恢复、
+跨旧入口 poisoning、原 Worker 500ms 锁期限失败与原 denied inode 观察仍分别保留。
+当前 558 kernels／188 foundations／992 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+
+## 2026-12-13 — 领域／UTF-8 真实错误与已验证资源托管
+
+已正常发布 `fe3c47f0979d2b1a0f0c1c643464d387ca905438`。该精确提交的全局门通过，
+15 条完整原生命令通过：安全桥、双源码域、JSON、I/O、资源托管、实际源码包、
+Cargo 图、fmt 与 strict workspace Clippy。资源托管完整门 21.640708 秒，Clippy
+80.831675 秒／原 240 秒；完整跟踪来源 47735 文件／7801244005 字节前后一致。
+实际源码域 9795／9752 文件，源码包 2118 文件／42424948 字节。首次原生门因运行器
+传入 RUSTC 被原 oracle 环境守卫拒绝；该失败保留。去掉运行器自己加入的 RUSTC／
+Cargo profile 覆盖后，在同一精确源码和原时限下执行另一完整门通过，没有修改守卫。
+此前另一次启动结果未知，仅封止该身份未来执行，不宣称它从未运行或进程静止。
+完整来源与独立成功／失败记录见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+新增[领域／UTF-8 适配](../../hia/platform/worker_private_owner_domain_error_bridge/README.md)：
+完整 raw、typed、automatic 实际 outcome 的领域错误保留原 Anyhow `&'static str`
+payload、完整链和 owned downcast；typed 只接受真实嵌套 manual 阶段。UTF-8 只读取
+同次原生结果的 history length、valid_up_to 和 error_len，用公开标准库构造真正
+Utf8Error。未知类别、原 poisoning、溢出以及独立 JSON 类别明确拒绝。
+
+实际 71d5 portable-v2 基线整门 5 项 Rust／14 命令通过；690 对完整原函数／原生 owner
+包含 raw／typed 12 对、automatic literal 28 对、UTF-8 650 对，另有 22 项复制诊断
+与 5 项真实无关 outcome 拒绝。11 个完整 HIA text、严格 Clippy／fmt、来源区间通过，
+独立审查无阻塞。原始归档 1917620 字节，281 文件／32450360 原字节，保存后完整读回。
+原 I/O 五个文件不变。整合仅规范新 README／测试 wrapper 的末尾空行，另做精确门。
+
+用于公开 UTF-8 构造的位置 buffer 明确为合成数据，不是原 journal 或原函数 oracle；
+额外线性分配、诊断与回溯时机仍 OPEN。manual/6、automatic/13/14 替换历史只绑定
+精确原文，没有宣称已执行。持有资源的真实借用 history 适配继续独立实现。371 输入
+桥接重新实际构建，交付 archive 原字节不变；缩短 workflow 注释以保持 490000 字节
+上限，全部命令和时限不变。当前 558 kernels／188 foundations／992 HIA，26 原 Rust
+包、0 退役、九门 OPEN；普通 Worker private 选择、完整节点与生产启用均未接受。
+
+## 2026-12-13 — 真实 File／guard 资源托管与清理消费语义
+
+已正常快进发布 `9e74d315af33e120e95149b4ba2c16da1be2366f`。精确来源的全局门及
+14 条原生命令全部成功：真实 bridge 8 项 Rust、JSON 10 项／17298 对、I/O 5 项／48 对、
+双域复现、实际源码包、两种 Cargo 图、fmt 与 strict workspace Clippy 均通过。完整来源
+47720 文件／7801072903 字节前后一致；源码包 2118 文件／42423676 字节，Clippy
+67.310350 秒／原 240 秒。首次汇总读取了错误的 I/O 子目录，汇总 FAIL 原样保留；
+独立读回实际 `io-errors/gate/result.json`，核验全部原命令流长度和哈希后形成新回执，
+没有重跑测试来替换失败，也没有将汇总错误改成执行失败。见
+[精确回执](../../hia/qualification/worker-ingress-private-v2-20261213/9e74d315-exact-summary.json)。
+
+新增[版本化资源托管 v3](../../hia/platform/worker_private_resource_custody_v3/README.md)：
+真实 Rust MutexGuard 先于原生 context／File 获取，借用 File 的 Pending 不可复制、
+伪造或跨线程转移。automatic-clock 在资源仍持有时直接调用一次原 Rust 时钟；
+typed-clock 在资源获取前调用。真实 unwind 先清理 File／原生 context，再由普通
+Rust guard 析构自然产生 poisoning。时钟保留 u128，资源成功不冒充提交成功。
+
+有效 release 在 close 前消耗 token；即使后续 munmap 返回错误，也不能再次关闭
+已经复用的描述符。独立新进程仅限制自身 token 的 munmap，以真实系统调用错误验证
+残留映射已无资源所有权。早期 ABI 拒绝保持原 token 和输出不变。独立审查后保留
+12 个完整来源，既有 v1／v2 入口不变，普通 Worker private profile 仍拒绝选择。
+
+新 HIA 构造器显式属于平台 ISA 边界，不把其中对象字节记作业务 HIA。原 bridge 的
+371 个来源重新实际构建；交付 archive 仍为 1381714 字节及原 SHA256。CI 增加完整
+资源门与成功／失败回执目录，Worker 20 分钟与全部原时限不变。整合来源另做精确门。
+完整 replay／commit／append／fsync 恢复、跨旧入口 poisoning、任意分配／清理失败
+及旧 Worker 完整门仍 OPEN；原 u64 收窄编译失败与旧 clock／poison 不等价保留。
+当前 558 kernels／188 foundations／992 HIA，26 原 Rust 包保留、0 退役、九门 OPEN。
+
+## 2026-12-13 — 完整 owner 的真实 I/O 错误类型继续接入
+
+精确 `771113842111d36e4ee2650acf526350b0000e75` 已通过全局原始源码、Markdown、PQ、
+36项双域／CI／登记及43项来源回归并正常推送。实际bridge8项Rust、live JSON10项Rust／
+17298对真实错误、双域完整复现及禁止进程读回全部通过。双域实际9778／9752文件，
+旧231路径并集不变。源码包2118文件／42423160字节；fmt和strict workspace Clippy通过，
+后者72.467681秒／原240秒。完整跟踪来源前后47711文件／7800994050字节一致。
+
+新增[真正I/O错误适配](../../hia/platform/worker_private_owner_io_error_bridge/README.md)：
+完整raw、typed、automatic三入口分别还原真正std::io::Error或rustix::io::Errno，保持原
+Anyhow链与owned downcast，不把同errno／显示文本当成同类型。原71d5基线首次整门5项
+实际Rust测试、14命令／45.39秒通过；16场景×3入口=48对完整操作及文件效果一致，
+9类category/errno、15项复制status拒绝、5项实际无关outcome拒绝、11个完整HIA代码体
+和strict Clippy通过。独立审查无阻塞。EOF／WriteZero／NUL真实公共构造单独验证；
+前两种native syscall失败分支没有执行，明确false，不计入48对。两处新文件末尾空行
+在整合时规范，实际整合来源另做精确门。allocation、诊断时机、回溯位置、panic／poison／
+clock与普通Worker接线仍OPEN。原冻结main、Cargo、三份manifest和原型字节不变。
+
+本批精确来源和原始记录见[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+全局26原Rust包、0退役、九门OPEN不变；局部错误类型等价不替代完整节点验收。
+
+## 2026-12-13 — 完整原生 owner 的真实 JSON 错误适配与双源码域迁移
+
+已正常快进发布 `eddc71ef` 与 `71d5c3a0`。后者在精确 commit/tree 上实际执行完整安全桥：
+8 项 Rust 测试、22 条门命令、四项所有权编译拒绝、11 个完整 HIA text 与单一共享 context
+全部通过。实际 include_bytes 源码包 2118 文件／42422056 字节，组合 Worker 构建及 46 项
+拒绝控制通过；全 workspace 格式与 all-target/all-feature strict Clippy 通过，Clippy 为
+69.960389 秒、原限时 240 秒。原始前后 47689 个跟踪文件／7799802541 字节一致。
+28 个 workspace 包的 Linux x64 Cargo 图为 default 137 nodes／307 edges，all-features
+142／327；这两项是显式平台过滤后的图，不与先前无过滤计数混用。此前 eddc 的可分发
+清单失败仍保留，不改写成成功。完整门和当前失败边界见
+[资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+新增[完整 owner 的 live JSON 错误适配](../../hia/platform/worker_private_owner_error_bridge/README.md)。
+安全适配器只接收真实 move-only outcome，从同次失败的 WARDS002／WJSUBD01 owned mapping
+取得诊断及 decoded token，调用原字节 Serde factory，产生真正 serde_json::Error 和原始
+Anyhow context；不接收 journal 路径或原行，不重新解析 journal。返回的真正错误拥有自身
+数据，native mapping 释放后仍有效。原 eddc 同机基线整门实际 10 项 Rust 测试、14 命令通过；
+24750 原 corpus 行逐项记账，其中 17298 对完整 automatic 调用产生的 JSON 错误逐字一致，
+其余 7452 行按真实范围明确排除，不能计入 live JSON 成功对数。25 个可达诊断 code、
+28 项复制记录拒绝、三个 None／empty／UTF-8 生命周期、全部 11 HIA text 与 strict Clippy
+通过。该观察没有宣称其它错误类别、分配时序或 panic 等价；本次整合源码另做精确门。
+
+新增[显式候选／历史参考双源码域](../../hia/platform/worker_private_consumer_source_v2/README.md)。
+保留 70819 字节原 main，并从真实 906e6320 Git blob 与原 Rust tree 验证；真实参考 clone
+固定为已发布 cd269c1a，明确区别于原始 Rust commit。109／138／167 三份原 manifest、
+231 路径并集、11 个原 binding/hex/布局文件和全部 16 个 raw-main gate 原字节不变。
+初步仅允许恒等逆变换，candidate main 有任何改动均拒绝，不将投影伪装成当前源。
+独立 c4c62560 精确源的 24 项测试与 20 项拒绝通过，真实参考 cwd 中未修改构建器复现
+1381714 字节 archive 与 1378752 字节 dynamic image；9760 candidate／9752 reference
+active 文件前后相同。两种源码域及真实原始记录明确保留。新增 CI wrapper 在真实整合候选
+上完整执行该门并禁止进程的独立回读；保持既有 37 组与 Worker 20 分钟预算。
+
+普通 Worker private profile 仍拒绝，时钟 panic／File 清理／Mutex poisoning 的实测差异仍 OPEN。
+继续实现真实资源持有和原错误类别，再进行可逆 main 拆分与候选运行时接线。全局仍为
+558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN；
+`old_stack_can_be_removed`、`whole_chain_native`、production activation 均为 false。
+
+## 2026-12-13 — 私有提交 Rust 所有权桥、完整来源分发与失败边界
+
+已发布静态 owner 的 CI 增量 `cd269c1a2bec55c784a05e18c4673f8712e52206`。
+精确提交完整静态门与禁止启动进程的独立读回两项通过，12 项 CI／来源登记测试和
+43 项来源完整性回归通过；完整原始源码前后检查、Markdown、PQ 检查通过。
+37 个既有 CI 组、Worker 20 分钟预算和全部原进程限时保持不变。
+
+新增[私有 owner Rust 安全桥](../../hia/platform/worker_private_owner_bridge/README.md)：
+raw manual／typed manual／automatic v2 使用同一静态 owner，借用请求不向安全调用方暴露
+地址或可修改结果帧；owned 诊断保留同次失败字节，move 后与 journal 替换后仍有效，
+借用期间释放在编译期拒绝。显式释放失败保留所有权，Drop 失败保留映射并记录计数。
+初始 r4 的 8 项真实 Rust 测试、22 条命令、四项编译拒绝、全部 11 个 HIA text、
+单一 context／cache、Rust 最终 ELF 运行库约束、strict Clippy 与默认 Worker 构建通过。
+整合 CI wrapper 后，来源清单 370→371；完整原生 archive 逐字节仍为 1381714 字节、
+SHA256 `324523d0509ea25ad66e270d12ab53cf6b37333e31cd0c53cb482aceef9a50e7`。
+分布式源码清单 1992→2118，旧行零删除；五项新增来源／archive／binding／布局拒绝均通过，
+default／Log／Log＋ingress 控制合计 34／42／46。整合后的精确提交整门另行记录，
+不把初始 r4 来源等同于加入 CI wrapper 后的来源。原始收据见
+[本批资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+精确整合 `eddc71ef` 的全量原始源码／仓库／PQ／12＋43 回归通过，但桥接整门在 Rust 测试
+之前发现清单不可跨环境逐字复现：实际 archive 与来源、其余字段相同，仅临时 Ack 共存
+`ld -r` 输出随链接器不同。失败完整保留。新 v2 来源格式继续严格绑定全部交付字节和输入，
+真实共存局部链接仍每次执行并保留完整输出／工具收据；逐次核对该临时对象并拒绝篡改收据，
+其不进入运行时 archive 的输出 hash 不再混入可分发绑定。四个生成文件仍要求逐字重现。
+
+普通 Worker 私有 profile 仍显式拒绝：原类型错误及 Anyhow 下转型、时钟 panic hook、
+File 清理顺序、mutex poisoning、allocator／unwind 和版本化来源迁移尚未闭合。
+原自动提交 panic hook 执行时仍持有 File 与 Rust mutex；当前 native 时钟失败返回前已清理
+并解锁，返回后才 panic 或补一个 poison 标志不能宣称原顺序等价。
+四个独立进程已实测该不等价：原 automatic 时钟 EIO 产生真实 String panic，后续 raw／typed／
+automatic 均返回可下转型为 &str 的原 poisoned 错误；native 先返回 clock6／5，随后三者成功。
+原 typed 在锁初始化之前 panic，后续不污染。原函数／源与四份历史完整保留；此观察是
+OBSERVED_MISMATCH，不能将 observer 完成或 native 后续成功当作兼容性通过。
+
+精确 `d2de7e4` 普通 Worker 整门已完成 44 条命令，853.342476 秒，最终仍 FAIL。
+默认 390／390 与组合配置 410／410 unit 通过；ingress 单选 395／396，其中原任务号并发
+测试触发不变的 500ms journal lock deadline。三种实际执行配置的集成各 5＋5 全过；
+feature-unselected 只构建／列出／检查 ELF，没有执行。六项新 ingress 测试与 15 个原分支
+观察均通过，但不覆盖完整门失败。相同二进制的三组磁盘对照中默认版也复现一次原期限失败；
+仅诊断的一组自有 tmpfs 对照两版约 16ms 通过，证明存储敏感性，不证明物理持久性，
+不修改测试／deadline，也不在 tmpfs 重跑整门取代失败。
+
+全局仍为 558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN。
+`old_stack_can_be_removed` 与 `whole_chain_native` 均为 false；继续正常快进发布完成部分。
+
+## 2026-12-13 — 普通 Worker 入口接线、完整源码包与私有提交共享静态库
+
+已发布 `cc7cbf3f`、`ffeeae9a`、`d2de7e45` 三个增量，分别保留既有 CI 组的成功／失败观察、
+接入真正 HIA ingress 更新与自动提交 v2 诊断所有权、补齐分布式 Worker 源码包。
+完整静态 owner 的新实现已整合为 `384eae91288214a649e5d92f13d5d232560f858d`。
+具体版本、真实通过／失败边界与原始收据见
+[本批资格记录](../../hia/qualification/worker-ingress-private-v2-20261213/README.md)。
+
+普通 Worker 的显式 ingress selfhost profile 在原 snapshot 与 CAS 之间执行完整 22 字段
+HIA 更新；未选择配置保留原 1068 字节循环，不使用运行时失败回退。最终 Worker 与测试 ELF
+均核对全部 117106 字节 HIA text。精确 `ffeeae9` 纯组件整门两项通过，含 4105 对原版比较、
+1285 次真实 HIA 编码、12223／2708／1032 项控制及八个十万记录／64 MiB 大边界。
+四配置构建／发现／ELF 门通过，unit roster 为 390／390／396／410，集成各 5＋5，
+原 383 项 unit 完整保留；这份构建证据不计作四配置完整执行通过。
+原执行器的实际 flush 测试仍在 ingress 之前因 procfs thread-children ENOENT 失败，失败保留；
+完整 Worker runtime 继续在独立、真实 procfs 与可写临时目录的环境按原测试和原限额验收。
+
+自动 v2 owner 从同次失败复制不可变 owned mapping，显式释放在 munmap 成功后清空所有权字，
+失败时保留；与原 automatic v1、raw manual、typed manual 共用唯一 mutex／File／statx cache。
+精确源的 allowed-scope 485 对观察、81 个完整诊断 payload、四配置 lifetime 与 reuse 均通过。
+单独完整六项 owner 门仍因原 named-inode 的 PTRACE_SEIZE EPERM 保持 OPEN；不换机重试该操作。
+
+新共享静态库由 16 个真实对象组成，含 11 个完整 HIA 代码体和六个原公共入口；仅在静态副本
+重命名两个内部时钟符号，与冻结 Ack 实际局部链接通过，原指令／常量／重定位不变。
+可复现 archive 为 1381714 字节；C11／C++17 的 O0／O2 共八对静态／动态消费者、24 次复用序列、
+owned 诊断生命周期和释放通过。八个最终 ELF 完整核对 11 个代码体，三项拒绝控制通过，
+360 项输入在整合后逐项相同。此项闭合静态包装前提，不宣称普通 Worker 私有提交已切换。
+typed manual 入口所在 main.rs 被既有 TaskLock109／Ack138／Log167 来源清单逐字节绑定；
+下一步先完成真实类型／错误／所有权桥，再做显式版本迁移，保留冻结来源及原错误语义。
+
+分布式清单 1978→1992，旧行零删除且逐字不变；真实 include_bytes 提取 37108540 字节无.git
+源码包后构建组合 Worker，并与包内原生对象完整对照，41 项控制通过。
+精确 `d2de7e4` 整门在 AI395 实际 17.89 秒通过；此前云端 SIGKILL 与首次远端缺少固定 rustc
+环境的失败独立保留，不修改测试或延长限时。
+同一精确提交完整 Cargo 图、lock、格式、全 workspace all-target/all-feature strict Clippy、
+原始源码前后及 Markdown 检查通过；242 项 PQ／项目边界／来源完整性／仓库回归通过。
+hosted CI 仍须看自己的实际终态，不能用本地证据宣称远端工作流成功。
+
+全局实际仍为 558 kernels／188 foundations／991 HIA，26 个原 Rust 包保留、0 退役、九门 OPEN。
+allocation／panic／poisoning／unwind 与原 source location、完整 Node、跨目标、模型闭环、
+共识研究和原服务预算尚未接受。`old_stack_can_be_removed` 与 `whole_chain_native` 均为 false。
+继续正常快进发布已完成部分，本文件仍是唯一开发计划。
+
+## 2026-12-12 — 入口完整类型更新与自动提交原始诊断继续原生化
+
+已发布的2fdac8da6ba6264e6e241144d6ef9e585db93a94在独立Linux工作树完成真实
+Event／Progress整门：57条命令、四执行配置390／399／399／404项unit全部通过，
+每配置两套集成各5／5；原383项unit全部保留并执行。完整fresh Rust桥54组、12项测试，
+556项来源前后相同；完整源码、依赖图、格式、全workspace strict Clippy通过。
+旧launch-unknown及其未来执行fence与本次实际成功分开保留，旧FAIL／INCOMPLETE不改写。
+
+新增[入口类型更新](../../hia/platform/worker_ingress_flush_update/README.md)，真正HIA执行
+原flush中快照读取之后、CAS保存之前的完整22字段循环。五个替换字段、完整u128／u64／i32、
+所有Option及嵌套provenance均保留；所有匹配记录按原顺序处理，首个状态错误不被后续覆盖，
+无匹配时不要求JSON编码或保存。新WJIGFU01／WJIGFR01私有域先验证／计量，再发布完整wire；
+旧request-status的22个helper逐字保留，既有全局component manifest不改。
+
+初版真实常规差分已完成4105个原Rust／HIA案例，1285个成功wire经真正HIA编码后完整JSON
+逐字节相同；12223个容量、2708个非法private输入、1032个工作区控制通过，462命令41.821秒。
+原状态模块7项测试及strict Clippy实际通过。首次本地运行因sparse工作树缺少已追踪的
+compiler-binding.json而拒绝，补回原Git blob后另起完整运行；原失败保留。
+
+精确发布提交 `96982fce827a465000c7daa7412c026d2e7cb9b4` 已在独立 Linux 工作树完成
+全新纯组件整门：原锁 crate 归档逐文件核验、原状态模块 7 项测试、全部 4105 个常规案例、
+1285 次实际 HIA 编码、12223 个容量／2708 个 private／1032 个工作区控制全部通过。
+8 个独立大边界覆盖十万条记录、typed wire 超过 64 MiB、原 JSON 长度 64 MiB−1／等于／加一，
+全部原版行为及完整字节一致；462 条常规与 17 条大边界命令保持原 60 秒进程限时和 900 秒外层限时，
+纯门 58.313508 秒。全部源围栏、13＋43 项源负控、完整依赖图、链接、格式、全 workspace strict Clippy
+通过。详见[精确纯组件资格与完整原始观察](../../hia/qualification/worker-automatic-ingress-pure-20261212/README.md)。
+首次 dcba 大边界 FAIL 与根工作树 32250ac 的 INCOMPLETE 原样保留；仅验收加载器保留两份独立
+sealed memfd，HIA update 字节不变。此项完成的是纯类型更新及原编码器对照，snapshot／错误生命周期／
+CAS／Ack／Event／Progress 完整 OS owner、整 Worker 和 production 仍未闭合。
+
+[自动提交诊断v2](../../hia/platform/worker_private_automatic_submission_v2/README.md)保留原74个
+helper，只替换四个传播函数并从同次失败decoder的live scratch复制完整诊断。实际24750个
+原版／HIA案例覆盖25种可达reason及20个合法code／kind组合，真实Serde类型、下转型、完整
+Anyhow错误链和位置一致；6项factory测试及strict Clippy通过。此增量仅闭合纯重放／诊断边界，
+完整v2 OS owner及三处生产提交入口共享单一mutex／cache仍分别推进。
+
+本候选实际登记558 kernels／188 foundations／990 HIA；26个原Rust包保留、0退役、九门OPEN。
+入口snapshot错误必须保留同一次decoder的完整诊断和原资源生命周期，CAS／Ack／Event／Progress
+顺序不改；allocation／panic／unwind等价性、完整Node、跨目标及原栈退役尚未接受。
+既有ptrace EPERM不换机重试。所有完成部分继续由ProfHepta通过既有渠道正常快进发布；
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — Event／Progress 接入实际 flush，并保留唯一共享追加 owner
+
+实际 flush 的六处 Progress 与一处 Event 调用新增显式
+TRNM_WORKER_LOG_APPEND_PROFILE=selfhost，要求同选既有 Ack profile 与
+worker-task-state-candidate；原业务体、原main／journal／测试不改。
+16-word借用帧直接保留调用方u128时间、u64任务号、i32返回码和全部字符串。
+该入口不读取实时钟，不制造Ack结果；真正HIA编码后进入原有完整追加事务。
+Log薄静态库只有adapter与encoder两个对象，依赖已发布Ack的六对象、同一reader／cache
+和同一链接脚本，最终八对象全部25项重定位均逐字节核对。旧v1的前551字节保持不变。
+
+167项精确来源的Log库为87710字节，SHA256
+4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556。
+原TaskLock109项与Ack138项来源及四个Ack绑定保持逐字节一致。
+旧Ack、旧Log、新借用入口及分配失败控制共16种实际C/C++执行通过；保留的原Log整套6/6通过。
+真实Rust消费桥首轮54组、210次请求及12项类型／错误／时间戳测试全部实际通过；
+其总门因既有最大诊断列测试输出一条性能测量而记为FAIL，原记录保留。
+修正规则仅接受该条完整既有测量格式，并固定全部12项测试，不删除测试或接受任意stderr。
+第二轮本地会话终态丢失时只保留39组已完成观察，记录INCOMPLETE，不推断通过或退出原因。
+
+真实Worker新增7组共同分支测试，默认与原生路径对15种完整观察逐字比较，
+覆盖早退、processing、三种结束状态及Ack／ingress／Event／最终Progress错误顺序。
+新门保留原383项unit和两套各5项集成测试，并分别验证默认、feature未选择、
+Ack、Log＋Ack与Log＋Ack＋TaskLock配置。独立完整profile结果单列，
+不把既有Ack成功当作新Log profile成功。
+分布式源码清单1943→1978，旧条目零删除；新增Log三个绑定复用原Ack脚本。
+原29项源码包负控保留，新模式37项负控通过，实际无.git提取／构建另设完整门。
+本批原始观察与限制见[日志消费者资格记录](../../hia/qualification/worker-log-append-consumer-20261212/README.md)。
+
+此前e367c25在独立Linux主机的原383项全部通过，新增Ack两项测试因短于原规则的
+fixture哈希失败。91486b8只修四处测试数据／规范化断言，原解析器不改；
+该提交独立整门结果为default383/383、Ack392/392、组合397/397，
+所有执行profile的flush与private集成各5/5，完整源码、185／190依赖图、格式和
+全workspace strict Clippy通过，随后已由ProfHepta正常FF推送。
+两提交失败／成功及AEC hosted CI旧树绑定拒绝分别留存，原失败不改写。
+
+全局仍为558 kernels／186 foundations／988 HIA、26个原Rust包保留、0退役、九门OPEN。
+panic源位置、分配失败等价性、私有提交共享互斥体、完整Node与原栈退役尚未接受。
+自动提交原版ptrace EPERM仍独立未闭合，不迁移到其它主机重试该被拒绝操作。
+继续推进真实ingress状态保存与私有提交消费者，以及严格区分候选源码与冻结原版的CI绑定。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 完整 Ack owner 接入真实 flush
+
+在已推送的 `aec3844` TaskLock 接线之上，实际 flush 的 Ack 调用新增显式
+`TRNM_WORKER_ACK_APPEND_PROFILE=selfhost` 选择，复用既有
+`worker-task-state-candidate` feature；不改原 `main.rs`、Cargo 图或 flush 业务体。
+18-word 借用字段帧只在 Rust 栈上构造，原生入口先读时钟，再检查总长度、分配、
+执行真正 HIA 的完整 Ack JSON 序列化和保留的完整文件追加事务。旧 v1 入口的前
+679 字节机器码完全一致；六对象静态库绑定138项输入与全部23项实际重定位。
+
+四种 C/C++ 配置的旧入口、新借用入口与独立clock/mmap控制均实际通过；新入口
+共664次业务调用、424次framing/alias拒绝及8次clock-before-allocation控制。
+保留的原Ack整套7/7通过。完整Rust桥在42组、161次实际请求上与未改动的原版
+classifier和完整文件状态一致，另10项std I/O、rustix、UTF-8、Serde、clock String
+panic payload及原锁展开测试通过。第一次测试装配遗漏原try_lock_path依赖的
+E0425失败保留；修复仅补齐原函数声明，没有改原操作或classifier。
+
+真实Worker保留全部原测试，最终新增9项候选测试；首轮8项版本的实际flush测试在当前执行器中
+被原子进程回收路径阻断，自己的procfs thread-children接口返回ENOENT。
+这些失败不算通过，也不通过忽略ENOENT、放宽截止时间或成功stub消除。
+单独与组合profile的实际构建、最终ELF、完整原测试与负控分别记录。
+旧TaskLock的109项输入保持逐字节一致。分布式源码清单1843→1943，原条目零删除；
+独立源码包入口真正编译include_bytes清单、逐字节提取无.git源码，再构建双原生
+profile并核对最终ELF。具体观察见[本批资格记录](../../hia/qualification/worker-ack-append-consumer-20261212/README.md)。
+
+Serde私有错误通过固定负向诊断片段的公开API构造真实错误类型，不重放journal或
+业务操作；诊断位置仍有线性时间成本。最终Rust边界另修正Ack和TaskLock的NUL
+路径错误：固定非法诊断路径取得标准库原有常量错误，保留Debug、get_ref/get_mut、
+source与into_inner公开行为；不传入真实journal路径。新精确对照与源码包观察独立记录，
+不把修复前整套Worker失败改写为通过。panic源位置及分配失败等价性未接受。
+原26个Rust包仍保留，九个总门仍OPEN。下一段继续事件／进度追加与共享journal
+owner组合；私有自动／手工提交的共享互斥体、完整Node与原栈退役仍需独立闭合。
+
+## 2026-12-12 — TaskLock 接入真实 Worker flush 消费路径
+
+完整原生TaskLock通过显式feature/profile接入真正的process_submission_record。
+原flush函数体、main.rs锁实现和全部原测试逐字保留；同一个原生guard覆盖完整操作，
+成功、错误返回及调用方unwinding均释放一次，失败不回退重做Rust操作。确定性静态archive
+绑定109项输入、两个实际HIA对象、固定编译器和最终Worker的RX/RW布局。
+
+四种普通C/C++静态消费者、五项Rust/native flush接线测试及改动两包严格Clippy通过。
+完整组件原版对照为任务锁6/6、Ack追加7/7、类型化手工提交8/8。自动提交原版inode
+窗口被当前环境ptrace EPERM拒绝；默认Worker383项中347通过、36项原descendant
+cleanup失败；完整workspace Clippy原Node编译被SIGKILL终止。失败原样保留，完整
+profile/CI继续独立验收，不改测试、不跳过失败、不延长限额。详见
+[本批接线记录](../../hia/qualification/worker-task-lock-consumer-20261212/README.md)。
+
+下一段优先将完整Ack追加owner接入实际flush，再推进事件／进度追加；私有提交三入口
+必须共用同一个mutex/cache，完整错误诊断和时钟panic差异仍须独立闭合。
+登记仍为558 kernels／186 foundations／988 HIA，26个原Rust包保留、0退役、九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 完整 Worker 事务与任务锁组合继续集成
+
+本批接入完整 Ack 追加、私有自动提交、类型化手工提交和任务锁生命周期四个原生 owner。
+手工提交保留任意合法 UTF-8 输入、两个模板先于真实时钟、完整 SubmissionRecord JSON
+先于原有追加检查的顺序；raw manual、automatic、typed manual 共用单一 mutex 与 statx
+cache。任务锁保留原 Unix 父路径／文件名回退和完整 u64，析构先显式解锁再释放 File，
+包括存在重复文件描述符时的原锁生命周期。
+
+执行环境重置后重新构建、保留了当前源码对应的实际观察：Ack 四种 C/C++ 共468次调用，
+手工提交712次 Direct／Selfhost 值调用、234个原生场景、四种连续客户端和5组真实跨入口
+互斥等待；任务锁76项完整路径输出与14项拒绝、38个文件系统／生命周期场景和四种客户端
+通过。先前丢失的本地收据不作为本次通过证据；完整 Rust 原实现对照、最终提交仓库门与
+整套 Worker 1200秒资格仍需独立完成。详见[本批证据](../../hia/qualification/worker-owner-integration-20261212/README.md)。
+
+新增29项专用方法进入现有 Worker CI 发现及 always 保留的证据上传。37组、原1200秒和
+60秒限额保持原值。当前558 kernels／186 foundations／988 HIA，26个原Rust包保留、
+0退役、九门OPEN。没有以有限模块的本地通过替代整链／模型效果／发布资格。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 共享解析器真实HIA优化与完整33项对照
+
+编码器最终提交d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3已由管理员正常快进发布。
+其13项精确仓库门、393项保留Worker测试及43项负向来源控制全部通过；47,374追踪项／
+7,737,048,892字节和10,483本地链接核验通过。独立干净detached提交重新执行完整21项
+编码／追加测试，168.162秒unittest，4877资格输入与完整树前后不变。
+
+共享解析器18个HIA函数仅修改sp_string及sp_utf8：普通字符串段批量复制、ASCII游标以
+块参数传递，完整转义、surrogate、延后UTF-8准入、ignored值及错误位置保持原语义。
+四个实际产品重新绑定单一固定source／Core／wire／object／text，并完成严格链接读回。
+8项旧新HIA控制比较6684对完整输出和scratch；5项CI／来源整合控制通过。
+
+在独立detached d6加精确14文件候选上，state／Ack／ingress／submission／snapshot
+原版及辅助控制共33项通过：209.294秒unittest／258.278秒完整进程，4883输入不变。
+两份原样64 MiB／100000记录快照native实际17.185607／17.223391秒通过原60秒界限，
+配对原版0.842288秒，全部字段、摘要及pack相同。旧60秒失败和40.922秒诊断仍保留；
+此结果不替代整套Worker、跨目标或原服务预算资格。
+
+完整原版对照、固定产品、1067文件证明归档与旧失败见
+[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+解析器完整证明在执行环境恢复前已保存；未冻结事务从检查点恢复后重新执行。
+新整合提交继续执行自身精确仓库门；自动／手工提交和Ack追加分别完成原版资格后接入。
+
+登记仍为557 kernels／182 foundations／979 HIA，26个原Rust包保留、0退役、九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 只读资格检查的 detached HEAD 修正
+
+新增三个字符串辅助测试在detached HEAD下误调用开发分支前置检查，实际在原生调用前拒绝。
+现在只读资格使用项目既有`--audit`，开发／暂存／推送规则保持原要求。含待集成解析器的
+真实detached候选12项辅助控制全部通过，39.037秒unittest／39.215秒进程，全部来源区间
+不变。原21项旧来源与失败记录保持独立，发布子提交继续执行自身13项源检查和完整只读21项。
+本轮只修正资格入口，不修改HIA运行语义、固定编译器、任何测试选择或时限。
+
+## 2026-12-12 — 共享 JSON 普通字符串段的真实 HIA 优化
+
+已发布 `8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a`：精确提交13项仓库检查全部通过，
+393项保留Worker测试与43项负向来源控制通过，47,348个追踪项／7,736,076,446字节全部
+核验。该提交随后重新执行手工提交7项与自动新记录7项，14项实际通过，46.017秒unittest／
+46.184秒进程，4875个资格来源与29个冻结文件前后不变，再由管理员正常快进发布。
+
+共享 Ack／日志编码的 ja_string 现在按连续普通字节段执行一次容量与错误检查、一次真正
+HIA buffer.copy_range，减少逐字节重复读取与写入缓存。所有完整输出和私有scratch字节、
+溢出、黏着错误和转义顺序保持原值。固定编译器及所有原语义限额不变；来源、Core、wire、
+实际对象和指令文本仍各绑定一个精确值。保留完整历史HIA函数作为实际机器码比较来源。
+
+完整Ack编码5项、日志编码6项、日志追加6项和新旧HIA对照4项，共21项实际通过；
+该独立执行耗时159.462秒，7198个来源不变，原encoder240秒及append/control60秒限制不变。
+合并后的5项发现／CI／源码覆盖控制也实际通过，4877个来源前后相同。资格与发布证据继续
+收于[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+较早完整Worker的1200秒失败仍保留；解析普通字符串段、UTF-8循环和完整Ack／自动事务
+继续分别执行实际原版对照，再进行完整冻结Worker的集成运行。
+
+本批优化不增加登记组件：仍557 kernels／182 foundations／979 HIA；26个原Rust包保留，
+0退役，九门OPEN。本文件继续是唯一开发计划。
+
+## 2026-12-12 — 私有手工提交事务与自动新记录值
+
+继时钟提交 `5d0d6c8cb2e8d28830589b4c065ee043abd93e64` 之后，加入完整私有手工
+提交 owner：同一进程单例锁、inode flock、隐私元数据、后置64 MiB界限、旧日志末字节、
+实际追加／同步／命名inode检查保持原顺序。业务决策由真正 HIA 执行，平台 ISA 边界明确。
+完整7项实际通过，85组原版／原生比较、9组实际64 MiB容量、33项HIA政策、跨路径单例互斥、
+三组inode阶段及四种普通C/C++客户端均完成，26.651秒unittest／26.709秒进程。
+旧失败保留；较早unlink造成nlink隐私拒绝，后置rename控制现在等待真实元数据与成功fsync。
+
+自动新记录值kernel完成预时钟承诺绑定、完整命令模板、nonce Some(task_id)、u128 JSON
+及原后置容量检查。其完整7项实际20.259秒unittest／20.395秒进程通过，841个物化来源
+与41个组件来源前后不变。保留3233条观察、原Rust实际时钟401例与明确u128值边界412例。
+67,108,881字节输出缓冲区包含37,575字节JSON及完整未改尾部，不把它称为64 MiB JSON；
+原worker的1..4096字节界限不变，实际超大非法字段被拒绝。
+
+合同及完整证据见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+手工组件96个来源中94个与当前基底一致，两个元数据／资格辅助文件存在变化；合并后的精确
+提交将重新执行完整手工7项与自动新记录7项。此前两组独立PASS不替代这次集成或整套Worker。
+自动事务必须继续复用同一单例与metadata cache，将完整重放、命名inode、承诺先于时钟、
+新记录和耐久追加连成同一次持锁操作。allocator/panic/unwind、完整Worker/Node、跨目标、
+服务预算、PoN和模型闭环仍按真实阻塞项推进；不据组件数宣称全仓完成。
+
+当前登记557 kernels／182 foundations／979 HIA；26个原Rust包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 原生时钟与完整 u128 毫秒转换
+
+在已发布 `5c728b939f59e69740d66ee77dd88b34c034e56b` 之后加入真实 GNU/Linux
+CLOCK_REALTIME owner。平台边界只负责实际时钟调用与生命周期；完整有符号秒、纳秒截断、
+纪元前归零和 u128 毫秒换算由真正 HIA 执行。完整6项实际测试通过，进程20.046秒，
+4845个来源输入前后不变，包含原始 Rust1.95 now_ms、两个原生后端、普通 C11/C++17
+调用者、真实当前时间、实际时钟 ABI 故障及恢复。合同与证据见
+[时钟 owner](../../hia/platform/worker_clock/README.md)和
+[本批执行记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+原 Rust 时钟读取失败会 panic；私有原生接口明确返回非零 errno，不把失败伪装成零时间，
+也不据此声称 panic/unwind 等价。固定原 ELF 规则保留；平台 profile 只增加两个审阅过的
+实际导入，真正 HIA 对象继续执行原 profile。整合调用者、私有事务和 Ack 追加仍需各自资格。
+
+5c728b9 的完整 Worker 集成实际在原定1200秒期限终止。247项被选择，226项完成执行；
+快照的完整64 MiB原生调用触及60秒，日志追加初始化的超大记录调用也触及60秒，不能记为
+整套通过。原始失败、未启动方法、部分模块回执与未完成父级验证分别保留。正在优化共享
+HIA字符串编码和解析的重复状态读取，测试范围、37外部分组及全部原期限保持不变。
+
+当前登记556 kernels／181 foundations／976 HIA；26个原 Rust 包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 自动私密提交的完整参数准入与保留记录重放
+
+在已提交 `71e0de9a042b26915f039737a4a0c42baaae0c44` 之后继续组合实际 HIA 业务。
+新的 automatic-submission-replay 原生 kernel 保留原参数检查次序，完整准入64 MiB
+历史并解析每条 SubmissionRecord；较早命中不能遮蔽较晚无关坏记录。identity、nonce、
+完整命令模板、承诺哈希和重复记录冲突都由真正 HIA 执行，完成全扫描后才发布私有盐决策。
+原函数没有记录数上限，因此100001条完整记录也实际比较，不添加100000条限制。
+
+完整7项原版／原生对照实际通过：363个普通向量在两个原生后端执行，6个完整大输入
+与原Rust前缀比较，另有7次真实大输入原生调用。unittest32.551秒、完整进程41.600秒，
+6951个现存来源输入及冻结的5个文件前后相同，旧失败记录保留。
+证据与合同见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+原版对照范围明确是未改写的参数检查与完整重放前缀；不把它计成整个自动提交函数。
+后续组合须在文件副作用之前做参数准入，在同一进程单例锁和inode flock内扫描，返回
+保留记录前检查命名路径dev/ino，再分别闭合时钟、新记录、追加与sync尾部。下一次冻结
+提交的完整Worker集成仍须实测，37外部分组与1200秒预算不变。
+
+当前登记555 kernels／180 foundations／974 HIA，26个原Rust包全部保留，0退役，九门OPEN。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — 完整承诺摘要、事件追加与运行环境差异修复
+
+在已发布的 `b1f437345c9ea1fa965b97e5a5ef83303ac8869e` 上继续组合真实 HIA 业务。
+新的 commitment kernel 流式生成原格式 `task_id|result_hash|salt|worker` 的 SHA-256
+及小写十六进制，保留完整 u64、UTF-8、空串、NUL 和大字符串；不添加调用者原本没有的
+十六进制限制，不通过宿主业务函数代理。完整事件／进度追加先执行真正 HIA 记录编码，
+再调用已准入的日志追加 owner，保留原文件副作用顺序、64 MiB 与100000条后置界限。
+私有 SubmissionRecord 事务和时钟相关 Ack 追加保持独立，不据此宣称已经完成。
+
+独立原始 Rust 1.95.0 对照中，承诺摘要6项、事件／进度追加6项均实际通过；完整记录、
+原始输入、普通 C11/C++17 调用和失败观察见[本批记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+固定编译器、37个外部分区、完整测试选择和 general-worker 的1200秒预算保持不变。
+
+已发布 b1f4373 的完整 Worker 检查实际耗时831.099秒：226项被选择，219项通过，
+两个初始化错误阻断7项，不能记为完整 PASS。对实际 libc 2.39／2.41／2.43 的精确二进制
+审阅发现目录构造失败后的 cleanup errno 语义不同。两个原语与两个消费者现在绑定单一
+已审阅 libc 身份和对应固定图像，未知身份拒绝；旧图像保留。描述符检查改为从实际继承
+的可执行文件描述符推导角色，并同时检查原版／原生 filter 与真实 /proc 所有权。
+
+SQLite 对照继续使用原始1710文件、原 Git tree、原 witness 和逐文件摘要，新增可复现的
+完整冻结归档；当前 SQLite crate 与 Cargo 输入仍单独绑定。历史导入只更新已审阅的
+无关 ingress 认证接线全文身份，三个实际提取依赖的1178字节保持原值并加独立 pin。
+这两组完整10项原版对照已通过，4805个来源输入前后相同。既有固定 Rust 真实二进制
+选择步骤也用于 SQLite 作业，保留原失败和权限准备失败记录。
+
+Finality 的审阅 C 桥保留编译器 fortification 与 stack protector，使用单独的 C 平台 ELF
+profile 接纳两个确切 guard imports；全部原 ELF 结构、导出及拒绝检查不变，真正 HIA
+对象的原检查不变。三项 profile 控制与两项 shadow／availability 原版对照先通过；
+文件 observer 的确切 checked-formatting import 修复后，剩余三项完整文件原版对照
+实际94.113秒通过，4799个来源输入不变，保留首轮5通过／3未启动的失败记录。
+已发布 b1f4373 的全仓47218项／7730777530字节来源和10398个本地链接检查也已通过。
+新的完整冻结候选必须重新执行集成检查，独立通过不替代它。
+
+当前登记554 kernels／180 foundations／973 HIA；26个原 Rust 包全部保留，0退役，
+九项全项目门仍 OPEN。完整私有提交、自动重放、Worker／Node 接线、跨目标、allocator／
+unwind、独立 loader、服务预算、PoN 和模型闭环继续按实际执行证据推进。
+本文件继续是唯一开发计划。
+
+## 2026-12-12 — ingress 快照、Ack 文件查询与完整显示模板
+
+沿用 `529f8ebfef49fd0c82df925dd3e78c06f0a2b95e` 的现有 HIA 开发分支，本批补齐
+三个具体组件调用链。ingress 快照完成原始文件准入及所有记录的 HIA typed decode 后，
+再对同一份仍被持有的原始字节执行 HIA SHA-256；不重新打开文件或对重编码 JSONL 求摘要。
+只读拥有视图保留全部字段，私有摘要尾部不改变 ingress packer 合同，失败不发布部分快照。
+
+完整 Ack 查询连接真实文件读取、全部记录解析、HIA accepted 过滤、完整 u64 排序／去重
+及 membership。任何 accepted 记录都保留其任务 ID，后续 rejected 不会撤销它；较早
+命中不能掩盖较晚解析错误。完整 commit/reveal 显示模板的文字、数字、空格及引号均由
+真正 HIA 生成，保留原字符串语义、完整 u64 和写入前容量检查，不继承旧单 token 64 KiB 限制。
+
+文件系统、分配、只读保护、清理和六标量 ABI 调度仍是审阅的平台 ISA 边界；HIA 对象
+构造器不构成平台指令的 HIA 语义证明。未切换生产 Worker／Node，未退役原包。原 Rust
+函数、锁定依赖、真实机器码执行、来源围栏、原始失败及独立 C/C++ 调用继续保留。
+
+新增测试进入既有 general-worker 分区和 always-retained 观察目录；外部仍37组、原1200秒
+预算、原测试、源完整性门及工作流大小上限均不变。全批资格以冻结源码的新执行为准，
+独立组件 PASS 不替代完整分区 PASS；具体执行见[本批观察记录](../../hia/qualification/worker-journal-composition-20261212/README.md)。
+
+重新读取基线 GitHub run `48856391015` 的实际 general-worker 工件，确认23个错误中
+包含两个准备缺陷：`rustc` shim 被解析为 `rustup`，只读 qualification 在 detached HEAD
+误用开发分支准入。Worker 作业现在先使用既有固定1.95.0真实二进制安装／PATH步骤；
+只读 qualification 显式使用既有 `--audit` 模式。开发、暂存、推送及来源围栏没有放宽；
+保留原失败命令和输出，修复后仍须执行完整分区。
+
+当前登记553 kernels／179 foundations／971 HIA，26个原 Rust 包保留、0退役，九门 OPEN。
+完整 Worker／Node 接线、typed append／私有提交事务、allocator／unwind、独立 loader、
+跨目标、服务预算及 PoN／模型闭环仍须各自验证。本文件继续是唯一开发计划。
+
+## 2026-12-11 — 完整日志序列化、typed read 与 Ack 集合
+
+第三批已按真实提交 e0a9ffc2090f96af0496e0bc2dafaf02c228fce9 正常快进发布；
+其 Ubuntu 24.04 完整 general-worker 172 项通过，仍为原 1200 秒预算。
+第四批沿用这份源基线，增加 AckRecord 序列化、WorkerEvent／ProgressRecord／
+SubmissionRecord 三种日志序列化、完整 SubmissionRecord 解析、完整 Ack／ingress
+typed-read 平台 owner、ingress 视图打包，以及 accepted task 集合和 membership。
+
+业务过滤、排序、查询、字段解析和序列化均由真正 HIA 执行。typed read 复用实际
+raw-reader、HIA 行跨度计划和完整解码对象，保留文件准入先于 typed decode 的原次序，
+返回包含所有字段的只读拥有视图。系统调用、分配与六标量 ABI 调用保持明确的
+审阅平台 ISA 边界；不把构造器当作已经消除该边界的证明。
+
+六个独立模块共有 31 个实际测试方法；还保留进程控制器的五项覆盖／receipt 测试。
+完整 integrated-source 运行使用同一 general-worker 分区内两路独立进程调度完整模块，
+记录全部 selected IDs、实际 start／finish、每次 NativeModule build／call 和原始实现
+对照。完整嵌套 receipt 与日志进入原 always-retained 观察目录。既有 37 外部分组、
+1200 秒总预算、所有原测试和源完整性门保持不变；不靠加时或省略测试过门。
+
+本次 admission 只登记已独立验收的源和即将执行的集成候选；第四批仍须新的完整
+冻结源运行。独立 lane PASS 不冒充本批集成 PASS。登记数为 552 kernels／177
+foundations／968 HIA，26 个原包保留、0 退役，九项全项目门继续 OPEN。snapshot
+digest 的后续组合、独立 loader 历史门、allocator／unwind、跨目标与 Worker／Node
+激活仍各按实际证据推进。本文件继续是唯一开发计划。
+
+## 2026-12-11 — 完整记录解析、编码与日志事务组合
+
+本批继续把 Worker 日志路径中的业务语义改写为真正 HIA：WorkerState、完整 AckRecord、
+22 字段 MessageIngressRecord 与五字段嵌套 provenance 的解析，以及完整 ingress JSONL
+编码、原始日志 SHA-256 比较和 Rust lines/trim 等价的行跨度计划。WorkerState 的业务
+汇编改为真正 HIA 对象，保留明确的 ABI 桥；固定编译器及其容量限制未修改。
+
+完整 Linux append 保持原有新行／Value admission、文件副作用、历史验证与后置容量
+检查次序；完整 replace<MessageIngressRecord> 保持先编码、快照锁、原始读取、摘要
+比较再原子替换。两者复用实际 HIA 产品；操作系统、分配与平台调用顺序仍保留审阅的
+x86-64 边界，不把 HIA 构造器等同于全部业务源码已改写。原 Rust 声明、旧失败和
+所有独立原始实现／新实现观察均保留。
+
+独立验收已经覆盖：完整 Ack 解析 16824／16832 组 Direct／Selfhost 对照；完整 ingress
+解析 17861／17869 组；编码 974 次观察；摘要 534 次观察；逐行计划 471 次观察；
+实际 64 MiB 边界、100000 记录、完整 u128、深层未知字段及普通 C11／C++17 调用。
+本次集成源码仍须新的完整 general-worker 运行；独立 lane 的 PASS 不冒充集成 PASS。
+
+新测试沿用现有 general-worker 分区、37 组、20 分钟预算与 always-retained 证据路径。
+声明为 546 kernels／176 foundations／961 HIA 文件；26 个原包仍保留、0 退役，九项
+全项目门继续 OPEN。完整 typed read 的平台组合、后续 Worker/Node 接线与原包退役
+仍按各自证据门推进，不因局部组件已完成而关闭。
+
+[本批来源、完整失败与独立证据](../../hia/qualification/worker-journal-typed-records-20261211/README.md)
+记录独立结果和后续集成执行。本文件继续是唯一开发计划。
+
+## 2026-12-11 — Worker 日志事务与真正 HIA 解析组合
+
+## 2026-12-11 journal object reference storage portability
+
+The integrated transaction candidate now retains GNU as raw objects and an
+explicit zero-padding storage conversion. Every instruction, constant, symbol,
+relocation, section flag and runtime alignment stays unchanged; the complete
+writer and next-task object pins and actual HIA constructors are unchanged.
+The independent seven storage tests passed on the authoring host and admitted
+Ubuntu 24.04/glibc 2.39. Ubuntu writer tests passed four of four; after restoring
+one exact declared static fixture omitted from the isolated transfer, the
+next-task and ordinary C11/C++17 tests passed two of two with 68 client calls.
+The earlier missing-input failure and disk-exhausted full-group attempt remain
+retained. These targeted results do not substitute for the integrated full group.
+
+The current full-group run, original 1,200-second budget, source equality, raw
+observations and remaining gates are recorded in
+[the transaction acceptance record](../../hia/qualification/worker-journal-transactions-20261211/README.md).
+The storage helper remains in the existing general-b test partition; journal
+business tests remain in general-worker. The global source map also binds the
+helper contract and the declared task-state static object fixture. No original
+Rust package is retired, no production activation is accepted, and all nine
+project gates remain open.
+
+
+读取器现在把完整 64 MiB／100000 记录的 UTF-8、空白行、末尾 LF 与拒绝顺序交给
+真正 HIA 流校验器的机器码执行。读取、锁、metadata、映射和系统调用仍是显式审阅的
+平台 ISA 边界；HIA 字节构造器的证明不冒充平台指令语义证明。旧读取批次与构造器
+首次失败均保留，当前组合重新构建并验收原实现对照、公共调用方与证据读回。
+
+纳入完整原子写入、路径锁和 next_task_id 的受限平台实现。next_task_id 的普通原始
+实现／新实现观察与新 C11／C++17 公共接口调用分别保留。新调用方只加载可信构建
+产物并使用自有有效缓冲区；历史独立 loader 门和此前暂停的实验保持原状态，不能
+将这组普通调用升级为那些门通过。
+
+新增真正 HIA 的 serde_json::Value admission：复用 HIA 数字与软件 binary64 内核，
+保持严格字符串、重复键值先后验证、有限数值、默认递归深度与准确行列诊断。入口
+不提前施加日志的 64 MiB 限制；超过该大小的实际单次 Selfhost 调用已纳入对照。
+它只验证一个值，不构建 Value 树；完整 append／decode／replacement 及分配失败
+语义仍需组合验收。
+
+全局资格来源捕获补齐 platform/storage 的链接映射、链接脚本、include 与 JSON
+构建资料，保留所有先前输入。新增测试继续归属 general-worker，五条新增证据路径
+进入现有 always-retained 目录；37 组、20 分钟作业预算与 workflow 大小限制不变。
+
+[本批来源、独立观察、失败与当前组合验收](../../hia/qualification/worker-journal-transactions-20261211/README.md)
+分别记录。登记为 539 kernels／174 foundations／952 HIA 文件；26 个原包继续保留、
+0 退役，九项全项目门仍 OPEN。本文件保持唯一开发计划。
+
+## 2026-12-11 — Worker 日志完整字节域与原生读取接续
+
+新增 HIA 流式校验器覆盖原 `read_locked` 的完整 64 MiB／100000 非空记录字节合同，
+保留跨 chunk UTF-8 解码、精确错误位置、Rust Unicode 空白、空 chunk 与 CRLF 行为，
+并按 byte capacity、terminal LF、UTF-8、record capacity 的原顺序拒绝。连续状态由
+调用方私有持有；它不是可接受外部声明的文件来源或 Node 权威证明。原 64 KiB／64 行
+framing 内核仍保留其既有范围。
+
+接续已有未发布的 `worker_journal_read` 实现，完整读取通过真实描述符、metadata、
+seek/read、固定 500 ms 共享锁、前后两次命名文件检查以及独立只读结果完成。完整
+Rust 对照、普通进程协议、C/C++ 调用方与来源读回是该 owner 的验证要求。HIA 生成
+Linux ISA 的系统调用边界仍明确受信；新增纯 HIA 字节校验器与该 owner 分别登记，
+不把尚未完成的组合称为已接线。
+
+全局 CI 来源捕获现在统一登记 platform/storage 的所有 C 接口头文件，保留原有来源，
+避免新增公共 ABI 被遗漏。新增日志测试归属既有 general-worker 分片，完整读取证据
+进入原 always-retained 路径；37 组、20 分钟作业预算及 490000 字节 workflow 限制不变。
+
+[本轮实际执行与保留失败](../../hia/qualification/worker-journal-continuation-20261211/README.md)
+区分先前观察、执行环境中断及最终源码上的新执行，不用旧补测替代完整资格。
+登记为 538 kernels／171 foundations／948 HIA 文件；26 原包保留、0 退役，九项全项目
+门仍 OPEN。完整 append／replacement／durability、Worker／Node 接线、分配／unwind、
+跨目标与原整套退役继续各自验收；本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot 晚期 SQLite 返回与真实清理链持续强制证据
+
+[六个真实场景、原始失败与返回路径审阅](../../hia/qualification/snapshot-late-sqlite-required-20261210/README.md)
+在已强制的 public-custody、held-WAL、完整 RowStream、Snapshot arena 与分配失败控制之后，
+增加六个必须实际执行的 SQLite 场景：原生与原 Rust 各自的正常、COMMIT progress 中断、
+COMMIT authorizer 拒绝。观察器转发真实参数、返回和 errno，使用 SQLite 的正常 callback
+接口；未替换 provider/SQLite 返回值、伪造成功控制或修改生产 HIA、driver、provider、
+原 Rust 与 Cargo.lock。测试 C 与来源合同位于既有测试捕获范围，未放宽全局源清单。
+
+原生真实 seal/info 与完整六行、16 MiB value、隐藏 heap 前缀逐字对照原 Rust；
+post-seal provider 操作通过 raw trace 字节偏移绑定到实际 SQLite 调用。中断真实返回
+COMMIT step=9、FINALIZE=9；授权拒绝真实返回 prepare=23。错误路径不发布候选，
+真实清零 row heap 并分别回收两项／一项资源；原 Rust 真实 ROLLBACK 后关闭。
+所有实际 CLOSE 都为0，不将成功关闭写成独立关闭错误。
+
+SQLite 3.54.1 的完整固定源码、实际编译选项、原始依赖与 HIA provider 对象均有来源证明。
+只读审阅保留 DONE→FINALIZE 返回路径、正常／错误清理及全部7个清理／析构调用点。
+DONE 后成功终结和有效独占零 statement 时成功关闭，均为有明确前提的源码解释，
+并非独立错误执行。原 Rust Rows 的 reset 路由来自固定源码审阅；本轮未包装 reset，
+新增 row.rs 也未冒称已进入原 producer 的编译前后围栏。
+
+包含父级五项 CI 源修复的完整生产分片已实际通过11项，随后28项项目边界通过；
+总耗时664.479秒，原20分钟预算未变。4470项源保持不变，10次实际构建（2 direct、
+8 selfhost）、5个原 oracle 围栏及生产原始日志读取器均通过。五个明确拒绝回归先真实
+执行前置控制再拒绝后续入口，整体必须 FAIL；原始目录放置、栈保护导入、未触发的
+heap-limit 尝试、嵌套 trace 假设与来源捕获失败均保留。最终父级与唯一计划 pin 后的
+运行、归档读回和发布门禁见证据，不将此前来源冒充最终来源。
+
+本增量的 SQLite 状态仅为 SCOPED_RETURN_CHAINS_PASS；strict Snapshot 仍 FAIL，
+late-sqlite-failure 保持 INCOMPLETE，guarded-carrier-lifetimes 与 negative-source-integrity
+仍开放。原文既未被改成“每类 SQLite 错误都必须注入”，也未被单条成功错误链自动闭合。
+独立 CLOSE 与 post-scan SELECT-FINALIZE 错误未观测，第三方 SQLite C 未冒称纯 HIA；
+Node、hosted全37组、激活及退役仍需独立完成。537／170／946库存、26原包保留、
+0退役、九门OPEN及唯一开发计划保持不变。
+
+## 2026-12-10 — Bench Unicode 无值开关诊断范围对齐
+
+[原始失败、完整主进程门与逐成员读回](../../hia/qualification/bench-unicode-scope-20261210/README.md)
+保留 hosted 99 项执行中的原失败：原生 `--help=é` 已按现有无值开关合同输出与
+原 Rust 一致的 Clap unexpected-value 错误，另一测试却要求 OUTSIDE。现仅修正
+该测试期望与较早文档的范围描述，不改原生解析器、诊断器、原 Rust 或已承诺范围。
+
+`--profile=é`、`--persist-profile=é`、`--help=é` 均明确与完整原 Rust 对照 exit、
+stdout 与 stderr 字节；保留 `--workload=é`、`--strategy=é` 的范围拒绝，并补充
+两者分离参数形式。原 50 个主进程方法、完整 attached-flag 矩阵、Unicode 数值、
+错误优先级、字节容量、终端与环境边界全部保留，未以删测、缩域或延长预算消除失败。
+
+冻结父 180da966 上的未改测试实际复现 1 项失败，随后完整 50 项在 121.686 秒通过，
+记录 11517 次普通进程运行，4455 项来源前后相同。九个 HIA 编译部件逐字不变；
+私有 profile 路径不同使两次整 ELF 不同，未声称整镜像相同。继承 Snapshot V9 的
+最终集成版本仍须完整重跑此主进程模块；精确来源、原始日志、28 项项目边界、
+Markdown 与发布预检结果以链接证据为准，不把前次通过冒充后继提交的执行。
+
+原 git archive 30 秒预算保持不变。准备阶段用独立 Git metadata 与标准 alternates
+读取相同 commit/tree，准确核验归档 1715 个成员的 mode 与 blob；不更改共用 Git
+配置，也不把已备齐的原 oracle 子树扩大声称为全仓历史对象完整。原 hosted 日志、
+稀疏对象准备失败、未改前失败和最终执行记录全部保留。
+
+该修复只闭合本次普通 Bench 主进程诊断期望矛盾；未执行的其他 Bench 模块、hosted
+全分片、完整 Bench owner 与激活仍需各自资格。537／170／946 库存、26 原包保留、
+0 退役及九项全项目门 OPEN 不变。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot 自身 arena 搬迁与真实分配失败强制门禁
+
+[原始内核观察、失败传播与未闭合边界](../../hia/qualification/snapshot-arena-allocation-required-20261210/README.md)
+在现有 public-custody、held-WAL、完整 RowStream 三项控制之后，强制执行 Snapshot
+自身的 arena 搬迁及分配失败控制。资格观察器链接既有三个生产对象，保持真实六个参数、
+返回值和 errno；不改生产 driver、HIA、SQLite provider 或原 Rust。全部观察器输入已进入
+生产 workflow 的源捕获，最终来源围栏同时包含实际加载对象、原 oracle 与内核 tracer。
+
+实际 Snapshot 用六条完整原始行，观察 heap 的三次及 output 的两次真实 mremap 搬迁，
+逐字保留旧映射、pending owner 记录和 SQL continuation，并证实下一次调用只增长
+buffer 后重试同一 row 命令，其间没有消费 SQL。严格控制原文要求保留 reachable pending
+offsets，并未要求非零 pending 搬迁；实际 267 次非零 pending 观察均不在增长时。
+完整 18 个 native 源／include／carrier、81 个 coordinator 和68个row函数绑定的可达路径
+审阅解释该不变量，未修改私有状态来制造非零搬迁，也不把该审阅称为形式定理证明。
+
+三个独立真实 worker 只对自己的 RLIMIT_AS 设置并恢复资源上限，分别观测 heap growth、
+output growth 与结果发布 malloc 的真实 ENOMEM。内核原始 trace 确认限制及失败；
+真实 driver 返回103、后续调用104，实际 SQL reset、五处私有区清零、两个 row 映射释放
+均按各自阶段核对。结果发布时的 allocator fixture 仅作用于该资格 worker，不改变生产
+分配策略；资格观察器没有伪造 NULL、errno、SQL 结果或成功控制。
+
+完整生产三模块首次十项执行已实际通过，9次构建由生产证据读取器验证，4462项源保持
+不变；最终精确计划 pin 后的重跑及所有原始失败由链接证据逐项记录。四个明确拒绝回归
+先真实执行前置控制，再拒绝后续入口，整体必须 FAIL，先前成功不会掩盖后续失败。
+
+本增量仅令上述五项 scoped control 通过。strict Snapshot 仍为 FAIL，余下
+late-sqlite-failure、guarded-carrier-lifetimes、negative-source-integrity 三项分别开放；
+既有 RowStream 的物理资格未转借给 Snapshot。Node、hosted全37组、激活与退役仍须
+独立完成。原20分钟作业上限、37组集合、537／170／946库存、26原包保留、0退役及
+九门OPEN保持不变；本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot 强制完整既有 RowStream 门禁
+
+[完整执行、原始物理观察与失败传播](../../hia/qualification/snapshot-stream-required-20261210/README.md)
+在当前 Snapshot 的 public-custody、held-WAL 两项实际控制之后，强制调用未修改的
+StateImportRowStreamOwner 完整资格入口。必须完整执行十个控制、22 个原 Rust oracle
+案例与3个SQLite案例，并同时取得真实 semantic／physical PASS。Snapshot 与该完整门
+绑定相同的逐字 row 函数源和生产 provider；结束时重新核验全部 stream 来源与原生镜像。
+
+真实结果只允许三个对应控制进入 SCOPED_CONTROLS_PASS。完整 stream 入口若被拒绝，
+此前实际 public-custody 和 held-WAL 的通过不能掩盖该失败；held-WAL 失败也不能让
+stream 被标成已执行。两个拒绝控制先真实执行其前置阶段，再明确拒绝后续入口，分别
+保留真实成功记录和整体失败，不以 mock 的返回值充当成功原生或物理证据。
+
+Snapshot 内嵌 row 对象与独立 RowStream owner 的程序头／链接布局不同；本增量校验
+相同函数源及各自实际镜像，并不声称两份 ELF 逐字相同。完整 RowStream 的真实 kernel
+mapping／allocation 控制只证明该 owner 自身，不会替 Snapshot carrier、arena 或
+late-SQLite 边界取得物理资格。原独立 stream 测试保留且未改写。
+
+早先独立完整 stream probe、初版五项执行和最终三模块七项生产命令均按各自源码保存，
+最终状态与原始证据以链接报告为准。strict Snapshot 仍为 FAIL，余下五项为 native arena
+relocation、native allocation failure、late SQLite failure、guarded carrier lifetimes
+与 negative source integrity；Node、hosted全37组、激活和退役继续独立闭合。原20分钟
+作业上限与37组强制集合不变，537／170／946库存、26原包保留、0退役及九门OPEN不变。
+本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot held-WAL 每次强制资格
+
+[最终执行、初版原始证据与明确失败控制](../../hia/qualification/snapshot-held-wal-required-20261210/README.md)
+把现有真实 held-WAL qualifier 接到 canonical Snapshot 资格入口。每次重新构建原 Rust、
+生产 provider 与原生 owner 后，完整 public-custody 和 held-WAL 必须依次实际执行；
+同一生产共享库与三个对象身份必须相同，不能用另一次 probe 的成功回填。
+
+真实原 writer 只在原生 reader 已固定 metadata 并到达暂停点后提交，旧 reader 必须
+读完六个 predecessor rows，新 reader 必须读完五个 successor rows。强制检查 15 次
+native public 调用、5 次原实现调用、进程成功／无 timeout／无 stderr／自有组消失，
+以及源代码、生产对象、清理与暂停／提交／恢复时序。已有 public-custody 的 12 控制、
+132 次 native 调用与 21 次原实现调用全部保留。
+
+新增拒绝测试先完整实际执行构建与 public-custody，再明确拒绝 WAL qualifier 入口；
+它只验证失败传播，不冒充成功的 WAL 证据。早先 SEMANTIC_PASS 不得掩盖 held-WAL
+异常；结束时任一来源 fence 失败必须把已有 PASS 降为 FAIL。负例保存在现有
+always-retained Snapshot 目录内，新37分片计划自动包含全部新增方法。
+
+初版完整六项实跑与最终代码差异均保留，最终原始生产命令、精确源码与结果以链接报告为准。
+报告只允许 public-custody 和 held-wal-interleave 两项真实控制形成 SCOPED_CONTROLS_PASS；
+strict 仍为 FAIL，native arena relocation、allocation failure、late SQLite failure、
+guarded carrier lifetimes、negative source integrity、existing stream full gate 六项继续
+分别闭合，不替代完整物理 Snapshot、Node 或退役资格。库存维持 537／170／946，
+26 原包保留、0 退役，九项全项目门保持 OPEN。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot 完整依赖闭包独立强制分片
+
+[真实分片执行、历史余量与全部拒绝证据](../../hia/qualification/snapshot-ci-shard-20261210/README.md)
+原 hosted state-import 作业已耗时 1128/1200 秒，63 项测试用时 965.353 秒，
+其中 Snapshot 在 checked-entry 旧绑定失败后未执行后续语义。现将完整 Snapshot、
+checked-digest 与 commit-ack 三个相互依赖的原生／原实现回归模块移入独立强制分片；
+当前 donor 从 65 项减至 60 项，全仓当前 1828 项测试的分组并集完全相同、无遗漏无重复。
+两伴随模块实际覆盖 Snapshot 精确改名委托的同一 checked-scan 入口及 receipt 分支。
+
+37 组全部成为 collector 必需项；旧 36 组、缺失／失败／取消／跳过、错 head／run／attempt、
+部分执行、伪造重封装与缺实际 native build 均被拒绝。原 20 分钟作业上限、490000 字节
+workflow 上限、原 Rust oracle／locked fetch、自举编译器和所有其余作业字节均保持；
+Worker 文件层、Relay fetch 及各自原始证据上传路径不受改变。
+
+最终 97 项分区／bootstrap 控制在 95.565 秒通过；实际 workflow 中新分片命令的 5 项
+完整原实现／native 测试在 75.798 秒通过，4455 个来源各自前后逐字相同。真实通用记录
+包含 2 direct 与 4 selfhost 构建、8 次共享调用及 5 个原 Rust oracle fence，
+生产 reader 的 build provenance 和原始日志校验通过。初次缺失稀疏冷启动输入的失败、
+以及单 Snapshot 模块通过却没有通用构建记录的不可接纳结果均保留。
+
+这些是实际本地生产命令与明确 reader fixture 控制；本批不声称当前 hosted 全 37 组已通过，
+也不以跨主机速度推算 hosted 余量。Snapshot 仍仅 scoped SEMANTIC_PASS、strict FAIL：
+held-WAL 等七项严格义务留待后续实际资格。库存维持 537 kernels／170 foundations／946 HIA；
+26 原包保留、0 退役，九项全项目门保持 OPEN。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Worker journal 完整文件与锁 owner
+
+[完整原始证据与失败记录](../../hia/qualification/worker-journal-file-20261210/README.md)
+实现原 `open_regular`、`try_lock`、`lock_for_io`、`check_named_file` 四个完整函数的
+Linux x86-64 HIA 原生 owner。真实文件描述符、复制的原始字节路径、statx 缓存及回退、
+所有权／链接检查、命名对象替换顺序、真实 flock 竞争与原 500 ms 单调时钟期限全部保留。
+固定 12288 字节 ELF 分离 8192 RX 与 4096 RW；真实固定 HIA 编译器生成并执行产物，
+运行时没有 Rust／Python journal 委托或成功占位实现。
+
+完整四方法实际通过：63 组原实现／原生调用场景、35 组普通进程控制、C11／C++17 调用方、
+8 项 emitter 控制与 23 项证据篡改拒绝，69 项来源前后逐字相同。普通入口匹配 Rust 标准 FD
+初始化、SIGPIPE、8192 字节输入缓冲、首次与后续 EINTR、EBADF、容量错误优先级及输出
+LineWriter 分段。关闭 stdout 后 journal 取得 FD 1 并被响应数据破坏的真实缺陷已修复；
+内核通知只用于真实错误／暂停，伪造成功响应会被拒绝。早期失败与旧 Python cache 拒绝记录
+按实际保留情况收录，未重新命名成通过。
+
+唯一完整证据归档 42740909 字节，32559 成员已独立逐一重算；不重复纳入两份旧完整归档。
+已有 general-worker 强制运行四方法并通过原 always-upload 路径保留完整证据；全局来源清单
+明确绑定公共 C header，原 20 分钟期限、工作流大小上限及必需分组不变。库存增加为
+537 kernels／170 native foundations／946 HIA 文件。
+
+本批覆盖上述四个 helper。完整 read／append／atomic replacement、持久化、Worker／Node
+接线、分配失败与 unwind、跨目标、hosted、激活与退役继续分别闭合。九项全项目门保持 OPEN，
+26 原包保留、0 退役；不据局部 owner 删除原整套。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Relay offline metadata 的完整原锁前置恢复
+
+[原85包失败、修复执行与最终验证](../../hia/qualification/relay-locked-fetch-20261210/README.md)
+保留旧 crypto-types hosted 日志：原 core 编译下载的85个包没有 anstream 1.0.0，
+两个 Relay oracle 随后的完整工作区 locked/offline metadata 因缺包退出101。
+以这些精确归档构造独立 cache 实际重现后，在 crypto-types 加入明确的
+cargo fetch --locked 前置；同一 metadata 随即成功，原 Cargo.lock 逐字不变。
+core helper 的4121字节、原oracle命令、全部测试和20分钟作业上限均保留。
+
+fetch原始 stdout/stderr 放入独立 always-retained artifact，不扩充组件reader固定
+六文件包。新布局控制拒绝缺失、unlocked、延后、optional fetch及失败日志漏存；
+workflow与控制脚本继续进入既有完整source capture。初版bootstrap的24 PASS／1 ERROR
+是稀疏Git库缺真实历史tree；从已有只读checkout按对象ID补齐1995个真实对象、全部
+1700 blobs 后，在68584154父级完整重跑45项：25 CI源码／前置控制与20真实
+原Rust/native Relay测试全部PASS，68.805秒、6638源前后逐字一致。
+
+原cache失败、首次bootstrap失败与完整最终日志均保留，不通过跳测或扩大测试限时
+闭合。该修复不豁免原锁的供应链门禁；hosted整体、Node接线及九项全项目门仍待
+独立资格，26原包保留、0退役。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Snapshot checked-scan 完整委托恢复
+
+[原始失败与完整执行证据](../../hia/qualification/snapshot-checked-delegate-20261210/README.md)
+修复仍指向 3758 字节旧入口的私有 Snapshot 委托。正式 checked digest scan 已加入
+receipt reconciliation；现同步其完整 7506 字节源中的函数，只将声明名 f0 改为
+sp_checked_scan，精确文件 pin 与逐字函数比较继续强制执行，未放宽任何原检查。
+新增 receipt 区 8192..8681、mode 区 8960..8968 均位于原两块各 1 MiB scratch 内，
+和 900000 起的 Snapshot coordinator 状态不重叠；依赖 graph 仍与正式入口一致。
+
+完整五项测试 67.131 秒通过，6620 项已物化源码前后逐字一致。原 Rust／native
+Snapshot custody 实际执行 12 控制、132 native public 调用及 21 原实现调用；另外
+覆盖 checked-digest 路径、真实 commit/ACK cut 与 reconciliation，及旧 pin／源码／
+委托正文篡改拒绝。当前源的修复前失败与旧 hosted 失败定位均保留。
+
+该结果仍为 scoped SEMANTIC_PASS；原 strict qualification 的七个未执行控制保持
+未通过，全量物理 Snapshot／Node 接线／hosted 与九项全项目门未获替代资格。
+原 Rust tree、Cargo.lock、26 原包保留与 0 退役状态不变。本文件仍为唯一开发计划。
+
+## 2026-12-10 — 原始 SQLite 锁图恢复与全部 History 调用方验证
+
+[完整失败与通过证据](../../hia/qualification/history-original-lock-20261210/README.md)
+保留离线重新解析选中 31 个包、其中 16 个身份不在原锁中的实际观察。现在从已认证的
+原 Cargo.lock 投影 32 个原 registry 包，保留 hashbrown 0.16.1／0.17.1 的独立身份；
+先在完整原图解析每条边，再按投影是否仍有同名多版本保留版本后缀。原版本、checksum、
+Rust 函数、SQLite bundled／features、locked／offline 条件及原期限全部保持不变。
+
+实际三个完整 cohort 共 33 项通过：训练／Cell 21 项、History 11 项及完整原 Node／model
+forward 1 项；覆盖三个整数训练模块、八个 Cell 调用模块及八个 History 调用模块。
+外层耗时分别 77.803／119.657／84.595 秒，不相加冒充并发总时长。前后源码逐字相同，
+所有原始 proof 与日志保留。首次 History 的 3 个缺 compiler-cold 输入错误原样保留；
+按精确 HEAD blob 补齐两份稀疏遗漏证据后，未改任何检查，完整 11 项重新通过。
+
+独立只读审阅未发现绑边、隐式升级或 checksum／locked 绕过；新增回归进入既有
+general-b／general-node-history。原 Rust tree 与 Cargo.lock 不变，hia/tests 已无
+generate-lockfile 调用。本修复不豁免当前供应链门禁；hosted、整链接线及九项全项目门
+继续独立推进，26 原包保留、0 退役。本文件仍为唯一开发计划。
+
+## 2026-12-10 — Cell 原始对照闭包恢复与全部调用方验证
+
+[完整原始观察](../../hia/qualification/cell-original-lock-20261210/README.md)
+将 Cell 原始对照改为从已认证的原 Cargo.lock 取精确闭包。该 fixture 的 SHA2
+仅用默认 features，显式排除唯一未启用的 sha2 0.10.9 → sha2-asm 0.6.4 边；
+四个失去引用的包随之退出。所有保留包的原版本和 checksum 不变，实际
+offline/locked 构建验证闭包并保持锁文件逐字一致，异常排除继续拒绝。
+
+完整组合 20 项通过（测试 80.584 秒），另一个完整 trained-forward 调用方
+1 项通过（86.168 秒）；覆盖全部八个 Cell 实际调用模块及三个整数训练模块。
+两次各 6618 项源码前后逐字相同，八份输出证明、原始日志和压缩来源表全部保留。
+原 Rust tree、Cargo.lock、构建期限和源码对照不变。此修复不豁免当前依赖安全门；
+hosted CI 及整链接线继续独立验证。九门 OPEN、26 原包保留、0 退役。
+
+## 2026-12-10 — 整数训练原始依赖锁修复与完整差分验证
+
+[实际证据](../../hia/qualification/integer-training-lock-20261210/README.md)
+保留原 offline resolver 对已撤回 serde1.0.229 的真实 exit101。新 helper 从固定
+SHA-256 的原 Cargo.lock 投影完整传递闭包，保持所有原版本、checksum、Rust 函数、
+locked/offline 条件及150秒构建限制；不再对历史对照依赖重新解析当前 registry。
+
+backward、batch-update、fused 三个完整模块共8项测试实际通过，18.005秒；
+producer18.159349秒，3516项源码前后逐字一致。4项实际原始／原生差分与4项
+锁图篡改／缺失／歧义拒绝均执行。现有general-b分组自动包含新回归和helper来源。
+此增量不升级原依赖，也不豁免当前供应链拒绝；hosted CI仍需独立通过。
+九项全项目门继续OPEN，26原包保留，0退役。下一步继续其他离线原始对照闭包、
+Worker完整journal文件／锁owner与原始函数差分，已有并行spawn/PQ改动保持独立。
+
+## 2026-12-09 — CI 原脚本逐字抽取与实际 source closure 修复
+
+[十一处原脚本抽取证据](../../hia/qualification/ci-helper-extraction-20261209/README.md)
+将七处 Node／Pool compiler bootstrap 和四处原始 Rust installer 的相同完整字节
+分别放入 749／636 字节 helper。逐处展开后，整个 YAML 与 `8ae74a6b` 完全相同；
+84 个 compiler admissions、36 个强制分组、原 step 顺序、runner、依赖、permissions、
+deadlines 和完整证据上传全部保留。workflow 从 489375 降到 480444 字节，释放
+8931 字节，原 490000 上限不变，为接下来的完整 bundle owner 分组腾出实际空间。
+
+首次应用后的 23 方法虽通过，独立调用实际 `qualify.sources()` 发现两个新 helper
+都未进入 source map；此前内联字节由 workflow 身份覆盖，抽出后需要各自绑定。
+扩展既有 helper identity guard 后，在未修改的旧清单上真实失败；随后仅补两个明确
+路径并重跑全部 23 方法，73.726 秒通过，456 项 watched sources 前后不变。
+独立复核五个最终输入、两个实际 map hash、所有十一处原字节和 admission 计数均
+通过。早先 PASS、实际遗漏失败和 reviewer 对 runner 名称的初始假设错误分别保留，
+没有重新标记旧证据。
+
+该增量不改 native owner、原 Rust、Cargo graph／profile／tests，也不代替 hosted
+全 workflow 或整链运行资格。既有 runtime proof 继续绑定各自记录的源码快照。
+登记保持 537 kernels／169 foundations／945 HIA；九项全项目门 OPEN，26 原包保留。
+完整 bundle callback／容量／reader、Worker spawn 与 SIGCHLD timeout 原语继续并行
+实现并做实际原始／原生对照。本文件仍为唯一开发计划。
+
+## 2026-12-09 — 原生根轮换／恢复闭合与三个既有 PQ owner 完整复跑
+
+[原生 rotation owner](../../hia/platform/pq_release_rotation/README.md)完成原公开
+`rotate_root` 与 `recover_pinned`：新旧离线 signer 集预检后才进行实际原生验签，
+退役 key ID 不能重新进入，保留旧 root 过期时的原轮换语义，成功轮换按原次序失效
+current 授权。恢复先验证独立 initial root pin，再重放调用者借入的 journal，最后
+验证另行提供的 checkpoint。authority 拥有退役 ID 和 accepted-event counter，
+没有宣称拥有 8192 项持久化 journal。
+
+[最终完整资格](../../hia/qualification/pq-release-rotation-20261209/README.md)在 ROG
+通过四个方法，399.653 秒，300 项源码前后不变。8266 条实际原始／原生观察包含
+56 次根轮换成功、8145 次 release 接受、54 次拒绝、9 次 current 检查与 13 次恢复
+尝试，其中 4 次恢复成功；8278 次真实签名、4201 个实际 key 自然达到 4096 个退役
+ID 和 8192 个事件。原 release 67 测试实际执行；独立 fresh crypto 前提的 343
+测试、2 doctests、fmt 与 strict Clippy 也全部通过。并行阶段不能相加冒充总时长。
+12 个普通控制组、48 次完整状态原子拒绝、32 个并发 authority、10 emitter 控制及
+41 source/comparison 控制通过；独立复核实际重跑全部 36 个 proof mutants，
+55.970377 秒，基准证据不变。
+
+固定 DSO 为 1104552 字节、109 exports，四层构建／九个 units／31 个 compiler
+invocations／38 个 stages 均纳入 reader；系统 loader 和 libc 分配／复制／释放
+依赖明确保留。完整正面 payload 为 2705 文件、1631408423 字节，另有完整报告；
+提交的紧凑证据准确列出远端完整 proof，不将子集声称为全部可离线验证的原始文件。
+
+[共同资格脚手架修复与完整复跑](../../hia/qualification/pq-harness-repair-20261209/README.md)
+闭合旧 `9c310a5` 组合运行暴露的真实缺陷：897.471 秒失败，没有超时；只读 detached
+资格错误调用 `--dev`，以及 `/proc/self/fd/N` 复用导致 loader 在新 fd 哈希正确时
+仍返回旧 image。现在使用现有 `--audit` 并验证完整原始结果，开发分支限制不变；
+loader 保留 sealed fd／library 并采用实际 PID 路径，原 native object 不变。
+三项回归实际进行 60 次装载、180 次 ABI 调用，覆盖混合／倒序／重复／8 线程，
+8 个漏 helper 和 9 个重封 audit 伪造均拒绝；还原旧路径会重新触发实际返回码错误。
+
+修复后 initial／transition 在同一个 Python 进程完整执行 8 方法，572.703 秒；
+TUF 完整 4 方法，98.890 秒。分别得到 143／8309／206 条原始／原生对照，237／
+272／53 项源快照全部逐字一致，三个完整 current-source readers 均 PASS。其原
+public suites 是新执行；343+2 crypto 前提只在严格源码／provider／target 复核后
+复用，不冒充又一次执行。首次缺历史对象的 setup 失败与旧七阶段失败全部保留。
+
+[CI 新增强制 rotation 分组](../../hia/qualification/pq-rotation-ci-partition-20261209/README.md)，
+总组数 36；原 78 个 PQ／RootV3 方法及其余分配不变，新增四方法完整进入新组。
+100 项结构／控制测试 167.698 秒通过，workflow 489375 字节，原 490000 上限与
+20 分钟各 job 限制不变。早期 298-source 结构快照与最终 300-source runtime proof
+分别保留；三项共同 helper 回归进入既有 general-b。hosted 全 workflow 仍需实际资格。
+
+精确登记 537 kernels、169 foundations、945 HIA 源文件。下一步继续完整
+accept_bundle 回调组合、Worker Command spawn／wait／deadline 组合与 Node 接入；
+持久化、分配／unwind 等价、constant-time、跨目标与全 CI 门禁仍待完成。九项全项目
+门仍 OPEN，26 原包全部保留、0 退役。本文件继续作为唯一开发计划。
+
+## 2026-12-09 — 原生 Worker 进程级并发安装与完整证据复核
+
+[共享安装 owner](../../hia/platform/worker_subreaper_shared/README.md)保留原 Rust 1.95
+Once 状态机：唯一实际初始化者、私有 futex 等待与唤醒、成功或 errno 的发布缓存，
+以及每次调用独立的 scratch/result。原安装映像的属性复查、procfs、pidfd 和 wait
+系统调用保持不变；失败 SET 不重试，fork 继承私有 Once 状态。新 40,960 字节静态
+ELF 使用分离 RX/RW 页，无 RWX 或动态加载器；私有 unsafe ABI 的分配失败、Rust
+panic/unwind 和并发销毁等价性仍开放。
+
+[实际资格与独立复核](../../hia/qualification/worker-subreaper-shared-20261209/README.md)
+记录 V3 全部 4 方法 22.335 秒通过，42 项输入前后逐字节一致。9 组原始／原生对照
+各使用 16 个并发初始调用者，实际内核 notification 挂起 SET，并观察真实 futex
+睡眠竞争者；覆盖永久失败缓存、属性关闭与恢复、fork、线程局部错误、独立结果与
+实际 munmap。14 条普通执行路径、C11/C++17 调用、8 项 emitter 控制和 27 项证据
+篡改拒绝均通过。
+
+V1 的 reader 变量遮蔽错误、V2 通过自带测试后被独立发现的 3 项漏验全部保留。
+V3 补齐实际工具／linker 字节身份和正数可表示内核 TID 校验；独立复跑确认基准、
+27 项原控制及原先可绕过的 3 项案例均按预期处理。没有把 V2 的表面通过当作闭合。
+
+4 方法继续进入既有强制 Worker 分组，正负完整证据均使用 always-retained 路径，
+原 20 分钟上限不变。此次精确提交登记 537 kernels、168 foundations、944 HIA
+源文件。完整命令 spawn、信号、收集、leader wait/deadline 组合、跨平台、Node/CLI
+接入、26 原 Rust 包退役及 9 项全局门禁继续推进；本地组件结果不代替 hosted 或
+全链资格。
+
+## 2026-12-09 — PQ／RootV3 完整方法拆为 35 个强制 CI 分组
+
+[分组与实际控制证据](../../hia/qualification/pq-root-ci-partition-20261209/README.md)
+将原 ML-DSA 组的全部 78 个实际方法分到 ML-DSA 39、TUF 19、release 8、RootV3 12，
+并集与原组完全相同且无重复；其余 31 组归属不变。每组保留原 20 分钟限制、原始
+前置测试和完整成功／失败证据。source-selected v23 partition／v24 reader 必须
+收到全部 35 组同 run、attempt、head、tree 的产物和成功 job 结果，缺组、伪造、
+缺 sidecar 或源码改变均拒绝。TUF／release 新组实际执行完整原 crypto prerequisite。
+
+96 项分组、缺失／伪造、源码、原 helper 字节、编译器及 pipe 内 Cargo 失败传播
+控制 PASS，171.976 秒；八个改动文件在运行前后逐字节一致。原 1700-blob 历史
+归档检查在实际对象复核后保持原限制通过，首次失败没有覆盖或跳过。
+4121 字节 core 与 3045 字节 state helper 保持原五个调用点的完整 shell 字节，
+并纳入源码闭包。workflow 为 483254 字节，原 490000 字节上限不变。
+
+上述通过属于结构与控制验证；新组整段实际预算、hosted CI 成功仍须独立取得。
+原 Rust、native owner、26 个旧包和九项 OPEN 全项目门禁均不改动。
+
+## 2026-12-09 — 原完整工作区 CPU 门禁实际执行与源码闭合
+
+[原始执行与独立复核](../../hia/qualification/original-workspace-cpu-20261209/README.md)
+绑定提交 `739213430675f0df8c2bfb221ecd5d7e2f1fe978`、源码树
+`7a9de3304711a9beaba354df49d735609c4d3444` 和未改动 Rust 树
+`738781c06b435f19267409b39bbda6eefcc90ca3`。本次是在 feature roster 修复后
+实际重新执行，和此前保留构建产物的重放核查分开记录。八段实际 shell 与该提交
+`pon-original-workspace-large-state-cpu.yml` 的对应 run 字节完全相同。
+
+完整 workspace／all-targets／all-features 原 test-profile 构建 PASS，826.931 秒；
+四个 CPU／reactor 选择器 PASS，16.989 秒；60 项语义控制 PASS，12.233 秒；
+实际规模增长与独立读回 PASS，192.968 秒。最终 Node／M06 ELF、provider 和
+44,733 个跟踪条目、3,757,948,556 字节源码复核均 PASS。保留原 Cargo 两个 jobs、
+locked 图、profile 和 10,800 秒总预算；包括获取与首次 checkout 失败的实际 Git
+修复，总时长 2,669.722 秒。原失败和修复证据未覆盖。
+
+增长读回得到九个 cohort、九次冷重开、九次取消准入、72 个实际测量块和 153 个
+阶段观测；仅具有本地 wall-time，未测 stage CPU，p99 为空、吞吐资格为 false。
+346,517 字节归档保留完整紧凑原始证据；实际可执行文件留在已记录的 ai395 路径。
+不据此声称完整 workspace runtime suite、GitHub hosted、prospective merge、ARM、
+生产吞吐或公网上线通过。九项全项目门禁继续 OPEN，26 个旧包全部保留，退役数为零。
+
+## 2026-12-09 — 原生 Worker 管道收集与描述符边界修复
+
+[原生管道 owner](../../hia/platform/worker_pipe_drain/README.md)完成原始 nonblocking 与
+完整 drain 两个 helper：实际 GETFL/SETFL、每流八次 8192 字节尝试、EINTR 计次、
+EAGAIN 保留进度、stdout 优先及共享 8 MiB 限额。超额读取已消耗内核字节但不追加／
+扣账；EOF 关闭实际描述符，晚期失败仍保留先前输出。运行时无宿主业务代理。
+
+独立审查实际复现高位 fd 截断会修改低 32 位 live fd 的问题；现入口在 syscall 前拒绝
+负值及大于 INT32_MAX 的整数，四种非法值及实际 alias 的 flags 不变均完成验证。
+最终 v5 四项完整测试 10.912 秒通过，覆盖 26 组真实原始／原生管道、整个 8 MiB、
+八读公平性、五组 callable、十组普通协议及 C11/C++17 caller。21 项源码内负面控制
+及独立重放的全部 16 项证据删改均拒绝，29 个输入逐字对应提交源码。
+[复核证据](../../hia/qualification/worker-pipe-drain-20261209/README.md)保留原 alias、
+原 reader 缺口和测试开始前失败的 v4 producer 记录；新 v5 为完整重新执行。
+
+固定 8192 字节静态 HIA image 与独立 assembly 逐字相同。登记 537 kernels、
+167 foundations、943 HIA 文件；四项进入原 Worker 分区，完整 proof 和 mutation 树
+进入现有 always 上传目录，20 分钟限制不变。下一步继续进程共享 callable subreaper、
+spawn、信号、收集／截止时间／leader wait 的完整组合。Node／Worker 接入与跨目标等
+九项全项目门仍 OPEN，26 原包保留、0 退役；本文件仍是唯一计划。
+
+## 2026-12-09 — 原生 release 接受、完整历史与 current 授权
+
+[原生发布状态 owner](../../hia/platform/pq_release_transition/README.md)从真实独立
+pin 的 root 启动，完整执行原公开 accept 与 check_current：实际 signer preflight、
+全部签名的原生 PQ 验证、原错误优先级、checkpoint／版本／当前内容／完整历史／
+time floor 的连续状态转移。任何返回拒绝保持整个 authority 分配区不变，成功结果
+独立拥有 storage，输入或 authority 释放后仍可观察。
+
+最终 v3 完整四项测试 492.968 秒通过；8,309 条原始公开实现／原生对照包括 8,205
+次真实接受、82 次拒绝及 18 次 current 检查。真实签名自然累积 4,096 个不同历史对，
+拒绝下一项新内容，再真实续期 4,096 次达到原 8,192 次事件上限，未注入私有状态。
+原 release 全部 67 测试 54.504 秒通过，fresh public observer 6.925 秒执行全部对照。
+既有原 crypto 343 测试／2 doctests 仅在严格核验当前相关源码、完整执行记录和产物后
+复用，不记为又一次执行。11 组普通 ABI／C／C++／生命周期／并发／loader 控制、
+10 项真实 emitter 控制及 24 项实际证据删改拒绝全部通过。
+
+v1 的实际执行虽通过，独立审查发现 reader 可被遗漏的原始或 native 构建记录绕过。
+v1 保持原样；现 reader 独立重建原 13 阶段、67 测试 roster、实际选中库与完整 crypto
+前提，以及 native 3 层／8 units／27 compiler invocations／29 stages、原始 symbols 和
+loader 依赖。删除 observer／库／compiler stream、空 stage、重复 invocation、换绑
+image 等 24 个真实 mutation 全拒绝；修复后全流程重新执行为 v2，未重绑旧报告。
+
+提交前独立核对发现 v2 的源码快照还含三个 0 字节传输锁文件。保留 v2 原始证据，
+确认锁无活动持有者并单独保存后，仅移除这三个自有过程文件；未修改源码或 reader。
+干净源码上的完整 v3 再次通过，270 个实际输入逐字对应本次提交。
+[原始报告与复核子集](../../hia/qualification/pq-release-transition-20261209/README.md)
+明确保留前两轮观察及当前原始日志的范围。
+
+固定 DSO 1089976 字节、94 exports，HIA 实际生成的 12672 字节 owner object 与独立
+assembly 对象逐字相同；系统 loader 与 libc 分配／复制／释放依赖明确保留。
+登记 537 kernels、166 foundations、942 HIA 文件；四项全部进入既有 ML-DSA 分区，
+完整证据放入原 always 上传目录，32 组与各 20 分钟 job 限制不变，hosted 全 job 仍待
+实际完成。Rotation／recovery／bundle callback／持久化／分配失败等价／constant-time／
+Node 接入仍待完成，26 原包保留、0 退役、九项全项目门仍 OPEN。本文件仍是唯一计划。
+
+## 2026-12-09 — 完整原生 Worker 后代进程回收
+
+[原生 descendant reaper](../../hia/platform/worker_descendant_reap/README.md)
+接续完整 child snapshot，执行原始 retry／reap／完整扫描：真实 procfs 身份读取、
+保留 leader 的 WNOWAIT pin、收养子进程分类、实际 pidfd、二次身份检查及 waitid 回收。
+只接受 group PID 与原绝对 deadline，原始 proc 数字／std::io ESRCH 重试与 rustix
+pidfd／wait 错误保持区分，不接受调用者自报的 PID 列表、proc 内容或成功结果。
+
+最终冻结源码在真实 Linux 的完整四项测试 3.598 秒通过，包含 24 组新编译原实现／
+原生进程对照、9 项普通 ELF 协议控制及源码／机器码／入口替换拒绝。真实后代被回收，
+leader 和无关子进程仍可 wait；活进程 timeout、FD 关闭和结果 munmap 均有实测。
+云端缺失 task children 接口的先前失败保留，不以空 snapshot 代替成功。固定 ELF
+193432 字节，由固定 native HIA compiler 实际执行 emitter 生成，逐字等于独立 assembly；
+运行期无 Rust／Python 策略代理、libc 或动态加载器。
+
+新增 1 foundation／1 HIA 源，登记 537 kernels、165 foundations、941 HIA 文件。
+既有 general-worker 分区自动收录全部四项，完整成功／失败记录进入原 always 上传目录；
+32 CI 组、20 分钟 job 上限与原始测试约束保持不变。完整 spawn／signal／pipe 收集、
+Worker／Node 接入和跨平台仍待完成；26 原包保留、0 退役、9 全项目门继续 OPEN。
+本文件仍是唯一开发计划。
+
+## 2026-12-09 — 原全工作区 feature 证据校验同步原生 ingress
+
+历史 CPU run 48056821167 的 x86-64 原始 Cargo build 实际成功，耗时 22 分 54 秒；
+失败发生在后续 artifact 校验，其 Node feature 清单遗漏新增 hia-classical-auth-native。
+同步两处原工作区／reorg 工作流的精确 Node 清单，继续严格匹配完整 all-features 输出，
+M06 清单、构建命令、Cargo graph、原 profile、job 数量和时间预算不变。
+
+[实际保留 Cargo 输出的逐行回放](../../hia/qualification/workspace-feature-roster-20261209/after.json)
+证明旧清单拒绝、修正后全部 9 个适用 library／ancestry 记录接受；64 个缺失／未知／
+重复／跨 crate feature 变体仍拒绝。完整 authenticated-suite-count 脚本 20 项通过，
+新增 manifest 声明漂移及缺失／重复／未知 crate 清单检查。回放使用原 run 的真实输出，
+不记作重新执行全工作区测试。当前源码的独立全工作区构建及 CPU 选择执行继续运行；
+ARM 的先前 compile_error 已由既有 1083e91 修成启动前显式拒绝，当前 ARM 验证仍待实测。
+此修复不改变 HIA 全项目九门、旧包保留或生产激活状态。本文件仍是唯一开发计划。
+
+## 2026-12-09 — 原生对照测试重新绑定已审查的原始源码树
+
+七个存量 HIA 对照模块仍绑定 ingress 接入前的 Rust tree，导致原测试在构建之前拒绝。
+逐项比较旧树 07aa0e024e9133f8ea152e0d868e5995ba3a8660 与当前
+738781c06b435f19267409b39bbda6eefcc90ca3：8 个变化路径全部属于 Node ingress
+接入及其 inventory，原 Cargo.lock、workspace manifest 和其他 crate 均不变。
+只更新这七处 live tree pin 和 Node Cargo.toml 的一个 SHA256；默认 feature 仍为空，
+原模型对照仍使用 no-default-features，原始 owners、断言、时限和 feature 选择不变。
+
+[源码审查与执行记录](../../hia/qualification/original-workspace-binding-20261209/review.json)
+保留旧 pin 的启动前失败、完整 Git blob 差异及真实重新执行结果。七个修改模块的完整
+原实现／原生对照、三个传递 Cell fixture 模块与 CHB1 本地静态链接模式全部通过；
+未声称执行 hosted CHB1 receiver。新增五项源码边界回归覆盖当前树准备、旧 pin、
+未提交／已暂存篡改、不同已提交树及独立逐文件 guard。
+
+初版新回归的 shared clone 在远端 partial checkout 请求缺失历史 blob，三项报错；
+失败报告保留。改为以已有只读 Git objects 建立独立真实 commit，保持完整当前 Rust
+子树并实际检验 dirty／staged／committed 差异，不请求网络和历史归档；新版五项在
+本机及远端均通过，远端 unittest 为 2.257 秒，外层执行为 2.368 秒。所有修改源码
+前后 hash 一致；历史通过记录和原 guard 未重写或降低。全项目九门及 26 原包退役
+状态均不变。本文件仍是唯一开发计划。
+
+## 2026-12-09 — CodeQL 导出任务收紧独立缓存权限
+
+当前 `1083e91402f7fe2b4741f4790e56a51dcc522c65` 的 CodeQL 聚合检查
+`148677235560` 报告两个 `actions/cache-poisoning/poisonable-step` 高危发现，
+均指向导出工作流的候选源码执行步骤。该任务不使用 Actions 缓存；现通过平台原生
+`cache-mode: none` 明确撤销全部触发方式下的缓存读取和写入能力。
+GITHUB_TOKEN 的只读权限、PR 与 completion 来源检查、完整 SARIF／失败保留、
+30 分钟监督上限及原导出行为均保留。缓存 token 与 GITHUB_TOKEN 分别授权，
+因此只读 contents／security-events 不是本修复的安全依据。
+
+19 项 retention／源码控制和 31 项完整 exporter 离线测试已通过；新增控制拒绝
+删除缓存策略、所有权限扩张和任一 job 的覆盖声明。依据为 GitHub 官方
+[缓存权限语义](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching#controlling-cache-access-with-cache-mode)。
+这些测试不模拟或替代远端 CodeQL；告警关闭需新提交的实际托管分析确认。
+HIA 重写继续保持 26 原包、0 退役、九项全项目门 OPEN，不作整链完成声明。
+
+## 2026-12-09 — 原生 release 初始根、共享材料和初始授权
+
+[Release 初始 owner](../../hia/platform/pq_release_owner/README.md) 实现原始根消息／摘要、
+独立 pin 的初始密钥材料准备及匹配、两种 fresh bootstrap 和初始状态只读查询。
+每个 key 均由真实原生 PQ verifier 准备；错误顺序保留 header、offline role、完整 online role、
+跨角色 key、pin、generation 与 expiry 的原始约束。共享材料只保存不可变 key 准备结果，
+每次 bootstrap 重新验证完整 root、pin 和当前初始化时间并产生独立 checkpoint。
+输入 root、material 和 pin 存储释放后，独立 authority 仍持有其结果。
+
+独立源的完整四项资格测试已实际通过，包含 143 个原／原生用例、每例 6 个公共观察字段、
+80 个实际公钥、9 个独立错误顺序控制、14 组普通 ABI／并发／生命周期控制、10 项实际 emitter
+拒绝和 21 项源码／证据拒绝。原 release 全部 67 测试、0 doctests、crate 与观察器严格 Clippy、
+格式和真实锁定图均通过；原 crypto 343 测试／2 doctests 的完整源绑定前提另行核验。
+集成树必须再次执行全部四项并绑定实际输入；前提复用不冒充重新执行。
+
+原 release test profile 保持 opt-level 0，crypto／protocol 保持原 opt-level 3；
+debug assertions、overflow checks、锁文件和 feature 图均保持原样。库单独以原 test profile 构建，
+与 no-run 原测试构建共享原 480 秒预算，公共 caller 仅调用原始 API。
+固定 DSO 为 1079968 字节、75 exports（含未修改的 55 个 PQ 接口），由固定 native compiler
+实际执行 HIA emitter，生成对象与独立 assembly 对象逐字一致；系统 loader 与 libc
+分配／复制／释放依赖明确保留，没有运行期 Python／Rust 业务代理。
+
+此批新增 1 个 HIA 源与 1 个 foundation，登记为 537 kernels、164 foundations、940 HIA 文件。
+完整四项进入既有 ML-DSA 分区，32 个 CI 组与 20 分钟 job 上限不变；成功和失败均上传完整证据。
+Release accept／rotate／recover、事件后的 current authority、持久化 authority、分配失败等价、
+constant-time、Node 安装和激活仍未闭合。26 原包继续保留、0 退役，九项全项目门仍 OPEN。
+本文件仍是唯一开发计划。
+
+## 2026-12-09 — 同进程原生 TUF 签名与已验证 Value 所有权
+
+[TUF 公共 owner](../../hia/platform/pq_tuf_owner/README.md)接续已有 55 个 PQ 接口，
+增加 16 个普通 C 接口。真实 HIA 执行 Value 规范化、OLPC／SHA-512、ML-DSA 签名及
+自校验、验签和结果分配。borrowed 观察引用原不可变 Value；独立 owned 扩展先复制
+Value 再执行真实验签，输入 Value／signature／key／verifier 全部释放后结果仍有效。
+原 Rust 公共 verifier 同时在独立 clone 上对照，不声称原 API 原有 owned 观察接口。
+
+此前冻结版本的完整 wrapper 4 项在 228.423 秒通过：206 个原始公共结果、139 个逐字
+相同真实签名、各 294 个 borrowed／owned 验签变体、31 组正常控制、10 项实际 emitter
+拒绝及 16 项源码／证据替换拒绝。8 线程共 32 调用、8 个独立结果的输入后生命周期、
+C 调用者和 C++ 头文件均保留真实记录。集成树再次运行完整门禁并绑定实际源码，
+原 crypto 343 测试／2 doctests／严格 Clippy／格式／真实锁定图和原 TUF 完整库／
+8 集成测试保持必需；可核验的前提复用不记为重新执行，公共观察器始终新编译执行。
+
+固定 DSO 为 1269792 字节、71 exports，使用系统动态加载器及 libc 分配／复制／释放；
+不能套用单独静态 TUF message ELF 的无 libc 声明。初稿 branch 参数超限和错误 PQ
+stage-count 检查的失败均保留，compiler guard 和完整 8 stages／13 invocations 未降低。
+登记 537 kernels、163 foundations、939 HIA 源文件；现有 32 CI 组及各 job 20 分钟不变，
+成功失败均保留完整证据，不声称 hosted CI 已全部通过。
+
+新工具版本已实际重跑原 crypto 343 测试／2 doctests／严格 Clippy，以及原 TUF 全部
+235 库测试、8 集成测试、206 原观察。公开观察器逐项绑定 5 个实际 rlib 的 Cargo 成功
+输出、metadata、Cargo.lock、package、target、features、原 profile 及完整文件身份。
+crypto 严格 Clippy 直接执行固定 cargo-clippy，匹配 CARGO 和 clippy-driver 并做工具
+前后 fence；公开观察器的 rustc -D warnings 单独记录，不冒称另一次 Clippy。
+最初缺少 #[path] 外部格式输入的失败保留，只补精确 HEAD 文件。最终集成仍重跑完整
+四项 native wrapper；复用前提逐字核验相关源码和产物，不刷新历史报告冒称重新执行。
+
+provider-owned key 构造、TUF client／角色阈值／root rotation／freshness、分配失败等价、
+constant-time／全进程擦除和 Node 安装仍待闭合。26 原包、0 退役、9 全项目门仍 OPEN；
+本文件仍为唯一开发计划。
+
+## 2026-12-09 — 同一原生 View 内完整开发配置 contribution 写入
+
+[contribution owner](../../hia/platform/model_contribution_owner/README.md)沿原 tag24
+完整连续代码接续模型及证据准入，实际读取 exclusion 前缀，执行 public evaluation freeze、
+所选开发配置的原 pin_evaluators 分支及最终 contribution 插入。State／View／读观察、
+model/update、配额／evidence、冻结 Value 与最终写入均在同一私有堆；较晚拒绝保留原
+body 已发生的写入与前缀观察，不将其冒称为外层事务原子性。
+
+完整新鲜原 Rust 门禁要求 528 历史，其中 132 条新增历史覆盖 4 author 的全部排除
+mask、period/u64 边界、任意前缀键值、overlay／prefix conflict、错误顺序、最终 Value
+及真实 4 次 intake 后第 5 次拒绝。228 次完整 contribution 操作、92 个新鲜原私有
+freeze probe、每原生后端 337 个 compute case，以及前驱全部 396 历史仍为必需。
+独立 SHA／Value／literal wrapper 比较完整 backing、alias 与部分 trap 写入；5 个完整性、
+10 个实际 emitter 拒绝及 26 个整图像绑定拒绝保持完整，严格 Clippy 调用实际固定的
+Rust 1.95 工具。集成结论以完整执行和当前源码／Git 对象绑定为准。
+
+4 个 checked-in HIA 输入逐字再生成。完整 ELF 为 1047744 字节，原 1 MiB 上限内
+余 832 字节；128-function／8192-op 限制未提高。首次空堆调用拒绝及下次恢复固定
+template 的真实完整历史保留；早期超 cap 输出仍为失败记录。4 个独立 fixture 明确
+登记 CI，原 32 组和每 job 20 分钟保持不变，成败均保存完整输出；整组 hosted runtime
+margin 需独立实测，不能由单一部件或 native smoke 计时推导闭合。
+
+首次完整集成门在大状态 export 后的 state.root 暴露真实 native 退出：复用扩大后的
+output allocation 与私有合并 root dispatcher 的精确 32 字节结果域不匹配。新 adapter
+先检查真实容量至少 32，再只收窄该私有调用的输出域；原独立 root 与三业务图不改。
+原 225.708 秒失败及全部输出保留，新门额外要求 129 例、258 次实际 adapter／原 root
+调用，覆盖 96 短 span、21 足量／扩大 span、12 workspace 边界，逐字核对完整 backing、
+输入／owner heap 与输出尾部；必须重新完成新鲜原 Rust 差分后才接受。
+
+本增量登记 537 kernels、162 foundations、937 HIA 源文件。开发配置禁用 native PQ，原 pinning 函数实际走提前返回；enabled PQ authorization/pinning、安装配置授权、
+外层费用／nonce／原子性、持久 Node 及 9 全项目门仍 OPEN。26 原包、0 退役，
+无生产启用；本文件仍为唯一开发计划。
+
+## 2026-12-09 — 同一 State/View 内真实模型证据准入
+
+[证据准入 owner](../../hia/platform/model_evidence_admission_owner/README.md)沿原 tag24
+连续代码接续实际 model_evidence_v3::admit，止于 evaluation_exclusions 前。原生重新读取
+candidate／parent／四个 control model，执行完整整数推理、source 配额检查、完整记录
+构造及配额／evidence 写入；失败保留原先 model/update 写入和 View 完整读观察。
+
+完整原 Rust 开发差分通过 396 历史、22316 命令、327 查询、171 模型准入、382 候选
+阶段、238 证据阶段与 26 个新鲜证据 producer，其中 5 个实际正增益更新覆盖同 source
+双 author 和原 4 次 intake 配额。冻结后 5 项完整性、7 项 projection 结构与 18 次实际
+原生控制通过，5 个完整 checked-in HIA 输入逐字再生成并重编译为相同图像；实际集成树
+继续运行完整 wrapper，禁止用先前图像结果代替新的 source fence。
+
+ELF 为 1046186 字节，原 1 MiB／128-function／compiler op 限制不变。928 次真实 SHA
+调用保留各后端完整内存、trap 和 alias 行为；每后端 232 个私有 kernel case、8 个真实
+emitter 拒绝及 22 个整图像绑定拒绝保持必需。错误负例及取消的阻塞 source-fence 运行
+保留为失败／未完成。CI 在已有 model/value 组执行整个新 fixture，32 组及每 job 20 分钟
+不变，成功失败均上传完整原生／原始观察；未宣称整个 hosted CI 已通过。
+
+本增量登记 537 kernels、161 foundations、933 HIA 源文件。最终 contribution 插入、
+public freeze／enabled PQ pinning、外层事务／安装配置授权和持久 Node 继续闭合；
+26 原包、0 退役、9 全项目门仍 OPEN。本文件仍为唯一开发计划。
+
+## 2026-12-09 — 原生 TUF 预签名消息与真实进程工作区所有权
+
+[原生 TUF 消息 owner](../../hia/platform/pq_tuf/README.md)已实际执行完整原
+presigning_message 语义：精确 scheme、对象、整数及原资源错误顺序，OLPC 字符串与
+排序 key，原 SHA-512 和 68 字节消息。普通静态 ELF 自行分配输入／工作映射，并在
+发布每次响应前真实释放；不接受调用者摘要，不额外缩小输入域，不借用宿主业务实现。
+
+开发执行与完整原 Rust 的 206 个结果一致，包含修正后的嵌套 Value 数量边界。
+原 205 例中两个嵌套数量标签的错误及其真实观察保留，新语料增加真正超限输入；
+原函数、65536／64／1048576 限制与错误顺序未变。固定 187998 字节图像另通过
+9 个实际 HIA emitter 拒绝、32 个正常协议／OS 控制和 8 次同进程映射／FD 观察。
+
+正式资格入口重新构建完整原 TUF 观察器并执行全部原库测试及 8 个 TUF 集成测试。
+完整 crypto 前提仍为 343 测试、2 doctests、严格 Clippy／格式／真实 Cargo 图；
+只有原独立 reader 核对全部 79 个阶段、34 个可执行文件及当前原源码后才允许复用
+已执行前提，并明确不将复用记为重新执行。CI 保留成功、失败和完整原始记录。
+
+登记为 537 kernels、160 foundations、928 HIA 源文件。签名／验签及
+VerifiedTufMetadata 所有权在独立后续组件继续实现；Worker 完整回收、持久 Node、
+九项全项目门仍 OPEN，26 个原包保持保留，0 退役，不作生产启用或整链完成声明。
+
+## 2026-12-08 — 真实 task 目录／children 文件与动态跨文件快照
+
+[原生快照 owner](../../hia/platform/worker_child_snapshot/README.md)执行完整原
+`child_ids`：真实目录 open/fstat/getdents、原生 task 名校验、真实持有 FD 读完整
+children 文件、原 children 内核和动态跨文件有序去重。正常持久 ELF 只接收绝对
+截止时间，保留原迭代／deadline 次序、task 消失重扫信号及 File/目录析构错误和 fatal
+优先级；未使用外部 PID、路径、FD、task 清单或 proc 字节替代真实系统操作。
+
+冻结源码对照完整未改原函数的 4 项测试在 6.776 秒通过：37 组观察、16 项正常协议
+控制。正常 ELF 独立执行；同图唯一 scan 的私有资格入口在与原 Rust 相同进程内比对
+4 tasks／6 children、19 次真实观察、2 次实际 task 消失窗口，未改寄存器／内存／系统
+调用返回。两个独立结果映射由原生真实 munmap 释放，maps 和 mincore 交叉验证；
+6 段 fatal 历史与原退出一致，其中 2 段保留之前 4 条完整记录。实际 127,896 字节
+映像、调用地址和完整源码闭包固定，CI 保留成败完整原始证据。
+
+本增量登记 537 kernels／159 foundations／926 HIA sources，26 原包、0 退役、9 门 OPEN。
+快照 PID 不构成 adopted／leader／pidfd 权限；接续实现真实后代身份双读、pidfd 等待
+与关闭、完整重扫／deadline／reap，再进入命令监督。未声明 live 畸形 dirent、分配失败、
+并发 borrowed 调用或百万字节真实 children 家族已资格通过。本文件仍是唯一开发计划。
+
+## 2026-12-08 — 真实同堆 State/View 候选前置检查与模型接纳
+
+[candidate owner](../../hia/platform/model_candidate_owner/README.md)在同一原生进程、
+同一私有 State/View 堆内接入 tag24 连续前缀：完整 witness decode、真实 current-model
+点读、完整 contribution 前缀扫描、history／active／duplicate 原次序，以及实际模型
+admit 和 model/update 写入。失败前产生的 View 点读／首个前缀快照继续保留；成功返回
+明确的中间 candidate.stage Value，尚未运行经验评估、冻结、pinning 和最终 contribution
+插入，不冒充完整 tag24 接受或外层事务原子性，诊断配置参数不赋予安装授权。
+
+完整原 crate 新对照通过 280 段历史、10,530 命令、327 查询、171 接纳、382 候选阶段和
+21 个原始 producer。正式 wrapper 加 7 项完整性测试在原 1,200 秒监督限内用时
+589.639 秒通过，最终源码／二进制检查全 PASS，另有 5 项真实 emitter 拒绝与每后端
+12 项 kernel 控制。18 个逐字相同 helper 仅输出一次，4 个图仍共享同一 owner heap，
+实际 ELF 1,048,335 字节，原 1 MiB 和 128-function 限制未提高；153-function 初稿拒绝
+及历次超 cap 观察继续保留。正式 CI 绑定并保存完整原始执行证据。
+
+本增量登记 537 kernels／158 foundations／924 HIA sources，26 原包、0 退役、9 门 OPEN。
+接续沿同一 owner 接入真实 empirical evidence／public freeze／pinning／最终插入，
+并保持原资源预算、Node 集成、model-loop 和退休验收条件。本文件仍是唯一开发计划。
+
+## 2026-12-08 — 原 children 文件完整值解析与有界内存排序
+
+[children 内核](../../hia/src/worker_agent/PROC_CHILDREN.md)实现原 `child_ids` 中逐文件
+完整 UTF-8／Unicode 空白／u32 数值循环及 BTreeSet 排序去重，保留原错误优先级。
+真实 Linux 主机执行完整原循环与双原生后端：187 个原始输入、374 次完整结果对照及
+21 项私有原子性控制通过，用时 67.693 秒，包含子进程存活、未回收和已回收的真实
+procfs children 行。最初容器缺失 children 文件的失败、开发测试分配器遇到 Python
+数字串限制的失败均保留；未跳过真实输入采集，也未改变原 Rust 或 HIA 数值语义。
+
+小 PID 位集与大 PID 原地 heapsort 支持原始完整 1 MiB 文件，包括 524,288 个重复
+小 ID、165,669 个唯一 ID 正反序及百万字节 leading-zero token；两条 mutable span
+仍各不超过既有 1 MiB 上限。所有原语义错误先于容量检查，失败不发布部分集合。
+本增量登记 537 kernels／157 foundations／921 HIA sources，26 原包、0 退役、9 门 OPEN。
+下一步为实际 getdents/task 文件所有权、真实消失重扫标志及动态跨文件集合，随后接入
+原始后代回收／命令监督；值内核不冒充完整 owner。本文件仍是唯一开发计划。
+
+## 2026-12-08 — Worker 持续 subreaper 安装与真实析构失败语义
+
+[原生安装 owner](../../hia/platform/worker_subreaper_install/README.md)在同一私有进程内
+保留初次 SET 成败缓存，每次真实复查 subreaper 属性、自身 proc 身份、task 目录和自身
+pidfd/waitid 能力；正常入口只接受 install 命令，不接受外部 PID、FD、路径或身份声明。
+完整未改原函数、锁定 anyhow/rustix 依赖与 Rust 1.95 对照通过 44 段历史、232 条记录及
+15 项协议控制。9 段真实 fatal 历史与原退出码／信号一致，其中 3 段保留之前 4 条完整记录，
+失败调用不发布 stdout。目录析构失败、构造失败后的清理 errno 覆盖、File/pidfd 的
+F_GETFD EBADF 中止这三处初稿差异已实际修复，原失败观察继续保留。
+
+29,038 字节静态 ELF 的普通／资格入口仅差入口字节；内部复用读取图明确绑定两处桥接，
+不再宣称派生图与原 reader 完全相同。原 reader 文件及独立制品不改。正式 general-worker
+CI 保存完整成功／失败输入输出、二进制与源凭据；不会在 unittest 清理阶段删除证据。
+本增量登记 536 kernels／157 foundations／920 HIA sources，26 原包、0 退役、9 门 OPEN。
+接续实现真实 task 目录快照、多任务 children 聚合、后代回收和完整命令监督；原 service
+预算、跨平台、Node 集成和整链验收条件均不变。本文件仍是唯一开发计划。
+
+## 2026-12-08 — 原 public evaluation 冻结 Value 与正式 CI 入口
+
+[评估冻结部件](../../hia/platform/model_evaluation_freeze/README.md)实现原 v5/quorum-v2
+有界 typed Value 操作，完整保留候选期、roster 排序去重、author 剔除、排除交集、quorum、
+generation commitment、round commitment 和完整冻结 JSON，不赋予调用参数安装授权。
+最终提交 `99c21b9708728475e67e30ae911974fad1f57991` 的 4,378 个原始文件已逐 Git blob
+核验。正式 general unittest wrapper 加两项完整性控制在 48.943 秒内通过：完整未改原 crate
+产生 210 个参考结果，两后端共 420 次完整值比较，另有每后端 21 项本地控制，最终源码检查
+全部通过。首次独占副本漏取两份真实 include 数据的准备失败保留，不当成原函数执行。
+
+该提交登记 536 kernels／156 foundations／919 HIA sources，26 原包、0 退役、9 门 OPEN。
+同进程 private State/View 接线、真实配置与排除读取、contribution 插入及完整 tag24 仍待
+原样实现；既有 model owner 的 1 MiB 上限未变。Worker 持续 subreaper 安装／pidfd 能力
+检查与原 workspace 验收继续并行。本文件仍是唯一开发计划。
+
+## 2026-12-08 — 真实 Model State/View 接纳与 Worker 原生 procfs 读取
+
+模型提交 `b40451ef55b12a2f82a66433c9718bfac667c320` 已实际通过完整原始 M06 对照并推送。
+[全新认证](../../hia/qualification/model-admission-20261208/README.md)覆盖 91 段历史、
+3,979 条命令、327 次模型查询、171 次接纳尝试及 21 个原始 producer；完整源码和二进制
+最终检查通过，实际耗时 220.970 秒。原生同一私有 State/View 内执行完整 `admit`、真实
+metadata/chunk 写入、碰撞与重复次序、提交 Value 和 Patch 观察。ELF 为 1,041,908 字节，
+原 1 MiB 上限不变，剩余 6,668 字节；原开发配置 round 长度仍为 128。外层 tag24、
+安装配置、收费与持久 Node 仍不计完成。
+
+[Worker 原生读取](../../hia/platform/worker_proc_identity/README.md)在正常 PID-only
+入口私有构造路径、真实 open/read/close 后调用原生解析器；最大实际读取为原 1 MiB+1。
+36 项真实观察、28 项原 Rust I/O 对照通过，覆盖存活／僵尸／消失、实际文件界限、内核
+错误注入与输出阻塞时检查 fd 已关闭。独立 fd0 资格入口只改变 ELF 入口字节，不是正常
+运行参数。ptrace 被拒绝及未观察一次 EINTR 后恢复均保留，不虚报 syscall trace。
+
+本读取增量登记 536 kernels／155 foundations／918 HIA sources，26 原包、0 退役、9 门 OPEN。
+完整原 workspace 的既有测试／quality 验收单独执行，不借用前驱结果；评估冻结与同进程
+subreaper／pidfd 能力安装继续并行实现。本文件仍是唯一开发计划。
+
+## 2026-12-08 — Worker 原始进程身份解析与精确来源认证
+
+已将完整原始 `descendant_owner::parse_identity` 迁移为
+[HIA 原生内核](../../hia/src/worker_agent/PROC_IDENTITY.md)，保留完整 UTF-8／Unicode
+空白、原分隔符与错误优先级、u32／u64 边界和失败时输出不变性。
+独立代码提交 `0d089ed255d5881794044603634062ee7994cafd` 已通过 ProfHepta 的
+HeptaRuntime 本地 GitHub 通道普通快进推送到既有 `feature/chain-hia-native`，并独立读回。
+
+[精确提交证据](../../hia/qualification/worker-proc-identity-20261208/README.md)保留真实
+原 Rust 1.95.0 可执行文件、全部原始输入输出、Direct／Selfhost 两条机器码后端及源码。
+两项实际测试在每个后端逐一比较 366 个原始结果，包含真实存活、僵尸与非法 UTF-8
+procfs 行，另有 15 项原子性和边界控制。完整 60 项分区／来源控制通过；稀疏检出最初
+漏取原始 formal 与 q24 来源清单而产生的两轮拒绝均保留，补取原文件后未改任何验收条件。
+
+该提交登记 536 kernels／154 foundations／917 HIA sources，26 原包、0 退役、9 门 OPEN。
+后续原生 procfs 打开／限量读取／关闭、真实模型接纳和 tag24 外层评估冻结正在并行实现；
+解析值操作不冒充进程 owner，模型内层接纳不冒充安装配置或完整 Node handler。
+不把本地有限 PASS 或排队 CI 记为整链完成。本文件仍是唯一计划。
+
+## 2026-12-08 — 真实 Model View 查询与 Release 当前使用检查
+
+既有 [Model State owner](../../hia/platform/model_state_owner/README.md) 现支持真实 View 的
+完整模型加载和 v3 binding。首次点读保留 base 的原始 Option，首次前缀扫描保留完整快照，
+随后叠加当前 View writes；失败前发生的观察仍进入实际 Patch 和冲突检查。
+完整原始 M06 与 append-only test observers 的全新差分通过 **41 histories／2,069 commands／
+327 queries**，包括 21 个原始 producer、20 次真实原始 public admission、13 段专门的 View 历史
+及 33 项重复查询分配稳定控制。实际耗时 83.935 秒，最终 source/binary fence 全部通过。
+这完成该 owner 的 View 查询，完整原生 admit/store、Settings 安装、收费和持久 Node 仍待接线。
+
+[PQ current-release predicate](../../hia/src/release_bundle/PQ_CURRENT_RELEASE.md) 实现原始
+`check_current` 全四角色只读检查及 CellActivation 对当前 CellManifest 的依赖。
+四项测试在 Direct／Selfhost 两个机器码后端对照完整原方法，覆盖错误次序、全摘要位、
+无符号边界和输入／输出不变性；当前是明确的不可变投影 predicate，不把投影当可信 owner。
+初次组件清单检查真实拒绝新增四项测试；现在保留原 31 项并精确登记新增四项，原限额不变。
+
+当前登记 **535 kernels／154 foundations／916 HIA sources**，26 原包、0 退役、9 项整链门仍 OPEN。
+源实现和局部实际运行不授予未执行的托管 CI、生产激活或全量替代资格。
+
+## Node 实际认证入口：v6 合入与完整三配置再认证
+
+本批基于已发布的 `f0fbe485d8fcb8385d419605f4cd77efcf1bdfb9`，
+把 `hia-classical-auth-native` 接入真实 Node 的 classical request 验证入口。
+私有 Settings/server 产生验证上下文；完整请求经过 HIA 验证、384 字节结果绑定和
+进程完整性检查后，才进入原 durable replay、SQLite 和 RPC dispatcher。
+原 socket owner、响应签名和 durable commit 仍承担其原有职责。默认 feature 关闭，
+原生拒绝没有 Rust 成功回退，整套 Node 的原生替换尚未完成。
+
+[实现及四阶段 CI](../../hia/platform/node_authenticated_ingress/INTEGRATION.md)记录
+冻结的 14 文件作者版及其实际原始观察：36 次保留方法、三配置各 99 个完整观察、
+7 个真实故障方法、4 个 bundle 拒绝控制、21 个环境覆盖拒绝、5 个 Cargo 配置拒绝
+以及 2 个真实 ignored/zero-match libtest 控制。它们仅属于原作者版输入。
+本次刷新真实嵌入源码清单，并只重绑已审查改动的 current-source corpus pins。
+原始对照始终固定在 `a7d586f371f160b55bd31c90f03f67294acf6a5f`；
+此批 Rust ingress/Cargo/inventory 有实际改动，不延用上一批“原 Rust subtree 不变”的结论。
+
+[合入源码报告](../../hia/qualification/node-ingress-integration-20261208/README.md)
+分别记录 original/default/native 的真实完整构建和 compare 结果。仅在本次全部输入
+重新固定、三份 bundle 完整准入和全部运行时门通过后才记本次局部 PASS；
+旧作者版 bundle、build-only 状态、排队中的远端 CI 均不能替代它。
+固定 Cargo graph、原编译优化/debug/assertions/overflow checks、20 分钟 CI 上限、
+全部原故障与负例门继续执行。真实托管结果单独记录其 head/run/attempt。
+
+当前整链状态仍是 26 原包、0 退役、9 项整链门 OPEN；whole-chain-native、
+old-stack-removal 和 production-activation 仍为 false。
+实际客户端响应验证、Settings 安装到私有连续 State/Prepare、持久 owner 接线及
+未满足原接受条件的其他模块继续在本唯一计划下推进；本入口切片不授予这些资格。
+
+## 2026-12-08 — 完整初始 Release／持有文件 owner 与连续 Model State owner
+
+[源码及实际认证](../../hia/qualification/native-owner-recovery-20261208/README.md)从a7d586f继续。Release在私有内存准入完整初始根及所有角色，执行真实File duplicate/read/EOF、独立完整CCH1 claim、原V0全签名校验和private checkpoint更新；原callback实际调用8次。每次仍建立新owner，V0不签CCH1，fixture初始化与时间不产生生产authority。
+
+Model State在原State路由内连续执行admit/store/load和v3 binding；完整原M06加两处追加式test observer提供21个producer（20个实际public admit），28段历史／1352命令／278次完整查询，逐字节比较7758字节模型、4个hash、root、selector和对象。最终002门要求原opt1/debug2、assertions及overflow checks全部开启；View模型查询和installed Settings仍待完成。
+
+原Rust subtree不变，locked graph、fmt、814保留测试／12原忽略、全workspace/all-target/all-feature严格Clippy实际通过。首次SQLite loader警告保留，补齐原要求的sysroot目录后实测消除，无profile覆盖。合并树再次完成Model／Release6方法／完整callback真实对照。新增CI必跑门保留原20分钟及全部编译器／buffer／证据界限。旧丢失未发布第四批不冒充恢复。
+
+26原包、0退役、9整链门OPEN，whole-chain-native／old-stack-removal／production-activation仍false。连续Release事件、真实Node入口和安装配置到Prepare继续并行，未满足完整接受条件的候选不计本批完成。
+
+## 2026-12-06 — BindingV2 正式 fresh-build 链接修复
+
+修复原始 Rust 对照 adapter 漏传 `debug/deps` 搜索路径的问题；现在从本次真实 Cargo artifact 的父目录去重取得完整依赖搜索路径。locked/offline、2 jobs、160 秒 Cargo 与60秒 adapter 限制、原有测试与断言全部保留。恢复后的全新 Cargo 构建和 Direct/Selfhost 正式3项测试在75.173秒通过，0失败/0错误/0跳过；真实编译输出、测试日志、6项输入前后身份和132份依赖逐hash读回见[本轮记录](../../hia/qualification/binding-v2-link-repair-20261206/README.md)。
+
+本轮执行器随后再次重置，临时完整产物已丢失；保全的实际通过日志不冒充可重放的完整原生产物归档。此前cc1被Killed、漏依赖导致0测试、Service UnixListener权限失败和重置记录继续保留。此提交只修复正式对照构建入口，原Rust源码/锁文件和原预算不变；9项整链门及26包退役仍待闭合。
+
+## 2026-12-06 — TaskOperationBinding V2 全值内核及主源码图对照
+
+[BindingV2 原生值内核](../../hia/platform/service_settlement/TASK_OPERATION_BINDING_V2.md)完成原 six-variant Borsh 语法、Contribution/Evaluation 准入、六个非零 hash、完整 canonical209字节和原 domain-separated SHA-256 ID。Repair四个u64的完整语法必须先于语义拒绝，512/513字节界限、错误次序、u64最大值以及短输出/工作区拒绝原子性均保留。SHA完全由现有HIA内核执行，host不提供接受标志或预计算ID。
+
+[实际原始/原生对照及完整归档](../../hia/qualification/task-operation-binding-v2-20261206/README.md)包含两次独立范围：原focused11.883194855秒、主源码图fresh Direct/Selfhost13.295114465秒，各执行6,628次native调用。每backend2,697decode、60个真实validate/encode/id、557容量/拒绝用例；独立reader逐份读取109完整records和2,764原始命令，对3,314native结果、完整输出尾部、输入与拒绝scratch核对PASS。主图两份新产物与原focused各自字节相同，20份源/原始产物及Git head/tree前后相同。两个完整XZ归档4,477,396和508,908字节，各56/51个regular成员的内容、mode、完整XZ校验均独立PASS；早期Core/diagnostic失败保留。
+
+主工作树正式unittest三次均在original locked offline Cargo的bundled SQLite编译失败：cc1被Killed、Cargo101，分别0tests/32.409秒、9.579秒、13.364秒，host根因未建立。第三次仅记录并调整GCC内部GC阈值，未改代码生成/源码/feature/160秒Cargo限/2jobs/断言，仍FAIL。主图native对照明确复用实际保全的原Rust adapter，未替代fresh Cargo gate、未修改setUpClass或将零测试认定成功；此前完整Service原Unix socket fixture失败也仍FAIL。53项CI分组/完整清单检查通过46.495秒，3个新正式方法完整进入已有general-settlement，预算不变。
+
+新登记 **443 kernels /120 native foundations /776 HIA sources**，明确归属原Service包；26原包保留、0退役、9项整链门OPEN。此值边界不产生one-time begin/funding/target/payment/Node authority；六事件私有owner、持久SQLite接线与完整Service资格继续独立实装及验证。
+
+## 2026-12-06 — SQLite 同进程私有 snapshot 候选接线
+
+[新的 snapshot owner](../../hia/platform/state_import_snapshot/README.md)把已检查的真实 SQLite read transaction、metadata 与完整 target rowset 放入同一原生进程。HIA 私有 coordinator 决定全部 SQL continuation、逐行开始/分块/结束、最终 rows_digest/count 核对及 seal；完整候选只在实际 FINALIZE、COMMIT、CLOSE 全部成功后发布。四个 opaque public entry 仅提供不可变 metadata、完整行、独立结果释放与 owner 销毁；640字节 public input 上限不缩减原16MiB行值输出。
+
+原 checked scan 除入口重命名外逐字节保留；driver 仅做真实 provider 调用、私有缓冲区分配与搬运，不能解析列、制造行接受结果或从调用者接收成功标志。真实 provider 与 private row image 各只有一份，失败必须关闭 row owner 并消费真实 provider reset 计数。单进程候选、源码登记和构建均不授予完整资格；正式范围明确区分 ordinary custody、held-WAL interleave 和剩余强制资源控制。原 row-stream 十控制完整门保持。
+
+[最终 canonical 实测与逐次记录](../../hia/qualification/state-import-snapshot-20261206/README.md)已完成：ordinary v3总计34.697517514秒，12项控制、132次native public调用与21次真实原Rust调用，源与实际装载产物前后核对PASS。独立reader逐hash读取302个流文件，重算48条原始行及51条native完整行，并核对15份metadata；最大值16,777,216字节实际执行，完整100,000,000行容量未执行。
+
+独立 held-WAL v2记录610次真实provider调用、15次native public调用、5次原Rust调用。实际BEGIN和metadata完整读取/FINALIZE后暂停reader，原Rust writer在该区间提交；旧owner仍返回完整6行，新owner返回完整5行，两次实际provider reset计数为0。父级reader独立从真实STEP/FINALIZE响应重建顺序，校验同一worker的pause→writer complete→release→resume和1,260个流文件，全部PASS；子进程退出0且自有进程组消失。观察器仅存在于单独资格库，production四公开entry与三个实际native object身份保持。
+
+首轮original Cargo因cc1被Killed而失败、旧ordinary v2成功及旧WAL v1的SQL长度正则提取失败均保留；根因不臆定、失败不覆盖。修复完整identifier提取并澄清driver历史交付时态后，按原参数/时限完成fresh v3与WAL v2。两个scoped控制成功，另六项snapshot资源/完整row-stream控制尚未执行，严格八门仍FAIL；不授予full physical、application root、finality、Node或退役资格。CI为本snapshot与既有完整row-stream各保留固定输出和always完整归档，原预算/断言不变，53项分组/清单检查通过37.892秒。
+
+新登记为 **442 kernels /120 native foundations /775 HIA sources**；26原包保留、0退役、9项整链门仍OPEN。完整 adapter Clone/write、application-root 重算、finality、持久 Node authority 与原 namespace 的 descriptor-race 保证仍需后续实装及验证。
+
+## 2026-12-06 — RootState 五类动作与可达最大状态的新实测
+
+RootState 原生 owner 现实现 Normal、Revoke、Rotate、Recover、PolicyChange 全部五类原始动作。新策略路径在同一私有预算内先执行旧四签名 quorum，再验证新 roster 的六份真实 possession；只有完整候选与最终 monotonic checkpoint 成功后才替换当前状态。原始 Unix now 显式参数、错误次序、代数验签、额度、nonce/revocation/intent 界限和独立 clone/drop 保留；这不建立受信时间、可信恢复来源或生产 authority。
+
+[新的正向实测与完整归档](../../hia/qualification/root-policy-maximum-20261206/README.md)总计493.726399047秒。策略阶段30.113690482秒，91条原始/native命令、56份新真实签名，完成Rotate两次、PolicyChange与Recover各一次，并衔接3次Normal和1次Revoke。最大状态阶段423.393197823秒，858条命令、128次全部最大输入Normal、512份新签名，产生 **2,181,251字节完整规范状态、34个读取窗口**；完整克隆在原state删除后仍逐字节读回。该值是128次最大Normal可达状态，区别于独立值编码器把三个集合同时填满的2,189,443字节投影上限。
+
+两阶段source_before/source_after一致，独立reader比较全部业务响应字段；原实现没有对应allocator块计数，因此仅排除`live_blocks`，并单独要求native终态块数为0。224份完整源码、真正original/native产物与所有原始流均随35,687,100字节原归档保留，以五份有独立SHA-256/Git身份的分片精确重组；2,104份数据文件外另含一份完整内嵌manifest。仅可再生Cargo target明确省略。完整负例、必需物理控制与full qualification仍为 **NOT_RUN**，这批正向结果不转授完整资格。
+
+CI同时补正新增Revoke/Policy测试的归属，进入已有固定PQ provider的ML-DSA分组；Normal、Revoke、Policy各自完整观察使用独立always归档路径。已有20分钟job限、全部测试与物理门保留，53项分组/完整源码登记测试实际通过40.202秒。登记仍442 kernels /119 foundations /773 HIA sources、26原包保留、0退役、九项整链门OPEN。单进程SQLite snapshot、持久Node权威接线、原服务预算与跨目标等继续推进。
+
+## 2026-12-06 — 恢复后完整私有行流的新实测证据
+
+[本轮私有行流记录](../../hia/qualification/row-stream-focused-20261206/README.md)使用恢复后的实际源码和新构建，完成 **69.392215998 秒、8 项语义控制、22 项原始 Rust 对照、8 个原生进程的 832 条命令及 7 次 guarded native 调用**。三个真实 SQLite 场景分别读取含完整16MiB值的冷快照、保持旧 WAL generation 的快照及其冷后继；两次六行大值扫描各读取261个实际BLOB块，完整行、metadata、digest与原始结果一致，完成关闭后的provider资源计数为0。
+
+完整资格报告保持 **FAIL**：当前本地范围在首个 traced child 创建前停止，物理门记录为 `NOT_EXECUTED_BY_AUTHORIZED_SCOPE`，没有制造新的ptrace拒绝或将未执行项写为通过。原完整qualifier与mandatory CI入口不变。原100,000,000行计数上限只完成准入与一行实际观察，未执行全容量。生产单进程SQLite snapshot、外部finality及application-root接线仍待完成。
+
+完整40,643,778字节归档保留753成员、682份regular/hardlinked文件及355,547,006逻辑字节；集成方独立解压读取并逐份核对长度和SHA-256通过，没有删除原始观察。证据绑定恢复检查点树 `64b8a1da28159ed768e53a529a34e94199969c56`，不转授后续源码。登记仍为442 kernels /119 foundations /773 HIA sources，26原包保留、0退役、九项整链门OPEN。
+
+## 2026-12-06 — 执行器重置后的原生状态候选恢复检查点
+
+已发布的 SQLite checked-write 提交 [82316b1](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/82316b1ee3c8de3b58df355c39105aabadfb4920)与其逐次观察保留在远端。后续执行器在工作中重置，未发布的工作区和 `/tmp` 原始证据全部丢失；[恢复记录](../../hia/qualification/executor-recovery-20261206/report.json)明确区分对话中曾观察到的结果与当前仍可复核的文件。旧语义 PASS、旧镜像哈希或旧源码约束检查不自动转授恢复代码，先前必需物理控制的失败也没有被改成通过。
+
+本检查点从保留的生成器和完整创建上下文恢复 RootState 的 Normal/Revoke、current-intent、私有候选原子替换及最大快照载体修复，同时恢复完整16MiB值的私有 streamed-row owner与原始/native资格驱动。全部 mandatory physical 控制和 CI 入口保留；该提交是**待全新验收的源码检查点**，不是恢复完整资格的声明。工具链与依赖从固定来源重新取得，后续执行记录必须使用新来源、新构建及实际运行。
+
+登记 **442 kernels /119 native foundations /773 HIA sources**；26原包、原Rust subtree和原预算保留，0退役、9项整链门仍OPEN。完整单进程SQLite事务/metadata/rowset接线、RootState其余动作、真实物理控制及生产Node权威边界继续推进。
+
+## 2026-12-06 — SQLite 原生路径准入与写事务连续状态
+
+[新的 checked writer](../../hia/platform/state_import_sqlite/CHECKED_WRITE.md)将原始路径准入和已有六类 SQLite 写入接入同一私有 HIA continuation。原 writer 完成输入检查和 staging 后，在第一次实际 OPEN 前检查最终文件、逐级父目录及三个 sidecar；随后使用保留的同一路径执行原有 READWRITE/NOFOLLOW、BEGIN IMMEDIATE、完整前后行承诺、COMMIT、CLOSE 与失败回滚。已有 writer 主体除命名外逐字节保留；终态封闭并拒绝重复使用。
+
+最终实际对照 **37.011 秒、0 skips**：67 次 native 进程、194 次未改动原始 Rust 调用，覆盖六类 profile、vector 1–8、空重放、陈旧拒绝、物理后继不符回滚、持有旧 reader、15 次真实 SIGKILL 与冷恢复、九类非法路径和三项短私有缓冲区拒绝。先前三模块组合回归 **3/3、110.877 秒**；原独立 empty writer 与 checked digest 通过。512 字节正向假设曾被原始 SQLite initialize 拒绝；该失败原样保留，最终实测明确区分 **504 字节实际写入成功、505/512 字节实际 OPEN 拒绝、520 字节完整 journal-sidecar 观察**。
+
+[本轮开发记录与原始观察](../../hia/qualification/sqlite-checked-write-20261206/report.json)绑定实际源码、原生镜像身份、完整逐次调用、原失败及独立逐成员归档读回。原 Rust subtree 仍为 `7926d440edfcf865d022da0875d63c4c472d0899`。当前登记 **442 kernels /118 native foundations /772 HIA sources**，26 原包保留、0 退役、9 项整链门 OPEN；完整 snapshot 私有 custody、真实 application-root/finality、生产 Node 统一事务仍待后续实际接线与验收。此开发运行不授予尚未观察的新提交 CI 资格。
+
+## 2026-12-06 — HIA M05 完整八字段 QoS 快照
+
+在 `59fbb2fd2535b7ef51d9dffa6107755a430462f5` 上补齐 LQV1 opcode 25，单次原生调用返回原 `LaneQosSnapshot` 全部八字段；`total_queued` 使用原饱和加法。原 0–24 操作和已登记随机向量保持不变。64 字节以下输出在写入前拒绝，输入、scratch 和输出尾部保持原字节。
+
+原生 Selfhost 与 Direct 均对照完整原 Rust public QoS/pop 接口，并回归已有有状态 lane owner。最终 standalone 入口实现通过 13 项测试，30.618 秒，0 skips；原始 792 个 public snapshot 直接读取全部八字段。固定 Node image 选择的 lane_policy/f1/f2 三个函数保持逐字节相同；新增入口独立分派完整快照。前一版改写 lane_policy 的局部测试结果不转授固定 Node 组合。缺失 Rust、重复 SSA 名称和稀疏依赖缺失的开发失败保留于[本轮记录](../../hia/qualification/mempool-full-qos-20261206/report.json)。这份本地开发结果不授予尚未运行的新提交 CI 资格，完整 Node 集成、26 包退役和九项整链门仍待完成。
+
+## 2026-12-04 — 原始 RootState bootstrap 私有状态与完整读回
+
+继续既有 HIA 集成分支，Q24 有界四系数残差已发布为 [d7d8e78](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/d7d8e78d96c7d34e4e5a1e570fb06301fcf86437)。本批登记 **439 kernels /117 native foundations /768 HIA sources**；26 原包、原 Rust subtree 与测试完整保留，0 退役、9 项全项目门 OPEN。数量只表示源码归属；Q24 不代表完整65头、训练或原包替代。
+
+[RootState 私有状态](../../hia/platform/root_v3/STATE.md)新增原始 bootstrap、完整8,323字节 canonical state/checkpoint、深拷贝 clone、drop 与终端擦除。原显式 Unix now 参数保留，budget 当前 monotonic 时间仍在原生进程实际读取。原始比较器执行完整、未改动的 RootState 与 RootV3 模块；本批仅使用合成公开 SPKI，没有可信 enrollment、历史恢复、私钥授权或生产效果。
+
+精确发布组合图的228对实际请求/响应通过，unittest 39.758秒。独立 reader 逐字核对全部请求及业务字段，分别记录原始流身份与实际字节不等：唯一排除的 allocator live_blocks 在 native 中来自真实计数，Rust fixture 固定0；每个 native 计数与实际帧绑定，终端 objects/blocks 必须全部为0。七个 reader 控制拒绝重绑哈希后的内容差异、遗漏流身份、伪造计数和非零终端块；这些合成读证 fixture 不算新增原生执行。
+
+60项 reader/清单/分片、43项来源负控、28项边界、17项 bootstrap 合同、全 workspace strict Clippy、locked/offline 26包图、fmt、官方 actionlint 及完整 repository 检查通过。首次 Python 搜索路径和稀疏检出缺失失败均保留，再按原检查补齐环境。完整源码绑定、实际 ELF/原始字节和失败在[开发记录与分卷归档](../../hia/qualification/rootstate-bootstrap-integration-20261204.json)中保留。
+
+早先组合图完整14控制仍为FAIL：五个非trace控制通过后，首个 strace 实际被本容器 PTRACE_TRACEME/PTRACE_SETOPTIONS 权限拒绝，未执行native命令。该旧图结果不转授当前图，也不以分项通过替代完整物理门。后续 RootState apply/check_current、完整SQLite/Node事务、可信来源、原服务预算、跨目标、模型闭环、研究经济及26包退役继续推进；被旧自动审核阻断的History/恢复线保持原未完成状态。
+
+
+## 2026-12-04 UTC — 完整行集 derive 与强制百万读回的 CI 集成
+
+本轮接续已发布的 `9cac0dc51852392138742da26aab355449965968`，登记 **438 kernels /117 native foundations /766 HIA sources**。26 原包、原 Rust 实现及测试、Cargo.lock 和原预算完整保留，0 退役、9 项全项目门仍 OPEN；根 README 仍为空。Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`。[本轮开发记录](../../hia/qualification/derive-ci-owner-development.json)逐项区分当前组合图的实际结果、旧图历史观察、原失败和独立证据读取；组件数量不表示全链完成比例。
+
+[完整 derive owner](../../hia/platform/state_import_derive/README.md)从两个已封存的私有 target rowset 生成完整最小操作流。它按真实 unsigned namespace/key 合并，逐字比较完整 value，保留 `Some(empty)` 与删除 `None` 的不同含义，原生计算全部 operation digest 和 duplicate-last Merkle。第一遍先计量并在第1,000,001项前拒绝，第二遍深拷贝所有实际字段后才封存和发放 serial。新结果属于独立私有 kind 7；释放两个输入后仍可完整读取输出，最后一个引用释放时擦除整个组。它不能冒充 kind 6 delta、verified checkpoint 或受信 application root。
+
+原始对照调用完整 M13 的实际 `derive_incremental_delta_v0`，明确使用可记录两次真实 callback 的 fixture root builder。该 fixture 没有进入 HIA 进程，也不提供生产 finality 或根映射。本轮在精确9cac基底、18文件组合图上执行原11组控制和完整原版/native对照，保留百万子进程的240秒及cleanup的3秒门。全部数据与执行结果由开发记录绑定；历史 eeab 的结果不转授当前图，完整 authenticated derive、真实 source checkpoint 和外部 application-root owner仍待闭合。
+
+新 wrapper 在 qualifier 返回后无条件运行完整独立 reader，保留其 stdout、stderr、退出状态和 JSON。读取器必须逐条核对1,000,033条完整请求/响应、全部百万输入与append/digest、真实1,000,001项拒绝后的serial不变、输入释放后的clone读取及最终零资源；缺失报告、失败退出或缩小profile均拒绝。新增 reader 是第8份 owned source，进入实际57输入构建闭包；原7份作者源码保持逐字相同。包装器原有断言完整保留，没有通过跳过读取来授予资格。
+
+CI 将整个 derive 模块明确放入现有 general-checkpoint-values，保持28组、原20分钟和1,410方法恰好一次的名册。完整成功/失败观察保留独立 always sidecar，不改变原严格组件artifact合同。八段 typed-store lineage/archive shell body逐字抽取到两个共享脚本，保留既有工作目录、调用次序、错误传播和85个job header；工作流从488,617字节降到443,839字节，仍由原490,000字节准入门检查。整合初检70项清单/分组/bootstrap及28项边界控制通过，3,470个输入前后稳定；最终发布还绑定当前源码的Cargo图、fmt、strict Clippy、来源负控和链接检查。
+
+上一批39文件通过同一ProfHepta原生Git通道非强制发布，精确tree/parent、实际prepush和独立远端读回均保留。终端工具曾因boot字段变化报告lost，但原进程实际仍在并正常完成；没有以状态不明为由重复推送。旧REST上传拒绝和全部传输失败仍保存。完整原件的额外归档只做有固定SHA的纯数据编码与逐字恢复，保留原始elapsed、全部输入/响应、原ELF和原tar元数据；压缩、重封装或读取旧产物均不算新的native执行。
+
+58ef的原required-baseline单次运行[47279440409](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47279440409)已报告x64、arm64与protocol-contract失败。协议作业前面的12组密码学/持久化测试均通过，失败落在其最后的from-zero服务验收；完整原始产物和实际失败原因由单独读回记录保留，host controller的`failure:null`不等于业务成功。当前修复必须继续自身原4秒/16workers验收，不提高预算，不将前序组件成功替代服务门。
+
+后续继续完整SQLite snapshot、单一Node持久事务、受信RootState/外部finality和application-root接线，以及原服务门、跨目标、模型闭环、共识研究经济与26包等价退役。已被自动安全审核中断的History/RootState执行线保留原源码检查点和未完成状态，不把中断写成代码通过或另起同一执行来绕过。全链原生、生产激活和旧栈可删除标志仍为false；继续实际实现与逐批发布，不用定时续研替代工作。
+
+
+## 2026-12-04 — 完整百万 delta 与 RootV3 密码学私有 owner
+
+本轮接续 `58ef2419415e1d301a5eac6d4a22c67afb6db55c`，登记 **438 kernels /116 native foundations /765 HIA sources**。26 原包与原测试、Cargo 锁图完整保留，0 退役，9 项全项目门仍 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/delta-root-owner-development.json)绑定29份组合源码、各自真实运行、独立审查、原失败和压缩证据。原 Rust subtree 保持 `7926d440edfcf865d022da0875d63c4c472d0899`；这次没有修改原 Rust 算法或预算。
+
+[完整 delta owner](../../hia/platform/state_import_delta/README.md)在私有 arena 持有完整760字节 header、全部操作与完整 target 行，原生计算原域的 operation digest、duplicate-last Merkle、ordered digest 和 target-rows digest。不可变 clone、builder 消耗、新 serial、两遍有序投影及失败后的全部临时分配释放都在 native 中执行。所有计数使用完整 BE64；255/256/257、65535/65536/65537 和百万界限保留实际测试。它不把数据 commitment 当作 application root，不签发 verified checkpoint，也不把调用者给的上下文提升为受信 authority。
+
+组合图在独立 ROG 候选上实际执行 unittest wrapper，**11/11 控制、101 原始案例、1,008,747 条 native 命令 PASS**；qualifier 为176.089460257秒，unittest 为176.103秒。完整百万子进程在原240秒内以128.032723403秒处理1,000,000个实际有效操作并生成1,000,000个完整目标行，原始三个目标 commitment 一致。独立 reader 扫描1,000,018条命令，逐条比较全部百万输入及百万 append 响应。实际 mremap 重定位、完整最大 namespace/key/16MiB value、guarded 生命周期和真实 ENOMEM 自然 exit72 均保留。49个 transitive 输入与29份组合图前后相同。原 public apply 的观察器在第二个 application-root 边界明确拒绝，故 full authenticated apply、finality 和 application-root recomputation 仍为 false。
+
+[RootV3 owner](../../hia/platform/root_v3/README.md)原生持有六把完整 canonical SPKI、key ID、roster 及不可 clone/reset 的私有 VerificationBudgetV3。固定 HIA emitter 将 owner、实际 ML-DSA-87、完整 SLH-DSA-SHA2-256s 和机械 carrier 封入同一静态 ELF；不存在调用者提供的验签成功值、当前时钟或私有 continuation。实际四签名混合 quorum 的九种组合、全部六份 successor possession、完整原域消息、4/6 attempts 预收费、失败仍计费、饱和计数、最终 checkpoint 后发布均按原实现保留。原始 SLH 对照使用精确 static OpenSSL3.5.9；provider 缺失或身份改变直接失败。
+
+组合 RootV3 qualifier **14组控制 PASS，32.856896005秒**；实际 wrapper 与独立 reader 共33.735138434秒。覆盖114条真实原始/native 密码学与 custody 观察、16,551条预算差分、29次 guarded native 调用和9组实际 syscall 控制；215输入及29份组合图保持相同。完整原始 executable、公开输入/响应、guarded journals 和 syscall traces 随新归档保留，仅排除可再生 Cargo target。运行仍依赖精确仓库、编译器及 provider 来源，不声称完全离线自包含或已经完成生产 RootState authority。
+
+独立审查发现的真实预算先后错误已修复：cancelled、attempts/cumulative bytes 超限以及单次超限在读取 CLOCK_MONOTONIC 前短路，仍保留已收取的计数。旧 native 在已取消后额外读时钟，真实 EIO 导致73；原始返回 Budget11。修复后的四组实际 fault-armed 轨迹、完整155个响应及原计数经两份独立读回复核；未短路的真实 clock EIO 仍自然73。独立 reader 另补齐 Budget11 和完整 counter 字节检查，并真实拒绝两份重新计算文件 SHA 后仍语义错误的篡改记录。旧失败、owned-buffer 编译拒绝、ambient RUSTC/source-pycache guard 拒绝、delta 的16参数/BE64缺陷、ptrace EPERM 与检出物化失败均保留，未放宽 compiler、fault cleanup 或原始预算。
+
+两个新 wrapper 分别进入现有 general-state-import 与 ml-dsa 分片；28组、20分钟作业上限和严格组件归档合同保留，完整新观察各有独立 always sidecar。一般 source map 现在一致捕获 standalone includes 和 assembly 输入；66项清单/分区/bootstrap 控制通过，3,459输入保持相同。完整26包 locked/offline graph、workspace fmt、28项边界控制及最终原始 strict Clippy 按发布流程核验。大规模 delta 的完整原件按每次实际运行分别保存路径与 SHA；三份完全相同的百万流可按字节身份共用，两个不同的 journal/executable 不混用。当前小归档不冒称包含另列的全部大原件；其额外 Git 归档继续推进。
+
+上个 `8bd4a49` 的 [HIA run 47275668825](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47275668825)已经真实 **91/91 jobs SUCCESS**。独立 hosted reader 完整覆盖28组、1,406项方法；根另核对原ZIP大小/SHA/CRC、实际 source fences、全部分组名册与四文件 Worker CLI sidecar。General B 的309方法/138 builds PASS，原先 canonical fixture 来源与 Worker 六文件布局问题在实际 GitHub 执行中闭合。根的归档读回不是再次 native 执行，也不把8bd资格转授本批。58ef 的原 required-baseline 单次 dispatch [47279440409](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/47279440409)仍单独追踪；eeab 的x64/arm64原四秒压力失败没有被改写。
+
+继续实际 History 共享付费账户与完整 Work/Host 接线、从两个完整私有行集生成 delta、独立受信 enrollment 与 RootState apply，再推进 Node 单一持久事务、外部 finality/application root、原4秒/16workers、跨目标、模型/研究经济与旧栈退役。全链、生产激活和旧栈删除标志保持 false；不以定时续研、编译成功或组件数量代替原目标。
+
+
+## 2026-12-04 — 私有完整 Packet 转换与当前原始源码绑定
+
+本轮接续 `8bd4a49696191043b38f4c1e1e2cbbee37a90bc7`，登记仍为 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留、0退役、9项全项目门OPEN。[开发记录](../../hia/qualification/runtime-word-development.json)绑定两份Rust源、七个当前original适配器、独立审查和每份压缩证据成员。Rust subtree从 `9c349b32ac4373494b1caa804c9db8c66e622cee` 变为 `7926d440edfcf865d022da0875d63c4c472d0899`；七个适配器只更新精确当前树身份，原owner摘要、锁图、工具链与拒绝检查不变，历史frozen来源保持原绑定。
+
+私有CanonicalPacketText只处理已完整验证、借用期间不可变的lowercase even-hex Submit body，以明确小端操作将8字节ASCII转换为4字节输出，再执行原完整Packet codec。每个nibble不超过15，没有跨lane进位；尾部0/2/4/6字节保留逐对转换，安全slice不要求对齐。普通owned路径、错误次序、体积界限、付费Decode区间、1099个Work回调、全部Host新鲜读取和原压力测试均不改。
+
+原控制8项PASS，包括全部65536种相邻byte pair的四个位置、0..259各长度及8种对齐、4095/4096/4097和最大界限。两项默认ignored计时实验都另行显式执行。完整Packet的四个fixture在计时前各比较一次完整codec结果；256个真实timed trial每个执行64次，计时内不再比较，不能把其same_codec_outcome字段说成逐trial断言。集成机有效完整fixture的calling-thread CPU描述性中位数为逐对60.587477微秒、word 10.889922微秒。独立审查未发现生产缺陷；集成strict Clippy、完整workspace fmt、26包locked/offline graph与28项边界控制均PASS。七个更新绑定的原实现/native双后端完整方法另在精确本地开发snapshot重跑 **405.829秒PASS**、0 skips；该snapshot、输入前后身份与实际完整日志单独保留。
+
+eeab原required-baseline单次运行47269721129仍是x64/arm64压力0确认的FAIL。x64完成3页、第4页840回调；arm64完成5页、第6页219回调。同一Work区间中x64第一页57.423256ms CPU的55.165346ms属于Host，arm64第一页31.483384ms的29.786088ms属于Host；差额含算术、预算和observer，不是纯数学基准。v3 reader纠正honest CPU字段并保留v2；worker外层减call差额不能当纯诊断耗时，也不是完整4秒cgroup样本。原Host路径未找到可证明可删除的重复栅栏，1.31%的异机metadata试验不作为闭环。当前候选必须继续自身原W1验收；这次局部Decode改进不授予四秒、全链或生产资格。
+
+## 2026-12-04 — 完整 RootState 值、四项耐久交接与真实 CI 归档修复
+
+本轮从 `eeab38922e87e4de533e42e08cfa81282ad81961` 继续。当前登记 **438 kernels /114 native foundations /761 HIA sources**，26 原包和全部原测试保留，0 退役，9 项全项目门 OPEN；根 README 仍为0字节。[本轮开发记录](../../hia/qualification/state-handoff-development.json)绑定16份实现、测试及接线文件，分别保留各个开发图、真实失败、源映射与压缩证据成员。没有把旧主机丢失前的源身份或 PASS 移到新实现。
+
+[RootStateV3 完整值编码](../../hia/src/release_bundle/ROOT_STATE_CODEC_V3.md)包含当前 policy、全部 nonce/revocation、128份完整 retained intent 及各自四个 approver，保留独立128界限和全u64。原实现没有公开 decoder，因此这里明确是未认证值投影，不恢复生产状态或签发 authority。最大2,189,443字节先完整复制并计算原 checkpoint，再返回不超过1,000,000字节的窗口；使用已有3MiB只读输入 profile，不扩大 mutable 或Direct传输上限。原82案例中28接受；Selfhost完整执行82案例和12私有控制，Direct执行其原传输范围内75案例和10私有控制，共179次native。独立run4通过58.974秒；合并图的RootState与handoff两方法重新执行 **112.760秒**，92输入前后相同，0 skips。
+
+[耐久交接owner](../../hia/platform/state_import_sqlite/HANDOFF_TRANSITIONS.md)补齐durable_install、readback_cas、cutover_agreed、runtime_ready四项真实SQLite转换。完整240字节readback参与CAS；HIA控制BEGIN/COMMIT、实际fsync/WAL、冷读和最终close。机械host仅返回实际操作结果。新增私有u64 payload span由HIA在复制和路径检查之前验证，关闭截短op6吞入路径前缀的真实错误。ROG独立420案例38.709570734秒PASS，当前组合图另以51.736536997秒重跑同420案例：23接受、381拒绝、16真实SIGKILL，4个COMMIT IOERR、8个fsync EBADF、4个阻塞writer和4个提交后writer；当前controller FD为4→4。原EMFILE与截短frame失败保留，不增加FD、清理或事务预算。这些转换仍不替代外部install owner、finality、cutover签名或真实模块readiness authority。
+
+CI23c92的91 jobs实际90成功、1失败。完整下载并校验28个组件原ZIP后，唯一布局偏差是general-worker把四份CLI输出混入严格六文件包。恢复3,375项精确历史源码后，原布局reader真实FAIL；只把四份原字节移到独立归档，原reader4.640411664秒PASS，完整覆盖1,400项且无遗漏/重复。历史CI仍为FAIL；这个布局诊断没有重跑native，也不能授予当前提交资格。生产脚本现写独立worker CLI目录，CI always归档全部四输出，原reader和成员合同不变。新增handoff也有独立always完整观察归档。RootState整个module放入已有general-release-sqlite，保留28组及20分钟原限。
+
+eeab自己的General B又发现独立原生局部测试没有触发的严格provenance错误：word-io fixture把真实依赖复制到非canonical路径。现在恢复 `src/crypto/ed25519_group.hepta`，并在四个实际fixture build内执行完整qualifier使用的同一provenance捕获。原HIA算法、字段顺序、trap与观察预算均不变；fresh原Rust重建及17项crypto重跑 **52.584秒PASS**、32输入相同、0 skips。原General B失败完整保留。最终66项清单/分组/bootstrap控制 **56.539秒PASS**、11输入不变；组合原生运行后仅修改过CI布局两项输入，运行身份不改写。
+
+当前eeab原required-baseline单次运行47269721129的x64/arm64四秒压力门仍FAIL；没有用定时任务、局部Decode加速或历史通过代替这项原验收。继续实际RootV3密码学所有者、完整delta-row custody/流式合并、统一Node持久化、外部finality与application root、跨目标、模型/研究经济以及旧栈退役。全量目标不变。
+
+## 2026-12-03 — 原预算 Settlement 全门、完整 SLH 数学验签与私有行集 custody
+
+本轮接续 `23c92dd4f7d7d393ffe77760c2d024ff4341350a`，完整保留并行发布的原 Settlement adapter 锁图修复 `5a51d791` 与 frozen V0 离线依赖预取修复 `23c92dd4`。当前登记 **437 kernels /113 native foundations /759 HIA sources**；26 原包、原 Rust 实现与测试全部保留，0 退役，9 项全项目门 OPEN。根 README 仍为0字节。精确源码、各自运行身份、真实失败和压缩证据成员绑定在[本轮开发记录](../../hia/qualification/native-crypto-rowsets-development.json)，完整结算范围见[独立开发观察](HIA_SETTLEMENT_FIELD_NATIVE_REVALIDATION.md)。
+
+Settlement 的 guarded field multiplication 与初始化去重保留全宽 fallback、全部高字节读取、alias/bounds/trap 顺序以及原预算；M05 的27份 image 与 emitter 重新生成并通过379控制和实际 smoke/boundaries/capacity/cross。ROG 的新独立候选完整 qualifier 227.597350271秒 PASS，native阶段80.548717610秒，低于原240秒；320 fixtures、2636 operations、16066 native calls、1754 height，原137注册测试、两个doctest、strict Clippy/fmt、162 allocator控制及68 integrity控制均通过。独立完整证据reader另通过13.767585845秒。这是其明确的23c92加五源开发图结果，不能转授后来提交的hosted资格。原240秒超时、旧锁图拒绝、Rustup目录间编译器漂移和旧host失联均保留。合并源码重新从零构建原Rust crypto adapter，17方法实际PASS 45.840秒，32输入前后相同，0 skips。
+
+SLH-DSA-SHA2-256s补齐原RootV3空context Pure profile的完整数学验签：原64字节公钥、29792字节签名、33024字节消息上限，原生SHA-256/SHA-512、FORS、WOTS+、全部八层XMSS/hypertree。原Rust EVP使用现有CI配方固定的static OpenSSL3.5.9，provider构建与smoke、30项来源拒绝控制完整保留；最终分组文件接线后fresh run6两方法PASS 56.945秒，共300次native调用。131原始观察（15接受/116拒绝）在Direct/Selfhost两路相同，每路另有18私有控制、2322中间stage比对及exact-extent成功；211输入终态一致，其中63项仓库输入与当前候选逐字节相同。原/tmp不足、空消息CLI失败及系统3.5.5开发观察分别保留；没有用它们替代固定provider验收。完整roster/quorum、RootState authority与生产接线继续推进。
+
+新的私有行集owner实际持有完整source/target行、不可变clone、seal后新serial、全量ordered digest与duplicate-last Merkle；原namespace128/key65536/value16MiB及100000000行数值界限不变。ROG最终v3在29.520415273秒完成11控制、134286真native命令和96原Rust案例，包括65569行stream、完整最大字段、重定位、readonly、释放清零及注入mremap ENOMEM后的真实exit72。独立复审发现的迟到控制器清理缺陷已修复：共享3秒期限过后仍best-effort SIGKILL，保留TIMEOUT/pending_reap，由独立observer确认真实子进程终止；该控制明确采用synthetic clock且不冒称native调用。40源码输入与本候选一致。该owner不签发verified export/checkpoint、不实现缺失的finality authority、不把行Merkle当application root。
+
+CI完整保留28组及原20分钟，每个新增测试只归属一组；SLH复用既有ml-dsa provider，rowset完整成功/失败证据在独立artifact中always保留，不改原严格reader成员合同。最终66项清单、分组和引导控制PASS 54.567秒，第一次真实失败保持原记录。上次f6 hosted HIA的91 jobs为86成功、4失败、1取消：两个历史offline依赖缺口与adapter锁图已在并行提交修复；Payload在apt准备阶段耗尽原job预算，未执行qualification；reader正确拒绝失败组件。本批须由其自身精确提交继续执行所有原CI，不能以开发图或历史成功替代。W1原4秒/16workers、Node持久化与统一事务、跨目标、模型/研究经济和旧栈退役继续按原目标推进，无定时续研替代实际工作。
+
+## 2026-12-03 — 当前来源引用补齐与精确 Git 提交检查
+
+双锁图安全更新后，远端 CPQ1 在 `ba62a93` 的真实运行拒绝旧 `.github/workflows/chain-hepta-closure-candidate.yml` 来源 pin，CHB1 原始对照也拒绝旧 Rust workspace tree；这些失败保持原判定。本修复把七个当前构建适配器绑定到真实当前 subtree `9c349b32ac4373494b1caa804c9db8c66e622cee`，仅重新绑定当前 corpus 中23项已经审查的变更。历史 Worker 诊断明确固定 `f913e396262fade6748c4c45823d9cef9a221d7a` 的旧 subtree 与旧锁图，不随当前构建漂移；实际重新准备两个历史源树并逐字节检查锁图通过，此次准备不计为 Worker 执行。
+
+来源 preflight 新增对 Git index（staged）及精确待推送 HEAD（push）的完整已声明 pin 核对，拒绝陈旧、缺失、symlink、unmerged、重复 JSON 字段、非法路径/摘要；未暂存或工作区中的修复不能替代被发布的内容。正式 CPQ1 必需来源 roster、语义控制及 HOLD_NO_GO 结论保持独立。28项真实 Git fixture 控制通过10.601秒，先前一条新 fixture 因 `git rm` 删除空父目录而报错，已修复 fixture 建目录后重跑全组；未改变拒绝条件。
+
+113项完整 PQ 来源负控通过465.866秒；当前 CellAdoption、M15 protected owner binding、Research artifact 三组原实现/native对照通过263.251秒。CHB1 本地完整原始 frame 为3,576字节，两端全字节一致；本地没有执行 hosted socket receiver，需由新提交自身的远端任务验证。CodeQL export 的旧运行因 PR 来源前移而拒绝，原绑定检查保留。436 kernels /112 foundations /757 HIA sources、26原包保留、0退役及9项全项目门OPEN不变。后续继续发布已冻结的RootState与真实handoff事务，完整SLH验签、真正row custody和Settlement原预算全门持续推进。
+
+## 2026-12-03 — 五类 RootStatement、完整 RootEnvelope 与六阶段 Handoff 读取
+
+本轮继续既有整合分支，CI 分组修复已发布为 [f42149e](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f42149e040aa40da3edb470251f9658deb8a9801)，双锁图安全修复已发布为 [ba62a93](https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/ba62a930cd40143008f9163767bff7db8e581ad1)。本候选登记为 **436 kernels / 112 native foundations / 757 HIA sources**，26 原包保留、0 退役、9 项全项目门 OPEN；这些是源码归属计数，不是完成比例。并行远端 Worker CLI 与冻结 resource snapshot oracle 的改动已完整保留。
+
+RootStatementV3 补齐 Normal 与 Revoke，覆盖全部五类 action、原始嵌套错误次序和精确 operation identity；RootEnvelopeV3 复用同一 native parser，完整处理四个 approvals、零或六个 possessions、签名长度、排序、原始编码/解码错误次序和全字节 canonical 输出。policy/intent/statement 三套实际通过 449.113 秒，原始观察分别 23/17/98；Envelope 的 117 条原始观察（52 条完整成功）在 Direct/Selfhost 两路均通过，164.240 秒，各另有9条 private/no-write 控制。数学验签、root authority、持久化与生产接线继续推进，不把 codec 当作这些能力。
+
+StateImport held handoff 读取现覆盖 VerifiedSource、ProjectedDelta、DurableInstall、ReadbackCas、Cutover、RollbackReadiness 及六种 fence 来源，校验完整 install/readback/cutover/readiness 链、原 agreement 域和全宽无符号权重。最终16输入绑定运行实际通过130.516秒，含真实 SQLite WAL 前进与重新计算摘要的篡改负例。冻结 Statement 与 handoff 代码已获独立只读复核。完整范围、源 SHA 和日志保留情况写入[开发观察](../../hia/qualification/terminal-handoff-root-codecs-development.json)；两项 root 运行的原始本地日志未保存，只保留真实工具转录观察，不补造日志或摘要。新增 Envelope 与 fence includes 不改原有依赖条目。
+
+CI 仅移动完整模块并提取重复准备步骤，28个分组必须同源、完整且不重叠，原20分钟限制保持；合并后的43条分组控制全部通过。双锁图 curve25519-dalek 5.0.0→5.1.0 修复 RUSTSEC-2026-0620，两套 frozen/all-features 的漏洞、许可证、依赖限制和来源审计均0 errors。231条原crypto测试、292条当前来源/回滚拒绝控制、4条已提交来源上的SQLite/snapshot原生对照、strict crypto Clippy与全workspace fmt通过；原始dirty-HEAD拒绝及缺少`--all`的首次fmt命令失败保留，未放宽原规则。历史锁图与捕获结果不被重新标成新版本观察。
+
+事务 fence 已完成原 five-bind revision/digest CAS、BEGIN IMMEDIATE、changes==1、COMMIT、WAL checkpoint、文件与父目录fsync、冷重读全字节比较及最终close后发布；23个真实场景最终通过124.995秒，29/29输入与本整合候选完全一致，包含真实SQLITE_IOERR、实际fsync EBADF、并发读写与四个SIGKILL切点。独立只读复核无可复现缺陷。COMMIT后失败可能已留存新记录，不能当作回滚；重试fence会继续递增revision，不宣称物理掉电或生产路径custody。继续 readback_cas、cutover_agreed、runtime_ready 与真正的 verified-context custody；RootState 与完整 authority/签名接线并行。Settlement 两次仍真实命中原240秒门，独立 ABI 观察已将热点定位到 engine_apply/engine_new，按原 corpus 优化并重验；W1 原4秒/16workers压力下确认0仍是另一个待闭合门。Node持久化、完整I/O/密码学、跨目标、模型/研究经济以及最终旧栈退役保持原目标。只有原约束下的真实全链替代与验收闭合，才移除旧栈。根README保持为空。
+
+## 2026-11-20 — Research 状态内核、Bench 完整报告与结算原预算修复
+
+从已发布 `76381079bfc121a3a178dab8dab71e5290289169` 继续。当前 **83 kernels /30 native foundations /316 HIA sources**，26 原包仍 22 部分迁移、4 未迁移、0 退役，9 项全项目门 OPEN。新增 5 个 Research 状态内核、2 个 Bench 输出内核；共享 SHA-256 修复保留原 ABI、完整 backing bytes 和所有预算。完整 Cargo 图、lock、原源码及测试仍保留，根 README 仍为空。每个新文件只登记一个正式所有者。
+
+763 的 PR HIA run 44746117952 整体成功；push 的 6 组件分区及独立 reader 成功。7 个官方 ZIP 全部下载校验，并以真实 job 元数据、本提交/source-set 重新运行 strict reader，711 方法完整不重叠 PASS；读回不是原生重新执行。push Settlement 真实在 240.108 秒达到原 240 秒门，233/320 fixtures 已完成且清理成功；同源 PR 通过不抹去该失败。修复后的全 native phase 在原门下 206.720 秒完成 320 fixtures/2636 operations/169 fee calls，独立读回 23140 records/16066 native calls/1754 height；162 allocator 控制含 136 真失败、8 threads/256 owners，零泄漏。75 个实际动态编译/123 labels 全通过，最高 8188/8192 ops；最终合并提交仍须 fresh 原 Cargo/tests/Clippy/fmt 与原完整 CI。
+
+Research raw state value 5 方法 3309 调用；graph 6 方法 1095 调用；transition 6 方法 811 调用；query 3 方法 773 调用，分别通过 465/463/151/422 原生与原实现配对。保留原 raw encoding 与 state admission 区别、完整错误顺序、historical/current refs、四种 resolution、nonce/replay 及原状态不变性。native candidate 实际供下一步调用；未来 owner 必须先本地原生验签并私有持有 index/fingerprint，再原子发布。首次 graph recorder 的旧标签错误及首次 transition 两项 fixture 失败均不改写；当前共同 oracle 已扩展，须在合并源重验。
+
+Bench text/report 7 方法 2572 调用通过，包括 42 次真正原 main、21 次 native profile→report 链、1896 integer、365 calendar、167 metric 与 7 真实文件对照。CLI、OS env、两种时钟、文件与进程生命周期继续实现。正式 discovery 当前 738：general523/crypto95/state7/oracle22/ML37/research54；仍 68 jobs/56 bootstrap/50 admission 与原 20 分钟。新状态/报告观察在成功和失败时均归档。
+
+W1 原 head/merge 在原 4 秒/16 workers 与 0.25 CPU/2 GiB/zero-swap/256 PID 服务边界均真实失败，baseline 确认 1、pressure 确认 0，fresh 原测试真 panic；两个 57-member 官方包完整下载核查。该缺口不能由组件通过或保持 invariant 替代。后续持续完成 Research 私有 owner/Serde/handoff、StateImport 全 71 API/事务/资源故障及独立读回、Bench 主进程、ReleaseBundle/Worker/SQLite 边界、Node COMMIT/reorg/replay/outbox/ACK、剩余 crypto/TLS/TUF、跨目标、模型/研究/经济与原服务门。全部替代及原验收真实闭合后才退役旧栈并清理过程版本。
+
+## 2026-11-20 — Signed Research、Authority、Bench profile、Recovery ACK 与六分区验收
+
+从已发布 `99bcfc11c00c393b7d48ac0f6352b9afe33e913f` 继续。当前 **76 kernels /30 native foundations /309 HIA sources**，26原包仍22部分迁移、4未迁移、0退役，9项全项目门OPEN。新增6个纯内核各只有一份正式源码；ACK归入 `hia/src/peer_lease/recovery_ack.hepta`，目录归属检查保持不变。原Rust源码、Cargo图、lock、原测试、编译预算与服务门均保留，根README仍0字节。
+
+99bcfc1的[HIA push](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44738516036)全部67作业成功，包括Task Store、Settlement、source/archive、五组件分区、Work/typed-store依赖门及独立读回。682方法实际完整不重叠覆盖；36227B官方读回ZIP已完整独立核验，SHA256 `80f39df9eff6de59e2219db0ef259a8a09f797c43136fb4e375ce6ca4f8aaa7b`。同源本地Task全门PASS289.648秒，112 allocator控制/96真实失败在原180秒内55.803秒完成，41原测试、strictClippy/fmt与37 reader反证通过。上述结果不转授新提交。
+
+Research新增完整SignedResearchCommandV1与Authority value core。签名8方法PASS203.408秒：5045原/native配对、87 ABI、154独立hash、5132真实调用、118函数7858操作935blocks。保留dalek非规范Y与原错误顺序，独立审查发现的提前失败seed暂存问题已修复，39真实控制检查签名所有可暂存路径的整段私有scratch清零。Authority5方法PASS43.759秒：590原/native配对+180 ABI=770调用，50函数2882操作356blocks，保持原public raw未验证集合的binary_search行为。首次14方法run因测试选择错误JSON字段失败的223.280秒原记录保留；generic Serde、State/Snapshot/Handoff与Node继续实现。
+
+Bench新增ln/profile/format_value三份HIA。7方法PASS42.368秒，4实际编译、14745录制调用、3另存真实overflow traps；6560有限MPFR对照、17原Rust特殊值、317完整profile的16167字段及格式字符串一致。6559有限案例保存400bit区间，6553在128bit收敛、6在256bit，ln(1)单列；数学范围与实现假设在唯一LOGARITHM.md说明。84 profile来自42次实际scheduler，20组保持原high-water修复差异。错误测试字段导致的前次失败不改写。CLI/OS时钟/完整报告/持久化继续推进。
+
+Recovery ACK5方法PASS17.787秒：2编译3858调用，3175原Rust配对、1313独立hash、673 ABI，并独立读回3848 ACK+10既有native value观察；完整ACK journal/recovery、Body最大规模及Peer/Node接线仍开放。首轮observer优化级别错误保持原记录。
+
+原general实际759秒、整job992秒，故将全部 `hia.tests.test_research_*` 动态划为独立第六组，保持原20分钟。当前实际discover711：general516/crypto95/state7/oracle22/ML37/research34。68展开jobs/56bootstrap/50admission；33控制PASS，含六ZIP和missing/overlap/duplicate/failed Research拒绝、10 SHA reader控制及4×50=200实际bootstrap子进程。strict general60成员不变，Bench profile与ACK各自always归档。两macOS清理job未获得runner、无steps的NOT_RUN证据保留，重试不改变源或预算。
+
+后续按唯一计划继续Research State/Snapshot、Bench完整进程owner、State Import原71公开API/事务/故障资格及独立reader，再推进Node单一COMMIT/reorg/replay/outbox/ACK、Body、剩余crypto/TLS/TUF、原4秒16worker服务门、跨目标和真实模型/研究/经济闭环。全部替代及原验收闭合后才执行旧栈退役和最终清理。
+
+## 2026-11-20 — 七类 Research 载荷、Bench 配置与动态编译预算修复
+
+从已发布 `267989537b255f168ac132edfbe317aba6c0e34a` 继续。本次最终目录新增4个内核，为 **70 kernels /30 native foundations /303 HIA sources**；26原包仍22部分迁移、4未迁移、0退役，9项整项目门OPEN。原Rust源码、Cargo图和lock未改变，根README仍0字节。当前审计页合并重复过程叙述，完整旧观察与失败保留在不可变Git历史和原资格证据中。
+
+Research唯一 `payload.hepta` 实现7类ResearchCommandV1及嵌套类型的canonical编码、严格解码/全字节round-trip、原校验顺序/错误、贡献工作量checked sum、精确10000份额、reference排序、command_type和primary_object_ref。7方法真实通过6968组原公开Rust/native对照与20个ABI控制，72.254秒；51函数/3226操作/522块满足原限制。独立只读复核检查了typed不校验编码、u16/枚举/UTF8形状、decode错误次序、scratch溢出及output原子容量拒绝，无阻断。签名信封、通用Serde、state与Hepta handoff继续实现，不把载荷替换当整包退役。
+
+Bench新增decimal、environment、format_fixed三份HIA，覆盖12项配置的文本解析/默认值、精确binary64转换与四位小数格式化。7方法经正式未改录制闭包完成6次实际编译、2110次native调用：457原数值转换、398完整配置、744原格式对照与各自拒绝控制，6配置×3工作量×7策略的126组完整profile/调度比较，另54原生内部重复。74组与原实现完全一致，52组保留既有reader-high-water安全修复的明确差异并由修复参考及冲突图独立验证。CLI、OS环境/时钟/持久化、ln派生profile及完整输出继续推进。
+
+267完整Task原运行144.481秒在records-policy固定编译器exit2失败；真实stdin SHA为490bbe42fa45f5c01abfe02b111f2dd89deff5e61429e45311d36eb67173c2b5。完整动态图审计实际123命名入口/75不同输入，原3输入失败：StorePolicy8525操作、KernelPolicy8547超过原8192。仅修改tk_metadata复用原tk_write返回游标，648次相同顺序写保持；函数1414→816操作，实际StorePolicy7927、KernelPolicy7949。修改后75输入全由固定native compiler通过，6项原结构限制不变。新1方法5220全内存/逐写字节截断/unaligned case、10440原新native调用及实际SIGILL/部分写入对照通过，19.926秒。整合clean候选仍须完整Task原41、provider、cache、1390records、445public、112allocator/原180秒和37reader控制，不以编译通过代替runtime。
+
+267 general实际执行498方法，Bench setUpClass的原locked/offline Cargo build退出101，8方法未执行。原60成员官方包未保留该stderr，原具体诊断保持不可知；按官方日志85个下载归档构造的独立cache加明确local index副本真实复现缺anstream1.0.0。工作流在offline前fetch未改lock精确图；测试真实保留构建/原测试/adapter的命令、状态、stdout和stderr。global sources补入原Bench main与契约，独立reader拒绝漏源/改源/旧source map。8方法再次实际通过13build/1558shared+8raw调用与11原测试；15partition、3source-map、4真实process、4bootstrap控制通过。新diagnostics独立artifact，不混入原60成员general包；新增Task metadata原始证据也独立上传。全general/readback仍须新head实际通过。
+
+267的[Settlement hosted完整job](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44733380774/job/136278536658)中完整component+independent reader、每个committed源复查、head/run绑定、全regular archive reread四步都成功。阶段内部raw重定向到689199037字节artifact14627533250，SHA04737e1abe8889f7a1af018e45239621f78f2343a481755b0fbf1d9b19b94884；当前工具536870912字节上限使本地尚未取回完整包，不能虚报逐成员独立读取或臆测native阶段时长。独立本地尝试在原UnixListener测试EPERM，135/136测试完成后失败，native未进入；其失败与hosted成功分别保留。267 Task Boundary/source archive已通过，Task/general/readback原失败不改标。
+
+完整发现682方法，互斥521/95/7/22/37；67作业、55bootstrap和49源准入块不变。执行本候选的完整Task及全hosted门；并行继续StateImport原生owner与真实SQLite/handoff、Bench完整runtime、Research签名/state，以及Archive、Body/recovery/ACK、剩余crypto/TLS/TUF、唯一Node COMMIT/reorg/replay/outbox/ACK、同请求Paid/Host、跨目标和模型/研究经济门。原服务0.25CPU/2GiB/零swap/256PID/4秒/16worker、20分钟CI、原native240/180秒/唯一3秒清理、编译器128函数/8192操作/1536块/每函数256块均保持。全量等价替换、原验收和外部依赖处置闭合后，才退役旧整套并执行最终仓库清理。本文件仍为唯一计划。
+
+## 2026-11-20 — HIA Task provider、ExternalKey、Bench 与正式资格续接
+
+本轮从已发布 `25d0e733c54fc1186dac791ef88aacb79347691b` 继续，当前 **66 kernels /30 native foundations /299 HIA sources**，26原包为22部分迁移、4未迁移、0退役，九项整项目门仍OPEN。原Cargo图、Cargo.lock和测试保留；根README保持0字节。本计划仍为唯一开发计划，不将组件数量当作完成百分比。
+
+项目自有Task provider的6个生命周期入口和全部29操作由 `provider_native.hepta` 实际生成机器码，15464字节provider.o为 `07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6`。另一个HIA emitter按每次真实C ABI探针结果生成runtime witness；生产链接为外部SQLite对象、native provider/witness对象及系统库，不含原项目C provider/witness实现。原 `provider.c` 只作显式独立fence的原版oracle，SQLite仍为外部C依赖，不宣称pure-HIA SQLite或全仓闭合。
+
+冻结provider图通过1182对原/native调用、143对真实分配失败、256并发调用、123 witness控制、12 emitter控制、8构建拒绝；独立reader逐1161实际文件核全部编译阶段、源/产物闭包、机器指令和PLT调用、真实ABI及原C provenance；46语义负控全部拒绝，包括重算外层hash的伪造。两个正式消费者完整PASS：Task Store432.236秒、Boundary61.936秒，150源前后完全一致。Store保留原41测试/strictClippy/fmt、1390 records、445 public、112 allocator控制及96实际失败，最终live/bytes/bad_free为0；缓存124对照/257调用/9交错及原37 reader负控全部实际通过。这些属于冻结开发图，最终整合clean提交必须重跑自己的全门及hosted CI。
+
+Research新增ExternalKey：6方法通过5463次原公开crate/native对照、732独立hash和24 ABI控制，保留namespace、严格小写UUID、visible ASCII、raw32、hex/Display与canonical CBOR的原语义及错误优先级。与既有canonical/hash和共享crypto整合后17方法73.962秒全PASS。commands、其余types、state、contribution accounting、Hepta handoff及通用Serde仍开放。
+
+Bench新增唯一workload/digests/repeat实现：8方法通过1566次native调用、307原工作量对照、64次真实原CLI执行、1148次HIA内部重复调度、8比较器及8大规模unaligned控制，原11测试/strictClippy/fmt通过。repeat=1000在HIA内部执行并比较完整ordered membership与SHA；3项原调度high-water错误保持明确语义修复与独立无冲突检查。正式构建改用标准实际编译收据，真实qualification原始三个闭包回归记录13次build、1558 shared调用及另外8 raw ABI调用；不能把这个有限回归当作general全分区执行。完整CLI/env解析、ln/profile、格式化和持久化继续实现。
+
+共享Ed25519 field与SHA-256采用满足原语义的窄字路径，保留原wide fallback、alias、真实trap前部分写入。159 field与200 SHA/alias案例对应318/400次原版/新版native调用通过；PeerLease最大受影响单元8184操作，原8192限制不变。Node29实际编译/emitter阶段、28镜像及独立进程readback通过，更新必要组合身份，完整Node ELF为 `89f0c914b0a654bd714c55a6e6a97b92734992638594603e2fd0357ac47623c3`。这些不代替Node事务全语义门。
+
+优化后Settlement完整native阶段在原240秒内233.636秒完成320 fixtures、2636 operations、16066 calls，最终live owner为0。该记录只闭合本次native阶段；完整原验收、162 allocator、68完整性控制、独立reader和hosted仍须实际运行，原失败不改标。
+
+已发布25d0e73的 [HIA push](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44727120287) 中Metadata全门真实PASS481.005秒：原121外层测试/2 child重执行、12分组、45完整性控制、2827 allocator ABI/840真实失败及独立reader，49069个归档regular成员全部独立重hash。原观察器问题已在该hosted源闭合，但Body/wholePeer/原4秒service资格仍false。同一25源Task在原180秒allocator只完成93/112控制，Settlement在240.083秒完成233 fixtures后超时；其完整官方归档和原失败均保留，不用后来本地成功抵消。
+
+当前发现667方法，互斥506 general /95 crypto-types /7 State-root /22 Oracle /37 ML-DSA。新增22方法全部进入原自动发现；67作业、55 bootstrap与49准入块、20分钟job、240/180秒native及唯一3秒清理不变。整合后重跑完整Task/Settlement、原组件/全部hosted验收，继续完整Bench与StateImport，同时推进Archive、Body/recovery/ACK、剩余crypto/TLS/TUF、唯一Node COMMIT/reorg/replay/outbox/ACK、同请求Paid/Host、跨目标及模型/研究经济义务。只有全量替代、原验收和外部依赖最终处置都闭合，才移除旧整套和清理最终仓库。
+
+## 2026-11-20 — Research CBOR 原生实现、Task 验签缓存与 Metadata 真实线程资源
+
+本轮以 `62b4108946dead0688327c61aaa2afcb76bd0413` 为精确起点，核对其41494个tracked路径、26个原包和291个HIA源的唯一归属；新增两个Research Protocol内核后为 **62 kernels /30 native foundations /293 HIA sources**，26原包为21部分迁移、5未迁移、0退役，九项整项目门仍OPEN。所有现有包、原Cargo图、Cargo.lock和原测试保持；本计划和既有迁移清单继续作为唯一执行来源。
+
+Research的 `canonical.hepta` 保留原CBOR最短编码、UTF-8、cursor推进、错误优先级和拒绝时不部分发布，`hash.hepta` 使用现有流式SHA-256及原域/长度 framing。8项新原生测试实际通过：29821次原Rust/native CBOR对照、45次原hash对照、45次独立hashlib复核和53项ABI/容量拒绝；原crate的53项active测试通过，原1个ignored保持，strict Clippy与fmt通过。两个编译单元分别647/1640操作，原8192操作限制不变。Research commands/types/state/contribution accounting/Hepta handoff与整包退役继续实现，不能以基础层代替消费者。
+
+Task只在私有scratch中缓存精确32字节公钥的成功解码结果和comb预计算表；每条命令仍执行消息散列、R/S规范性、小阶点拒绝及最终群方程。正式入口增加缓存命中、轮换、淘汰、无效key和消息/签名变更的独立回归，原1390 records、445公开案例、112分配控制和180秒分配期限均保留。该来源图的完整fresh原验收、原生运行和独立读回必须在冻结后执行。
+
+`f87d18646c727a9e573ea16e3f6c8e31becc57df` 的完整Task运行在records index1138实际trap：此前index268大于2MiB对象哈希复用 `[131072,196608)`，覆盖了147456起的私有缓存。现将哈希临时搬运限定为 `[131072,147456)` 的16KiB分块，对象总长度和原262144字节allocation不变。新增交错控制修前在16385字节真实失败；修后9组边界至2MiB+1对象哈希、完整缓存字节保留及后续验签均通过，共124次签名差分、257次实际native调用并经独立reader复核。原完整失败保留，新冻结源仍须重跑完整owner门。
+
+Metadata已定位前一“1MiB栈”修复的真实错误：随后的无参 `threading.stack_size()` 恢复了默认栈，8个实际pthread仍各为8MiB。现在只显式设置一次，并对每个真实worker读取/校验1MiB栈；同时将观察进程glibc arenas限为2，保持512MiB地址空间、240秒、8线程/256并发调用、2827次ABI及840次实际分配失败。使用相同原失败artifact与全部案例的独立四因子诊断中，旧观察器VmPeak为505408KiB，双修为178580KiB；四组本地均PASS，此诊断不能提前宣称hosted失败已闭合。独立reader新增4个资源篡改拒绝，完整控制由41增至45。
+
+Metadata在36d7196的完整本地运行先拒绝Research原版对照产生的源码目录Cargo target；对照驱动改用私有临时target后，8项Research测试再过且原源码目录0额外/0缺失。f87d186完整Metadata运行随后在未修改原Unix socket测试收到环境EPERM，原失败保留，不跳过测试。单独执行的新分配观察器完成全部2827调用、840真实失败、8线程实测1MiB，完整门继续交由新提交自身hosted CI。实际源码发现为645方法（484/95/7/22/37），工作流67作业、55次bootstrap，旧57/45和三分区描述已明确归属历史。
+
+62b410的24个工作流已结束，18成功、6失败；HIA PR为66/67，push为64/67。Task原180秒分配超时、Metadata线程创建失败、Settlement原240秒超时及原服务/协议成本失败均保留为原运行失败。新提交需自己的clean head/tree和完整CI。PR972的六文件上传方案已由fc867d2的60成员完整读回取代；PR973全量Metadata归属已在3adfedb正式登记；4e1c1ad优化存储是整合分支的确切祖先，无需再复制这些实现。
+
+继续唯一Node的COMMIT/reorg/replay/outbox/ACK、Archive/StateImport、Body最大规模与恢复、SQLite及项目C provider、剩余crypto/TLS/TUF、原0.25CPU/2GiB/零swap/256PID/4秒/16worker服务门、跨目标和模型/研究/共识经济验收。完整HIA替代、全部原验收和依赖处置闭合后执行旧栈退役和最终清理；目标保持全套原生实现。
+
+## 2026-11-20 UTC — Task 主存储、Metadata 线程资源和 Settlement Engine 的冻结组合图
+
+本轮从已发布 `3adfedb43371b2cff3658d6228cdd1493d89c9df`（tree `61d7502c0491d20c42ec051b10d07ec12633c84f`）继续。曾缺失的74份历史归档已全部按原Git blob、长度和SHA256恢复；41442个原tracked条目逐一核验，非本轮声明路径的原字节与模式不变。恢复的是当前提交已有的证据文件，不是重新引入已退役的业务代码。完整工作树的未限定路径 `git diff --check` 已通过；原Cargo图、Cargo.lock、Rust源码、测试、fmt和strict Clippy要求继续保留。
+
+### 已实际完成的有限运行结果
+
+- Task Main Store 的独立current3ad开发图使用2285个固定输入，完整qualification与独立reader在173.946236164秒内通过。保留1390个records对照、445个公开场景、2290次公开ABI调用/51个exports、112个分配场景（96个实际失败序号）、8线程各32次调用、原41个测试、fmt、strict Clippy及37个reader拒绝控制。分配门仍为原180秒，外围240秒及唯一3秒清理不变。该图的完整实际归档SHA256为 `5689bdabd90d2263fc198976222f00defb2a7a59f968432885be0db81c7770f5`，Mac与Desktop均逐成员读回。Archive、StateImport、原项目C SQLite provider和Node全运行不在这项通过范围内。
+- 共享SHA256只展开原compressor的操作顺序，文件SHA256为 `82ecf6fef48e72cd56c8daffd449df1a27edcbd2c8c96abe464e1e5683ea2333`；Ed25519只在原有效limb乘法次序内消除无效循环迭代，文件为 `dc25219d5f3c8955ffe58f32ee4563b9ab560611732cb720ab5d44b46c00c2fc`。公共点缓存只保存已解码公开点，仍验证严格A/R/S、弱点拒绝和原公钥字节散列；唯一公共源为 `3345ca7f0c27029eddb1d03bc008c9da8cff740320cb73f6b0633b0ff8ad21ac`。Node组合构建和既有reader通过，但其选入函数不执行本次改动的SHA compressor，不能据此宣称Node全运行或新compressor已由Node验证。
+- Metadata在3ad的push/PR实际失败均发生于8线程池启动，原错误为 `RuntimeError("can't start new thread")`；此前2571次顺序ABI及840个实际分配失败对照完成。观察器现在为这8个Python观察线程明确配置1MiB栈并在finally恢复原设置，保留512MiB地址空间、8线程/256并行调用和全部业务输入。此前3ad加这一处观察器改动的完整独立运行通过：原121个外层测试及2次child执行、12个分组、41个控制和独立reader合计842.171825617秒，qualification本身725.493356650秒。该结果属于旧共享SHA输入图；V1—V4原始记录、失败和实际依赖完整归档 `4b7ff765bbbc35ccf5fba9ce9d345b5bc65b2e487f05fbf4f47910f2d20e1dfd` 已双端读回，不替代本节冻结组合图的再次验收。
+- Settlement Engine的16份runtime/ABI源码及components新增依赖已冻结；13份为新HIA源。8个原生单元和公开库构建通过，最大单元7515操作，仍低于8192上限。当前3ad原生运行完整通过320/320输入、2636/2636操作、16066次native调用，并记录1754次实际传入FFI的height；用时199.912351260秒，原240秒及唯一3秒清理不变。此项只证明该原生运行门，完整fresh original、allocator、独立reader和仓内公开重建入口分别收口，不以旧419开发图的结果替换当前输入。Store/SQLite、Node与整crate退役仍开放。
+
+### 已确认的当前提交失败
+
+3ad的Metadata与Task push/PR官方失败ZIP均保留完整原始内容并在Mac/Desktop逐成员读回。Task两路在records1390与public445完成后，分别停于allocation 80/112和93/112；它们不能和其他运行的尾段拼成通过。
+
+[PoN priority运行44661872490](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44661872490)的六份当前失败官方ZIP已双端完整校验。x64/arm、head/prospective四路from-zero原版执行的named tests通过，但16-worker压力阶段在原4秒内独立确认数为0，正式失败为 `CONFIRMATION_TARGET`。x64两路长历史同步实际报告 `IO: Connection refused (os error 111)`，原进程、测试及完成条件随之拒绝。host的 `failure:null` 不表示业务验收通过；这里路径中的“native”也不是HIA整链资格。历史artifact11531476198仍不可取得，保留UNKNOWN，不能用当前错误或诊断包替代它。
+
+W1当前压力确认与fresh challenge仍未达到原4秒/6深度门；Task boundary push取消发生在apt-get update阶段，未进入原生编译和资格运行。这些失败没有据此归因于未经观测的CPU、磁盘或网络根因。原0.25CPU、2GiB、无swap、256PID、4秒、16workers与CI20分钟门槛均保持原值。
+
+### 本轮组合与剩余工作
+
+本节先冻结实现字节、依赖声明和验收范围；这份组合图的Metadata完整qualification及独立reader结果写入[既有Metadata资格记录](../../hia/qualification/payload-metadata-development.json)，不以修改本节来反向配合测试结果。正式发布前仍须完成Engine源码归属及公开重建/资格入口登记，运行未修改的完整迁移检查和原五个清单控制；提交后必须在该提交自己的clean head/tree上通过原CI，开发图通过不能提前转换成提交资格。
+
+Task Archive七个公开API和StateImport继续在独立源码图实现。StateImport已完成的canonical/namespace/row/Merkle与raw delta对照仅证明相应有限范围；VerifiedExport、VerifiedContext、FinalizedSourceBinding、SQLite/Handoff与生产root owner仍需实际原生实现和原版对照。Body此前有限codec/WAL及owner结果保留，最大宽索引仍有两个原240秒超时，尚无新的最大规模通过结果。
+
+当前仍为0个原包退役；整链HIA原生、旧栈可删除、生产激活和原4秒服务资格保持false。唯一Node COMMIT/reorg/replay/outbox/ACK、剩余crypto/TLS/TUF、跨目标、模型训练/评估/采用/恢复、共识与研究经济义务继续开放。只有全部等价替代、原验收和依赖处置完成，才退役旧栈并清理过程副本；不能靠删测试、换输入、提高时限或保留隐藏业务回退取得闭合。根README继续0字节，本文件仍为唯一开发计划。
+
+## 2026-11-20 UTC — 修复 Metadata 全量源码登记遗漏并保留真实 CI 失败
+
+已发布 `492ee6f451e9e582adde52434807ffb5c01bdcea` 的 [push](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44653573047) 与 [PR](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44653593128) 各66作业，均为51失败、15跳过。两路实际提交身份检查通过，逐一核对41442个tracked条目及3377461072字节；随后原迁移检查明确拒绝：`HIA source inventory differs from the complete HIA tree`。这不是原生运行资格通过，也不是已观察到的源码字节篡改。
+
+根整合遗漏了新14份Metadata HIA文件在 `config/hia-migration-v1.json` 中的foundation登记。上一条“28 native foundations登记不变”对应这个真实缺口，本条予以纠正。现在精确登记唯一 `platform/peer-payload-metadata` owner及原验收入口；原完整源码集合检查不改，当前清单为 **60 kernels /29 native foundations /276 HIA sources**。26原包仍19部分、7未迁移，**0退役、9全项目门OPEN**；Node整合、整包退役、全链原生与生产激活均保持false，根README仍0字节。
+
+原检查在本地修复前准确复现同一拒绝，修复后完整迁移检查通过，原5个源码清单测试全部通过，包括未登记、重复、别名、越界路径及提前退役拒绝。四个改动文件仅为该清单、[现有Metadata精确记录](../../hia/qualification/payload-metadata-development.json)、本计划及本计划的当前Git blob pin；所有HIA/Rust业务源码、原Cargo图和锁、检查器、测试、CI工作流及全部历史pins不变。这里的源码恢复根仍缺74份历史大归档，未宣称完整clean工作树或当前提交运行资格；原两路CI完整tracked身份记录与这一本地有限恢复状态分别保留。
+
+两路失败的原日志、精确source身份和原迁移stderr均保留，四个官方ZIP已完整逐成员校验。376开发图的完整原/native/reader资格仍只归属它的冻结输入，不提升为492或本修复提交的验收。必须在新提交自己的clean head/tree上执行全部原CI、完整Payload Metadata原121测试与2次child重执行、12分组/41控制及独立reader；20分钟、240秒与唯一3秒清理不变。
+
+Body最大256MiB大正文两模式已在原240秒内与原版完整返回一致，645277条记录的宽索引两模式仍超时；它们是私有候选的实际结果，本修复不带入这些改动。Task180秒完整门与Settlement240秒完整门继续按原输入和门限推进。Body/recovery/ACK、Archive/StateImport、项目C provider、唯一Node COMMIT/reorg/replay/outbox/ACK、剩余crypto/TLS/TUF、跨目标、模型与研究经济门继续开放。只有全部等价替代、原验收和依赖处置完成后才退役旧栈及最终清理；本文件仍为唯一计划。
+
+## 2026-11-20 UTC — Payload Metadata 持久化 owner、完整原验收与提交级 CI
+
+从已发布 `fc867d207644a1288980553b8f4c32bc062152c9` 继续。本轮整合42份最终Metadata文件（14份HIA），HIA源码总数为276；原60 kernels /28 native foundations登记不变。26原包仍为19部分迁移、7未迁移，**0退役、9全项目门OPEN**。根README保持0字节。[本轮精确记录](../../hia/qualification/payload-metadata-development.json)分别绑定实际开发图、原失败、根整合重建和待执行的新提交CI。
+
+Metadata原生进程拥有私有状态、journal/lock描述符、namespace、已发布head身份和四套完整重放索引，覆盖原`PayloadReplayStoreV1`的12个公开方法。保留wire多错优先级、getter缓存语义、完整live WAL/head核验、幂等与replay、poison边界、commit ambiguity及提交后身份栅栏；Python/Rust仅作验收观察器，生产ELF不调用它们。
+
+真实376+精确42文件overlay的1937输入图完整通过原121外层测试与2次原child重执行、fmt/strictClippy、12个native分组、41个完整性控制及独立reader；qualification与reader连续808.911215322秒，仍在同一1200秒绝对期限内。4472 codec+8 wire优先级+840 replay配对；10640 runtime配对调用、857分配形状/2827 ABI/840真实失败、8线程256次调用；48公开历史492配对、61 syscall历史488配对、14崩溃历史28次真实成功syscall后的切断、32边界历史201配对全部完成。最大176602条记录的重放和四索引读取分别执行，仍是原23 native/13 Rust大日志调用的精确不重复全集，各自240秒和唯一3秒清理未提高。
+
+最终生产ELF为944563字节/`d211b58289e8ca70b50a087d346154b3f699d23a793b80d96d24bce3abccf619`；根整合用固定原生编译器重新构建7个模块和emitter，完整ELF逐字节复现。完整1013900751字节归档在Desktop和Mac各逐146347成员读取，包含4218029515逻辑字节、原四次失败、原测试与ELF、所有raw和独立读取来源。原失败不改写为成功，也不把376 dirty开发图改称当前clean提交的fresh验收。
+
+Mandatory owner matrix新增独立`payload-metadata`入口；展开作业66个、编译器准入块49个，每作业仍20分钟。入口要求当前clean head/tree、完整原/native/独立reader、12实名分组、41控制、全部实际计数和同一生产报告，拒绝旧图、scope提升和零退出替换证据。根整合25个CI控制及49×4=196次准入检查通过。完整发现仍637方法（476/95/7/22/37），公共来源为1536输入；新提交必须执行自己的全部CI，发现、旧报告和相同ELF均不能替代。
+
+Body私有持久化owner已生成独立ELF并完成6组真实文件历史/290次原版与HIA公开调用及完整文件字节对照；此前256MiB最大日志的四个HIA操作全部在240秒超时，原版四个完成，完整失败已两端封存。新的两跨度送块优化完成2336整arena配对、2082独立hashlib校验、31组真实SIGILL与部分写入检查；与共享SHA候选的组合仍须重新完成所有Body原验收和容量门，本提交不包含这部分私有改动。Task完整180秒门、Settlement完整240秒门仍开放；环境空间耗尽造成的截断终态与业务超时分别记录，不用未完成场景关闭整门。
+
+继续Body/recovery/ACK、Archive/StateImport、项目C provider、完整结算、唯一Node COMMIT/reorg/replay/outbox/ACK与同请求Paid/Host、剩余crypto/TLS/TUF、跨目标及模型研究经济门。原0.25 CPU/2 GiB/零swap/256 PID/4秒/16worker、编译器30+3秒/128函数/8192操作/1536块/每函数256块均不提高。全部等价替代、原验收与依赖最终处置闭合后，再退役旧整套并清理最终仓库；本文件仍为唯一计划。
+
+## 2026-11-19 UTC — 当前组件证据汇总修复与真实预算失败续接
+
+从已发布 `376267d54ba5f0d740c1e190b773d9f86c1e90c0` 继续。当前仍为 **60 kernels /28 native foundations /262 HIA sources**；26原包19部分迁移、7未迁移，**0退役、9全项目门OPEN**，根README保持0字节。[本轮精确记录](../../hia/qualification/component-evidence-reader-development.json)保留实际源、原CI失败、独立读取及完整归档身份，不把读取旧产物当作新提交运行。
+
+376的[push运行](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44630932140)最终65作业中64成功、1失败；[PR运行](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44630957654)最终65作业中63成功、2失败。两路组件汇总器都仍按旧六文件名单拒绝general已真实归档的54份SHA边界证据。五个组件producer成功不能代替汇总读回；原失败和原ZIP完整保留。
+
+本次general固定为六份通用文件加三个实名标签各18份，共60份；其它四分区仍精确六份。新独立reader核当前源、原生编译器与机械重构的编译输入、三次实际build回执、完整ELF身份、440个实际返回/trap/部分写入、两次真实超时与唯一3秒回收，并从raw重新解析所有状态后交叉核对qualification.log。未知文件、空目录、缺件、链接、重新计算manifest后的来源/ELF/raw/监督篡改仍拒绝。读取不需要Hepta checkout，也不重新执行或代理业务。
+
+真实376官方833440B ZIP被旧reader准确拒绝，修复reader完整读取成功；127个真实产物变异全部拒绝。25个unit控制与四种bootstrap的196次实际入口调用通过；根整合重新执行25控制和196次准入也通过。1850476B完整档两端逐215成员、嵌套原ZIP60成员和164个精确变异对象读回，保留原拒绝及两次诊断脚本失败。原627方法一个未删，新增10个general reader方法，完整发现637（476/95/7/22/37）；原1495公共输入一个未删，新增两份Python为1497。此处尚无新637方法整套运行，必须由新提交自己的CI完成。
+
+PR Task Store实际在原180秒记录门于180.115685432秒超时，1290个已完成配对全部相等；累计native约158.953秒，大上下文创建约50.338秒。同head的push Task通过不能抵消该失败。原41测试、完整原执行产物和失败raw保留。私有compact观察输出轮仍在180秒失败，1318个已完成配对相等；继续按实际HIA哈希热点优化，原1390完整接受组、180/240秒和单3秒清理均不放宽。Settlement最后宽状态场景同样仍在240秒失败，不借局部PASS关闭整门。
+
+Body私有新版codec重新完成4377组原实现比较，新增日志重放完成2806组比较、13个容量/报文控制及三种1024键插入顺序的完整位置索引比较。它们仅属各自冻结开发图；最大256MiB、持久化owner、recovery、ACK及完整Payload原包仍开放。继续完整Node事务/COMMIT/reorg/replay/outbox/ACK、Archive/StateImport、C provider、结算和剩余crypto/TLS/TUF，以及跨目标、模型和研究经济门。原0.25CPU/2GiB/零swap/256PID/4秒/16worker、20分钟CI、编译器30+3秒及128函数/8192操作/1536块/每函数256块保持。全部等价替代及原验收闭合后才退役旧栈和最终清理；本文件仍为唯一计划。
+
+## 2026-11-19 UTC — 当前 Candidate owner、Checkpoint 镜像及运行验收修复
+
+从已发布 `10b2f5981c3aa742b16b32090260372f31091733` 继续。当前 **60 kernels /28 native foundations /262 HIA sources**；26原包19部分迁移、7未迁移，**0退役、9全项目门OPEN**。根README仍0字节。[本轮精确记录](../../hia/qualification/candidate-runtime-ci-development.json)绑定实际当前开发图、独立读回及双端完整档案；发现、重新编译或相同ELF不替代新提交自己的CI。
+
+Candidate 18份最终文件（2份HIA）提供原12显式方法和25导出。真实10b2+精确overlay的311输入图完整通过343原测试+2 doctest、894原/native配对、14680 ABI、186分配控制含109真实失败、992生命周期调用/8线程/132个owner销毁后独立值、59 reader拒绝及8真实进程控制。全门与独立读回连续381.196秒。646955824B档两端逐6131成员读回；旧419档及身份另存，不重标。合入后301872B native库逐字节复现。常数时间、foreign任意指针、栈/寄存器擦除、完整crypto/TLS/TUF和Node仍开放；nonce极限的原panic与native显式错误差异保留。
+
+SHA只修观察器：真实trap child关闭core dump，避免host piped crash reporter占用原2秒门。生产SHA代码、1秒CPU、30秒外层和单3秒清理不变；440边界、真实child/observer超时及完整30秒独立控制均实测，原失败保留。Peer完整121原外层+2原child重执行、fmt/strictClippy、7组运行、18控制及独立读回连续293.035秒PASS。原18组daemon场景全部保留，新增6组预置幂等容量与实际fsync探测/延迟共26组；原6个fresh-append容量场景在250ms连接和2秒caller期限内自然通过，不改产品fsync或期限。初始和独立reader仍做完整Core准入，中间每阶段重新核全部源字节、成员、链接及原Git blob。296653049B完整档两端逐23735成员读回。
+
+Checkpoint重建准确manifest和两份4252304B executable，在当前106输入图重新通过77原测试、fmt/strictClippy、792观察与31拒绝控制；全门90.748秒、独立reader15.093秒。235209127B档两端逐8373成员全读，原失败准备过程均保留。只回收已封存的可重建重复件，32原ELF和全部声明live输入不动，清理后独立回读再次PASS。
+
+mandatory owner matrix加入Candidate，展开65作业、49编译器准入块，每作业20分钟不变；Candidate要求新提交完整原始/native/独立reader、clean head/tree、所有计数和同一生产报告，明确拒绝旧dirty开发图。Peer summary要求18控制并拒绝旧14。完整发现627方法，互斥466/95/7/22/37；公共来源1495输入。待本提交实际CI执行，不能继承父提交或开发轮PASS。
+
+Task私有续接在原180秒records门实际180.121秒超时，已有1275配对相等；原41测试完成，后续public/allocator/reader没有执行，19文件尚未按全门PASS合入。Settlement私有完整门在240.096秒超时，319/320场景相等但最后宽状态场景未完成；新单场景及分配控制不能补作完整门。继续按实际CPU与核级时钟优化唯一规范哈希及消费层，原180/240/3门不提高。
+
+继续完整Payload metadata当前源码资格、body/recovery/ACK、Archive/StateImport及项目C provider、结算Engine/Store、剩余crypto与TLS/TUF、唯一Node COMMIT/reorg/replay/outbox/ACK和同请求Paid/Host。原0.25CPU/2GiB/零swap/256PID/4秒/16worker，跨目标、独立模型学习、共识与经济门均保持。全部替代、原验收和依赖处置闭合之后再退役旧包及最终清理。本文件是唯一计划。
+
+## 2026-11-19 UTC — PQ 公开原生 owner、共享 SHA 与提交级 CI 修复续接
+
+从已发布 `ae23b0a745186262eb8c987f714b5e9b7231e737` 继续。当前 **60 kernels /27 native foundations /260 HIA sources**；26 原包19部分迁移、7未迁移，**0退役、9全项目门OPEN**，根README保持0字节。新增实现各保留唯一正式目录；全量替代和原验收通过前不删除原栈。
+
+[本轮精确记录](../../hia/qualification/shared-sha-pq-peer-development.json)区分冻结开发图、重新构建、真实原验收和待运行的提交级CI。PQ公开owner的26份文件包含5份HIA，提供55个原生接口；冻结212输入图完整通过原343测试+2 doctest、1609原生/原实现配对、24671 ABI、190 allocator控制（125真实NULL）、1329生命周期调用/8并发reader、49 reader反例和8项真实进程控制。6个native分区保持240秒+单一3秒清理；完整资格及独立读回连续687.442秒。185690816B档两端逐884成员读回，34原测试ELF及direct rlib完整保留；仅可重建target目录省略。合入后原生库重新构建仍966824B/`c5a3926113fb1d902b1b322c250d94290709aa80532f917b19a5b9bfb01e1b35`。常数时间、任意foreign指针、全部crypto/provider/TLS/TUF与Node资格未闭合。
+
+共享SHA仅将tr_get/tr_put原8次顺序访问展开，其余16函数不变，保留wrap、checked shift、越界trap及trap前部分写入；25组实际新旧/hashlib比较和440原生边界案例通过。新图Task完整资格通过1390私有调用、445公开案例/2290 ABI、112分配控制、41原测试/fmt/strictClippy和37 reader拒绝；原180秒测试控制器不变，records配对65.505秒、large-context14.564秒。447178037B Task完整档与21839628B本地编译/440边界档均两端全读。
+
+Node固定composition依据真实27内核+emitter重建：223输入图`c5fa82b43509ddb6d24561b90691259dc36504cb0fd4774fdcb1439e526723f1`，9405367B原生ELF`26d3abd4d81a050f2251ae3bf44afa201a9ea0ea4f34a475e720b0449d7a8e58`，最大114函数/7832操作。379完整性与10CLI控制、五native分组、Hash78、Some82、Checked94及65536/65537两实际容量门通过。fresh原Node4 histories/96methods+3原测试，M05 11histories/122methods/58validation+Node24methods+6原测试，Commitment82/94/2配对+36原测试均通过；6个原ignored未新增，logical owners终值0。初始缺失include、错误CLI和真实/tmp配额失败留存，成功重跑使用/var/tmp、相同源码和原门限。
+
+前驱ae23的push44562193934和PR44562227818中，8个Work作业成功，Task Store两边在原180秒测试控制器失败，Peer Unix两边在原HIA/Rust响应相等后因inode复用断言失败。Peer fixture现以O_PATH|O_NOFOLLOW|O_CLOEXEC保留旧pathname inode直到重新bind，reader从真实path/dev/ino/mode重算绑定并检查6份raw响应；没有修改Peer业务HIA或原Rust。fresh完整121原测试、7分组、14控制及独立读回通过；264851620B完整更正档两端逐19556成员核验，原两份hosted失败也完整保留。payload metadata/body/recovery/ACK整套owner仍OPEN。
+
+mandatory owner matrix新增pq-auth，展开64作业、49编译器准入块，每作业仍20分钟。reader前后绑定同一生产报告，拒绝零退出替换证据；PQ强制完整原测试、全部计数、当前实际源码图和240+3回收，Peer强制14控制和7组实名。根66项整合与49×4=196准入检查实际通过。完整发现625项互斥分组464/95/7/22/37、公共图1481输入；发现、打包或相同ELF均不替代当前提交的fresh CI。SHA边界完整编译输入/ELF/raw随CI归档。
+
+继续Archive/StateImport与项目C provider、完整Peer持久化owner、Candidate及剩余crypto、结算Engine/Store和唯一Node COMMIT/reorg/replay/outbox/ACK及同请求Paid/Host。原服务/W1与跨目标、模型研究经济门保持原资格；0.25CPU/2GiB/零swap/256PID/4秒/16worker，以及编译器30+3秒、128函数/8192操作/1536块/每函数256块均不提高。完成全部替代、原验收与依赖最终处置后再退役旧包和最终清理；本文件仍为唯一计划。
+
+## 2026-11-19 UTC — Task 主 Store 与 Peer Unix 整合、完整读回及当前 CI 续接
+
+从已发布 `83c8c076550ee620f63a889d5f6f14f9a3192a07` 继续。当前 **60 kernels /26 native foundations /255 HIA sources**；26 原包19部分迁移、7未迁移、**0退役、9全项目门OPEN**。根README仍为0字节。新增实现各只有一个正式目录，开发过程副本不进入仓库；完整替代和原验收均成功之前保留原栈。
+
+[本轮精确记录](../../hia/qualification/additional-owners-development.json)分别绑定实际执行、原始失败和双端档案。Peer Unix 的34份owned files包含14份HIA，最终冻结1898源图上fresh native/original和独立读回全部通过：原121外层测试及2次原内部重执行、fmt/strictClippy、4755 codec案例及40 ABI控制、299 client案例、每实现1782 owner调用、37 CLI案例、18组daemon/476次交换、9文件系统及30 syscall案例，13项完整性控制全部拒绝篡改。真实修复只改变故障观察器的终止方式：通过绑定身份的pidfd停止tracee，让strace实际回收，再由既有owned collector核验完整进程族；原3秒绝对清理期限不续期。旧umask与整组SIGKILL失败全部保留。444098788B完整档已两端逐28224成员读回，不能据此声称完整主机依赖或payload/Core/Node已闭合。
+
+Task主Store整合131份owned files、48份HIA。source44完整fresh执行通过1390私有调用/143夹具、445公开案例、413方法/Drop/相等调用和1877 getter调用；112 allocator控制含96次真实calloc失败，9369次分配=9273次free+96次拒绝，最终live及非法free均为0。原35 unit、2 wire、2 archive及2 doctest共41项，以及格式、严格Clippy通过。独立reader现拒绝37种篡改，包含实际发现的4类源/reader遗漏或foreign owner错误接受；旧失败留存。三个完整档案的现行引用全部闭合，两份历史缺失rlib仍如实列明，未用后来产物替代。当前12个只读资格入口改用原`--audit`，须新提交重跑；29操作的项目自有C provider、ArchiveStore、StateImport和Node接线继续开放。
+
+新增Peer Unix、Task Store和Task机械边界三个mandatory CI入口，使展开作业数为63、编译器准入块49；每作业仍20分钟，编译器30+3秒、原生子进程240+3秒及编译器128函数/8192操作限制均不提高。入口执行原始/native/独立reader、全Git来源前后检查、实际工具与输入捕获；成功和失败均归档普通字节及特殊inode元数据。外层意图与阶段回执提前留存，但不保证runner硬终止后的完整归档。49块共196次准入正反检查实际通过。完整发现624项：general463、crypto/types95、State-root7、Oracle22、ML-DSA37；公共图1460输入，发现和打包都不替代执行。
+
+83提交的push HIA运行44528099321已60/60成功；PR运行44528128761因Work original整作业达到20分钟取消，原运行和完整产物保留。Work现只在original打包阶段捕获必须live读取的5类身份，明确标为CAPTURED；后继独立资格仍必须完整执行原全部语义审查、5份SQLite见证和48阶段检查，68条旧原审查语句保留原顺序。92项控制零skip实际通过，但新打包耗时和新提交的hosted通过尚待实测。ML-DSA两边私有及37项公共结果已独立读回，实际控制数始终21；此处仅把stdout过期的20改为报告真实计数。
+
+83预算运行44528128471四入口成功，完整四ZIP经两端逐成员核验后再读actual raw：fixed21控制+10整合通过；pool-before为2通过/5预期失败，budget-before为1通过/6预期失败，pool-scan两项预期失败。reader没有重跑native，不把控制组件通过转成服务门通过。原服务/W1压力下仍CONFIRMATION_TARGET/PUBLIC_REQUEST_DEADLINE，原0.25CPU/2GiB/零swap/256PID/4秒/16worker保持；无runner的macOS作业仍为cancelled/NOT_RUN。
+
+继续原生payload metadata/body/recovery ACK owner、Archive/StateImport、PQ公开owner和完整结算，再接唯一Node的COMMIT/reorg/replay/outbox/ACK与同请求Paid/Host；跨目标、独立模型学习及研究经济门也须原验收。只有全部替代、完整验收和依赖最终处置结束后，才退役旧包并完成仓库最终清理。本文件仍是唯一开发计划，历史运行不重命名为当前通过。
+
+## 2026-11-19 UTC — detached 提交预检与当前 Cargo 图反例修正
+
+从候选 `cab5d8c30ce97983938dd6b575a391f2baf566b4` 继续。当前仍为 **60 kernels /24 native foundations /193 HIA sources**；26 原包18部分迁移、8未迁移、0退役，9全项目门OPEN，根README保持0字节。旧栈只有在完整替代和原验收均成功后才可删除。
+
+本提交修正 ML-DSA 资格在固定SHA的detached HEAD上错误调用开发预检的问题。[push原失败](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44512019556/job/135518389516)和[PR原失败](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44512046673/job/135518484618)均在preflight exit2终止，未运行其后的原Rust/native门；两份完整artifact及raw日志保留。下游五分片reader因ML-DSA未成功而拒绝，属于正确拒绝。现在资格调用原有只读`--audit`，开发/推送限制、foreign origin和activation拒绝不变。21项完整性控制包括真实临时Git提交、detached checkout以及删除audit/来源的拒绝；执行门与reader使用同一固定roster。修复开发轮漏改旧20数量判断的实际失败同样保留，不重标为通过。
+
+修复后的完整私有门与独立读回已在187源图`9ae60514ed8bee1e3d8d10df8158ac0f3d2d4ee273d7309f5a38fbf9afc274b8`实际通过：原343测试+2doctest、79阶段、34原ELF、16 native方法和21完整性控制；运行358.529242秒、独立读回7.921353秒。该观察只属于其冻结开发源图，不转移为新提交通过。完整发现为601项：440 general、95 crypto/types、7 State-root、22 Oracle、37 ML-DSA。公共来源图补齐预检真正读取的16项既存输入，共1331项；发现和来源绑定不是业务执行。所有五分片仍各20分钟，提交级CI必须执行本提交自己的完整原始/native门、真实完成名单与独立读回，不能继承父提交或其它源图的通过身份。
+
+预算反例继续保持当前Cargo、lock、toolchain及原测试。`pool-before-v3`为`e6c530ccd3edd035892870315877ae9adfff7e23`，`pool-scan-before-v2`为`d84b9e0af0943c1f779b432589e31ca58db3364f`。新的`budget-before-v3`为`270eb51919d9b02e3962ffab5140ccffbbbb1470`，明确是保留当前completion API和测试、恢复两种历史错误机制的受控反例，并非旧89历史源码。其独立开发观察在未改的7项原测试中有6项真实失败及1项等价性通过，完整原ELF和raw保留；正式完整source guard仍须自己的执行。三个subject仅创建不可变Git对象，没有额外refs或产品分支改动，不能合入生产运行路径。
+
+父提交两项macOS cleanup均未取得托管runner，steps为空、runner_id为0，状态仍为cancelled/NOT_RUN；不能将容量排队当作源码通过。W1两个真实运行的source、release build和固定Host lease均通过，但retained-pressure观察的`finite_target_met=false`被reader正确拒绝；fresh challenge真实exit101，断言未达到原四秒、六层确认业务目标，不能给窗口外成功记分。两份完整artifact逐成员读回并保留，业务门仍OPEN。原0.25CPU、2GiB、零swap、256PID、4秒和16worker条件一律保持。Peer Unix、Task持久owner与PQ授权的隔离原生开发继续推进；这些工作尚未改变上述正式清单或退役结论。
+
+## 2026-11-19 UTC — 完整有限 ML-DSA、Host 实际修复与不放宽期限的 CI 分片
+
+从已发布 `88f610df3717b26f3c20e6455992da9004c144db` 继续。当前 **60 kernels /24 native foundations /193 HIA sources**；26 原包仍为18部分迁移、8未迁移、0退役，9全项目门OPEN。根 README 保持0字节；全链、旧栈退役和激活标记仍为false。以下开发运行各自保留实际 source graph，当前集成须其自己的资格及提交级CI。
+
+ML-DSA 的11份最终owned files和4项显式依赖已合入。完整 Pure 65/87 verify/keygen/sign以及Candidate私有owner均由HIA执行；冻结159源正式轮实际完成500官方数学检查、669原API比较、1213 shared native调用、96真实私有allocation生命周期和12容量拒绝；16 native方法、20完整性控制、原343测试+2doctest、fmt/Clippy全通过。545408860B完整档SHA `6d05d1f4353927848104f1654a1c0fb9a6004bd49a4e39dabe7a1365e32d090d` 在两端逐1432成员读回。原12个alias探测失败、provider下载/系统OpenSSL失败和早期失败快照继续保留；私有f0没有foreign alias guard，不把caller前置条件改称内存安全或自动Drop，constant-time、44/prehash、授权/TLS仍开放。详情见 [ML-DSA契约](../../hia/src/crypto/ML_DSA.md)及[最终开发记录](../../hia/qualification/ml-dsa-development.json)。
+
+Host/Work/Paid 最终17源修复已合入。production worker使用与原trusted-local一致的standalone初始credit；不靠等待充值或放宽reserve获得通过。实际v7全轮177 primitives、61 native histories/27843progress、57 original histories/27841progress、44原保留测试及完整CLOCK/Paid故障、24握手控制均通过，141 runtime/4368 original源前后一致。v8仅更新7-reader图，真实独立review和archive readback通过；保留v7执行身份，不虚构重复原运行。旧20/18的transfer reader改为实际32/30，并新增跨模块和旧值拒绝。唯一canonical握手包替换为255432B /76成员 /SHA `bec8554a436aac64b3ef6fd60ed4fba30e93fdf5a48db7c6cdf06e9edce90ed9`，旧包在不可变Git历史，工作树不并列过程版。fixed-parent production、同请求Node权限及原0.25CPU/2GiB/0swap/256PID/4s/16worker验收仍开放。详情见 [Host开发记录](../../hia/qualification/host-standalone-development.json)。
+
+88f的push/PR HIA实际失败；两边Checkpoint、PeerStore和source/archive通过不等于整轮通过。PR general被原20分钟限制取消，Work original已运行完但旧计数reader拒绝；原失败及完整CI档保留。Oracle22方法已拆为独立job，fresh两原Cargo图和全部原保留profile实际通过，22方法零skip，21,164成员完整档双端读回。新增独立ML-DSA job先完整原始资格，再用同一live adapter和SHA实际执行36组件方法。当前完整发现600项：440general、95crypto-types、7State-root、22Oracle、36ML-DSA；五方consumer必须同source/run/attempt且全部方法真实完成。60jobs/48独立bootstrap均保留20分钟，不删测试或扩大预算来消除失败。
+
+Peer Unix 在隔离树继续：真实客户端299组与原API完整逐输出差分、daemon37组CLI及真实socket/持久化联调通过，原Rust全部121外层测试、fmt/strictClippy通过，1759源码前后一致；完整541184471B档两端逐10408普通内容成员读回。新增真实daemon容量、慢客户端、碎片/异常帧和重启验证已发现并修复超大poll timeout的错误种类差异；其实际失败继续保留，尚未整合或宣称完整Unix owner闭合。Task继续真实SQLite事务、PQ auth继续64MiB流式SHA384及TPQ1原行为，均不混入本次已冻结交付。随后完成唯一Node owner的持久COMMIT、reorg、recovery/outbox/ACK及同请求Paid/Host、跨目标、独立模型学习与共识经济资格。只有实际全替代及原验收闭合后才删除旧栈及最终冗余清理。
+
+## 2026-11-19 UTC — 托管工作流上下文错误的实际重现与修复
+
+`cef50843e990bae58c1abf2fd74c8cf2859b7132` 已通过既定 Mac 身份发布精确65文件树，但HIA push run `44485504325` 实际在工作流验证阶段失败，check suite `120416802471` 没有任何已启动job。原YAML把三个 `runner.temp` 表达式放在job级env；该位置不允许runner context。保留原提交、API回执及完整原YAML，不把未启动的58jobs记作运行成功。
+
+本次只将三个路径移到checkout前的运行器步骤，由真实 `$RUNNER_TEMP` 写入 `$GITHUB_ENV`；该步骤显式在已存在的workspace运行。实际校验已验证官方release校验和的actionlint1.7.12：原工作流exit1且准确报三处context错误；修复后的完整工作流exit0。58jobs、46独立bootstrap、20分钟以及全部原original/native/negative/readback步骤不变。Shell语法、环境文件实际写入和bootstrap拒绝控制另行核验；此处静态验证不是托管runtime PASS。精确记录见 [Checkpoint开发记录](../../hia/qualification/checkpoint-store-development.json)。新提交仍须自己完整CI；Work/Paid新constructor修复继续独立资格，不夹带入本次配置修复。全链、旧栈退役、生产激活仍为false。
+
+## 2026-11-19 UTC — Checkpoint 原生权威、完整方法与真实 CI 故障修复
+
+从已发布 `41948f98b7b9fcb24a6ba7d638d5391a88e26de6` 继续。当前 **56 kernels /24 native foundations /189 HIA sources**；26 原包中18部分迁移、8未迁移，**0退役、9全项目门OPEN**。此处是实际源码覆盖，不是完成率。根 README 仍为0字节；唯一正式实现及资格入口仍在 `hia/`，不加入作者脚本或平行过程版本。
+
+Checkpoint 的48份最终owned files与28条依赖声明已整合，其中29份HIA负责原六CLI命令、完整公开API、Unix client/daemon、journal权威及独立commit ledger。原Rust1.95完整77项保留测试、零filtered/ignored、严格Clippy、Cargo fmt与adapter rustfmt均真实通过；最终运行792组，675次API和31次CLI对照，10个真实daemon，23个durability切点分别施于两实现，31个篡改控制均拒绝。完整16,102,424B档在Desktop和Mac逐1453成员读回。SIGKILL/EIO只证明实际已观察的进程和I/O边界，不能改称断电实验。开发运行保留自己的180+overlay源图c1d65794，不冒称419运行。
+
+当前106输入图940c84f6已重新实际编译29阶段并独立读回；两份最终4,221,936B executable与已资格版本完全一致。相同字节不转移旧792组运行身份。新增mandatory checkpoint CI每次对自身event head重新做fresh original+native+792+31+readback，并核before/after完整Git来源和全部source blobs。工作流现58jobs/46独立bootstrap，每个原20分钟不变；完整components发现557项（455general、95crypto-types、7State-root），发现不等于执行。49项整合控制及四组bootstrap共184次实际入口调用通过。
+
+419 PeerStore job在全方法及预期拒绝完成后，因为证据归档器把测试/Cargo合法硬链接当作非法bundle而失败。新的runtime归档器对每个普通路径独立复制实字节，保留原device/inode/nlink等元数据，并只记录socket/FIFO/symlink的lstat。六项真实硬链接、源变动、归档损坏和不覆盖控制通过；原source/executable `object_inventory`严格规则不改。成功打包不推导runtime PASS。
+
+419 macOS prospective清理作业的EPERM已保留原55126B完整日志；十次真实重现证明killpg拒绝时waitid还没公布退出，稍后退出和完整singleton census均可证实。修复仅在Darwin EPERM后最多观察50ms，保持原exchange期限、仅signal本owner创建的组和reap前PID保护；live/foreign/extra/empty/error一律不放行。Linux55、Mac55及2000次真实EPERM分别通过；完整87项扩大检查最初因本scratch缺/usr/bin/time产生13个error，保留失败后在有真实GNU time的ROG按相同10源重新执行，87/87、零skip通过。新head/prospective托管结果仍须自己的CI，不能继承本地结果。
+
+Work宿主419的exit70也已定位：production Paid入口误选cold构造，与原trusted-local standalone的初始credit语义不同。继续在相同原预算下修复、比较两个实际native constructor，更新严格primitive reader并从最终源重编必须保留的handshake negative fixture；不得通过等待充值、放宽reserve或删除拒绝控制取得通过。原4秒/16worker/0.25CPU/2GiB/0swap/256PID确认目标失败仍开放。
+
+继续完整Peer Unix服务（SO_PEERCRED、64连接公平调度和共享deadline），完成ML-DSA 65/87全verify/keygen/sign与秘密owner，Task/StateImport真实SQLite持有者和service-settlement完整原生方法。随后接唯一Node owner的COMMIT/reorg/recovery/outbox/ACK、同请求Paid/Host、跨目标、独立模型学习与共识经济资格。仅当全部替代及原验收闭合后才退役旧包和最终清理；当前三个whole-chain/retirement/activation标记继续false。详细边界及原始事实见[当前审计](../../hia/AUDIT.md)、[Checkpoint记录](../../hia/qualification/checkpoint-store-development.json)与[退出竞态记录](../../hia/qualification/cleanup-exit-race-development.json)。
+
+## 2026-11-18 — 私有快照、持久租约、Work/Paid 与 PQ 基础的原生续接
+
+本轮从已发布 `180c642b4ad723118038b31639afc0d922f474b7` 恢复并继续。当前 **56 kernels /23 native foundations /160 HIA sources**；26 原 Rust 包中17部分迁移、9未迁移，**0退役、9全项目门OPEN**。唯一正式实现仍在 `hia/`，根 README 保持0字节。本文件仍是唯一开发计划；当前覆盖和缺口见 [完整审计](../../hia/AUDIT.md)，不同运行只认各自实际源图与原始记录。
+
+Some/CheckedApply 已进入私有 Node snapshot/tree 路径，冻结开发图223源的五个原生分区、必需trace、379项build控制及30项实际deadline控制通过；Some82、Checked94显式方法和65536/65537变化边界均有真实原生执行与原始Rust对照。此处不是持久Node.db事务闭合。Node仍有两套局部SHA256压缩路径；改为普通路径的真实候选虽过78个hash和94个Checked方法，但两个容量子进程均超过原240秒界限并被回收，未合入。准确README修正有新源身份；未将原0a934图的PASS改名为新图结果。继续完成同一owner的COMMIT、reorg、rollback floor、replay/outbox/ACK及同请求Paid/Host权限。
+
+PeerLeaseStore 的最终Linux私有owner用真实FD/flock/fsync持有journal/head、完整replay与单调last-observation；原18项全清单、618次对照、12个真实SIGKILL切点和I/O故障控制已运行，partial与注入failure均真实exit1。保持TPLR/TPLH字节契约、原256MiB边界和编译器128函数/8192指令限制。完整归档已两地逐SHA保存。下一步实现原Unix连接服务、SO_PEERCRED、64连接有界公平调度及共享绝对期限，再连接Core认证、payload stores和Node；私有journal不能代替这些权限。
+
+Work/Paid37份冻结源码已恢复；61个native histories、175个primitives、三条实际trace、57个原始histories、44原保留测试、18个CLOCK故障及15个Paid故障有完整双边运行。原默认layout和新的work-paid-v2各24个硬件断点握手控制通过；独立private development readback通过。完整原始阶段实际1113.410679秒，其中fresh Cargo325.848503秒，20分钟CI余量仍须由当前提交验证，不提高deadline或省略方法。新76成员negative fixture按实际原件重封为c982fb8a…，旧64成员137c4a0b…只由不可变Git历史解析；旧PASS不重绑新archive。
+
+Keccak-f[1600]、四种SHA3与两种SHAKE的增量生命周期，以及FIPS204多项式NTT/逆NTT/逐点与负循环乘法均为HIA原生基础。官方fixture含3442个完整选定byte vectors，保留两个原ZIP和八个成员身份。完整ML-DSA签名/验签、采样/编码、秘密键持有、constant-time与TLS/identity仍需实现和独立资格。移除无法验证的errata文字，不改算法行为。新增两模块进入完整crypto-types95项；不使用旧环境中已不可访问的95项完整raw档代替新执行。
+
+工作流现在57jobs/45独立bootstrap；新增commitment与peer-store mandatory作业，各保留原20分钟、原生子进程240秒与3秒回收。完整component发现551项（449 general、95 crypto-types、7 State-root），发现不等于执行。c98与180各两轮HIA工作流55/55成功；180的独立required-baseline已经观察到protocol、prospective protocol及两架构cost失败，其他长任务仍以最终GitHub状态为准。原0.25CPU/2GiB/0swap/256PID/4s/16条件及模型/研究门均不放宽。
+
+共享临时executor重建后，已发布Git源及Mac/Desktop/ROG封存原件为恢复依据。完整full530、Some两档、Peer、Work/Paid及support仍可逐字复核；仅在旧临时目录的170MB Some/core档、17MB失败SHA候选档及未传完31MB PQ档当前无已确认完整副本，保留实际摘要与明确缺口，不重造旧原始观察。以后每批源码和实际执行先在远端封存再整合；只发布最终源码、必需回归fixture和精确索引，避免把额外过程副本加入正式树。
+
+继续并行完成checkpoint-store全Linux公开接口/Unix/持久恢复的最终源绑定，Task/StateImport的真实SQLite/provider owner和service-settlement的原生私有owner；之后覆盖其余原包、跨目标、真实独立训练评测/Adopt-NoUpdate/下一任务/冷恢复、共识与经济资格。只有全套实际替代、原验收通过且工具依赖已有明确最终处置，才删除旧栈和无用过程文件。三项whole-chain、retirement、activation标记继续false。
+
+## 2026-11-18 — 全树复核、原生交易与 Transcript 方法、共享哈希及完整分片
+
+本轮从 `56c6e560dd3192f89cca40542286166b8284cb4b` 继续，先发布 Oracle detached checkout 修复 `2601aa95250d888cafe9bb4fdfe04a8aad0b7626`。当前 **54 kernels /22 native foundations /143 HIA sources**，26 原 Rust 包中17部分迁移、9未迁移，**0退役、9全项目门OPEN**。这些数量描述实际覆盖，不作为整链完成率；三项全栈、退役与生产激活标记继续 false。本文件保持唯一开发计划，当前完整审计集中在 [hia/AUDIT.md](../../hia/AUDIT.md)，旧审计流水留在精确 Git 历史中。
+
+本轮 HIA 方法包括 RequestStatus 全7状态/49有序转换/Unicode解析与Display、TransferTx 原签名消息/地址/签名/严格验签，以及 Transcript 全9显式API、完整segment收集、实际Merkle层、单/批proof和任意typed proof验证。完整u64/u128域、原signed domain、错误先后及原u64饱和边界均保持。三个模块使用实际未改的 trnm-types 对照，不截取原函数改写算法充当独立实现；generic Serde、relay认证和live Node消费仍继续。原trnm-types完整all-targets实际283项、20个binary、零ignored/filtered通过。
+
+增量SHA-512复用原arena的唯一canonical压缩函数，支持128位消息计数、真实未对齐4MiB+257字节输入；SHA-256完整域助手复用原压缩，保留transport 2,098,176字节上限和原错误顺序。Transfer最大十进制字段少2字节scratch及非法hex `@`/反引号触发trap的真实缺陷均已修复。后者保留匹配的失败源与实际trap输出；最初scratch失败没有确认仍在的完整旧源码/原stdout，明确此历史字节缺口，不重造失败。制造的近2^61上下文只验证计数算术，不声称执行exabyte消息。共享函数改变后的固定平台清单和编译器128函数/8192指令边界必须在真实consumer重新编译；不复制哈希算法或提高编译器限制。
+
+Oracle只读audit修复保留dev/push分支和repo身份拒绝。其精确push [44442681639](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44442681639) 已54/54 SUCCESS；独立PR [44442705474](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44442705474) 的general472项零skip实际通过，但job在20分06秒结论CANCELLED，consumer正确失败；原log未明确取消原因，不改写为SUCCESS。
+
+新增后首次完整本地511项实际结束，1735.968秒、1 failure/5 errors，源前后一致。4项Unix socket创建被环境EPERM拒绝，原peer-lease完整保留suite也在实际socket操作失败；另1项暴露临时SHA256边界fixture被误当repo路径的报告器错误。完整FAIL保留，不能由后续修复覆盖。生成fixture现显式绑定test owner、完整实际UTF8输入/receipt、canonical依赖并拒绝symlink/traversal/重绑定，不能冒作production kernel。根合并后43项composition/migration/provenance/partition控制全部通过，临时fixture实际64次selfhost调用与删除临时目录后回读也通过。
+
+工作流现在55jobs/43独立bootstrap，四组共172次实际调用通过；各job仍20分钟，child仍原240秒/3秒清理。完整发现530项精确分为general449、crypto-types74、State-root7，发现不是执行。consumer要求三份同head/run/attempt/source map、所有实际开始/完成roster、零失败零skip及三个真实job SUCCESS；没有省略测试或借用其它提交结果。原4秒、16请求、0.25CPU/2GiB/0swap/256PID业务验收及CONFIRMATION_TARGET失败保持。
+
+继续把真实Some/CheckedApply私有snapshot和PendingPreview接入唯一Node，完成同一请求的Paid/Host期限与持久Node.db COMMIT、reorg、replay、outbox/ACK。原26包、PQ/TLS、跨目标、真实独立训练评测/Adopt-NoUpdate/冷恢复与研究门逐项保留。旧栈只有实际全替代及原验收成功后才能删除；冗余过程文件须先证明不再承担源、证据或验收依赖。
+
+## 2026-11-18 — Oracle 全公开值与实际 JSON 配置的原生闭合
+
+本轮父提交 `d49083115e977f9c1947f92b9c10d93870e1b752`。当前 **50 kernels /22 native foundations /139 HIA sources**，逐源唯一归属；26原Rust包中16部分迁移、10未迁移，**0退役、9全项目门OPEN**。本轮只整合冻结的Oracle两内核、独立原库对照、CI接线及完整证据；真实持久Peer store、service settlement与task-kernel在独立工作树继续，并发Node/TCM1/Paid源不覆盖。
+
+[Oracle最终记录](../../hia/qualification/oracle-development.json)覆盖实际inline lib.rs全部22个显式公开方法/函数和6种公开类型的具体serde_json 1.0.149编解码。默认与workspace arbitrary_precision分别使用实际Cargo依赖图；每种各有release wrapping/checked arithmetic原库构建，完整原118保留测试执行四次共472次。未引用的相邻snapshot/validation/test文件不算进实际module图；不截取原函数改写算法当oracle。完整i128/u128、u32溢出、Unicode、原hash无namespace framing、原错误先后与JSON IgnoredAny/known String区别保持。实际checked panic对应真实native child trap，不转换成业务error或假成功。
+
+根在整合源上19/19实际PASS、154.159985047秒；10272 native calls、10259完整差分、64真实panic/trap对、50大source场景。独立reader核24源身份、26实际artifact、672进程、94267内容引用及19016不同root blob，0孤立；19726完整文件/1659551284B全部保留。最终报告同时要求完整method roster、源前后一致及class teardown产物核验成功，真实timeout、缺失executable、class setup及class teardown失败控制不会报PASS。
+
+审查修复初版source排序/重复检测/cardinality的O(n²)行为，以heap sort和二分查找形成O(n log n) String比较，同时保持原input顺序的第一错误且不加source-count上限。完整旧新source、实际compiler流、binary、输入输出及24次真实执行留档；观测4096逆序constructor CPU约6.31秒降至0.17秒，all-repeated约0.057秒变为0.261秒，退化同样公开保留。这些开发时序不是生产4秒业务验收。
+
+首轮依赖feature不符的setup FAIL完整保留；早期adapter/newtype失败有已覆盖字节的真实历史缺口，明确不冒称可复现；旧v2/v3报告器class-final不足的限制保留。正式目录只有最终两内核及单一完整证据，20,046普通成员/1,819,725,918逻辑字节压缩为15,485,716B，逐成员与完整XZ/tar尾核验后按≤6MiB三卷保存。重复成功开发目录不再进入正式仓库。
+
+整合migration/composition/partition33项及四组bootstrap共168次实际调用PASS。组件完整发现476项（469general+7State-root），发现不是运行。CI仍54jobs/42bootstrap，各20分钟；general先独立构建两套Oracle依赖，STEP env绑定其实际路径，完整native/original原始产物单独always上传，严格六文件consumer保持。新增源码须自身提交级hosted结果，不继承d490或更早的绿灯。
+
+另修正peer-values README中反写的方向名：原实现始终为1 Outbound、2 Inbound；本次仅文档改正，保留old/new字节与SHA，不回填旧peer资格source snapshot，也不据此新增runtime PASS。
+
+本地stateless数据可接受性不授予认证源、source-chain finality、bridge replay或settlement权限；generic Serde provider、外部诊断文本、live Node消费与持久owner仍有明确边界。原CONFIRMATION_TARGET/PUBLIC_REQUEST_DEADLINE与0.25CPU/2GiB/0swap/256PID/4s/16预算不变。继续真实租约store、双边签名守恒结算、task-kernel原SQLite/schema/事务所有权，并接唯一Node的Some/CheckedApply/COMMIT/reorg/recovery与同请求Paid/Host。仅全部替代与原验收成功后清除旧栈。本文件仍是唯一开发计划，仅更新实际改变的计划pin，三项全栈/退役/激活flag保持false。
+
+## 2026-11-18 — 治理、签名计划守卫、租约值与 Work 并发修复
+
+本轮父提交 `88dd3c4afa80fd87284f4a114e3868ee6c5d4ed4`。当前 **48 kernels /22 native foundations /137 HIA sources**，每份源码唯一归属；26原Rust包中15部分迁移、11未迁移，**0退役、9全项目门OPEN**。数量描述已经实现的范围，不换算整链完成率。本轮只合入冻结的治理、控制守卫、租约值及四份Work修复源；Oracle、真实持久租约store、service settlement在独立最小工作树继续，其他会话的Node/TCM1/Paid修改不覆盖。
+
+[治理最终记录](../../hia/qualification/governance-development.json)：10/10实际PASS，94完整原Rust对照，6185公开操作及193固定private boundary fixture操作；原governance45和audit3保留测试全部PASS。角色、提案、暂停、参数、权限/错误先后、raw/normalized审计及Clone隔离均由HIA持有。固定fixture无外部状态输入。12个实际allocator进程覆盖11处真实OOM，零泄漏/非法free；最终harness实际执行timeout、spawn不存在、class setup失败与native child timeout。有限session仍不等于live Node持久治理owner。
+
+[LocalPlanGuard最终记录](../../hia/qualification/control-guard-development.json)：14/14实际PASS，1367 native calls、1361原实现逐字对照、462 evaluate，原5项保留测试PASS。原crate没有生产signature provider，因此真实HIA Ed25519接入使用明确的新local profile，signer/signature/plan message均有新domain；原plan/action/receipt摘要和原policy顺序保持。不能沿用既有signed schema假称同一授权身份，也不声称PQ。evaluate仍不可变，不凭空增加重放账本或代次变化。真实3处OOM正确释放，live认证plan application继续OPEN。
+
+[Peer Lease最终记录](../../hia/qualification/peer-lease-development.json)：13/13实际PASS，53完整对照、8095操作；私有scope/token/namespace/frame、完整recovery值、Clone/Drop、数值排序、projection解析、run hash及8MiB body保持原语义。projection自洽不等于Core认证。本地完整原suite曾因Unix socket权限失败，未过滤该测试或改报PASS；配置ROG真实执行未改crate全部121外层测试（97lib+7bin+17integration），两个原内部child test不重复计数。根逐原件读取16份实际binary/rlib共231382068B、完整1700份源。local adapter build与远端original test使用各自实际compiler身份。历史v1未留全旧test/README源码字节，明确source-byte incompleteness；最终源与partial/failure负控有完整匹配快照，旧FAIL不继承新PASS。
+
+[Work最终记录](../../hia/qualification/work-handshake-development.json)：5a hosted clock-EIO-2199实际exit88故障来自ready/go循环的两次共享字读取。另一线程在两次读取间正常0→1会被错判非法；两个HIA emitter改为每轮一个load，再用该snapshot判断，地址/段长不变。24个真实硬件断点调度用例复现4旧race、通过4新race及16明确非法状态拒绝；正常race不改指令、通用寄存器、syscall结果、clock或private state。新race真实经历futex EAGAIN、clear_tid及worker exit后join。完整新native回归175 primitives/9489calls、61 histories/27843progress、3trace、27trace+14signal负控、18CLOCK全部PASS。旧新clock-EIO-2199输入49348B逐字相同，新按原Host错误语义在1099progress后返回并join。此轮不是新original Rust execution，不代替fixed-parent生产authority、live Node/Paid或4s/16业务门。
+
+第一轮合并测试遭实际ENOSPC，原失败和未完成记录保留；纠正环境后在同一冻结manifest上重新完整执行三套，共37项PASS。清理仅针对逐字SHA匹配的自有重复checkout及未引用单链接Cargo incremental缓存，多链接共享文件、原源码、执行产物和失败证据不删。正式仓库只引入最终实现和单一完整证据传输；必要历史负控封装在最终档，所有分卷均≤6MiB并完整重组核验。
+
+最终migration/composition/partition33项及四组bootstrap共168次实际调用PASS；首次整合driver漏HIA_TOOLCHAIN_ROOT的setup错误按原观察保留，正确绑定工具链后重跑全清单。组件完整发现457项（450general+7State-root），发现不是运行。54jobs/42独立bootstrap、各20分钟及原六文件consumer保持；新三模块与Work握手完整raw各自上传。当前新增源须自己的提交级CI，不能继承88dd或5a通过身份。原CONFIRMATION_TARGET/PUBLIC_REQUEST_DEADLINE失败继续保留，0.25CPU/2GiB/0swap/256PID/4s/16条件不放宽。
+
+继续实现Oracle完整类型/Serde与实际feature/overflow profile，Peer Lease真实fd/flock/journal/fsync/recovery owner，以及双边签名/usage/rollup/challenge/守恒结算的私有原生owner。之后接唯一Node的Some/CheckedApply/COMMIT/reorg/recovery、同请求Paid/Host及剩余所有原包、PQ/TLS、跨平台、模型和研究门。只有实际全替代和原验收全部成功才删除旧栈。本文件仍是唯一开发计划；只更新实际改变的计划source pin，不把开发PASS写成whole_chain_native、old_stack_can_be_removed或production_activation。
+
+## 2026-11-18 — 控制面与托管的私有 HIA owner、完整原始对照及证据闭合
+
+本轮父提交 `5a71deab1f254fff3297b482a96d86fbc8965b89`，基线跟踪树40,931项。当前 **45 kernels /21 native foundations /133 HIA sources**，逐源唯一归属；26原Rust包中13部分迁移、13未迁移，**0退役、9全项目门OPEN**。独立工作树保留其它会话的TCM1、Node与Work/Paid开发，不覆盖并发修改。
+
+[控制面记录](../../hia/qualification/control-plane-development.json)覆盖全部公开值操作、原始domain/part framing与私有ObserverRegistry。最终run6完整15/15 PASS、2577实际native calls、2564原Rust逐字对照、1542 registry commands、原5/5 retained tests。原capability顺序、代际替换、measurement保留、全i128与未校验digest域均保持。三处实际calloc拒绝及容量/格式控制不泄漏、不发布部分结果。发现tearDown错误取success的假PASS风险后改读最终TestResult，7种实际报告器结果负控通过；发现漏存临时allocator observer后二次完整执行并留存原binary，旧run3/run5限制按自身来源保留。根独立读回3904文件及33554引用，实际工具链、native/original/observer产物全部在最终档中。
+
+[托管记录](../../hia/qualification/escrow-vault-development.json)覆盖完整SettlementVault公开方法、多个私有owner及Clone/Drop。最终7/7 PASS、194会话、19877公开操作逐字等原实现；原vault36/36与audit3/3 retained tests通过。完整u128、原错误优先级、Unicode White_Space、零余额、终态request永久占用、完整raw/normalized审计与原子拒绝均保留。13处真实分配失败全部释放且无非法free，56格式/UTF-8/容量控制通过；单测1/7运行虽然unittest返回0，报告仍为INCOMPLETE，不冒充全套通过。真实rustup shim选择缺陷已修复并有回归控制。
+
+两份最终压缩档共5399普通成员，根已逐文件完整解压、核size/SHA及单一XZ/tar尾部；正式目录各只保留一个实现。报告与历史失败是可重放证据，不能当垃圾删除。活跃HIA未发现同blob重复，基线跟踪树无target/node_modules/pycache/对象或临时垃圾；尚需原实现和验收依赖的文件保留。
+
+整合33项migration/composition/partition与四组bootstrap共168次真实调用PASS，原42独立bootstrap门不改；组件完整发现420项（413general+7State-root），发现不等于已执行。CI仍54jobs、各20分钟；新完整二进制与raw证据单独上传，原六文件consumer保持严格。C资格源加入before/after。Cargo metadata原图通过；本地额外offline参考构建因缓存缺rand_core0.10.1失败，未伪报全workspace/test/Clippy通过。
+
+父提交CodeQL分页修复的[export44300744975](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44300744975)真实SUCCESS，仍需原期限内两份新的完整相等快照，不以去重代替稳定性。前驱1fb两套HIA真实54/54通过；当前新增源须自己的提交级CI。原CONFIRMATION_TARGET/PUBLIC_REQUEST_DEADLINE继续FAIL，0.25CPU/2GiB/0swap/256PID/4s/16attacker均不放宽。
+
+继续并行完成governance guard、peer lease与LocalPlanGuard实际provider边界；托管有限session不能冒充live Node持久owner，值校验不能冒充签名授权。持续接真实Some/CheckedApply/COMMIT/reorg/recovery及同请求Paid/Host，推进剩余包、PQ/TLS、跨平台、模型与研究门，原验收实际通过后才退役。本文仍是唯一开发计划，只更新实际变化的source pin，不把开发PASS提升为whole_chain_native、old_stack_can_be_removed或production_activation。
+
+## 2026-11-18 UTC — 全树复核、原生 RS46 与 Node 写入期限闭合
+
+本轮基线为 `337fe8df54a5af59e10a1aea129022702b40b89d`，完整 Git 树40,920文件。当前增量为 **42 kernels /21 native foundations /130 HIA sources**，逐源单一归属；26原Rust包中11个部分迁移、15个未迁移，**0退役、9全项目门OPEN**。storage候选已完全包含在基线，无重复合并；根README保持既有零字节约束。旧运行栈只有在完整替代与原验收成功后才能退役。
+
+### 已实际执行的 RS(6,4) 全尺寸字节内核
+
+`hia/src/data_availability/rs46.hepta` 实现原GF(256)/0x11d、系统生成矩阵、CRS1编码、全部4/5/6片恢复。完整保持1..4,194,304B源范围与0..16383索引；独立选定pin、严格顺序、所有header、零padding、源SHA以及额外parity全部验证后才发布输出。复用canonical SHA init/compress，不扩大原transport stream helper的边界，不用Python/Rust算法替代native运行。
+
+15/15原生测试实际PASS37.407s，覆盖65,536乘法输入、255逆元、22可恢复子集、完整4MiB及MAX-1、逐字节损坏与边界。最大6,292,022B六片输入实际恢复4MiB；仅破坏第六片最后字节返回10，完整输出canary不变。完整原Rust crate独立编译后12/12保留测试PASS，929/929差分PASS（33编码、896恢复/拒绝；738接受、191拒绝）。原始完整4,414源与27显式pin、实际执行的原binary及native库均核验；首次漏root include_str fixture的失败保留，完整复制root tests后重新执行，不改原production源码。
+
+[唯一开发记录](../../hia/qualification/rs46-development.json)与紧凑归档保存完整对照输入/输出、原始日志及失败，原154,360,792B可执行文件明确为档外原件。新增独立CI job上传实际执行原binary和native库。该内核仍要求可信的selected chunk pins；TCM1解析/context绑定、provider/retention、持久化与Node采纳继续实现，不能把字节内核记作整包退役。
+
+### 写入期限修复与原失败保持
+
+实际复现boundaries/capacity两个阻塞writer跨过外部watchdog；两者改为复用smoke的非阻塞绝对期限实现。三driver共30项真实pipe/短写/EINTR/EAGAIN/期限/退出控制PASS。原240秒进程、3秒清理预算不变。source控制6组/361项/8真实CLI PASS有独立执行图；RS46注册后203源图为 `959f4b5506f7d7b0796c840f37adc8e1ebebdd590b500fa2c66d3e440bd7f685`。
+
+完整boundaries新构建PASS，ELF7,795,933B；当前执行host在第一owner frame前拒绝strace PTRACE_TRACEME/PTRACE_SETOPTIONS，runtime FAIL、0控制计入。capacity已启动构建后中断，无完整runtime结果。没有去掉必需追踪或重新标注PASS；[deadline记录](../../hia/qualification/node-stdin-deadline.json)保留全部事实，由新提交的hosted分区与readers执行真实闭环。
+
+基线两套HIA run44262237229/44262261854均真实53/53成功；required run44262261731的protocol、prospective protocol和两架构cost仍确认目标失败。完整三ZIP的GitHub摘要核验通过。原4s/16worker压力下7次提交ACK成功，独立history replay只完成x64/protocol的3/4尝试、arm64的5/6尝试，未达所需7页；错误PUBLIC_REQUEST_DEADLINE。无压力成功、五native前提测试成功、Host无final error都不能替代业务确认。原0.25CPU/2GiB/zero swap/256PID/4s/16条件全部保留。
+
+### 后续执行与清理边界
+
+本候选54jobs/42独立native bootstrap，各20分钟；四既有bootstrap组168次实际调用PASS。组件398项完整发现分391 general与7 State-root，保持独立完整consumer。立即发布本增量并检查自己的全CI；并行继续TCM1完整校验、原context/manifest pin与selected chunk绑定，再接实际HIA RS46。其后推进唯一Node owner的Some/CheckedApply、COMMIT/reorg/recovery及同请求Paid/Host，继续所有未迁移包。
+
+只有证实为重复且不承担源码、证据或验收依赖的过程文件才可删除；失败证据与必需原oracle保留到退役条件满足。本文件仍是唯一开发计划，不建立竞争计划或把未执行项记作闭合。
+
+## 单一磁盘 Node/M05 集成与实际资格修复
+
+父提交 `af044d854f6e0baa6d085822adbd692944c8a883`。本增量整合已存在的唯一 Node/M05 owner，而非另造竞争实现；当前 41 kernels /21 native foundations /129 HIA，26 Rust 包保留、0退役、9整项目门 OPEN。原 canonical 工作树保留；独立副本先后核对全部48份未提交源的SHA后续接。
+
+Node 从实际持有的磁盘目录及完整字节构造私有 State；真实 PNX1/SHA/Ed25519 和 nonce 检查进入 typed admission、Ready消费及相同 Parent/Prefix。仍是 None prior；Some/CheckedApply、successor admission、Node.db COMMIT、reorg/replay/outbox/local-pool 和同请求 Paid/Host 尚须继续接线。
+
+本次正面修复两项实测缺陷：原 Session.write 会在不读输入的进程上跨过绝对期限；原公开 reader 会接受重绑report SHA后的错误schema和越界scope。现在非阻塞写、可写等待与短写重试共用原deadline，原240s/3s不变；五分区报告必须满足精确字段、schema、scope和类型。10项I/O控制及361项source控制已实际通过。旧阻塞、四种完整reader错误接受和首次入口导入失败全部保留，纠正结果不改写旧运行身份。
+
+工作流53jobs/41bootstrap，原四组覆盖164个入口负/正控；新增Node smoke期限控制，实际Work inline 22组及新增10项均执行通过。五个native分区和两份原Rust对照使用新完整源图重新运行；源码控制、独立读回和真实runtime结果分别记录，不能继承旧图绿灯。
+
+父提交的push44048146851与PR44048170791已实际46/46成功；同head required protocol的16-worker压力仍CONFIRMATION_TARGET。无压力1/1、2.789328866s；压力0/1。未改变原0.25CPU/2GiB/zero swap/256PID/4s/16条件、保护分支或旧失败状态。全量HIA原生替代和退役条件仍由原九门约束。
+
+## 2026-11-17 UTC — bd620 实测结果与 Work 工具链前置修复
+
+父提交 `bd6201646f92a37edc641b2ab0ae8032507b5784`，tree `8a273894649be8393e2b1dc493d7482b2a07d6c0`。仍为 **41 kernels /20 foundations /119 HIA；26 Rust 包保留 /0退役 /9全项目门 OPEN**。本轮运行定义只修改 Work native 和 original 两个 job 的工具链安装与路径选择；46 jobs、36 bootstrap、全部测试与20分钟期限保持原值。
+
+[push 44041831642](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44041831642) 和 [PR 44041858435](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44041858435) 的 general、State root 和独立 components consumer 均已真实 SUCCESS。根完整读取 push 三份原ZIP及全部成员，用当前公开读取器独立复核 **376+7=383** 项的发现、实际开始/完成清单、零skip、来源和日志；重算报告与 hosted consumer 完整相同，producer/consumer 均绑定 bd620/tree8a273。该读证不重跑业务，也不重新验证原 Rust build event chain。
+
+Work native 的 push job133897989699 在65项强制控制中64通过、1错误：实际编译器/std来源不符合锁定1.95契约。其 native业务尚未执行；original、qualification和readback三个后继真实SKIPPED。PR的Work native也在强制来源控制入口失败，其完整日志单独保留。原运行继续记录FAILURE，不能由修复后的本地控制覆盖。
+
+修复在两个live阶段安装1.95.0及rust-src，并将 `rustup which --toolchain 1.95.0-x86_64-unknown-linux-gnu rustc` 的实际bin目录写入GITHUB_PATH，同时显式设置RUSTUP_TOOLCHAIN。仅设置环境选择器不能覆盖PATH中直接命中的另一真实rustc。完整本地负控实际使用1.99.1，重现64通过/1错误；正确选择后同65项全部通过、零skip。hosted原默认编译器版本未被捕获，不能据本地负控推断。qualification/readback只读封存的依赖，无新增本地std要求。
+
+[完整跟进记录](../../hia/qualification/work-owner-toolchain-ci.json)及单一完整归档保留两次失败job观察、组件三个原ZIP、来源、全部控制原始流和精确补丁。133 native图仍为ded1230a，6 reader图仍为106c29ee；只有计划pin随本文变化，Rust代码、Cargo图和锁文件未变。新提交仍须重新运行四阶段，当前不预记hosted PASS。
+
+继续统一C新版父状态/Prepared/Node与M05 op8，接真实Some、CheckedApply、COMMIT及Host/Paid原请求deadline；固定parent正向、4秒16请求及所有整链门仍待真实验收。原失败、UNKNOWN和NOT_RUN都保持其来源，旧26包不能提前删除。本文件仍是唯一开发计划。
+
+## 2026-11-17 UTC — Work/Host 全原始观察、CLOCK 对照与 CI 分阶段
+
+父提交 `c3901ff19c26815205d9cdd6975fc24ecc51ae88`，tree `b51997025da0c61e6a9e516b1950efa3d709df3b`。当前仍为 **41 kernels /20 foundations /119 HIA；26 Rust 包保留 /0退役 /9全项目门 OPEN**。这轮只整合 Work/Host 最终 30 份语义源和 5 份 CI 源、完整测试分片、共享证据类型修复及必要原始观察；新 Node 联合 owner 仍在独立实现，不能冒称已合入。工作流变为 **46 jobs /36 bootstrap**，每个 job 仍为 20 分钟。
+
+### 已发布 c390 的实际结论
+
+[push 44019939486](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44019939486) 真实 42/42 SUCCESS。[PR 44019959997](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44019959997) 真实 41 SUCCESS /1 CANCELLED；components job `133826819393` 在 20 分钟取消，339 行 ok 不等于完整完成。完整日志与所有原 job 状态保留，push PASS 不替代 PR 取消。
+
+根对该提交的 9 份 Batch/Prefix、M05、Application 与 Work/Host 完整包逐原件及语义读回，包含全部原 ELF、原始流、source fence 和实际 producer/consumer 来源。Prefix 的 1,011 条计划方法中 936 实际执行、75 是未走到的夹具路径，不计 PASS、不伪称原 Rust skip。旧 Host 的 175 raw arena 缺失及 controlled original CLOCK OPEN 仍属于旧源，不能借新结果填补。
+
+### 证据门的实际反例与修复
+
+旧 foundation helper 的 11 个合成负控实际被接受：659.0/572.0 计数、bool/float attempt、NaN/Infinity/溢出浮点数、archive/source 浮点 bytes。新精确递归类型比较、有限数解析、成员元数据验证实际拒绝这些输入。Foundation/Execution/Genesis 33 组、2 次实际 `-O/-OO` 入口拒绝 PASS。首次 driver cwd 错误导致 Genesis 子进程找不到模块的 FAIL 保留；修正运行目录后跑同一完整清单，未删测试。这些反例只证明 helper 边界，不冒称真实 hosted exploit。
+
+components 完整发现 383 项后固定分 general376 /State root7；独立 consumer 要求同 head/run/attempt、两真实成功前继、完整 started/completed 清单、零 skip、原 Rust adapter 和全部 6 个原始产物文件。初私有 reader 未核 consumer 实际 tree 的合成反例保留，修后明确比对实际 HEAD/tree。20 分钟和全部测试不变。
+
+### 新 Work/Host 的实际开发资格
+
+133 源 `ded1230a8810c345bd705070045228b4b72078f35f007747351aa5a01c19908c` 真实重跑 native380.505s、original791.353s。native61 histories/27843progress、175 primitives/9489calls/538buffers/7800完整 snapshots/6010134406 logical bytes、3traces/27trace controls/14signals/18CLOCK；实际原57histories+44retained、2CLOCK positives+18controlled faults、20raw-reader controls 全 PASS。正常 vDSO fault 行为不由私有故障注入推导。
+
+旧 c248 两个 coherent public false accept 保留；修后完整 public bundle 1positive/14negative 实际 PASS。完整 private review+pack352.407s、独立 full readback240.630s PASS，仍是 PRIVATE/NOT_BOUND，不是 hosted 资格。30语义源/5CI源单一归属，133图逐字等实际 ded；共享 foundation helper 不在这133图，只改变独立6-reader图为 `106c29eef6b8a3264ddf0bf6957a83b793e106892b6e7d6c4d2e7be71beea4ca`。最终原4368图随当前 inventory/计划 pin 变化，必须新提交实际执行。
+
+native→original→完整 qualification/pack→独立 readback 四 job 各20分钟。实际 native+original 已1171.858s，还未计 bootstrap/pack，不能塞进同一20分钟并声称可过；四阶段都保留完整前继、原 ELF 和所有 raw。新 hosted 时长和结果未观测，不预填 PASS。
+
+### 单一证据视图和下一执行
+
+当前 Work/Host 开发视图50018340B/`b91bcd33a2cfa683cb158b2a98a43c56d06deddb85ce3cc3703bb1984455c325`、8连续卷；20178 CAS、4004真实Git对象对应4675逻辑引用，25677完整主成员+194补充。原574468200B/`d7c7757bdb6409067f5be594c54b230f9ed30bae2d15664e1d1dce526059a2c4` 为显式外部原件；完整261160948B/`c651437b0b7666987a4cddedd038508ff3dfe8f84ce1cb72de1db7cff5e9375f`包仍保全。根用不受 replace refs 影响的最终读器实际重读全部视图和外部 binary。旧5卷/record逐字等c390 Git原件后才被当前8卷替换；历史索引可完整恢复，不重写Git历史。
+
+根另逐全归档证明后清理30509个重复解包文件/2976163272B；原ZIP、完整archive、唯一report及所有FAIL不删。[整合记录](../../hia/qualification/work-host-integration.json)和1947276B完整控制归档保留这些观察。合并实际80组0skip PASS；383完整test IDs、46jobs/36bootstrap、357Bash/50Python语法全部通过；这些源码控制不代替新native执行。
+
+下一步执行本提交全部强制CI并逐完整结果读回；持续把C新版父状态、Prepared和双输出移交作为唯一 Node 基底，接M05 op8、真实Some/CheckedApply及持久化COMMIT，再推进全部26包。固定parent生产正向、Node/Paid嵌入、4秒16请求、跨平台/模型/研究及其他整链门仍OPEN。仅更新实际变化的计划 source pin，保留全部1177个原证据pin及任何HOLD/false资格。本文件仍是唯一开发计划。
+
+## 2026-11-17 UTC — Batch/Prefix 最终实现整合、M05 类型修复及876完整CI
+
+当前候选 **41 kernels /20 native foundations /119 HIA sources；26原Rust包保留 /0退役 /9全项目门OPEN**。父提交 `876eb577dac61854c535a91ab1480f312d1d6173`，tree `f810a503f6283b0a8484f1b18ba1f823c57d1078`，其 [HIA run44000856130](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/44000856130) 已真实33/33 SUCCESS。本次只合入Batch的42份最终owned文件，其中16份HIA；工作流42jobs/35独立native bootstrap。新工作树仍须自己的提交级CI，不继承父源或开发源的执行。
+
+### Batch/Prefix真实执行和转移
+
+[Batch owner](../../hia/platform/execution_batch/README.md)冻结native146源 `408d35eec10d0818ebbde4639459753c270ec7e7445156c59d4178418aa6681d`、original4363源 `b439295fb9ba6b23143229054573724a99b22852f3bf05dfa119427811162b5e`。三profile/19images及emitter实际全编译。Batch102methods/2133progress；Prefix186histories/936实际methods/4419progress；计划1011中的75未执行，不计PASS，也不是原tests被skip。physical30实际syscall controls；scoped6processes/69methods/26full base reads/74progress。实际原Batch102+9retained、原Prefix186+6retained均PASS。baseline10组/173controls/18CLI，有效Prefix11/191/27CLI、Batch11/187/25CLI均保留完整实际raw。
+
+整合native151源 `63576c082aa16d4768ab0bc461eb604ded5905e77334b4e0655123a592e7849f`：只多既有components图与五份Work/Host输入，60个完整组合运行输入逐字相同。完整source graph改变，仍须新CI。original的inventory与唯一计划pin按最终字节绑定。[开发记录](../../hia/qualification/execution-batch-development.json)保留executed/integrated图和fresh-hosted NOT_RUN，不把旧PASS换源。
+
+最终证据107152632B/`2446b6d527a21e935be2bda8e4907feeabef28386f1ad16243deb9f05392d4ef`；46445logical entries、40320regular logical files、8566objects。root独立全读8567members/510590392B、单XZ与tar全padding，全18卷实际拼回。两个原binary92641816B/`2261248bfb5def531489f788a30bf10700bc9cc7b2a32d7c4bd42f40a569a1f6`及92196768B/`f055dd9d5ee08aafc312178d817ee050cc7bb33561204339cc889df824ff065a`完整外部保全，不冒充嵌入档。旧101/102panic、observer、空原source map/stream-range false accept、TOCTOU、V1入口、serde/outerfilename和scope修复前失败均保留。作者树/中间build不入当前实现。
+
+### M05四个实际public CLI false accept及修复
+
+旧876完整实际包的scalar int→bool、nested int→bool、callback int→float、index int→bool在stdout/receipt/summary同时自洽改写后均被public CLI exit0接纳。完整原件及四份overlay保留。递归exact type和index exact int修后，26-input源从 `7461a680b29d4d36a7a8b9770281eb9ead681fe7d29f4cb48a8d051592c4724b`变为 `455c7e43897744cc6f22cf88f859f6f0e96d8bd6d4836e4aee379ba97b65fef7`。实际native323/9332、actual original323/9332+153retained、physical38/guarded26、21source/5byte/12witness/22actualCLI完整重跑PASS。179254B ELF不变不免对照。实际CI summary helper曾接受21.0/5.0/22.0计数，exact-int修后全拒绝；这三项不是public CLI。
+
+[M05记录](../../hia/qualification/mempool-typed-development.json)绑定24888160B/`d58b3cf105271e7d76f332a59a9b95969c23d8e1b7d2edfd99c9981172db7ee0`四分卷，旧对象/失败raw/876ZIP/新完整运行全部保留。四套冗余mutant仅逐文件核同基线+overlay后删除。共享Cargo incremental因nlink2前置拒绝，0删除，FAIL不改。
+
+### CI检查不可由skipped代替
+
+初Batch proposal无original时skip三组却报告PASS。最终强制transport/original scope；七native job精确六组，二original job必须原实际包且精确九组，完整started/通过roster与0skip。实际transport6/70、Prefix9/102、Batch9/102全PASS、skip0，四实际scope CLI拒绝、52argv parser与88新增Bash检查PASS。首次root YAML序列化漏计七bootstrap的FAIL保留；仅修多行literal/缩进，解析语义不变，四既有guard组实际覆盖35门。root实际89CI/evidence tests、六transport及Batch10/173/18CLI均PASS。原20分钟job、240秒process/3秒cleanup不改。无runtime执行的读证不计native/original资格。
+
+### 876完整Application与Work/Host
+
+[Application](../../hia/qualification/execution-application-ci.json) job133764250003/artifact14292661841；完整ZIP36267396B/`d7330ce1b5ef8127fcbfd9e50ae69f909b2c743c7542674ad58ec80e69c5bce1`。109native/b4f1121b、4363original/1e6fd3f4均实际对876Git blobs。328histories/335tx/8784State、32physical、186integrity/16CLI、原8retained全部raw严格再读，91371888B原binary完整。最终70656656B/`5720f3fd66aee750bf0b212c8ff6dd915e7dd6ad60a85c376e589506f7de3354`十二卷含c61与876完整ZIP，执行身份各保留。
+
+[Host CI](../../hia/qualification/work-owner-ci.json) producer133764250135/artifact14291569629、consumer133768696196/artifact14292951966。producerZIP247580107B/`705552d8c9bc158fcb7fc176856349795ff1f0d5a6c3746b08e4de6b68271a28`；inner242689024B/`9e6267f2f0aab1b1d174088a37ce55417fb63d379e16bd419cc6e4dcf464bdc3`共6159members/992297375B独立全读，包括611199752B原binary/`8c04c58e6178becfc531ede1c4cb16a50948d17ac29f36caefe2eb14feec499e`。126native/e56d、4368original/329094、三reader、package/binding/consumer/lineage均核。hosted独立consumer真实全语义读证，root只完整档/源核验，不假报再执行。最终243515800B/`16c37259be4b1e0003d0569d2f96e28531bb4e2c1e77c152412f51576f1d2cd6`39卷含完整两ZIP/log/API/HTTP403失败。旧175primitive仍缺fullraw，原CLOCK controlled faults仍OPEN，私有133新图不转记给876。
+
+[统一分卷恢复](../../hia/qualification/ARCHIVES.md)只列五套最终档。README收敛当前概览，历史“当前”保留在唯一计划/AUDIT历史段，原README由父Git与证据保全。
+
+### 继续生产闭合及旧栈退役条件
+
+Batch只覆盖DefaultConfig、AccountPointAccess=None及workers1/2/4/8；256tx24.3928s、最大Prefix140.676s不是原4s服务成功。私有Node OutputState/CanonicalDelta/Prepared/真实Node.db事务、Host原CLOCK与fullraw、M05实际PNX/signature/State nonce/Ready调用继续独立推进，尚未入此root。原Node本无生产pending-token authority，不用fixture或模拟lease虚报原语义。
+
+继续全Config/PQ/growth、共享Paid/Host与原request deadline、auth/expected-root/COMMIT、crash/reorg/rollback/replay/outbox/ACK、网络/TLS、跨平台、真实模型和研究验收。原0.25CPU/2GiB/0swap/256PID/4s/16attacker/1800s不放宽，FAIL/UNKNOWN/NOT_RUN不升格。Python构建读证与Rust oracle仍在，当前不是最终仅HIA整套。26包只有完整替代和原验收真实通过后才退役；whole_chain_native、old_stack_can_be_removed、production_activation仍false。
+
+以下为此前唯一计划的完整历史后缀；历史“当前”只指记录当时源。
+
+## 2026-11-17 UTC — 同 worker Work/Host 整合、M05 detached 修复与真实 Application CI
+
+当前候选 **41 kernels /19 native foundations /103 HIA sources；26 原 Rust 包保留 /0 退役 /9 全项目门 OPEN**。已发布前驱为 `c61ce2cea44a1bc1ef0f7a716abb3113af86cd03`，tree `d36973260e841c8bae223ba0f30fd427abd66bfc`。本次新增 Work/Host 的23份最终owned源（8 HIA）及2份CI reader文件，修复M05内部预检模式；每个组件只有一个实现目录。工作流33 jobs /28独立native bootstrap；新提交必须取得自己的真实CI，不能继承c61或326的结果。
+
+### 实际源、运行结果与剩余边界
+
+| owner | 已真实执行的精确来源 | 尚须完成 |
+| --- | --- | --- |
+| Work/Host，23 owned /126 inputs /8 HIA | `e56d53654a6168df96cddf23c5f079f2a0ea188d45dd55d9f15f71015c823a91`；61 native histories/27843 progress、175 primitive、3实际trace、27 trace和14 signal controls、18 native CLOCK1故障；原57 histories/27841 progress/56真实joined workers及44 retained | 原请求更早deadline、共享Paid账户/checkpoint、真实固定parent positive、原Rust controlled CLOCK1差分、Node/batch生命周期与原服务门 |
+| 默认Application，22 owned /104 inputs /10 HIA | c61源 `05bc59407cb4b8da2bb23350a88397594418801652150019b95afc3d9ccfe2d1`；真实CI native/原Rust各328历史，335 PNX1 transactions/8784 State commands/9 native processes，32 physical、181 integrity含16真实CLI，原8 retained | 完整batch、全部Config/PQ、block认证/expected-root、私有AdmissionPersistence与持久Node COMMIT |
+| Typed M05，15 owned /26 inputs /2 HIA | 新源 `7461a680b29d4d36a7a8b9770281eb9ead681fe7d29f4cb48a8d051592c4724b` 在真实detached重跑323 native processes/9332 commands、整个原库323/9332及153 retained，38 physical/50commands/8traces、26 guarded、18 source/5 byte/8 witness/18 CLI | 生产PNX/签名/Node nonce lease、持久local pool/恢复与原服务预算 |
+
+Work/Host使用实际worker的TID与fresh membership，对同一份初始boot/parent inode/owner/五项limit快照执行全部W1 checkpoint；成功关系保留1099 progress与1101 worker Host检查。聚合资源读持有真实校验过的parent FD，CPU/memory/PID三次read全部完成后才解析，关闭该FD后再fresh Host检查；主线程真实clear-TID join后才after-sampling或输出。cancel、deadline、ordinary Host error与CLOCK panic的次序分别保留，启动新有限owner不能续期原Node请求预算。该组件不授予Paid许可或block COMMIT。
+
+M05仍是显式test-trait owner。PNX生产签名、nonce/lease和persistent pool未闭合；不能将外供成功位变成权限。其179254B ELF SHA `c3146c28c3102c7d5b3afde6f357319bb5e09a69b9ce7e86a1d878f87e58c85c` 未改变。Ready耗尽在队列变化前拒绝，旧handle不能复活；唯一private fixture为offset96的8字节计数器。原HashMap销毁只在op20/21/22作multiset比较，所有其他字段和顺序逐字比较，双侧raw仍保留。
+
+### 真实失败、修复与完整证据
+
+c61 push43983845998的M05 job133706836672在内部默认development preflight拒绝detached HEAD，实际stderr为 `project boundary failed: not an allowed development branch`，组件native/original/physical/guarded尚未执行。这不是HIA运行时失败，也不能由旧Desktop PASS抵消。原ZIP2142981B/`4254e5c4906d7a13caea973f0480228882d7930804724b5320c05bddc3de4680` 与完整67成员、原job日志和精确失败全部保留。
+
+修复只在显式请求时把 `--audit` 传入已有只读boundary；默认仍 `--dev`，真实origin、activation=false、26包workspace等检查不变，readback拒绝执行模式选项。真实Git检出分别证明开发分支通过、detached默认拒绝、detached显式audit通过、错误origin及activation改动仍拒绝。新7461源重跑全部native、原Rust、physical、guarded、source与公共反例，独立全字节回读/完整原binary封包均PASS；开发pack仍NOT_BOUND。64项CI测试通过，Host整合后89项也真实通过。
+
+以前M05八个自洽witness错误接受、V4修复、V5冗余EOF修正及错误compiler路径、最初原链接cc缺失均保留原状态；并非旧native结果失败。旧Cloud输出和49561终态仍UNAVAILABLE/UNKNOWN，未伪造恢复。新[M05记录](../../hia/qualification/mempool-typed-development.json)绑定原档13481848B/`b6e7094c222029bd7aab426af8528720d35b288f8960675ef021341cd800750c`：14389逻辑文件、3993regular members，包含完整7630840B原binary及全部可读历史。
+
+Work/Host旧V4 reader把真实原stdout中domain 0改false、progress 1改true、main_tid整数改字符串的自洽伪造都误收。V5严格重查JSON每字段类型/范围和完整行形状，三项实际反例全部拒绝；完整240423952B包、611226784B独立原binary全字节回读PASS，保留为开发NOT_BOUND。25组reader/source tests、四archive实际反例、真实detached build和14实际workflow入口控制均通过。175个旧primitive guard的完整原arena没有留存，明确不可重放；18个native CLOCK1故障不能替代尚缺的原Rust controlled故障差分。
+
+[Work/Host记录](../../hia/qualification/work-owner-development.json)绑定26328788B语义归档（SHA `b5c82d8e2b2c1976ce8fa4399e637dd9cceea93d95d5cf9c29d4315d2ec759db`），以及4748140B的[CI修复证据](../../hia/qualification/work-owner-ci-development.tar.xz)（SHA `b6f11bd920db880705e231bfbd2c210c4b6ebd92f7fb027284780a956ae26ac4`；389逻辑文件/257成员）。较大的原binary和两代完整CI开发包在精确索引位置另存，不伪称已嵌入26MB语义档。
+
+### 精确c61 Application与新提交验证
+
+c61 [push43983845998](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43983845998) 的Application job133706836939真实SUCCESS。[独立记录](../../hia/qualification/execution-application-ci.json)绑定artifact14283854229，完整原ZIP36198231B SHA `29e74d4133b99beb5690fb669fcbfda2fb3e2ab5cf788d82ea01d0352ead33bc`，完整原binary91371888B SHA `dbbea2de963d09d1e94f5069066db28541359b6dc3f44e68c8df6b0f5078b0ba`。全部archive成员、104 native/4363 original source、完整14-image ELF/编译流、native stdin/stdout、32 physical与private journals、181完整性控制/16 CLI及原328+8实际stdout均独立核对。原runner工具路径只保留其CI fence；没有在Desktop伪造同名目录或重标原执行。首离线reader因原argv绝对路径与提取路径不同拒绝，其失败保留；只分离这两个路径含义后，其余判据不变，全量回读PASS。
+
+当前5项Work/Host generic include映射与冻结build的8个完整HIA程序逐字相同、实际Core检查通过；126 Host源不变。Application gate也绑定每个实际检查的common component key文件，因此本次为改动components.json并新增5份检入源，完整输入从104增至109；整合后native source-set为 `b4f1121ba5545bbdf1fccc317e9bc8be21918b1215a83518cfb7be411432bb70`，必须新CI重跑。原c61的 `05bc...`/`a986...` 与开发 `b439...` 原图各自保留；inventory和最终计划pin变化也须新original执行。[开发Application记录](../../hia/qualification/execution-application-development.json)单列这些transition，不给旧PASS换源身份。
+
+新的Host producer保留controls/native/原57+44、sourcebefore-after、binding、完整封包写后回读及失败原件上传；独立consumer只取同head/run/attempt且qualification=PASS的全量包，再完整读证并检查自己的sourcebefore-after。开发NOT_BOUND与PRIVATE_DEVELOPMENT_READBACK_PASS不能满足consumer。各job仍20分钟。实测原串行阶段合计约985.38s（部分为PTY壁钟，不是全部单调精确值，且未含hosted checkout/rustup变化），拆作producer约817.68s与consumer约167.70s；不把这一估计说成hosted已合格。
+
+[整合CI开发记录](../../hia/qualification/application-mempool-ci-development.json)保留真实89组检查、bootstrap/完整workflow语法、原99项PQ source suite实际995.273877865s PASS及此前210s observer timeout；未捕获的partial raw仍不可用。最终计划仅刷新真正变更的source blob pin，不改历史测量，也不以source checker代替原运行。
+
+大档按[最终连续卷索引与恢复说明](../../hia/qualification/ARCHIVES.md)保存：M05三卷、Application CI六卷、Work/Host五卷，每卷≤6MiB。每组均实际拼回完整原档并核全部bytes/SHA；原归档内部对象、原CI ZIP、完整binary和失败没有改变。这些卷是同一最终档的组成部分，不是中间版本。root冗余整档仅在完整重组相等且外部原件仍在后移除；归档不新增任何native执行。
+
+### 原始门与继续闭合
+
+326 push43938876560/PR43939229249的29/29只属于326；c61单组件Application成功也不等于整workflow或全项目通过。此前四from-zero和两protocol真实五native全部PASS、无攻击baseline各确认1，原4秒/16worker压力确认0/未确认1/unknown0、CONFIRMATION_TARGET仍FAIL。两x64 history实际1800s正常结束后RPC111；3297/3973 returned imports不能当durable COMMIT。三budget门因真实lock/tests/profile输入不兼容，在0native拒绝；缺失artifact11531476198不能用52成员404诊断包代替。见[326诊断](../../hia/qualification/ci-326-observed-failures.json)与[protocol补充](../../hia/qualification/ci-326-protocol-contract-failures.json)。不盲repin、skip、放宽0.25CPU/2GiB/0swap/256PID/4s/16attackers/1800s，UNKNOWN仍UNKNOWN。
+
+继续完整TransactionPrefix/CheckedPrefix、batch/scoped workers/mandatory/reward/funds/root，将实际持锁磁盘和私有State/Prepared/ParentObservation接入Node的一个真实持久事务域；完成M05生产签名/nonce/local pool、Paid共享账户与原请求预算，再闭合reorg/rollback/replay/outbox/ACK、网络/PQ/TLS、所有目标、全部26包和真实模型/安全研究验收。迁移期Rust oracle和Python构建/读证工具不算“最终仅HIA”已经完成。只有旧包全功能替代与原验收真正通过后才退役；whole_chain_native、old_stack_can_be_removed、production_activation仍false，九门仍OPEN。
+
+以下为326提交中唯一计划的完整原字节后缀；历史“当前”只指当时记录。
+
+## 2026-11-16 UTC — PaidCPU、State/View/Patch 与 private Prepare 最终源整合；原始服务失败定位
+
+当前候选为 **41 kernels / 16 native foundations / 83 HIA sources；26 原 Rust 包保留 / 0 退役 / 9 全项目门 OPEN**。父提交 `5c3d7089f24271a0ba6dbcc9d924fe505a361a3c`、tree `5d36c3fd2bc75e2d36d649d96f4ee544b5a2cd33`。新增47份最终owned源，其中10份HIA；每个组件只保留一个当前实现目录。新工作流为29 jobs /25个独立native bootstrap门，仍须本提交自己的真实CI，不能借用父提交结果。
+
+### 已实际运行并冻结的三套原生 owner
+
+| owner | 最终开发源与真实结果 | 尚需连通 |
+| --- | --- | --- |
+| PaidCPU（20 owned /58 inputs /4 HIA） | 源9ba64e6369f2fae3c5d8ee879d2639f8993b1b0a98c9eeaab2d6ca09a744304f；native6 histories、实测83 budget operations、67 arithmetic、13 fault、40 protocol及10 trace拒绝；actual original83 calls/67 boundaries/5 scoped profiles/13 faults/23 retained加mandatory Linux positive，323.659s | 完整paid账户/请求/执行器与原服务门 |
+| State/View/Patch（15 owned /33 inputs /4 HIA） | 源5b7e3afd86ca50047c4bb26eb63e7b631983d63754206458f21a0cc29af56bb8；native与actual original各68 histories/1075 observations，原5 retained；physical9组/97 calls；13组141完整性controls和8 actual-bundle CLI拒绝 | 全应用、M06 batch/replay、mandatory/reward/funds、expected-root与持久COMMIT |
+| private Prepare（12 owned /47 inputs /2 HIA） | 源77df26a897da5437f0d0ba2191558e49c615dc17966a793c241ea15e731a147b；723 semantic，52 physical/52实际进程，原723 comparisons/3 retained，13组164 controls含34实际CLI拒绝 | 全batch/apply、所有Config/PQ、完整block输出、Node私有准入 |
+
+Paid采用真实CPU clocks、mutex/futex与scoped child；i128预算方法逐完整native event与真实原调用对照。83是这次真实观察，不是跨调度恒定的CI门限。锁定Rust1.95.0完整version、绝对rustc/Cargo、14份真实std源与2份compiled std；13fault重新核对实际任务出生/终态/回收、argv、auxv私有改动、role marker和全部raw。最终原report SHA fe7f3727a37aab6f1e70de0563085984e96f41880af7a7bd7218f6a8cbad3ab9；独立612093040B原binary完整保留。
+
+State真实拥有typed Value/State/View/Patch、首读/写和完整prefix snapshots、Value语义相等、current及消耗式apply、native完整root。三份private journals逐条保存65536B heap前后与输入输出：53+5+2直接调用，另37过程commands；counter注入明确为private fixture，不冒充生产输入。实际moving mremap与syscall-level ENOMEM注入的原生拒绝独立保留，不声称真实Host内存耗尽。原对照12完整stage绑定rustc/Cargo/rustdoc实际字节、serde1.0.149、原production prefix与唯一test hook。
+
+Prepare在原生ELF内部完成legacy PNX1、native SHA256/strict Ed25519、default installed Config、attempt/callback/cancel和private Prepared生命周期。原对照10完整stage、实际compiler与独立serde库、全部8份before/after源/产物栅栏均通过；Prepared外部观察接口不获得block COMMIT或Node准入权。最终原report SHA c6f22c5bcffc4783338948cff6a8903392b69a937c72916a83b39869aa4ebe20。
+
+### 真实失败与恢复按各自源身份保留
+
+State最终V5首次actual original明确发生stdout ENOSPC panic、exit101、部分输出和0B总report，不能升格为PASS。只读确认旧wrapper/test及相关目标所有进程已不存在后，在同冻结源码的新original-retry1完整重跑68+5，实际70.026s PASS；新report SHA7b1280e4e8ae5b3f2b828eec1d0734f954d4c698d5a4d3b17d7a2392a34f61b9，独立92584200B binary SHA68001b2763576e404036cf6d289c7f0aeda21c87407388a0f9fd35019746e5e6。
+
+Prepare physical-v2保留45份实际process receipt、0B总report和丢失终态，保持INCOMPLETE。确认旧controller/owner和固定native可执行身份无存活后，同77df源新physical-v3实际52/52、52process、229.615810839s PASS。此前13bb/7b28的52结果不转记新源。Paid旧缺struct导入、原adapter编译与错误账目断言等失败都保留，未改原Rust生产函数。
+
+磁盘恢复只清空已全SHA一致、version绑定的603755968B Genesis PR提取二进制重复件；push全件和两完整GitHub ZIP仍完整。记录未知启动身份并先观察目标/进程，未把通信错误认作运行结果，未重启或修改HeptaRuntime配置。只读和新create-only资格输出保持独立身份。
+
+### 精确源CI和原始证据
+
+新增Paid、State combined、Prepare semantic/physical/original五job。每job全tracked before/after检查后才binding；Prepare原比较只取同head/run/attempt真实semantic前驱。保留20分钟job与原children/cleanup界限；所有失败都执行证据打包，包含完整独立原binary，特殊文件只记metadata。State/Prepare明确选择Rust1.95.0；Paid另强制rust-src。
+
+新CI reader独立重读完整实际证据：State全部native build/97物理/三journals/12原阶段，Prepare723 semantic/52physical/10原阶段均PASS；没有因此新增native执行次数。Paid admission12组含32负控/9正控及实际13fault+2baseline离线重验；execution reader11组覆盖绝对toolchain、原始bytes、source/run/attempt、private heap和fixture边界。整合后46组测试实际通过；189 Bash片段、37 Python heredoc、25bootstrap门的4组tests及完整唯一键YAML/29job结构均通过，staged whitespace检查0。
+
+开发原比较保留整合前4361或4363源身份。新inventory与唯一计划pin属于整合元数据变化；新提交CI必须重新捕获并执行当前完整源。组件HIA及冻结owned源不靠重新标注旧PASS获得资格。
+
+[Paid记录](../../hia/qualification/paid-cpu-development.json)、[State记录](../../hia/qualification/execution-state-development.json)、[Prepare记录](../../hia/qualification/execution-prepare-development.json)和[CI复核记录](../../hia/qualification/execution-ci-development.json)绑定完整raw。State81,599,124B原交付经内容对象去重、逐字Git blob证明成为5,235,712B归档；4381份已存在的5c3d源用commit/path/blob/bytes/SHA显式引用，6,666逻辑成员完整可复原。Prepare两包1,581逻辑成员合成3,180,156B单一档，所有raw重读；Paid4,763,040B包全部1,753声明成员及manifest逐SHA核。开发大原binary单列完整路径/身份，CI全量保留；不删原观察，不恢复特殊文件。
+
+### 父提交真实CI与全项目尚存失败
+
+5c3d push43907395835与PR43907690872均24/24 SUCCESS。14完整原ZIP全SHA核、每成员独立读，10个Genesis native、2原对照与2Thread完整证据通过。每Genesis lineage254controls/356process、原30+3及必要ignored child；Thread65histories/724native ops/74physical/12trace+4signal、原518方法calls/36retained与mandatory clock。归属5c3d，见[Genesis CI](../../hia/qualification/genesis-ci.json)和[Thread CI](../../hia/qualification/thread-cpu-ci.json)，不替代本提交29job。
+
+[全项目CI记录](../../hia/qualification/whole-project-ci-findings.json)保留before-budget三旧subject在0controls即source compatibility拒绝、W1实际确认/期限失败、CodeQL export未稳定及取消根因未明等。priority43907690822两x64 history服务实际到1800s lifetime_expired后正常退出，下一RPC connection refused；3281/3305是成功返回的import次数，不等durable commits。三from-zero服务五个命名测试都exit0但CONFIRMATION_TARGET仍FAIL；x64基线确认0且第7import deadline，两ARM基线确认1、压力确认0，三压力最终都PUBLIC_REQUEST_DEADLINE。
+
+完整33page Host/W1原观察无Host拒绝或计量失败；密集fresh Host成本是具体优化对象。各调用线程累计CPU、仅caller CPU、嵌套wall口径不同，不机械加减或把service观察冒充history直接因果占比。0.25CPU/2GiB/0swap/256PIDs/4s/0与16攻击worker/1800s lifetime及全部fresh authority checks保持原约束。完整诊断与原packet/database ZIP身份见[priority记录](../../hia/qualification/priority-ci-diagnostic.json)。
+
+### 连续推进次序和退役条件
+
+继续真实application1..12及全部account/nonce/fee语义，再连原接受workers域1/2/4/8的实际scoped batch、mutex保护State、全部join、panic/cancel优先级、canonical BeforeApply消费Prepared错误、stale/Err恰一次replay、mandatory/reward/funds/root。Host/resource/W1需同真实worker私有continuation，保留每个原checkpoint与资源freshchecks。然后接private AdmissionPersistence、单一durable Node事务、重组/rollback/replay/outbox/ACK、网络/PQ/TLS、完整跨目标、真实模型产品闭环与全部研究义务。
+
+最终删除旧26包必须以完整等价替代和原验收真实通过为前提。当前保留唯一最终组件源和必要审计证据；作者脚本、中间checkout/build在仓库外。不得扩大期限、缩小语料、移除fresh检查、用外供成功位或stub制造闭合。
+
+以下为5c3d唯一计划的完整原字节后缀。
+## 2026-11-16 UTC — 原生 Genesis 持久 owner、完整原 Rust 对照与线程终态观测修复
+
+当前候选 **41 kernels / 13 native foundations / 73 HIA sources；26 原 Rust 包保留 / 0 退役 / 9 全项目门 OPEN**。直接前驱为 `535ce9865d6764de8184aab04204459f6f05001b`（tree `a506c358cdff588cb8c6cc0a2bed7c58e7e8e091`）。本增量须自己的 **24 jobs / 21 native bootstrap gates** 精确提交 CI，不继承前驱绿灯。
+
+### Genesis 的真实执行、源身份和范围
+
+新增两份 HIA 源，在真实原生 ELF 内构造完整 default Settings、genesis catalog、active selector、slot0 与七行 State；持有 private directory 与排他 flock，实际持久初始化、完整读取、native M06 root、冷恢复与 CLOSE。不接收外部成功位。执行文件 753794 B / SHA256 `304dfb77e6c4909d703995fafb523419dfb2f09ee432c2cf6a95a9956af17f85`；literal ISA 适配层仍为独立可信边界，非 HIA 指令语义证明。
+
+旧45源 `a0fa6c27d48779ae04a7c69cb175b92e00d714e5c443e46a49483c217b870046` 的五组真正通过：semantic30/62process、crash25/64、prefix29/59、namespace104/105、corruption66/66，合计254controls/356process。旧交错测试失败、冷恢复边界、全部 raw 与18项特殊文件元数据保留。FD 定向 seccomp EIO/SIGKILL 不等于物理断电，未声称清空 page cache。
+
+第一次 actual original 在 Cargo 前错误要求 registry 源存在 vendor 的 .cargo-checksum.json，因此真实 FAIL，0 cases/0 retained tests；该失败原样保全。修复仅核对锁定 .crate 的真实 checksum、archive 内88源文件与实际 registry89文件（唯一额外 .cargo-ok），不改 registry、缓存、锁文件或生产 Rust。新45源 `a0c3d62591815a2c86df1a77d243b79999f9cbe5238bca230fd15a4243dd3d8b` 真正重跑 native30/62，并实际通过 original30/30与全部3个retained tests及必要ignored child。完整8个原执行阶段、before/after源与binary、真实SQLite fixtures与stdout全部保留。原binary611585296B / `08f636b9ec96829698f80856f27221b5155de7f4d8956fdb5a8ef5929788038d` 已独立核验。10完整性组140controls及8CLI、CI证据控制器10组133controls及4真实CLI通过；它们不额外计作native语义。
+
+新旧源码只有 verifier 与 integrity test 两项变化；9个 runtime artifacts逐字相同。旧四组physical结果不改标为新源执行，新提交五组CI均须实际运行。初次整合45源与a0c3实测件逐字匹配。随后staged whitespace门真实拒绝rust_oracle.py和test_integrity.py末尾各一条空行；只移除各最后1个LF，两Python AST与其余43项输入逐字/结构相同，未修改HIA、adapter或原生产Rust。最终45源为 `032dacb01fc1df493017348f719f8e81eda293eef8f2542a71c3af8e4486c305`。a0c3实测保留原身份，最终格式源须新提交CI实际重跑五native组与actualoriginal，不借用旧PASS。components.json保持25346B原件，不为注册owner改compose include图。
+
+整合时严格4361源比较真实拒绝：仅 config/hia-migration-v1.json 与 config/pon/pq-cross-branch-corpus-v1.json 两项资格/计划元数据不同，其余4359原始输入逐字相同。旧actual original保持自己的完整4361源身份；新记录明确转换差异，最终CI须重新捕获并执行完整当前源，不能把元数据核对写成新原Rust实测。
+
+当前记录 hia/qualification/genesis-development.json 绑定三份必要证据：当前native/original archive 2902896B/SHA695b12c467056dc2f9d6280f18d58ac51ac741351b017ae9fcc166a95f22acce；旧native档8150988B/SHAc17aa5f11f10544c8a2ff3762f1700abc0c243220ca99ab42c3be6a0adc40506；首次原失败档1577608B/SHA8bcf545b68da2d061f3863b60ed72d56997247eac8e29cdb2463bb8955d4dbef。所有成员重读/hash，特殊文件只保留metadata而不open/restore。
+
+Genesis 目前只覆盖可信私有目录/cooperative flock和default配置。successor M06执行、private AdmissionPersistence、expected-root、任意COMMIT、重组/回放/outbox/ACK、PQ/GSC2、全部Config与原服务预算仍OPEN，不能删除原Node。
+
+### 第二个 hosted Thread CPU 控制器缺陷
+
+535ce push43895143250/job133396542521与PR43895921099/job133399336863均真实完成65 histories/724operations/74physical，然后在12项trace negative controls之前FAIL；原Rust未运行。根因为negative builder仍以单空格查找 exit_group，而实际TID2625/2633后是双空格。两个完整ZIP、job log、各998members/848regular、原535ce全部38源和实际before/after均已独立核对，失败不改写。
+
+修复采用已有 complete_calls 的task/syscall与精确start/end行号，终态插入和child exit移除均不依赖显示空格；trace auditor、原HIA/adapter/生产Rust不变。10完整性组包含完整155行真实hosted trace与stdin/stdout，五种空格/TAB形式各12负例，以及错误TID/歧义终态拒绝。
+
+最终38源 `5fb10436e16e013927fb92437284ab999806005bd05e11b50bcb2786445d0805` 真正通过65native/724ops/74physical+12trace+4signal negatives，继而actual original65/65、518原方法调用、36retained tests和mandatory Linux positive。源码、锁定rustix、独立原binary before/after一致；两个125683B ELF与前驱逐字相同。完整新执行和两次新hosted失败保存在单一当前thread-cpu-development档。旧已发布archive在535ce Git历史中完整保留并绑定blob/SHA，当前档只去掉该精确重复嵌套件，未删除任何新执行或失败成员；首次过大上传被connector拒绝也记录，未改ref/tree。
+
+### 强制当前源码 CI 与下一步
+
+新增五个独立genesis native任务与一个依赖semantic的actual original任务；同head/run/attempt、完整Git HEAD blobs、before→执行→after→binding、真实输出重解析、完整archive与失败下载保全均强制。五个native任务各自bootstrap，原20分钟job/240秒child/3秒cleanup不放宽。新增六个chain checkout使用depth1并以真实浅克隆测试验证完整当前tracked bytes；既有18任务和full-history archive审计保持原义。
+
+继续实际 State/View/Patch、PNX1签名与prepare、nonce/fee/M06应用、mandatory/reward/funds/root、私有准入与单一事务，以及并发paid i128账户、scoped worker、请求截止/清理与原服务门。所有原Rust/formal/portability生产实现保留；只有完整等价替代和原验收真实通过后才退役。作者脚本、中间源码树和构建在仓库外，最终组件保持单一当前实现，必要原始失败按精确来源保存。
+
+以下为535ce唯一计划的完整原字节后缀。
+
+## 2026-11-16 UTC — 修复云端线程信号观测；最终源码连续性三段资格通过
+
+当前仍为 **41 kernels / 12 native foundations / 71 HIA sources；26原Rust包保留 / 0退役 / 9全项目门OPEN**。公开前驱为 `44b3c6e622d009b6b92b270b4e1f5c82fc844b81`（tree `63ac94db48912564acae652ce6c771513d3f70dd`）。本修复候选仍须自己的18-job exact-head CI。
+
+44b3 push43884564137/job133359090163与PR43884851140/job133360095846的线程资格均真实FAIL。65 semantic histories已完成，首个physical signal control的live wait随后失败，原Rust未运行。原trace实际记录TID2882/2895的SIGUSR1→rt_sigreturn=-1 EINTR；云端strace在四位TID后填两个空格，而旧正则只接受一个。两个原ZIP、完整job log、各560members/483regular及38原提交源已独立复核；原FAIL不改写。
+
+仅修改thread_cpu/qualify.py与test_integrity.py：live wait接受水平空格/TAB且不跨行，完整信号配对审计不变；错误TID、数字前后缀、跨行、其他syscall、缺失/错误返回均有负例。9组完整性测试通过。其余36输入不变，最终38源SHA256为 `e5a21a599c42fdfb57d2ae1a785071631306909c70fefad0a378676ec6d0317b`。
+
+同一新源真正重跑 **65 native histories /724operations /74physical**，7.735951695秒；actual original真正通过 **65/65 histories /724operations /518原方法调用 /36retained tests及mandatory Linux positive**，274.251040508秒。源、锁定rustix依赖和独立原binary前后MATCH。HIA policy、adapter及原Rust没有变化；两个125683B ELF与前驱逐字相同，生产SHA6ceba842c367c943b5304a6cc91aa1d255ba40355b538572de4c810973462edd，fixtureSHA312079df9435006fb0b87c80a59277d046abc18af8c70dc667e731111b18e7f7。
+
+新native report1069111B/SHAa8fe006a739699734379e61858aa69151fdef4c8ec6a799b24e2b76a0b0ffa3c；original report1076870B/SHAbb35e8c0e86f6c4b35751abe70a4b36c7fde8731a77a18dda668e0e43fb10bbc。最新单一thread-cpu-development.json与tar.xz保留本次完整实测、两次云端FAIL和旧V7/更早失败的原身份。archive7793524B/SHAba4f0bf57ad3c3a6d3a2fc52ebb6ca7c57a67a2455c27c3bb3c338791ef1eb94，1488members/1217regular/20642315regular bytes，内置member-manifest；可重建Cargo副本与612MB原binary不重复加入仓库。首包装调用的错误编译器路径另列为native/Rust均未运行，不能冒充资格失败或成功。
+
+44b3两条流程的continuity-native/original/capacity六个作业均实际SUCCESS，每条完整执行659native、572actual-original+4retained、7capacity，全部使用最终62源 `a25df9cd4b5b107d56d69ba2f2da1ff13f39e895973ba38e3061432b373cbff0`。格式后的源码现在有真实CI执行，格式前8711开发结果仍保留原身份。两份native artifact各4151members/3454regular全hash验证；依赖链核对同head/run/attempt、完整下载与原始源闭包。容量不缩：1065536rows/1000000accounts/65536working；cold消费上一步实际完整36837812B stream，SHA716e8d4a9a117782596a727c4a300d4e7a1a62ff436885fbc81a7abbf384a702。不能据此声称原Rust最大规模、物理掉电、GSC2或Node COMMIT资格。44b3线程任务失败，因此整条workflow不是全绿。
+
+继续实现真正genesis/State/fresh namespace持久初始化与cold reopen、并发paid i128 CPU账户、实际锁序/live debit/残额结算，再接完整M06、expected-root、单一Node事务、reorg/replay/outbox/ACK及剩余所有包。原服务预算、跨目标、模型和研究门不放宽；旧栈只能在完整等价替代及原验收真实通过后退役。作者脚本与中间构建留仓库外，最终目录只保留当前实现与必要验证证据。
+
+以下为44b3中唯一计划的完整原字节后缀。
+
+## 2026-11-16 UTC — 连续性与线程 CPU 原生 owner、完整原 Rust 对照及固定父级生产实测
+
+本候选为 **41 kernels / 12 native foundations / 71 HIA sources**；全部 **26 原 Rust 包保留 / 0 退役 / 9 全项目门 OPEN**。当前新增的是实际执行的连续性与线程 CPU owner 及其强制资格链，不据此声明整个 Node、原始服务预算、PQ 或完整配置域已闭合。
+
+### 已发布精确源的生产结果
+
+已发布 head `2e3e5dcaa6f899e4f42f2b390fb869255364824d`、tree `266035460dde623358ce5e9ab0124d9453b8d5ce` 的 push `43863320729` 与 PR `43863349518` 均实际完成 **14/14 SUCCESS，attempt 1**。每个 Host 作业均在其自己的成功 Host 生产之后运行固定父级资源生产；三次采样、四条 receipt、1/3/5/7 全检查、实际 TID/ELF 与不变 seal 均通过。Root 独立核对两个 ZIP 的 API digest、各 514 个常规文件及完整 raw trace，52 个源输入与生产 ELF 完整绑定。此复查不是新执行；完整 bytes、原始 job log、run/job/artifact 身份进入 hia/qualification/host-resource-production-ci-success.json。既有 typed-State produce→cold→bounds 两套链也全通过。这些结果归属 2e3 精确源，不转借给新提交。
+
+### 连续性 owner 与完整 State
+
+四份新 HIA 源真实构造四个 installed Config，上接冻结 typed Store 的 Delta 与完整 State materialization，实际读 staged FD 完成 maintenance、各 liability、精确 account 查询、reward due 集合、recipient 排序去重和 classic/growth capacity，再按原 fast-activation 前缀顺序执行 callback 与可选 classical root。不接收外供 membership/reward count/成功位。四个配置全部使用原 Node::open(..., 1)/StateBackend::Legacy；growth-reference task 不等于 PermanentAccountGrowthV2。其他合法 Config、disabled profile、可变网络/参数/成熟期、PQ 私有 anchor/retained rewards 和 GSC2 仍需继续移植。growth 不接受 classical root 替代。
+
+最终格式整理前 current62 源闭包 `8711a557c1b3ecc42e0d95ff980324dcba7176a735dddce0206b33263799c9d4` 已真正重跑 **659 native controls（572 semantic + 13 context ABI + 74 physical）**，309.141244876 秒通过，源前后全匹配。4 个 HIA images、emitter、prefix 与最终 ELF 均绑定最终构建。native report 3,696,506 B / SHA256 `a97ab3912f175d1da5bfce6b1c137b339f6c3e0864fe20392e352bc4bd895f21`。
+同一格式整理前 current62 V6 的实际原 Rust 阶段亦通过 **572/572 semantic 与全部4个retained tests**；isolated wrapper348.060553935秒退出0，无采证错误。完整918,196B source-before/after同SHA256 `988bd741317a5f29db26bff65a48da278236adaba39c496991f93149977be803`。实际原report944,940B / `b523d694a14bf84fdec647e7a6f26ca5b306770ba8daf14722f249d181d5a52b`，执行后二进制独立保全610,970,008B / `87f0594efd7870f282f583eb70b0b4c6339475976b26f158bc591e0f4265c374`。保留完整original stages/context/corpus/source fences，原生产Rust字节不变；这是该源的真实开发执行，不代替新exact-commit CI。
+
+提交前staged格式门发现rust_reference.rs末尾一条空行，现只删最后1个LF（11,758→11,757B，SHA `08a49425a1b61d18b93a44eae6988571fc3fac68e7089c9b06e5a90d7d430f2a`），其余61输入逐字不变。最终62闭包为 `a25df9cd4b5b107d56d69ba2f2da1ff13f39e895973ba38e3061432b373cbff0`；source admission与18.802374730秒actual Build通过，4images/emitter/prefix/ELF与已执行前身逐字相同。659与572+4仍绑定格式前8711源，不冒称格式后新执行；最终exact-commit CI必须真正重跑。staged空行拒绝和完整格式前后证明亦保全。
+
+完整容量的既有 7 个实际阶段仍按其原源身份保留：1,065,536 行、1,000,000 account、65,536 working、65,515 精确 recipient；全 stream 36,837,812 B / SHA256 `716e8d4a9a117782596a727c4a300d4e7a1a62ff436885fbc81a7abbf384a702`。七阶段总 649.249914634 秒，各原 240 秒 child 限额不变；新精确提交必须重跑完整七阶段。最大行/index资格不等于每行最大 value 同时占满，也不等于 cache flush、power loss、GSC2 或 COMMIT。保留 V2 exit137 原因 UNKNOWN/原 raw 未恢复，V3 retained-test 名称拒绝和 V5 四原测试通过后 constructor2 GROWTH_PROFILE panic，不能把这些旧失败改成 PASS。
+
+### 线程 CPU 的实际差异修正
+
+HIA main/one-worker 原生 owner 实现真实 CLOCK_THREAD_CPUTIME_ID、private generation、独立 clone、checkpoint、先消费再 finish 以及 value drop；actual clone、guarded stack、private futex handoff 与 shared clear-TID join 由真实 native adapter 执行。64 live stamp 与 one-worker 是该入口的显式有限 profile，不冒充完整 Node worker/account。
+
+V6 native-only 53 histories/676 operations/74 physical 曾通过，但实际原 Rust 对照只有 **44/53 PASS、9 FAIL**。EINTR/ENOSYS/EIO 在 start/checkpoint/finish 的差异源于锁定 rustix1.1.6 linux_raw backend：首成功直接返回，首 EINVAL 立即失败，其他首错恰再 syscall 一次，之后才由 ThreadCpuStamp .ok() 处理。独立核对全部332依赖源与锁定 crate、实际 linux_raw/time cfg 与 ELF64。HIA phase22已实现同一分支；原53输入62803B前缀逐字不变，新增12 persistent-error履历。完整源闭包扩到38，绑定 Cargo.lock/两个 Cargo 清单及 exact rustix 后端。新 native 已通过 **65 histories / 724 operations / 74 physical**，实际时钟21组、受控语义44组，8 source-integrity测试通过。
+V7 的实际原 Rust 随后真正通过 **65/65 histories、724 protocol operations、518 original-method calls**，全部36个原retained tests和mandatory Linux positive通过。44个受控clock履历全部完成，其余21组使用实际clock；所有original/native38源、执行后独立binary和locked rustix332源before/after均MATCH。最终source-set `5d77c85bb1978f502d7b09b59a36263b69f204515f1d85ef9df372675ea6aead`；原report1,070,635B / `b0ab0a403f22e84c31a6b7463b9bae849533d49f42dc13100249fde7358733ff`，独立binary612,166,040B / `ae232c3378e8a0e0486c0497b262b1d6a374beecf2670494124f96fcd3f4cc24`。原生产源码未改，V6原44/53失败不改写；最终仍须新exact-commit CI。
+
+原 V6 44/9、ptrace注释解析拒绝、有符号 timespec 表示差异、生命周期 before-birth/after-exit 审查修复和 actual signal/SIGKILL 结果均保留。受控 same-numeric-TID 只验证 private generation ABA，不宣称内核实际重用 TID。完整 paid i128 epoch、reservation/live debit/residual settlement、Unknown-on-drop、poisoning、scoped-worker spawn/join/panic、Node 实际工作嵌入和原4秒/16攻击者门继续OPEN。
+
+### 强制 CI、源身份与后续工作
+
+CI 增至 **18 jobs / 16 独立 native bootstrap gates**；新增 continuity-native、actual-original、full-capacity、thread-cpu。每个 dependent artifact绑定同 head/run/attempt，全 native/original source逐实际 Git HEAD blob核对，完整 canonical corpus重新构造，archive每项metadata和bytes校验，只向新目录 materialize regular files，不open FIFO或激活links。original-only job无HIA工具链依赖已独立核实。完整capacity cold必须消费上一步实际全output且绑定同一ELF/全源。
+
+审查发现并修复 upload-artifact sibling log 改变公共根目录的真实缺陷，改为单目录上传、always把packaging log复制入内；failed unpack也保留完整实际下载根、binding和transfer receipt。8 transfer/source测试组、4 bootstrap测试组覆盖16片段、18job YAML布局实际通过。CI控制器检查不算native语义执行。全部新任务仍须新exact-commit实际运行，不继承2e3绿灯。
+
+下一条运行时主线是 HIA 自己构造 genesis/catalog/active/State、fresh namespace 独占锁、真实持久初始化与全量 cold reopen/root 检查；随后接完整 M06 private admitted output、expected-root、单一Node事务域、reorg/replay/outbox/ACK，以及剩余所有包。当前仅保留一套当前组件源；作者脚本、临时patch、构建与中间源码树在仓库外。必要失败/原始实测证据不当作冗余丢弃。未改变原 Rust/formal/portability 实现、资源限额和服务验收；旧包只能在完整替代和原资格真实通过之后退休。
+
+以下既有唯一计划字节完整保留。
+
+## 2026-11-16 UTC — 实际 Host 生产通过，接入同作业资源生产采样
+
+已发布 HIA head `34ecf1bd11264bb78df19836e0eb4b6665ed2cec`（tree `6e21f6fe51fad0a7e89fbbe6042c175bb5cba246`）的 push `43848902425` 与 PR `43849236024` 均实际完成 **14/14 SUCCESS**。完整 typed-State produce → 独立进程 cold restore → bounds 两套链路全部通过；实际固定父级 Host 生产检查、资源真实 syscall trace 和原始 Rust 比较亦通过。旧失败原样保留；这不代表整链、原始服务预算或任何旧包退役验收。
+
+本增量把资源生产控制器接入同一个 native-host CI 作业。控制器在加锁前核对前一实际 Host 报告、完整源码/镜像绑定、八字段 before/after、原始 seal creator 与旧 current service；新服务只能改变自身 current identity。它复用同作业已验证父级，不提供计数器、Host 成功结论或 fixture 退路。三次实际采样对应四条 receipt 和 1/3/5/7 完整检查；每样本 counter_reads 固定 3，独立 trace 审计真实 EOF、同一个 parent FD、关闭顺序和剩余完整 Host calls。完整资源 source closure 扩为 52 inputs；18 组生产控制器拒绝测试在任何父级配置之前运行。所有原始资源限制、20 分钟资格时限和源码前后复核不变。
+
+完整生产开发记录保留真实 fixture 首次失败、修复后实际执行和最终 pre-lock guard 的准确源身份，不能提升为新源码生产 PASS。新源码需要自己的原生、原始 Rust 与实际固定父级 CI。连续性测试旧轮 exit 137 的 566 个已完成控制和缺失终态报告保留，退出原因仍 UNKNOWN；有界日志控制器、完整连续性原生/原始比较与真实线程 CPU owner 继续推进。
+
+当前仍为 **41 kernels / 10 foundations / 64 HIA files**；**26 Rust packages retained / 0 retirement accepted / 9 gates OPEN**。未删除未被等价替代的实现，未改原始 Rust/formal/portability ownership，未放宽服务门槛。完成整链替代、各目标资格和原始验收之后，再执行最终旧栈退役与仓库清理。以下既有唯一计划字节完整保留。
+
+## 2026-11-16 UTC — HIA 完整 State staging、Host 资源采样和实际生产轨迹修复
+
+本轮候选覆盖41内核、10个native foundations、全部64份HIA源文件；26原Rust包保留、0退役、9个全项目门继续OPEN。新增的是实际原生有限owner及强制资格链，完整Node、PQ身份、服务预算、模型与研究验收尚未完成，不据此删除旧栈。
+
+- Typed Store的HIA ELF真实执行sealed输入/独占输出FD检查、32KiB流式Delta归并、完整stored State读取和可选classical root；私有arena 4,587,520B，输入memfd/tmpfs另占操作系统存储，不能当作零成本。原生603控制、实际原Rust392差分及3个原State测试通过；首次374案例中空key的SQL projection差异实际暴露后修复，同时保留empty value、dimensions→callback→key/value conversion→JSON顺序和删除/修复无效旧行，原374全部保留并加18例。
+- 全量65,536行×160B键×4,096B值的typed stream为279,969,808B，SHA256 cc4eaec0976403b6399b6233faa453524d6d306dc0425de8707de353b7b966b3。produce/cold/bounds三个实际阶段分别644.13996704、621.776575668、71.819485816秒通过，原生及独立全量root一致f39d0e6c087d523385cebb2eaeda1f4115b5c116fd1de6d07a416c5039b45702。cold新进程恢复全部原字节并重新计算root；末字节损坏和classical count+1均真实拒绝且输出归零，growth dimension+1通过不计GSC2 root。保留原每阶段20分钟资格限额，不放宽4秒服务门。冷进程恢复不等于cache flush、power loss或COMMIT。
+- Typed Store原开发证据仍绑定453326b overlay/13 owned/27 native inputs，native_source_inputs_match_git_head=false，不移植旧PASS到新提交。新bundle入口在Rust工具发现前独立重建owned+explicit+recursive canonical source闭包、完整source摘要和source-defined392语料，拒绝缺项/假hash/路径别名/伪reexport/截断或尾随XZ。整合后14 owned/28 native inputs，9组81个实际控制及11次CLI通过；这是hosted admission资格，不新增native运行计数。完整State之后的continuity、expected-root准入、namespace、Node COMMIT/replay/outbox/ACK仍OPEN。
+- Host resource两个HIA源复用原35个Host helpers和同一只读adapter；两条显式include图已独立Core核验，与原builder的48函数程序完全一致。每次CPU/memory/PID计数都在第一次fresh check所得同一parent FD读取，完整EOF/UTF-8后按原序解析，先close再第二次fresh check；private baseline保存和四项checked subtraction不接受host输入计数或成功位。重新实际183 native控制、172原Rust histories/180 operations及44原Host tests通过；148 histories调用完整原sample_counters，23为原reader/parser私有阶段fixture，1为新baseline协议。原ignored child probe保持原状态。3组source tests与7个实际坏bundle在Cargo前拒绝，独立真实trace通过；本地ptrace拒绝仍UNKNOWN。固定parent生产计数positive、同worker嵌入、per-thread paid CPU、wait4和原服务门未完成。
+- 8690b8b的PR43839178104实际9 jobs终态为8成功/Host失败；native-components为270 tests/0 skipped/92,509 shared calls，698.99216432秒，source_set 7f175b52ecfecda209f2c705321a65f711568768ad6686ffd7d7e7725014cbf5。push43838900349与PR的Host实际HIA进程均exit0、4次真实TID/运行ELF/cgroup观察、22次完整检查；但原独立trace checker在Unexpected metadata path处失败，原job保持FAIL。本轮从完整artifact定位escaped read字符串造成旧quote regex跨行配对，仅对anchored openat/newfstatat的完整path token归一化，未知路径及read payload原字节不改。完整原push 54,038B/888syscall轨迹离线重审22×37 core/EOF/fence/FD close通过，15个Host测试通过；不计新生产执行，必须新source再次真实CI。
+- 强制CI现14 jobs、13个独立compiler bootstrap gate；完整保留原步骤与20分钟单job限制。Typed native/actualRust→produce→cold→bounds四段同head/run/attempt链，每段前后全仓逐字source核验，完整snapshot/receipt SHA连续绑定。独立resource job只执行一次183，再要求actual trace PASS并将同bundle交实际原Rust；保存direct receipts/build/原编译测试日志，避免递归故意不可读的fixture目录。新增代码只有最终组件、合同、测试和必要失败/来源证据，作者生成器、候选补丁与临时构建均在仓库之外。
+
+继续实现实际State→continuity全关联→M06 root→record root admission→原生持久事务的原顺序，并补完整私有Config/PQ anchor、Node生命周期和其他全项目门。不能把TSRESULT或独立Host sidecar作为另一个owner/worker的准入授权。原453 W1仍保留0.25CPU/2GiB/0swap/256pid/4秒/16攻击者下两压力0confirmed失败，无压2.374779837/2.308299376秒。全量HIA替换和原门真实闭合前不退休旧包。
+
+此前计划以下方原字节后缀完整保留。
+
+## 2026-11-16 UTC — 保留首次 Host 生产路径失败，修复资格证据收集
+
+已发布dcd72f7的push43835950065和PR43835980615都实际通过独立Host syscall trace与145原Rust对照；production服务随后退出失败。完整外层job日志保留在hia/qualification/host-production-ci-failure.json。上传工具又因原native fixture故意设为search-only的目录产生真实EACCES，内部systemd-run/child详细报告未能取回；因此不推断或编造内部失败原因，不计production正向。
+
+本次把artifact输入改为显式report/build/实际trace/原Rust分阶段日志位置，避免递归遍历故意不可读的物理fixture和原Cargo副本。production控制器还把实际失败报告及子日志的有界末尾以JSON转义打印到job日志，保留原始失败优先级。新增实际70000字节文件控制核对65536字节上限、offset、精确SHA和workflow命令文本转义；Host相关13测试及8个compiler gate的4项优化Python控制通过。
+
+原HIA policy/emitter/fixture三份源、原Rust实现和原资源限制均未修改。本次是证据收集修复，必须在新exact source再次执行生产路径，不能借作runtime修复或整体资格。候选仍41内核/8 foundations/59 HIA，26 Rust包保留、0退役、9总门OPEN。typed Store的603控制、392实际原Rust对照与完整容量produce已通过，cold仍在执行；不包含在这次修复源码中。
+
+此前计划以下方原字节后缀完整保留。
+
+## 2026-11-16 UTC — HIA Host 完整新鲜检查、实际原 Rust 对照及生产路径资格
+
+本批新增 Host 原生基础组件，候选合计 41 内核、8 foundations、59 HIA 源文件。26 原 Rust 包保留、0 退役、9 全项目门 OPEN。
+
+- HIA 独立静态 ELF 实际执行固定 parent 获取以及每次完整 boot、调用线程 cgroup、parent inode/UID 和五个资源限制检查；不缓存文件、FD 或成功判定。新重建源码重新通过151物理控制和26恶意adapter控制，4个CLI/证据测试通过，最终ELF SHA256 b4b410d1b45cf7cea9100b68a9f9ba20113ecce97d16b2593d28614f2241a714。
+- 完整1,791字节adapter独立反汇编复查：command/state范围、只读syscall profiles、私有mremap地址/原尺寸/翻倍溢出约束及真实event传递；Core结构检查不冒充ISA语义证明。
+- 145真实文件案例实际匹配原Rust私有实现和fixture检查序列；44原Host测试通过，原默认ignored的child probe仍由parent显式执行。完整生产host_kernel_parent.rs保持原字节，仅原test-only include末尾追加测试child。首次adapter E0753编译失败保留；未宣称原生产fixed-path owner或resource sampler完成。
+- 本地strace实际PTRACE_TRACEME EPERM，trace为UNKNOWN；实际--require-trace在同177控制后退出失败。独立native-host托管job强制真实trace、实际原Rust对照和production fixed-parent正向；保留各job原20分钟限制及原platform全部步骤。新增后共9 jobs、8个独立compiler bootstrap gates，4项优化Python检查覆盖每一gate。
+- 生产controller只允许精确source的ephemeral GitHub-hosted job创建之前不存在的原fixed parent；实际UID/GID、root-owned lease、sealed production ELF、TID membership和22次新鲜检查的实际trace必须一致。8个拒绝/证据测试通过；真实进程先退出的调度条件下复现丢失283字节stderr，修复后全量保留，primary/cleanup失败分开记录。两次native观察仍正确FAIL，不计production正向；真实托管执行尚待完成。
+- 453326b的push43828760883与PR43828945597均8/8SUCCESS、257 tests/0 skipped/92,509 shared native calls，source_set 58336866b3ce1a61c142d98283f938e3c20636e0f4e83f3844bba34ebda77fbb；Audit11、Raw8均含实际原Rust运行。相同head的W1 job133169304908真实FAIL，原4秒/16攻击者两压力阶段均0confirmed，无压分别2.374779837/2.308299376秒各1confirmed；原资源限额未改。这是保留的原Rust Node结果，未计为HIA完整Node实测。
+- 当前development报告按各自原source manifest保留，不把旧PASS重标给新增build/README/CI绑定；新提交强制重新资格。同worker线程嵌入、resource sampler、完整Node与原服务门继续推进。独立typed Store候选不混入本批，所有过程作者/临时构建留在仓库外。
+
+此前计划以下方原字节后缀完整保留。
+
+## 2026-11-16 UTC — HIA AuditEvent 与 RawBindings 完整有限单元，故障恢复后重新资格
+
+本批候选为 41 内核、7 native foundation、56 HIA 源文件。26 原 Rust 包均保留、0 退役、9 全项目门 OPEN。
+
+- AuditEvent 实现完整公开 new、六个 consuming builder、Clone/Eq，精确保留 optional presence、逐字段 UTF-8 和全部 u128 位。新源码 10 native tests/2,847 实际调用通过；不变原 Rust crate 的 3 原单测及 1,849 cases 实际通过。原 Rust adapter 的首次类型编译失败和新 native Core 的 bool/int cast 拒绝均保留，实际修正后重新执行，没有弱化 verifier。
+- RawBindings 的新原生私有上下文真实保存摘要与完整正文，保留先消费摘要再拒绝正文不符的原序。7 native tests/16,597 调用通过；1,220 histories/16,471 operations 的实际 native 输出与实际原 Rust 逐字 hash 一致。完整签名、nonce、durable local_pool 与 Node 集成仍 OPEN。
+- 本地 compiler 保留证据检查两次 exit137 后 Cloud 断连，临时卷重建，未发布源码不可恢复；原因未证实。已逐字恢复远端1550620的 Git tree 8e8d83eb12a3b4b9da4ce2317f244aef53e87daa，并在 workspace 保全唯一源码/作者文件，两个组件重建并重新实际资格。旧 native PASS 不复用到新源。Host 与 typed Store 的未完成候选不包含在本批交付中。
+- 已发布1550620的push43821794104和PR43821814743均8/8SUCCESS：238 tests/0 skipped/87,813 shared native calls，52 storage真实tracePASS、197恢复PASS。原4秒/16攻击者W1压力两路线仍0confirmed，baseline为2.829236646/2.851075077秒各1confirmed。历史budget-before三组在native启动前因Cargo.lock不一致拒绝；保持原约束，不伪称测试通过。
+- 新提交仍必须跑 exact-source actual-Rust/native CI。只保留最终组件源、必要测试、合同和来源绑定证据；作者生成器/中间构建在仓库外，不进入产品树。完整Node、服务预算和研究门未闭合前不删除旧实现。
+
+此前计划以下方原字节后缀完整保留。
+
+## M05 native lane owner and original public-operation comparison — 2026-11-16 UTC
+
+The native LaneAdmissionGate owner now retains actual normal/critical ring
+contents and fairness in one private allocation across calls. Duplicate checks,
+slot insertion/removal, exact dequeue IDs, clear and complete close erasure run
+in emitted HIA machine code, using the canonical existing lane policy. The
+local owner controls passed 41,365 native calls plus 2,042 scalar-policy
+regression calls. A separate real Rust 1.95 build of the complete unchanged
+original crate matched the same 41,248 public operations in 1,862 histories;
+source, adapter, input and reply digests are bound in the development record.
+The mandatory hosted test performs a direct original/native comparison and
+cannot skip Rust. Allocation denial and malformed calls preserve owner/output
+bytes; close still erases its full extent without allocating.
+
+This is a genuine in-process public queue owner. Node PendingPreview constructs
+a TypedAdmissionGate over its durable local_pool records and drains that view;
+its full signed-body, signer nonce, replay and durable handoff ownership is still
+being ported. The inventory now has 39 kernels, seven foundations and 54 HIA
+sources. All 26 original packages and all nine full migration gates remain
+accounted for and OPEN. The complete prior plan follows unchanged.
+
+## HIA complete M02 arithmetic and native genesis recovery — 2026-11-16 UTC
+
+The candidate now includes the entire pure original consensus.rs closure in
+HIA: checked 512-bit Work arithmetic, target conversion/work credit, retarget,
+parent-window selection and median-time policy. Local emitted-machine tests
+passed 6,308 calls; a separate real Rust 1.95 compiler built the unchanged
+original module and passed the same 5,344 semantic cases. Source/adapter/input/
+output hashes and artifacts are retained. The mandatory hosted test still runs
+its direct original/native comparison on the new exact source.
+
+Native StoreOwner mode 3 validates one unique context-bound genesis and the
+exact existing FORMAT prefix before completing durable initialization. It then
+physically reopens and reads complete HEAD/FORMAT bytes before an opened
+receipt. The final same-source run passed all 197 recovery controls, all 52
+original physical storage controls (including 279,445,512-byte State and 4,105
+transactions), and eight native/CLI tests. Local syscall tracing is UNKNOWN
+because ptrace returned EPERM; hosted tracing is still required. A reproduced
+prefix-replacement false acknowledgement and one test-controller gate timeout
+remain recorded, alongside the corrected native readback refusals.
+
+The exact earlier CI-split commit 85b0b85c completed both push run
+43817777731 and PR run 43817996123 with all eight jobs successful. Each ran
+224 component tests, zero skips and 76,161 native calls. Concurrent compiler-
+bootstrap hardening from 2f6556e7 is retained. Running its unmodified new test
+exposed seven successful-control failures: the expected environment text used
+literal backslash-n characters instead of actual newlines. Correcting the two
+expected literals passed all four tests and 28 controls; the workflow's actual
+rejection and accepted-output logic are unchanged. This observation does not
+qualify the newly combined source until its hosted execution completes.
+
+Inventory is 38 kernels, seven foundations and 53 HIA source files. Every
+original Rust package remains accounted for. The nine full migration gates,
+including typed Node/reorg/replay/outbox, service pressure, PQ and retirement,
+remain OPEN. New-source eight-job qualification is pending until its actual
+execution. Active M05 queue-owner and fresh Host-checkpoint work is separate
+from this frozen increment. The complete prior plan follows unchanged.
+
+## HIA bootstrap and original Rust oracle fail-closed CI — 2026-11-16 UTC
+
+The exact-source HIA migration workflow now uses explicit, optimization-independent
+rejection at each of its seven compiler-bootstrap gates, requiring status PASS,
+the pinned SHA-256 87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54, and a nonempty compiler path before exporting
+the compiler into the runner environment. The Rust serde_json reference link
+also refuses wrong package identity/features or missing/ambiguous rlib without
+using optimizable Python assertions. The source-and-archive job executes
+adversarial optimized Python (-O/-OO/PYTHONOPTIMIZE=2) regression controls for
+all seven compiler-bootstrap snippets, checking reject-with-no-environment-write
+and exact accepted output. This is CI qualification integrity, not a new HIA
+native runtime component, Node owner, original budget closure or PQ acceptance.
+The exact published-head workflow must pass before any PASS is attributed to it.
+
+## HIA exact-source qualification job separation — 2026-11-16 UTC
+
+The exact `4e1c1ada` source completed all 224 component tests with zero skips
+and 76,161 shared native calls in push run `43813295781`; physical StoreOwner
+qualification also passed 52 controls. The combined job then reached its
+20-minute limit while starting the independent original executor comparison.
+Both push and PR HIA workflows are CANCELLED, not complete qualifications.
+
+The workflow now runs the unchanged component corpus, physical platform/stream/
+storage controls, and full original executor comparison as three independent
+jobs. Every original command and evidence path is retained. Each job still
+has its 20-minute limit, frozen source checks, compiler binding and failure
+artifacts. No original four-second service or hostile-client budget is changed.
+The resulting exact-source eight-job workflow must complete before it is PASS.
+
+The independent W1 service run `43813498834` still fails the 16-attacker,
+four-second confirmation requirement despite passing its no-attacker baseline.
+Three historical budget controls refuse nonidentical lockfile/manifest inputs
+before any native child starts. These failed observations are preserved.
+All 26 original packages and nine migration gates remain open; original stack
+removal awaits full functional replacements and accepted integration evidence.
+
+## HIA StoreOwner optimized-interpreter qualification refusal — 2026-11-16 UTC
+
+The external physical qualification driver relied on Python `assert` checks
+for independent disk-chain, process-result, crash-cut and readback oracles.
+Under `python -O` / `-OO` or `PYTHONOPTIMIZE`, those assertions disappear.
+The driver now refuses those execution modes before importing the native
+builder or starting an owner. Its independent CLI regression requires three
+real optimized interpreter refusals. The normal byte-for-byte native HIA
+storage implementation, original service budgets and fixed compiler are
+unchanged.
+
+Local isolated observations: changed Python files compile; `-O`, `-OO`,
+and `PYTHONOPTIMIZE=2` actually fail closed with the intended diagnostic.
+Exact new-source hosted CI, full native storage and PQ source negative tests
+remain pending until executed on the resulting Git commit. This is qualifier
+integrity repair, not a new Node transaction owner or retirement witness.
+All 26 original Rust packages and nine migration gates remain OPEN, and PQ
+remains HOLD_NO_GO. No protected or deployed state is changed.
+
+## HIA M05 one-call QoS snapshot proposal — 2026-11-16 UTC — exact-source qualification pending
+
+The HIA native LQV1 implementation now includes opcode 24, which returns
+five original M05 QoS fields in one 40-byte output from a 56-byte immutable
+caller-owned snapshot. It shares the already implemented scalar headroom and
+admissibility predicates; the fused result cannot mix different invocation
+inputs. The mandatory test runs the actual original Rust `LaneAdmissionGate`
+and obtains one `qos_snapshot` after each of 792 real admission/dequeue
+scenarios, then calls the emitted HIA machine code with matching queue lengths.
+It also exercises all 64-bit extremes and short-output refusal. This is
+not a queue owner, a database transaction, real admission, reorg/outbox/ACK,
+a PQ witness, a private key owner, or evidence of original service latency.
+
+The immediately preceding `03c84d28` exact-source run
+`43802991240` completed six HIA CI jobs SUCCESS. It qualifies only the
+preceding opcode-23 source, not this changed source. New native and original
+Rust execution remain NOT_RUN until new exact-head CI reports them.
+The 26 original Rust packages remain retained, all nine migration/retirement
+gates remain OPEN, and PQ remains HOLD_NO_GO. The historic plan text below
+is intentionally preserved byte-for-byte as the complete suffix.
+
+---
+
+## HIA M05 single-invocation post-pop projection — 2026-11-16 UTC — exact-head qualification pending
+
+The LQV1 native HIA kernel adds opcode **23**: one 56-byte immutable
+caller-supplied request returns five 64-bit words in one 40-byte output:
+selected lane, post-pop normal/critical counts, post-pop fairness and
+popped flag. Unlike multiple scalar calls, this is one input snapshot
+per emitted machine-code invocation. A short output buffer is rejected
+without partial writes; surplus output canaries and scratch are preserved.
+A mandatory unchanged original Rust public pop_ready fixture supplies
+actual lane/count/popped outcomes; the original fairness module is also
+differentially executed. These are *pure projections only*, not queue
+ownership, an atomic operation on shared queues, persisted Node state,
+reorg/replay/outbox integration, a private-key fix, or service admission.
+
+Exact new-source native, original-Rust and negative PQ CI are NOT_RUN
+until their actual job observations. The immediately preceding ba57ac83
+HIA run 43797925014 completed all six jobs SUCCESS; the distinct
+concurrent run 43797908905 was CANCELLED and must not be counted PASS.
+The previously failed budget and W1-security jobs remain separate
+historical failures. 26 original packages remain; all nine migration
+gates OPEN; PQ HOLD_NO_GO. Do not remove the Rust implementation or
+change old service limits. All text below this preface is unchanged.
+
+## HIA M05 post-pop queue projections — 2026-11-16 UTC — exact-source CI pending
+
+The previous exact-source commit `5524ce8b` has completed
+[all six HIA jobs](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43791117254)
+SUCCESS: native-components 222 tests, 70,998 shared machine-code calls, zero
+skips, including the fixed original Rust idle-poll oracle; standalone executor
+5,274 original/native cases retains PASS_WITH_EXPLICIT_ORIGINAL_SAFETY_DEFECT.
+Typed Delta executed 8,551 native controls and actual original Rust comparison,
+while Settings, response, transport and source/archive jobs also succeeded.
+The earlier `ac0d7b78` 5/6 failure is historical and remains a failure.
+
+This candidate extends M05 HIA LQV1 with opcodes 20, 21, 22 for exact normal
+and critical queue lengths after one selected dequeue, and dequeue presence,
+composed from existing opcode 18. Native outputs are pure proposals, never
+authoritative queue ownership. The unchanged full original Rust
+`LaneAdmissionGate::pop_ready` now supplies actual observed after-counts and
+popped presence; finite/64-bit cases and malformed-frame refusals are extended.
+New emitted-native/original Rust exact-source results are NOT_RUN until the new
+commit's CI finishes. No change to 26 Rust package retention, nine OPEN gates,
+PQ HOLD_NO_GO, unknown Node transaction owner, original four-second service
+limit, main, production or signed/storage namespaces.
+
+---
+## HIA M05 original idle-poll fairness oracle correction — 2026-11-16 UTC — exact-head CI not yet run
+
+The prior `ac0d7b78` native-components CI is a real FAILURE
+([run 43786960479](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43786960479)):
+five of six HIA jobs succeeded, but `test_actual_original_lane_modules`
+mismatched at record 4,126 (empty normal and critical queues, nonzero stale
+fairness streak). The original public `LaneAdmissionGate::pop_ready` calls
+`reset_idle_state(true)` for idle polls, clearing fairness even when the
+zero-capacity exception preserves duplicate metadata. The separate narrow
+Rust differential adapter had omitted that reset on its no-pop path. The
+adapter now reproduces the original idle reset and adds explicit boundary
+regressions and row-index diagnostics; no change to the unchanged original
+crate or the emitted HIA opcode 19 is claimed. A local arithmetic-model check
+of 40,000 combinations was consistent with the corrected adapter model,
+but this is not Rust execution or native CI. Requalification is NOT_RUN for
+the new source until an exact-head six-job run records it.
+
+The unique prior plan text below remains an exact byte-preserved suffix.
+Twenty-six Rust packages remain; all nine gates OPEN; PQ HOLD_NO_GO.
+Node SQLite ownership, durable reorg/replay/outbox, whole-key zeroization,
+constant-time ISA and service budgets remain unqualified.
+
+## HIA M05 full-drain-aware post-pop fairness — 2026-11-16 UTC — PENDING EXACT-HEAD CI
+
+M05 LQV1 opcode 19 adds the original post-pop critical fairness streak as a
+pure HIA native-machine result from caller-owned pre-pop counts. It selects
+the original next lane (opcode 18), decrements that queue in its logical
+decision, invokes the original fairness transition, and cold-resets at full
+drain. This is deliberately distinct from calling the fairness predicate
+without the original public dequeue/reset lifecycle.
+
+The unchanged original lane_fairness.rs is actually executed by the
+independent Rust adapter with physical bounded queues, and the required
+native CI includes full 64-bit streak/burst cases. A separate 98,784-case
+arithmetic-model consistency check preceded publication, but does not
+qualify the emitted code or original-Rust oracle. Exact-head CI is NOT_RUN
+until observed. No queue, nonce, local-pool, persistent Node state, PQ
+identity, network, deployment or release owner is replaced here.
+All 26 original packages and nine migration gates remain OPEN. The
+previous unique development plan follows as an exact byte-preserved suffix.
+
+## HIA M05 original dequeue-side selection — 2026-11-16 UTC — PENDING EXACT-HEAD CI
+
+The LQV1 pure native HIA M05 policy adds opcode 18 to select the original
+`LaneAdmissionGate::pop_ready` queue from caller-owned normal/critical counts
+and the current fairness streak: 0=idle, 1=normal, 2=critical. This extends
+the existing original quota, fairness and five QoS snapshot selectors without
+modifying their input/output ABI or original Rust source.
+
+A new independent original Rust adapter compiles the unchanged full
+`trnm-mempool` crate, performs actual classed admissions and real
+`pop_ready` calls, then checks the side dequeued using before/after original
+QoS counts across 693 bounded scenarios. The native test binds its actual
+answers to emitted HIA code, full-u64 arithmetic edges and malformed-frame
+refusals. There is **no local pinned compiler/Rust qualification claim** for
+this new exact source; the mandatory CI must execute before promotion.
+
+The preceding exact `54a3f02b` HIA native-components job is SUCCESS:
+221 tests / 69,767 shared-runner machine-code calls / zero skips,
+including actual original Rust M05 QoS snapshots. Its transport, Settings,
+Delta and response jobs are also SUCCESS; its historical source/archive
+job was still in progress when this new candidate was prepared. A result
+for one source revision is never transplanted to its successor.
+
+The 26 original Rust packages remain, all nine gates stay OPEN, the
+real Node SQLite owner/reorg/replay/outbox and complete key/constant-time
+lifecycle remain absent, and PQ stays HOLD_NO_GO. The new pure choice
+does not dequeue, mutate/repair queues or commit to persistent storage.
+Historical plan text is preserved byte-for-byte as an unchanged suffix.
+No service-budget, public-network or production admission is claimed.
+
+---
+
+## HIA M05 actual original QoS-snapshot native candidate — 2026-11-16 UTC — PENDING EXACT-HEAD CI
+
+The native M05 `LQV1` kernel now implements five additional original
+`LaneAdmissionGate::qos_snapshot()` outputs (opcodes 13–17):
+total, normal and critical headroom plus fresh normal and critical admission
+eligibility, including reserve clamps, global capacity and both cross-lane
+spillover guards. This is deterministic pure policy on caller-supplied counts,
+not a real queue, duplicate cache, nonce reservation or Node transaction owner.
+The existing 13 opcodes and 56-byte ABI remain unchanged.
+
+The mandatory differential test additionally compiles the **actual unchanged
+original `trnm-mempool/src/lib.rs`** (with its typed admission module), performs
+792 deterministic scenarios of real original normal/critical admission and
+dequeue, then checks five original QoS fields in each snapshot against the
+HIA-emitted machine-code results: **3,960 new original-Rust/HIA comparisons**.
+The independent original quota/fairness adapter still executes its 6,695
+small/full-width cases. The 65,762 native calls / 220 tests / zero skips
+and six successful [HIA jobs](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43772265993)
+belong strictly to the **preceding `ddcd5791`** source. New-source native
+Core admission, original comparison, artifact/source identity and negative
+controls are **NOT_RUN** until its exact-head CI actually finishes.
+
+The original M05 `lib.rs`, `typed_admission.rs`, `Cargo.toml`, quota and
+fairness modules are now all explicitly included in the qualifying source
+digest. No old package or historical evidence is removed, no deployed keys
+or services touched. All 26 original packages remain, all nine migration
+gates stay OPEN, PQ stays HOLD_NO_GO, the original service limits and empty
+root README remain unchanged. The complete previous sole-plan bytes are
+preserved below this prefix without alteration.
+
+## HIA M05 full-width original-Rust differential expansion — 2026-11-15 UTC — PENDING EXACT-HEAD CI
+
+This continuation adds 2,600 distinct finite cases to the *actual original*
+`trnm-mempool` Rust-module differential, in addition to the existing 4,095
+small-capacity original comparisons. All 13 quota/fairness operation codes
+are exercised at `usize::MAX`, `MAX - 1`, over-reserved clamps,
+zero and saturated thresholds, with physically allocated original queue
+lengths at 0, 1 and 32. Every new row must be executed both through the
+unmodified original Rust methods and through the emitted HIA machine-code
+kernel, not merely checked against a Python model. Source selection and
+missing-Rust failure behavior remain unchanged.
+
+The 2,600 added comparisons have **NOT_RUN** status on this new source until
+the exact new commit's mandatory native CI finishes. Previously published
+results remain bound to their own commits. This improves differential
+qualification only: M05 queue mutation/deduplication, durable handoff, Node
+integration, service budget, secret-key lifecycle, all 26 Rust-package
+retirements, and all nine migration gates remain OPEN; PQ remains HOLD_NO_GO.
+No original service budget, production policy, toolchain pin, root README or
+historical-plan bytes are modified.
+
+## HIA M05 normal-arrival fairness warm-up candidate — 2026-11-15 UTC
+
+The current integration candidate extends the real M05 native HIA quota
+kernel with all six explicit outcomes of the original
+lane_fairness::maybe_warm_normal_fairness transition, after an admission
+attempt. Opcodes 7–12 distinguish Accepted, Duplicate and Backpressured
+and the original normal_was_empty bit. Only Accepted with an initially
+empty normal queue, a positive dedicated-normal capacity and both
+post-admission queues nonempty warms the streak to burst_limit.
+All other cases preserve streak, including u64 extremes. Earlier opcodes
+0–6, their byte framing, capacity arithmetic and refusal behavior stay
+unchanged. The original Rust functions are compiled unchanged through
+the source-bound reference adapter.
+
+On a separate clean, pinned Hepta f33d8da checkout, official Core
+admitted all three functions. An explicitly selected direct machine-code
+backend executed 1,917 full-width finite cases, malformed/refusal
+controls and 4,095 new actual-original-Rust comparison cases without
+a reported mismatch. Separately, 6,552 actual original-Rust queries
+matched the algebraic reference, and 279,936 finite warm-up boundary
+tuples satisfied the u64 result bound. These are local development
+observations; the fixed self-hosted compiler's emitted machine code
+and exact committed CI are NOT_RUN for this candidate, and the prior
+4cc/b0d exact-head results are not transplanted to a changed source.
+
+No persistent queue/nonce owner, external witness commit, reorganization
+or full Node state transaction is implemented by these pure kernels.
+All 26 original Rust packages remain, all nine migration gates OPEN,
+PQ HOLD_NO_GO, and production activation forbidden. The original
+service limits, root README and failed observations are unchanged.
+The existing development-plan text following this section is preserved
+byte-for-byte.
+
+---
+
+## HIA M05 queue admission quota/fairness candidate — 2026-11-15 UTC
+
+The sole integration lane has an independent **M05 pure native HIA candidate**
+at `hia/src/mempool/lane_quota.hepta`, with documented caller descriptor,
+original-Rust source adapter and strict differential suite. It implements
+five original `trnm-mempool` capacity, reserve/borrow and readiness-fairness
+decisions, not a queue/state/nonce owner or the complete M05 package.
+`hia/tests/rust_mempool_quota_reference.rs` imports both original
+`lane_quota.rs` and `lane_fairness.rs` verbatim through Rust's `#[path]`
+module mechanism. The native candidate and original-source/runner tests are
+included in the next exact-head HIA qualification.
+
+A separate, isolated local `rustc` run of the original methods succeeded
+and matched 1,345 independent caller-model queries with no mismatch.
+**The HIA native-code execution remains NOT_RUN until actual exact-head CI
+qualification.** No previous head's results are carried forward to this new
+source; a CI failure, UNKNOWN, or NOT_RUN is retained verbatim.
+
+This integration adds one kernel to the 36-kernel/7-foundation checkpoint
+(37 candidate kernels, 7 foundations, 52 HIA files), but no original package
+retirement. All 26 Rust packages remain; all nine migration gates remain OPEN,
+including persistent Node, cryptography/private-key owner, full request/response
+and model/consensus/service budgets. Runtime branch/reorg, State transaction
+owner, native PQ and the secret-stack boundary remain independent active work.
+The earlier M05 package's cached-dedup recovery, admission queue mutation,
+nonce reservation, cold handoff and full Node integration are still missing.
+
+The existing development-plan history below is retained byte-for-byte.
+
+---
+
+## HIA native rewrite, 2026-11-15 UTC — IN PROGRESS
+
+The owner requires a complete HIA-native Trillionnium-Chain and retirement of
+the previous implementation after equivalent replacement. The consolidated
+baseline is `59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88`. All 26 retained packages
+remain accounted for in the [HIA migration inventory](../../config/hia-migration-v1.json).
+The [native guide](../../hia/README.md) and [audit](../../hia/AUDIT.md) bind actual
+coverage and failures. This is the sole plan; its historical suffix is unchanged.
+
+The sixth candidate contains 36 kernel units and seven native foundations,
+accounting for all 51 HIA source files. They cover exact protocol grammars,
+SHA-256/SHA-512, strict classical Ed25519, the non-cancelling W1 relation, replay
+proposals, evaluator decisions, PNX1, checkpoint V2, state roots, binary64,
+conflict scheduling, shared JSON/Value codecs, complete classical request and
+response kernels, and actual default Settings/genesis construction. Native
+foundations implement finite OS fixtures, connected-stream readiness, streaming
+transaction persistence, typed Delta behavior, guarded private stacks and native
+request/response qualification callers. This is not a complete Node. No original
+package has an accepted retirement witness; all nine replacement gates remain OPEN.
+
+The pinned Hepta revision is `f33d8da316de8fdf27b504371f1a5310997ff548`.
+Compiler SHA-256 is `87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54`.
+Its original 180-second cold gate passed in 154.807339324 seconds with the original
+three-second cleanup allowance. Preserve the fixed native profile (128 functions,
+1,536 blocks, 8,192 operations and 2,048 SSA values per function). Whole-program
+composition independently verifies each declared component, including unselected
+functions, selects only its own named functions, requires explicit flat helper
+closure, and rechecks every captured input. It never raises compiler limits or
+silently falls back to a hosted implementation.
+
+### Exact published evidence and current additions
+
+The fifth repaired head `4cc0464ff9632f2a493cb76d5b8b51eaad332dac` passed
+[all three HIA CI jobs](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/43751782144):
+189 tests, 56,884 shared-runner calls, zero skips/errors/failures and all five
+actual original Rust adapters. OS 25/25, reactor 49/49 plus 13 native contracts,
+and storage 48/48 plus 14 contracts passed with real traces. Complete request
+passed 178 controls, 14 stream-hash controls, 170 original-Node comparisons and
+six original tests. Source checks passed the historical readers and all 113 PQ
+negative controls; PQ remains HOLD_NO_GO.
+
+The original executor actually ran 5,274 cases. Its retained report records
+131 unsafe original schedules, 181 intentional differences and 27 expected
+version-skew panics. HIA retains the maximum reader-group dependency and passes
+the independent conflict graph. These actual results are distinct from earlier
+source-model observations (122 differences, 88 unsafe). The earlier `d82dfe0`
+E0463 linking failure remains FAIL; exact Cargo-event library search paths and
+12 controls enabled the actual repaired run. This executor is outside the
+ordinary Node dependency closure and does not establish Node execution.
+
+Current sixth-source observations are separate from that published CI:
+
+* Complete response: 11,420 native controls, including full default-serde number
+  and Unicode Value behavior, response encoding, signing and verification. The
+  guarded complete producer actually stopped with exit 70 and zero stdout when
+  seccomp denied `munmap` after signing. Original Rust for the 10,990 response
+  comparisons and six original tests is locally NOT_RUN and mandatory in CI.
+* Private stack: 11 observations preserve the actual bare signer failure (secret
+  byte spills remained on the caller stack after the work arena was zeroed).
+  The HIA-emitted wrapper uses two guard pages, wipes the whole 1 MiB private
+  stack on ordinary return, unmaps it and reports cleanup failures. The input
+  seed, trap/async termination, whole key lifecycle and machine-code constant-time
+  proof remain separate obligations. Conservative SSA checks are not that proof.
+* Settings: 16 integrated tests, 102 shared-runner and 14 raw-pointer calls passed.
+  Four development keys, seven genesis rows and all roots are computed in native
+  HIA. None versus Some(1800000000), original config ordering and u64 bounds are
+  explicit. Two rejected compiler attempts remain recorded. The 30 actual
+  original-Rust cases are mandatory in CI and locally NOT_RUN.
+* Typed Delta: 8,551 controls passed, including the actual 65,536-row State and
+  131,072-key union. Typed collection, Option/byte equality, key ordering and
+  progress/write failure semantics are implemented. Constructor validation
+  precedes progress; physical SQL row materialization and durable Node commit
+  have not been claimed. The 423 original-Rust comparisons remain mandatory.
+* Storage v2: 52 physical controls and 170 native function controls plus two fresh
+  CLI starts passed. Actual commit/close/reopen/readback handled 279,445,512 bytes
+  and 4,105 real retained transactions. The exact parent rebuild reproduces ELF
+  `b590b597d9429579784549d8f2f88be272704f197c071601d8278c4e54926445`.
+  The new format removes the artificial 16 MiB/4,096 limits, checks actual off_t
+  addressing and u64 sequence exhaustion, and rejects old-v1 namespaces unchanged.
+  The initial slow hash run timed out; the shared compression repair passed the
+  unchanged 180-second test controller. Current local trace is UNKNOWN after
+  ptrace refusal. Typed State and original service latency remain OPEN.
+
+The original full-count state-root execution remains bound to exact `96a0846`
+CI: 65,536 rows, 86 raw calls, 299.705821145 seconds; preserve the earlier
+353.568397442-second local run. Those cases used short values. The later named
+state_root entry extraction passed 165 native calls with the original body and
+helpers unchanged; the old maximum-count run is not relabelled as a new-source
+performance pass. The original four-second service acceptance remains unchanged.
+
+### Remaining owner integration
+
+Follow actual Node dependencies. `Node.db` directly owns `rusqlite::Connection`
+in store.rs; `TransactionScope` observes operations, and the optional wrapper is
+not the Node owner. Implement one typed StoredState/branch/Delta/ancestry owner,
+reorg staging, exact recovery, authenticated replay begin/dispatch/finish and
+durable exact response outbox. Preserve original stored-row dimension checks
+before SQL conversion, every-256-row progress, complete collection before staged
+mutation, continuity before M06 grammar, then wire/root limits. Full stored
+State and Delta union must stream through bounded pages and private FD locators.
+A missing COMMIT ACK is uncertain even after durable success; reopen and compare
+HEAD. Do not infer rollback from EPIPE, cleanup refusal or process death.
+
+Complete original M06 transaction semantics, including every optional evaluation,
+lifecycle, factor/evolution and model-source path. Shared Value/query/update
+kernels must retain Unicode, missing versus null, original Number equality and
+all untouched fields. Source-level parsing alone cannot retire execution.
+
+Complete private classical key/Settings/connection/replay ownership. Actual
+O_NOFOLLOW file checks and strict seed decoding, real verification, native
+signing, original loopback admission, absolute deadlines, cancellation and
+multichunk full-frame transfer must belong to one private event chain. Neither
+wire data nor a test harness may provide authorization, terminality or invented
+syscall completion. Local operation/revocation history must not rewind with
+chain reorganization. PQ identity, account/install authorization and secrecy
+remain distinct and retain their existing acceptance state.
+
+Use one shared native multi-image dispatcher to compose the fixed-size compiled
+HIA modules. HIA reducers own business sequencing. The native boundary checks
+fixed module identities, private arena ownership and explicit borrows, overflow,
+disjointness, generation and outstanding call sequence, then invokes the actual
+captured machine code. Child I/O must resume through the real OS event chain.
+Do not create a second copied helper tree or host-language business dispatcher.
+This integration is ongoing, not an implemented capability claimed by this batch.
+
+The original service resource/deadline profile, cross-target behavior, complete
+model workflows, work-cost, STARK/QROM and consensus-economic obligations remain
+open. Ordinary-file/fsync hard deadlines are not established by epoll or a clock
+check after a blocking return. All new stored/signed formats require fresh
+namespaces. Deployed data, keys, services and other repositories are out of scope.
+
+### Cleanup and final qualification
+
+Eight exact historical-reader cleanups now remove 1,622 duplicate payload copies,
+totaling 1,628,294,407 original bytes: 607 checkout preparations, 14 sealed CI ZIPs,
+13 joint-resource archives, four PQ triage streams, 885 public-readiness payloads,
+32 hosted-cost containers/shards, eight D26 compressed SQLite snapshots and 59
+W1 complete-work containers. The last two groups remove 315,347,561 bytes. W1
+moves 91 smaller records byte-for-byte, including ten explicitly tracked logs.
+Original semantic readers, negative controls, exact Git identities and actual
+FAIL/HOLD conclusions remain. No archive rewrite certifies service, model or PQ
+readiness. Git history is the recovery source; do not rewrite or force-push it.
+
+Refresh only the current sole-plan blob pin for this increment. Preserve all
+other 2,612 source pins, all 1,177 evidence pins and all false/HOLD fields. Keep
+the original source checker, distributed inventory, repository links, cleanup
+readers and PQ negative suite. Six exact-source CI jobs cover source/archive,
+components/platform/storage, original request, original Delta, complete response
+and original Settings. All actual Rust comparisons are required; missing tools
+are a refusal, not a pass. Preserve earlier ignored-log, direct-import, receipt-
+overwrite, compiler-capacity, signer-erasure and deadline failures with their
+exact scopes. Full retirement requires actual complete replacement and accepted
+original behavior on the final source; it remains unauthorized by the current
+migration evidence.
 
 **PoN and learning-outcome composition, 2026-11-11 America/New_York — HOLD:**
 
@@ -15797,3 +20977,526 @@ own final gate and archive readbacks.
 See [the exact continuation evidence](../../evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md)
 for native receipts, per-call costs, independent review, failed/corrected binding
 observations, complete branch maps and source identities.
+
+### 2026-12-10 original-reference toolchain and model qualification repair (81b89)
+
+The continuation fixes five authoring inputs without changing the original Rust
+implementation or the native product kernels. The isolated State and Settings
+references now carry the repository's exact Rust 1.95.0 toolchain file; the
+standalone model State composer initializes the validated HIA import root before
+importing its compiler module. The Settings pin now names the unchanged current
+Node manifest, and the model evidence-admission workflow creates the required
+parent directory before starting its fresh qualification.
+
+The first recorded runs on parent 180da966 passed all 30 actual Settings cases,
+all eight standalone model State integrity tests, and the complete model
+Candidate, Evaluation Freeze, Contribution and Evidence Admission comparisons.
+The broad local groups still failed because of recorded environment and input
+preparation gaps, including long Unix-socket paths, a missing Python crypto
+package, read-only default Cargo output, omitted M06/M09 preparation and absent
+historical Git inputs. Those failures remain evidence, not successful gates.
+
+The five repaired code files are carried byte-for-byte onto the Bench successor
+8bd9d146. Exact candidate preparation, final executions, their limitations and
+all prior failures are recorded in
+[the reference-repair evidence](../../hia/qualification/ci-reference-repairs-20261210/README.md).
+The exact original Rust subtree and Cargo.lock remain unchanged. This increment
+does not retire any Rust package, admit the full native node, activate consensus,
+or assert that the hosted workflow or all project gates have passed.
+
+
+## 2026-12-16 V24 public CI original-vector checkout repair
+
+The exact 38d70ae2c253fcc42db52f05d316fb16ab99b3b6 public run [49759572527](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49759572527) failed during original-source admission, before any original or native execution (commands=[], backends={}). The retained traceback identifies the missing formal/pon-nakamoto-v1/vectors/accepted-block directory. The qualifier captures the complete original vectors directory; the original sparse checkout admitted only two leaf inputs and omitted 46 required files.
+
+The original checkout now selects /formal/pon-nakamoto-v1/vectors/. All 48 actual vector files were checked against the genuine original Git blobs, preserving the existing 1,807-input original qualification contract. The workflow change leaves the qualification commands and acceptance limits intact. The original public failure remains retained; acceptance of this checkout repair requires a fresh public run at its new source commit.
+
+
+## 2026-12-16 V27 cached signing and native Linux Witness composition
+
+V27 links thirteen actual native objects in each backend: eight unchanged V25 typed request, admission and terminal objects, four V24 cached PQ ownership/signing/verification/profile objects, and the V26 Linux Unix-stream/clock/entropy provider. The four former PQ objects are excluded. The final image exposes 68 reviewed symbols; every complete linked instruction section and relocation is checked against its emitted object. The same sealed native image supplies the owned Witness and Linux provider. This is a composition of existing HIA units and does not introduce a duplicate native-foundation registration.
+
+The ai395 development run v27-qualification-ai395-r5 passed the complete fresh native/original execution and independent readback. It performed 14 native Current and 6 native Advance calls, followed by 7 original Current and 3 original Advance calls: 30 real service exchanges in total. Observations retain 174 V16 calls, 20 V23 calls, 20 terminal calls, 114 native physical calls, 40 crypto effects, three cold reopens, six owner closures, and six actual peer EOF closures. No host physical callback function was supplied. The original 250 ms deadline remains unchanged.
+
+The independent reader rechecked all 26 actual native objects, the two complete images, fresh original libraries, source intervals, raw request/reply/checkpoint bytes and command order without making any new native call. All 23 receipt, source, compiler, object and provenance tamper controls were rejected. The selfhost image is 1,438,192 bytes (SHA-256 d1c2dc2d5452dedb8681c6863fef6e430611cae34bade45e07041049a9704338); the direct image is 1,495,864 bytes (SHA-256 2db90ccab711a404e0b61760b1f38636dc7100d1633bdd7794b4f99b89c2d824).
+
+The preceding failed attempts remain retained: the dependency-registry mismatch, reader defects, and the actual assembler temporary-directory quota failure. The successful development run used a private build temporary directory and the final frozen 12-file source package. It ran against a development overlay; exact committed-source qualification and public CI remain separate required records. General error domains, inherited deadline semantics, service-wide performance, original constructor/Node integration, persistent mutation ownership and whole-chain retirement remain open.
+
+
+## 2026-12-16 V27 fixed native Unix error-path qualification
+
+The same cached native image now covers a fixed fourteen-case Unix failure roster in addition to the complete ordinary scenario. Current and Advance each exercise EOF, partial EOF, broken pipe, deadline, partial deadline, incorrect reply context and rejected reply signature. Both native ordinary processes and both native error processes finish before the two independently built original observation processes. The original 250 ms budget and original implementation remain unchanged.
+
+The fresh ai395 development run v27-native-errors-qualification-ai395-r1 passed all ordinary observations and 28 native plus 14 original error cases. The error evidence contains 28 complete original comparisons, 256 V16 calls, 28 V23 calls, 84 terminal calls, 140 direct native physical calls and 32 native crypto effects. All 28 native error owners retained the actual socket descriptor sequence 1 -> 2 -> 1 -> 0 across caller-only, native duplicate, native close and caller drop. Native and original invalid-checkpoint and unavailable followups preserve local validation precedence; native followups perform no physical operation and retain the ambiguous Advance reconciliation flag.
+
+The reader binds each physical partial prefix to the complete V23 audit while separately checking that V16 receives an empty effect result for incomplete transport. It compares actual request/reply bytes, terminal decisions, output guards, transient erasure, durable SQLite bytes and each original descriptor observation. No Rust physical callback function or invented host syscall trace is supplied. The thirteen-object composition remains unchanged.
+
+The independent isolated reader rechecked all 26 actual objects and rejected all 30 altered receipts, sources, compiler records and error observations without making new native calls. The fresh execution took 74.629 seconds and the independent readback took 114.730 seconds. The final source package has 13 files and 240,624 source bytes; its 48,764-byte archive has SHA-256 3142a86f043640c2f4785965789a3789986e2f7ba041a7b96808a18261a7ebf8. This is a development-source result; exact committed-source qualification and public CI remain separate records for the resulting commit.
+
+The fixed failure roster does not retire the remaining all-domain, inherited-deadline, write-zero, late-receipt, service-performance, original constructor, Node integration, persistent mutation ownership or whole-chain gates. No new HIA unit or duplicate foundation registration is added.
+
+
+### V28 additive signing optimization integration (2026-12-16)
+
+The three additive pq_sign_scalar_inline_v28, pq_sign_twiddle_v28, and pq_sign_optimized_v28 modules compose checked scalar leaf expansion and original-Core-derived public twiddle tables. The immutable V24 authority and published V27 sources remain byte-identical. The six include entries and three native foundation rows are appended from their reviewed fragments; existing registry entries are preserved.
+
+Development qualification used genuine 38d70ae2c253fcc42db52f05d316fb16ab99b3b6 plus an explicitly recorded source overlay. Its retained source archive SHA-256 is 04b42a1a34c026eb21a66919394025298e3ae32de1be3951c2e1d48153fc6a48. The actual fresh gate passed 231 original Rust tests, 2350 owned calls, 200 signatures, 32 lifecycle cases, 50 original differential cases, independent readback, and an unchanged 10460-file source interval. Those development results do not qualify a later commit: this integration requires a fresh clean-commit gate, both backends, 30 controls, the real loader counterexample, and independent readback before publication.
+
+This is a bounded cryptographic signing implementation. Complete Witness deadlines, default Node integration, cross-target qualification, all nine whole-chain gates, and retirement of the 26 original packages remain open. Production activation, whole-chain-native acceptance, and old-stack removal remain false.
+
+
+### V29 native persistent mutation and constructor integration (2026-12-16)
+
+The additive generation_native_mutation_v29 module owns persistent prepare and hot/cold Replay with the unchanged SQLite coordinator semantics, same-image cached signing, typed native Linux transport, original Node differential checks, and four separately observed constructor ownership cases. Its three HIA entries and one foundation are added from reviewed fragments; every existing registry entry is preserved. The 26-file source transfer is bound by SHA-256 2eb56441de54e55232f96bffe43254d13e9eca9ecce74efeb9841b61e31f2cb1. Six byte-identical V22 source programs retain their explicit 9b17377f28ed62c2ba2c285c28bbd5c755d152fb provenance record; this does not relabel or recover their historical execution evidence.
+
+The b4b0 development overlay completed fresh native/original execution and an independent reader with 66 native objects, six provider objects, 29 rejections, and zero new native calls in readback. Its native result has SHA-256 a702c566ff6cce40d5bae907d4d744ab2fc8c19396e530674e7bc7e0aaac61c8. The r3 outer wrapper remained FAIL because command metadata overwrote the same independent-readback summary path. A separate source-bound reconciliation, SHA-256 5293ad49b44fa964a29e32ef6cce621327963201ebd5b8cb858a3feb8053db07, preserved that failure and rechecked the unchanged 10354-file interval against the original raw readback. This development record does not qualify the integration commit: publication requires fresh clean-commit builds and a separate validated-readback.json path that cannot collide with command metadata.
+
+Other fault, race, crash, inherited-deadline, service-performance, cross-target, default Node activation, persistent ownership, and complete package-retirement obligations remain open. Whole-chain-native acceptance, production activation, and removal of the original 26 Rust packages remain false.
+
+### V27 public parent interpreter identity repair (2026-12-16)
+
+Public run 49802963506 at exact 6bff6f64dc829536f720d6ce635db795c6270f14 retained a complete fresh child result of NATIVE_LINUX_CACHED_UNIX_NORMAL_AND_ERRORS_PASS, followed by an outer reader FAIL at the cached-owner command roster. Both real owner receipts invoked /usr/bin/python3.12; the command recorder resolves executable paths while the parent reader used its own interpreter spelling. The original outer FAIL and artifact ZIP SHA-256 91c84821fea195bfc78ddae4973b3807677ba816c5a8ae68967e029efbb6de22 remain unchanged.
+
+The V27 CLI now enters its qualification through the same canonical Python executable before importing qualification modules. The shared helper compares the invoked and resolved paths with the actual Linux /proc/self/exe image, preserves sys.orig_argv[1:] exactly, and re-executes without changing sys.executable, environment, or reader comparisons. Real symlink, isolated/no-site/bytecode, module, command, canonical-entry, invalid-identity, and failed-exec controls are required in the workflow. Consumed stdin is refused because it cannot be replayed as a complete CLI invocation. This repair does not qualify a historical failed run or close the original 250 ms service deadline, production activation, or any whole-chain retirement gate.
+
+### V29 fixed constructor and mutation error observations (2026-12-16)
+
+The separate eight-file source overlay adds six observed error domains across fresh native and original executions: rejected constructor ownership, transport/clock failures, transaction-head conflicts, and uncertain advance state with explicit followup observations. The exact transferred archive SHA-256 is a389b0559429c3df566ec84b6b66e0c11ab21410728ff33237640eaede67403c. Only the existing generation-native-mutation-v29 foundation is extended with its actual new reader; the three HIA component entries and all other foundations remain unchanged.
+
+The genuine b4b0 development overlay completed 12 native error cases and six independent original cases, 16 native constructors, 144 coordinator steps, 74 crypto effects, 230 physical effects, 40 native Witness requests, and 72 complete public-record comparisons at the original 250000000 ns client budget. Its 20-command fresh result and independent reader passed with 35 rejection controls and an unchanged 10355-file source interval. The outer result SHA-256 is 378a09be9fb6f90d98f442a51d1527cce8cd0e6ddccfc507eefd2752a3c508fc; independent readback SHA-256 is a495c409d3a45078d77d0f76a07d2bc8e9e88b7d3e33f26478f073e36c956361. These development identities remain distinct from the previously published normal c5c3c2c qualification and from the fresh final integration commit qualification.
+
+The new V29 CI entry uses the shared same-image canonical Python re-exec before qualification and binds its helper and 15 real startup/refusal controls into the exact CI source roster. It retains strict child command arguments and the prepared parent reader environment. Complete fault/race/crash coverage, inherited deadline qualification, service performance, default Node activation, whole-chain acceptance, and retirement of the 26 original packages remain open.
+
+### V30 optimized native Witness composition (2026-12-16)
+
+The explicit V30 profile links the reviewed V28 optimized authority into the existing thirteen-object Witness composition while preserving the V24 owned cache carrier, V25 typed transport and V26 direct Linux provider. The authority remains the complete 127-function, 1408-block, 7596-operation source under the unchanged compiler limits; this addition creates no new HIA source ownership or registry entry. The eighteen-file source transfer SHA-256 is e55274a6210fd6d86c094978aa4c98a3cb9db97a81bc6433622216e8942f3d1c.
+
+The new observer derives reversibly from the frozen V27 source with only six metadata labels changed. It retains the same message bytes, seeds, randomness algorithm, ten ordinary cases, fourteen fixed errors and original 250000000 ns client budget. Both native backends require fresh objects and complete linked machine-text/relocation readback, alongside an independently rebuilt original 447 Node. Seven source controls reject authority substitution, observer drift and a relaxed budget; thirty-three receipt controls reject altered actual evidence.
+
+The V30 public entry uses the shared verified canonical Python re-exec before qualification, binds the helper and its fifteen actual startup/refusal controls, and preserves the prepared parent reader environment and strict native command roster. Fresh qualification of the final clean integration commit remains required. The pre-existing V24, V27 and V29 source modules, current/original Cargo locks, all existing foundations and all nine whole-chain gates remain unchanged by this addition; default Node activation, inherited-deadline coverage, persistent-mutation adoption and retirement of the 26 original packages are still open.
+
+### Audited BEP52 partial-release composition in the HIA development tree (2026-12-16)
+
+The bounded import uses 15 production Rust files, 12 retained test sources and three ordinary observer sources from BT donor `120028cc1ec2212e714c9db599973da88e0c73ef`, together with the current source corpus and embedded inventory. Twenty-nine Rust files preserve the exact donor bytes; `cell.rs` adds only the reviewed BEP exports. Cargo inputs and the six frozen native manifests remain at their existing identities. The candidate Rust tree is `80d569af0eda35f49c05a4425e9db5c9a8ce4be3`.
+
+Fresh ROG validation used base `53b8a443c9112923ff4bf33f68432587cb91e5f5` plus the 32-path patch SHA-256 `2dd128628b63a621fca5c466fa146ad9f2fcfca51d4620053196285b56ce3bf3`. Original dev/staged preflight, workspace format, DA default-feature all-target strict Clippy, retained library-test compilation without execution, and the original six-case ordinary observer passed. Actual source snapshots agree across 2,350 materialized files, including all 1,776 Rust blobs and modes; unmaterialized sparse history is recorded separately. The raw execution receipt SHA-256 is `2f5335751d3a68d3a4e07931bfa3e84f75b20d91ea2df7fdcdfdd50fd5c08aac`; the 71,819-byte observer JSONL SHA-256 is `68a16a767c62f63c0e539b7c64fe1aff04e593d0af28794c5fc10faf0a714ccd`.
+
+Two passive readbacks independently check the ordinary F32 results, exact source identity and phase arithmetic. Six empty-consumer-CAS phases transferred and verified 75,499,704 bytes in a total 2,069,589,956 ns (34.790529 MiB/s); six warm phases revalidated the same total in 802,851,578 ns (89.682988 MiB/s), with zero new network bytes. These are one-machine loopback synthetic affine-F32 observations; source pages were warmed during creation. The release-build-plus-execution command duration is separate from these phase timings.
+
+The original generic distributed inventory check remains `HOLD_PREEXISTING_FROZEN_COMPONENTS_IDENTITY`. Static v10 analysis finds no new intersection between the 32 paths and the historical native, transform, private, reference or original Worker input domains, but fresh clean-current v10 admission and complete qualification remain separate obligations. Publication preserves later V29/V30 changes and their actual source identities; the 53b8 experiment is not relabeled as a later-commit execution. WAN and large-model measurements, independent storage domains, long-term availability, ordinary Hepta adoption, default Node activation and whole-chain acceptance remain open.
+
+### Conditional time-uniform work-credit interface (2026-12-16)
+
+The subordinate [time-uniform credit specification](specs/pon/TIME_UNIFORM_CREDIT_BOUND_V1.md) and [standard-library exact reference](../../formal/pon-nakamoto-v1/time_uniform_credit_bound_v1.py) make the existing credit-envelope research's tail interface explicit. The conditional theorem requires an original-probability-space exponential-moment bound over the complete history. Initial inventory and complete-delivery comparison failures remain in the additional eta budget; the fixed-barrier expression is min(1, exp[-lambda(b-Bbar)]+eta), with the pure exponential form requiring eta=0. No conditioning on a good event silently supplies the original moment premise.
+
+One portable ordinary invocation reproduced the existing 36 exact finite examples and five lifetime-budget partial sums, with every fraction matching the previously reviewed prototype. The [source-digest-bound fixture](../../formal/pon-nakamoto-v1/time_uniform_credit_bound_v1.json) records only this arithmetic. The prior independent review covered 12 horizon-8 cases, 3,072 complete paths, six ballot-formula comparisons and five telescoping identities; it did not independently recompute all 36 transition trees. The specification retains both that scope and the actual eta correction.
+
+All thirteen joint-consensus obligations remain OPEN and all eighteen unknown parameters remain null. The current and historical joint contracts, actual lifetime bound, HOLD_NO_GO status, original source and runtime gates, public work/target rules and production switches are unchanged. Complete all-branch resource envelopes, qualified honest progress, initial state, delivery/debt bounds and the native-to-model event reduction remain required. This is a reusable conditional mathematical component, not a consensus implementation, security calibration, new research plan or production qualification.
+
+
+### Dual-domain source inventory reference (2026-12-16)
+
+The independent [source-pair inventory v2 reference](../../scripts/distributed_source_inventory_v2.py) uses explicit current and genuine frozen-donor domains. It retains the original current v10 admission and graph Core, six original donor getters, both committed legacy inventories, all existing consumer groups, and actual source payload commitments. The old single-root Rust FILES format, original generator, frozen manifests, fingerprint, runtime consumers and release workflows remain unchanged.
+
+Two new ordinary processes on fixed current `900816f54a4aeed49b74fdf7e798e3023c708a70`, donor `d7624f818394c5d365f5d610dbd125396aa3cf7d` and frontend `f33d8da316de8fdf27b504371f1a5310997ff548` completed render and check in 36.059840815 and 36.396852455 seconds under 1 CPU, 1 GiB and zero swap. Each consumed all 17,721 actual active source files, 331,370,219 bytes; the framed payload SHA-256 is `3124f386f7cb6dcf2e5cfc6ba023cb541a037dd3814abefc3a2338dc2c79dec6`. Sixteen same-path differences remain distinct. The 188-file frontend package is a separate source identity, not an independent storage failure domain.
+
+A separate standard-library reader reopened the actual payloads, independently filtered both complete Git trees, and reproduced that commitment. Another data-only reader checked all 29 archive members, every inventory record, complete original outputs, retained 434/435/439 counts and the 45-root/94-input/44-added Core relation. The compact archive is 927,904 bytes, SHA-256 `eed23bd3b7c72744dd1c5b28264ae2e3d399dbfad1456aecdad6a5f62e24f375`; it does not embed all 331 MB of source payload. The ordinary evidence remains at 900816 and is not relabeled as a later publication. The legacy generic inventory HOLD, full Worker/native qualification, runtime migration, complete-model availability and production acceptance remain open.
+
+### Conditional confirmation-index refinement (2026-12-16)
+
+The subordinate [confirmation-index specification](specs/pon/CONFIRMATION_INDEX_REFINEMENT_V1.md) states an exact-read lower bound for unconstrained, unauthenticated historical conditions and a separate sufficient contract for authenticated immutable-history reuse. It binds the complete unchanged growth confirmation and ancestry-index sources at `784d8c4b73ebef69e25c9ed172e30aae56ad639a`. Trusted admission, immutable epoch and content identities, an authenticated root, a coherent read snapshot and an independently specified recovery owner are premises, not newly implemented functionality.
+
+Under those premises, induction establishes height, required-work and non-genesis maximum-timestamp summaries together with binary-lifting ancestry. A q-request query needs O(q log(H+1)) logical index accesses plus the retained body verification; independent Merkle authentication can add a log M factor. Fork retention requires O(N log(Hmax+1)) logical index space. The original successful walk calls its progress callback H+1 times, so retaining that complete callback contract keeps an Omega(H) cost. The original 250 ms deadline, body checks, recovery and currentness semantics are not weakened.
+
+Independent mathematical/source review corrected the initial single-chain space shorthand and callback count before accepting the conditional statement. No new Node path, indexed-query performance, crash/recovery result or protocol security qualification is claimed. All thirteen joint-consensus obligations, eighteen null parameters, existing runtime gates and production switches remain unchanged. This specification and the source reference extend the sole development plan; neither is a replacement research plan or an acceptance record for a running service.
+
+## 2026-12-16 有界效用观察的条件风险与可识别性
+
+在26995f2固定开发基线上，新增从属于本唯一计划的 `docs/development/specs/pon/ROBUST_EVALUATION_OBSERVATION_V1.md`，以及纯标准库 `scripts/pon_robust_evaluation_reference.py` 和绑定其程序摘要的48项有理数fixture。此项为评价层条件研究，不修改PoN选链、任何运行时owner、成员/采用权限或生产状态。
+
+完整历史下，若Y_t∈[−1,1]对F_t可测、可信分支条件均值≤0，且污染概率有可预测有效上界epsilon_t，则Z_t=(Y_t−epsilon_t)/(1+epsilon_t)的条件均值≤0。对可预测lambda_t∈[0,1]，M_t=∏(1+lambda_t Z_t)非负、适应且每个有限t可积，任意时越过1/alpha的概率≤alpha。联合好事件失败预算只有在原空间比较过程建立后才能另加；不能事后条件化、重启或回滚来重置风险。
+
+进一步给出同一确切epsilon的两个二值观察世界：null可信均值0而污染正值概率r=(1−epsilon)delta/(2epsilon)；alternative可信均值delta而污染恒负。当delta≤2epsilon/(1−epsilon)时r有效，两世界完整分数序列同分布，因而纯分数顺序采用规则在null的≤alpha也限制该alternative的采用概率。epsilon≥1/3覆盖delta=1只属于这个有界隐藏来源信息模型，不是BFT或PoN阈值。签名/密钥数不提供实际epsilon。
+
+有限参考实际输出48项（修正/未修正各24项），所有24项修正风险≤1/20；10项未修正例超过该值。这是所选模型的算术计数，不是真实网络失败率。独立实现未import或执行原DP，直接枚举horizon=8的12项×256完整序列=3,072路径，精确首次越界、各深度期望和有界停止期望一致，真实exit0/0.427823875秒。其余36项较长horizon未在独立枚举中重算。程序SHA256为 `21cf5fcc229c6dd3250457a9ffb1331a77c3c1025c9244fa36efceb75a8872b2`，完整fixture SHA256为 `fe9729298ca689283a39fd5920c8ad62f00dbafee5ffcdeb5f39c2e24a64b154`。
+
+原始研究、独立复核和后续合并规格保留各自身份。真实outcome owner、污染界校准、模型收益、G1–G5、13项联合义务、18项null、lifetime bound空值、HOLD_NO_GO、完整模型DA及所有生产门保持未闭合；这组文件不调用项目、模型、网络或错误输入。本次仅追加本节并更新本文件对应active文档pin，原计划前缀和其他pins不变。
+
+## 2026-12-16 固定真实 SmolLM2 的 Transformers 5.27.1 普通兼容性观察
+
+在 `6d1e4af43e6dab395050659dc863102d8f4d7641` 固定项目源码下，以独立研究目录复用已完整核对的 50 项依赖及 pip 25.1.1 环境，完成真实 `HuggingFaceTB/SmolLM2-135M-Instruct` 的一次 CPU F32 eager 前向。公开材料固定 revision 为 `12fd25f77366fa6b3b4b768ec3050bf629380bac`；独立获取作业 `1a2802c7875-10ced-2204a` 读取并检查全部 7 文件、271,177,292 字节，模型文件为 269,060,552 字节，SHA256 `5af571cbf074e6d21a03528d2330792e532ca608f24ac70a143f6b369968ab8c`。已完成材料获取与独立前向作业均有实际 exit 0 和完整持久输出。
+
+前向作业 `1a28036e66f-10ced-220a6` 绑定 12 项输入和完整 21 项环境变量，以 `-I -B`、Torch `2.9.1+cpu`、Transformers `5.27.1`、显式 `use_kernels=False` 运行。272 个 BF16 源参数张量对应 134,515,008 个唯一参数；远端逐张量核对加载后的完整 F32 字节，并在前向后再次比较所有参数。加载信息的 missing、unexpected、mismatched、error 四项均为空，原始 set/list 类型同时保存。完整 F32 索引的既有 family 根仍为 `c320c094769446c21d7e4a33795d7f9310b5e4c8ca5a6fecca40207b1f735b7c`。固定输入 `[1,3,4,2]`、显式布尔 mask 和 position ids 得到 `[1,4,49152]` 的 196,608 个有限 logits；实际调用一次 forward、零训练步骤。新版默认 RoPE 表示经独立投影保留既定几何，旧架构守卫保持原样。
+
+完整观察原件 `smollm5271-ordinary-originals-v1.tar.xz` 为 2,109,008 字节，SHA256 `640690ced3d97a6bd8071af434bd13661223c3c23104a0a7076b1bf2fdd76cd4`。33 项原始载荷为 14,134,849 字节；加上 11,482 字节导出 manifest，共 34 个普通文件、14,146,331 字节逻辑内容。两套独立标准库 reader 均实际 exit 0，完整读取每个成员，独立推导 272 项形状、核对完整索引根、手工解析全部 logits/输入以及 21,188 项环境映射。两份读回 SHA256 分别为 `f40fcbeabca75fe9f7aad1e636bfaebbd047450fbbb7c41c35b6c157e70771ae`、`af9be4299120ce97f5bfee150705100c7fb872eb898fc2e655cc324c4516bc73`。归档不含完整权重或完整 venv；本地读回验证的是实际导出的字节、索引和远端读取记录。环境前后映射逐字节一致，且与此前固定 50 依赖环境原件相同。
+
+本次关闭固定真实权重在该普通环境中的加载与单次前向兼容性缺口。该结果不替代正式 runtime snapshot、原 `-I -S -B` 冷准入、sealed 输入、模型 owner 或采用资格；4 个普通 tokenizer 样本不证明完整行为等价，既有字节/索引根不证明跨版本浮点行为或模型收益。1 CPU、4 GiB、swap 0 下 cgroup 峰值 2,900,434,944 字节、无 OOM；总观察 14.471604264923371 秒包含检查、加载、前向及结果保存，既不是 token 吞吐量，也不是版本性能对照。原 4.57.3 资格、依赖锁、运行时和守卫均未修改；G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO 和生产开关保持原状态。后续新版本资格必须单独绑定自身源码、环境及真实完整模型回路，不继承本次普通路径的有限 PASS。
+
+复核入口：[SMOLLM2_135M_TRANSFORMERS_5271_ACTUAL_RESULT_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-c2ade365a7ec819184e8952baef0c84d_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+## 2026-12-16 固定模型数值对照与 6d1 Worker CI 原件复核
+
+### 同一真实 SmolLM2 的固定四 token 对照
+
+复用前节同一固定 revision 的真实权重，在既有 Transformers 4.57.3、31 项依赖加 pip 的独立普通环境中，作业 `1a28071444e-10ced-222da` 实际 durable exit 0。固定 `[1,3,4,2]`、相同布尔 mask/position ids 和 CPU F32 eager 路径得到 196,608 个有限 logits，与已冻结的 5.27.1 输出逐位相同；完整 786,796 字节前向文件也逐字节相同。新增旧版 forward 一次、新版零次，训练、tokenizer、生成和模型下载均为零。这是一条四 token 序列的观察，不是四个独立质量样本。
+
+16 项输入、942,391 字节及完整 21 项环境变量被绑定；272 个实际参数张量对应 134,515,008 个唯一参数，完整 F32 索引与新版原件相同。旧环境 19,398 项完整映射在运行前后重新生成，并与旧历史原件逐字节一致。两套独立标准库 reader 均实际 exit 0，完整读取旧/新归档的 43/34 个成员，手工解析全部实际输入与 logits，独立核对完整参数索引根及环境映射。归档不含完整权重或 venv，本地读回没有声称重新哈希这些远端完整载荷。
+
+实际隔离为 1 CPU、4 GiB、swap 0、128 tasks；活动单元的原始 systemctl 读回确认 RuntimeMaxUSec=10min、TimeoutStopUSec=10s、KillMode=control-group、SendSIGKILL=yes。两套依赖同时有 5 项版本变化和 19 项新增，这个固定输入结果不作单包因果归因或性能比较，也不授予普遍数值/tokenizer 等价、训练质量、正式冷 runtime、sealed 输入或 owner 资格。完整原件、两份独立读回及失败历史见 [SMOLLM2_135M_FIXED_INPUT_4573_VS_5271_RESULT_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-add0fe88b45481919b2f43495d53ed10_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+### 固定 6d1 的真实 Worker 候选集成证据
+
+既有 [run 49864455304 / job 153657752313](https://github.com/TrillionniumFoundation/Trillionnium-Chain/actions/runs/49864455304/job/153657752313) 的 reference 为 `6d1e4af43e6dab395050659dc863102d8f4d7641`，实际临时 candidate 为 `91c375b29fe425777de63737318bc7352fd82312`。独立读取六套完整原始测试名单和 stdout，核对 reference 400、candidate 468，合计 868 个顶层测试通过，0 failed/ignored/filtered out/timeout；双方 workspace fmt 和严格 Worker Clippy 也通过。本轮复核没有重跑 CI、测试或归档中的程序。
+
+完整 ZIP reader 实际读取 31,048 个普通文件、1,395,181,380 字节，并核对真实 checkout、Git index、loose commit/tree、9 个 native ar、49 个对象和 10 个 ELF。由完整 index 独立重建的 reference/candidate 根 tree 分别为 `c1c02358dce34df29abb865c9147c5d8f89a90e5`、`8d6d0cdded3f400fa05a644ab3f1befd239dcf2f`；实际 candidate loose commit 的唯一 parent 为上述 6d1。差异恰为 7 modified、36 added、0 removed，20,892 项 materialized source payload 逐项绑定实际字节。每个 checkout 的 41,391 个未 materialize 路径仅核对 Git 对象身份；bundle 完整字节/header 已读，不声称独立解码整个 pack 的 delta 语义。另一独立 reader 完整读取紧凑原件包的 850 个成员及六份测试流，其范围不冒充完整 ZIP 的 checkout/ELF 读取。
+
+三个 candidate Worker ELF 均保留 116 项原生定义，其中 87 项为 global binding、29 项为 local binding；不是 116 项最终 ELF 全局导出。三个对应 reference Worker ELF 和双方四个 integration harness 本体不含该 composition roster。原始 `full_worker_accepted=true` 只表示这一真实临时候选的完整既有 Worker 测试门槛通过；`whole_worker_native=false`、`whole_chain_native=false`、`production_activation=false`、`rust_packages_retired=0` 同时保留。测试数量和历史 CI 耗时不构成吞吐、训练有效性、一般程序等价或整链安全证据。完整原件范围、两层独立复核与失败历史见 [WORKER_CI_6D1_INDEPENDENT_REVIEW_ZH.md](https://chatgpt.com/library?file_id=libfile_fde3_f-35d939049c788191a2c19b7c3aa9a67b_8da960a3c0b48191a74898256d846263&account_id=personal)。
+
+本次仅追加上述已完成观察及其边界，并更新本唯一计划对应的 active 文档 pin。原计划前缀、其他 pins、旧依赖锁/profile/架构守卫和原 qualifier 均保持；没有采用临时候选或生产激活。G1–G5、13 项联合共识义务、18 项未知参数、9 个整体门、HOLD_NO_GO、真实模型 owner、完整模型 DA、有效进化和系统级抗量子组合安全仍需各自证据。
+
+## 2026-12-16 并行 Cell 的条件 NDU 组合下界与精确整数核验
+
+新增从属条件规格 [CELL_COMPOSITION_CONDITIONAL_NDU_V1.md](specs/pon/CELL_COMPOSITION_CONDITIONAL_NDU_V1.md)，对有限候选集合，固定完整base、依赖闭包、canonical composition及评价总体并要求期望有限后，若所有背景的pair混合差分至少为−b_ij，则完整组合真实期望收益至少为单项gain之和减每个无序pair的损害界。两层telescoping给出证明，负pair二次函数取等号；a+b+c−4abc说明空base的全部pair检查仍可能漏掉组合负收益。固定路径条件更弱，但若直接评价的末端差分含F(A)，不能循环宣称省去整版评价。
+
+连续线性分块的充分界为L_ij||δ_i||||δ_j||，需要实际积分区域的有效mixed-Hessian界；非线性组合还需二阶链式项，reset/router不能默认满足光滑条件。同时有效的gain下界、interaction上界以及跨时风险预算必须覆盖数据依赖选择，相关失败风险不能直接相乘。给定有效界后的mg−bm(m−1)/2及稀疏最大度界仅是可认证批量约束，尚非实测吞吐或真实Hepta收益。
+
+原固定三标签、函数值域{−1,0,1}的纯整数运行实际exit 0：6,561函数、52,488子集比较，全背景下界0违规、36,066等号；仅空base的界338次违规，其中196次给出正界而真实收益非正。全宇宙统一pair常数复用于八个子集，有600个函数存在真实正子集但无严格正证书；该保守拒绝数不代表所有证书的最优拒绝率。另写Möbius方法独立核对全部13项汇总和例子，保留6,561行原始数据；主审完整读取这些数据、核对逆变换并转为原framing，重得同一规范全行SHA256 `23fddb507a5b9fe773267144f6bdd70e48bfde458f416e6cf4351e9c04de8e3d`。
+
+仓库保留原字节6,381 B数学参考 `scripts/pon_cell_composition_reference.py`，SHA256 `4ea76732462cbf1f969088b051dd17fc327ce976a211b5aa80638a04e35e914b`，以及只含稳定数学预期和源码身份的 `config/pon/fixtures/cell-composition-reference-v1.json`。实际Linux时间、RSS和环境在Library原件中保留，不作portable或性能fixture；本发布准备没有重跑数学参考、模型、项目测试或安全qualification。
+
+完整[报告](https://chatgpt.com/library?file_id=libfile_fde3_f-9b74ddf92b0c8191bfade83d4c85e0dd_8da960a3c0b48191a74898256d846263&account_id=personal)及[证据包](https://chatgpt.com/library?file_id=libfile_fde3_f-1c5147739c7c8191b565d5cd4073e858_8da960a3c0b48191a74898256d846263&account_id=personal)已保存，旧审阅快照和全部原件保留。本次仅增加条件数学证据，不关闭真实模型交互界、评价owner、独立前瞻收益、状态迁移或完整进化回路。原计划前缀、其他pins、旧profile/守卫和生产开关保持；G1–G5、13项联合共识义务、18项未知参数、9个整体门与HOLD_NO_GO不变。
+
+## 2026-12-16 Cell 批量保守收益与完整成本的条件整数选择
+
+新增从属条件规格 [CELL_BATCH_CONDITIONAL_EFFICIENCY_V1.md](specs/pon/CELL_BATCH_CONDITIONAL_EFFICIENCY_V1.md)，接续已发布的Cell组合下界。固定有限候选池、完整base、合法子集与组合、评价总体及有限期望，在已知统一单项增益下界g>0、覆盖全部所需背景的损害界b≥0时，批量m的保守增益为L(m)=mg−bm(m−1)/2。给定有限且同单位的K(m)=c0+c1m+c2m²、c0>0、c1/c2≥0，在各规模确有合法批次、同一选择规则被界覆盖的前提下，可以精确选择使L/K最大的正收益整数；b>0时严格正收益上限为min(M,ceil(2g/b))，平局取较小批量。相邻差分分子单调，已知有理系数后只需O(log M)次比较；界的取得和有理数位成本不含在该复杂度中。
+
+这一比值只在同一完整政策的真实期望收益≥L>0、0<E[C_m]≤K(m)时给出期望收益/平均成本下界。不能把成功采用条件下的gain与包含失败、NoUpdate的分母直接混合，也不能升级为E[gain/cost]、逐轨迹收益或长期吞吐。真实成本须包括候选取得、训练/编辑、证明、全部评价、通信、整版数据准备、失败、持久采用及后继使用。数据估计必须对可选候选、背景、批量和停止规则同时有效，连续演化另需跨批风险预算。稀疏相互作用图的最大度条件可给线性收益下界，但网络拓扑无边不证明效用无耦合。
+
+原纯有理数运行实际核验2,592个固定假设系数配置、35,451个正收益整数批量及32,859个相邻恒等式，三类不一致均为0；1,075个配置的最优批量小于合法上限，65个相邻平局均取较小值，原单配置搜索比较最多8次。独立整数平方根方法读取全部2,592行，重核完整最优集合、各行L/K/R与2,125个最优邻项恒等式；它未重跑原32,859对枚举或原计数器。主审再被动读取全部规范数据及原执行回执。完整规范行185,224 B，SHA-256为86b9b829c64a668a9f60890bad0b4660b20c055d4d9d1b6b4b5757400276b000。
+
+仓库保留原字节6,577 B参考 scripts/pon_cell_batch_reference.py，SHA-256为48830263e2dfc89dec73a9a4e99e8bfbd0a2ac43fe601de17114d268e9211a05，及只含稳定数学预期与源码身份的 config/pon/fixtures/cell-batch-reference-v1.json。实际Linux运行时间、RSS和环境只在Library原件中保留，不作portable或性能fixture；本次准备没有重跑数学、模型、项目或安全qualification。
+
+完整[条件报告](https://chatgpt.com/library?file_id=libfile_fde3_f-1397fe9d18b081919193b86336e34a86_8da960a3c0b48191a74898256d846263&account_id=personal)、[独立审阅](https://chatgpt.com/library?file_id=libfile_fde3_f-5a9e041be15c81919da6a95e224c6445_8da960a3c0b48191a74898256d846263&account_id=personal)及[证据包](https://chatgpt.com/library?file_id=libfile_fde3_f-6b7af1adeb248191a23421310420dfc4_8da960a3c0b48191a74898256d846263&account_id=personal)已保存。该结果只关闭给定条件模型的批量选择问题；真实Hepta参数、完整政策收益/成本、普通owner、数据可用、Adopt/NoUpdate→NextUse和生产接受仍须独立证据。保留a78并发V31更新及全部原计划正文、其余pins、旧profile/守卫/requirements和生产开关；G1–G5、13项联合共识义务、18项未知参数、9个整体门与HOLD_NO_GO不变。
+
+### 2026-12-16 — Conditional complete delivery and bounded component optimizations
+
+- Add `specs/pon/COMPLETE_DELIVERY_SERVICE_BOUND_V1.md`, the unchanged 10,069-byte `scripts/pon_complete_delivery_reference.py`, and its stable mathematical fixture. State the complete cohort, FIFO/prefix, no-loss, shared-resource, initial-state, clock and credit-envelope premises. Derive staged delivery delay, backlog and required-credit debt without treating a spending cap as a service lower bound. Native-to-model and all 13 joint obligations remain OPEN.
+- The fixed reference passed 24,400 convolution and 19,520 leftover comparisons, 23,400 ordinary FIFO schedules, 70,200 delay checks, 246,240 total/intermediate backlog checks and 70,200 weighted-debt checks. The two-stage cost set is exhaustive; the three-stage set contains 22 selected matrices. These counts are finite arithmetic evidence, not native throughput.
+- Independently collected Colab CPU output (CPython 3.13.18, 9.097 s) matches every stable field of the original local output (CPython 3.12.16, 5.762 s). Source SHA256 is `a04b65a93b1e3e8400693297271ecbf7403fbf9af1e6828d47a834e3b0e44650`; case-stream SHA256 is `a03403ea6e6ce1a095f63ed68720c1d105e36f740fe84be783fd9d180314bfdf`; collected artifact SHA256 is `45d4a7fb64c742aa2d00e575698926e59758afa7ffff0748322703ed3f022966`. Collection and task-owned runtime release were confirmed. Runtime/platform values are observations, not portable acceptance thresholds.
+- Native BEP52 parallel assignment now selects a rarest available unassigned chunk among admitted peers, preserving unknown availability as a hint, manifest-order ties, original verification, session, staging and deadline bounds. A legal two-source TCP case changes the complete source's requests from both chunks to the unique chunk while the partial source supplies the common chunk. Complete payload readback succeeds. The bounded scan adds `O(chunks * admitted peers)` work; no universal WAN speedup is asserted.
+- TPQ1 `sign_statement` uses a private signing-computation helper followed by the unchanged complete canonical final-frame verification. Public `sign_exact_message` still verifies before return. Key, statement, payload and domain checks, provider validation and public verified observations are retained; no unverified public API is added. This removes one duplicate mathematical self-verification, without claiming fault-injection or side-channel qualification.
+- Fixed original/candidate Rust API binaries completed ABBA 8 blocks, 32 runs and 9,216/9,216 valid samples with zero failure and identical fixture transcripts. Pooled descriptive median latency for payload 0/4096/65536 bytes was 297.833/303.924/414.425 us before and 264.164/271.073/401.691 us after. Signed statements remain 176 bytes. All first samples and terminal outcomes are retained. The 64 KiB pooled p95 slightly regressed; samples are correlated, p99 remains unknown, and the 3.07% median improvement in that cohort does not establish a universal 5% performance improvement or chain TPS. Raw-bundle SHA256 is `6442addbd806f0ad2f52e9fa16172a1a1cfc1a1a0b4a5a4d63480e38941c82bd`.
+- Preserve original functional/provider boundary tests and the locked dependency graph. The affected crates' all-target/all-feature strict Clippy, workspace formatting, original source/preflight gates and selected normal TCP/PQ regressions accompany this development change; no whole-suite, public-network, model-quality, Hepta final-use, HIA retirement or production qualification is inferred. Refresh only the current-source identities for the three changed existing Rust files, add the new ordinary scheduling test to the current roster, and update this plan's current pin. Frozen historical source/evidence domains remain unchanged.
+
+### 2026-12-16 — Restore the original HIA frozen signing input after exact-head CI
+
+- Follow-up to `295b477eba51050626328e09c3079babce5c7bdd`: exact-head GitHub run `49931205430` reached original input preparation, then the retained V15 binding correctly rejected the changed `trnm-crypto-primitives/src/pq_auth.rs` before either native ownership backend ran. The first error was `Changed frozen binding input`; parent `1e7671babd419f2c048bd1a706db7d394059490d` had a successful corresponding run `49924006463`. Selected local API tests and current source-integrity checks did not cover this additional frozen HIA closure.
+- Restore that shared Rust file byte for byte to the original 12,902-byte source (SHA256 `536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b`, Git blob `3a38da1061df615b98e46b0d2fd56133f493b4cd`). Refresh only its current corpus pin and this plan's current pin. Keep V15 and all historical frozen manifests, old source domains and qualification records unchanged.
+- The duplicate-signature-verification optimization is now a measured research candidate, not the active shared implementation. Its 32-run/9,216-sample results, including the 64 KiB tail regression, remain valid observations of the frozen candidate binaries; they do not describe current active signing performance. A new binding version with fresh native qualification is required before integrating that candidate with this HIA dependency chain. Do not promote prior qualification by changing a historical expected hash.
+- Preserve the published BEP52 admitted-peer scheduling change, its normal regression, and the complete-delivery conditional specification/reference/fixture without modification. Keep the original repository/source/commit/push gates and all whole-chain acceptance flags unchanged. Original CI must re-evaluate the corrected exact head; this source restoration alone does not claim its native results or whole-chain acceptance.
+
+### 2026-12-16 — Independently reviewed discrete FIFO complete-delivery refinement
+
+- Extend the existing `docs/development/specs/pon/COMPLETE_DELIVERY_SERVICE_BOUND_V1.md` with an explicit per-job service contract. For an empty FIFO pipeline in a common complete job order, `F_i(j) <= max(F_i(j-1), F_(i-1)(j)+ell_i)+c_i` gives `F_m(j) <= max_(k<=j){a_k+S+(j-k)M}`, with `S=sum_i(ell_i+c_i)` and `M=max_i c_i`. An inclusive arrival envelope on every consecutive job interval, `sigma>=1` and `rho*M<=1`, gives `S+(sigma-1)M`. The improvement by one bottleneck slot applies only to this stronger completion contract, not to arbitrary aggregate service guarantees.
+- Preserve the original finite arithmetic source and outcomes: 23,296 positive-cost schedules, 69,984 exact-envelope and 69,984 domination comparisons, 419,904 per-job delay checks. A separate standard-library path enumerator imports neither that source nor repository code: its first actual exit was zero, with 1,320 schedules, 39,780 dependency paths and 15,120 per-job delay comparisons, plus an independent recomputation of 128 original integer-burst examples. It derives the original grid counts but does not claim to rerun the entire original grid or digest. The reviewed 123,188-byte external evidence ZIP has SHA256 `dc6e1aa52c9d72eab9882008ecc3b87edd2563557336924cb406cdcb393cc7e1`.
+- Preserve complete-publication semantics: a separate ready-to-admission bound is required; dependencies, validation, durable state, time eligibility and required verified-score selection belong in the terminal event. A refusal, failure or unknown result is not a completed publication. Initial inventory, work debt, previous age and original absolute deadlines survive an epoch or process boundary. Slot-occupying waits belong in `c_i`; only overlappable readiness latency belongs in `ell_i`.
+- This is conditional protocol research, distinct from the generic service-curve local/Colab campaign and from Rust, HIA, peer, model or qualification execution. Actual minimum service, `sigma`, `rho`, `c_i`, `ell_i`, `eta` and `Delta_pub` remain uncalibrated; the 13 joint obligations, 18 unknown parameters and all whole-chain gates remain unchanged.
+- The candidate is based on `8b55c9a1a4e644fddd93df2bb6bf86b7a007913e`, preserving its complete V32 development prefix, the restored frozen signing source, BEP52 scheduling and all concurrent plan content. Only this existing specification, this sole plan and the matching current plan pin change. All Rust sources, historical frozen bindings and qualification records retain their identities. Normal original preflight and commit/push hooks remain required; this entry is not itself evidence of their later outcome.
+
+### 2026-12-16 — Separate the V32 input entry from the frozen legacy helper
+
+- Source-only follow-up to `3dd837bbce3d42a821c0a7a61dbd5cce9a5db476`: the shared `scripts/ci/hia_exact_ci_inputs.py` had grown to 25,954 bytes for V32 while the unchanged Release V2 bootstrap contract still requires the original 21,176 bytes, SHA256 `6258dfafe4cb04eff073b6bf374a34d3c66aa69186f56af27c7eb72ce1cdf7bc`. Release V3 delegates to that contract, and Worker V10 also uses its exact tools. This is a directly observed byte-contract mismatch; no failing qualification run is invented for it.
+- Restore the original helper exactly, without changing its historical expected hash. Preserve the V32 helper implementation in `scripts/ci/hia_exact_ci_inputs_v32.py`, changing only its tracked self-path. Route the V32 workflow preparation/archive, current runner admission/CI roster and V32 graph-test import to the separate file. Preserve the genuine a78 reference subprocess's original helper import, every graph/test body and the 22 compiled-input roster.
+- The source split fixes the overlapping helper identity only. Original Worker admission still binds the genuine historical global Cargo manifest/lock, and older Release contracts still require 28 members and the original lock. Those contracts are not converted into acceptance of the 29-member V32 producer, and no old receipt is relabelled. Their current-graph migration remains a separate versioned obligation.
+- Preserve the complete FIFO/V32 plan prefix, all Rust/Cargo bytes, frozen manifests, graph constants, source guards and production flags. Only this plan's existing current corpus pin changes; that corpus contains no pin for either CI input entry. This source-only review does not execute repository code, compiler/native/model/peer work, tests or qualifications, and does not promote prior successful runs to this new source identity.
+
+### BEP52 storage source-work 累计 owner：生产接口来源与普通证据边界（2026-12-16）
+
+本次在真实 `b77f9783e0b8c6dfbfda4770347f9082ff5f9f54` 基础上增加 `CellBep52StorageSourceSessionV1`，通过 `cell` / `bep52_storage` / `peer` 三层现有入口导出。该对象借用不可变成员 binding roster，并在同一对象内保留原 `CellBep52PeerSessionV1` 与原 `SourceWorkBudget`；成员切换、重复调用和已记录拒绝不重新取得预算。合法服务调用沿用原 storage readback、chunk 验证和 wire 路径，调用者仍须提供已有 authority 认可的 manifest。profile `cell-bep52-pinned-storage-source-work-v1` 仅定义字节传输范围，不提供模型版本/runtime admission、TCV1/CTS1、FinalUse 或共识权限。CPU 检查仍为原 Linux cooperative thread-CPU scope；监听等待及调用间的调用者工作不在该采样范围，不能称为硬 CPU/RSS 限额或全生命周期计量。
+
+已完成的普通实验属于固定 `b63d62855fbd6cb7d7217f010e3f629442eba2ec` 派生七路径候选，实际 Rust 树 `97b3857de9c5abfb673e3374fdb162187ce6c1b0`。本次四个生产 Rust 文件与该实验真正 rustfmt 后编译的字节逐项相等；普通观察为同机 loopback 两个 source owner 各持有四个合法成员、同一 owner 跨成员保持 session/source-work。每个 holder 实际记录八次 source chunk load 和 64 MiB 保守 read-reservation credits，后者不是实测磁盘 I/O。完整八成员经过 typed 张量路径重组为原 4,760 B safetensors，11 个 F32 张量、920 个 unique 参数，SHA-256 `62587a64a37df88dd75b0850c9a790ef753aaf4aa33260e1df7811f4af7b7cb0`。该次 owner 实验没有新的模型 forward。冻结完整数据包为 385 成员、13,780,756 B，SHA-256 `6a1fc5848416421cf097a925c420a862abaf502969a518a6b2f0fc20aa97a148`；完整字节与命令读回及独立 SQL/WAL/typed 读取均另有记录，旧失败保留。
+
+以上 b63 结果不重标为本次当前源码结果。`b77f` 派生生产接口仍须新的实际构建、精确 source/tool/registry 前后围栏和普通 owner 调用验证。这里不添加 Cargo 自动 example，不改 Cargo.toml、Cargo.lock、V32 graph baseline、PQ 恢复、rarity 路径或历史 expected hashes；普通 observer 的外部 harness 仍是独立设计，尚未实现或运行。现行 corpus 仅更新三个被修改生产模块及本计划的实际 blob；其余 pin 和字段保留。旧 generic inventory 的 donor/current consumer 迁移、旧 Worker 303 项与 Release 28 包合同在当前29包图上的版本化资格、完整 native/Worker/Release 接受均继续分开记录未闭合条件；这项接口不构成跨主机 BT、WAN、独立故障域 DA、模型质量或生产激活证明。
+
+
+### 2026-12-17 — Adversarial system audit, storage DHT integration and current-source repair
+
+- Review the original native baseline `e343c402d7a6af5db47e149692526aa3e253ddcd`, the subsequent 42-path V37 delta through `61e9e73113653c23fc53e6dba5e8bd68a1a08577`, and the six-path bounded-source increment `6cdea8ee23610baa3d9466771ffb578d9f46554a`. Preserve the complete 1,751,705-byte latest upstream plan prefix and the existing integration candidate into main. The current workspace has 29 packages; current truth, 13 joint obligations, 18 unknown parameters and all production/PQ/Hepta FinalUse qualification flags retain their original status.
+- Add the subordinate [system audit](specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md). Keep component implementation, exact-source native execution, frozen historical evidence and conditional mathematical claims distinct. The old `main` snapshot is not the latest development implementation. Current Hepta source `215ae819345d0211b512edcbfbe59a03176ee4b8` has real owner/learning paths but does not inherit the historical adapter's Chain pairing.
+- Connect validated Storage V2 bindings and complete release members to the original private DHT query/lookup engine. Preserve current plan/loader checks before network effects, the same reservation/deadline/cancellation/cost accounting, and query-ID reuse controls. The 20-byte DHT route remains a hint; full 32-byte metadata, mapping and payload checks remain on receipt. An original API compile probe fails before and succeeds after; the first exact component candidate passes all 997 DA library tests and strict Clippy. Latest-candidate revalidation is recorded separately in the audit evidence summary.
+- Repair only reviewed current correspondence/hash-use/authority/root source maps and independent pins. Preserve semantics, frozen historical records and all false/null qualifications. The V37 root map checks 46 declared sources and retains explicit rejection of the earlier `493fce2a...` and e343 `876d050d...` snapshots. Correct the v3 actual/v4 proposed Hepta packet documentation and generated 29-package summary.
+- Repair the two retained exact feature rosters to the seven explicitly declared current node features. For throughput and both original workspace all-feature build checks, recover the original pinned selfhost compiler outside source, verify actual E3 bytes, fixed points and unchanged inputs, then explicitly export the compiler environment. Preserve strict all-feature Clippy and separately identify default-feature libtests. Retain V32/V33/V37 native build outputs, failures and source identities; compiler/static-library recovery alone is not full-cold or whole-chain qualification.
+- Preserve fresh e343 native evidence: 96 arms/576 checks (including 96 prechecks), five zero-work bridge tests with 88 native calls, and 231 default crypto tests. All forged transcripts are rejected. The measured full-rank from-zero receiver/construction ratios 12.81/9.51/4.39 expose a conditional cost asymmetry, not a successful forgery or a universal adversarial lower bound. Repeated arithmetic-hot refusal is not fresh-node service.
+- The intermediate 61e9 candidate repeats all 997 DA tests with zero failed/ignored and passes strict component Clippy. The x86_64 node/mvcc all-targets/all-features strict Clippy, formatting and both Cargo graphs also pass after exact compiler and complete source preparation. Three of nine existing native root tests execute real ML87/SLH sign/verify and the selected joint rejection paths against fixed OpenSSL 3.5.9; each passes one, ignores none and filters eight, with original result readers passing. Preserve the unchanged 9,170-file source interval. This lane did not execute default node/mvcc runtime tests, the complete root suite or ARM HIA; the ARM matrix remains and requires its own qualified target.
+- Trace public V3 admission through the actual full verifier. Existing signature, admission work, spent-cookie, shared grant/queue/CPU and exact-negative-cache controls prevent treating a local cost ratio as an unbounded remote attack. Fresh traces are conditionally reachable on an ordinary unowned Node after those gates. Existing from-zero TCP tests use 8-bit admission; the development default16 end-to-end cost and honest-service experiment remains OPEN. No WAN denial of service is claimed.
+- Add [conditional Cell availability bounds](specs/pon/CELL_AVAILABILITY_CONDITIONAL_BOUND_V1.md), the exact reference and stable fixture. Prove fixed-missing-set sampling and the largest-domain failure criterion; retain the selection-order, correlation, padding/header and version-closure assumptions. Local and HeptaRuntime Colab results match with stable digest `0ab3eb7f8f3888f7fdb9bc3543459accaa675f5e7fd0d4521d29504ffe3232eb`. The reference's 284 cases/four layout checks and independent 505-case/729-placement enumeration do not measure a live network or continued custody.
+- Continue to require same-version Hepta installation/next-task use, adversarial work qualification, real independent-domain retention/repair, four separately measured throughput axes and full PQ authority/lifecycle composition. Do not change historical HIA expected hashes to conceal current-graph qualification gaps. Preserve failed observations and the normal source, commit and push gates.
+- Revalidate the final 6cdea combination against the unchanged upstream source owner and ten audit DA paths. Four new real TCP/CAS cases cover cumulative cross-member work, error retention, cancellation latching and invalid roster/member bindings. The entire DA library passes 1,001 tests with zero failed, ignored or filtered; the test bodies take 85.34 seconds. Both strict component Clippy commands pass. This ordinary eight-member source owner grants no complete-version retention or execution authority, and cooperative source-work metering is not a hard whole-process resource bound. Preserve the original e343/61e9 observations and all failures.
+- Repeat the original x86_64 node/mvcc all-targets/all-features strict Clippy on the final 6cdea sixteen-file native capsule: exit 0 in 41.141853509 seconds; original formatting gate also passes. The independent copied target shares no writable inode with the previous target, and all 9,173 sampled source files remain unchanged. Actual compiler/provider identities are rechecked; the earlier fixed-point/provider smoke and three selected 61e9 crypto runtime tests are explicitly inherited, not re-executed or relabelled. The 248 current-source/negative tests plus 31 feature/helper controls pass on the 6cdea candidate.
+- Add the subordinate [finite-work cost and noise refinement](specs/pon/FINITE_WORK_PROFILE_COST_AND_NOISE_V1.md). Independently reviewed source counts separate successful scalar-reference work (458,752 matrix-operand multiplications), late full-replay refusal (327,680), and the cached producer (262,144 once plus 327,680 per completed challenge). Internal trace hashing absorbs 131,120 bytes before padding; the wire proof remains 49,188 bytes. These counts exclude non-product costs and do not bound an optimal adversary or prove useful training.
+- Prove the fixed-tile finite-noise marginal distinction under an ideal fresh random oracle, successful canonical rejection sampling and nonadaptive selection: with phi=product(j=1..8)(1-q^(-j)), q=4294967291, total variation from a uniform square matrix is at least phi*(1-phi), approximately 2.3283064392492e-10. The actual small-field reference enumerates 659,624 matrix pairs in seven cases; an independent rank-stratified implementation matches all exact total-variation/event fractions and the actual-field lower bound. Preserve the difference between a lower-bound witness and a reduction error upper bound, shared factors across tiles, and the absence of a forgery, profitable shortcut, quantum or whole-chain security conclusion.
+- The separately preregistered default16 ingress experiment reached preparation only. Automatic safety review stopped the action for `possible cybersecurity risk`; no Rust build, receiver process, native sample, adversarial request or honest request ran, and no retry or alternate execution followed. Retain the execution-status and preregistration hashes in the audit summary. The default16 end-to-end cost and honest-service gate remains OPEN_REVIEW_BLOCKED, with all original admission controls unchanged.
+
+### 2026-12-17 — Exact finite product-noise marginal refinement
+
+- Extend the already published `4656e52f9a6cdabf169508ea0ceaea3c5f902346` audit with the subordinate [exact-noise specification](specs/pon/FINITE_WORK_PROFILE_EXACT_NOISE_V1.md). For independent uniform square factors over any finite field of order q>=3 and dimension r>=1, prove exact total variation phi_r(q)*(1-phi_r(q)). Weighted image-containment counting establishes normalization and rank-density monotonicity; the corank-one density exceeds one, so all singular points have surplus mass and only the invertible set contributes the deficit. Preserve the earlier lower-bound statement and its executed matrix-pair enumeration unchanged.
+- Include the sharp binary-field edge: TV=phi*(1-phi)+2*(1-2^(-r))*phi*max(0,1-3*phi). At q=2,r=3 the additional mass is 147/16384, yielding 3759/16384. Two independent rational counting implementations check 96 and 30 parameter pairs, plus the stated current-prime comparison; the seven previously enumerated cases match. A standalone distribution reference preserves the second method and reproduces its 30 case objects; this portability run is not counted as a third independent mathematical implementation.
+- For the unchanged PNW1 q=4294967291,r=8 fixed-tile law, the earlier approximate value 2.3283064392492e-10 is now the decimal approximation to the exact marginal distance. Retain ideal fresh random-oracle, successful canonical rejection sampling and fixed nonadaptive tile/challenge assumptions. This is not a bound on joint/adaptive/full-oracle-view protocol reductions, work cost, quantum hardness, useful model gains or whole-chain safety. All production source, codec, mining rules, native evidence identities and false qualification flags remain unchanged.
+
+### 2026-12-17 — Current QROM observation repair and retained CI failures
+
+- Follow the published `4656e52f9a6cdabf169508ea0ceaea3c5f902346` and `04d074b70d66b9aa1d350e584f8443c2a1480e97` increments with the separately reviewed [December 17 current source observation](../../evidence/pon-w1-qrom-semantics-current-20261217/README.md). Fix only stale current identities and their independent downstream mappings/descriptors. Preserve the three November reports, all historical jobs, original named rosters, exact per-file bounds, 2 MiB cap, current-use withdrawal and false qualification flags. The workspace delta adds only a local crate/edge; the separate zkVM host lock includes real third-party crypto upgrades. Six unchanged selected RISC Zero package identities do not prove whole-graph dependency equivalence.
+- Execute the original implementation and closure rosters: 79 and 110 pass. The final original profile, upstream, route and hash-use suites pass 39, 14, 28 and 33 respectively; commands overlap and are not a unique summed total. Retain the profile's first 1 failure/1 error and correct its independently reconstructed descriptor identity; old descriptor refusal remains. No Rust, dependency lockfile, or prior sixteen-file native component input changes in this source repair. Final combined source gates and later remote CI remain independently required.
+- Add actual Hepta `215ae819` artifact payload evidence: original locked/offline just/nextest, five selected tests pass, none selected-skipped, 149 unselected; 10,561 original Git files retain bytes and modes. Actual local CAS, signed binding and durable recovery use synthetic payload/OPE fixtures. No model forward or current Chain FinalUse is inferred. Preserve the first missing-tool failure and the post-hoc JUnit reader correction without re-running the tests.
+- Retain actual HIA CI outcomes: six static ARM controls precede a historical cell-source rejection; CHB1's original Rust selector and E3 bootstrap precede its historical Rust-subtree rejection. These predicates already existed at e343. Their current native domains did not execute; the separate x86-only backend limitation remains. Older Worker/native locked-graph qualifications and genuine current execution failures require distinct diagnoses, not historical-pin substitution or removed runners.
+- Clarify the whole-noise support alongside the [system review](specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261217.md): a 64-by-8 times 8-by-64 factorization has at most q^1024 output matrices out of q^4096, so its full-matrix total variation from uniform is at least 1-q^(-3072). This conservative support bound is not the exact joint distance, a transcript attack, or a refutation of a conjecture explicitly formulated for correlated low-rank factors. The tiny fixed-tile marginal distance cannot be substituted for a joint/adaptive security loss.
+
+### 2026-12-17 — Replicated Cell domains and fixed-task product accounting
+
+- Add the subordinate [replicated-domain specification](specs/pon/CELL_REPLICATED_DOMAIN_BOUND_V1.md). For one authenticated k-dimensional MDS(n,k) codeword and a common domain universe, prove exact survivor-union/lost-support equivalence and the dual condition that every n-k+1-label subset spans at least f+1 domains. Derive both necessary count bounds, the conditional all-stored bound m>=n, and the exact uniform-size-f mean-loss identity. Total count and mean loss do not replace worst-case placement checks.
+- Preserve the original preregistered reference source, manifest and result bytes. One primary execution examines 337,098 labelled placements and 118 profiles; a separately preregistered implementation examines 174,812 nonempty-support placements and 114 profiles. All 456 common result fields agree. The primary includes empty supports and one additional D=1,n=4 grid; those ranges are not mixed. The later dual-count proof uses only existing-result readback and is not a third independent enumeration.
+- Prove the exact examples m=6 for D3/n3/k3/f1, m=12 for D3/n6/k4/f2, m=7 for D4/n4/k3/f2 and m=3 for D4/n2/k1/f2. In the RS(6,4) case, a cyclic placement and a colocated placement can have the same total count, replication degrees and average loss while only the cyclic placement survives every allowed failure set. Retain distinct version/codeword/encoding-row identities and the same-global-domain quantifiers for whole-version recovery.
+- Count m as shard-index/domain incidences. A conversion to physical bytes requires equal-size independently materialized shards and explicit padding, header, deduplication and compression assumptions. Shared-domain probabilities do not generally multiply. No actual retention, public swarm, timely fetch, model installation or production qualification is granted.
+- Add the separate [fixed-task product accounting](specs/pon/FIXED_TASK_PRODUCT_ACCOUNTING_V1.md). For one PreparedTask reused for M completed challenges of exactly the same A/B/task, the reference count is N^3+M(N^3+2N^2R), while the distinct fixed product remains one. A deliberately defined deduplicated reference credit gives 4/(4+5M) at N64/R8. Independent source and six-row exact-arithmetic review confirms the count; it is not measured energy, time, NDU, model value, a stopping distribution or a work-hardness bound.
+- Preserve the full 587d00b plan prefix, all existing mathematical evidence and historical source qualifications. Only these new reference/specification/evidence paths and their reviewed current corpus bindings change. No Rust, HIA, dependency lock, native input or original CI gate changes. The earlier 4656 V37 workflow success and the later 587 V37 actual Node-suite failure remain separate observations; neither this mathematical increment nor a source-integrity pass resolves that runtime failure or the V25 witness-signing deadline requirement. All whole-chain, Hepta FinalUse, public-WAN and PQ qualification flags remain unchanged.
+
+
+### 2026-12-18 — Current-source joint review, dependency inventory and actual Cell observations
+
+- Add the subordinate [full-system review](specs/pon/ADVERSARIAL_SYSTEM_REVIEW_20261218_ZH.md), [Hepta/Cell current-pair review](specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md), [joint source review](specs/pon/JOINT_CURRENT_SOURCE_REVIEW_20261218.md) and [RISC Zero declaration review](../security/RISC0_ADVISORY_REVIEW_20261218.md). Freeze Chain `523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b` and Hepta `1c9bba2f4add855f5f47bde99d340bad3b7ab731`; do not relabel historical Hepta or native HIA results as current-pair qualification. Keep this file as the sole plan and preserve the deliberately empty root README.
+- Repair the genuine 23-path joint current-source drift with an explicitly selected V2 map and independently pinned review. Only the actual lockfile/local prepare-boundary edge and default-off node HIA feature additions change the reviewed source map; all 162 registry entries remain equal. Preserve both old maps, old selectors and old refusal behavior. Preserve all 40 original test method ASTs and add 14 controls; 54/54 pass, and the CI exact-command control passes. V2 check remains HOLD; require-qualified still refuses with exit 3. All 13 proof obligations, 18 unknown environment parameters and 16 unknown cost points remain open.
+- Extend the existing RISC Zero withdrawal owner's declaration coverage with a static Git Cargo inventory and 18 independent passing controls. The retained 2026-12-18 07:36:07 UTC observation reads 69 of 119 paths, reports 50 absent historical/fixture paths, and observes 35 repair-family entries across 7 research lockfiles; these repeated package records are not 35 distinct vulnerabilities. Keep current-use refusal, original historical receipts and all dependency locks. This inventory does not complete migration, prove runtime reachability or reproduce an exploit.
+- Execute the original complementary two-source complete-release test on unchanged current native inputs: 1 PASS in 2.79 s test-body time. Execute the original fixed six-case release observer: 6 cases / 12 phases PASS, all typed outputs checked, both wire ledgers reconciled, the same owner/deadline retained. Cold and warm each verify 75,499,704 bytes; complete-phase wall sums are 3.810721854 s and 3.101305244 s, yielding 18.89461665 and 23.21671778 MiB/s. Warm has zero new network bytes/connections. Retain the full current observation even where lower than historical measurements; different inputs/platform conditions are not a controlled regression comparison. No WAN, model efficacy, continued DA, CURRENT or FinalUse qualification is inferred.
+- Locked Cargo metadata (29 workspace / 186 resolved packages under the selected default features; 191 entries retained in Cargo.lock), original full-workspace formatting, and data-availability all-target default-feature strict Clippy all return zero. The two native commands preserve all 1,802 workspace file digests. This is selected ordinary component evidence, not all-feature/full-workspace runtime acceptance. Retain [native raw observations](../../evidence/system-audit-20261218/README.md) and the [Library recovery checkpoint](https://chatgpt.com/library?file_id=libfile_fde3_f-5880ad89dc708191bc43a5775a29b14e_8da960a3c0b48191a74898256d846263&account_id=personal), including actual failures and source snapshots.
+- Keep the native fork/credit, complete validity, operation/revocation history, PQ lifecycle, independent custody, exact latest Hepta learning/ordinary-next-use, HIA retirement and production gates unchanged. Prioritize actual current-source CI, a same-task/same-owner one-generation Hepta run, retained-proof migration, independent-domain recovery and separate ledger/compute/model-data/useful-learning measurements. Conditional architecture comparisons do not install another consensus engine or activate production.
+
+
+### 2026-12-18 — Sharp rectangular product-noise law and independent arithmetic readback
+
+- Follow the published `686280f0a8192d657eeb6c7d3b29471f2b0cc665` audit with the subordinate [rectangular-noise theorem](specs/pon/FINITE_WORK_PROFILE_RECTANGULAR_NOISE_V1.md). For independent uniform m-by-r and r-by-n factors, prove the exact minimum support-point fiber count |GL_r| and the necessary-and-sufficient criterion q^((m-r)(n-r))*phi_r>=1 for total variation to equal uniform mass outside rank<=r support. Include r=0, full inner dimension and the sharp binary-field exception. Preserve both earlier valid square-marginal and whole-matrix lower-bound statements.
+- Derive the full rank-stratified fiber formula and exact TV including internal deficits when the criterion fails. At the unchanged N64/R8/q4294967291 abstract law, the exact complement is q^-4096 times the rank-zero-through-eight count, with leading codimension 3136. The approximately 1.09113054559e-30209 complement is a finite probability statement, not security bits, an attack or a protocol reduction error.
+- Retain the actual [mathematical observations](../../evidence/rectangular-noise-20261218/README.md): 2,680 exact rank-stratified cases pass; a separate direct multiplication/histogram algorithm enumerates 619,265 factor pairs in 13 cases, all exactly matching. A separate 175-check proof/source/result readback does not rerun either experiment and verifies the current prime's finite-field domain. State algorithmic cross-checking without claiming independence of all assumptions or operators.
+- Preserve raw source, result, receipt, reviewed draft and review identities. Add explicit publication mappings and current corpus pins; do not overwrite historical qualification. No Rust/HIA/Cargo/native-input changes or native retest are implied by this research increment. The original full-source, staged and exact-commit push gates still apply.
+- Independent-uniform-factor and fixed-observation premises remain explicit. Winning-nonce conditioning, deterministic hash expansion, joint/adaptive transcripts, optimal work cost, useful learning, quantum security, all 13 joint obligations, 18 unknown parameters, 16 unknown cost points and every production/whole-chain acceptance flag remain open or unchanged.
+
+
+### 2026-12-18 — Current Hepta caller, full Cargo coverage and precise CI failure diagnostics
+
+- Extend the [Hepta/Cell review](specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md) with 39 exact source records and an explicit current-pair startup diagnosis. The standard `1c9bba2f` Agentd/worker does not accept Chain's Cell-v2 handoff argv or install the existing shared learning composition. Preserve the real historical receiver at `b93b7c3` and the observed `fix/hepta-pn-cell-closure-20261031` head `4c93a64`; this line diverges from main and still expects nested host-v1 where current Chain requires host-v2. Current integration needs an explicit source/binary/schema migration and original owner inputs. Do not erase existing implementations, assume live owners absent, or relabel old binaries as current-main qualification. NoUpdate retains its bundle but still needs actual retained next-use.
+- Complete the unchanged Cargo roster's static read coverage: 119/119 actual files match their Git objects at `427c6f17`; the original 69/119 observation remains unchanged. Thirty-five formal research package records are exactly the same; restored historical copies add 35, for 70 repeated declarations rather than 70 distinct vulnerabilities. No Cargo, reader, security-owner or budget change occurs. Retain [complete coverage and caller evidence](../../evidence/system-audit-followup-20261218/README.md).
+- Restore only two missing fixed non-Cargo owner inputs (267,346 bytes). After all 25 fixed inputs match original pins, execute the original static `w1_upstream_security.py --require-current` once: actual exit 2, `KNOWN_AFFECTED_SELECTED_PROFILE`, and an eligibility refusal. Preserve earlier missing-input outcomes. This reaches the existing withdrawal decision; it does not run a backend, freshly verify a proof, remediate the profile or grant qualification.
+- Read the actual 587 V37 Node-suite failure and same-head V25 PASS logs. The specific V37 failed test/context remain unknown because the archive download returned UNKNOWN/HTTP403; do not infer a runtime cause from V25 deadline requirements or old frozen-source rejections. Keep that actual runtime failure open and retain the access failure, exact artifact identity and existing raw logs.
+- Repair only V37's nonzero-result diagnostic text using actual context, original command/log locations and recorded identities. Bound failed test names to canonical actual-registry members; use explicit unknown when evidence is absent. Preserve result schema, execution argv, features, original ignored roster, timeouts, actual success predicate and all frozen authorities. Final V37 Python controls pass 24/24 (18 retained plus six new), V39 input/domain controls pass 12/12; the original runner AST is unchanged when the diagnostic addition is removed. No Rust Node/M12/HIA suite is rerun or claimed fixed by these formatting controls.
+- Keep all runtime/cryptographic/lifetime/Hepta/public-WAN activation qualifications unchanged. The original six-case Cell observer remains completed evidence, while larger window/peer/WAN/continuous-version matrices remain unexecuted. Proceed with the normal complete-source, exact staged and exact-commit push gates on this integrated candidate.
+
+### 2026-12-18 — Preserve concurrent native integration and recover exact audit inputs
+
+- Preserve the actual concurrent `f8b26a32b3767600c15be1167bf76b5dc7eb4a04` and its successor `5e5fe2404fe344e21b30c90c4477924b62e5d4a3`, including V40 dispatch, opt-in V41 payment carrier, V42 settlement producer and explicit current V4 joint-source selector. Keep all historical source selectors and their refusal behavior. Original-equivalence, selected payment and exact-a40 default-suite observations remain attributed to their original owners; this audit does not re-execute or transfer those observations to new combinations.
+- The V3 merge reached an actual 2,791-blob HOLD check and 68 passing controls. The subsequent V4 controls passed 78/78, with check exit 0/HOLD, qualification refusal exit 3 and the exact CI-command control passing. The final V4 corpus refresh was not confirmed before the executor went offline. Preserve that boundary and the temporary checkout loss; all saved workspace logs and bundles survived.
+- Recover the validated local `9accfe7a989f23aa47ed1a9cb490037da01920c8` audit bundle on top of the latest `5e5fe240` candidate, preserving both development and audit contents. Recheck actual current bytes, original corpus and staged/HEAD push gates before normal publication. Retain interrupted and failed observations. No force push, production activation or retrospective qualification is implied.
+- Keep native performance and Cargo observations attached to their original `523f1bf1` identities. Complete current consumer/15-feature-context, settlement carrier, performance, cross-target, full learning, proof migration, whole-chain PQ and all global gates require their own evidence.
+- Make the rectangular-law summary domain explicit: q>=2 is a prime power, m,n>=1 and 0<=r<=min(m,n). Its detailed theorem already has these assumptions; all original mathematical result bytes remain unchanged.
+
+### 2026-12-18 — Complete public recovery-checkpoint replay in HIA V45
+
+- Add the separate [V45 checkpoint producer](../../hia/platform/generation_streaming_checkpoint_v45/README.md) for the original public `recovery_checkpoint_v3()` method. It performs one complete read transaction, retains the original context and checkpoint SHA-512 domains, and publishes sequence plus 64-byte root only after the actual COMMIT acknowledgement. Preserve the original method's absence of recovery-fence validation and its unchanged outer committed-checkpoint fallback. Public open/schema initialization remains a separate Rust path.
+- Execute the fixed 96-case inventory on both Direct and pinned Selfhost: each completes 11,575 actual native calls, 57 successes and 39 typed Invalid refusals. Retain actual normalized objects, archives, final ELF relocated-text readback, all 73 source and 23 observer inputs, and the through-end source interval. The matrix includes full lifecycle replay, stale and foreign outer fences, external appends, 181-record crossing, a 4,096-byte settlement wire, and original schema/journal/state error precedence. Preserve the earlier fixture and bookkeeping failures with their original bytes.
+- Execute the genuine `a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c` public Rust method for all 96 cases on ai395, using exact Rust 1.95, the original opt-level 0/debug-info 2/checks-enabled profile and strict Clippy. The new caller uses an identity-checked ended dependency cache while preserving every prior executed artifact. Reopen the actual original source, locked registry, caller, dep-info and ELF in strict comparison; both native backends match both returned fields, the complete persistent database, typed errors and unchanged outer fence.
+- Keep the initial exact-byte comparison and the fresh comparison after the comparator's EOF-only formatting correction as distinct receipts. All 17 source/metadata/wire refusal controls pass; these controls do not replace native execution. Register only this new producer and preserve the V22/V44 contracts. Real M12/Node carrier integration, full current combinations, physical failure injection, cross-target/performance, default activation and whole-chain Rust retirement require their own evidence.
+
+### System audit reconstruction and bounded V6 acceptance — 2026-12-19
+
+Baseline: `358568c4b1c409bb6aea861235f0a465dca8cc5d`; this reconstructed candidate retains separate execution provenance.
+The native V6 target contains six original tests and one two-generation PNW1 lifecycle test.
+Attempt 1 recorded six passes and one test-lifetime failure after normal parent-based cleanup; production code was unchanged.
+The child-only correction preserves claims, fees, 204 packets, nonzero parent, cold recovery and expiry/refund checks while asserting the expected cleanup.
+The corrected seven-test command, focused strict Clippy and format check passed with 1,837 monitored source hashes unchanged at every step.
+Historical CHB1 and ARM64 donors retain their own identities; wrapper controls confer no current native or whole-system qualification.
+Existing paging, the 16 GiB complete paged-union bound, new RISC Zero 3.2 evidence, remaining migration scopes and 13 open obligations/18 unknown parameters remain separately classified.
+See the [reconstructed public audit note](specs/pon/system-audit-20261219-8d0f/README.md) and retained complete command records for the acceptance boundaries.
+
+
+## 2026-12-19：普通 Worker 的 HIA 输出判定与任务资格接入
+
+本轮在既有 `feature/chain-hia-native` 整合基线上完成两个可执行 HIA 单元，并接入普通 `trnm-worker-agent` 的真实调用链。`StandardProofAdapter::verify` 使用借用原 UTF-8 的输出判定，TEE/ZK receipt 适配器沿用既有调用顺序与原因码；`assigned_skip_reason` 保持状态优先、`None` 与空 worker 的区别以及 UTF-8 字节精确匹配。显式 `worker-decisions-candidate` 与 `TRNM_WORKER_DECISIONS_PROFILE=selfhost` 共同选择固定编译器产出的两个无导入原生对象。
+
+本轮验证结果：模型输出判定 5 个测试、5,640 次原生调用通过；任务资格 Selfhost 8 个测试通过，Direct 7 个通过，唯一跳过项是既有 Direct 测试包装器的一 MiB 范围限制；实际完整原 Worker 的 4,091 案例对照与原始回归通过。普通 Worker 默认 390 个、选定 HIA 393 个单元测试全部通过，两种构建各 10 个集成测试通过，既有测试没有删除。两种构建的严格 Clippy、全工作区 rustfmt、七项真实构建脚本选择/拒绝检查，以及 28 项分支边界、43 项源码完整性测试通过。
+
+原生输出判定与任务资格代码分别为 15,678、35,601 字节，均在普通 Worker、测试配置 Worker 和单元测试 ELF 中进行完整代码段比对，并确认处于只读可执行加载段。来源清单覆盖实际 HIA 依赖、组件注册、固定工具链、归档和 Rust 调用方。历史基线及既有失败记录保持原样，当前源码指纹按实际暂存对象更新。
+
+本轮新增后 HIA 清单登记 1,096 个源文件、558 个既有内核单元与 238 个原生基础单元。M10 继续按部分迁移管理，26 个原 Rust 包均保留，退休接受数为零。任务资格封装目前复制三段文本到一次受检分配，分配失败和性能等价仍需单独验证；其他目标平台、旧 Worker 原生配置组合及默认启用沿用独立验收要求。
+
+实现与复现命令见 [Worker decisions 说明](../../hia/platform/worker_decisions/README.md)。本轮真实执行结果、源码与日志归档见 [验证报告](../../hia/qualification/worker-decisions-20261219/report.json)。下一项继续接入现有 adapter retry/backoff HIA 策略，以完整活动 Worker 为对照，保持零等待时不调用 sleeper 的真实行为。
+
+
+## 2026-12-19：普通 Worker 的 HIA 重试与退避接入
+
+显式 Worker decisions 配置增加 adapter retry policy 第三个原生入口。实际事务循环与 LLM 循环使用固定编译器产出的 HIA 饱和指数退避和重试判定；17 字节请求与 9 字节响应使用栈缓冲区，零延迟不调用 sleeper，终止结果、永久错误、最后错误与等待顺序沿用原有语义。四个原始函数以仅修改标识符的方式保留，原始调用闭包只可到达原始 helper，并由冻结函数摘要及负例检查约束。
+
+完整活动 Worker 的独立对照覆盖 814 组全宽数值、1,380 条 LLM 轨迹和 2,049 条事务轨迹；普通 Worker 的默认与 HIA 两种构建另行执行完整测试名单、严格 Clippy、格式及七项构建选择/拒绝检查。实际已执行结果、三入口机器码和源码记录见 [重试接入验证报告](../../hia/qualification/worker-retry-decisions-20261219/report.json)，复现方式见 [活动重试对照说明](../../hia/src/worker_agent/ACTIVE_RETRY.md)。此次接入沿用现有 HIA 策略内核，历史迁移基线保留，由增量调用方清单登记真实消费者；26 个原 Rust 包及默认启用、跨平台、系统资源所有权的验收仍继续推进。
+
+## 2026-12-19：普通 Worker 的完整工作流模板接入 HIA
+
+普通 Worker 的 `workflow_ops::commit_template` 与 `reveal_template` 已接入第四个 Selfhost 入口 `trnm_worker_workflow_templates_hia_v1`；模板字面量、数字格式和转义均由现有 HIA 内核产生。公开调用路径保持原行为，原 Rust 实现保留为严格源码对照。完整模板支持超过 1 MiB 的输入，边界层只负责有界内存分配、帧传递及结果检查。
+
+验收要求保留全部默认测试，新增三项 selected 配置对照，且三个重试对照在两种配置中均执行；原生四入口必须在实际 Worker 与单元测试 ELF 中逐字节一致。当前完整结果、构建配置检查和失败历史见 [工作流入口验收记录](../../hia/qualification/worker-workflow-decisions-20261219/report.json)，调用契约见 [工作流模板说明](../../hia/platform/worker_decisions/WORKFLOW_TEMPLATES.md)。
+
+此次接入不改变已有包退役记录；完整 Worker 原生化、跨目标等价和其他独立 Worker 配置的组合验收继续推进。
+
+## 2026-12-19：普通 Worker 的无固定长度上限诊断截断
+
+新增版本化 HIA 内核 `adapter_error_truncate_v2.hepta`，保留原 v1 历史实现。v2 完整检查 UTF-8，以 Unicode 标量计数，按原 `max_chars` 截断并输出完整总数，移除旧内核的 64 KiB 输入限制和固定五位十进制总数字段。普通 Worker 的 stdout/stderr 错误诊断路径通过第五个入口调用该内核，原生契约或分配失败显式报错，输入、原有调用次序及错误正文保持原语义。
+
+当前与此前完整 main 的两层逆换保持两个历史整文件标识不变；原生测试包括超过 1 MiB 的输入与输出，普通消费者增加三项两配置共享对照。完整测试、五段原生代码逐字节比对、构建配置检查和保留的失败历史见 [诊断截断验收记录](../../hia/qualification/worker-error-truncate-decisions-20261219/report.json)，调用契约见 [诊断截断说明](../../hia/platform/worker_decisions/ERROR_TRUNCATION.md)。
+
+迁移清单新增此版本化基础，既有包退役与全链原生完成门槛保持逐项验收。
+
+## 2026-12-19：恢复原始 Worker 对照的真实依赖快照
+
+四个既有原始实现对照构建器改为从固定历史 Git 树读取 Cargo.lock，并同时核验同树完整 main.rs。原锁文件、原始函数及完整文件标识、依赖图投影逻辑保持原值；当前依赖锁另行记录，构建前后均复核。缺失历史对象或存在来源覆盖时明确拒绝。
+
+工作流原文恢复器还核验完整的追加测试尾部，以保持既有修改拒绝断言。真实原始 Rust 对照、Direct/Selfhost 值比较以及早期失败记录见 [原始对照兼容验收](../../hia/qualification/worker-original-lock-20261219/report.json)。这一批完成对照重建兼容性修复，后续消费者继续使用相同原文与依赖基线。
+
+## 2026-12-19：Worker 时钟构建与当前工作区包清单对齐
+
+时钟构建预检使用独立版本的命名清单，逐项核对当前 29 个包的名称、路径、版本及 Cargo 工作区成员。既有 28 包预检保持原字节；新构建记录使用 trnm.worker-clock-build.v2。原时钟 ABI、HIA 转换内核、平台构造器和原始 now_ms 对照保持不变。
+
+13 项来源与预检控制、6 项原有原生测试及 682 次 Direct/Selfhost 调用的实际结果见 [时钟构建验收](../../hia/qualification/worker-clock-roster-20261219/report.json)，接口与构建说明见 [Worker 时钟](../../hia/platform/worker_clock/README.md)。
+
+## 2026-12-19：普通 Worker 的确认结果分类接入 HIA
+
+既有 ack_flush_verdict 内核通过第六个 Selfhost 入口接入真实 classify_flush_ack。持久化回执读取、字符串归一化和重复提交规则保留原顺序，HIA 根据六项事实决定五种结果；调用者保留原状态、原因及完整诊断文本。日志错误在原生调用前返回。
+
+原始分类函数、回执辅助函数和 process_submission_record 调用体均核验完整原文；早期 publication 对照经显式逆换恢复其独立历史文件。完整测试、六段原生文本比对和构建配置检查见 [确认分类验收](../../hia/qualification/worker-ack-verdict-decisions-20261219/report.json)，接口见 [确认分类说明](../../hia/platform/worker_decisions/ACK_FLUSH_VERDICT.md)。
+
+## 2026-12-19：普通 Worker 的终端控制字符清理接入 HIA
+
+第七个显式 HIA 入口实现原有终端控制状态机，接入真实标准响应解析器和审计字段判定。输入完整借用 UTF-8 字节，先验证并测量输出，再写入结果；保留原有 Unicode 标量规则、CSI、OSC、DCS、PM、APC 和未完成序列处理。原生失败显式返回，调用边界核验长度和保护区。
+
+原清理函数与两个实际调用体保留独立原文标识；整文件逆换恢复第六入口版本的完整 proof_adapter.rs。Direct 与 Selfhost 的原始函数对照、完整普通 Worker 测试、七段最终原生文本和构建配置检查见 [终端清理验收记录](../../hia/qualification/worker-terminal-decisions-20261219/report.json)，接口和复现入口见 [终端清理说明](../../hia/src/worker_agent/ADAPTER_TERMINAL_STRIP.md)。
+
+## 2026-12-19：普通 Worker 的 HIA 时钟入口与组合验收入口
+
+第八个功能入口把真实 now_ms 路径连接到既有 HIA 毫秒转换与平台时钟适配器。每次调用获取一次实时时钟，保留完整 128 位毫秒结果、原始错误行为及明确的失败处理。时钟单独归档；既有七段纯判定原生对象和归档字节保持不变。调用与构建说明见 [普通 Worker 时钟入口](../../hia/platform/worker_clock/ORDINARY_CONSUMER.md)。
+
+正式源码验收包含完整默认与显式 HIA Worker 测试、严格 Clippy、格式、锁定依赖图、十项构建配置、原六项时钟原生测试及实际 now_ms 的成对行为对照，结果见 [时钟入口验收记录](../../hia/qualification/worker-clock-consumer-20261219/report.json)。组合验证工具在本次源码冻结前登记，随后在已发布的干净提交上执行七段判定、任务状态和独立时钟共同运行；执行命令、原有任务 CLI 场景和结果判定见 [组合验收说明](../../hia/platform/worker_decisions/CLOCK_COMPOSITION.md)。各入口完成状态与整节点集成、默认激活、跨平台以及旧包退役的验收分别记录。
+
+## 2026-12-19：普通 Worker 的数值配置解析接入 HIA
+
+第九个显式 HIA 功能入口接入真实 resolve_u32 与 resolve_u64，借用完整 UTF-8 输入和固定栈上参数，保留 CLI 优先、原有引号与 Unicode 归一化、完整整数宽度、最小值和默认值次序。旧版数值核保持原文，原生失败显式报告。八个原始声明与实际事务策略调用体独立核验，整文件逆换恢复已发布时钟版本，再通过既有各层恢复历史 Worker。
+
+纯判定归档新增第八段，原七段对象逐字保持；独立时钟两个对象与归档逐字保持，两套源码绑定依据最终源码重新生成。默认与显式 HIA 完整 Worker、原时钟 ABI、成对时钟观测、构建配置和版本兼容验证按实际记录验收。接口与复现见 [数值配置说明](../../hia/src/worker_agent/ADAPTER_RETRY_CONFIG_V2.md)，正式结果见 [数值配置接入验收记录](../../hia/qualification/worker-numeric-config-consumer-20261219/report.json)。整节点接入、默认激活、跨平台和旧包退役保持独立验收范围。
+
+## 2026-12-19：第九项接入的任务编号日志前置修复
+
+任务编号快照在持锁期间完成写入、文件同步、重命名和父目录句柄获取，随后释放锁并同步父目录；仅在本次目录同步成功后返回编号。新增三个回归覆盖并发目录同步、同步错误传播与重命名失败。原有八线程并发测试和 500 毫秒锁期限保持原文，所有旧辅助函数的 9343 字节前缀不变。默认与真实 HIA 状态路径的独立候选回归已完成 832 项；第九项完整回归按 841 项、后续时钟状态组合按 425 项单独执行并记录。完整旧日志源码由严格逆向投影恢复，纯判定和时钟原生对象保持字节一致，源码绑定随当前源码重新生成。此前四次正式失败及其产物完整保留，服务预算仍为 OPEN。
+
+
+## 2026-12-23：普通 Worker 审计格式与 Node 目录同步接入 HIA
+
+本轮沿 `cdd51efb50d261195ba36755d28acd9bb4045483` 的现有 HIA 整合分支继续实现真实消费者。Worker 的 `detect_audit_export_format` 在显式选定配置中调用现有 `audit_path_format.hepta`，借用完整 Unix 路径字节，由 HIA 决定文件名、扩展名和 ASCII 大小写匹配；原始 Rust 函数继续作为默认路径和完整历史对照。新增消费者回归包含非 UTF-8、嵌入 NUL、点路径、超过一 MiB 的输入，以及真实导出文件和索引写入。
+
+Node 的 `sync_dir` 在选定配置中改为把完整原始路径交给新增 `node_directory_sync_v1`。HIA 执行路径 NUL 检查、只读 openat、open/fsync 的 EINTR 重试、主错误保存和一次 close；Rust 边界负责受检分配、不可变帧与返回状态检查。保持原 `File::open(path)?.sync_all()` 的路径行为，包括可打开普通文件、符号链接跟随及关闭错误不覆盖主结果。NDS1 的公开 u64 状态是该传输层自己的合同；其私有 step 分别遵循 Direct 和固定 Selfhost 的实际生成器约定。
+
+本轮同时重新核对固定 Selfhost 的真实 ABI：其 byte 入口是 `f0(readbuf, mutbuf, mutbuf) -> u32`。对 29 个已有决策对象、两个可选入口和新增格式对象共 32 份完整导出包装器的检查表明，Direct 的高位 ABI 状态协议不能套用到这些 Selfhost 对象。保留原有正确的 u32 声明；此前按 packed 协议提出的 29 入口修改不进入发布。新格式边界、说明和模拟测试使用实际 Selfhost 合同，模拟破坏与真实 HIA 执行分别记录。
+
+Node 独立验证已执行 8,949 次 Direct 与 8,951 次 Selfhost 调用，以及 8 项真实 Rust/std 文件系统对照；Direct 的两个超一 MiB 用例沿用原包装器能力限制并单列。普通 Node 两种配置保留原始测试名单、初始化切点、严格 Clippy、实际 ELF 全段读回和 CLI 结果对照。Worker 完整普通验证保留原有默认和选定配置测试、两个集成名单、严格 Clippy、格式与十项配置选择/拒绝检查，新增格式源码及模拟边界控制单独保留。最终发布以纠正说明和来源绑定后的冻结源码报告为准，初始失败、早期成功及重新执行的报告分别保存。
+
+原有 29 个 Worker 决策对象与两个时钟对象保持完整对象字节；新增格式对象独立追加。Node 原五成员归档保持原字节，新目录同步使用独立两成员归档。完整机器代码及重定位调用均在实际 ELF 的只读可执行加载段中核验。稀疏检出遗漏的原始夹具和通用进程模块按当前 Git 对象恢复；仓库边界、源码完整性及推送检查的 84 项原测试通过。修正增量迁移清单中既有 node-init-io 注册位置，仅把 11 条原路径原序移动到其所属增量基础单元，冻结基线清单和原检查器保持不变。
+
+当前清单记录 1,115 个 HIA 源文件、558 个内核单元和 257 个基础单元；26 个旧包全部保留，退役数仍为零。system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research 和 retirement 九项全局门槛继续开放。下一项具体消费者是 Worker shell 程序分类；Node 的 marker 打开、元数据验证及 owner lock 生命周期仍需继续迁移。本批不改变默认激活和整栈删除条件。
+
+实现及真实执行证据见 [Worker 格式入口](../../hia/qualification/worker-audit-format-20261223-c9ac/README.md)、[Node 目录同步](../../hia/qualification/node-directory-sync-20261223-c9ac/README.md) 和 [仓库集成检查](../../hia/qualification/chain-native-integration-20261223-c9ac/README.md)。
+
+## 2026-12-22（America/New_York）：普通 Node 初始化多入口与当前 Worker 配置合流
+
+本轮以实际提交 `8089632b9307882fdade69e20d951bcdcf6d3d15` 为合流基线，把普通 Node 初始化的 marker、路径、守卫和 schema 四个 HIA 入口接入已包含目录同步的当前源码。marker 入口保留原打开标志、描述符元数据观察和先关闭再比较上下文的顺序；路径入口消费一次原始 `symlink_metadata` 观察，传播原始拥有所有权的 I/O 错误；守卫入口检查原始 worker 数量、目录种类、目录项原始字节和完整 device/inode；schema 入口消费原始 SQLite 观察及全部排序后的键值字节。默认路径、原错误标签和已有初始化进程切点继续作为实际消费者对照。
+
+原五成员初始化归档增加四个纯 HIA 成员，形成九成员初始化归档；目录同步保持独立两成员归档。当前发布器在同一实际工作区执行两个真实 builder，绑定同一份完整源码字节清单，读取每个实际对象、归档和生成记录。六个生成文件不进入自己的来源清单。所有六个文件先完成验证和临时文件读回，再逐个替换；失败时保留已替换文件及实际状态，不把六次替换描述为一次原子事务。编译、安装和实际 Node 执行分别记录。
+
+合流投影完整重建实际远端五个 Git blob 和此前准备版本的完整字节，仅用于原有测试、库边界及增量注册的来源比对。编译器和 Cargo 始终读取实际合流源码。旧 Node19 接受记录继续为 null；新的真实父提交是上述 `8089632`，不制造未发生的历史验收。增量注册按当前基础单元的所有权追加测试和调用者，保留已合入的目录同步、Worker 审计格式与注册位置修正。
+
+Node 验收入口保留两种配置、每种四项原单元测试及一项原进程切点集成测试、六个实际 Cargo ELF 及六份捕获副本、八次跨配置和后端的 CLI 调用，以及原严格 Clippy 和格式检查；完整命令清单为 44 项。九成员初始化归档和两成员目录归档分别在实际 ELF 的只读可执行加载段核对完整机器代码及实际重定位目标。原初始化负向检查与新增目录归档负向检查分别记录，默认 ELF 必须拒绝携带所选原生入口。
+
+Worker 当前配置入口消费该真实远端提交的 v16 审计格式基线，保留九种配置及每种三个完整测试套件。九个普通可执行文件与 27 个套件 ELF 共 36 个最终实际文件分别绑定源码和角色。新增父基线读取核对实际 Git、原始报告和原始字节；十次模拟 ABI 调用单独记录。既有配置拒绝、ELF 检查、ACK 时钟边界、原测试线程和原超时继续生效。
+
+实际合流按 Worker 四类发布、当前 decisions/clock 发布、Node 九加二发布的顺序生成，然后冻结完整源码和物理权限，再串行执行两组实际消费者验证。先前 Worker 的失败、取消和缺少最终报告的运行按原观察保留；先前 Node 的成功及各有限静态、纯函数和原生测试保留各自范围，后续合流结果不重标旧报告。实现入口见 [Node 当前验收](../../hia/platform/node_initialization_current_v1/QUALIFICATION.md)、[Node 双归档发布](../../hia/platform/node_initialization_current_v1/PUBLICATION.md) 和 [Worker 当前合流入口](../../hia/platform/worker_profiles_current_v1/qualify_remote_v16.py)。
+
+本批验收范围是上述普通消费者的具体迁移和来源合流。全局 system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 仍需各自的完整证据。继续开发目标是 Worker shell 程序分类，以及 Node marker 打开、元数据获取和 owner lock 生命周期。完整重写、默认生产激活和旧包退役需各自完成条件。
+
+
+## 2026-12-24：Worker shell 程序分类独立 HIA 候选
+
+新增无导入的 HIA 词法分类内核，保留 Linux 上原有 Path 文件名及 ASCII 大小写语义、全部十一种已拒绝解释器名称、尾部斜杠与点组件、Unicode UTF-8 和嵌入 NUL 的词法行为。三处实际 Rust 原函数的完整字节分别固定，作为独立真实 Rust 对照；本次没有执行 shell 或更改实际调用者。
+
+固定 Selfhost 与 Direct 后端对 2,016 个字符串共执行 4,032 次原生调用，三项测试全部通过，输入与两个哨兵缓冲区保持不变。初始 SSA 重名失败和修复记录保留在[独立候选验收](../../hia/qualification/worker-shell-program-20261224-dot/report.json)。当前仅登记独立候选基础；后续仍需完成实际普通 Worker 选定入口、历史原文绑定、归档及完整调用者验收，九项全局门槛与 26 个旧包退役条件不变。
+
+
+## 2026-12-24：工作调度历史预检查独立 HIA 候选
+
+在已校验父分支上下文投影上，保持原 Rust 命名空间、父块、高度、目标、时间非递减及中位时间的首错顺序，候选块与整分支时钟资格分别饱和计算。实际原 Rust 锁定依赖差分 5,472 组，Direct/Selfhost 各 5,511 个用例通过，共 11,022 次真实原生调用；完整证据及失败记录见[独立资格报告](../../hia/qualification/work-schedule-history-precheck-20261224-dot/report.json)。未切换普通 Node 消费者，也未实现父历史真实性、工作证明重放、累计工作/历史声明构造或生产共识授权；consensus-research 与退休门禁继续 OPEN。
+
+
+## 2026-12-24：全量迁移清单的实际 Node 调用方路径判定
+
+在实际远端 4e6de45 的完整已注册源码物料上，原检查器拒绝先前 Node marker/path/guard/schema 已登记的五个 Rust/C 调用方见证（七个所属单元共 26 个路径引用）。本次仅明确这组既有 owner-id/path 归属，保持 HIA 原生源码必须在 hia/ 下、绝对/穿越/符号链接/缺件拒绝及旧包退役门槛不变；新增加、错属、缺件及将外部见证作为原生源码均明确拒绝。实际五项控制通过及初次候选的额外未登记项修复见[见证路径控制](../../hia/qualification/migration-node-witness-paths-20261224-dot/report.json)。该修复需要按真实变更源码重新绑定既有 Node 归档，不能凭清单通过代替普通 Node 运行验收。
+
+
+## 2026-12-24：TCP 帧 I/O 与固定哈希文本解码的独立 HIA 候选
+
+新增真实 Linux x86-64 TCP 帧推进内核，保留 1..2,097,152 字节限制、原绝对单调 deadline、EINTR 重试、EOF、原始 errno 和读写末尾观察差异；真实 localhost 的 Direct/Selfhost 各 10 项全部通过，含原有慢分段夹具及真实系统调用边界。[独立测试观察](../../hia/qualification/tcp-frame-standalone-20261224-dot/report.json) 不代表普通 Node 入口、跨平台或退役资格。
+
+固定 hash32 文本解码新增独立 HIA 入口，按原 Rust malformed、width、uppercase 顺序拒绝并返回精确 32 字节；输出尾部和 scratch 保持不变。Direct 与固定 Selfhost 各 17,431 个真实案例通过；其中 9,239 UTF-8 输入与原 Rust 对照，8,192 原生非法 UTF-8 输入另行记录。[独立证据](../../hia/qualification/fixed-hash32-text-20261224-dot/report.json) 不涉及签名、公钥、认证或生产授权。
+
+同时明确 recent-batch 和 W1 lifetime 当前 Store 源身份的版本转换，保留旧源码与历史验证、原 2 MiB 上限、原名单和安全 HOLD；旧 receipt 不能满足当前 closure。
+
+当前增量基础新增两项；26 个旧 Rust 包仍保留，9 项全局门槛保持 OPEN。归档来源需在全部实际源输入冻结后重新生成。
+
+
+## 2026-12-24：普通 Worker、TCP、Cell 三个显式消费者来源合流
+
+沿实际远端 0d688de9 的原有整合分支，以真实合体 Cargo.lock 和 M04/M09/M15 manifest 为共同来源，保留原有六个 Worker active 归档及历史读取入口，新增 v2 六归档实际编译、原机器字节和完整链接段核验。Shell 分类进入三处原调用分支，仅显式 feature/profile 选择原生；默认及仅开启feature的原415测试注册保持，选定组合487测试均实际执行；原始 strict Clippy 全部保留。独立 CLI 资格锁由明确的前代锁和合体实际归档重新导出，拒绝历史helper或未经审核的源码变化，见[真实Worker组合](../../hia/qualification/worker-six-profile-successor-20261224-dot/report.json)与[独立实际审计CLI](../../hia/qualification/worker-audit-shell-current-combined-0d688-20261224-dot/report.json)。
+
+M04 普通 TCP 帧通过显式选择连接真实 Node ingress；保留原始绝对 deadline、非空/2MiB限制、系统错误、EINTR与借用文件描述符语义。实际合体 M04 default/selected 各13原测试以及两种strict Clippy通过；原一次 selected Clippy 拒绝因等价偶数判定拼写修复，重新实际生成相同 native archive 并验证来源。较早的真实独立 R2 Node TCP+初始化 selected ingress 58通过及1原有忽略、新2项帧测试与原慢读测试分别保留，不向未实际运行的当前整链转授。见[M04组合记录](../../hia/qualification/tcp-frame-combined-consumer-20261224-dot/report.json)。
+
+M09 trnm-cell manifest 的显式HIA hash32 profile只用于既有只读lookup/export；原Rust解析、认证、签名及私钥路径不变。实际合体默认CLI 1项、选定Rust原函数差分8845项与实际CLI交付，及两套strict Clippy通过。HIA静态链接仅在目标二进制出现，库与默认二进制无该原生符号。见[M09组合记录](../../hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json)。
+
+工作流修复保留原严格执行、原失败、原HIA V48.1历史来源，并在V48.2明确绑定当前Cargo.lock和Node声明；x64仅在选定all-features命令内提供真实 profile，默认选择不变，不伪造ARM资格。旧预算三组对照使用精确同图历史driver 83c8c076；当前fixed为独立新图观察，同图historical-fixed单独执行，原预算、测试、失败分母、前置来源检查均不变。
+
+全局9项门槛及26个旧包退役均仍未接受；本轮只证明已真实执行的上述有限消费者、源/归档及运行边界，不激活默认生产。
+
+
+## 2026-12-24：公开客户端写入、非阻塞socket与模型运行时源资格
+
+普通 public V2/V3 的原始客户端写入函数继续作为默认Rust路径；显式M04选择使用原HIA TCP transfer 的裸数据推进，不施加完整frame的2MiB上限或前缀，也不移动原始绝对deadline。原PUBLIC_CLIENT_DEADLINE/PUBLIC_EOF及原I/O对象语义保留，TLS和服务端非阻塞生命周期不进入此切片。独立真实普通Node双配置各2项route及双方原Rust函数/HIA实际M04三方的9项原验收、真实无进展EINTR轨迹单列，当前合体重新生成相同M04机器归档并绑定新源码，见[组合原生记录](../../hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json)及[原始真实Node路线记录](../../hia/qualification/public-client-write-node-route-20261224-dot/observation.json)。
+
+新增独立Linux x86-64借用socket FIONBIO HIA内核，原Rust 1.95 c_int/ioctl Bool合约、完整errno和一次调用无重试保持不变；真实IPv4/IPv6 listener/stream和原调用对照、Direct/Selfhost各5项与真实ioctl trace分别记录，[独立源证据](../../hia/qualification/socket-nonblocking-combined-231b-20261224-dot/report.json)。尚未替代普通bind/connect/listen/accept或TLS生命周期。
+
+模型闭环当前原始7854研究源执行的公开135M固定模型实际两代训练各10步，第二代加载第一代真实adapter，原父合同不匹配拒绝保留。修正原Runtime virtual namespace路径识别严格源身份，原失败重放后冻结B样本64真实forward、两个模型均16/32，研究保留第一模型；C新问题错误答案和冷重开同logits实际观测保留。此仅同运营者研究观察，不构成独立评估运营者、合法Adopt/NoUpdate、普通Hepta stage owner、CURRENT/FinalUse或整链model-loop资格，见[源和实际观察](../../evidence/model-loop-current-7854-20261224/observation.json)。
+
+另建固定50个wheel hash的Transformers5.25.0/原Torch CPU独立安全研究profile，保留原4.57.3及旧模型合同/生产源码。真模型10训练步、独立新进程重载同adapter和实际推理可重复；相关Transformers advisory范围与官方修复来源另列，已有Torch未解决问题和错误回答不掩盖；不把未命中advisory当作全部依赖安全或生产授权。见[候选安全runtime](../../hia/qualification/model-runtime-security-525-cpu-x64-20261224/README.md)。两个既有测试source fixture按真实launcher/source snapshot恢复后旧新测试独立通过，不变更生产worker守卫。
+
+所有原9类全局门限和26个旧包保留，退役接受仍为零。
+
+
+## 2026-12-24：工作日志、共识检查上下文、普通 socket 与模型源的下一来源合流
+
+以实际远端 a148b0c 为不可变父提交，保留 V4 两份初始化归档、既有 Worker 六配置、shell、历史 CLI、原始证据及拒绝结果。Worker 日志只在原字节长度、尾行、UTF-8 验证完成后，将非空行计数与 100001 饱和交给显式选定 HIA；保留原锁、权限、读写、JSON、错误顺序及默认 Rust。独立原 Unicode 全标量对照与实际候选测试已有分开证据；当前六组及 shell 来源将采用 v3 发布器，另加真实 journal 独立归档，新的 CLI 验收不重标原锁。见[当前合流记录](../../hia/qualification/worker-journal-wave10-combined-a148-dot/report.json)。
+
+共识方向仅迁移已检查历史上下文的原首错及阈值观察；此前实际原图选择与原默认共35项已独立执行。新增 target-route/anchor 及 accepted timestamp recent11/upper median/独立全前缀最大值 HIA 投影，对原实际 Rust 检查上下文、PNH1/PGH2 增量路径及原算术对照，原历史认证、证明、时间验证、取消和提交权威不变。见[历史检查](../../hia/qualification/research-schedule-wave10-combined-a148-dot/report.json)、[目标路线](../../hia/qualification/work-schedule-target-route-20261224-dot/report.json)、[时间窗口](../../hia/qualification/work-schedule-window-append-20261224-dot/report.json)。
+
+普通 TCP frame/public raw-write 保持原机器字节及原 I/O 所有权。新增显式普通 listener 与 accepted-stream FIONBIO 单系统调用借用描述符消费者；原 Rust 默认、原 errno 和调用顺序不变，独立真实 default/selected adapter、两套完整 Node 测试编译与严格 Clippy 均已通过。TCP_NODELAY、peer_addr 两个独立原 socket 功能的实际原 Rust 对照及双目标 QEMU 证据各自保留，尚不替换这两个普通消费者。当前组合仍需真实归档及 Cargo 执行，见[联合原生记录](../../hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json)。物理 ARM hosted 不由 QEMU 代替。
+
+PQ 原完整3758物理来源检查和119原语义回归通过，whole-chain claim 原检查因 lifetime correspondence 的 store.rs 旧来源拒绝；新 V3 按准确事件源变化独立绑定当前21路径，V2 原映射、冻结算术和原测试证据保留，全部密码学、链上激活与退休权威仍为 false。Hosted PR 工作流只为受保护 PR 精确合并提交隔离 pending 队列，原 jobs、required checks、来源验证和490000字节门槛不放宽；x64 原生选择环境仅作用于明确选定的原命令。
+
+模型安全 profile 2.13 的实际训练和冷推理明确保留原错误答案、先前资源观测拒绝和旧 profile 材料拒绝，不宣称全安全。POSIX 严格路径解析修正三实际 Python 版本的原控制，未豁免未知模块；固定完整留出32题双训练和零更新基线均保留，greedy 0/16/18 与原单 token action 16/16/18 明确区分格式和语义，未证明显著语义提升。新候选不替代旧源码所绑定的历史模型收据。
+
+上述只是各明确可验证切片的合体来源与资格计划。26 原 Rust 包仍保留，零退休；system-io、persistent-node、cryptography、node-integration、service-budget、cross-target、model-loop、consensus-research、retirement 九项整链门槛开放。当前实际发射、测试、来源与远端记录不得互相冒充。
+
+
+上述共识选择另将三个独立来源绑定的进程镜像组成同一显式研究路径：在真实私有 chronological Point 上取 route 和 anchor，与原 Rust target 及 retarget/ASERT 算术对照后才使用选定结果；native recent-window/全历史最大值先与原 Rust 验证，包括完整 PNH1/PGH2 增量路径、保留峰值、4,096-point 边界、原最终取消和不一致拒绝。选定三镜像分开实际发射及源码/执行核验，原默认、认证、完整证明、累计工作、原取消及提交仍由原所有者控制。当前独立图已实际通过25个选定测试，最终 a148 合体以实际全图测试/报告为准。
+
+
+原 lifetime 预算和 composition 的现行读取器在真实完整源码上先后拒绝旧 public_v3 源绑定及旧 Cargo.lock 绑定，保留这些真实失败。随后版本化现行 root correspondence，按准确历史 822b9734 原 Node Cargo.toml 与原 Git 锁文件、当前真实 Cargo 源的两处变化更新46路径根登记（其余44路径原样），合成实际66路径联合观察，不改原 V2/V3 历史算术、原根登记及原测试断言；原 root56、现行root7、原budget58、composition65含原61与四项新拒绝控制在独立实际源码上通过，当前报告仍HOLD/null。
+
+W1 现行原观察独立发现旧锁42586B与现行42602B的明确差异，实际只增加 transport 的 sha2 依赖项。保留旧读者、旧映射、旧锁及既有历史原生/形式证据；另用确切新版本绑定当前20路径（19原样、1严格锁变更），原历史14与新现行7测试、原 QROM named/footer24独立执行通过。现行 CLI 和 QROM footer 必须选取实际新观察并拒绝旧报告，原历史工作流与当前所有门禁不放宽。上述版本转移不构成概率安全界、密码学接受、链上激活或旧包退休。

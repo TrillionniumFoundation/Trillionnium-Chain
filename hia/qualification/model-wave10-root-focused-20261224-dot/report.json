@@ -1,0 +1,120 @@
+{
+  "actual_new_training_claim": false,
+  "actual_python": "3.12.3",
+  "base_revision": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+  "current_helper": {
+    "bytes": 26058,
+    "sha256": "c47e872ec32756ffea1080e224c501c0353fa4a43754776d60c524bbe5ccd65d"
+  },
+  "passed": 45,
+  "production_activation": false,
+  "schema": "trnm.hia.model-wave10-root-focused-observation.v1",
+  "skipped": 1,
+  "tests": {
+    "test_llm_base_source_closure.py": {
+      "exact_test_source": {
+        "bytes": 14913,
+        "sha256": "ab04ff784fe1044e70000e662d698508e53ec779d33ed98336b51cd0d4de0a89"
+      },
+      "passed": 8,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 106,
+        "sha256": "1bfc74dbdcc6ad8fa613094e4bf03ddcae8673da204f98ed91a89279ba6758ad"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_llm_cell_sealed_worker_v1.py": {
+      "exact_test_source": {
+        "bytes": 33654,
+        "sha256": "5590508810d4d4bd99c899e7a3ae4967fceb69348b9f3b0c1ad385a86ae07f9d"
+      },
+      "passed": 24,
+      "retained_first_missing_fixture_failure": {
+        "raw_stderr": {
+          "bytes": 5873,
+          "sha256": "ad24dc59a7280cfef3e0c54a6f61dece216f1e139d182ca9b8da858d318b0b2e"
+        },
+        "restored_exact_git_blob": "d19c689ce2923edb96c36ba5de3562a874f46e95",
+        "scope": "One exact tracked original fixture absent in sparse checkout; four tests failed at fixture read, not implementation output; restored without source alteration and full original24 actual passed."
+      },
+      "skipped": 0,
+      "stderr": {
+        "bytes": 123,
+        "sha256": "bafc1a5d2ef7a09fe4aaeb283b64ed1a7148610d0b0146478f099b825d368a91"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_llm_python_runtime_torch213_profile.py": {
+      "exact_test_source": {
+        "bytes": 3171,
+        "sha256": "fdc437d946463b94f83334c6de896468532118ab5f30f1b1acd150a19234f4a3"
+      },
+      "passed": 3,
+      "skipped": 1,
+      "stderr": {
+        "bytes": 114,
+        "sha256": "c5532c6a95d70feaff7e9c2db0d9c06bdade4cf5545230be05d689efe7d805c9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_llm_python_runtime_virtual_namespace.py": {
+      "exact_test_source": {
+        "bytes": 2396,
+        "sha256": "63592360ad093d3bf09cf4f5b7d19b1d215d1ac1399a687d49c944356d06d23a"
+      },
+      "passed": 4,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 102,
+        "sha256": "a10fceef079a255b981b7c5c4e352ae257d983e178e61b963b698b436295a1b6"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_llm_runtime_guard_posix_path.py": {
+      "exact_test_source": {
+        "bytes": 3127,
+        "sha256": "37f82bee7c9014ecccaf3a93bae4c63cc6fcb681b8a3a04eeaaf3d277d53b74d"
+      },
+      "passed": 2,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 100,
+        "sha256": "cc4ce8d54ec0f6a2d972abf34157488e5e132e9d71efaebb422979f2bf3356f8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_llm_runtime_v5_architecture_readback.py": {
+      "exact_test_source": {
+        "bytes": 3414,
+        "sha256": "ebd1df4ba5ad907f3f23edcedc7fe58ab8690ddc1805bb6d80bb44bfadad6a2c"
+      },
+      "passed": 4,
+      "skipped": 0,
+      "stderr": {
+        "bytes": 102,
+        "sha256": "e73c3805f810fdcf3d0167ced7085c48306c9482a952ffb710551d230cdb3e51"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "whole_model_loop_qualified": false
+}

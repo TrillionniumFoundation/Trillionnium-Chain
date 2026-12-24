@@ -1,0 +1,304 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_init_guard_validation_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  count:usize = buffer.len(i)
+  header:usize = const() {"value":66}
+  enough:bool = compare.eq(count,header)
+  branch enough validate(i,o) invalid()
+block validate(vi:readbuf,vo:mutbuf)
+  valid:bool = call(vi) {"function":"ng_shape"}
+  branch valid capacity(vi,vo) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  available:usize = buffer.len(co)
+  needed:usize = const() {"value":8}
+  fits:bool = compare.ge(available,needed)
+  branch fits emit(ci,co) short()
+block emit(ei:readbuf,eo:mutbuf)
+  action:u64 = call(ei) {"function":"ng_action"}
+  at:usize = const() {"value":0}
+  wrote:u32 = call(eo,at,action) {"function":"ng_write"}
+  ret(wrote)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn ng_shape(i:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p0:usize = const() {"value":0}
+  p4:usize = const() {"value":4}
+  p5:usize = const() {"value":5}
+  p6:usize = const() {"value":6}
+  p7:usize = const() {"value":7}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  zero8:u8 = const() {"value":0}
+  one8:u8 = const() {"value":1}
+  two8:u8 = const() {"value":2}
+  three8:u8 = const() {"value":3}
+  zero64:u64 = const() {"value":0}
+  magic_expected:u64 = const() {"value":827737934}
+  magic:u64 = call(i,p0,p4) {"function":"ng_read"}
+  tag:u8 = buffer.load(i,p4)
+  flag0:u8 = buffer.load(i,p5)
+  flag1:u8 = buffer.load(i,p6)
+  flag2:u8 = buffer.load(i,p7)
+  a:u64 = call(i,p8,p8) {"function":"ng_read"}
+  b:u64 = call(i,p16,p8) {"function":"ng_read"}
+  c:u64 = call(i,p24,p8) {"function":"ng_read"}
+  d:u64 = call(i,p32,p8) {"function":"ng_read"}
+  magic_ok:bool = compare.eq(magic,magic_expected)
+  flag0_canonical:bool = compare.le(flag0,one8)
+  flag0_zero:bool = compare.eq(flag0,zero8)
+  flag1_canonical:bool = compare.le(flag1,one8)
+  flag1_zero:bool = compare.eq(flag1,zero8)
+  flag2_canonical:bool = compare.le(flag2,one8)
+  flag2_zero:bool = compare.eq(flag2,zero8)
+  a_zero:bool = compare.eq(a,zero64)
+  b_zero:bool = compare.eq(b,zero64)
+  c_zero:bool = compare.eq(c,zero64)
+  d_zero:bool = compare.eq(d,zero64)
+  tag_workers:bool = compare.eq(tag,zero8)
+  tag_directory:bool = compare.eq(tag,one8)
+  tag_entry:bool = compare.eq(tag,two8)
+  tag_inode:bool = compare.eq(tag,three8)
+  fixed_padding:bool = call(i,zero64) {"function":"ng_padding"}
+  entry_padding:bool = call(i,a) {"function":"ng_padding"}
+  flags_zero_1:bool = bool.and(flag0_zero,flag1_zero)
+  flags_zero:bool = bool.and(flags_zero_1,flag2_zero)
+  tail_words_zero_1:bool = bool.and(b_zero,c_zero)
+  tail_words_zero:bool = bool.and(tail_words_zero_1,d_zero)
+  workers_shape_1:bool = bool.and(tag_workers,flags_zero)
+  workers_shape_2:bool = bool.and(workers_shape_1,tail_words_zero)
+  workers_shape:bool = bool.and(workers_shape_2,fixed_padding)
+  directory_shape_1:bool = bool.and(tag_directory,flag2_zero)
+  directory_shape_2:bool = bool.and(directory_shape_1,a_zero)
+  directory_shape_3:bool = bool.and(directory_shape_2,tail_words_zero)
+  directory_shape:bool = bool.and(directory_shape_3,fixed_padding)
+  entry_shape_1:bool = bool.and(tag_entry,flag1_zero)
+  entry_shape_2:bool = bool.and(entry_shape_1,flag2_zero)
+  entry_shape_3:bool = bool.and(entry_shape_2,tail_words_zero)
+  entry_shape:bool = bool.and(entry_shape_3,entry_padding)
+  inode_shape_1:bool = bool.and(tag_inode,flags_zero)
+  inode_shape:bool = bool.and(inode_shape_1,fixed_padding)
+  any_shape_1:bool = bool.or(workers_shape,directory_shape)
+  any_shape_2:bool = bool.or(any_shape_1,entry_shape)
+  any_shape:bool = bool.or(any_shape_2,inode_shape)
+  valid_1:bool = bool.and(magic_ok,flag0_canonical)
+  valid_2:bool = bool.and(valid_1,flag1_canonical)
+  valid_3:bool = bool.and(valid_2,flag2_canonical)
+  valid:bool = bool.and(valid_3,any_shape)
+  ret(valid)
+end
+
+fn ng_padding(i:readbuf,used:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,used:u64)
+  limit:u64 = const() {"value":26}
+  full:bool = compare.ge(used,limit)
+  branch full accepted() start(i,used)
+block start(si:readbuf,su:u64)
+  header:usize = const() {"value":40}
+  offset:usize = int.cast(su) {"mode":"wrap"}
+  at:usize = int.add.wrap(header,offset)
+  jump byte(si,at)
+block byte(bi:readbuf,ba:usize)
+  value:u8 = buffer.load(bi,ba)
+  zero:u8 = const() {"value":0}
+  clean:bool = compare.eq(value,zero)
+  branch clean advance(bi,ba) refused()
+block advance(ai:readbuf,aa:usize)
+  step:usize = const() {"value":1}
+  end:usize = const() {"value":66}
+  next:usize = int.add.wrap(aa,step)
+  finished:bool = compare.eq(next,end)
+  branch finished accepted() byte(ai,next)
+block accepted()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block refused()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ng_action(i:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p4:usize = const() {"value":4}
+  tag:u8 = buffer.load(i,p4)
+  zero:u8 = const() {"value":0}
+  workers:bool = compare.eq(tag,zero)
+  branch workers workers_policy(i) directory_route(i,tag)
+block directory_route(di:readbuf,dt:u8)
+  one:u8 = const() {"value":1}
+  directory:bool = compare.eq(dt,one)
+  branch directory directory_policy(di) entry_route(di,dt)
+block entry_route(ei:readbuf,et:u8)
+  two:u8 = const() {"value":2}
+  entry_name:bool = compare.eq(et,two)
+  branch entry_name entry_policy(ei) inode_policy(ei)
+block workers_policy(wi:readbuf)
+  w8:usize = const() {"value":8}
+  value:u64 = call(wi,w8,w8) {"function":"ng_read"}
+  c1:u64 = const() {"value":1}
+  c2:u64 = const() {"value":2}
+  c4:u64 = const() {"value":4}
+  c8:u64 = const() {"value":8}
+  w1:bool = compare.eq(value,c1)
+  w2:bool = compare.eq(value,c2)
+  w4:bool = compare.eq(value,c4)
+  wv8:bool = compare.eq(value,c8)
+  wa:bool = bool.or(w1,w2)
+  wb:bool = bool.or(w4,wv8)
+  workers_allowed:bool = bool.or(wa,wb)
+  branch workers_allowed accepted() workers_refused()
+block directory_policy(mi:readbuf)
+  m5:usize = const() {"value":5}
+  m6:usize = const() {"value":6}
+  is_dir:u8 = buffer.load(mi,m5)
+  is_link:u8 = buffer.load(mi,m6)
+  m1:u8 = const() {"value":1}
+  m0:u8 = const() {"value":0}
+  regular_directory:bool = compare.eq(is_dir,m1)
+  not_link:bool = compare.eq(is_link,m0)
+  directory_allowed:bool = bool.and(regular_directory,not_link)
+  branch directory_allowed accepted() directory_refused()
+block entry_policy(ni:readbuf)
+  n5:usize = const() {"value":5}
+  flag:u8 = buffer.load(ni,n5)
+  n1:u8 = const() {"value":1}
+  required:bool = compare.eq(flag,n1)
+  name_allowed:bool = call(ni,required) {"function":"ng_entry"}
+  branch name_allowed accepted() entry_refused()
+block inode_policy(ti:readbuf)
+  t8:usize = const() {"value":8}
+  t16:usize = const() {"value":16}
+  t24:usize = const() {"value":24}
+  t32:usize = const() {"value":32}
+  previous_dev:u64 = call(ti,t8,t8) {"function":"ng_read"}
+  previous_ino:u64 = call(ti,t16,t8) {"function":"ng_read"}
+  current_dev:u64 = call(ti,t24,t8) {"function":"ng_read"}
+  current_ino:u64 = call(ti,t32,t8) {"function":"ng_read"}
+  same_dev:bool = compare.eq(previous_dev,current_dev)
+  same_ino:bool = compare.eq(previous_ino,current_ino)
+  same_object:bool = bool.and(same_dev,same_ino)
+  branch same_object accepted() inode_refused()
+block accepted()
+  ok:u64 = const() {"value":0}
+  ret(ok)
+block workers_refused()
+  workers_action:u64 = const() {"value":1}
+  ret(workers_action)
+block directory_refused()
+  directory_action:u64 = const() {"value":2}
+  ret(directory_action)
+block entry_refused()
+  entry_action:u64 = const() {"value":3}
+  ret(entry_action)
+block inode_refused()
+  inode_action:u64 = const() {"value":4}
+  ret(inode_action)
+end
+
+fn ng_entry(i:readbuf,required:bool) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,required:bool)
+  p8:usize = const() {"value":8}
+  count:u64 = call(i,p8,p8) {"function":"ng_read"}
+  owner_size:u64 = const() {"value":10}
+  is_owner_size:bool = compare.eq(count,owner_size)
+  branch is_owner_size owner(i) policy_size(i,required,count)
+block owner(oi:readbuf)
+  o40:usize = const() {"value":40}
+  o48:usize = const() {"value":48}
+  o8:usize = const() {"value":8}
+  o2:usize = const() {"value":2}
+  first:u64 = call(oi,o40,o8) {"function":"ng_read"}
+  last:u64 = call(oi,o48,o2) {"function":"ng_read"}
+  owner_first:u64 = const() {"value":8028843304557639535}
+  owner_last:u64 = const() {"value":27491}
+  first_ok:bool = compare.eq(first,owner_first)
+  last_ok:bool = compare.eq(last,owner_last)
+  owner_ok:bool = bool.and(first_ok,last_ok)
+  ret(owner_ok)
+block policy_size(pi:readbuf,pr:bool,pn:u64)
+  policy_width:u64 = const() {"value":26}
+  size_matches:bool = compare.eq(pn,policy_width)
+  may_match:bool = bool.and(pr,size_matches)
+  branch may_match policy(pi) refused()
+block policy(qi:readbuf)
+  q40:usize = const() {"value":40}
+  q48:usize = const() {"value":48}
+  q56:usize = const() {"value":56}
+  q64:usize = const() {"value":64}
+  q8:usize = const() {"value":8}
+  q2:usize = const() {"value":2}
+  a:u64 = call(qi,q40,q8) {"function":"ng_read"}
+  b:u64 = call(qi,q48,q8) {"function":"ng_read"}
+  c:u64 = call(qi,q56,q8) {"function":"ng_read"}
+  d:u64 = call(qi,q64,q2) {"function":"ng_read"}
+  want_a:u64 = const() {"value":7022287688328705903}
+  want_b:u64 = const() {"value":7163375908188679027}
+  want_c:u64 = const() {"value":8244249722772139641}
+  want_d:u64 = const() {"value":25701}
+  a_ok:bool = compare.eq(a,want_a)
+  b_ok:bool = compare.eq(b,want_b)
+  c_ok:bool = compare.eq(c,want_c)
+  d_ok:bool = compare.eq(d,want_d)
+  ab:bool = bool.and(a_ok,b_ok)
+  cd:bool = bool.and(c_ok,d_ok)
+  exact_policy:bool = bool.and(ab,cd)
+  ret(exact_policy)
+block refused()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ng_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn ng_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

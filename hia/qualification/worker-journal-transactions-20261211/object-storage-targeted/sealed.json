@@ -1,0 +1,73 @@
+{
+  "all_hardlink_targets_independently_content_verified": true,
+  "all_included_regular_file_bytes_independently_read_back": true,
+  "archive": "/home/qq/trnm-chain-c70609a5/journal-object-storage-evidence-package-v1/object-storage-targeted-source-and-evidence-v1.tar.xz",
+  "archive_members": 83390,
+  "archive_readback": {
+    "bytes": 1586,
+    "sha256": "72c54726180e961535ef003864bd0b4234c9875a3d6ce63e2e7ffb32db05474f"
+  },
+  "archive_readback_script": {
+    "bytes": 6659,
+    "sha256": "370e67320e7726e9833128c87ef8255c3db6a466107bd5a561942938751939f0"
+  },
+  "attempt1_missing_fixture_failure_preserved": true,
+  "bytes": 189004296,
+  "every_required_retained_file_present": true,
+  "full_v5_gate": "SEPARATE_ROOT_RUN",
+  "handoff": {
+    "bytes": 5183,
+    "sha256": "4a6f1ae6b626af73647897308ab43bdd8e84fb4725d5dc8303c5efb4cb6eee72"
+  },
+  "hardlinks_checked": 42495,
+  "historical_held_gates_changed": false,
+  "native_business_object_changed": false,
+  "nonrequired_fixture_omissions": [
+    {
+      "bytes": 19,
+      "gid": 1000,
+      "member": "ubuntu-v2/next-task/qualification/transactions/native/fixtures/state-no-read/state",
+      "mode": 128,
+      "required_retained_file": false,
+      "type": "unreadable-disposable-fixture",
+      "uid": 1000
+    },
+    {
+      "bytes": 19,
+      "gid": 1000,
+      "member": "ubuntu-v2/next-task/qualification/transactions/original/fixtures/state-no-read/state",
+      "mode": 128,
+      "required_retained_file": false,
+      "type": "unreadable-disposable-fixture",
+      "uid": 1000
+    }
+  ],
+  "parts": [
+    {
+      "bytes": 67108864,
+      "name": "object-storage-targeted-source-and-evidence-v1.tar.xz.part001",
+      "sha256": "510eca39872f0f79e2d6a85ca3f8332407c99962dbffa82d4a0709a179c063ed"
+    },
+    {
+      "bytes": 67108864,
+      "name": "object-storage-targeted-source-and-evidence-v1.tar.xz.part002",
+      "sha256": "a4c9d814813fa58ab7f49a526d3a91b68b961fc8a4dabc3c9c9795297edda1fb"
+    },
+    {
+      "bytes": 54786568,
+      "name": "object-storage-targeted-source-and-evidence-v1.tar.xz.part003",
+      "sha256": "6211c7673d9589a31513b713684cf386513120f0ad3a5aea2b2205ff0dc976cb"
+    }
+  ],
+  "readback": {
+    "bytes": 1951,
+    "sha256": "b901503c77aad1dba59bccca3822211eea45a4019dad32b856f914704a5a2719"
+  },
+  "required_retained_files": 3432,
+  "schema": "trnm.journal-object-storage.complete-evidence.v1",
+  "sha256": "1d334b1b87ffa7d3878587599f0ba423244f78d6866508a4138d85be21070ee5",
+  "source_files": 10,
+  "static_archive_readback_performance_interruption_preserved": true,
+  "status": "PASS",
+  "whole_worker_native": false
+}

@@ -1,0 +1,57 @@
+{
+  "all_members_read_back": true,
+  "archive": {
+    "bytes": 31191016,
+    "sha256": "586103dadd808a04fe2a973705f31d1a75bd4689add32827879856dda8180d6e"
+  },
+  "cache_support_files": {
+    "desktop-cache-metadata.json": {
+      "bytes": 138415,
+      "sha256": "637a114d32e77235081b0be71fdb9b065f718b28d3643918e15d8b2e2465b09c"
+    },
+    "desktop-cache-recovery.json": {
+      "bytes": 1240,
+      "sha256": "f9b064857e7ed2b5376922e7ad0b47884f065c68629bd0182fdd615096253a0c"
+    }
+  },
+  "cache_support_root": "/home/qq/chain-hia-913b-eleventh-cache-evidence-support-r1",
+  "directories": 1031,
+  "execution_host": "desktop",
+  "files": 3343,
+  "manifest": {
+    "bytes": 1300663,
+    "sha256": "41dbc26469627c23305aa870326994eecea008248bff48a8243161907c904422"
+  },
+  "mirror_host": "ai395",
+  "mirror_roots": {
+    "cli-artifacts-r1": "/home/qq/chain-hia-913b-index-validation-cli-artifacts-r1",
+    "cli-r1": "/home/qq/chain-hia-913b-index-validation-cli-r1",
+    "desktop-installation-r1": "/home/qq/chain-hia-913b-index-validation-desktop-installation-r1",
+    "format-recovery-r1": "/home/qq/chain-hia-913b-index-validation-format-recovery-r1",
+    "profiles-r1": "/home/qq/chain-hia-913b-index-validation-profiles-r1",
+    "qualification-r1": "/home/qq/chain-hia-913b-index-validation-qualification-r1",
+    "qualification-r2": "/home/qq/chain-hia-913b-index-validation-qualification-r2",
+    "qualification-r3": "/home/qq/chain-hia-913b-index-validation-qualification-r3"
+  },
+  "original_hardlink_metadata_retained_independent_copies_materialized": true,
+  "original_report_bytes_and_absolute_paths_preserved": true,
+  "qualification_input_base": "ba097ddc9a1eb1efeb36c28e352ea5a11b04c4a0",
+  "qualified_source_index_or_refs_modified": false,
+  "retained_failed_qualification_roots": [
+    "qualification-r1",
+    "qualification-r2"
+  ],
+  "schema": "trnm.eleventh-desktop-execution-evidence-mirror.v1",
+  "source_roots": {
+    "cli-artifacts-r1": "/home/qian-qi/chain-hia-913b-index-validation-cli-artifacts-r1",
+    "cli-r1": "/home/qian-qi/chain-hia-913b-index-validation-cli-r1",
+    "desktop-installation-r1": "/home/qian-qi/chain-hia-913b-index-validation-desktop-installation-r1",
+    "format-recovery-r1": "/home/qian-qi/chain-hia-913b-index-validation-format-recovery-r1",
+    "profiles-r1": "/home/qian-qi/chain-hia-913b-index-validation-profiles-r1",
+    "qualification-r1": "/home/qian-qi/chain-hia-913b-index-validation-qualification-r1",
+    "qualification-r2": "/home/qian-qi/chain-hia-913b-index-validation-qualification-r2",
+    "qualification-r3": "/home/qian-qi/chain-hia-913b-index-validation-qualification-r3"
+  },
+  "status": "PASS",
+  "test_execution_performed_by_transfer": false
+}

@@ -1,0 +1,187 @@
+{
+  "actual_rust_executions": 871,
+  "additional_actual_cli_exact_refusals": 40,
+  "additional_actual_cli_successes": 96,
+  "all_45_original_streams_public": false,
+  "clock_objects_and_archive_unchanged": true,
+  "clock_observations": 104,
+  "complete_original_jobs_in_separate_public_tree": 43,
+  "configuration_refusals": 8,
+  "default_unit_tests": 407,
+  "exact_elf_refusals": 59,
+  "formal_source_count": 660,
+  "formatting_passed": true,
+  "independent_native_calls": 6796,
+  "independent_public_runtime_tree": {
+    "bytes": 5857992,
+    "files": 1272,
+    "manifest": {
+      "bytes": 260730,
+      "sha256": "088f6f47f2c7c897aba4a417186c077befcaacbe068f0959e53765e28819e91a"
+    },
+    "path": "/home/qq/chain-hia-913b-audit-query-runtime-publication-r2",
+    "summary": {
+      "bytes": 10644,
+      "sha256": "4f0b8e63c4f0e816886c88de5cf723464e1f12cfdabf86b88b697b1f2f93ff18"
+    }
+  },
+  "integration_parent": "fef6f42b636a458347acf4ddbc10fb445ee70f60",
+  "integration_tests": 20,
+  "native_and_cli_oracle_tests": 22,
+  "native_decision_objects": 26,
+  "open_global_gates": 9,
+  "ordinary_required_objects": 25,
+  "original_report_sources": {
+    "cli-formal-binding.json": {
+      "identity": {
+        "bytes": 12341,
+        "sha256": "d5a1205ba6d10c31dbd2d434aaf6d9eef17156f2c6d504c72d3517335f7f272c"
+      },
+      "path": "/home/qq/chain-hia-913b-query-cli-r1/formal-binding.json"
+    },
+    "cli.json": {
+      "identity": {
+        "bytes": 673640,
+        "sha256": "d332ff7c29039283c6c83ffee0c131c9fa8735e372ffb2b8d7deda753872b5f7"
+      },
+      "path": "/home/qq/chain-hia-913b-query-cli-r1/result.json"
+    },
+    "migration.json": {
+      "identity": {
+        "bytes": 770,
+        "sha256": "1e5e41a1dd3f7fd5610e849e4880b6940b2c8a26757c747a625e22cc4b862fc6"
+      },
+      "path": "/home/qq/chain-hia-913b-query-validation-r1/migration.json"
+    },
+    "prevalidation.json": {
+      "identity": {
+        "bytes": 277609,
+        "sha256": "3bfcb54cd8e016be7af219ad3a204888f71d624f4012ae082f36899f2974ca1f"
+      },
+      "path": "/home/qq/chain-hia-913b-query-validation-r1/result.json"
+    },
+    "profiles-formal-binding.json": {
+      "identity": {
+        "bytes": 579,
+        "sha256": "a6d5823ecbe91abd33f12c4fc3d7c2fb194f9a0a61314236d4b07bdd763995e2"
+      },
+      "path": "/home/qq/chain-hia-913b-query-profiles-r1/formal-binding.json"
+    },
+    "profiles.json": {
+      "identity": {
+        "bytes": 437094,
+        "sha256": "2f726dfcbb6eebbf3f6ac45def67c8f2955b21b3b1d75892821270e42d748fbc"
+      },
+      "path": "/home/qq/chain-hia-913b-query-profiles-r1/result.json"
+    },
+    "qualification-recovery-binding.json": {
+      "identity": {
+        "bytes": 2759,
+        "sha256": "3a93ffdeb6ef0e3c0e1efacec7fb59ffd26f320d85564613312d56bac643afa0"
+      },
+      "path": "/home/qq/chain-hia-913b-query-qualified-source-r1/qualification-recovery-binding.json"
+    },
+    "qualification.json": {
+      "identity": {
+        "bytes": 534105,
+        "sha256": "9b8ef743d895f551cd0392391a0ae3be72035983992417884f0e3f9d809813ea"
+      },
+      "path": "/home/qq/chain-hia-913b-query-qualification-r2/result.json"
+    },
+    "recovery-unit-correction.json": {
+      "identity": {
+        "bytes": 986,
+        "sha256": "79a343cd0e3fc0c504ac0a5345dd6888ec49ab7f47576fe90db3b27814cc3c28"
+      },
+      "path": "/home/qq/chain-hia-913b-query-owned-temp-recovery-r1/corrected-summary.json"
+    },
+    "runtime-publication.json": {
+      "identity": {
+        "bytes": 10644,
+        "sha256": "4f0b8e63c4f0e816886c88de5cf723464e1f12cfdabf86b88b697b1f2f93ff18"
+      },
+      "path": "/home/qq/chain-hia-913b-audit-query-runtime-publication-r2/summary.json"
+    },
+    "source-index-binding.json": {
+      "identity": {
+        "bytes": 131997,
+        "sha256": "22520815c6920b37a644aaf6daf8ee13891209114b968e256cddce1e26a3b6d2"
+      },
+      "path": "/home/qq/chain-hia-913b-query-qualified-source-r1/source-index-binding.json"
+    }
+  },
+  "original_reports": {
+    "cli-formal-binding.json": {
+      "bytes": 12341,
+      "sha256": "d5a1205ba6d10c31dbd2d434aaf6d9eef17156f2c6d504c72d3517335f7f272c"
+    },
+    "cli.json": {
+      "bytes": 673640,
+      "sha256": "d332ff7c29039283c6c83ffee0c131c9fa8735e372ffb2b8d7deda753872b5f7"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "1e5e41a1dd3f7fd5610e849e4880b6940b2c8a26757c747a625e22cc4b862fc6"
+    },
+    "prevalidation.json": {
+      "bytes": 277609,
+      "sha256": "3bfcb54cd8e016be7af219ad3a204888f71d624f4012ae082f36899f2974ca1f"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 579,
+      "sha256": "a6d5823ecbe91abd33f12c4fc3d7c2fb194f9a0a61314236d4b07bdd763995e2"
+    },
+    "profiles.json": {
+      "bytes": 437094,
+      "sha256": "2f726dfcbb6eebbf3f6ac45def67c8f2955b21b3b1d75892821270e42d748fbc"
+    },
+    "qualification-recovery-binding.json": {
+      "bytes": 2759,
+      "sha256": "3a93ffdeb6ef0e3c0e1efacec7fb59ffd26f320d85564613312d56bac643afa0"
+    },
+    "qualification.json": {
+      "bytes": 534105,
+      "sha256": "9b8ef743d895f551cd0392391a0ae3be72035983992417884f0e3f9d809813ea"
+    },
+    "recovery-unit-correction.json": {
+      "bytes": 986,
+      "sha256": "79a343cd0e3fc0c504ac0a5345dd6888ec49ab7f47576fe90db3b27814cc3c28"
+    },
+    "runtime-publication.json": {
+      "bytes": 10644,
+      "sha256": "4f0b8e63c4f0e816886c88de5cf723464e1f12cfdabf86b88b697b1f2f93ff18"
+    },
+    "source-index-binding.json": {
+      "bytes": 131997,
+      "sha256": "22520815c6920b37a644aaf6daf8ee13891209114b968e256cddce1e26a3b6d2"
+    }
+  },
+  "package_retirement_accepted": false,
+  "packaging_observations_do_not_change_qualification_results": true,
+  "post_commit_binding_and_publication_receipts": "Recorded separately after the original commit/push hooks and exact committed Markdown gate.",
+  "previous_22_objects_unchanged": true,
+  "private_original_runtime_published": false,
+  "production_activation": false,
+  "profiles": 10,
+  "qualification_tests_reexecuted": false,
+  "qualified_failed_jobs": 4,
+  "qualified_jobs": 45,
+  "qualified_source_count": 662,
+  "qualified_successful_jobs": 41,
+  "raw_archive_committed": false,
+  "raw_archive_readback_claimed": false,
+  "raw_archive_status": "PENDING_SEPARATE_EVIDENCE_COMMIT",
+  "raw_runtime_streams_committed": false,
+  "retained_audit_cli": 16,
+  "retired_packages": 0,
+  "schema": "trnm.worker-audit-query-consumer-publication.v2",
+  "selected_unit_tests": 444,
+  "selective_jobs_in_separate_public_tree": 2,
+  "source_guards": 108,
+  "standalone_tests": 16,
+  "status": "QUALIFIED_SOURCE_AND_FIXED_REPORTS",
+  "strict_clippy_both_profiles_passed": true,
+  "unit_required_objects": 26,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

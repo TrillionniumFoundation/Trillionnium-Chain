@@ -1,0 +1,214 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_current_shadow_v1
+fn f0(input:readbuf,output:mutbuf,work:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,work:mutbuf)
+  actual:usize = buffer.len(input)
+  required:usize = const() {"value":368}
+  exact:bool = compare.eq(actual,required)
+  branch exact header(input) malformed()
+block header(hi:readbuf)
+  magic_at:u64 = const() {"value":0}
+  role_at:u64 = const() {"value":8}
+  expected:u64 = const() {"value":3544386036916505682}
+  magic:u64 = call(hi,magic_at) {"function":"cur_read64"}
+  role:u64 = call(hi,role_at) {"function":"cur_read64"}
+  one:u64 = const() {"value":1}
+  four:u64 = const() {"value":4}
+  tagged:bool = compare.eq(magic,expected)
+  low:bool = compare.ge(role,one)
+  high:bool = compare.le(role,four)
+  role_ok:bool = bool.and(low,high)
+  valid:bool = bool.and(tagged,role_ok)
+  first:u64 = const() {"value":144}
+  branch valid options(hi,role,first) malformed()
+block options(oi:readbuf,orr:u64,op:u64)
+  present:u64 = call(oi,op) {"function":"cur_read64"}
+  single:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  typed:bool = compare.le(present,single)
+  branch typed option_value(oi,orr,op,present,zero) malformed()
+block option_value(vi:readbuf,vr:u64,vp:u64,vpresent:u64,vzero:u64)
+  absent:bool = compare.eq(vpresent,vzero)
+  skip:u64 = const() {"value":8}
+  body:u64 = int.add.wrap(vp,skip)
+  body_size:u64 = const() {"value":48}
+  branch absent absent_value(vi,vr,vp,body,body_size) next_option(vi,vr,vp)
+block absent_value(ai:readbuf,ar:u64,ap:u64,abody:u64,an:u64)
+  empty:bool = call(ai,abody,an) {"function":"cur_zero"}
+  branch empty next_option(ai,ar,ap) malformed()
+block next_option(ni:readbuf,nr:u64,np:u64)
+  width:u64 = const() {"value":56}
+  end:u64 = const() {"value":368}
+  next:u64 = int.add.wrap(np,width)
+  complete:bool = compare.eq(next,end)
+  branch complete checkpoint(ni,nr) options(ni,nr,next)
+block checkpoint(ci:readbuf,cr:u64)
+  actual_checkpoint:u64 = const() {"value":48}
+  expected_checkpoint:u64 = const() {"value":80}
+  hash_width:u64 = const() {"value":32}
+  same_checkpoint:bool = call(ci,actual_checkpoint,expected_checkpoint,hash_width) {"function":"cur_equal"}
+  branch same_checkpoint clock(ci,cr) conflict()
+block clock(ti:readbuf,tr:u64)
+  now_at:u64 = const() {"value":16}
+  floor_at:u64 = const() {"value":24}
+  now:u64 = call(ti,now_at) {"function":"cur_read64"}
+  floor:u64 = call(ti,floor_at) {"function":"cur_read64"}
+  rollback:bool = compare.lt(now,floor)
+  branch rollback clock_rollback() root_expiry(ti,tr,now)
+block root_expiry(ri:readbuf,rr:u64,rnow:u64)
+  root_expiry_at:u64 = const() {"value":40}
+  root_expiry:u64 = call(ri,root_expiry_at) {"function":"cur_read64"}
+  root_dead:bool = compare.le(root_expiry,rnow)
+  branch root_dead expired() select_role(ri,rr,rnow)
+block select_role(si:readbuf,sr:u64,snow:u64)
+  first_role:u64 = const() {"value":1}
+  slot_width:u64 = const() {"value":56}
+  first_slot:u64 = const() {"value":144}
+  index:u64 = int.sub.wrap(sr,first_role)
+  offset:u64 = int.mul.wrap(index,slot_width)
+  slot:u64 = int.add.wrap(first_slot,offset)
+  available:u64 = call(si,slot) {"function":"cur_read64"}
+  exists:bool = compare.eq(available,first_role)
+  branch exists content(si,sr,snow,slot) not_current()
+block content(di:readbuf,dr:u64,dnow:u64,dp:u64)
+  eight:u64 = const() {"value":8}
+  want:u64 = const() {"value":112}
+  digest_len:u64 = const() {"value":32}
+  got:u64 = int.add.wrap(dp,eight)
+  matches:bool = call(di,got,want,digest_len) {"function":"cur_equal"}
+  branch matches generation(di,dr,dnow,dp) not_current()
+block generation(gi:readbuf,gr:u64,gnow:u64,gp:u64)
+  root_generation_at:u64 = const() {"value":32}
+  generation_offset:u64 = const() {"value":40}
+  current_generation_at:u64 = int.add.wrap(gp,generation_offset)
+  root_generation:u64 = call(gi,root_generation_at) {"function":"cur_read64"}
+  current_generation:u64 = call(gi,current_generation_at) {"function":"cur_read64"}
+  same_generation:bool = compare.eq(current_generation,root_generation)
+  branch same_generation current_expiry(gi,gr,gnow,gp,root_generation) wrong_authority()
+block current_expiry(ei:readbuf,er:u64,enow:u64,ep:u64,eg:u64)
+  expiry_offset:u64 = const() {"value":48}
+  current_expiry_at:u64 = int.add.wrap(ep,expiry_offset)
+  expires_at:u64 = call(ei,current_expiry_at) {"function":"cur_read64"}
+  current_dead:bool = compare.le(expires_at,enow)
+  branch current_dead expired() activation(ei,er,enow,eg)
+block activation(ac:readbuf,acrole:u64,acnow:u64,acgen:u64)
+  activation_role:u64 = const() {"value":4}
+  needs_manifest:bool = compare.eq(acrole,activation_role)
+  branch needs_manifest manifest(ac,acnow,acgen) checked()
+block manifest(mi:readbuf,mnow:u64,mg:u64)
+  manifest_slot:u64 = const() {"value":256}
+  manifest_present:u64 = call(mi,manifest_slot) {"function":"cur_read64"}
+  some:u64 = const() {"value":1}
+  published:bool = compare.eq(manifest_present,some)
+  branch published manifest_content(mi,mnow,mg) unpublished()
+block manifest_content(mci:readbuf,mcnow:u64,mcg:u64)
+  manifest_content_at:u64 = const() {"value":264}
+  required_content_at:u64 = const() {"value":112}
+  complete_digest:u64 = const() {"value":32}
+  publication_matches:bool = call(mci,manifest_content_at,required_content_at,complete_digest) {"function":"cur_equal"}
+  branch publication_matches manifest_generation(mci,mcnow,mcg) unpublished()
+block manifest_generation(mgi:readbuf,mgnow:u64,mgg:u64)
+  manifest_generation_at:u64 = const() {"value":296}
+  manifest_generation:u64 = call(mgi,manifest_generation_at) {"function":"cur_read64"}
+  publication_generation:bool = compare.eq(manifest_generation,mgg)
+  branch publication_generation manifest_expiry(mgi,mgnow) unpublished()
+block manifest_expiry(mei:readbuf,menow:u64)
+  manifest_expiry_at:u64 = const() {"value":304}
+  manifest_expires:u64 = call(mei,manifest_expiry_at) {"function":"cur_read64"}
+  publication_alive:bool = compare.gt(manifest_expires,menow)
+  branch publication_alive checked() unpublished()
+block checked()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block malformed()
+  malformed_code:u32 = const() {"value":100}
+  ret(malformed_code)
+block clock_rollback()
+  clock_code:u32 = const() {"value":202}
+  ret(clock_code)
+block expired()
+  expired_code:u32 = const() {"value":203}
+  ret(expired_code)
+block wrong_authority()
+  authority_code:u32 = const() {"value":204}
+  ret(authority_code)
+block conflict()
+  conflict_code:u32 = const() {"value":205}
+  ret(conflict_code)
+block not_current()
+  current_code:u32 = const() {"value":209}
+  ret(current_code)
+block unpublished()
+  publication_code:u32 = const() {"value":210}
+  ret(publication_code)
+end
+
+fn cur_read64(i:readbuf,p:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64)
+  zero:u64 = const() {"value":0}
+  jump byte(i,p,zero,zero)
+block byte(b:readbuf,start:u64,index:u64,value:u64)
+  width:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  location:u64 = int.add.wrap(start,index)
+  address:usize = int.cast(location) {"mode":"wrap"}
+  raw:u8 = buffer.load(b,address)
+  widened:u64 = int.cast(raw) {"mode":"wrap"}
+  shift:u64 = int.mul.wrap(index,width)
+  shifted:u64 = int.shl.checked(widened,shift)
+  combined:u64 = bit.or(value,shifted)
+  next:u64 = int.add.wrap(index,one)
+  finished:bool = compare.eq(next,width)
+  branch finished done(combined) byte(b,start,next,combined)
+block done(result:u64)
+  ret(result)
+end
+
+fn cur_equal(i:readbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:u64,b:u64,n:u64)
+  zero:u64 = const() {"value":0}
+  jump byte(i,a,b,n,zero)
+block byte(bi:readbuf,left:u64,right:u64,count:u64,pos:u64)
+  at_left:u64 = int.add.wrap(left,pos)
+  at_right:u64 = int.add.wrap(right,pos)
+  l:usize = int.cast(at_left) {"mode":"wrap"}
+  r:usize = int.cast(at_right) {"mode":"wrap"}
+  lv:u8 = buffer.load(bi,l)
+  rv:u8 = buffer.load(bi,r)
+  same:bool = compare.eq(lv,rv)
+  branch same next(bi,left,right,count,pos) differs()
+block next(ni:readbuf,nl:u64,nr:u64,nc:u64,np:u64)
+  one:u64 = const() {"value":1}
+  after:u64 = int.add.wrap(np,one)
+  end:bool = compare.eq(after,nc)
+  branch end equal() byte(ni,nl,nr,nc,after)
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block differs()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn cur_zero(i:readbuf,p:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:u64,n:u64)
+  zero:u64 = const() {"value":0}
+  jump byte(i,p,n,zero)
+block byte(bi:readbuf,begin:u64,count:u64,index:u64)
+  location:u64 = int.add.wrap(begin,index)
+  address:usize = int.cast(location) {"mode":"wrap"}
+  value:u8 = buffer.load(bi,address)
+  zero_byte:u8 = const() {"value":0}
+  empty:bool = compare.eq(value,zero_byte)
+  branch empty next(bi,begin,count,index) nonzero()
+block next(ni:readbuf,nb:u64,nc:u64,np:u64)
+  one:u64 = const() {"value":1}
+  after:u64 = int.add.wrap(np,one)
+  done:bool = compare.eq(after,nc)
+  branch done all_zero() byte(ni,nb,nc,after)
+block all_zero()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block nonzero()
+  no:bool = const() {"value":false}
+  ret(no)
+end

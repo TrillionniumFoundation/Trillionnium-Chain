@@ -1,0 +1,27 @@
+test_same_handle_write_rescan_and_postcommit_read (hia.tests.test_settlement_generation_sqlite_held_snapshot_v3.HeldGenerationSnapshotV3Tests.test_same_handle_write_rescan_and_postcommit_read) ... FAIL
+
+======================================================================
+FAIL: test_same_handle_write_rescan_and_postcommit_read (hia.tests.test_settlement_generation_sqlite_held_snapshot_v3.HeldGenerationSnapshotV3Tests.test_same_handle_write_rescan_and_postcommit_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_settlement_generation_sqlite_held_snapshot_v3.py", line 76, in test_same_handle_write_rescan_and_postcommit_read
+    self.assertEqual(commands, [(0, "BEGIN IMMEDIATE"), (2, "BEGIN"), (2, "COMMIT")])
+AssertionError: Lists differ: [(0, 'BEGIN IMMEDIATE'), (2, 'COMMIT')] != [(0, 'BEGIN IMMEDIATE'), (2, 'BEGIN'), (2, 'COMMIT')]
+
+First differing element 1:
+(2, 'COMMIT')
+(2, 'BEGIN')
+
+Second list contains 1 additional elements.
+First extra element 2:
+(2, 'COMMIT')
+
+- [(0, 'BEGIN IMMEDIATE'), (2, 'COMMIT')]
++ [(0, 'BEGIN IMMEDIATE'), (2, 'BEGIN'), (2, 'COMMIT')]
+?                             ++++++++++++++
+
+
+----------------------------------------------------------------------
+Ran 1 test in 36.517s
+
+FAILED (failures=1)

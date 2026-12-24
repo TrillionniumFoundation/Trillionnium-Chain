@@ -1,0 +1,55 @@
+{
+  "cargo_executed": false,
+  "error": "Traceback (most recent call last):\n  File \"<stdin>\", line 57, in <module>\n  File \"/home/qian-qi/chain-hia-913b-lookup-20261222/hia/platform/worker_decisions/qualify.py\", line 133, in sources\n    result = native.source_map()\n             ^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-lookup-20261222/hia/platform/worker_decisions/static_build.py\", line 220, in source_map\n    _, inputs = compose_source(ROOT / name)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qian-qi/chain-hia-913b-lookup-20261222/hia/tools/toolchain.py\", line 90, in compose_source\n    from hepta.hia_agent_assembly import assemble_program\nModuleNotFoundError: No module named 'hepta'\n",
+  "execution_host": "desktop",
+  "invocations_per_profile": 1,
+  "is_complete_qualification": false,
+  "lock_deadline_milliseconds": 500,
+  "original_failed_command": {
+    "argv": [
+      "/home/qian-qi/chain-hia-913b-lookup-selected-target/debug/deps/trnm_worker_agent-f9a80358ef30b52b",
+      "--test-threads=1",
+      "--format=pretty",
+      "--show-output"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-lookup-20261222/trillionnium/crates/trnm-worker-agent",
+    "directory": "079-selfhost-trnm-worker-agent-full-suite",
+    "exit_code": 101,
+    "launch_error": null,
+    "name": "selfhost-trnm-worker-agent-full-suite",
+    "seconds": 107.24046853696927,
+    "state": "FINISHED",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 118393,
+      "sha256": "36582be7bf0d05ef0b73804f0462f7bb23672c3844f35b1f2f804ce393bd954a"
+    },
+    "timed_out": false,
+    "timeout_seconds": 240,
+    "tool_after": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    },
+    "tool_before": {
+      "bytes": 8792752,
+      "sha256": "42662a0857a350741f7072b2d1487bb7ab8986b5c8b8629c6455c53e6d893c4a"
+    }
+  },
+  "original_failure_retained": false,
+  "original_full_qualification": {
+    "bytes": 548756,
+    "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1/result.json",
+    "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+  },
+  "original_test_and_source_modified": false,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "runs": [],
+  "runtime_failure_relabelled_as_pass": false,
+  "schema": "trnm.twelfth-original-journal-binary-diagnostic.v1",
+  "status": "FAIL",
+  "test_name": "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen"
+}

@@ -1,0 +1,23 @@
+{
+  "historical_head": "587d00b7a926e843288eb5c8b966b72f3d06a3bc",
+  "artifact_id": 17117019669,
+  "artifact_bytes": 541849219,
+  "artifact_zip_sha256": "7979e510a56002555c8ab151e78faf3971dc45431ee21ce57e0d19bd96471f6b",
+  "artifact_metadata_expired": false,
+  "dedicated_download_result": {
+    "isError": true,
+    "error": "Action failed",
+    "error_code": "UNKNOWN"
+  },
+  "authorized_read_attempt": {
+    "host": "pocket4",
+    "account_identity": "ProfHepta",
+    "identity_confirmed": true,
+    "http_status": 403,
+    "error_body_reason": "unknown",
+    "artifact_members_obtained": false
+  },
+  "tokens_or_signed_urls_retained": false,
+  "downloaded_archive_files_written": 0,
+  "full_artifact_digest_independently_verified": false
+}

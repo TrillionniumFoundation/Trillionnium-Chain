@@ -1,0 +1,52 @@
+{
+  "all_ordered_parts_reread": true,
+  "archive": {
+    "bytes": 189004296,
+    "sha256": "1d334b1b87ffa7d3878587599f0ba423244f78d6866508a4138d85be21070ee5"
+  },
+  "archive_unchanged_during_readback": true,
+  "candidate_sources_unchanged": true,
+  "every_hardlink_target_previously_content_verified": true,
+  "every_required_retained_file_present": true,
+  "hardlinks_checked": 42495,
+  "historical_held_gates_changed": false,
+  "integrated_root_10_source_bytes_match": true,
+  "interruption": {
+    "bytes": 918,
+    "sha256": "6cffe692ab6c73321afe13f4b5077fe0ce957404837d10b4a368b36f16fa6dcc"
+  },
+  "members": 83390,
+  "native_owner_executed": false,
+  "omissions": [
+    {
+      "bytes": 19,
+      "gid": 1000,
+      "member": "ubuntu-v2/next-task/qualification/transactions/native/fixtures/state-no-read/state",
+      "mode": 128,
+      "required_retained_file": false,
+      "type": "unreadable-disposable-fixture",
+      "uid": 1000
+    },
+    {
+      "bytes": 19,
+      "gid": 1000,
+      "member": "ubuntu-v2/next-task/qualification/transactions/original/fixtures/state-no-read/state",
+      "mode": 128,
+      "required_retained_file": false,
+      "type": "unreadable-disposable-fixture",
+      "uid": 1000
+    }
+  ],
+  "previous_static_readback_interrupted": true,
+  "previous_stream_readback_mode_assertion_preserved": true,
+  "regular_bytes_independently_read": 880504204,
+  "regular_files": 18309,
+  "required_retained_files": 3432,
+  "schema": "trnm.second-batch.object-storage.independent-readback.v1",
+  "sealed_sha256": "4b4bb8e57c79248af88967165cf9bf698a792aa304f5f163e80e3446cc51468a",
+  "seconds": 9.072602419182658,
+  "source_files": 10,
+  "status": "PASS",
+  "tar_mode_encoding": "permission bits in mode, file type in separate header field",
+  "verifier_sha256": "35687ce904be66a910444f367a264bdf6364b5ededbbd09eb7092bd04f1880cf"
+}

@@ -1,0 +1,22 @@
+{
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "error": {
+    "message": "Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json",
+    "type": "RuntimeError"
+  },
+  "executing_control": {
+    "identity": {
+      "bytes": 71288,
+      "sha256": "8a1b753886422ce4f638148035efe8686289e3a4d77b0f1166ef19efa378d776"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/native_sequence.py"
+  },
+  "exit_code": 1,
+  "finished_monotonic_ns": 3402731669292362,
+  "kind": "executed-controller-operation",
+  "operation": "four-installation",
+  "started_monotonic_ns": 3402729793521953,
+  "timed_out": false,
+  "timeout_seconds": 180,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

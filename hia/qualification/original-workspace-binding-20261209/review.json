@@ -1,0 +1,151 @@
+{
+  "old_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+  "new_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "old_count": 1710,
+  "new_count": 1715,
+  "delta": [
+    {
+      "path": "crates/trnm-pon-node/Cargo.toml",
+      "before": {
+        "path": "crates/trnm-pon-node/Cargo.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "140b9af87ebf85d3e05e525c638dc9c65b965a5e",
+        "size": 2357,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/140b9af87ebf85d3e05e525c638dc9c65b965a5e"
+      },
+      "after": {
+        "path": "crates/trnm-pon-node/Cargo.toml",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "927395914b35717156bd80e9dd4a134ad89e7a06",
+        "size": 2458,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/927395914b35717156bd80e9dd4a134ad89e7a06"
+      },
+      "after_sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be",
+      "before_sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
+    },
+    {
+      "path": "crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+      "before": {
+        "path": "crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f",
+        "size": 488769,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/d8a0c307ce78b0a1ae1269bfbb820c38fe96b70f"
+      },
+      "after": {
+        "path": "crates/trnm-pon-node/examples/support/distributed_source_inventory.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "8c028bdfc7bffa230aba70540b3233dd4bef336c",
+        "size": 489317,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/8c028bdfc7bffa230aba70540b3233dd4bef336c"
+      },
+      "after_sha256": "c21ceb68a35d98c77418f004ced283fc67ff50f05dd24751ac7940528b0afa44",
+      "before_sha256": "5c38045bcdbf310c854bea79e50532504b06e301020fe7abfa162d4fcf89c2fa"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress.rs",
+      "before": {
+        "path": "crates/trnm-pon-node/src/ingress.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "a9aef9689af378bd115a54c25a076941ef2cbb96",
+        "size": 221433,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/a9aef9689af378bd115a54c25a076941ef2cbb96"
+      },
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "54c9187ccaef2582a924f3e862a98a9586f5235d",
+        "size": 228234,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/54c9187ccaef2582a924f3e862a98a9586f5235d"
+      },
+      "after_sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
+      "before_sha256": "b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress/hia_classical_auth.rs",
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress/hia_classical_auth.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cad1a03c2ed122c2215f6a2bba12432b6be4b992",
+        "size": 15514,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/cad1a03c2ed122c2215f6a2bba12432b6be4b992"
+      },
+      "after_sha256": "877c4841303d0154e02360c78856af1181d2efd0a8bf91de9a5936ee3782bd72"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress/hia_classical_auth_tests.rs",
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress/hia_classical_auth_tests.rs",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "af5969d103959054e6dcce105ecf4afb0a2232e1",
+        "size": 8784,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/af5969d103959054e6dcce105ecf4afb0a2232e1"
+      },
+      "after_sha256": "c732157c513319806fcfd1e4a3aea8744d433860fecd2ad72df6e02c777d6cd6"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress/native/authenticated_request.elf",
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress/native/authenticated_request.elf",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "37d1ec814bc2acf6f07eceb0e4beb44b6837802e",
+        "size": 450102,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/37d1ec814bc2acf6f07eceb0e4beb44b6837802e"
+      },
+      "after_sha256": "e6fe02777eb822389bbba499c90fc8bef3fe2a6978e119ba1499b758a9457dd7"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress/native/test_only_hang.elf",
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress/native/test_only_hang.elf",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "cbe38844832ff73d4ca2be63af08a7594e517064",
+        "size": 1173,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/cbe38844832ff73d4ca2be63af08a7594e517064"
+      },
+      "after_sha256": "ef33d7fe52d22336d0b2fd4accc215e08e567fa1d4bf1b3990edd5ab39020f34"
+    },
+    {
+      "path": "crates/trnm-pon-node/src/ingress/native/test_only_io.elf",
+      "after": {
+        "path": "crates/trnm-pon-node/src/ingress/native/test_only_io.elf",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "3d5eaafb5b7c01d93cfcb750e7cab648697e81d1",
+        "size": 437,
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/blobs/3d5eaafb5b7c01d93cfcb750e7cab648697e81d1"
+      },
+      "after_sha256": "d865849439638b0b3e5f5e20761f1860ed6671007afca6696974d5f4bbeb9681"
+    }
+  ],
+  "source_review": {
+    "all_changes_scoped_to": "trnm-pon-node ingress integration and its inventory",
+    "cargo_lock_changed": false,
+    "workspace_cargo_toml_changed": false,
+    "other_packages_changed": false,
+    "feature": "hia-classical-auth-native",
+    "default_features": [],
+    "unchanged_test_source_predicates": [
+      "exact HEAD:trillionnium",
+      "working source git diff HEAD where originally required",
+      "per-file SHA256 pins except reviewed Node Cargo.toml",
+      "mechanically reversible test-only observation splice",
+      "original locked compiler/graph/features/timeouts"
+    ],
+    "historical_reports_modified": false,
+    "fresh_source_boundary_methods": 5,
+    "source_boundary_tests_seconds": 10.179,
+    "source_boundary_tests_passed": true,
+    "native_differential_qualification": "pending independent full original/native runs"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.11578855200059479,
+      "stdout": {
+        "bytes": 155,
+        "sha256": "860e4723e3ac470524ba2dd66a5b77d98167bc01a398499315e6a35bc9bfefad"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "ci-inventory",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence",
+        "hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines",
+        "hia.tests.test_component_partition.ComponentReadback.test_all_37_artifacts_require_the_complete_snapshot_execution",
+        "hia.tests.test_migration_inventory"
+      ],
+      "exit_code": 0,
+      "seconds": 10.394209941994632,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 2278,
+        "sha256": "d8952a8400fb8e8729eadf6667f14aeb627fa569e2d0db8742357d86aed59cb5"
+      }
+    },
+    {
+      "name": "migration",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "hia/tools/check_migration.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.1170977169967955,
+      "stdout": {
+        "bytes": 685,
+        "sha256": "ed4f144be8365aafe5ae1ee11cd0e51847500006626b52dcb24d13203ea2072c"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "sourcepack-default",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "hia.tests.check_worker_ack_source_pack",
+        "--controls-only",
+        "--output",
+        "/home/agent/chain-90ce-work/private-bridge-precommit-v1/controls-default"
+      ],
+      "exit_code": 0,
+      "seconds": 0.4650285440002335,
+      "stdout": {
+        "bytes": 208,
+        "sha256": "d075d1fb612cc9ac1b1e629b2d5ea3d20d60a31cdc21e0f0c199ec05f717b476"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "sourcepack-log",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "hia.tests.check_worker_ack_source_pack",
+        "--controls-only",
+        "--output",
+        "/home/agent/chain-90ce-work/private-bridge-precommit-v1/controls-log",
+        "--with-log"
+      ],
+      "exit_code": 0,
+      "seconds": 0.5654462139937095,
+      "stdout": {
+        "bytes": 203,
+        "sha256": "33da9b1da69f0e8badbfdbfce9e216be00e9b742a10333fe4f86437b66902ad8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "sourcepack-ingress-log",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-m",
+        "hia.tests.check_worker_ack_source_pack",
+        "--controls-only",
+        "--output",
+        "/home/agent/chain-90ce-work/private-bridge-precommit-v1/controls-ingress-log",
+        "--with-log",
+        "--with-ingress"
+      ],
+      "exit_code": 0,
+      "seconds": 0.6157937809985015,
+      "stdout": {
+        "bytes": 210,
+        "sha256": "9846ddf046c0cc9b8e0b8974afce9b03684e5eb18f78195a843747ce73ff6b80"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ]
+}

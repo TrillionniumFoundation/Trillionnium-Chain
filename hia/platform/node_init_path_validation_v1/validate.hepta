@@ -1,0 +1,161 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_init_path_validation_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  count:usize = buffer.len(i)
+  header:usize = const() {"value":16}
+  exact:bool = compare.eq(count,header)
+  branch exact validate(i,o) invalid()
+block validate(vi:readbuf,vo:mutbuf)
+  no:bool = const() {"value":false}
+  vr:u32 = call(vi,vo,no) {"function":"pv_decide"}
+  zero:u32 = const() {"value":0}
+  valid:bool = compare.eq(vr,zero)
+  branch valid capacity(vi,vo) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  available:usize = buffer.len(co)
+  needed:usize = const() {"value":8}
+  enough:bool = compare.ge(available,needed)
+  branch enough emit(ci,co) short()
+block emit(ei:readbuf,eo:mutbuf)
+  yes:bool = const() {"value":true}
+  er:u32 = call(ei,eo,yes) {"function":"pv_decide"}
+  ret(er)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn pv_decide(i:readbuf,o:mutbuf,emit:bool) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,emit:bool)
+  a0:usize = const() {"value":0}
+  a4:usize = const() {"value":4}
+  a5:usize = const() {"value":5}
+  a6:usize = const() {"value":6}
+  a7:usize = const() {"value":7}
+  a8:usize = const() {"value":8}
+  magic:u64 = call(i,a0,a4) {"function":"pv_read"}
+  wanted:u64 = const() {"value":827740238}
+  tag:u8 = buffer.load(i,a4)
+  file:u8 = buffer.load(i,a5)
+  symlink:u8 = buffer.load(i,a6)
+  missing:u8 = buffer.load(i,a7)
+  links:u64 = call(i,a8,a8) {"function":"pv_read"}
+  one:u8 = const() {"value":1}
+  magic_ok:bool = compare.eq(magic,wanted)
+  tag_ok:bool = compare.le(tag,one)
+  file_ok:bool = compare.le(file,one)
+  symlink_ok:bool = compare.le(symlink,one)
+  missing_ok:bool = compare.le(missing,one)
+  k0:bool = bool.and(magic_ok,tag_ok)
+  k1:bool = bool.and(file_ok,symlink_ok)
+  k2:bool = bool.and(k0,k1)
+  k3:bool = bool.and(k2,missing_ok)
+  branch k3 route(o,emit,tag,file,symlink,missing,links) invalid()
+block route(ro:mutbuf,re:bool,rt:u8,rf:u8,rs:u8,rm:u8,rl:u64)
+  metadata:u8 = const() {"value":0}
+  observed:bool = compare.eq(rt,metadata)
+  branch observed metadata_shape(ro,re,rf,rs,rm,rl) error_shape(ro,re,rf,rs,rm,rl)
+block metadata_shape(mo:mutbuf,me:bool,mf:u8,ms:u8,mm:u8,ml:u64)
+  zero:u8 = const() {"value":0}
+  no_error:bool = compare.eq(mm,zero)
+  branch no_error metadata_policy(mo,me,mf,ms,ml) invalid()
+block metadata_policy(po:mutbuf,pe:bool,pf:u8,ps:u8,pl:u64)
+  metadata_one:u8 = const() {"value":1}
+  metadata_zero:u8 = const() {"value":0}
+  single:u64 = const() {"value":1}
+  regular:bool = compare.eq(pf,metadata_one)
+  not_symlink:bool = compare.eq(ps,metadata_zero)
+  single_link:bool = compare.eq(pl,single)
+  metadata_pair:bool = bool.and(regular,not_symlink)
+  allowed:bool = bool.and(metadata_pair,single_link)
+  branch allowed accepted(po,pe) namespace(po,pe)
+block error_shape(eo:mutbuf,ee:bool,ef:u8,es:u8,em:u8,el:u64)
+  error_zero:u8 = const() {"value":0}
+  zero64:u64 = const() {"value":0}
+  no_file:bool = compare.eq(ef,error_zero)
+  no_symlink:bool = compare.eq(es,error_zero)
+  no_links:bool = compare.eq(el,zero64)
+  error_pair:bool = bool.and(no_file,no_symlink)
+  canonical:bool = bool.and(error_pair,no_links)
+  branch canonical error_policy(eo,ee,em) invalid()
+block error_policy(io:mutbuf,ie:bool,im:u8)
+  error_one:u8 = const() {"value":1}
+  not_found:bool = compare.eq(im,error_one)
+  branch not_found accepted(io,ie) propagate(io,ie)
+block accepted(ao:mutbuf,ae:bool)
+  action:u64 = const() {"value":0}
+  ar:u32 = call(ao,ae,action) {"function":"pv_publish"}
+  ret(ar)
+block namespace(no:mutbuf,ne:bool)
+  namespace_action:u64 = const() {"value":1}
+  nr:u32 = call(no,ne,namespace_action) {"function":"pv_publish"}
+  ret(nr)
+block propagate(propagate_output:mutbuf,propagate_emit:bool)
+  propagate_action:u64 = const() {"value":2}
+  er:u32 = call(propagate_output,propagate_emit,propagate_action) {"function":"pv_publish"}
+  ret(er)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+
+fn pv_publish(o:mutbuf,emit:bool,action:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,emit:bool,action:u64)
+  branch emit write(o,action) done()
+block write(wo:mutbuf,wa:u64)
+  at:usize = const() {"value":0}
+  wr:u32 = call(wo,at,wa) {"function":"pv_write"}
+  jump done()
+block done()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+
+fn pv_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn pv_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

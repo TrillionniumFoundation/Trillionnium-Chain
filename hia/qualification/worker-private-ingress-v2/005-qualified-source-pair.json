@@ -1,0 +1,430 @@
+{
+  "all_actual_source_domains_unchanged": true,
+  "candidate": {
+    "clean_worktree": true,
+    "head": "2a55dee596c95a1d822b0c7ed92724c7e169055d",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v2-r2/candidate-checkout",
+    "tree": "365da623d828f1ba5ecf82361eeaf07866a4cdc8"
+  },
+  "candidate_change": {
+    "added": 17,
+    "artifacts": 8,
+    "changed_paths": 21,
+    "inverse_originals": 4,
+    "modified": 4,
+    "sources": 13
+  },
+  "comparison": {
+    "equal_failures_are_acceptance": false,
+    "full_worker_accepted": true,
+    "retained_private_and_read_gates_modified": false,
+    "suites": {
+      "flush_bounded_runtime": {
+        "added_tests": [],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 5,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 5,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      },
+      "private_submit_stdio": {
+        "added_tests": [],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 5,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 5,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      },
+      "trnm-worker-agent": {
+        "added_tests": [
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_capacity_refuses_before_sidecar_creation",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_concurrent_original_and_native_cas",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_hashes_raw_bytes_without_typed_decoding",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_marshals_all_fields_and_options",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_failure_after_rename",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_original_errors_and_precedence",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_preserves_stale_digest_and_input",
+          "ingress_replace_consumer_v2::regression_tests::native_ingress_save_utf8_error_owns_same_read_after_path_change",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_keeps_raw_digest_missing_history_and_unix_path",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_owns_values_after_source_change_and_native_release",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_parallel_calls_keep_each_original_snapshot",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_all_fields_and_optional_values",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_existing_snapshot_save_and_stale_cas",
+          "ingress_snapshot_consumer_v1::regression_tests::native_ingress_dto_preserves_original_errors_and_failure_precedence",
+          "private_submission_consumer_tests::private_consumer_automatic_dispatch_retains_the_original_owned_salt_and_bytes",
+          "private_submission_consumer_tests::private_consumer_automatic_keeps_the_real_serde_error_and_decoded_string",
+          "private_submission_consumer_tests::private_consumer_automatic_rejects_arguments_before_creating_a_parent",
+          "private_submission_consumer_tests::private_consumer_raw_rejects_line_breaks_before_creating_a_parent",
+          "private_submission_consumer_tests::private_consumer_raw_typed_and_automatic_share_one_complete_journal",
+          "private_submission_consumer_tests::private_consumer_success_remains_available_after_a_genuine_operation_error",
+          "private_submission_consumer_tests::private_consumer_three_entry_calls_retain_one_actual_custodian_identity",
+          "private_submission_consumer_tests::private_consumer_typed_dispatch_preserves_complete_record_and_original_clock"
+        ],
+        "added_tests_passed": true,
+        "both_complete_suites_passed": true,
+        "candidate_count": 412,
+        "candidate_failed_names": [],
+        "complete_rosters_executed": true,
+        "original_count": 390,
+        "original_failed_names": [],
+        "original_outcomes_equal": true
+      }
+    }
+  },
+  "native_package": {
+    "manifest": {
+      "bytes": 333578,
+      "sha256": "76b9a8abe35243e98ab1e254424f17a76fd6e2ccc69238cf748ba9d1d7ebe51a"
+    },
+    "native_globals": 74,
+    "objects": 29,
+    "original_private_binding_changed": false
+  },
+  "phases": {
+    "candidate": {
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "head": "2a55dee596c95a1d822b0c7ed92724c7e169055d",
+      "locked_registry_count": 157,
+      "registry_sources_unchanged": true,
+      "source_unchanged": true,
+      "status": "PASS",
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "deadline_seconds": 60,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 5,
+          "roster_identity": {
+            "bytes": 294,
+            "sha256": "be81ac2cea7e67728b85df8c42119847a5f17831d10d3fe8e9ca727f15b359bf"
+          }
+        },
+        "private_submit_stdio": {
+          "deadline_seconds": 60,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 5,
+          "roster_identity": {
+            "bytes": 361,
+            "sha256": "9609dc012739b0b03192992f05e69575e36e987d94f8a090d8eb46e9ed3f30cf"
+          }
+        },
+        "trnm-worker-agent": {
+          "deadline_seconds": 1200,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 412,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "412",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 412,
+          "roster_identity": {
+            "bytes": 40930,
+            "sha256": "6597f4c6deaf44d7f71c88222d7e9cc8ccd24ab831f1deb5eac8292a633024fd"
+          }
+        }
+      },
+      "worker_dev_artifact": {
+        "bytes": 8275232,
+        "sha256": "955d4784a10c79b1ded522db7e379a695ae4a626abd40326162cc4e36c89ddee"
+      },
+      "worker_test_profile_artifact": {
+        "bytes": 8227680,
+        "sha256": "f936f5c88dc181d89499e9aae8bef884fa7ed004f8f278f6225f441bcf4c8ece"
+      },
+      "workspace_packages": 28
+    },
+    "reference": {
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "head": "005bd4e0a95346eada867971e2f99befa71c3b0b",
+      "locked_registry_count": 157,
+      "registry_sources_unchanged": true,
+      "source_unchanged": true,
+      "status": "PASS",
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "suites": {
+        "flush_bounded_runtime": {
+          "deadline_seconds": 60,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 5,
+          "roster_identity": {
+            "bytes": 294,
+            "sha256": "be81ac2cea7e67728b85df8c42119847a5f17831d10d3fe8e9ca727f15b359bf"
+          }
+        },
+        "private_submit_stdio": {
+          "deadline_seconds": 60,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 5,
+          "roster_identity": {
+            "bytes": 361,
+            "sha256": "9609dc012739b0b03192992f05e69575e36e987d94f8a090d8eb46e9ed3f30cf"
+          }
+        },
+        "trnm-worker-agent": {
+          "deadline_seconds": 1200,
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 390,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "390",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "filtered": false,
+          "roster_count": 390,
+          "roster_identity": {
+            "bytes": 38448,
+            "sha256": "b7d0da1675680b91a40a1f336799f4de48eecb2017d6f7c926fa3380020d22f8"
+          }
+        }
+      },
+      "worker_dev_artifact": {
+        "bytes": 5318072,
+        "sha256": "ebed06deff8bfe6cfc28e0972def6a217e14d1c481cbe782c7691344e647050b"
+      },
+      "worker_test_profile_artifact": {
+        "bytes": 5271872,
+        "sha256": "458e915490fd2f20c256d3f0970e32b3ff63d518a3f1eb803eda3fd0400404f2"
+      },
+      "workspace_packages": 28
+    }
+  },
+  "prior_failed_attempt": {
+    "candidate_head": "8bb52d48510ba852e642b3f6cafccc22ccfe4658",
+    "original_failure_preserved": true,
+    "raw_result": {
+      "bytes": 893845,
+      "sha256": "1ce00ae5b38de8f0ac7660f41dfdafea8bf8f19c93c431580840c3041f132bb2"
+    },
+    "reference_head": "b97dae32d151646e61710595bd77a6164dc77be7",
+    "status": "FAIL",
+    "stored_files": {
+      "hia/qualification/worker-private-ingress-v2/b97-complete-worker-failure.json.xz": {
+        "bytes": 69836,
+        "sha256": "3775ccfafb46fa6fe774f27d882c0f0a761b6e88dae53c483d1f19935ec6f166"
+      },
+      "hia/qualification/worker-private-ingress-v2/b97-failed-source-pair.json": {
+        "bytes": 5644,
+        "sha256": "f96e53a5984d022ed352a1f8d489e5e3e6ea2dff043a23fd166ade2674f667e3"
+      },
+      "hia/qualification/worker-private-ingress-v2/b97-strict-clippy.stderr.xz": {
+        "bytes": 520,
+        "sha256": "36150b58ba4926e5655d220b859649cf45e0b7660d258a59aa88a6ae014f8fed"
+      }
+    },
+    "strict_clippy_errors": [
+      "error: function `encode` is never used",
+      "error: function `replace` is never used",
+      "error: could not compile `trnm-worker-agent` (bin \"trnm-worker-agent\") due to 2 previous errors"
+    ]
+  },
+  "publication": {
+    "file": "005-publish-observation.json",
+    "historical_document_path_reported_by_operator": "evidence/branch-consolidation-followup-20261114/source-binding-integration-v1/diagnostics-original-summary.json",
+    "identity": {
+      "bytes": 882,
+      "sha256": "6d81465f9f161164949a2576a92644b4af35eb91e5dfc3b75c61809a7475cb08"
+    },
+    "observed": {
+      "force_used": false,
+      "full_worker_result": {
+        "bytes": 894636,
+        "sha256": "63f901c67900a9683957491031b153fbf6bc25ebc639b7f37990af335c32bbac"
+      },
+      "main_modified": false,
+      "operator": "ProfHepta",
+      "previous_atomic_http_408_preserved": true,
+      "production_activation": false,
+      "references": {
+        "candidate": {
+          "after": "2a55dee596c95a1d822b0c7ed92724c7e169055d",
+          "before": null,
+          "branch": "feature/chain-private-ingress-replace-v2-qualified"
+        },
+        "source": {
+          "after": "005bd4e0a95346eada867971e2f99befa71c3b0b",
+          "before": "8a8ec149e279a1012152f0e4eeaf6794dc1aa8dc",
+          "branch": "feature/chain-hia-native"
+        }
+      },
+      "repository_markdown_gate": "BLOCKED: tracked historical documentation target materialization continues; previous unchanged checker stderr is retained.",
+      "status": "PASS",
+      "whole_chain_native": false
+    },
+    "repository_markdown_pass_claimed": false
+  },
+  "raw_result": {
+    "compressed": {
+      "bytes": 69768,
+      "sha256": "96bfc85dc9a1d0e30c71bdb255afb9e44cfdc031a893e1b8afbd79dd0fc541f6"
+    },
+    "file": "005-complete-worker-result.json.xz",
+    "uncompressed": {
+      "bytes": 894636,
+      "sha256": "63f901c67900a9683957491031b153fbf6bc25ebc639b7f37990af335c32bbac"
+    }
+  },
+  "reference": {
+    "clean_worktree": true,
+    "head": "005bd4e0a95346eada867971e2f99befa71c3b0b",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git",
+    "reference_is_original_rust_commit": false,
+    "role": "reference",
+    "root": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v2-r2/reference-checkout",
+    "tree": "a91fad32cfcf149df3b89194ab1eb851385ffe0f"
+  },
+  "repair": {
+    "cfg": "any(test, not(worker_ingress_replace_v2_hia))",
+    "conditional_sites": [
+      "Serialize import",
+      "encode function",
+      "replace function"
+    ],
+    "derived_source": "trillionnium/crates/trnm-worker-agent/src/worker_journal_cas_v2.rs",
+    "lint_suppression_added": false,
+    "original_journal_bytes_changed": false,
+    "original_tests_retained": true
+  },
+  "schema": "trnm.worker-private-ingress-replace-exact-pair-receipt.v2",
+  "scope": {
+    "carrier_pair_runtime_implied": false,
+    "final_receipt_commit_runtime_executed": false,
+    "full_worker_runtime_for_recorded_pair": true,
+    "old_failure_relabelled": false,
+    "production_activation": false,
+    "rust_packages_retired": 0,
+    "whole_chain_native": false,
+    "whole_worker_native": false
+  },
+  "status": "PASS"
+}

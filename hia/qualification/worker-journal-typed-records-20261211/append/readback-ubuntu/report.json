@@ -1,0 +1,30 @@
+{
+  "checked": {
+    "consumer_calls": 20,
+    "consumer_executions": 4,
+    "historical_loader_hold_resolved": false,
+    "native_code_executed_by_readback": false,
+    "ordinary_protocol_pairs": 38,
+    "persistent_stream_pairs": 1,
+    "persistent_stream_requests": 6,
+    "production_activation": false,
+    "schema": "trnm.worker-journal-append-evidence-readback.v1",
+    "source_inputs": 76,
+    "status": "PASS",
+    "transaction_pairs": 60,
+    "whole_worker_native": false
+  },
+  "evidence": "/home/qq/trnm-chain-c70609a5/journal-append-object-storage-ubuntu-v1/qualification",
+  "historical_held_gates_changed": false,
+  "mode": "ubuntu",
+  "native_owner_executed": false,
+  "runtime": {
+    "libc": "glibc 2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "uid": 1000
+  },
+  "schema": "trnm.journal-append.independent-retained-readback.v1",
+  "seconds": 3.804986929986626,
+  "source": "/home/qq/trnm-chain-c70609a5/journal-append-object-storage-source",
+  "status": "PASS"
+}

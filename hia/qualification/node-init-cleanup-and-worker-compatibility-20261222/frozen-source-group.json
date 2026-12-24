@@ -1,0 +1,504 @@
+{
+  "actual_added_pure_case_count": 6,
+  "actual_current_pure_case_count_per_order": 96,
+  "actual_current_pure_observations": 192,
+  "actual_full_pure_validation": {
+    "identity": {
+      "bytes": 31663,
+      "sha256": "3d550aa8e2ac4301d0d8278bbeab5855272403f0ff5d37bfe67de03b99262ff8"
+    },
+    "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/validation-full-r2/result.json"
+  },
+  "actual_node14_parent_handoff_required": true,
+  "actual_node15_cargo_selected_elf_validation_executed": false,
+  "actual_node15_product_phase_executed": false,
+  "artifact_isolation_parent_manifest": {
+    "identity": {
+      "bytes": 10776,
+      "sha256": "a59ad82aa2eeb3e9663827b9fd3922b47832b64f0744ff9889f3b77806812ba0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-node14-cargo-artifact-isolation-design-r1/preparation-r1/manifest.json"
+  },
+  "artifact_isolation_source_freeze_r1": {
+    "identity": {
+      "bytes": 25953,
+      "sha256": "3e8ae208be59e3b38b2f5b4d859838463ba1b66f1fc27c0a5a78279ab8ccdc11"
+    },
+    "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/freeze-r1/source-groups.json"
+  },
+  "changed_from_original_frozen": [
+    "hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+    "hia/platform/node_init_cleanup_v1/qualification_common.py",
+    "hia/platform/node_init_cleanup_v1/qualification_controller.py",
+    "hia/platform/node_init_cleanup_v1/qualify.py",
+    "hia/platform/node_init_io_v1/TEST_FIXTURES.md",
+    "hia/tests/node_init_test_fixtures.py",
+    "hia/tests/test_node_init_cleanup_qualification.py",
+    "hia/tests/test_node_init_io_qualification.py",
+    "hia/tests/test_node_init_test_fixtures.py"
+  ],
+  "complete_current_pure_suite_executed": true,
+  "complete_current_selected_elf_pure_case_count": 96,
+  "complete_current_selected_elf_pure_executed": false,
+  "current_node15_provider_is_artifact_isolation_r2": true,
+  "current_node15_provider_is_separate_r3": false,
+  "distinct_paths": 36,
+  "expected_archive_hex": {
+    "bytes": 94853,
+    "sha256": "2c25852b9f2c6115f80a984b3e646a0b77c9766e59584fa87fee78aedb6d6237"
+  },
+  "expected_existing": "Use Root's actual accepted Node14 installer receipt, never this non-Git prototype proof.",
+  "expected_five_member_archive": {
+    "bytes": 47426,
+    "sha256": "ef3f0b0168dd3ec047c1a57d0f7acb2eb01bd9e454c6a173f230f0591cecd0f4"
+  },
+  "files": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 197727,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/config/hia-migration-additions-v2.json",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "f3486c992d96ad9956caa89a523a5af85c4b3979df071983892554a78569285e"
+    },
+    "hia/components.json": {
+      "bytes": 1099916,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/components.json",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "0612d72c25bbb5f02a53083c3628e5cbc53a66cd3b6365be12096174fa5ea98b"
+    },
+    "hia/platform/node_init_cleanup_v1/CONTRACT.md": {
+      "bytes": 6686,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/CONTRACT.md",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "f5a5377a518e6e2e53e23ff87eda6f444c6fb53982f5d6369e5eec00846c38c8"
+    },
+    "hia/platform/node_init_cleanup_v1/PUBLICATION.md": {
+      "bytes": 7180,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/PUBLICATION.md",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "c6d4b5ea172faea3eb9719bb66a862ae1770c5a9f8f3421d5db0c49570c3a840"
+    },
+    "hia/platform/node_init_cleanup_v1/QUALIFICATION.md": {
+      "bytes": 12131,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/QUALIFICATION.md",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "d125af0306b24330dae1a0f59602885df75c85df0d74f9b35274ff78a693d45d"
+    },
+    "hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "bytes": 28225,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/install_publication.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "hia/platform/node_init_cleanup_v1/linux_x64.S": {
+      "bytes": 1968,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/linux_x64.S",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "605cf12da5bd7d5208c20dbd219ef6f4cbf6c4b3b5d386bffa1887531508f07e"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_cleanup.h": {
+      "bytes": 428,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/node_init_cleanup.h",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "9f90c5808a9119f02ed9278fc4d9b19b21117151378514d5f8979a6bad5ae3af"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "bytes": 18950,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/node_init_elf.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "bytes": 39024,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/qualification_common.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_controller.py": {
+      "bytes": 8633,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/qualification_controller.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "790885be93195703c40dc03f0bc140f4bb8893ca37d00bfb057fbe1455d637d1"
+    },
+    "hia/platform/node_init_cleanup_v1/qualify.py": {
+      "bytes": 26036,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/qualify.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "2a67df0d19c7c2ae396a85b9dd26bbd783b390c0971115f2db83478f896acb3c"
+    },
+    "hia/platform/node_init_cleanup_v1/static_build.py": {
+      "bytes": 12669,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/static_build.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "506bb3b7ac801bcdd5a4847493deefa064d6d7da4375421d81889a2b368086e8"
+    },
+    "hia/platform/node_init_cleanup_v1/step.hepta": {
+      "bytes": 29273,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/step.hepta",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "7e175c2b0aac449fe7a7ddd83f97bf60c4639b3be96ca2ac04e5757c1538990b"
+    },
+    "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "bytes": 3708,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/store_inverse.json",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "hia/platform/node_init_cleanup_v1/store_original.py": {
+      "bytes": 3154,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_cleanup_v1/store_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "hia/platform/node_init_io_v1/TEST_FIXTURES.md": {
+      "bytes": 5832,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_io_v1/TEST_FIXTURES.md",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "a4f17bdfb210c7c14eea4a4ee4139f48a8cf5e4f751b52e565a114e50d0fa662"
+    },
+    "hia/platform/node_init_io_v1/qualification_common.py": {
+      "bytes": 34597,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/platform/node_init_io_v1/qualification_common.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "54d83811fb73108211f1b104ddb099ae808365c2eed740d683ceca2eaf0b79a1"
+    },
+    "hia/tests/node_init_cleanup_publication_original.py": {
+      "bytes": 16355,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_cleanup_publication_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "5d196cf0441c5dececad51f433e3d8eb098ee1959eaa93385638dfa34d65ed28"
+    },
+    "hia/tests/node_init_cleanup_qualification_original.py": {
+      "bytes": 27496,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_cleanup_qualification_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "a4ba7efa1e1f57c71f902655d44829ed3d987e85bd4cd0e78e7f3051d4e04b2b"
+    },
+    "hia/tests/node_init_cleanup_vectors.py": {
+      "bytes": 6629,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_cleanup_vectors.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "aba794300bb2dc8c4ebfebd588870ef3e37499bf1ebf66466c321caf6e96055f"
+    },
+    "hia/tests/node_init_io_publication_original.py": {
+      "bytes": 20792,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_io_publication_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "3f39684df342e24fd5403cf02d40a9b6379f2d95e69b573fad34180b1d465fba"
+    },
+    "hia/tests/node_init_io_qualification_original.py": {
+      "bytes": 23283,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_io_qualification_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "15c7e8aee9a7062a0f5de6df5b61c99306deea405b744333b51a8c216ebbcf84"
+    },
+    "hia/tests/node_init_test_fixtures.py": {
+      "bytes": 47535,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/node_init_test_fixtures.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "937de2d1a5b7370490461c3f3882e15602c14e7781868bf32bbf1931efcaf6ce"
+    },
+    "hia/tests/rust_node_init_cleanup_boundary.rs": {
+      "bytes": 8451,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/rust_node_init_cleanup_boundary.rs",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "f3fccefe8a28ea14e5cd0d755b521dba718eb965f6d28caadba517be761b1518"
+    },
+    "hia/tests/test_node_init_cleanup_original.py": {
+      "bytes": 4231,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_cleanup_original.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+    },
+    "hia/tests/test_node_init_cleanup_publication.py": {
+      "bytes": 255,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_cleanup_publication.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "4a329d39758a9eecc378c676c2020f90c2a3df10346c3147d0c75651a1265bbd"
+    },
+    "hia/tests/test_node_init_cleanup_qualification.py": {
+      "bytes": 905,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_cleanup_qualification.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "e86b18d7cda00703ce68de39ce16ab611118e2aa067f917ff13368219b6b5ef9"
+    },
+    "hia/tests/test_node_init_cleanup_step.py": {
+      "bytes": 1884,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_cleanup_step.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "03c5bc1395b77d54df7c62054e51faa66eb065f0c4edd1952ccb3136d9c2f32a"
+    },
+    "hia/tests/test_node_init_io_publication.py": {
+      "bytes": 250,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_io_publication.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "816358ef14d51a75ac868aa50d5dab29f4c356ff3a1965bb725ee574c4e5b6f4"
+    },
+    "hia/tests/test_node_init_io_qualification.py": {
+      "bytes": 900,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_io_qualification.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "43683f5cb5d7c28c0f3df8d5a994857a66befd0038283e76f531da14631cce3a"
+    },
+    "hia/tests/test_node_init_source_includes.py": {
+      "bytes": 9208,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_source_includes.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "2a3684f507f9301e0c8a00ba7c63b8f31771136641d29e4e0bf721c2a53e0ee1"
+    },
+    "hia/tests/test_node_init_test_fixtures.py": {
+      "bytes": 12733,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/hia/tests/test_node_init_test_fixtures.py",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "3b287f8c4393ac8747fc7e3253561a03428905a7610ff324879dd47273cc5167"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397038,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/trillionnium/crates/trnm-pon-node/src/store.rs",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "e329bb588b7b95c162fa58b501d2321ec96afa56647fcc6997ed6b61ca9d86a0"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 2939,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "4cb5fd527fe309202a3800fbd69b4b009ecc1ad888a92920b069d7f5fa269da6"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs": {
+      "bytes": 7775,
+      "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1/trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1",
+      "sha256": "edca47f7156716703a56202ef3fa44b09fd09e3c4bb34ee20eb7238338c72bb2"
+    }
+  },
+  "groups": [
+    {
+      "files": {
+        "config/hia-migration-additions-v2.json": {
+          "bytes": 197727,
+          "sha256": "f3486c992d96ad9956caa89a523a5af85c4b3979df071983892554a78569285e"
+        },
+        "hia/components.json": {
+          "bytes": 1099916,
+          "sha256": "0612d72c25bbb5f02a53083c3628e5cbc53a66cd3b6365be12096174fa5ea98b"
+        },
+        "hia/platform/node_init_cleanup_v1/CONTRACT.md": {
+          "bytes": 6686,
+          "sha256": "f5a5377a518e6e2e53e23ff87eda6f444c6fb53982f5d6369e5eec00846c38c8"
+        },
+        "hia/platform/node_init_cleanup_v1/PUBLICATION.md": {
+          "bytes": 7180,
+          "sha256": "c6d4b5ea172faea3eb9719bb66a862ae1770c5a9f8f3421d5db0c49570c3a840"
+        },
+        "hia/platform/node_init_cleanup_v1/QUALIFICATION.md": {
+          "bytes": 12131,
+          "sha256": "d125af0306b24330dae1a0f59602885df75c85df0d74f9b35274ff78a693d45d"
+        },
+        "hia/platform/node_init_cleanup_v1/install_publication.py": {
+          "bytes": 28225,
+          "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+        },
+        "hia/platform/node_init_cleanup_v1/linux_x64.S": {
+          "bytes": 1968,
+          "sha256": "605cf12da5bd7d5208c20dbd219ef6f4cbf6c4b3b5d386bffa1887531508f07e"
+        },
+        "hia/platform/node_init_cleanup_v1/node_init_cleanup.h": {
+          "bytes": 428,
+          "sha256": "9f90c5808a9119f02ed9278fc4d9b19b21117151378514d5f8979a6bad5ae3af"
+        },
+        "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+          "bytes": 18950,
+          "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+        },
+        "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+          "bytes": 39024,
+          "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+        },
+        "hia/platform/node_init_cleanup_v1/qualification_controller.py": {
+          "bytes": 8633,
+          "sha256": "790885be93195703c40dc03f0bc140f4bb8893ca37d00bfb057fbe1455d637d1"
+        },
+        "hia/platform/node_init_cleanup_v1/qualify.py": {
+          "bytes": 26036,
+          "sha256": "2a67df0d19c7c2ae396a85b9dd26bbd783b390c0971115f2db83478f896acb3c"
+        },
+        "hia/platform/node_init_cleanup_v1/static_build.py": {
+          "bytes": 12669,
+          "sha256": "506bb3b7ac801bcdd5a4847493deefa064d6d7da4375421d81889a2b368086e8"
+        },
+        "hia/platform/node_init_cleanup_v1/step.hepta": {
+          "bytes": 29273,
+          "sha256": "7e175c2b0aac449fe7a7ddd83f97bf60c4639b3be96ca2ac04e5757c1538990b"
+        },
+        "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+          "bytes": 3708,
+          "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+        },
+        "hia/platform/node_init_cleanup_v1/store_original.py": {
+          "bytes": 3154,
+          "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+        },
+        "hia/platform/node_init_io_v1/TEST_FIXTURES.md": {
+          "bytes": 5832,
+          "sha256": "a4f17bdfb210c7c14eea4a4ee4139f48a8cf5e4f751b52e565a114e50d0fa662"
+        },
+        "hia/platform/node_init_io_v1/qualification_common.py": {
+          "bytes": 34597,
+          "sha256": "54d83811fb73108211f1b104ddb099ae808365c2eed740d683ceca2eaf0b79a1"
+        },
+        "hia/tests/node_init_cleanup_publication_original.py": {
+          "bytes": 16355,
+          "sha256": "5d196cf0441c5dececad51f433e3d8eb098ee1959eaa93385638dfa34d65ed28"
+        },
+        "hia/tests/node_init_cleanup_qualification_original.py": {
+          "bytes": 27496,
+          "sha256": "a4ba7efa1e1f57c71f902655d44829ed3d987e85bd4cd0e78e7f3051d4e04b2b"
+        },
+        "hia/tests/node_init_cleanup_vectors.py": {
+          "bytes": 6629,
+          "sha256": "aba794300bb2dc8c4ebfebd588870ef3e37499bf1ebf66466c321caf6e96055f"
+        },
+        "hia/tests/node_init_io_publication_original.py": {
+          "bytes": 20792,
+          "sha256": "3f39684df342e24fd5403cf02d40a9b6379f2d95e69b573fad34180b1d465fba"
+        },
+        "hia/tests/node_init_io_qualification_original.py": {
+          "bytes": 23283,
+          "sha256": "15c7e8aee9a7062a0f5de6df5b61c99306deea405b744333b51a8c216ebbcf84"
+        },
+        "hia/tests/node_init_test_fixtures.py": {
+          "bytes": 47535,
+          "sha256": "937de2d1a5b7370490461c3f3882e15602c14e7781868bf32bbf1931efcaf6ce"
+        },
+        "hia/tests/rust_node_init_cleanup_boundary.rs": {
+          "bytes": 8451,
+          "sha256": "f3fccefe8a28ea14e5cd0d755b521dba718eb965f6d28caadba517be761b1518"
+        },
+        "hia/tests/test_node_init_cleanup_original.py": {
+          "bytes": 4231,
+          "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+        },
+        "hia/tests/test_node_init_cleanup_publication.py": {
+          "bytes": 255,
+          "sha256": "4a329d39758a9eecc378c676c2020f90c2a3df10346c3147d0c75651a1265bbd"
+        },
+        "hia/tests/test_node_init_cleanup_qualification.py": {
+          "bytes": 905,
+          "sha256": "e86b18d7cda00703ce68de39ce16ab611118e2aa067f917ff13368219b6b5ef9"
+        },
+        "hia/tests/test_node_init_cleanup_step.py": {
+          "bytes": 1884,
+          "sha256": "03c5bc1395b77d54df7c62054e51faa66eb065f0c4edd1952ccb3136d9c2f32a"
+        },
+        "hia/tests/test_node_init_io_publication.py": {
+          "bytes": 250,
+          "sha256": "816358ef14d51a75ac868aa50d5dab29f4c356ff3a1965bb725ee574c4e5b6f4"
+        },
+        "hia/tests/test_node_init_io_qualification.py": {
+          "bytes": 900,
+          "sha256": "43683f5cb5d7c28c0f3df8d5a994857a66befd0038283e76f531da14631cce3a"
+        },
+        "hia/tests/test_node_init_source_includes.py": {
+          "bytes": 9208,
+          "sha256": "2a3684f507f9301e0c8a00ba7c63b8f31771136641d29e4e0bf721c2a53e0ee1"
+        },
+        "hia/tests/test_node_init_test_fixtures.py": {
+          "bytes": 12733,
+          "sha256": "3b287f8c4393ac8747fc7e3253561a03428905a7610ff324879dd47273cc5167"
+        },
+        "trillionnium/crates/trnm-pon-node/src/store.rs": {
+          "bytes": 397038,
+          "sha256": "e329bb588b7b95c162fa58b501d2321ec96afa56647fcc6997ed6b61ca9d86a0"
+        },
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+          "bytes": 2939,
+          "sha256": "4cb5fd527fe309202a3800fbd69b4b009ecc1ad888a92920b069d7f5fa269da6"
+        },
+        "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs": {
+          "bytes": 7775,
+          "sha256": "edca47f7156716703a56202ef3fa44b09fd09e3c4bb34ee20eb7238338c72bb2"
+        }
+      },
+      "name": "artifact-isolation-correction-on-exact-frozen36",
+      "root": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/candidate-r1"
+    }
+  ],
+  "installation_scope": "Source overlay only; requires the actual qualified Node14 parent and fresh source-bound publication.",
+  "node14_parent_commit": null,
+  "node14_r2_frozen_delivery_unchanged": true,
+  "original_25_paths_retained_or_explicitly_adapted": true,
+  "original_source_groups": {
+    "identity": {
+      "bytes": 24848,
+      "sha256": "ce4dcce7d80632c91d2d137d5b842188385bd561461ad6323a21b7fbe90f081b"
+    },
+    "path": "/home/qq/chain-hia-913b-node-init-cleanup-delivery-r1/freeze-r1/source-groups.json"
+  },
+  "prior_three_archive": {
+    "bytes": 21590,
+    "sha256": "071c52bf31dd65dbbb4bdc579f077e449e3d93718fd435fa4a35a98c536920c6"
+  },
+  "prototype_1005_paths_are_not_final_current_census": true,
+  "publication_files_to_regenerate": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs"
+  ],
+  "pure_fixture_kind": "existing-real-calibration-ELF-static-inspection",
+  "registration_counts": {
+    "current_additional_foundations": 68,
+    "current_include_entries": 762,
+    "encoder_source_owner_unchanged": true,
+    "global_gates_unchanged": true,
+    "initialization_io_source_owner_unchanged": true,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "prior_additional_foundations": 67,
+    "prior_component_bytes": {
+      "bytes": 1099864,
+      "sha256": "306068261cf5c1a4c79e8e9671310058da18f4c8165a0c67874ff64e9f87b4f5"
+    },
+    "prior_include_entries": 761,
+    "prior_migration_bytes": {
+      "bytes": 193782,
+      "sha256": "d1bd5bc202537be08391f030f0310df37bb1047feeb84afbb01edb7b16fbce35"
+    },
+    "prior_registration_exact": {
+      "current_additional_foundations": 67,
+      "current_include_entries": 761,
+      "encoder_source_owner_unchanged": true,
+      "global_gates_unchanged": true,
+      "open_gates": [
+        "system-io",
+        "persistent-node",
+        "cryptography",
+        "node-integration",
+        "service-budget",
+        "cross-target",
+        "model-loop",
+        "consensus-research",
+        "retirement"
+      ],
+      "prior_additional_foundations": 66,
+      "prior_include_entries": 760,
+      "retirement_accepted": false,
+      "source_ownership_file_unchanged": true,
+      "whole_chain_native": false
+    },
+    "retirement_accepted": false,
+    "source_ownership_file_unchanged": true,
+    "whole_chain_native": false
+  },
+  "retain_exact_node14_build_feature_profile": true,
+  "schema": "trnm.node-init-cleanup.final-source-groups.v3",
+  "source_only_frozen_no_product_qualification_claim": true,
+  "status": "FROZEN"
+}

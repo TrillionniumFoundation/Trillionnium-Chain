@@ -1,0 +1,338 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_tcp_frame_step_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  n:usize = buffer.len(i)
+  sz:usize = const() {"value":64}
+  yes:bool = compare.eq(n,sz)
+  branch yes capacity(i,o) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  on:usize = buffer.len(co)
+  osz:usize = const() {"value":32}
+  oyes:bool = compare.ge(on,osz)
+  branch oyes decode(ci,co) short()
+block decode(di:readbuf,do_:mutbuf)
+  p0:usize = const() {"value":0}
+  width:usize = const() {"value":8}
+  op:u64 = call(di,p0,width) {"function":"tf_read"}
+  p1:usize = const() {"value":8}
+  amount:u64 = call(di,p1,width) {"function":"tf_read"}
+  p2:usize = const() {"value":16}
+  raw:u64 = call(di,p2,width) {"function":"tf_read"}
+  p3:usize = const() {"value":24}
+  sec:u64 = call(di,p3,width) {"function":"tf_read"}
+  p4:usize = const() {"value":32}
+  nanos:u64 = call(di,p4,width) {"function":"tf_read"}
+  p5:usize = const() {"value":40}
+  final:u64 = call(di,p5,width) {"function":"tf_read"}
+  p6:usize = const() {"value":48}
+  mode:u64 = call(di,p6,width) {"function":"tf_read"}
+  p7:usize = const() {"value":56}
+  reserved:u64 = call(di,p7,width) {"function":"tf_read"}
+  one:u64 = const() {"value":1}
+  dzero:u64 = const() {"value":0}
+  modeok:bool = compare.le(mode,one)
+  finalok:bool = compare.le(final,one)
+  resok:bool = compare.eq(reserved,dzero)
+  both:bool = bool.and(modeok,finalok)
+  valid:bool = bool.and(both,resok)
+  branch valid dispatch(do_,op,amount,raw,sec,nanos,final,mode) invalid()
+block dispatch(xo:mutbuf,xop:u64,xa:u64,xr:u64,xs:u64,xn:u64,xf:u64,xm:u64)
+  opcode0:u64 = const() {"value":0}
+  match0:bool = compare.eq(xop,opcode0)
+  branch match0 frame(xo,xa) dispatch1(xo,xop,xa,xr,xs,xn,xf,xm)
+block dispatch1(xo1:mutbuf,xop1:u64,xa1:u64,xr1:u64,xs1:u64,xn1:u64,xf1:u64,xm1:u64)
+  opcode1:u64 = const() {"value":1}
+  match1:bool = compare.eq(xop1,opcode1)
+  branch match1 initial(xo1,xa1,xf1) dispatch2(xo1,xop1,xa1,xr1,xs1,xn1,xf1,xm1)
+block dispatch2(xo2:mutbuf,xop2:u64,xa2:u64,xr2:u64,xs2:u64,xn2:u64,xf2:u64,xm2:u64)
+  opcode2:u64 = const() {"value":2}
+  match2:bool = compare.eq(xop2,opcode2)
+  branch match2 clock(xo2,xs2,xn2,xm2) dispatch3(xo2,xop2,xa2,xr2,xs2,xn2,xf2,xm2)
+block dispatch3(xo3:mutbuf,xop3:u64,xa3:u64,xr3:u64,xs3:u64,xn3:u64,xf3:u64,xm3:u64)
+  opcode3:u64 = const() {"value":3}
+  match3:bool = compare.eq(xop3,opcode3)
+  branch match3 timeout(xo3,xr3,xm3) dispatch4(xo3,xop3,xa3,xr3,xs3,xn3,xf3,xm3)
+block dispatch4(xo4:mutbuf,xop4:u64,xa4:u64,xr4:u64,xs4:u64,xn4:u64,xf4:u64,xm4:u64)
+  opcode4:u64 = const() {"value":4}
+  match4:bool = compare.eq(xop4,opcode4)
+  branch match4 io(xo4,xa4,xr4) dispatch5(xo4,xop4,xa4,xr4,xs4,xn4,xf4,xm4)
+block dispatch5(xo5:mutbuf,xop5:u64,xa5:u64,xr5:u64,xs5:u64,xn5:u64,xf5:u64,xm5:u64)
+  opcode5:u64 = const() {"value":5}
+  match5:bool = compare.eq(xop5,opcode5)
+  branch match5 finalize(xo5,xr5) invalid()
+block frame(fo:mutbuf,fa:u64)
+  frame_res:u32 = call(fo,fa) {"function":"tf_frame"}
+  ret(frame_res)
+block initial(io_:mutbuf,ia:u64,if_:u64)
+  initial_res:u32 = call(io_,ia,if_) {"function":"tf_initial"}
+  ret(initial_res)
+block clock(clo:mutbuf,cls:u64,cln:u64,clm:u64)
+  clock_res:u32 = call(clo,cls,cln,clm) {"function":"tf_clock"}
+  ret(clock_res)
+block timeout(to:mutbuf,tr:u64,tm:u64)
+  timeout_res:u32 = call(to,tr,tm) {"function":"tf_timeout"}
+  ret(timeout_res)
+block io(uo:mutbuf,ua:u64,ur:u64)
+  io_res:u32 = call(uo,ua,ur) {"function":"tf_io"}
+  ret(io_res)
+block finalize(zo:mutbuf,zr:u64)
+  finalize_res:u32 = call(zo,zr) {"function":"tf_finalize"}
+  ret(finalize_res)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+fn tf_frame(o:mutbuf,a:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64)
+  lo:u64 = const() {"value":1}
+  hi:u64 = const() {"value":2097152}
+  okl:bool = compare.ge(a,lo)
+  okh:bool = compare.le(a,hi)
+  ok:bool = bool.and(okl,okh)
+  branch ok good(o) bad(o)
+block good(go:mutbuf)
+  g_act:u64 = const() {"value":10}
+  g_zero:u64 = const() {"value":0}
+  g_res:u32 = call(go,g_act,g_zero,g_zero,g_zero) {"function":"tf_emit"}
+  ret(g_res)
+block bad(bo:mutbuf)
+  b_act:u64 = const() {"value":9}
+  b_zero:u64 = const() {"value":0}
+  b_res:u32 = call(bo,b_act,b_zero,b_zero,b_zero) {"function":"tf_emit"}
+  ret(b_res)
+end
+fn tf_initial(o:mutbuf,a:u64,f:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64,f:u64)
+  z:u64 = const() {"value":0}
+  empty:bool = compare.eq(a,z)
+  branch empty check(o,f) clock(o)
+block check(co:mutbuf,cf:u64)
+  one:u64 = const() {"value":1}
+  ok:bool = compare.eq(cf,one)
+  branch ok final(co) done(co)
+block clock(clo:mutbuf)
+  c_act:u64 = const() {"value":1}
+  c_zero:u64 = const() {"value":0}
+  c_res:u32 = call(clo,c_act,c_zero,c_zero,c_zero) {"function":"tf_emit"}
+  ret(c_res)
+block final(fo:mutbuf)
+  f_act:u64 = const() {"value":11}
+  f_zero:u64 = const() {"value":0}
+  f_res:u32 = call(fo,f_act,f_zero,f_zero,f_zero) {"function":"tf_emit"}
+  ret(f_res)
+block done(do_:mutbuf)
+  d_act:u64 = const() {"value":5}
+  d_zero:u64 = const() {"value":0}
+  d_res:u32 = call(do_,d_act,d_zero,d_zero,d_zero) {"function":"tf_emit"}
+  ret(d_res)
+end
+fn tf_clock(o:mutbuf,s:u64,n:u64,m:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,s:u64,n:u64,m:u64)
+  maxn:u64 = const() {"value":999999999}
+  ok:bool = compare.le(n,maxn)
+  branch ok live(o,s,n,m) invalid()
+block live(lo:mutbuf,ls:u64,ln:u64,lm:u64)
+  z:u64 = const() {"value":0}
+  sz:bool = compare.eq(ls,z)
+  nz:bool = compare.eq(ln,z)
+  dead:bool = bool.and(sz,nz)
+  branch dead deadline(lo) clamp(lo,ls,ln,lm)
+block clamp(co:mutbuf,cs:u64,cn:u64,cm:u64)
+  mx:u64 = const() {"value":9223372036854775807}
+  too:bool = compare.gt(cs,mx)
+  branch too micro(co,mx,cn,cm) micro(co,cs,cn,cm)
+block micro(mo:mutbuf,ms:u64,mn:u64,mm:u64)
+  div:u64 = const() {"value":1000}
+  us:u64 = int.div.checked(mn,div)
+  mz:u64 = const() {"value":0}
+  sz2:bool = compare.eq(ms,mz)
+  uz:bool = compare.eq(us,mz)
+  tiny:bool = bool.and(sz2,uz)
+  single:u64 = const() {"value":1}
+  branch tiny mode(mo,ms,single,mm) mode(mo,ms,us,mm)
+block mode(po:mutbuf,ps:u64,pu:u64,pm:u64)
+  readmode:u64 = const() {"value":0}
+  rd:bool = compare.eq(pm,readmode)
+  branch rd read(po,ps,pu) write(po,ps,pu)
+block read(ro:mutbuf,rs:u64,ru:u64)
+  r_act:u64 = const() {"value":2}
+  r_zero:u64 = const() {"value":0}
+  r_res:u32 = call(ro,r_act,rs,ru,r_zero) {"function":"tf_emit"}
+  ret(r_res)
+block write(wo:mutbuf,ws:u64,wu:u64)
+  w_act:u64 = const() {"value":12}
+  w_zero:u64 = const() {"value":0}
+  w_res:u32 = call(wo,w_act,ws,wu,w_zero) {"function":"tf_emit"}
+  ret(w_res)
+block deadline(do_:mutbuf)
+  d_act:u64 = const() {"value":7}
+  d_zero:u64 = const() {"value":0}
+  d_res:u32 = call(do_,d_act,d_zero,d_zero,d_zero) {"function":"tf_emit"}
+  ret(d_res)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+fn tf_timeout(o:mutbuf,r:u64,m:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,r:u64,m:u64)
+  z:u64 = const() {"value":0}
+  ok:bool = compare.eq(r,z)
+  branch ok mode(o,m) errno(o,r)
+block mode(mo:mutbuf,mm:u64)
+  readmode:u64 = const() {"value":0}
+  rd:bool = compare.eq(mm,readmode)
+  branch rd read(mo) write(mo)
+block read(ro:mutbuf)
+  r_act:u64 = const() {"value":3}
+  r_zero:u64 = const() {"value":0}
+  r_res:u32 = call(ro,r_act,r_zero,r_zero,r_zero) {"function":"tf_emit"}
+  ret(r_res)
+block write(wo:mutbuf)
+  w_act:u64 = const() {"value":13}
+  w_zero:u64 = const() {"value":0}
+  w_res:u32 = call(wo,w_act,w_zero,w_zero,w_zero) {"function":"tf_emit"}
+  ret(w_res)
+block errno(eo:mutbuf,er:u64)
+  min:u64 = const() {"value":18446744073709547521}
+  valid:bool = compare.ge(er,min)
+  branch valid error(eo,er) invalid()
+block error(xo:mutbuf,xr:u64)
+  negzero:u64 = const() {"value":0}
+  en:u64 = int.sub.wrap(negzero,xr)
+  x_act:u64 = const() {"value":8}
+  x_zero:u64 = const() {"value":0}
+  x_res:u32 = call(xo,x_act,en,x_zero,x_zero) {"function":"tf_emit"}
+  ret(x_res)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+fn tf_io(o:mutbuf,a:u64,r:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64,r:u64)
+  z:u64 = const() {"value":0}
+  eof:bool = compare.eq(r,z)
+  branch eof endio(o) nonzero(o,a,r)
+block nonzero(no:mutbuf,na:u64,nr:u64)
+  maxpos:u64 = const() {"value":9223372036854775807}
+  pos:bool = compare.le(nr,maxpos)
+  branch pos advance(no,na,nr) errno(no,nr)
+block advance(ao:mutbuf,aa:u64,ar:u64)
+  fit:bool = compare.le(ar,aa)
+  branch fit moved(ao,ar) invalid()
+block moved(mo:mutbuf,mr:u64)
+  m_act:u64 = const() {"value":4}
+  m_zero:u64 = const() {"value":0}
+  m_res:u32 = call(mo,m_act,mr,m_zero,m_zero) {"function":"tf_emit"}
+  ret(m_res)
+block errno(eo:mutbuf,er:u64)
+  eintr:u64 = const() {"value":18446744073709551612}
+  interrupted:bool = compare.eq(er,eintr)
+  branch interrupted clock(eo) range(eo,er)
+block range(ro:mutbuf,rr:u64)
+  min:u64 = const() {"value":18446744073709547521}
+  valid:bool = compare.ge(rr,min)
+  branch valid error(ro,rr) invalid()
+block error(xo:mutbuf,xr:u64)
+  negzero:u64 = const() {"value":0}
+  en:u64 = int.sub.wrap(negzero,xr)
+  x_act:u64 = const() {"value":8}
+  x_zero:u64 = const() {"value":0}
+  x_res:u32 = call(xo,x_act,en,x_zero,x_zero) {"function":"tf_emit"}
+  ret(x_res)
+block clock(co:mutbuf)
+  c_act:u64 = const() {"value":1}
+  c_zero:u64 = const() {"value":0}
+  c_res:u32 = call(co,c_act,c_zero,c_zero,c_zero) {"function":"tf_emit"}
+  ret(c_res)
+block endio(fo:mutbuf)
+  f_act:u64 = const() {"value":6}
+  f_zero:u64 = const() {"value":0}
+  f_res:u32 = call(fo,f_act,f_zero,f_zero,f_zero) {"function":"tf_emit"}
+  ret(f_res)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+fn tf_finalize(o:mutbuf,r:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,r:u64)
+  one:u64 = const() {"value":1}
+  ok:bool = compare.eq(r,one)
+  branch ok good(o) check(o,r)
+block check(co:mutbuf,cr:u64)
+  z:u64 = const() {"value":0}
+  dead:bool = compare.eq(cr,z)
+  branch dead deadline(co) invalid()
+block good(go:mutbuf)
+  g_act:u64 = const() {"value":5}
+  g_zero:u64 = const() {"value":0}
+  g_res:u32 = call(go,g_act,g_zero,g_zero,g_zero) {"function":"tf_emit"}
+  ret(g_res)
+block deadline(do_:mutbuf)
+  d_act:u64 = const() {"value":7}
+  d_zero:u64 = const() {"value":0}
+  d_res:u32 = call(do_,d_act,d_zero,d_zero,d_zero) {"function":"tf_emit"}
+  ret(d_res)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+end
+fn tf_emit(o:mutbuf,a:u64,b:u64,c:u64,d:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,a:u64,b:u64,c:u64,d:u64)
+  offset0:usize = const() {"value":0}
+  tf_write_result0:u32 = call(o,offset0,a) {"function":"tf_write"}
+  offset1:usize = const() {"value":8}
+  tf_write_result1:u32 = call(o,offset1,b) {"function":"tf_write"}
+  offset2:usize = const() {"value":16}
+  tf_write_result2:u32 = call(o,offset2,c) {"function":"tf_write"}
+  offset3:usize = const() {"value":24}
+  tf_write_result3:u32 = call(o,offset3,d) {"function":"tf_write"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end
+fn tf_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(byte__bi:readbuf,byte__ba:usize,byte__bw:usize,byte__bv:u64,byte__bm:u64)
+  byte__octet:u8 = buffer.load(byte__bi,byte__ba)
+  byte__value:u64 = int.cast(byte__octet) {"mode":"wrap"}
+  byte__part:u64 = int.mul.wrap(byte__value,byte__bm)
+  byte__next:u64 = int.add.wrap(byte__bv,byte__part)
+  byte__single:usize = const() {"value":1}
+  byte__remaining:usize = int.sub.wrap(byte__bw,byte__single)
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done(byte__next) again(byte__bi,byte__ba,byte__remaining,byte__next,byte__bm)
+block again(again__ai:readbuf,again__aa:usize,again__aw:usize,again__av:u64,again__am:u64)
+  again__step:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__step)
+  again__multiplier:u64 = int.mul.wrap(again__am,again__base)
+  jump byte(again__ai,again__after,again__aw,again__av,again__multiplier)
+block done(done__result:u64)
+  ret(done__result)
+end
+fn tf_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(byte__bo:mutbuf,byte__ba:usize,byte__bv:u64,byte__bw:usize)
+  byte__octet:u8 = int.cast(byte__bv) {"mode":"wrap"}
+  _ = buffer.store(byte__bo,byte__ba,byte__octet)
+  byte__single:usize = const() {"value":1}
+  byte__finished:bool = compare.eq(byte__bw,byte__single)
+  branch byte__finished done() again(byte__bo,byte__ba,byte__bv,byte__bw)
+block again(again__ao:mutbuf,again__aa:usize,again__av:u64,again__aw:usize)
+  again__one:usize = const() {"value":1}
+  again__base:u64 = const() {"value":256}
+  again__after:usize = int.add.wrap(again__aa,again__one)
+  again__rest:u64 = int.div.checked(again__av,again__base)
+  again__remaining:usize = int.sub.wrap(again__aw,again__one)
+  jump byte(again__ao,again__after,again__rest,again__remaining)
+block done()
+  done__success:u32 = const() {"value":0}
+  ret(done__success)
+end

@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "bytes": 814546316,
+    "logical_members": 76746,
+    "sha256": "e94f124ce56c254085b6d86fda4d3b115b5bde7f7007619bc3dd6efb618dcdd6",
+    "verified_members": 76746
+  },
+  "base": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+  "compiled_payloads_outside_git_selected_package": true,
+  "complete_qualification_tree_rehydration_claimed": false,
+  "general_b": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 791.8076922670007,
+    "skips": 0,
+    "tests": 395
+  },
+  "hosted_ci_claimed": false,
+  "model_values": {
+    "errors": 0,
+    "failures": 0,
+    "seconds": 807.5572572019883,
+    "skips": 0,
+    "tests": 25
+  },
+  "open_project_gates": 9,
+  "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "retirements": 0,
+  "settings": {
+    "controls": 30,
+    "seconds": 410.52779170684516
+  },
+  "seven_code_and_plan_pins_match": true,
+  "source_count": 4462,
+  "status": "LOCAL_EXECUTIONS_AND_SELECTED_BYTES_VERIFIED"
+}

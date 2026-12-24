@@ -1,0 +1,92 @@
+{
+  "candidate": {
+    "bytes": 42158,
+    "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+  },
+  "candidate_bytes": 42158,
+  "compiles": 0,
+  "diagnostics_executed": 0,
+  "durability_invariant": "Any candidate visible under the state pathname already completed file.sync_all. A preceding allocator's later directory sync may include successor renames, but those successors have synchronized file data too. Every successful allocator still performs its own directory sync; directory error is propagated.",
+  "error_cleanup": {
+    "after_rename": "renamed=true prevents any cleanup unlink of target, including named-inode, parent-open, directory-sync failures.",
+    "before_exclusive_create": "No claimed temporary ownership or unlink attempt.",
+    "before_rename": "Drop unlinks only if the temporary name still identifies the exact created File; any failure drops all lock/state/candidate descriptors.",
+    "conflict": "The candidate is never published; unlock then discard owned temporary before budget refusal or another attempt."
+  },
+  "explicit_changes": [
+    "Additional lock release/reacquisition and snapshot read are real source-level behavior changes.",
+    "File sync no longer holds snapshot ownership.",
+    "Conflict refusal and error precedence are explicitly new; not syscall-order or byte equivalence.",
+    "Advancement remains under lock before new Unlock so original overflow/native-output refusal is not needlessly reordered."
+  ],
+  "external_test_unchanged": true,
+  "formatter_executions": 2,
+  "identity_invariant": "Keep the observed state descriptor alive through unlocked preparation; the complete dev/ino and raw-byte check cannot confuse a newly reused old inode while that descriptor is retained. Absence is explicitly distinct from every present file.",
+  "limitations": [
+    "No causal inference about either original journal timeout from this design.",
+    "No guarantee that all eight callers succeed within arbitrary filesystem latency.",
+    "Lock-protected read/metadata/rename may still incur filesystem delays.",
+    "Named-file equality before unlink is not an atomic unlink-if-inode operation against arbitrary same-UID namespace replacement.",
+    "Root review, actual formatter, targeted compilation/tests, source-binding propagation and eventual full product qualification remain pending."
+  ],
+  "ordering": [
+    "open one permanent-lock File",
+    "acquire under remaining budget and verify same named lock inode",
+    "read bounded validated state and advance under ownership",
+    "explicit unlock",
+    "prepare O_EXCL temporary, write all proposed bytes, file.sync_all, verify owned name",
+    "reacquire same File under the same budget",
+    "read bounded validated current state and compare absence, all raw bytes, full dev/ino",
+    "matching: verify owned temporary again, rename, mark renamed, verify target, open directory, close lock, own directory sync",
+    "conflict: compute next proposal under ownership, measure failed recheck, explicitly unlock, discard only owned unrenamed temporary, retain current state FD, debit failed recheck and actual contention backoff, retry only with positive remaining budget"
+  ],
+  "original": {
+    "bytes": 17316,
+    "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+  },
+  "original_directory_sync_tests_exact": true,
+  "original_external_test": {
+    "bytes": 8041,
+    "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+  },
+  "original_prefix_exact": true,
+  "retained": [
+    "all generic journal functions and constants before task-identity writer",
+    "original task_identity_directory_sync_tests module byte-for-byte",
+    "entire original tests_journal_security.rs file",
+    "identity advance output bytes and errors in both original cfg branches"
+  ],
+  "source_path": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+  "source_writes": "external candidate and evidence only",
+  "status": "SOURCE_PREPARED_FORMATTED_NOT_COMPILED_NOT_EXECUTED",
+  "test_ids": [
+    "blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "replaced_snapshot_lock_inode_is_refused_before_publication",
+    "state_recheck_requires_exact_bytes_and_the_original_inode",
+    "prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry"
+  ],
+  "tests_executed": 0,
+  "wait_budget": {
+    "backoff_milliseconds": 1,
+    "charge": [
+      "actual nonblocking acquisition elapsed",
+      "failed state recheck including bounded advance",
+      "actual contention backoff"
+    ],
+    "exclude": [
+      "unlocked candidate creation/write/file sync",
+      "successful-state validation and commit work",
+      "own final directory sync"
+    ],
+    "fifo_guarantee": false,
+    "initial_milliseconds": 500,
+    "never_reset": true,
+    "no_thread_count_retry_limit": true,
+    "successful_current_flock_priority": true,
+    "zero_conflict_must_stop": true
+  },
+  "whole_file_inverse_verified": true
+}

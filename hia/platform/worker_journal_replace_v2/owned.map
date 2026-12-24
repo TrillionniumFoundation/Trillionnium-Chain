@@ -1,0 +1,5 @@
+{
+  global: trnm_worker_journal_replace_v2; trnm_worker_journal_replace_utf8_view_v2;
+          trnm_worker_journal_replace_utf8_context_v2; trnm_worker_journal_replace_utf8_release_v2;
+  local: *;
+};

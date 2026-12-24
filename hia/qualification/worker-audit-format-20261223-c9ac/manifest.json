@@ -1,0 +1,1666 @@
+{
+  "attempts": {
+    "r1": "CANCELLED after an independently observed new-module ordering rustfmt failure. Retained as an incomplete attempt.",
+    "r2": "FAIL only at unchanged full-workspace rustfmt because sparse checkout omitted a tracked fuzz support file. All six suites, both strict Clippy lanes, native/clock/source checks passed.",
+    "r3": "PASS after materializing current-HEAD tracked fuzz inputs; no tracked source or native publication changed between r2 and r3.",
+    "r4-preparation": "Failed at a read-only AST literal assertion before source writes. Exact logs/exit metadata retained.",
+    "r5": "PASS with actual Selfhost u32 boundary, 10-call mock, exact EOF inverse, fresh decisions binding and original profile checks."
+  },
+  "base_commit": "cdd51efb50d261195ba36755d28acd9bb4045483",
+  "claims": {
+    "original_29_archive_members_byte_identical": true,
+    "package_retirement_accepted": false,
+    "path_format_caller_integrated": true,
+    "production_activation": false,
+    "whole_worker_native": false
+  },
+  "copied_files": {
+    ".gitattributes": {
+      "copy": "curated receipt metadata; no production or test source exemption",
+      "identity": {
+        "bytes": 197,
+        "sha256": "1991fc32f63678a12924ca14cb282ec8834a57b3a01ad06dc97f441b4a8b79ee"
+      }
+    },
+    ".gitignore": {
+      "copy": "curated receipt metadata; no production or test source exemption",
+      "identity": {
+        "bytes": 101,
+        "sha256": "dd295c3fcca0ce3aad8b2f5cc0529a76dac5521c19ccdc1caa2dbb356295fe74"
+      }
+    },
+    "README.md": {
+      "copy": "curated receipt metadata; no production or test source exemption",
+      "identity": {
+        "bytes": 7386,
+        "sha256": "6bace27d9592dd7b646c9faf1b2700de0114ac0d565a99dbbf59551ff7fbf44f"
+      }
+    },
+    "controls/frozen-sources/rust_worker_audit_path_format_boundary.rs": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 2447,
+        "sha256": "b48c8b6c2b82f9dcff604e7ea8083392275fb170460da4a76069ec367abeefa9"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tests/rust_worker_audit_path_format_boundary.rs"
+    },
+    "controls/frozen-sources/test_worker_audit_path_format.py": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 5399,
+        "sha256": "0f3e20c9a9ee2445ede61faa22c54b3e473570de48770ac4bbfc660cc1dcbdbb"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tests/test_worker_audit_path_format.py"
+    },
+    "controls/frozen-sources/test_worker_audit_path_format_boundary.py": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 2727,
+        "sha256": "1053179287b87d41553d6afd17f714b22888a0e0269e115d92284ebfa5529dcf"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tests/test_worker_audit_path_format_boundary.py"
+    },
+    "controls/independent-mock-abi/compile.stderr": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/compile.stderr"
+    },
+    "controls/independent-mock-abi/compile.stdout": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/compile.stdout"
+    },
+    "controls/independent-mock-abi/packed_status_fixture.rs": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1631,
+        "sha256": "9562401077961e3228ebfae941324e407397eaa92899aaddfb69cae99edb254b"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/packed_status_fixture.rs"
+    },
+    "controls/independent-mock-abi/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1248,
+        "sha256": "412b1d3d663c8f49d2237b117ddd4de172634001898dbc69b26fbd980ae33d1a"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/result.json"
+    },
+    "controls/independent-mock-abi/run.stderr": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/run.stderr"
+    },
+    "controls/independent-mock-abi/run.stdout": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 165,
+        "sha256": "ac8b6a75c4cc61d6c300bcb183248abaf3c7d68508560eae0834e302261ebfef"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-validation-abi-r1/run.stdout"
+    },
+    "controls/native-dual-backend-1098-calls.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 368,
+        "sha256": "c5ece10293df86feec1f1bed598405684e022778e41e56294c91b9c503fa5a20"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-format-native.log"
+    },
+    "controls/source-guards-100.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 21876,
+        "sha256": "a4e57517e91f42b5c7a24b4118421c8e5ee9f3729105d7d5b609aef7fcaf3259"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-format-all-source-guards-r2.log"
+    },
+    "counts.json": {
+      "copy": "derived from the exact copied logs and frozen tests",
+      "identity": {
+        "bytes": 1219,
+        "sha256": "d68aa7890c55b2a8d0e81ec249bd55d1e1e4c022540064022070f2547d199dff"
+      }
+    },
+    "failures/r1/aborted.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 470,
+        "sha256": "2c5c95acb4cd0dc536d034ff194d895886572eb12b4c69832c1aa98b979b7cc4"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/aborted.json"
+    },
+    "failures/r1/clock-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 941,
+        "sha256": "7f1f31df690018f2263bd3a2fbbdf46140ece12682551318791dd436cb4eb611"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/clock-before.json"
+    },
+    "failures/r1/commands/commands.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 84377,
+        "sha256": "24381f7ccb103a01adfd89c2ec2b422c490ab0cf7034b4f1660077b83cdb3ed4"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/commands/commands.json"
+    },
+    "failures/r1/format-observation/exit.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 501,
+        "sha256": "0a29b044b447ea84be73f08f0b1bf7fe692dba8e8d66307b491ad2b2b256bcd1"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a161e590-d253-1029f/exit.json"
+    },
+    "failures/r1/format-observation/stderr.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a161e590-d253-1029f/stderr.log"
+    },
+    "failures/r1/format-observation/stdout.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 3941,
+        "sha256": "110cba289c2a6c622a74531122e2fb251084f8009a7321f53eed09ffe6dba2be"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a161e590-d253-1029f/stdout.log"
+    },
+    "failures/r1/native-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "e3fba4ec00ce779566a5c11af5acef36daca4f2d89156c631efe5f1520d2ae1b"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/native-before.json"
+    },
+    "failures/r1/runtime/cancel-request.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 118,
+        "sha256": "a24815a89f44a63997163fb2369fbdc6e4f19d9ec3944bee3533548cf76c98a1"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a1619df4-d253-10293/cancel-request.json"
+    },
+    "failures/r1/runtime/exit.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 496,
+        "sha256": "bc474df305e486fd30c60611775659c60de067e2bc59935fd6a1f2a0abd44742"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a1619df4-d253-10293/exit.json"
+    },
+    "failures/r1/runtime/exit.witness.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 208,
+        "sha256": "6805f66eb49611df49933d1ef55103d7f1df5b65c6b29878bf0680258e216405"
+      },
+      "original_location": "/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a2a1619df4-d253-10293/exit.witness.json"
+    },
+    "failures/r1/source-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "212fe3344a7d45648743859ecf811158bcdc189e8190b8d6b31846bd9412a274"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/source-before.json"
+    },
+    "failures/r2/failure.txt": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 793,
+        "sha256": "360cc639eafc86b5d7cc5152dbc82fac9f1bc21ad64901b111783dc4f06f0b5c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/failure.txt"
+    },
+    "failures/r2/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 564396,
+        "sha256": "f4a8f9c793a7d4e16ad318c7e68587512fe9ae60f25588e540e4c52136e9f864"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/result.json"
+    },
+    "failures/r2/sparse-input-repair.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 352,
+        "sha256": "fecf6d046896c76d944673a0591696d544d1840da3ca089594a5c148f1454975"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/sparse-input-repair.json"
+    },
+    "failures/r2/workspace-rustfmt/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 993,
+        "sha256": "14ad28c993cd3c573a8f9a8db6ea34090638e540bfc16e2dd9ff6faeccbe674f"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/commands/146-workspace-rustfmt/command.json"
+    },
+    "failures/r2/workspace-rustfmt/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 547,
+        "sha256": "b3a4ba48c3b7c5f43582a1f44274bed1538314d88851b042a693f284583048cf"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/commands/146-workspace-rustfmt/stderr.raw"
+    },
+    "failures/r2/workspace-rustfmt/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/commands/146-workspace-rustfmt/stdout.raw"
+    },
+    "handoff.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 5937,
+        "sha256": "2791f6ed78e4903ef38832b0a9e4a852ed5e12ceb167b974d3d4c2aa72543700"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-audit-path-format-handoff.json"
+    },
+    "native/member-preservation-r1.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 9218,
+        "sha256": "8c1dd7dc60b0476decbc7436decb35b8d308e19a8832539c4ecd120dd64c96d3"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-publication-preservation-r1/result.json"
+    },
+    "native/member-preservation-r2.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 637,
+        "sha256": "3db9372ef187774cb20e4ac18b1c3f9ff949971216267ac39684473bb0bc14d3"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-publication-preservation-r1/r2.json"
+    },
+    "native/prior-publication-identities.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 609,
+        "sha256": "2ef60d164aa20c7efb5f9c84354a8b0e1a3fa57bbeca0ff7ceaa178817472a7c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-publication-preservation-r1/baseline.json"
+    },
+    "native/worker-clock-source.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 17658,
+        "sha256": "e66b053900134facf25a44db67a2e7c43bf7d6ced984136420e68b9c2a3494cd"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-clock-native-r2/worker_clock_source.json"
+    },
+    "native/worker-decisions-source.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 49973,
+        "sha256": "5ab8b2c00a7b8cbe9638d129c16fbd4c9289456ee0a8b1877ee1c052f8d48503"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-native-r2/worker_decisions_source.json"
+    },
+    "profiles/cargo-input.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1645,
+        "sha256": "da74fc97aa5940054c8e40d74de2d5ed47f89145ac9f8046525e508fe67f0ce8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/cargo-input.json"
+    },
+    "profiles/commands/000-project-preflight/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 871,
+        "sha256": "57dba9e75cc35f7d3f598a7515932e3394bf9bb4774a807bbc15924dd51864b2"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/000-project-preflight/command.json"
+    },
+    "profiles/commands/000-project-preflight/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/000-project-preflight/stderr.raw"
+    },
+    "profiles/commands/000-project-preflight/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 175,
+        "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/000-project-preflight/stdout.raw"
+    },
+    "profiles/commands/001-selfhost/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 939,
+        "sha256": "d72cbcca5f62e43cbcc70ddf01658cc68f618a34285fe5eef606483f3bbf6c1e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/001-selfhost/command.json"
+    },
+    "profiles/commands/001-selfhost/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/001-selfhost/stderr.raw"
+    },
+    "profiles/commands/001-selfhost/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 115222,
+        "sha256": "0762d4fc41c83277cb1f7d567c16bf6569bb04342c0f7cd564c328ea57c0fd3f"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/001-selfhost/stdout.raw"
+    },
+    "profiles/commands/002-feature-only/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d83f75f8e9be4fb9116ad9c04c9c4ffaf29b838cb41b9e526a662cdba3716cb7"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/002-feature-only/command.json"
+    },
+    "profiles/commands/002-feature-only/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/002-feature-only/stderr.raw"
+    },
+    "profiles/commands/002-feature-only/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 3364,
+        "sha256": "23079efc64ab23c841179cf432c39f4b0a06fba5aa45f9c854358797b0a8d8c0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/002-feature-only/stdout.raw"
+    },
+    "profiles/commands/003-missing-feature/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 964,
+        "sha256": "2b2cfc9781fb70355667fea9a5f893721a63a63dc45b2111fce1354b7a36f6d0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/003-missing-feature/command.json"
+    },
+    "profiles/commands/003-missing-feature/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 251,
+        "sha256": "020d1bb2f500fa4fc21dd184b7de6a1f714f7a98a6536cfc23b23c57b618c081"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/003-missing-feature/stderr.raw"
+    },
+    "profiles/commands/003-missing-feature/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/003-missing-feature/stdout.raw"
+    },
+    "profiles/commands/004-unknown-profile/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 963,
+        "sha256": "83107fc1b4e3d06564bfc55731eb357e0eb349cbe7ec40611d228aced3d5d447"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/004-unknown-profile/command.json"
+    },
+    "profiles/commands/004-unknown-profile/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 288,
+        "sha256": "1ad9912ccb7fccd22edb6ac56d3397059b91fccd9d75191f2dc55fc16607f404"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/004-unknown-profile/stderr.raw"
+    },
+    "profiles/commands/004-unknown-profile/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/004-unknown-profile/stdout.raw"
+    },
+    "profiles/commands/005-unsupported-target/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 973,
+        "sha256": "4f6511c2ff41ffbe2497cdcd989aec60bad28deb95a716777d453c774cb605de"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/005-unsupported-target/command.json"
+    },
+    "profiles/commands/005-unsupported-target/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 249,
+        "sha256": "9206b963a0f8b50a23d36d58c59807c2664955b28aa3b32ad9ee47c89aaf0e56"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/005-unsupported-target/stderr.raw"
+    },
+    "profiles/commands/005-unsupported-target/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/005-unsupported-target/stdout.raw"
+    },
+    "profiles/commands/006-source-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 955,
+        "sha256": "135a104d38bf4bb68963911a439b14f979495dcb03ad46d8bafde043d11a9697"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/006-source-drift/command.json"
+    },
+    "profiles/commands/006-source-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 395,
+        "sha256": "8c157f03f5a3433efa8367b0eb92155555d8e826c76b4f9fe44ced92c788da96"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/006-source-drift/stderr.raw"
+    },
+    "profiles/commands/006-source-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 43035,
+        "sha256": "084cf35f0fc726a4d83a9378b058e56d3cf270700a1ea075f583cdbb2102a5fc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/006-source-drift/stdout.raw"
+    },
+    "profiles/commands/007-archive-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 956,
+        "sha256": "8caa0cab778a18baa52d45352fed2fcc646ac1db4ae92639be427caa4169e343"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/007-archive-drift/command.json"
+    },
+    "profiles/commands/007-archive-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 396,
+        "sha256": "ac5a410dfe60ce28763863474541d4dfff327f43abac35bf8cd4ff3c22e3d691"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/007-archive-drift/stderr.raw"
+    },
+    "profiles/commands/007-archive-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 60846,
+        "sha256": "72138bb5ba3e917ca27df532115e7238fcc891e4102f3a5918787c1f671c3376"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/007-archive-drift/stdout.raw"
+    },
+    "profiles/commands/008-clock-source-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 972,
+        "sha256": "03e08aa319781bc0aedaad8dfdf2b5deb635e00a6df90b39fe286432851f2cc2"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/008-clock-source-drift/command.json"
+    },
+    "profiles/commands/008-clock-source-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 391,
+        "sha256": "f85ad908d8dd9f6260b365d7ca6538497d6966f9370a6ad3ead3e56ddb9f03a9"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/008-clock-source-drift/stderr.raw"
+    },
+    "profiles/commands/008-clock-source-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 5526,
+        "sha256": "af8d86943afb2e4a151ed795b84683089b25cb0c3856ac0473cde1622f2385ee"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/008-clock-source-drift/stdout.raw"
+    },
+    "profiles/commands/009-clock-manifest-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 978,
+        "sha256": "247c9f74747364c0af38c7a804a9ef04f1f6017e7f9d0cfc39cd6426c936195e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/009-clock-manifest-drift/command.json"
+    },
+    "profiles/commands/009-clock-manifest-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 393,
+        "sha256": "f51f7262f41b2b0329c3f4901ce4afeb323e157b759ced71d6b7cd3fdc219878"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/009-clock-manifest-drift/stderr.raw"
+    },
+    "profiles/commands/009-clock-manifest-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/009-clock-manifest-drift/stdout.raw"
+    },
+    "profiles/commands/010-clock-archive-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 977,
+        "sha256": "edc222a69c53bd4728e9c26220116e604c880620729bc9cfcffda84eb6d50623"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/010-clock-archive-drift/command.json"
+    },
+    "profiles/commands/010-clock-archive-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 396,
+        "sha256": "291184845a881ba6c901037bb3586ee2e36463729d095d5a818cfdc7da065b3c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/010-clock-archive-drift/stderr.raw"
+    },
+    "profiles/commands/010-clock-archive-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 16217,
+        "sha256": "21744ea14f35110f24709ed59cb82c3a47bf0ecba8f44ecc1928242af850c3f0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/commands/010-clock-archive-drift/stdout.raw"
+    },
+    "profiles/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 511017,
+        "sha256": "0e78c400fe5f67e5461db0728c46e42cb8beac93eff93cee86a80c9f559cf476"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/result.json"
+    },
+    "profiles/source-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "5d8c86cb60231073d80649758e7cb9c513b1806ba551dd6993fa950bc56fb069"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/source-after.json"
+    },
+    "profiles/source-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "5d8c86cb60231073d80649758e7cb9c513b1806ba551dd6993fa950bc56fb069"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/source-before.json"
+    },
+    "qualification/clock-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/clock-after.json"
+    },
+    "qualification/clock-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/clock-before.json"
+    },
+    "qualification/commands.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 161975,
+        "sha256": "1bfc37fb714286dad9326ad26fbf72a547e7aa21699f64a348b6490dd1325aa0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/commands.json"
+    },
+    "qualification/commands/004-audit-path-format-packed-abi-mock/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 929,
+        "sha256": "8d9eb61e5eec3b6cf5298a90bb83607e4953374c5fd7167247370047d5f936fe"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/004-audit-path-format-packed-abi-mock/command.json"
+    },
+    "qualification/commands/004-audit-path-format-packed-abi-mock/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 312,
+        "sha256": "c2c774fdb86cf9a5e0222eb394cc758924998bc7a26b77f40b1d36949ef7fb8a"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/004-audit-path-format-packed-abi-mock/stderr.raw"
+    },
+    "qualification/commands/004-audit-path-format-packed-abi-mock/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/004-audit-path-format-packed-abi-mock/stdout.raw"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1012,
+        "sha256": "7579eba78c4c8baa3178f8fd3ae68a71ff78c2d1f8bf92828c6998dc45c930e2"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/010-default-trnm-worker-agent-full-suite/command.json"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/010-default-trnm-worker-agent-full-suite/stderr.raw"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 94497,
+        "sha256": "691b627c08821e7c8ce4a3aa6da09c7d6098477959cc921ab8781f34a3a26395"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/010-default-trnm-worker-agent-full-suite/stdout.raw"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "4db2a3e8c0efafdd9d09012dee6a5270f4457c54080f0914f55b983a42d02599"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/012-default-flush_bounded_runtime-full-suite/command.json"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/012-default-flush_bounded_runtime-full-suite/stderr.raw"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 749,
+        "sha256": "053c90b2d514601f858610215d955db1800dd596c76b08329c36a603e2e5a469"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1021,
+        "sha256": "b2f4ccec412555278220aa60e3582cf07051388ef6a3c17d85f3f223c2e4881e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/014-default-private_submit_stdio-full-suite/command.json"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/014-default-private_submit_stdio-full-suite/stderr.raw"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 883,
+        "sha256": "bc143303f6bed01aa81597445f64a645969d2912ff98e098d83beeb77cd40aaa"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/014-default-private_submit_stdio-full-suite/stdout.raw"
+    },
+    "qualification/commands/075-default-strict-clippy/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1166,
+        "sha256": "8f5fdb67aec20537b1c8c302139729462c0a96b37ef713e8fdb19427df7a10ba"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/075-default-strict-clippy/command.json"
+    },
+    "qualification/commands/075-default-strict-clippy/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 60,
+        "sha256": "2e50eba1ed57adc5f3d07f377702d6e438a23ebd1b3d424eb36c6677a9d323a9"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/075-default-strict-clippy/stderr.raw"
+    },
+    "qualification/commands/075-default-strict-clippy/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/075-default-strict-clippy/stdout.raw"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1017,
+        "sha256": "f3eb166e6f95d0be473650b687fac21fa9e971bc980c9ef13206af60943b4ddb"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/080-selfhost-trnm-worker-agent-full-suite/command.json"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/080-selfhost-trnm-worker-agent-full-suite/stderr.raw"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 120587,
+        "sha256": "c0ce87388bf32979501efc1a8da0967e1d6cdcc83a884f03460b56dc2e89da83"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/080-selfhost-trnm-worker-agent-full-suite/stdout.raw"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1026,
+        "sha256": "ef6eab003ea742caa818ac4c7dfacb05f4b06c1374ed642b9b10a93f2be44522"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/082-selfhost-flush_bounded_runtime-full-suite/command.json"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/082-selfhost-flush_bounded_runtime-full-suite/stderr.raw"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 749,
+        "sha256": "7927e1a8acff4c4e7d6240f15f5371970c1604f4cd54c98cdbf93f9d3445e9ec"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "302e1cafcadbf77645a0e1bf91d61d56ed417be1169d6b4bd46a93547d2a4f16"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/084-selfhost-private_submit_stdio-full-suite/command.json"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/084-selfhost-private_submit_stdio-full-suite/stderr.raw"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 883,
+        "sha256": "339d878c7ba915a80fc32a61de513df14a396223b2395cffe36bf2e1f640a471"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1220,
+        "sha256": "b231bf7238b718694a5f7b095fbe08ff44f479dd21c1bda0fb24c29a80a6ab3b"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/145-selfhost-strict-clippy/command.json"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 60,
+        "sha256": "9ae36bb22d8f0f810a77044760863f70b81405396a32cce477ec08eecd4e6d59"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/145-selfhost-strict-clippy/stderr.raw"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/145-selfhost-strict-clippy/stdout.raw"
+    },
+    "qualification/commands/146-workspace-rustfmt/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 991,
+        "sha256": "256615f9ae264a74e1fb71dcad2f8d42519ce6209fe9a09645c1b67be4f5e079"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/146-workspace-rustfmt/command.json"
+    },
+    "qualification/commands/146-workspace-rustfmt/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/146-workspace-rustfmt/stderr.raw"
+    },
+    "qualification/commands/146-workspace-rustfmt/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands/146-workspace-rustfmt/stdout.raw"
+    },
+    "qualification/native-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "6108520fd06e65e31898d66eccaf9afb41c085df446b9f07fcbca84b21d1eff8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/native-after.json"
+    },
+    "qualification/native-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "6108520fd06e65e31898d66eccaf9afb41c085df446b9f07fcbca84b21d1eff8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/native-before.json"
+    },
+    "qualification/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 572399,
+        "sha256": "792094c31673037a3ef45a1f1e0002b6d04d18bafe32265b0dc7491c5fedfdce"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/result.json"
+    },
+    "qualification/source-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "8f920d6cd998b0e7e9a8d068ba8278387a73247709f10acf272cda1d6d4db524"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/source-after.json"
+    },
+    "qualification/source-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "8f920d6cd998b0e7e9a8d068ba8278387a73247709f10acf272cda1d6d4db524"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/source-before.json"
+    },
+    "qualification/workspace-format-precheck.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-workspace-format-r3.log"
+    },
+    "selfhost-u32-r5/README.md": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 4140,
+        "sha256": "8e54a6520577f71234bc0c033534832db2d4785975cf946d876dc2b285a6c454"
+      }
+    },
+    "selfhost-u32-r5/controls/source-guards-100.log": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 21874,
+        "sha256": "a65d4e94e7f111d90b3d0aa948ff4fd7fb0352083aebf35abbdbf8b8972ead2c"
+      }
+    },
+    "selfhost-u32-r5/corrected-sources/audit_path_format.rs": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1818,
+        "sha256": "db20372e857b5893f8603fd7dce58a0aca6a871e983ac4d1826eb9eb78896b37"
+      }
+    },
+    "selfhost-u32-r5/corrected-sources/rust_worker_audit_path_format_boundary.rs": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 2097,
+        "sha256": "48bf86181c8e0550e474321d2adbe1ee7aa2bfcd7a6d23168191623f94b3894e"
+      }
+    },
+    "selfhost-u32-r5/corrected-sources/test_worker_audit_path_format_boundary.py": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 2727,
+        "sha256": "93ebec5e2e92e81455d7aca6ef86157adab7bb4d779c7547bae0a16f272c704e"
+      }
+    },
+    "selfhost-u32-r5/correction/after.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1626,
+        "sha256": "c322e1d55211a056fa5eed62ba4763bec4e22d67aa87fecd0f719b10240eed7e"
+      }
+    },
+    "selfhost-u32-r5/correction/before.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1626,
+        "sha256": "dfeb59c302d1a6fae75e78ba947e568eefeb15e1cc0d496f8cfab69874e96014"
+      }
+    },
+    "selfhost-u32-r5/correction/publication.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1029,
+        "sha256": "74761c3d7739c140d35ff072028abd08749913f0a5aa436b228618f3a80f8765"
+      }
+    },
+    "selfhost-u32-r5/failed-eof-preparation/exit.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 503,
+        "sha256": "843119450ffba9ce76497299963e8246351be969f3164c8bb912b2d1e81094f5"
+      }
+    },
+    "selfhost-u32-r5/failed-eof-preparation/stderr.log": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 531,
+        "sha256": "f07217a18f38c4c2a23092030e02ca029f448c944c29be4668a72e2139bc7668"
+      }
+    },
+    "selfhost-u32-r5/failed-eof-preparation/stdout.log": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 175,
+        "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+      }
+    },
+    "selfhost-u32-r5/historical-r3-README.md": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 6801,
+        "sha256": "25fa575187551468ee507f2bc767996e291e882e7ae9fc14c29ffb6e9a1c3695"
+      }
+    },
+    "selfhost-u32-r5/manifest.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 37034,
+        "sha256": "5c73fa9d732b4c05055e9f88cf331ab5e6a6815a227792a7e4fbdb5400ebd5f9"
+      }
+    },
+    "selfhost-u32-r5/native/worker-decisions-source.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 49973,
+        "sha256": "7b4ce1747a860d28028963cbfbfea2524cb9ad4ae10890d1e8950789eb6f7a1b"
+      }
+    },
+    "selfhost-u32-r5/producer-abi/all-32-producer-abi-inventory.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 31820,
+        "sha256": "67ce0da9ff2e655eb0ebc1b09166fa1b3de56439d8df668df27ed1577dd40705"
+      }
+    },
+    "selfhost-u32-r5/producer-abi/toolchain.py": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      }
+    },
+    "selfhost-u32-r5/profiles/cargo-input.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1645,
+        "sha256": "29419c2d052fe1966e0e850219ca005dcfe482f76638e66a3f6bc327fa91d7df"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/000-project-preflight/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 871,
+        "sha256": "fcd848a1df72037c71417883ebcf3a2476bbf86ac0c00aa19632cb3ec2fe78c2"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/000-project-preflight/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/000-project-preflight/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 175,
+        "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/001-selfhost/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 940,
+        "sha256": "930c14f81257ee2567e8b25c10290131582c1706daa6aaaafcfef97a0aea99cd"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/001-selfhost/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/001-selfhost/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 115222,
+        "sha256": "0423b4459f5b6a49f74b93a53b55c64aabfaa531508e262e6b3223a1804422fc"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/002-feature-only/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 952,
+        "sha256": "fff6da9c2df8173587ee930a86073855c42550479855902451c44357e39648c6"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/002-feature-only/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/002-feature-only/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 3364,
+        "sha256": "23079efc64ab23c841179cf432c39f4b0a06fba5aa45f9c854358797b0a8d8c0"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/003-missing-feature/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 964,
+        "sha256": "f5de92be021c3949bbaf035172b03668d5a6de2880eab706b5b6401d9a8db513"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/003-missing-feature/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 251,
+        "sha256": "a2ea8e12b022cf02662dc62808e1914ba756c3560ec2e92af00c5fedeb284b41"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/003-missing-feature/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/004-unknown-profile/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 963,
+        "sha256": "2c9398009186058cb6e46cc18f9b56b259f43fb48c908ba25fdd8210d59e38c8"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/004-unknown-profile/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 288,
+        "sha256": "69d599934a973ff121bff235a9d7f99a9fc841cf40fa38353b0dd10173124569"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/004-unknown-profile/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/005-unsupported-target/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 973,
+        "sha256": "56db66224c9887f03662057da7bbdf3fe8855aeb861c53fcccdaa13586b52ebb"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/005-unsupported-target/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 249,
+        "sha256": "b7500da6d6d51fcf4719e29f37e30ef3d861db48486029b6cf79148019f44d24"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/005-unsupported-target/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/006-source-drift/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 955,
+        "sha256": "84edd28e08df201f84167321e1a80a8e99450a62322e42f3d403f20a28cc3274"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/006-source-drift/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 395,
+        "sha256": "2f6ce83b5c8d516f0fc9bf82171f8e5701a2210b12742d7969254526afa43dc4"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/006-source-drift/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 43035,
+        "sha256": "1b2b6be57403b74aa3b92f1cb6be390d524723bf379171bbf0d450bf5cef73bc"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/007-archive-drift/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 958,
+        "sha256": "75dedfdd95718fd873bddf8233e812d695e69179895b8246609885917e4b8be0"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/007-archive-drift/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 396,
+        "sha256": "d062b873e9bf417728d19cc0caefda7ffea320a7667027a4eea0cddd4c45f9bc"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/007-archive-drift/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 60846,
+        "sha256": "ae8336fff613e816b5cd5e55813d5e98db1a820a1a2f2077948d247403e4bd0a"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/008-clock-source-drift/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 972,
+        "sha256": "878161db09ccaf4f078a6f145218fbedba838eea5dd62f2b55351cd1bb7384b0"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/008-clock-source-drift/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 391,
+        "sha256": "a9130f3b2e458e23014296d4c4064895c1f32868430d862ba8437a7a63f5f3f6"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/008-clock-source-drift/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 5526,
+        "sha256": "62902aa9097b974ee3ea8fbe830f5b095107218431cea0e6bf6dc78e060eabe0"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/009-clock-manifest-drift/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 979,
+        "sha256": "de2cab0e66013e0eabda7d068fec5367bc4ea5c184d3995d52cfeae1e49d63e8"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/009-clock-manifest-drift/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 393,
+        "sha256": "b3ec873f10da8f00bf73da406f830c19913cf762ca7cbb84ad2dc864fb8e1c40"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/009-clock-manifest-drift/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/010-clock-archive-drift/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 976,
+        "sha256": "565db4878f1b351eafee6fadc57264acff8249525c5c45da17dc92bde481ad18"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/010-clock-archive-drift/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 396,
+        "sha256": "a2ef5df8abb0fb09c0d0a3a640377094541b9a99f6844b89a28b10690315ff87"
+      }
+    },
+    "selfhost-u32-r5/profiles/commands/010-clock-archive-drift/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 16217,
+        "sha256": "4247157e963daf0c0e85fb9ccdf3e2f1cb56187260bbd0bccebfd2a360b95066"
+      }
+    },
+    "selfhost-u32-r5/profiles/result.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 511020,
+        "sha256": "6f4ea1c3b1514d87c30ce8f64007a6028d97c663439388662a86fb22e7e1fa3f"
+      }
+    },
+    "selfhost-u32-r5/profiles/source-after.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "00573d9015a02c62b7252093b2a3667b230e5a16eb2d3f6622db76e8a0a539bc"
+      }
+    },
+    "selfhost-u32-r5/profiles/source-before.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "00573d9015a02c62b7252093b2a3667b230e5a16eb2d3f6622db76e8a0a539bc"
+      }
+    },
+    "selfhost-u32-r5/qualification/clock-after.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      }
+    },
+    "selfhost-u32-r5/qualification/clock-before.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 161998,
+        "sha256": "036d88c8f58dcdac08d18ec5c487fd35aaed9681956e981f9026e533d7485f3c"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/004-audit-path-format-selfhost-u32-mock/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 933,
+        "sha256": "d94632cd9289321f385c93ec5c87cd9045a8564e313e9b9f60c4448d740d5283"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/004-audit-path-format-selfhost-u32-mock/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 316,
+        "sha256": "66c91c835bba1deea00ddf23cb9445ab57f93219e9ff4ebdcb0e74db4b3de897"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/004-audit-path-format-selfhost-u32-mock/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/010-default-trnm-worker-agent-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1012,
+        "sha256": "d98a8f6c876d839e744e438a43d85340bb6612201423d3c31db44eaffa359473"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/010-default-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/010-default-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 94497,
+        "sha256": "f50948efa83432b9dd4f376132f394cecedc9eb4b8f6df070d6202a2108c45d7"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/012-default-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "592867d8bd0198d4aa9bfcfe6fac2a2ce46162771f54b0cc26fe2ca7e26aef8c"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/012-default-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 749,
+        "sha256": "5264a2e4d68312af7124716575bcdc9dd38a80d78542ff79553690c694641dad"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/014-default-private_submit_stdio-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1020,
+        "sha256": "455c647fa60bc2b0ad20b18e1c04fb570b4ad7cfbdc589169aff1dd24b3eea5d"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/014-default-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/014-default-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 883,
+        "sha256": "4c373afcad0689029bd87f9edfb31b7c4fb4f8c33eec8d09507d2f37c441c206"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/075-default-strict-clippy/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1167,
+        "sha256": "c5f7e1d69eef3221e38b520916799b3cdd22938d5b7b7aaa415f1ae3d3088b7e"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/075-default-strict-clippy/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 60,
+        "sha256": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/075-default-strict-clippy/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/080-selfhost-trnm-worker-agent-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1017,
+        "sha256": "c83eb8fbb6a5274c74c684558eadecca7c751c5e3d4c2d14f4ee7c1fef8765ec"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 120587,
+        "sha256": "91f6ecb4464162d9237e49c279bbd5e5f3185fc8b4ec4631c4e605b2b1fc79ac"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1025,
+        "sha256": "c62dce8db7c0b8e07d3cb5eca46b944e73bc2e8171d3d6c01d4602c97a6f57a1"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 749,
+        "sha256": "12776f59eae3ec8fa7d25ca019ab7433d94fa8910447884b492bd430cc8e9d1c"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/084-selfhost-private_submit_stdio-full-suite/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "7d34634f709fb70cfabd5fa935f8eaac2a669c92e9311b70cb11ef1a59b7c4b4"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/084-selfhost-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 883,
+        "sha256": "bc6d4ba5edf91e5dfb2a3200780879ebe27deed064eb6c0d5582ef891e56eb5e"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/145-selfhost-strict-clippy/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 1221,
+        "sha256": "95dff2cfb4e22dc3d4692f342cdd3482a1191cdebb9eaff4dce79c52fa5e6255"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/145-selfhost-strict-clippy/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 310,
+        "sha256": "24a8fa6c0e2a8752cd2137fa925d1c9a6e4e11359f6a516e1e8931c5879bdc8a"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/145-selfhost-strict-clippy/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/146-workspace-rustfmt/command.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 992,
+        "sha256": "c9ac4290f253122af44a55dc30c5a445687fd411866a2c52d1c4dc1cb5dfc0ae"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/146-workspace-rustfmt/stderr.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/commands/146-workspace-rustfmt/stdout.raw": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "selfhost-u32-r5/qualification/native-after.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "d3ff9c77472902a77bfae63ebc2ff8f5f0ef20d5a5ad5c6afd89f1c9307e98bd"
+      }
+    },
+    "selfhost-u32-r5/qualification/native-before.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "d3ff9c77472902a77bfae63ebc2ff8f5f0ef20d5a5ad5c6afd89f1c9307e98bd"
+      }
+    },
+    "selfhost-u32-r5/qualification/result.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 572522,
+        "sha256": "640a6539d39e51abe90613a055f9cf2b81fa940594dc34eec3c46a83b8bd52ce"
+      }
+    },
+    "selfhost-u32-r5/qualification/source-after.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "665727178b8f6dbbe4b261949d30d279a464b0e361835dd57e69f96466a1aca8"
+      }
+    },
+    "selfhost-u32-r5/qualification/source-before.json": {
+      "copy": "final correction receipt; exact original paths are recorded in selfhost-u32-r5/manifest.json",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "665727178b8f6dbbe4b261949d30d279a464b0e361835dd57e69f96466a1aca8"
+      }
+    }
+  },
+  "current_mock_calls": 10,
+  "current_receipt": "selfhost-u32-r5/manifest.json",
+  "current_return_contract": "Pinned Selfhost f0(readbuf,mutbuf,mutbuf)->u32",
+  "earlier_production_packed_status_claim_withdrawn": true,
+  "omitted_artifacts": {
+    "cargo_targets": [
+      "/home/qq/chain-hia-c9ac-worker-default-target",
+      "/home/qq/chain-hia-c9ac-worker-selected-target"
+    ],
+    "clock_identities": "qualification/clock-before.json",
+    "clock_native_directory": "/home/qq/chain-hia-c9ac-worker-clock-native-r2",
+    "command_identity_roster": "qualification/result.json",
+    "command_streams_not_copied_remain_at": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/commands",
+    "decisions_native_directory": "/home/qq/chain-hia-c9ac-worker-decisions-native-r2",
+    "native_identities": "qualification/native-before.json",
+    "qualified_executables": [
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1315752,
+          "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/default/artifacts/flush_bounded_runtime"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1632728,
+          "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/default/artifacts/private_submit_stdio"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6245424,
+          "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/default/artifacts/trnm-worker-agent"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 5322624,
+          "sha256": "836a73fbeadf0261d5596e14f6e80016d66516e34c30b2e3cd2c94b08daa7ce1"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/default/artifacts/worker-dev"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 5276640,
+          "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/default/artifacts/worker-test-profile"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1315752,
+          "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/selfhost/artifacts/flush_bounded_runtime"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1632616,
+          "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/selfhost/artifacts/private_submit_stdio"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 8929136,
+          "sha256": "e680cc43e3c29c953b64d4df791b5cebe8b1afd96a98fa32105b9003972f77fe"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/selfhost/artifacts/trnm-worker-agent"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6721752,
+          "sha256": "19c9fa54bb09f1fea03f3e35ea4dd8d145e037e414e671b9a923b0201e297aaf"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/selfhost/artifacts/worker-dev"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6675408,
+          "sha256": "71d10824b2d497ccf153f3d601ae2731a9281ee153d4f307ed4b966d0b41e5b1"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/selfhost/artifacts/worker-test-profile"
+      }
+    ]
+  },
+  "qualified_source_files": 699,
+  "schema": "trnm.worker-audit-format-evidence.v1",
+  "source_root": "/home/qq/chain-hia-c9ac-20261223",
+  "status": "PASS"
+}

@@ -1,0 +1,405 @@
+{
+  "full_runtime_attestation": false,
+  "installed_distributions": [
+    [
+      "Jinja2",
+      "3.1.6"
+    ],
+    [
+      "MarkupSafe",
+      "3.0.4"
+    ],
+    [
+      "PyYAML",
+      "6.0.3"
+    ],
+    [
+      "Pygments",
+      "2.21.0"
+    ],
+    [
+      "accelerate",
+      "1.15.0"
+    ],
+    [
+      "annotated-doc",
+      "0.0.7"
+    ],
+    [
+      "annotated-types",
+      "0.8.0"
+    ],
+    [
+      "anyio",
+      "4.16.0"
+    ],
+    [
+      "certifi",
+      "2026.10.23"
+    ],
+    [
+      "cffi",
+      "2.0.0"
+    ],
+    [
+      "charset-normalizer",
+      "3.5.2"
+    ],
+    [
+      "cryptography",
+      "50.0.2"
+    ],
+    [
+      "filelock",
+      "4.6.1"
+    ],
+    [
+      "fsspec",
+      "2026.9.0"
+    ],
+    [
+      "h11",
+      "0.16.0"
+    ],
+    [
+      "hf-xet",
+      "1.7.0"
+    ],
+    [
+      "httpcore",
+      "1.0.9"
+    ],
+    [
+      "httpx",
+      "0.29.0"
+    ],
+    [
+      "huggingface_hub",
+      "1.5.0"
+    ],
+    [
+      "idna",
+      "3.20"
+    ],
+    [
+      "markdown-it-py",
+      "4.4.0"
+    ],
+    [
+      "mdurl",
+      "0.1.2"
+    ],
+    [
+      "mpmath",
+      "1.3.0"
+    ],
+    [
+      "networkx",
+      "3.7"
+    ],
+    [
+      "numpy",
+      "1.26.4"
+    ],
+    [
+      "packaging",
+      "26.3"
+    ],
+    [
+      "peft",
+      "0.19.1"
+    ],
+    [
+      "pip",
+      "24.0"
+    ],
+    [
+      "psutil",
+      "7.2.2"
+    ],
+    [
+      "pycparser",
+      "2.23"
+    ],
+    [
+      "pydantic",
+      "2.14.4"
+    ],
+    [
+      "pydantic_core",
+      "2.50.5"
+    ],
+    [
+      "regex",
+      "2026.9.29"
+    ],
+    [
+      "requests",
+      "2.34.2"
+    ],
+    [
+      "rich",
+      "15.0.0"
+    ],
+    [
+      "safetensors",
+      "0.8.0"
+    ],
+    [
+      "setuptools",
+      "84.2.1"
+    ],
+    [
+      "shellingham",
+      "1.5.4"
+    ],
+    [
+      "sympy",
+      "1.14.0"
+    ],
+    [
+      "tokenizers",
+      "0.23.1"
+    ],
+    [
+      "torch",
+      "2.13.0+cpu"
+    ],
+    [
+      "tqdm",
+      "4.70.1"
+    ],
+    [
+      "transformers",
+      "5.17.0"
+    ],
+    [
+      "typer",
+      "0.29.5"
+    ],
+    [
+      "typing-inspection",
+      "0.4.5"
+    ],
+    [
+      "typing_extensions",
+      "4.16.0"
+    ],
+    [
+      "urllib3",
+      "2.8.0"
+    ]
+  ],
+  "installed_files": [
+    {
+      "bytes": 74131,
+      "relative_path": "jinja2/compiler.py",
+      "sha256": "f51a42425e57f3c0479652623ec1cf876f791e1d2e029bf0149350baeb542de3"
+    },
+    {
+      "bytes": 61513,
+      "relative_path": "jinja2/environment.py",
+      "sha256": "f6786b3fb0a1f8d6c65f4d30bf2af8cb2fae84d1ead8e09ceb48201ab9e2fdf9"
+    },
+    {
+      "bytes": 15009,
+      "relative_path": "jinja2/sandbox.py",
+      "sha256": "330d9a8ad958d88f256bb15885c5f6606f41b5461c2e70f41a1ddddbd7035ab6"
+    },
+    {
+      "bytes": 7463681,
+      "relative_path": "numpy/core/_multiarray_umath.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "6a650810a8735cbdb988f74729973740a337645dd1585fef696e73e2dbc65beb"
+    },
+    {
+      "bytes": 2597112,
+      "relative_path": "regex/_regex.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "b625e4e77eae0efae30f930eb83fc5a345b0083b0d110a96041983fdab08a405"
+    },
+    {
+      "bytes": 1223000,
+      "relative_path": "safetensors/_safetensors_rust.abi3.so",
+      "sha256": "e6f17a9e9846bc2bc4ad94cc5431746b59785de3d2681ef2666e8890ae192dfb"
+    },
+    {
+      "bytes": 20312,
+      "relative_path": "safetensors/torch.py",
+      "sha256": "f3f476d1f8c04fe65fa3797426556a0b7afa43f8c4db9db6b799c7cf84748f3d"
+    },
+    {
+      "bytes": 3152,
+      "relative_path": "tokenizers/__init__.py",
+      "sha256": "b1cee924695651af5c3dab98e8c34406ab355a2cc1d633228646c470210e649e"
+    },
+    {
+      "bytes": 10283216,
+      "relative_path": "tokenizers/tokenizers.abi3.so",
+      "sha256": "40de09860e5df1b00bbf432eb68632465125a3efaa074f85972f3ea000c06dfc"
+    },
+    {
+      "bytes": 8737,
+      "relative_path": "torch/_C.cpython-312-x86_64-linux-gnu.so",
+      "sha256": "68123140eba0fc2d86966b9b2f265c690a0f32f225347f832f1828e22935196a"
+    },
+    {
+      "bytes": 111841,
+      "relative_path": "torch/__init__.py",
+      "sha256": "cf40c075c95864036e835795756d69b8cccfafa76f3bcde5eba9d06065ccd3d1"
+    },
+    {
+      "bytes": 342816,
+      "relative_path": "torch/lib/libaoti_custom_ops.so",
+      "sha256": "993799ce86871e9f9c3d0cb72ec814ff9a71e9a0728ce587db38b39b2be79d05"
+    },
+    {
+      "bytes": 260960,
+      "relative_path": "torch/lib/libbackend_with_compiler.so",
+      "sha256": "49327b44b0ed3afe1e0b70ad0b8e244b64d33c5e267aad8851b26ce8e560d685"
+    },
+    {
+      "bytes": 1525128,
+      "relative_path": "torch/lib/libc10.so",
+      "sha256": "52d951ec184bf4ead929cfa5a24daa14cc617bf9e2180b6e551434b6f11d0b3f"
+    },
+    {
+      "bytes": 253849,
+      "relative_path": "torch/lib/libgomp.so.1",
+      "sha256": "78511033caddec6ccae8f4d62b94d56135f377c4cee33120e6d7df2ef499f69f"
+    },
+    {
+      "bytes": 209584,
+      "relative_path": "torch/lib/libjitbackend_test.so",
+      "sha256": "5dd56808f326b02aa32eeb24765bf223cdf0082161b3296cc1a5ac81c579f0ad"
+    },
+    {
+      "bytes": 41336,
+      "relative_path": "torch/lib/libshm.so",
+      "sha256": "d3539f0adf29d40515d063bac49a09dbb8619d405059e7a6d61da40cc7f5dc45"
+    },
+    {
+      "bytes": 8032,
+      "relative_path": "torch/lib/libtorch.so",
+      "sha256": "28b3d3926e0674eda7dcdf26c27dfd05cb455d681d11cb84fdbf7e0df72f3f7b"
+    },
+    {
+      "bytes": 434184800,
+      "relative_path": "torch/lib/libtorch_cpu.so",
+      "sha256": "ae0f4bc33ffe73f4eb85b2fd03b036c68cf5ab6139995f6a2345f5962c1bbb81"
+    },
+    {
+      "bytes": 8264,
+      "relative_path": "torch/lib/libtorch_global_deps.so",
+      "sha256": "2e5d497259a62960d95f4a7719abaeb24745429b49ffdf58e67672140205eb99"
+    },
+    {
+      "bytes": 30616304,
+      "relative_path": "torch/lib/libtorch_python.so",
+      "sha256": "247efcbc423fb65aa64640b96cd51672d4863413472ed2ddded6ad57a8647c67"
+    },
+    {
+      "bytes": 913952,
+      "relative_path": "torch/lib/libtorchbind_test.so",
+      "sha256": "bde85c55df142ff307ed4f6cbbcdd6eec040e9f710cbca3ed61e19986f4a8c55"
+    },
+    {
+      "bytes": 277195,
+      "relative_path": "torch/nn/functional.py",
+      "sha256": "990a8b717645fa603b0dd2957b7b3ed68c5fb937fa205048c096ac8bb532510e"
+    },
+    {
+      "bytes": 12376,
+      "relative_path": "torch/nn/modules/linear.py",
+      "sha256": "1961ad1a1f650e104b3c7f78d19af2d21bf977e7af6c3fdf2420aad563c9e202"
+    },
+    {
+      "bytes": 127918,
+      "relative_path": "torch/nn/modules/module.py",
+      "sha256": "341153e4099444f923f5b0766e8e41b45fbe909b87f4737cb28c828f297b7baa"
+    },
+    {
+      "bytes": 13477,
+      "relative_path": "transformers/activations.py",
+      "sha256": "5b20c0a3625edc0001a98f09ce3c6b5baa1100e1d7ad8dee649e4d45c8468665"
+    },
+    {
+      "bytes": 104677,
+      "relative_path": "transformers/cache_utils.py",
+      "sha256": "702144bb44553f6339ea1bf23c8205a708bb5f8c7c09cb3a2db484182646743c"
+    },
+    {
+      "bytes": 72086,
+      "relative_path": "transformers/configuration_utils.py",
+      "sha256": "02826ac9e987487b645135d8f1d747f60a7e567d1b8f72327de8514d02b6f15d"
+    },
+    {
+      "bytes": 80403,
+      "relative_path": "transformers/masking_utils.py",
+      "sha256": "50a737f63d8c778a5597fa34ac139049af921f44958205e3e1c29fe2bae77254"
+    },
+    {
+      "bytes": 30974,
+      "relative_path": "transformers/modeling_layers.py",
+      "sha256": "81469b99e3f933ad78eaf5c90d401a95a02a5f569732c6ed2b7020daaed31953"
+    },
+    {
+      "bytes": 60914,
+      "relative_path": "transformers/modeling_rope_utils.py",
+      "sha256": "fd7407b2dc3e16de2507e8619906ff9f84fdda65d49c67a41db4974fd6982a47"
+    },
+    {
+      "bytes": 268806,
+      "relative_path": "transformers/modeling_utils.py",
+      "sha256": "38c2bd02ed7af229f54e2f02dae65663be7af29ed2c9498bd1c460cf60fbb62d"
+    },
+    {
+      "bytes": 53966,
+      "relative_path": "transformers/models/auto/tokenization_auto.py",
+      "sha256": "0be342af672191e3a010f1f75f7dd09827ca4fb32b1d90bf017712cd5ff31819"
+    },
+    {
+      "bytes": 5370,
+      "relative_path": "transformers/models/gpt2/tokenization_gpt2.py",
+      "sha256": "a9dbc47fb0304b98cc9a0c4642b9292473f96652c89c1f1d78f420613535f1e5"
+    },
+    {
+      "bytes": 3896,
+      "relative_path": "transformers/models/llama/configuration_llama.py",
+      "sha256": "5e2e803d15956cdc402ab1c4a5151a899bd39ddfbecbb81181733657817aaeda"
+    },
+    {
+      "bytes": 20924,
+      "relative_path": "transformers/models/llama/modeling_llama.py",
+      "sha256": "13e65b752a9c9d8a5c22b83df73009a8940c0eefdc58c101df3eb910e3efc2f9"
+    },
+    {
+      "bytes": 182553,
+      "relative_path": "transformers/tokenization_utils_base.py",
+      "sha256": "e7eb23b77be31b251570936ca74b2a3f2c04f1a44a13aa079ac4957535916a4b"
+    },
+    {
+      "bytes": 72340,
+      "relative_path": "transformers/tokenization_utils_tokenizers.py",
+      "sha256": "154c32bd9bbe224504c4b4a3c10c02adccb4698752d022bfa0f6957e4e97a97d"
+    },
+    {
+      "bytes": 42839,
+      "relative_path": "transformers/utils/generic.py",
+      "sha256": "b60d9ecbbaeadb084134dda4a9b92419d35d22af6bc882e062fd530f4e47a4e1"
+    },
+    {
+      "bytes": 14455,
+      "relative_path": "transformers/utils/output_capturing.py",
+      "sha256": "a8bbe4509be55f92df7dd90e2db27ee1464791ab8386876826bdaf7a13600d50"
+    }
+  ],
+  "original_installation_receipt": {
+    "bytes": 7811,
+    "sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35"
+  },
+  "original_lock": {
+    "bytes": 4646,
+    "sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334"
+  },
+  "schema": "trnm-loaded-decoder-runtime-closure-v3",
+  "scope": "all-installed-distribution-identities-and-explicit-critical-python/native-files; not all Python, OS or memory attestation"
+}

@@ -1,0 +1,282 @@
+--- a/config/hia-migration-v1.json
++++ b/config/hia-migration-v1.json
+@@ -6207,6 +6207,66 @@
+       "state": "native-kernel-implemented",
+       "tests": [
+         "hia/tests/test_worker_journal_lines_plan.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-ack-record-encode",
++      "node_integration_complete": false,
++      "scope": "Complete genuine HIA AckRecord serialization from WJACKR01, preserving all seven fields, full u128 timestamp and u64 task ID, exact string escaping, option distinctions and declaration order. Actual Direct/Selfhost and locked original comparisons include successful JSON above the journal byte cap, with no premature append-stage refusal. Clock acquisition, record construction, durable append, independent loader and whole-worker retirement remain separate.",
++      "source": "hia/src/worker_agent/journal_ack_record_encode.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_ack_encode.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-log-record-encode",
++      "node_integration_complete": false,
++      "scope": "Complete genuine HIA WorkerEvent, ProgressRecord and SubmissionRecord serialization from WJLOGR01, preserving all original fields, full integers, signed return codes, optional nonce and exact Serde escaping. Only explicitly selected genuine HIA byte/numeric helpers are composed. Clock/template construction, private-journal I/O, durable append and whole-worker retirement remain separate.",
++      "source": "hia/src/worker_agent/journal_log_record_encode.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_log_encode.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-submission-record-decode",
++      "node_integration_complete": false,
++      "scope": "Complete genuine HIA SubmissionRecord derive parsing for the original automatic-submission callsite, preserving map/sequence, option, full u128/u64, unknown-value and diagnostic behavior. The same live WJLOGR01 result enters the freshly built genuine log serializer. No early journal cap, host parser or DTO repacking is used. Private journal I/O, replay/commitment checks, outer context and Worker activation remain separate.",
++      "source": "hia/src/worker_agent/journal_submission_record_decode.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_submission_decode.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-ingress-pack",
++      "node_integration_complete": false,
++      "scope": "Genuine HIA complete packing of a successful typed-read ingress view into WJINGE01 for the existing JSONL encoder. Validates and measures the owner envelope, preserves every typed field and record order, and admits typed wire above 64 MiB when raw input is within the original limit. The later encoder owns final JSONL capacity. This kernel performs no file acquisition, record parsing, clock or digest operation.",
++      "source": "hia/src/worker_agent/journal_ingress_pack.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_ingress_pack.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-ack-set",
++      "node_integration_complete": false,
++      "scope": "Genuine HIA accepted-task projection from complete Ack typed-read views: exact accepted status, full u64 IDs, unsigned heapsort and deduplication, bounded 100000-record domain and atomic capacity admission. The deterministic private sorted set does not claim HashSet iteration-order equivalence. Original filtering functions are retained unchanged in the observer; preceding filesystem read and Worker activation remain separate.",
++      "source": "hia/src/worker_agent/journal_ack_set.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_ack_set.py"
++      ]
++    },
++    {
++      "id": "worker-agent/journal-ack-contains",
++      "node_integration_complete": false,
++      "scope": "Genuine HIA membership over the complete validated private WJACKS01 sorted set, using full unsigned u64 binary search while preserving the borrowed query and result suffix. Original is_task_acked results and the actual HIA producer are compared. No runtime host set service, filesystem owner, independent-loader closure or whole-worker retirement is claimed.",
++      "source": "hia/src/worker_agent/journal_ack_contains.hepta",
++      "state": "native-kernel-implemented",
++      "tests": [
++        "hia/tests/test_worker_journal_ack_set.py"
+       ]
+     }
+   ],
+@@ -6319,7 +6379,13 @@
+         "worker-agent/journal-append-policy",
+         "worker-agent/journal-ingress-encode",
+         "worker-agent/journal-snapshot-digest",
+-        "worker-agent/journal-lines-plan"
++        "worker-agent/journal-lines-plan",
++        "worker-agent/journal-ack-record-encode",
++        "worker-agent/journal-log-record-encode",
++        "worker-agent/journal-submission-record-decode",
++        "worker-agent/journal-ingress-pack",
++        "worker-agent/journal-ack-set",
++        "worker-agent/journal-ack-contains"
+       ],
+       "legacy_path": "trillionnium/crates/trnm-worker-agent",
+       "module": "M10",
+@@ -9796,6 +9862,28 @@
+         "hia/platform/worker_journal_replace/rust_reference.rs",
+         "hia/tests/test_worker_journal_replace.py"
+       ]
++    },
++    {
++      "id": "platform/worker-journal-typed-read",
++      "node_integration_complete": false,
++      "retirement_accepted": false,
++      "scope": "Complete Linux x86-64 read<AckRecord> and read<MessageIngressRecord> owner composes the exact admitted raw reader, genuine HIA line planner and full record decoders in original admission and line order. Publishes complete immutable owned views, including optional and nested fields, with original error context and independently observed C/C++ lifetimes. Allocation, six-scalar ABI calls and OS ownership sequencing remain reviewed emitted ISA. Snapshot digest ordering, allocator/unwind, other targets, historical loader holds, Worker/Node activation and retirement remain separate.",
++      "sources": [
++        "hia/platform/worker_journal_typed_read/emitter.hepta"
++      ],
++      "tests": [
++        "hia/platform/worker_journal_typed_read/authoring/generate_emitter.py",
++        "hia/platform/worker_journal_typed_read/build.py",
++        "hia/platform/worker_journal_typed_read/caller.c",
++        "hia/platform/worker_journal_typed_read/contract.py",
++        "hia/platform/worker_journal_typed_read/fixtures.py",
++        "hia/platform/worker_journal_typed_read/observe.py",
++        "hia/platform/worker_journal_typed_read/original.py",
++        "hia/platform/worker_journal_typed_read/qualify.py",
++        "hia/platform/worker_journal_typed_read/rust_reference.rs",
++        "hia/platform/worker_journal_typed_read/verification.py",
++        "hia/tests/test_worker_journal_typed_read.py"
++      ]
+     }
+   ],
+   "old_stack_can_be_removed": false,
+--- a/.github/workflows/hia-native-migration.yml
++++ b/.github/workflows/hia-native-migration.yml
+@@ -1842,6 +1842,13 @@
+           HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-snapshot-digest
+           HIA_WORKER_JOURNAL_REPLACE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-replace
+           HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-lines-plan
++          HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-encode
++          HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-log-encode
++          HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-submission-decode
++          TRNM_JOURNAL_TYPED_READ_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-typed-read
++          HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ingress-pack
++          HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-journal-ack-set
++          HIA_WORKER_SUITE_EVIDENCE: ${{ runner.temp }}/hia-observations/worker-suite-processes
+         run: |
+           set -euo pipefail
+           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-worker --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+--- a/hia/tests/test_component_partition.py
++++ b/hia/tests/test_component_partition.py
+@@ -680,6 +680,18 @@
+             "hia/src/worker_agent/journal_ingress_encode.md",
+             "hia/src/worker_agent/journal_snapshot_digest.md",
+             "hia/src/worker_agent/journal_lines_plan.md",
++            "hia/platform/worker_journal_ack_encode/abi.md",
++            "hia/platform/worker_journal_log_encode/abi.md",
++            "hia/platform/worker_journal_submission_decode/abi.md",
++            "hia/src/worker_agent/journal_ingress_pack.md",
++            "hia/src/worker_agent/journal_ack_set.md",
++            "hia/platform/worker_journal_ack_encode/owned.map",
++            "hia/platform/worker_journal_log_encode/owned.map",
++            "hia/platform/worker_journal_submission_decode/owned.map",
++            "hia/platform/worker_journal_typed_read/owned.map",
++            "hia/platform/worker_journal_typed_read/owner_sections.ld",
++            "hia/platform/worker_journal_typed_read/abi.json",
++            "hia/tools/WORKER_SUITE_PROCESSES.md",
+             "hia/platform/worker_journal_next_task/qualification/state_cases.json",
+             "hia/platform/pq_auth/owned.map",
+             "hia/platform/pq_auth/owned_exports.json",
+@@ -716,6 +728,13 @@
+             ("test_worker_journal_snapshot_digest", 3, "HIA_WORKER_SNAPSHOT_DIGEST_EVIDENCE", "worker-snapshot-digest"),
+             ("test_worker_journal_replace", 5, "HIA_WORKER_JOURNAL_REPLACE_EVIDENCE", "worker-journal-replace"),
+             ("test_worker_journal_lines_plan", 4, "HIA_WORKER_JOURNAL_LINES_PLAN_EVIDENCE", "worker-journal-lines-plan"),
++            ("test_worker_journal_ack_encode", 5, "HIA_WORKER_JOURNAL_ACK_ENCODE_EVIDENCE", "worker-journal-ack-encode"),
++            ("test_worker_journal_log_encode", 6, "HIA_WORKER_JOURNAL_LOG_ENCODE_EVIDENCE", "worker-journal-log-encode"),
++            ("test_worker_journal_submission_decode", 6, "HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE", "worker-journal-submission-decode"),
++            ("test_worker_journal_typed_read", 6, "TRNM_JOURNAL_TYPED_READ_EVIDENCE", "worker-journal-typed-read"),
++            ("test_worker_journal_ingress_pack", 4, "HIA_WORKER_JOURNAL_INGRESS_PACK_EVIDENCE", "worker-journal-ingress-pack"),
++            ("test_worker_journal_ack_set", 4, "HIA_WORKER_JOURNAL_ACK_SET_EVIDENCE", "worker-journal-ack-set"),
++            ("test_worker_suite", 5, "HIA_WORKER_SUITE_EVIDENCE", "worker-suite-processes"),
+         )
+         upload = re.search(r"(?ms)^      - name: Retain success and failure observations\n(.*?)(?=^      - name:|\Z)", job)[1]
+         self.assertIn("if: always()", upload)
+--- a/hia/README.md
++++ b/hia/README.md
+@@ -1,4 +1,35 @@
+ # HIA native implementation
++
++## Complete Worker journal serialization and typed reads, 2026-12-11
++
++Six new genuine HIA kernels complete AckRecord serialization, the three
++WorkerEvent/ProgressRecord/SubmissionRecord serializers, SubmissionRecord
++decoding, ingress view packing, and accepted-task set/membership operations.
++The complete typed-read platform owner composes the admitted raw reader with
++the genuine line planner and Ack/ingress decoders; it returns all fields in
++immutable owned views. Explicit OS, allocation and ABI sequencing remains the
++reviewed platform boundary. Original Rust packages and prior failures remain.
++
++The qualified isolated handoffs add 31 actual test methods. Their source,
++original/native comparisons, capacities and public C/C++ observations remain
++separate from the next complete integrated-source campaign. The process
++controller adds five coverage/receipt controls and schedules complete modules
++in two independent processes, retaining every selected test and native call.
++Its nested logs and receipts remain inside the existing observation artifact.
++
++Inventory: 552 kernels, 177 foundations, 968 HIA sources. The external 37 CI
++groups and the 1200-second general-worker limit are unchanged. No test, source
++identity check or existing evidence path is removed. All 26 original packages
++remain, zero retirements are accepted, and all nine whole-project gates stay
++open. The exact frozen fourth candidate still requires its own full campaign;
++isolated component results do not substitute for that integration result.
++
++See the [typed-read public contract](platform/worker_journal_typed_read/README.md),
++[Ack serialization](platform/worker_journal_ack_encode/README.md),
++[three log serializers](platform/worker_journal_log_encode/README.md),
++[Submission decoding](platform/worker_journal_submission_decode/README.md),
++[ingress packing](src/worker_agent/journal_ingress_pack.md), and
++[accepted-task projection](src/worker_agent/journal_ack_set.md).
+ 
+ ## Complete typed journal components, 2026-12-11
+ 
+--- a/hia/AUDIT.md
++++ b/hia/AUDIT.md
+@@ -1,4 +1,35 @@
+ # Current HIA rewrite audit
++
++## Complete Worker journal serialization and typed reads, 2026-12-11
++
++Six new genuine HIA kernels complete AckRecord serialization, the three
++WorkerEvent/ProgressRecord/SubmissionRecord serializers, SubmissionRecord
++decoding, ingress view packing, and accepted-task set/membership operations.
++The complete typed-read platform owner composes the admitted raw reader with
++the genuine line planner and Ack/ingress decoders; it returns all fields in
++immutable owned views. Explicit OS, allocation and ABI sequencing remains the
++reviewed platform boundary. Original Rust packages and prior failures remain.
++
++The qualified isolated handoffs add 31 actual test methods. Their source,
++original/native comparisons, capacities and public C/C++ observations remain
++separate from the next complete integrated-source campaign. The process
++controller adds five coverage/receipt controls and schedules complete modules
++in two independent processes, retaining every selected test and native call.
++Its nested logs and receipts remain inside the existing observation artifact.
++
++Inventory: 552 kernels, 177 foundations, 968 HIA sources. The external 37 CI
++groups and the 1200-second general-worker limit are unchanged. No test, source
++identity check or existing evidence path is removed. All 26 original packages
++remain, zero retirements are accepted, and all nine whole-project gates stay
++open. The exact frozen fourth candidate still requires its own full campaign;
++isolated component results do not substitute for that integration result.
++
++See the [typed-read public contract](platform/worker_journal_typed_read/README.md),
++[Ack serialization](platform/worker_journal_ack_encode/README.md),
++[three log serializers](platform/worker_journal_log_encode/README.md),
++[Submission decoding](platform/worker_journal_submission_decode/README.md),
++[ingress packing](src/worker_agent/journal_ingress_pack.md), and
++[accepted-task projection](src/worker_agent/journal_ack_set.md).
+ 
+ ## Complete typed journal components, 2026-12-11
+ 
+--- a/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
++++ b/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+@@ -1,3 +1,28 @@
++## 2026-12-11 — 完整日志序列化、typed read 与 Ack 集合
++
++第三批已按真实提交 e0a9ffc2090f96af0496e0bc2dafaf02c228fce9 正常快进发布；
++其 Ubuntu 24.04 完整 general-worker 172 项通过，仍为原 1200 秒预算。
++第四批沿用这份源基线，增加 AckRecord 序列化、WorkerEvent／ProgressRecord／
++SubmissionRecord 三种日志序列化、完整 SubmissionRecord 解析、完整 Ack／ingress
++typed-read 平台 owner、ingress 视图打包，以及 accepted task 集合和 membership。
++
++业务过滤、排序、查询、字段解析和序列化均由真正 HIA 执行。typed read 复用实际
++raw-reader、HIA 行跨度计划和完整解码对象，保留文件准入先于 typed decode 的原次序，
++返回包含所有字段的只读拥有视图。系统调用、分配与六标量 ABI 调用保持明确的
++审阅平台 ISA 边界；不把构造器当作已经消除该边界的证明。
++
++六个独立模块共有 31 个实际测试方法；还保留进程控制器的五项覆盖／receipt 测试。
++完整 integrated-source 运行使用同一 general-worker 分区内两路独立进程调度完整模块，
++记录全部 selected IDs、实际 start／finish、每次 NativeModule build／call 和原始实现
++对照。完整嵌套 receipt 与日志进入原 always-retained 观察目录。既有 37 外部分组、
++1200 秒总预算、所有原测试和源完整性门保持不变；不靠加时或省略测试过门。
++
++本次 admission 只登记已独立验收的源和即将执行的集成候选；第四批仍须新的完整
++冻结源运行。独立 lane PASS 不冒充本批集成 PASS。登记数为 552 kernels／177
++foundations／968 HIA，26 个原包保留、0 退役，九项全项目门继续 OPEN。snapshot
++digest 的后续组合、独立 loader 历史门、allocator／unwind、跨目标与 Worker／Node
++激活仍各按实际证据推进。本文件继续是唯一开发计划。
++
+ ## 2026-12-11 — 完整记录解析、编码与日志事务组合
+ 
+ 本批继续把 Worker 日志路径中的业务语义改写为真正 HIA：WorkerState、完整 AckRecord、
+--- a/config/pon/pq-cross-branch-corpus-v1.json
++++ b/config/pon/pq-cross-branch-corpus-v1.json
+@@ -214,7 +214,7 @@
+     "config/systemd/trnmponpublic.slice": "8981b6aeed4c08c21679664940366b36a991444a",
+     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
+     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
+-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "d7480fbfe77b7b5fb10ab246ecb720b79096b3fe",
++    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "2ccc1a24a0b917758902f9900f907ff03d0cf5f5",
+     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
+     "docs/development/specs/pon/CELL_BEP52_PEER_V1.md": "b83e92b8b31b217337ff3685668290a9e03d3a3b",
+     "docs/development/specs/pon/CELL_BRANCH_COMPOSITION_20261113.md": "7713e91ebd6613059fe5c768c3511fdf15611447",

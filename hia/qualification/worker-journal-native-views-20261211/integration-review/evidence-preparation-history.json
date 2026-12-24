@@ -1,0 +1,10 @@
+{
+  "failed_preparation_retained": true,
+  "first_attempt": {
+    "job_id": "1a26637bb11-10ced-a04c",
+    "reason": "Parts use both .part-00 and .part001 naming; the first filename matcher only accepted .part001.",
+    "status": "FAILED_BEFORE_ANY_ARCHIVE_PART_COPY"
+  },
+  "retry_uses_exact_sealed_archive_hashes": true,
+  "source_or_test_results_changed": false
+}

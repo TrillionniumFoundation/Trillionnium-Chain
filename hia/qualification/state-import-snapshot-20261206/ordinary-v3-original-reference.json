@@ -1,0 +1,195 @@
+{
+  "actual_locked_offline_original_build": true,
+  "build": {
+    "source_inputs": {
+      "hia/tests/rust_state_import_snapshot_shadow_reference.rs": {
+        "bytes": 14911,
+        "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42397,
+        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+      },
+      "trillionnium/crates/trnm-state-import/src/lib.rs": {
+        "bytes": 185104,
+        "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+      }
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+        "--version"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": null,
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target",
+        "-p",
+        "trnm-state-import",
+        "--message-format=json"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": null,
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+        "--edition=2024",
+        "-O",
+        "-L",
+        "dependency=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps",
+        "-L",
+        "native=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/build/libsqlite3-sys-5257727007528ba7/out",
+        "--extern",
+        "sha2=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps/libsha2-9772533f5abdf09c.rlib",
+        "--extern",
+        "rusqlite=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps/librusqlite-0338c8a281508042.rlib",
+        "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/original-rowset.rs",
+        "-o",
+        "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/original-rowset"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": null,
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+        "--version"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": null,
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/workspace/scratch/1e67c7876368/Trillionnium-Chain/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target",
+        "-p",
+        "trnm-state-import",
+        "--message-format=json"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 160
+    },
+    {
+      "argv": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+        "--edition=2024",
+        "-O",
+        "--extern",
+        "trnm_state_import=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/libtrnm_state_import.rlib",
+        "-L",
+        "dependency=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps",
+        "-L",
+        "native=/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/build/libsqlite3-sys-5257727007528ba7/out",
+        "/workspace/scratch/1e67c7876368/Trillionnium-Chain/hia/tests/rust_state_import_snapshot_shadow_reference.rs",
+        "-o",
+        "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/snapshot-owner"
+      ],
+      "completed": true,
+      "environment": {
+        "CARGO_HOME": "/workspace/scratch/1e67c7876368/cargo-cache",
+        "RUSTC": null,
+        "TRNM_HIA_CARGO": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "TRNM_HIA_RUSTC": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc"
+      },
+      "exit_code": 0,
+      "timeout_seconds": 60
+    }
+  ],
+  "original": {
+    "adapter": {
+      "bytes": 3005,
+      "sha256": "e6547e46ea1a6e8e0642a4d6a42313c39b9cf15579f29a08aaf9dfe00bf672c5"
+    },
+    "compiled_source": {
+      "bytes": 188110,
+      "sha256": "dfe0f7bd9c00ca8c3a07800feab98bbde4fd23d810cdc514eab543f3f0ee3eeb"
+    },
+    "dependencies": {
+      "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps/librusqlite-0338c8a281508042.rlib": {
+        "bytes": 5298436,
+        "sha256": "d3ccd31c4b9a293d5c57641c9a69c0f5a7460ed8637179f0e250a76a23e2540a"
+      },
+      "/workspace/scratch/1e67c7876368/snapshot-canonical-custody-20261206-v3/original/target/debug/deps/libsha2-9772533f5abdf09c.rlib": {
+        "bytes": 1179326,
+        "sha256": "5404546179b0f175325fc69308dc661369dad106687aac095d7c968b996f23d0"
+      }
+    },
+    "executable": {
+      "bytes": 4569880,
+      "sha256": "929f361f69015667ed41f333123b75d765156cd7f73ecd8d0a91b0c7ed3230d5"
+    },
+    "finality_verifier_called": false,
+    "original_source_prefix_exact": true,
+    "rustc_version": "1.95.0",
+    "snapshot_adapter": {
+      "bytes": 14911,
+      "sha256": "104623dc7d242796925aca01cd567b8103b2364d1399f68d48d030aed19f9a51"
+    },
+    "snapshot_executable": {
+      "bytes": 11041832,
+      "sha256": "65b2db2ca5b6b84cc9929eb17b659fd25f0692ae8d8870d1446b34da96c62f20"
+    },
+    "source": {
+      "bytes": 185104,
+      "sha256": "39ed0221f01fe1444a2bff4b43dfc0759c1a0145b6e61f48661c56c9dff9a2dc"
+    },
+    "verified_export_constructed": false
+  }
+}

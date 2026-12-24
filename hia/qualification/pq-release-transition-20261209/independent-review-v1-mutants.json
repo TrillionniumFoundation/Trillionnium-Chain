@@ -1,0 +1,34 @@
+{
+  "baseline": "PASS",
+  "original_evidence_unchanged": true,
+  "results": [
+    {
+      "accepted": true,
+      "copy": "/home/qq/trnm-hia-continuation-386149/pq-readback-mutants-v1/missing-original-observer",
+      "name": "missing-original-observer",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "copy": "/home/qq/trnm-hia-continuation-386149/pq-readback-mutants-v1/empty-original-graph",
+      "name": "empty-original-graph",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "copy": "/home/qq/trnm-hia-continuation-386149/pq-readback-mutants-v1/failed-original-crypto",
+      "name": "failed-original-crypto",
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "copy": "/home/qq/trnm-hia-continuation-386149/pq-readback-mutants-v1/empty-emitter-controls",
+      "name": "empty-emitter-controls",
+      "status": "PASS"
+    }
+  ],
+  "source_contract": {
+    "bytes": 10627,
+    "sha256": "61a3653ce9ed0251218d930a929e11fe71b52b3b06eb7eb497ef6c979bcb9bb8"
+  }
+}

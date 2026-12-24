@@ -1,0 +1,325 @@
+diff --git a/hia/platform/pq_release_owner/contract.py b/hia/platform/pq_release_owner/contract.py
+index 3620cdbb2..4738a1158 100644
+--- a/hia/platform/pq_release_owner/contract.py
++++ b/hia/platform/pq_release_owner/contract.py
+@@ -2,6 +2,8 @@
+ from pathlib import Path
+ import hashlib
+ import json
++import re
++from hia.platform.qualification_preflight import require_audit
+ 
+ ROOT = Path(__file__).resolve().parents[3]
+ HERE = Path(__file__).resolve().parent
+@@ -39,7 +41,9 @@ DEPENDENCIES = (
+     "hia/platform/model_state_owner/authoring/structured_ssa.py",
+     "trillionnium/Cargo.toml", "trillionnium/Cargo.lock", "rust-toolchain.toml",
+     "hia/tests/test_pq_release_owner.py",
++    "hia/platform/qualification_images.py", "hia/platform/qualification_preflight.py",
+ )
++QUALIFICATION_SOURCES = ("hia/platform/qualification_images.py", "hia/platform/qualification_preflight.py")
+ def require(condition, message):
+     if not condition:
+         raise ValueError(message)
+@@ -52,6 +56,13 @@ def file_identity(path):
+     return identity(path.read_bytes())
+ def require_identity(path, expected):
+     require(file_identity(path) == expected, "Source or artifact identity changed: " + str(path))
++def require_qualification_sources(inputs):
++    for name in QUALIFICATION_SOURCES:
++        value = inputs.get(name)
++        require(type(value) is dict and set(value) == {"bytes", "sha256"}
++                and type(value["bytes"]) is int and value["bytes"] > 0
++                and type(value["sha256"]) is str and re.fullmatch(r"[0-9a-f]{64}", value["sha256"]),
++                "Mandatory qualification helper source omitted or malformed: " + name)
+ def require_source_pins(root=ROOT):
+     for name, sha256 in PINS.items():
+         require(file_identity(root / name)["sha256"] == sha256, "Reviewed release source changed: " + name)
+@@ -114,6 +125,7 @@ def validate(directory, *, current_source=True):
+             "Incomplete release owner qualification")
+     require(proof["limits"] == LIMITS and proof["open_scope"] == OPEN, "Scope or limits changed")
+     before = json.loads((out / "source-before.json").read_text())
++    require_qualification_sources(before)
+     require(before == proof["source_inputs"] == proof["source_after"], "Qualification source graph changed")
+     if current_source:
+         require_source_pins()
+@@ -122,6 +134,9 @@ def validate(directory, *, current_source=True):
+         require_identity(out / "source" / name, expected)
+     for name, expected in proof["retained_files"].items():
+         require_identity(out / name, expected)
++    require_audit(out / "preflight")
++    require_audit(out / "normal-controls", prefix="preflight.")
++    require_audit(out / "original-public/preflight")
+     build = json.loads((out / "native/build.json").read_text())
+     require(build["status"] == "PASS" and build["source_before"] == build["source_after"],
+             "Native build incomplete")
+diff --git a/hia/platform/pq_release_owner/qualification/api.py b/hia/platform/pq_release_owner/qualification/api.py
+index 1eb7e51b9..e65409779 100644
+--- a/hia/platform/pq_release_owner/qualification/api.py
++++ b/hia/platform/pq_release_owner/qualification/api.py
+@@ -1,6 +1,7 @@
+ """Qualification-only declarations for ordinary public native C calls."""
+ from pathlib import Path
+-import ctypes as C,fcntl,hashlib,os
++import ctypes as C,hashlib
++from hia.platform.qualification_images import load_image
+ P=C.c_void_p;U=C.c_uint64
+ class Result(C.Structure):_fields_=[("status",U),("value",P)]
+ class View(C.Structure):_fields_=[("data",P),("size",U)]
+@@ -21,14 +22,7 @@ def data(view):
+  return C.string_at(view.data,view.size) if view.size else b""
+ def load(path,sha):
+  raw=Path(path).read_bytes();assert hashlib.sha256(raw).hexdigest()==sha
+- fd=os.memfd_create("pq-release-initial-owner",os.MFD_ALLOW_SEALING)
+- try:
+-  at=0
+-  while at<len(raw):
+-   n=os.write(fd,raw[at:]);assert n>0;at+=n
+-  fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
+-  library=C.CDLL("/proc/self/fd/"+str(fd))
+- finally:os.close(fd)
++ library=load_image(raw,"pq-release-initial-owner")
+  tables=[]
+  for prefix,signatures in (("trnm_pq_",PQ),("trnm_pq_release_",RELEASE)):
+   functions={}
+diff --git a/hia/platform/pq_release_owner/qualification/controls.py b/hia/platform/pq_release_owner/qualification/controls.py
+index c8ec34493..3be64415c 100644
+--- a/hia/platform/pq_release_owner/qualification/controls.py
++++ b/hia/platform/pq_release_owner/qualification/controls.py
+@@ -70,7 +70,7 @@ def run(image, image_sha256, keys_file, output):
+         assert result.returncode == 0, name
+         return receipt
+     try:
+-        command("preflight", ["bash", "scripts/project-preflight.sh"], 30)
++        command("preflight", ["bash", "scripts/project-preflight.sh", "--audit"], 30)
+         keys = [(bytes.fromhex(row["key_id"]), bytes.fromhex(row["spki"]))
+                 for row in json.loads(Path(keys_file).read_text())]
+         assert len(keys) == 80 and len({key for key, _ in keys}) == 80
+diff --git a/hia/platform/pq_release_owner/qualification/emitter_controls.py b/hia/platform/pq_release_owner/qualification/emitter_controls.py
+index 4822e5f6a..9b2c9cfa6 100644
+--- a/hia/platform/pq_release_owner/qualification/emitter_controls.py
++++ b/hia/platform/pq_release_owner/qualification/emitter_controls.py
+@@ -1,26 +1,15 @@
+ """Ordinary native emitter ABI observations, including atomic refusal."""
+ from pathlib import Path
+ import ctypes as C
+-import fcntl
+ import hashlib
+ import json
+-import os
++from hia.platform.qualification_images import load_image
+ 
+ def run(build, output):
+     build, out = Path(build), Path(output)
+     out.mkdir(mode=0o700)
+     raw = (build / "release-owned-emitter.so").read_bytes()
+-    descriptor = os.memfd_create("release-emitter-controls", os.MFD_ALLOW_SEALING)
+-    try:
+-        at = 0
+-        while at < len(raw):
+-            count = os.write(descriptor, raw[at:])
+-            assert count > 0
+-            at += count
+-        fcntl.fcntl(descriptor, getattr(fcntl, "F_ADD_SEALS", 1033), 15)
+-        library = C.CDLL("/proc/self/fd/" + str(descriptor))
+-    finally:
+-        os.close(descriptor)
++    library = load_image(raw, "release-emitter-controls")
+     function = library.f0
+     function.argtypes = [C.c_void_p, C.c_uint64] * 3
+     function.restype = C.c_uint64
+diff --git a/hia/platform/pq_release_transition/contract.py b/hia/platform/pq_release_transition/contract.py
+index f97d07d51..6d6a62057 100644
+--- a/hia/platform/pq_release_transition/contract.py
++++ b/hia/platform/pq_release_transition/contract.py
+@@ -106,6 +106,7 @@ def validate(directory, *, current_source=True):
+             "Incomplete transition qualification")
+     require(proof["limits"] == LIMITS and proof["open_scope"] == OPEN, "Transition scope/limits changed")
+     before = json.loads((out / "source-before.json").read_text())
++    initial.require_qualification_sources(before)
+     require(before == proof["source_inputs"] == proof["source_after"], "Source closure changed")
+     if current_source:
+         require_source_pins()
+diff --git a/hia/platform/pq_release_transition/qualification/api.py b/hia/platform/pq_release_transition/qualification/api.py
+index 262c66144..4cbc59b5a 100644
+--- a/hia/platform/pq_release_transition/qualification/api.py
++++ b/hia/platform/pq_release_transition/qualification/api.py
+@@ -1,11 +1,9 @@
+ """Qualification-only ordinary C calls. No runtime release policy lives here."""
+ from pathlib import Path
+ import ctypes as C
+-import fcntl
+ import hashlib
+-import os
+ import struct
+-import threading
++from hia.platform.qualification_images import load_image
+ 
+ P = C.c_void_p
+ U = C.c_uint64
+@@ -38,35 +36,6 @@ PQ = {
+     "signature_bytes": (View, P), "drop": (U, P), "kind": (U, P),
+ }
+ 
+-# dlopen caches a pathname even after its original descriptor is closed. Keep
+-# every sealed descriptor for this qualification process lifetime, and share an
+-# exact image only under its SHA-256 identity. A reused /proc/self/fd/N must never
+-# select a previously loaded different image after validating new input bytes.
+-_IMAGE_LOCK = threading.Lock()
+-_IMAGES = {}
+-
+-
+-def load_image(raw, name="release-transition"):
+-    digest = hashlib.sha256(raw).hexdigest()
+-    with _IMAGE_LOCK:
+-        if digest in _IMAGES:
+-            return _IMAGES[digest][1]
+-        fd = os.memfd_create(name, os.MFD_ALLOW_SEALING)
+-        try:
+-            position = 0
+-            while position < len(raw):
+-                count = os.write(fd, raw[position:])
+-                assert count > 0
+-                position += count
+-            fcntl.fcntl(fd, getattr(fcntl, "F_ADD_SEALS", 1033), 15)
+-            library = C.CDLL("/proc/self/fd/" + str(fd))
+-        except BaseException:
+-            os.close(fd)
+-            raise
+-        _IMAGES[digest] = (fd, library)
+-        return library
+-
+-
+ def buffer(raw):
+     return C.create_string_buffer(raw, max(1, len(raw)))
+ 
+diff --git a/hia/platform/pq_tuf_owner/contract.py b/hia/platform/pq_tuf_owner/contract.py
+index f11016187..233aa0140 100644
+--- a/hia/platform/pq_tuf_owner/contract.py
++++ b/hia/platform/pq_tuf_owner/contract.py
+@@ -1,6 +1,7 @@
+ """Source-bound semantic and evidence contract for the normal TUF public owner."""
+ from pathlib import Path
+ import hashlib,json
++from hia.platform.qualification_preflight import require_audit
+ ROOT=Path(__file__).resolve().parents[3]
+ HERE=Path(__file__).resolve().parent
+ PINS={
+@@ -28,6 +29,7 @@ DEPENDENCIES=(
+ "hia/platform/execution_state/build.py","hia/platform/execution_state/value.hepta",
+ "hia/platform/model_state_owner/authoring/structured_ssa.py",
+ "hia/tests/test_pq_tuf_owner.py",
++"hia/platform/qualification_images.py","hia/platform/qualification_preflight.py",
+ "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs",
+ "trillionnium/crates/trnm-crypto-primitives/src/pq_auth/tuf.rs",
+ "trillionnium/crates/trnm-crypto-primitives/tests/tuf_tap21.rs",
+@@ -69,11 +71,16 @@ def validate(directory,*,current_source=True):
+     require(proof["status"]=="PASS" and proof["schema"]=="trnm.pq-tuf-sameprocess-owner-qualification.v1","Incomplete owner qualification")
+     require(proof["limits"]==LIMITS and proof["open_scope"]==OPEN,"Scope or limits changed")
+     before=json.loads((out/"source-before.json").read_text())
++    for name in ("hia/platform/qualification_images.py","hia/platform/qualification_preflight.py"):
++        require(name in before,"Mandatory qualification helper source omitted: "+name)
+     require(before==proof["source_inputs"]==proof["source_after"],"Qualification source graph changed")
+     if current_source:
+         require_source_pins();require(sources()==before,"Current source differs")
+     for name,value in before.items():require_identity(out/"source"/name,value)
+     for name,value in proof["retained_files"].items():require_identity(out/name,value)
++    require_audit(out/"preflight")
++    require_audit(out/"normal-controls",prefix="preflight.")
++    require_audit(out/"original-public/preflight")
+     build=json.loads((out/"native/build.json").read_text())
+     require(build["status"]=="PASS" and build["source_before"]==build["source_after"],"Native build incomplete")
+     from hia.platform.pq_tuf_owner.build import require_pq_receipt
+diff --git a/hia/platform/pq_tuf_owner/qualification/api.py b/hia/platform/pq_tuf_owner/qualification/api.py
+index ad9aaca51..892239116 100644
+--- a/hia/platform/pq_tuf_owner/qualification/api.py
++++ b/hia/platform/pq_tuf_owner/qualification/api.py
+@@ -1,6 +1,7 @@
+ """Test-only public ABI declarations; no TUF or ML-DSA business implementation."""
+ from pathlib import Path
+-import ctypes as C,fcntl,hashlib,os
++import ctypes as C,hashlib
++from hia.platform.qualification_images import load_image
+ from hia.platform.pq_auth.qualification.api import Result,View,P,U,SIGNATURES,buffer,data
+ TUF={
+ "value_from_jvt1":(Result,P,U),"value_jvt1":(View,P),"kind":(U,P),"drop":(U,P),
+@@ -13,14 +14,7 @@ assert len(TUF)==16
+ def load(path,expected_sha256):
+     raw=Path(path).read_bytes()
+     assert hashlib.sha256(raw).hexdigest()==expected_sha256
+-    fd=os.memfd_create("tuf-pq-public",os.MFD_ALLOW_SEALING)
+-    try:
+-        at=0
+-        while at<len(raw):
+-            n=os.write(fd,raw[at:]);assert n>0;at+=n
+-        fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
+-        library=C.CDLL("/proc/self/fd/"+str(fd))
+-    finally:os.close(fd)
++    library=load_image(raw,"tuf-pq-public")
+     tables=[]
+     for prefix,signatures in (("trnm_pq_",SIGNATURES),("trnm_tuf_",TUF)):
+         functions={}
+diff --git a/hia/platform/pq_tuf_owner/qualification/controls.py b/hia/platform/pq_tuf_owner/qualification/controls.py
+index 00155a3d4..d2199a32c 100644
+--- a/hia/platform/pq_tuf_owner/qualification/controls.py
++++ b/hia/platform/pq_tuf_owner/qualification/controls.py
+@@ -38,7 +38,7 @@ def run(image,image_sha256,output):
+         assert p.returncode==0,name
+         return receipt
+     try:
+-        command("preflight",["bash","scripts/project-preflight.sh"],30)
++        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
+         normal=tape({"a":[1,True,None],"z":"immutable λ"})
+         raw=buffer(normal);v=owned(tuf,"value_from_jvt1",raw,len(normal),kind=1)
+         assert bytes(raw)==normal
+diff --git a/hia/platform/pq_tuf_owner/qualification/emitter_controls.py b/hia/platform/pq_tuf_owner/qualification/emitter_controls.py
+index e01d2b985..5f9b14d1a 100644
+--- a/hia/platform/pq_tuf_owner/qualification/emitter_controls.py
++++ b/hia/platform/pq_tuf_owner/qualification/emitter_controls.py
+@@ -1,17 +1,11 @@
+ """Ordinary native emitter ABI observations; no runtime or source injection."""
+ from pathlib import Path
+-import ctypes as C,json,hashlib,fcntl,os
++import ctypes as C,json,hashlib
++from hia.platform.qualification_images import load_image
+ def run(build,output):
+     build=Path(build);out=Path(output);out.mkdir(mode=0o700)
+     raw=(build/"tuf-owned-emitter.so").read_bytes()
+-    fd=os.memfd_create("tuf-emitter-controls",os.MFD_ALLOW_SEALING)
+-    try:
+-        at=0
+-        while at<len(raw):
+-            n=os.write(fd,raw[at:]);assert n>0;at+=n
+-        fcntl.fcntl(fd,getattr(fcntl,"F_ADD_SEALS",1033),15)
+-        library=C.CDLL("/proc/self/fd/"+str(fd))
+-    finally:os.close(fd)
++    library=load_image(raw,"tuf-emitter-controls")
+     f=library.f0;f.argtypes=[C.c_void_p,C.c_uint64]*3;f.restype=C.c_uint64
+     expected=(build/"tuf-owned.o").read_bytes();needed=len(expected)+8
+     rows=[]
+diff --git a/hia/platform/pq_tuf_owner/qualification/original.py b/hia/platform/pq_tuf_owner/qualification/original.py
+index e777c3cf1..eec79b33d 100644
+--- a/hia/platform/pq_tuf_owner/qualification/original.py
++++ b/hia/platform/pq_tuf_owner/qualification/original.py
+@@ -41,7 +41,7 @@ def run(base,output,corpus):
+         return (stage/"stdout.raw").read_bytes()
+     sources={};artifacts={};inputs={}
+     try:
+-        command("preflight",["bash","scripts/project-preflight.sh"],30)
++        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
+         proof=json.loads((base/"report.json").read_text())
+         assert proof["status"]=="PASS" and proof["source_after"]=="PASS"
+         assert proof["original_production_bytes_preserved"] is True
+diff --git a/hia/platform/pq_tuf_owner/qualify.py b/hia/platform/pq_tuf_owner/qualify.py
+index eb50148d3..7fa0a194b 100644
+--- a/hia/platform/pq_tuf_owner/qualify.py
++++ b/hia/platform/pq_tuf_owner/qualify.py
+@@ -87,7 +87,7 @@ def qualify(output,*,rust_bin,provider_environment,original_base=None,full_origi
+         return receipt
+     save()
+     try:
+-        command("preflight",["bash","scripts/project-preflight.sh"],30)
++        command("preflight",["bash","scripts/project-preflight.sh","--audit"],30)
+         for name,value in before.items():
+             target=out/"source"/name;target.parent.mkdir(parents=True,exist_ok=True)
+             target.write_bytes((ROOT/name).read_bytes());contract.require_identity(target,value)

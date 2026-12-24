@@ -1,0 +1,35 @@
+{
+  "archive": {
+    "bytes": 40598,
+    "sha256": "952bbe5300831722271f4ee418514a315f2773e3f7dd5eda60eae299b268f24a"
+  },
+  "build_status": "LINKED_NOT_EXECUTED",
+  "complete_new_objects_retained": true,
+  "files": {
+    "bundle_bridge-owner.o": {
+      "bytes": 6744,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+    },
+    "bundle_bridge-reference.o": {
+      "bytes": 6744,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+    },
+    "bundle_bridge_emitter.so": {
+      "bytes": 111432,
+      "sha256": "a93814568e7d09827be117fb45b06dac7c7dd1abefeb178d9ebd12753667c283"
+    },
+    "lifetime-owner.o": {
+      "bytes": 5480,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+    },
+    "lifetime-reference.o": {
+      "bytes": 5480,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+    },
+    "lifetime_emitter.so": {
+      "bytes": 90944,
+      "sha256": "08651bb990f740a1245b8e812ec43ba5506f62e15a37de51df5913e2c2f80f39"
+    }
+  },
+  "schema": "trnm.pq-prepared-native-emission-raw.v2"
+}

@@ -1,0 +1,95 @@
+{
+  "actual_node_owner_calls": 56,
+  "complete_original_fields": 9,
+  "git_after": [
+    "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "15b3b688e52874f2d60317eabfd953360758269d"
+  ],
+  "git_before": [
+    "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "15b3b688e52874f2d60317eabfd953360758269d"
+  ],
+  "native_calls": 64,
+  "native_owner_calls": 32,
+  "native_validation_calls": 32,
+  "normal_cases_per_profile": 8,
+  "observed_node_callback_prefixes": 28,
+  "original_public_prepare_calls": 32,
+  "profile_case_executions": 32,
+  "profiles": {
+    "direct-observed": {
+      "backend": "direct",
+      "build": {
+        "bytes": 113999,
+        "sha256": "82275be7e70a2849a7210d9282a81f86b1e0e9829b16e86ea609a3f9af3fb8c2"
+      },
+      "native_image": {
+        "bytes": 3122424,
+        "sha256": "a74167e855b5b95dee6c08382a4fdf4826a9236f76a2812f1d3377bdc95ae982"
+      },
+      "normal_result": {
+        "bytes": 8095,
+        "sha256": "4c4063914081bd8bb9aead646fd09292b3a93c464752037862c293d80199396c"
+      },
+      "observed": true
+    },
+    "direct-plain": {
+      "backend": "direct",
+      "build": {
+        "bytes": 109434,
+        "sha256": "139cddcbbaf6b2bf8664758ce36f63d7626146dc2c0c55e95ab78476987c9a05"
+      },
+      "native_image": {
+        "bytes": 3117992,
+        "sha256": "cf0211a37563921d4b631499ed1d7e0603182fd0883417a53bd7df1943a09f6b"
+      },
+      "normal_result": {
+        "bytes": 8096,
+        "sha256": "5c9b75c9f18d020fcd7fda1cc87fc346a8670b3fdb2361776915974c23365247"
+      },
+      "observed": false
+    },
+    "selfhost-observed": {
+      "backend": "selfhost",
+      "build": {
+        "bytes": 77825,
+        "sha256": "d0f2e6c37eceb437fe087ba33f1577bb357c470e702ad405084e86db64928daf"
+      },
+      "native_image": {
+        "bytes": 3069888,
+        "sha256": "36b57615bbef210439e505619ce1150f7e6659821d6e8462a941b29a2fce248d"
+      },
+      "normal_result": {
+        "bytes": 8095,
+        "sha256": "908a7027defab40b4d794e725917b0cdf191a0fb233e8da40a87b8f3cd93d95d"
+      },
+      "observed": true
+    },
+    "selfhost-plain": {
+      "backend": "selfhost",
+      "build": {
+        "bytes": 73256,
+        "sha256": "bf5e61029306d7b9249cb1cd9adec2a3f0bd612cb252f07f676fa8790dcf8142"
+      },
+      "native_image": {
+        "bytes": 3069552,
+        "sha256": "e885f9ab61c3b22b6b87bb7c97bb2de662fe9da8c0b8c53bdc2843609908859d"
+      },
+      "normal_result": {
+        "bytes": 8096,
+        "sha256": "197e044cda837dba7bcae2213810b690685604976550fd5bf62bd9b086cef4ce"
+      },
+      "observed": false
+    }
+  },
+  "provider_traces": 16,
+  "publication_order": "actual CLOSE; provider reset/free; public72; arena wipe/free",
+  "raw_result": {
+    "bytes": 818009,
+    "sha256": "e88dfe6837d526e995185fbba2f9759281fb3d610d36beda1fc34fb2539a7b57"
+  },
+  "seconds": 112.27342166379094,
+  "source_input_count": 1924,
+  "source_unchanged": true,
+  "status": "NORMAL_OWNER_PASS"
+}

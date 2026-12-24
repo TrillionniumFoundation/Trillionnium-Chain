@@ -1,0 +1,123 @@
+{
+  "schema": "trnm.finite-work-profile-review.v1",
+  "base": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+  "source": {
+    "repository": "TrillionniumFoundation/Trillionnium-Chain",
+    "commit": "6cdea8ee23610baa3d9466771ffb578d9f46554a",
+    "path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+    "git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+    "observed_functions": [
+      "evaluate_transcript_with_progress",
+      "finish_product_with_progress",
+      "evaluate",
+      "prove",
+      "verify_checked_with_tile",
+      "PreparedTask::new",
+      "PreparedTask::prove",
+      "PreparedTask::prove_with_progress"
+    ]
+  },
+  "static_matrix_operand_counts": {
+    "complete_successful_scalar_reference": 458752,
+    "plain_dense_product": 262144,
+    "complete_scalar_reference_bad_trace_before_correction": 327680,
+    "prepared_task_one_time_product": 262144,
+    "prepared_task_each_successful_challenge": 327680,
+    "prepared_task_m_challenge_amortized_ratio": "1.25 + 1/M, including one task setup",
+    "trace_message_bytes_before_sha256_padding": 131120,
+    "proof_wire_bytes": 49188,
+    "timing_measured": false
+  },
+  "finite_noise": {
+    "field_modulus": 4294967291,
+    "tile_rank_parameter": 8,
+    "uniform_square_invertibility_probability": "phi = product(j=1..8, 1-q^(-j))",
+    "product_tile_invertibility_probability": "phi^2",
+    "total_variation_lower_bound": "phi*(1-phi)",
+    "lower_bound_decimal": "2.3283064392492017231792692189943671726024434510745560028378137861308606601130111E-10",
+    "conditional_reference_executed": true,
+    "matrix_pairs_actually_enumerated": 659624,
+    "small_case_crosschecks": [
+      {
+        "q": 2,
+        "r": 1,
+        "actual_matrix_pairs": 4,
+        "full_rank_event_lower_bound": "1/4",
+        "total_variation": "1/4",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 3,
+        "r": 1,
+        "actual_matrix_pairs": 9,
+        "full_rank_event_lower_bound": "2/9",
+        "total_variation": "2/9",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 5,
+        "r": 1,
+        "actual_matrix_pairs": 25,
+        "full_rank_event_lower_bound": "4/25",
+        "total_variation": "4/25",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 2,
+        "r": 2,
+        "actual_matrix_pairs": 256,
+        "full_rank_event_lower_bound": "15/64",
+        "total_variation": "15/64",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 3,
+        "r": 2,
+        "actual_matrix_pairs": 6561,
+        "full_rank_event_lower_bound": "176/729",
+        "total_variation": "176/729",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 5,
+        "r": 2,
+        "actual_matrix_pairs": 390625,
+        "full_rank_event_lower_bound": "2784/15625",
+        "total_variation": "2784/15625",
+        "independent_rank_count_equal": true
+      },
+      {
+        "q": 2,
+        "r": 3,
+        "actual_matrix_pairs": 262144,
+        "full_rank_event_lower_bound": "903/4096",
+        "total_variation": "3759/16384",
+        "independent_rank_count_equal": true
+      }
+    ],
+    "assumptions": [
+      "Independent uniform finite-field factors in the ideal fresh random-oracle model, conditional on successful canonical rejection sampling.",
+      "The selected tile and challenge are not chosen adaptively based on noise outcomes; no conditioning on tile rank or a selected winning nonce.",
+      "No production rank-conditioned resampling is introduced.",
+      "Small cases enumerate abstract uniform factor products, not the production SHA-256 rejection sampler.",
+      "A total-variation lower bound is not an upper bound on a proof-reduction error and is not a whole-system security-bit estimate.",
+      "Different tiles share factors; no joint tile independence is asserted."
+    ],
+    "is_security_bits_estimate": false,
+    "is_reduction_error_upper_bound": false,
+    "is_accepted_forgery_or_profitable_shortcut": false
+  },
+  "evidence_sha256": {
+    "static_count": "be0ebed68c231fa32ad54313b07e33aa74ebe1ceaeca494912d9bdc9506f214c",
+    "static_independent_review": "41cce83128c8ae178c80763e81535689e5c4912a91be8d6739d855621950e04f",
+    "reference_source": "1a349f8f0320435bf6ff1a4eb9e52418e940c9885fe2430ef8a2daa552b0cbb8",
+    "reference_preregistration": "c0a1c73abdbae3f9e4e6984dc216b7da266c359ba6709c410aa9db2ca30b8834",
+    "actual_reference_output": "c6f1f930b420b135e0cd13672ee4c8a7b7726da48f30403900d289b6e619c2cb",
+    "independent_rank_count_source": "fbac86e65e3bc82256a00762106087c3a39c9c98b1ea3bc90c82c495c374d2c9",
+    "independent_rank_count_output": "5653d27c0e30a1b437c5f915798513049c076444da91a33bb455cd93d39d17bb",
+    "independent_source_math_review": "5500c336c611e229ae662592c9ba532b9b1bd1d7a8f1f3184c88919560d00789"
+  },
+  "work_hardness_qualified": false,
+  "whole_chain_qualified": false,
+  "production_activation": false
+}

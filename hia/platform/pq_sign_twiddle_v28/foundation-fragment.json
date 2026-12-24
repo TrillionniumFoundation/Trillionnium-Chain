@@ -1,0 +1,17 @@
+{
+  "id": "crypto/pq-sign-twiddle-v28",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive performance candidate changes only the public-index mp_twiddle body of the immutable V24 ML-DSA-65 authority. Two 16-entry decision trees derived by original Core execution replace repeated modular exponentiation. Every low byte and representative high usize values are compared against original Core. Original message and private state operations, rejection order, matrix cache extent, native budgets and cleanup remain unchanged. The diagnostic closure never substitutes for fresh original Rust differential signing, the owned API lifecycle, whole Witness deadline qualification, default Node integration or whole-chain retirement.",
+  "sources": [
+    "hia/platform/pq_sign_twiddle_v28/auth.hepta",
+    "hia/platform/pq_sign_twiddle_v28/cached-probe.hepta"
+  ],
+  "tests": [
+    "hia/platform/pq_sign_twiddle_v28/authoring/derive.py",
+    "hia/platform/pq_sign_twiddle_v28/source-derivation.json",
+    "hia/platform/pq_sign_twiddle_v28/component-fragment.json",
+    "hia/tests/test_pq_sign_twiddle_v28.py",
+    "hia/platform/pq_sign_twiddle_v28/README.md"
+  ]
+}

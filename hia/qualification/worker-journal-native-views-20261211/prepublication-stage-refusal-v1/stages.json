@@ -1,0 +1,34 @@
+[
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh"
+    ],
+    "exit_code": 0,
+    "seconds": 0.03059451002627611,
+    "stage": "preflight"
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit_code": 0,
+    "seconds": 0.000663205049932003,
+    "stage": "head-before"
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain=v1",
+      "-z",
+      "--untracked-files=all",
+      "--no-renames"
+    ],
+    "exit_code": 0,
+    "seconds": 0.10980472527444363,
+    "stage": "status-before"
+  }
+]

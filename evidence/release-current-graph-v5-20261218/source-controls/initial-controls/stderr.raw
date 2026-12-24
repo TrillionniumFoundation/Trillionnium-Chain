@@ -1,0 +1,15 @@
+test_actual_current_graph_uses_the_v41_authority (__main__.ReleaseV5Controls.test_actual_current_graph_uses_the_v41_authority) ... ok
+test_actual_entry_modules_load_in_the_new_namespace (__main__.ReleaseV5Controls.test_actual_entry_modules_load_in_the_new_namespace) ... ok
+test_complete_historical_sources_are_byte_frozen (__main__.ReleaseV5Controls.test_complete_historical_sources_are_byte_frozen) ... ok
+test_complete_original_commands_and_deadlines_are_unchanged (__main__.ReleaseV5Controls.test_complete_original_commands_and_deadlines_are_unchanged) ... ok
+test_every_derivation_has_an_exact_complete_inverse (__main__.ReleaseV5Controls.test_every_derivation_has_an_exact_complete_inverse) ... ok
+test_metadata_domain_cannot_relabel_an_older_graph (__main__.ReleaseV5Controls.test_metadata_domain_cannot_relabel_an_older_graph) ... ok
+test_new_launchers_are_exact_bytes (__main__.ReleaseV5Controls.test_new_launchers_are_exact_bytes) ... ok
+test_only_the_exact_v7_v41_header_pair_is_admitted (__main__.ReleaseV5Controls.test_only_the_exact_v7_v41_header_pair_is_admitted) ... ok
+test_original_metadata_raw_reader_remains_complete (__main__.ReleaseV5Controls.test_original_metadata_raw_reader_remains_complete) ... ok
+test_workflow_keeps_all_original_controls_and_pinned_sources (__main__.ReleaseV5Controls.test_workflow_keeps_all_original_controls_and_pinned_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.307s
+
+OK

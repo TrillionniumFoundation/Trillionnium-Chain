@@ -5,12 +5,32 @@
 use std::net::{Ipv4Addr, SocketAddrV4, UdpSocket};
 
 use super::*;
+use crate::cell::CellBep52StorageBindingV2;
 
 mod lookup;
 pub use lookup::{
-    lookup_cell_bep52_dht_peers, CellBep52DhtEndpointPolicyV1, CellBep52DhtLookupReportV1,
-    CellBep52DhtLookupStopV1,
+    lookup_cell_bep52_dht_peers, lookup_cell_bep52_storage_dht_peers, CellBep52DhtEndpointPolicyV1,
+    CellBep52DhtLookupReportV1, CellBep52DhtLookupRequestV1, CellBep52DhtLookupStopV1,
 };
+
+// Only validated binding types can enter the common query engine. DHT uses
+// the standard truncated routing key; local reports keep the full SHA-256.
+// This private trait grants neither a new reservation nor content authority.
+trait DhtBinding {
+    fn info_hash(&self) -> CellDigestV1;
+}
+
+impl DhtBinding for CellBep52BindingV1 {
+    fn info_hash(&self) -> CellDigestV1 {
+        CellBep52BindingV1::info_hash(self)
+    }
+}
+
+impl DhtBinding for CellBep52StorageBindingV2 {
+    fn info_hash(&self) -> CellDigestV1 {
+        CellBep52StorageBindingV2::info_hash(self)
+    }
+}
 
 pub const MAX_CELL_BEP52_DHT_RESPONSE_BYTES_V1: usize = 1_200;
 // A full IPv4 UDP payload fits, even when it violates the admitted 1200-byte
@@ -41,11 +61,37 @@ pub struct CellBep52DhtHintsV1 {
 /// not be reused within this session. The returned token is deliberately not
 /// exposed: this API cannot announce a provider or become a public DHT node.
 ///
-/// At most eight TCP connections plus UDP queries share the session's original
+/// TCP connections plus UDP queries share the session's original attempt bound
+/// (at most eight for the public V1 session constructor), along with its
 /// deadline and byte/message allowance. No automatic traversal or retry occurs.
 /// A lookup exposes the truncated content identifier to that queried endpoint.
 pub fn query_cell_bep52_dht_peers(
     binding: &CellBep52BindingV1,
+    bootstrap: SocketAddrV4,
+    node_id: [u8; 20],
+    transaction_id: [u8; 8],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtHintsV1> {
+    query_peers(binding, bootstrap, node_id, transaction_id, session)
+}
+
+/// Query one caller-approved IPv4 endpoint for a pinned storage-piece V2
+/// mapping. Its larger TCM1 chunks are never reinterpreted as V1 16 KiB leaves.
+/// The original session retains all UDP/TCP costs, transaction IDs, deadline
+/// and cancellation. Results are untrusted location hints; no provider is
+/// announced, TCP peer dialled, content accepted or model selected.
+pub fn query_cell_bep52_storage_dht_peers(
+    binding: &CellBep52StorageBindingV2,
+    bootstrap: SocketAddrV4,
+    node_id: [u8; 20],
+    transaction_id: [u8; 8],
+    session: &mut CellBep52PeerSessionV1,
+) -> CellResultV1<CellBep52DhtHintsV1> {
+    query_peers(binding, bootstrap, node_id, transaction_id, session)
+}
+
+fn query_peers(
+    binding: &impl DhtBinding,
     bootstrap: SocketAddrV4,
     node_id: [u8; 20],
     transaction_id: [u8; 8],
@@ -98,7 +144,7 @@ pub fn query_cell_bep52_dht_peers(
     result
 }
 
-fn query_bytes(binding: &CellBep52BindingV1, node_id: [u8; 20], transaction: [u8; 8]) -> Vec<u8> {
+fn query_bytes(binding: &impl DhtBinding, node_id: [u8; 20], transaction: [u8; 8]) -> Vec<u8> {
     let mut bytes = b"d1:ad2:id20:".to_vec();
     bytes.extend_from_slice(&node_id);
     bytes.extend_from_slice(b"9:info_hash20:");
@@ -110,7 +156,7 @@ fn query_bytes(binding: &CellBep52BindingV1, node_id: [u8; 20], transaction: [u8
 }
 
 fn query_inner(
-    binding: &CellBep52BindingV1,
+    binding: &impl DhtBinding,
     bootstrap: SocketAddrV4,
     transaction: [u8; 8],
     query: &[u8],
@@ -198,7 +244,7 @@ fn compact_endpoint(bytes: &[u8]) -> CellResultV1<SocketAddrV4> {
 
 fn parse_response(
     bytes: &[u8],
-    binding: &CellBep52BindingV1,
+    binding: &impl DhtBinding,
     bootstrap: SocketAddrV4,
     transaction: [u8; 8],
     operation_id: CellDigestV1,
@@ -269,3 +315,6 @@ fn parse_response(
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod storage_tests;

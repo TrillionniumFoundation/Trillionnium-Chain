@@ -1,0 +1,95 @@
+{
+  "schema": "trnm.hia.generation-fenced-prepare-layout.v21",
+  "private_arena_bytes": 4703088,
+  "original_v12_layout": {
+    "schema": "trnm.generation-sqlite-prepare-owner-layout.v12",
+    "sizes": {
+      "stage": 327680,
+      "work": 1048576,
+      "owner": 65536,
+      "owner_work": 1048576,
+      "snapshot": 1048576,
+      "append": 65536,
+      "leaf_work": 1328,
+      "leaf_input": 17116,
+      "response": 16408,
+      "node_response": 1045240,
+      "source": 1268,
+      "input": 17040
+    },
+    "buffer_offsets": {
+      "stage": 0,
+      "work": 327680,
+      "owner": 1376256,
+      "owner_work": 1441792,
+      "snapshot": 2490368,
+      "append": 3538944,
+      "leaf_work": 3604480,
+      "leaf_input": 3605808,
+      "response": 3622924,
+      "node_response": 3639332,
+      "source": 4684572,
+      "input": 4685840
+    },
+    "buffer_total": 4702880,
+    "stage_offsets": {
+      "phase": 300000,
+      "action": 300008,
+      "request_length": 300016,
+      "publication_length": 300024,
+      "result": 300032,
+      "node_action": 300040,
+      "node_call_count": 300048,
+      "snapshot_length": 300064,
+      "actual_database": 300072,
+      "original_count_root": 300080,
+      "observed_count_root": 300120,
+      "candidate": 300160,
+      "initial_request_length": 300232,
+      "captured_request": 300256,
+      "initial_request": 302080,
+      "request": 303104
+    },
+    "replay_commit_offsets": {
+      "marker": 3584,
+      "database": 3592,
+      "snapshot_length": 3600
+    },
+    "make_state_bytes": 327680,
+    "make_work_prefix_bytes": 4096,
+    "expected_snapshot_at": 4096,
+    "max_outer_calls": 8,
+    "max_owner_calls": 7,
+    "max_leaf_calls": 196736,
+    "max_commit_calls": 4,
+    "input_min": 757,
+    "input_max": 1268,
+    "output_bytes": 72,
+    "node_response_min": 8,
+    "node_response_max": 1045240
+  },
+  "extra_private_stash": {
+    "offset": 4702880,
+    "bytes": 204,
+    "fields": [
+      "expected_BE72",
+      "journal32",
+      "configuration100"
+    ]
+  },
+  "input": {
+    "magic": "GP21",
+    "minimum": 829,
+    "maximum": 1340,
+    "old_packet_offset": 0,
+    "checkpoint_offset": "input_len-72",
+    "path_length_offset": 752,
+    "path_offset": 756
+  },
+  "frame_output": {
+    "capacity": 1472,
+    "private_stash_offset": 0,
+    "reconstructed_GP12_offset": 204
+  },
+  "status121": "physical held snapshot checkpoint/context mismatch"
+}

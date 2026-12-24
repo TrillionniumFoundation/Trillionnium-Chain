@@ -1,0 +1,67 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_availability_refusal_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  minimum:usize = const() {"value":88}
+  n:usize = buffer.len(r)
+  long:bool = compare.ge(n,minimum)
+  branch long header(r,w,n) unknown()
+block header(rh:readbuf,wh:mutbuf,nh:usize)
+  at0:usize = const() {"value":0}
+  at72:usize = const() {"value":72}
+  at80:usize = const() {"value":80}
+  expected:u64 = const() {"value":3544385890552269906}
+  mark:u64 = call(rh,at0) {"function":"rfv_read64"}
+  roster64:u64 = call(rh,at72) {"function":"rfv_read64"}
+  phase64:u64 = call(rh,at80) {"function":"rfv_read64"}
+  min_m:u64 = const() {"value":96}
+  max_m:u64 = const() {"value":1088}
+  min_p:u64 = const() {"value":88}
+  max_p:u64 = const() {"value":5720}
+  tag:bool = compare.eq(mark,expected)
+  ml:bool = compare.ge(roster64,min_m)
+  mh:bool = compare.le(roster64,max_m)
+  pl:bool = compare.ge(phase64,min_p)
+  ph:bool = compare.le(phase64,max_p)
+  mg:bool = bool.and(ml,mh)
+  pg:bool = bool.and(pl,ph)
+  lens:bool = bool.and(mg,pg)
+  valid:bool = bool.and(lens,tag)
+  branch valid exact(rh,wh,nh,roster64,phase64) unknown()
+block exact(re:readbuf,we:mutbuf,ne:usize,me:u64,pe:u64)
+  offset:usize = const() {"value":88}
+  ms:usize = int.cast(me) {"mode":"wrap"}
+  len:usize = int.cast(pe) {"mode":"wrap"}
+  start:usize = int.add.checked(offset,ms)
+  end:usize = int.add.checked(start,len)
+  fit:bool = compare.eq(end,ne)
+  branch fit allocate(re,we,ms,start,len) unknown()
+block allocate(ra:readbuf,wa:mutbuf,ma:usize,sa:usize,la:usize)
+  required:usize = const() {"value":16}
+  owned:buffer,allocated:bool = buffer.try_new(required)
+  branch allocated check(ra,wa,ma,sa,la,owned) drop_unknown(owned)
+block check(rc:readbuf,wc:mutbuf,mc:usize,sc:usize,lc:usize,oc:buffer)
+  loan:mutbuf = borrow.mut(oc)
+  fixed_availability:u64 = const() {"value":0}
+  result:u32 = call(rc,loan,wc,mc,sc,lc,fixed_availability) {"function":"r2_phase"}
+  _ = loan.end(loan)
+  _ = owner.drop(oc)
+  signature:u32 = const() {"value":19}
+  bad_sig:bool = compare.eq(result,signature)
+  branch bad_sig signature_refusal() maybe_pass(result)
+block signature_refusal()
+  failed_signature:u32 = const() {"value":19}
+  ret(failed_signature)
+block maybe_pass(rp:u32)
+  z:u32 = const() {"value":0}
+  passed:bool = compare.eq(rp,z)
+  branch passed prefix() unknown()
+block prefix()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block drop_unknown(at:buffer)
+  _ = owner.drop(at)
+  jump unknown()
+block unknown()
+  status:u32 = const() {"value":3}
+  ret(status)
+end

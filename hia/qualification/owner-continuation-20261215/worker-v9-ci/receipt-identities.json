@@ -1,0 +1,47 @@
+{
+  "candidate-worker-result.json": {
+    "archive_member": "worker/qualification/candidate-worker/result.json",
+    "bytes": 544478,
+    "sha256": "d132fcac07a7bb001aa3fd223a585daf585aa1a3a01394b858d8293fe609f2c8"
+  },
+  "compiler-result.json": {
+    "archive_member": "inputs/compiler/result.json",
+    "bytes": 104965,
+    "sha256": "a5b1ef7ecc1181a8562e99195ec1dd044fe4383c7b516af7dc9dadb9224c4381"
+  },
+  "inputs.json": {
+    "archive_member": "inputs/inputs.json",
+    "bytes": 119152,
+    "sha256": "ff215654f98ce0320d2e4410dc28d77432e54a9cd0c83d6bd95ad661231f0633"
+  },
+  "materialization.json": {
+    "archive_member": "worker/qualification/materialization.json",
+    "bytes": 9570,
+    "sha256": "efabd77db9d5e59b322a56cdb37096335013e0b12a695bb9a0e46cd18b92bc98"
+  },
+  "native-composition.json": {
+    "archive_member": "worker/qualification/package/native/composition.json",
+    "bytes": 167894,
+    "sha256": "6eaa9669a808e7b0bd705fc0801bb5144756b337e9df0a01ed1c5c77c3320cbd"
+  },
+  "package-manifest.json": {
+    "archive_member": "worker/qualification/package/manifest.json",
+    "bytes": 425323,
+    "sha256": "08d0eb9c166b9b1a321edfaca68ece94f07055f61ae40e7e33bf243303037465"
+  },
+  "qualification-result.json": {
+    "archive_member": "worker/qualification/result.json",
+    "bytes": 1175153,
+    "sha256": "3d46eedcf72dab936f7501347b52c4598ab2ba00ae539080b588594a5ce7eea9"
+  },
+  "reference-worker-result.json": {
+    "archive_member": "worker/qualification/reference-worker/result.json",
+    "bytes": 203474,
+    "sha256": "8d37d8381958f108e3721ab14b34f828a82d2f8ac6cce9cf0023a80941e191cb"
+  },
+  "worker-result.json": {
+    "archive_member": "worker/result.json",
+    "bytes": 4177,
+    "sha256": "aa5f6b96422036d7e2fbace85d36325d510f0b4c700d61bacb11387a8c276ae9"
+  }
+}

@@ -1,0 +1,21 @@
+   Compiling trnm-generation-prepare-boundary v0.1.0 (/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/trillionnium/crates/trnm-generation-prepare-boundary)
+error: failed to run custom build command for `trnm-generation-prepare-boundary v0.1.0 (/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/trillionnium/crates/trnm-generation-prepare-boundary)`
+
+Caused by:
+  process didn't exit successfully: `/tmp/trnm-chain-f735-v45-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-4e119f09388a6852/build-script-build` (exit status: 101)
+  --- stderr
+
+  thread 'main' (38) panicked at crates/trnm-generation-prepare-boundary/build_bulk_v37.rs:23:5:
+  V37 native compiler refused the source: Traceback (most recent call last):
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 301, in <module>
+      main()
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 295, in main
+      report = build(args.repository_root, args.output, args.backend, args.compiler, args.compiler_sha256)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 209, in build
+      need(output.is_dir() and not any(output.iterdir()) and not output.is_relative_to(root / "hia"),
+    File "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_bulk_consumer_v37/build_static.py", line 46, in need
+      raise ValueError(message)
+  ValueError: A fresh empty object output outside the HIA source tree is required
+
+  note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

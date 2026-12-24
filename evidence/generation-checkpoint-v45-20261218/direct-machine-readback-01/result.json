@@ -1,0 +1,609 @@
+{
+  "actual_artifacts_unchanged": true,
+  "actual_selected_tests": 33,
+  "backend": "direct",
+  "driver": {
+    "bytes": 8410,
+    "sha256": "d811779e0c0dbc68b251df557b2e6b7a2d77cee2f8b3ebf8fc6a42716af5d2e6"
+  },
+  "executed_elf": {
+    "bytes": 53543808,
+    "path": "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-scoped-04/executed/trnm_service_settlement-556a469df9eb8534",
+    "sha256": "bdf54789e680c7060c449ac63eac9417d44174a9452751277651dd785ceec64c"
+  },
+  "execution_archive": {
+    "bytes": 26583726,
+    "path": "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-scoped-04/V45_Carrier_Direct_Scoped.zip",
+    "sha256": "bf77c3b3389e4bfe7432c10099b3b9c7b19f5d02ef2b0eac4cc27cfd7064ee8d"
+  },
+  "execution_result": {
+    "bytes": 7185,
+    "sha256": "99f9e8a5252ded40bd15bb48297c936fb76ce6d04d3a1acdc42bbe3ff98c51fa"
+  },
+  "full_contexts_qualified": false,
+  "node_qualified": false,
+  "original_rust_profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "production_activation": false,
+  "readbacks": [
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v45-carrier-direct-04/debug/build/trnm-generation-prepare-boundary-06fe7fd664ab5b27/out/readback-v44/v44-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 14244,
+        "sha256": "73765575f9b2e9005b5c7fa40dcd4d10f8a7f61364158717e549044ebc2fd4c4"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 304600,
+          "member_sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d",
+          "members": [
+            "readback.o"
+          ],
+          "sha256": "c0609b48dc72aa15e03545d847c68b41648829766673a730650f6102f40c2243"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g44_readback_step",
+          "--localize-symbol=sha512_rotr64",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/readback-archive-0/readback-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/readback-archive-0/readback-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 304440,
+          "sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d"
+        },
+        "raw": {
+          "bytes": 304424,
+          "sha256": "5267a5f861ac64c4638e7429c93cb0b78926e1f54cca8b46e5bf9def0e6f07c4"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "readback_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 304440,
+          "sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d"
+        }
+      },
+      "component_version": 44,
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g44_readback_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 708,
+        "private_direct_functions": [
+          "__hia_native_fn_0",
+          "__hia_native_fn_1",
+          "__hia_native_fn_10",
+          "__hia_native_fn_11",
+          "__hia_native_fn_12",
+          "__hia_native_fn_13",
+          "__hia_native_fn_14",
+          "__hia_native_fn_15",
+          "__hia_native_fn_16",
+          "__hia_native_fn_17",
+          "__hia_native_fn_18",
+          "__hia_native_fn_19",
+          "__hia_native_fn_20",
+          "__hia_native_fn_21",
+          "__hia_native_fn_22",
+          "__hia_native_fn_23",
+          "__hia_native_fn_24",
+          "__hia_native_fn_25",
+          "__hia_native_fn_26",
+          "__hia_native_fn_27",
+          "__hia_native_fn_28",
+          "__hia_native_fn_29",
+          "__hia_native_fn_3",
+          "__hia_native_fn_30",
+          "__hia_native_fn_31",
+          "__hia_native_fn_32",
+          "__hia_native_fn_33",
+          "__hia_native_fn_34",
+          "__hia_native_fn_35",
+          "__hia_native_fn_36",
+          "__hia_native_fn_37",
+          "__hia_native_fn_38",
+          "__hia_native_fn_39",
+          "__hia_native_fn_4",
+          "__hia_native_fn_40",
+          "__hia_native_fn_41",
+          "__hia_native_fn_42",
+          "__hia_native_fn_43",
+          "__hia_native_fn_44",
+          "__hia_native_fn_45",
+          "__hia_native_fn_46",
+          "__hia_native_fn_47",
+          "__hia_native_fn_48",
+          "__hia_native_fn_49",
+          "__hia_native_fn_5",
+          "__hia_native_fn_50",
+          "__hia_native_fn_51",
+          "__hia_native_fn_52",
+          "__hia_native_fn_53",
+          "__hia_native_fn_54",
+          "__hia_native_fn_55",
+          "__hia_native_fn_56",
+          "__hia_native_fn_57",
+          "__hia_native_fn_58",
+          "__hia_native_fn_59",
+          "__hia_native_fn_6",
+          "__hia_native_fn_60",
+          "__hia_native_fn_61",
+          "__hia_native_fn_62",
+          "__hia_native_fn_63",
+          "__hia_native_fn_64",
+          "__hia_native_fn_65",
+          "__hia_native_fn_66",
+          "__hia_native_fn_67",
+          "__hia_native_fn_7",
+          "__hia_native_fn_8",
+          "__hia_native_fn_9"
+        ],
+        "relocations": 787,
+        "targets": [
+          "abort",
+          "calloc",
+          "free",
+          "memcpy",
+          "memset"
+        ],
+        "text_bytes": 281779,
+        "text_sha256": "b05836d8c9f696682cfc96a3e62dcb1258490cb01ff962b2eb5a3a13474cbb2a"
+      }
+    },
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v45-carrier-direct-04/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/readback-v44/v44-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 14244,
+        "sha256": "31ac09595c681c1dd83369b43aac6ade00614823d64ff467be787b3c7e307816"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 304600,
+          "member_sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d",
+          "members": [
+            "readback.o"
+          ],
+          "sha256": "c0609b48dc72aa15e03545d847c68b41648829766673a730650f6102f40c2243"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g44_readback_step",
+          "--localize-symbol=sha512_rotr64",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/readback-archive-1/readback-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/readback-archive-1/readback-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 304440,
+          "sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d"
+        },
+        "raw": {
+          "bytes": 304424,
+          "sha256": "5267a5f861ac64c4638e7429c93cb0b78926e1f54cca8b46e5bf9def0e6f07c4"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "readback_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 304440,
+          "sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d"
+        }
+      },
+      "component_version": 44,
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g44_readback_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 708,
+        "private_direct_functions": [
+          "__hia_native_fn_0",
+          "__hia_native_fn_1",
+          "__hia_native_fn_10",
+          "__hia_native_fn_11",
+          "__hia_native_fn_12",
+          "__hia_native_fn_13",
+          "__hia_native_fn_14",
+          "__hia_native_fn_15",
+          "__hia_native_fn_16",
+          "__hia_native_fn_17",
+          "__hia_native_fn_18",
+          "__hia_native_fn_19",
+          "__hia_native_fn_20",
+          "__hia_native_fn_21",
+          "__hia_native_fn_22",
+          "__hia_native_fn_23",
+          "__hia_native_fn_24",
+          "__hia_native_fn_25",
+          "__hia_native_fn_26",
+          "__hia_native_fn_27",
+          "__hia_native_fn_28",
+          "__hia_native_fn_29",
+          "__hia_native_fn_3",
+          "__hia_native_fn_30",
+          "__hia_native_fn_31",
+          "__hia_native_fn_32",
+          "__hia_native_fn_33",
+          "__hia_native_fn_34",
+          "__hia_native_fn_35",
+          "__hia_native_fn_36",
+          "__hia_native_fn_37",
+          "__hia_native_fn_38",
+          "__hia_native_fn_39",
+          "__hia_native_fn_4",
+          "__hia_native_fn_40",
+          "__hia_native_fn_41",
+          "__hia_native_fn_42",
+          "__hia_native_fn_43",
+          "__hia_native_fn_44",
+          "__hia_native_fn_45",
+          "__hia_native_fn_46",
+          "__hia_native_fn_47",
+          "__hia_native_fn_48",
+          "__hia_native_fn_49",
+          "__hia_native_fn_5",
+          "__hia_native_fn_50",
+          "__hia_native_fn_51",
+          "__hia_native_fn_52",
+          "__hia_native_fn_53",
+          "__hia_native_fn_54",
+          "__hia_native_fn_55",
+          "__hia_native_fn_56",
+          "__hia_native_fn_57",
+          "__hia_native_fn_58",
+          "__hia_native_fn_59",
+          "__hia_native_fn_6",
+          "__hia_native_fn_60",
+          "__hia_native_fn_61",
+          "__hia_native_fn_62",
+          "__hia_native_fn_63",
+          "__hia_native_fn_64",
+          "__hia_native_fn_65",
+          "__hia_native_fn_66",
+          "__hia_native_fn_67",
+          "__hia_native_fn_7",
+          "__hia_native_fn_8",
+          "__hia_native_fn_9"
+        ],
+        "relocations": 787,
+        "targets": [
+          "abort",
+          "calloc",
+          "free",
+          "memcpy",
+          "memset"
+        ],
+        "text_bytes": 281779,
+        "text_sha256": "b05836d8c9f696682cfc96a3e62dcb1258490cb01ff962b2eb5a3a13474cbb2a"
+      }
+    },
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v45-carrier-direct-04/debug/build/trnm-generation-prepare-boundary-06fe7fd664ab5b27/out/checkpoint-v45/v45-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 14225,
+        "sha256": "474e3a3d9fac2d14ffbeb6a3d5cf8d083d7dde390933040fda9a5b79cd8286df"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 261210,
+          "member_sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9",
+          "members": [
+            "checkpoint.o"
+          ],
+          "sha256": "9cce2e90e8809c10f4b76217f29a848171745248017e54b66c368b64df6055d6"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g45_checkpoint_step",
+          "--localize-symbol=sha512_rotr64",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/checkpoint-archive-0/checkpoint-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/checkpoint-archive-0/checkpoint-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 261048,
+          "sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9"
+        },
+        "raw": {
+          "bytes": 261032,
+          "sha256": "036bac937ce474ef72b5040ac054f6976b394bc5d24441529c70b24d6f15562b"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "checkpoint_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 261048,
+          "sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9"
+        }
+      },
+      "component_version": 45,
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g45_checkpoint_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 647,
+        "private_direct_functions": [
+          "__hia_native_fn_0",
+          "__hia_native_fn_1",
+          "__hia_native_fn_10",
+          "__hia_native_fn_11",
+          "__hia_native_fn_12",
+          "__hia_native_fn_13",
+          "__hia_native_fn_14",
+          "__hia_native_fn_15",
+          "__hia_native_fn_16",
+          "__hia_native_fn_17",
+          "__hia_native_fn_18",
+          "__hia_native_fn_19",
+          "__hia_native_fn_20",
+          "__hia_native_fn_21",
+          "__hia_native_fn_22",
+          "__hia_native_fn_23",
+          "__hia_native_fn_24",
+          "__hia_native_fn_25",
+          "__hia_native_fn_26",
+          "__hia_native_fn_27",
+          "__hia_native_fn_28",
+          "__hia_native_fn_29",
+          "__hia_native_fn_3",
+          "__hia_native_fn_30",
+          "__hia_native_fn_31",
+          "__hia_native_fn_32",
+          "__hia_native_fn_33",
+          "__hia_native_fn_34",
+          "__hia_native_fn_35",
+          "__hia_native_fn_36",
+          "__hia_native_fn_37",
+          "__hia_native_fn_38",
+          "__hia_native_fn_39",
+          "__hia_native_fn_40",
+          "__hia_native_fn_41",
+          "__hia_native_fn_42",
+          "__hia_native_fn_43",
+          "__hia_native_fn_44",
+          "__hia_native_fn_45",
+          "__hia_native_fn_46",
+          "__hia_native_fn_47",
+          "__hia_native_fn_48",
+          "__hia_native_fn_49",
+          "__hia_native_fn_5",
+          "__hia_native_fn_50",
+          "__hia_native_fn_51",
+          "__hia_native_fn_52",
+          "__hia_native_fn_53",
+          "__hia_native_fn_54",
+          "__hia_native_fn_55",
+          "__hia_native_fn_56",
+          "__hia_native_fn_57",
+          "__hia_native_fn_58",
+          "__hia_native_fn_59",
+          "__hia_native_fn_6",
+          "__hia_native_fn_60",
+          "__hia_native_fn_61",
+          "__hia_native_fn_62",
+          "__hia_native_fn_63",
+          "__hia_native_fn_64",
+          "__hia_native_fn_65",
+          "__hia_native_fn_7",
+          "__hia_native_fn_8",
+          "__hia_native_fn_9"
+        ],
+        "relocations": 723,
+        "targets": [
+          "abort",
+          "calloc",
+          "free",
+          "memcpy",
+          "memset"
+        ],
+        "text_bytes": 240004,
+        "text_sha256": "19cfa9ba297f8c5c8f654b858fa15f9bbe31f591b213f26723d2ac0483d60741"
+      }
+    },
+    {
+      "actual_build_receipt": "/tmp/trnm-chain-f735-v45-carrier-direct-04/debug/build/trnm-generation-prepare-boundary-f86a5d4650ee0d26/out/checkpoint-v45/v45-native-build.json",
+      "actual_build_receipt_identity": {
+        "bytes": 14225,
+        "sha256": "b6b7840b2e40f69492966427118efb1b54adcff288f4c0853d113a17353f73a7"
+      },
+      "archive_readback": {
+        "altered_objects_executed": false,
+        "archive": {
+          "bytes": 261210,
+          "member_sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9",
+          "members": [
+            "checkpoint.o"
+          ],
+          "sha256": "9cce2e90e8809c10f4b76217f29a848171745248017e54b66c368b64df6055d6"
+        },
+        "normalization_argv": [
+          "objcopy",
+          "--redefine-sym=f0=trnm_g45_checkpoint_step",
+          "--localize-symbol=sha512_rotr64",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/checkpoint-archive-1/checkpoint-raw.o",
+          "/workspace/scratch/f735ee76b68c/native-validation/v45-carrier-direct-machine-readback-01/checkpoint-archive-1/checkpoint-normalization-readback.o"
+        ],
+        "object": {
+          "bytes": 261048,
+          "sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9"
+        },
+        "raw": {
+          "bytes": 261032,
+          "sha256": "036bac937ce474ef72b5040ac054f6976b394bc5d24441529c70b24d6f15562b"
+        },
+        "rejected_data_controls": [
+          {
+            "name": "checkpoint_changed_normalized_text_with_updated_hash",
+            "reason": "The normalized object differs from independent replay of the actual raw object",
+            "rejected": true
+          }
+        ],
+        "replay": {
+          "bytes": 261048,
+          "sha256": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9"
+        }
+      },
+      "component_version": 45,
+      "executed_library_readback": {
+        "actual_native_targets_bound_inside_image": true,
+        "anchor": "trnm_g45_checkpoint_step",
+        "complete_text_equal_after_exact_relocations": true,
+        "private_direct_call_relocations": 647,
+        "private_direct_functions": [
+          "__hia_native_fn_0",
+          "__hia_native_fn_1",
+          "__hia_native_fn_10",
+          "__hia_native_fn_11",
+          "__hia_native_fn_12",
+          "__hia_native_fn_13",
+          "__hia_native_fn_14",
+          "__hia_native_fn_15",
+          "__hia_native_fn_16",
+          "__hia_native_fn_17",
+          "__hia_native_fn_18",
+          "__hia_native_fn_19",
+          "__hia_native_fn_20",
+          "__hia_native_fn_21",
+          "__hia_native_fn_22",
+          "__hia_native_fn_23",
+          "__hia_native_fn_24",
+          "__hia_native_fn_25",
+          "__hia_native_fn_26",
+          "__hia_native_fn_27",
+          "__hia_native_fn_28",
+          "__hia_native_fn_29",
+          "__hia_native_fn_3",
+          "__hia_native_fn_30",
+          "__hia_native_fn_31",
+          "__hia_native_fn_32",
+          "__hia_native_fn_33",
+          "__hia_native_fn_34",
+          "__hia_native_fn_35",
+          "__hia_native_fn_36",
+          "__hia_native_fn_37",
+          "__hia_native_fn_38",
+          "__hia_native_fn_39",
+          "__hia_native_fn_40",
+          "__hia_native_fn_41",
+          "__hia_native_fn_42",
+          "__hia_native_fn_43",
+          "__hia_native_fn_44",
+          "__hia_native_fn_45",
+          "__hia_native_fn_46",
+          "__hia_native_fn_47",
+          "__hia_native_fn_48",
+          "__hia_native_fn_49",
+          "__hia_native_fn_5",
+          "__hia_native_fn_50",
+          "__hia_native_fn_51",
+          "__hia_native_fn_52",
+          "__hia_native_fn_53",
+          "__hia_native_fn_54",
+          "__hia_native_fn_55",
+          "__hia_native_fn_56",
+          "__hia_native_fn_57",
+          "__hia_native_fn_58",
+          "__hia_native_fn_59",
+          "__hia_native_fn_6",
+          "__hia_native_fn_60",
+          "__hia_native_fn_61",
+          "__hia_native_fn_62",
+          "__hia_native_fn_63",
+          "__hia_native_fn_64",
+          "__hia_native_fn_65",
+          "__hia_native_fn_7",
+          "__hia_native_fn_8",
+          "__hia_native_fn_9"
+        ],
+        "relocations": 723,
+        "targets": [
+          "abort",
+          "calloc",
+          "free",
+          "memcpy",
+          "memset"
+        ],
+        "text_bytes": 240004,
+        "text_sha256": "19cfa9ba297f8c5c8f654b858fa15f9bbe31f591b213f26723d2ac0483d60741"
+      }
+    }
+  ],
+  "reader_inputs": {
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_optimized_native_mutation_v31/elf_exports.py": {
+      "bytes": 5297,
+      "sha256": "97d6e015b6361fc2fcaa60e14082d08281f1d2b945c0acb7a733512a2c14014f"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+      "bytes": 7921,
+      "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_bulk_fold_v34/build_static.py": {
+      "bytes": 9005,
+      "sha256": "159343db4fdcfe477ed2bd5895096e109e7595887720b3d6194dad6053f68f17"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_bulk_fold_v34/qualify_static.py": {
+      "bytes": 20238,
+      "sha256": "bd8e3c3855582253a6c277157bf7e9368c8fd670c24b675698f65c7a03e60ac0"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_prepare_v32/fold_fixtures.py": {
+      "bytes": 2973,
+      "sha256": "3fb99d81fa584b86df74ac870e311ed77c2fab7053dc3b226008a5a8a2243ae7"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_prepare_v32/qualify_fold.py": {
+      "bytes": 4407,
+      "sha256": "6ab2a3c3aef1f0fc547b674d85f963054c8d5931c50255b842e4ff59b799d32f"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_prepare_v32/qualify_prepare.py": {
+      "bytes": 14144,
+      "sha256": "0425d6cf31540d9cb615dd3fac7f42034585a6f2785802faecdf1cdefdcbd54d"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_streaming_prepare_v32/qualify_state.py": {
+      "bytes": 11083,
+      "sha256": "64b5ed3613a9eaec5e132ca00e9b41cd90860c8e566bb888765ac71b2072ee49"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/generation_witness_constructor_v17/link_readback.py": {
+      "bytes": 4150,
+      "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/platform/task_kernel/readback_provider.py": {
+      "bytes": 50387,
+      "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+    },
+    "/workspace/scratch/f735ee76b68c/chain-checkpoint-carrier-v45/hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  },
+  "reader_inputs_unchanged": true,
+  "schema": "trnm.g45.actual-rust-carrier-readback.v45",
+  "selected_modules": {
+    "native_checkpoint_v45": 9,
+    "native_payment_v41": 7,
+    "native_readback_v44": 9,
+    "native_reobserve_v43": 8
+  },
+  "source_head": "f01790a601cca1d6fcffe8427fb14ec60910ae59",
+  "source_interval_unchanged": true,
+  "source_is_working_candidate": true,
+  "status": "ACTUAL_RUST_ELF_NATIVE_TEXT_RELOCATIONS_AND_ARCHIVES_PASS",
+  "whole_chain_native": false,
+  "whole_library_qualified": false
+}

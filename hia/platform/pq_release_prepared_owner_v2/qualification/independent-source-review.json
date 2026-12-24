@@ -1,0 +1,25 @@
+{
+  "schema": "trnm.pq-prepared-owner-independent-source-review.v2",
+  "reviewer": "/root/migration_gap",
+  "mode": "read-only source, AST and SHA-256 comparison",
+  "native_execution_performed": false,
+  "native_compilation_performed": false,
+  "files_modified": false,
+  "conclusion": "No normal rebuild blocker found in restored source, source binding, build, observer, documentation or registration fragment.",
+  "findings": [
+    "Both authored ISA sources, both generated HIA sources and derive.py match source-binding.json.",
+    "The new source inventory has 10 lifetime and 11 bundle functions; build comprises 13 base units, selection and 6 emitters, 20 total; public exports are 109 retained plus 3, 112 total.",
+    "The authoring driver calls the frozen v1 emitter() only, binds actual Git object/toolchain inputs, and the builder does not compile the behavioral C files.",
+    "The builder executes all six HIA emitters and compares relevant objects byte-for-byte with independent GNU as output.",
+    "The normal observer executes the actual native calls before reading retained Rust outputs and keeps fresh/full qualification flags false.",
+    "The shared actual map/cache diagnostic observes reference counts 3,2,1; final NORMAL_DOMAIN_PASS follows successful api.close(); cleanup failures remain FAIL.",
+    "Both new emitter units are standalone and require no components.json change.",
+    "Pre-reconnect old PASS facts are explicitly a conversation tool-result summary; missing raw receipts must be replaced by a separate fresh execution interval."
+  ],
+  "review_does_not_establish": [
+    "Complete error-domain parity",
+    "Allocation or concurrency qualification",
+    "Native runtime qualification in this review",
+    "Production Node integration or retirement"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "actual_native_calls_added": 0,
+  "build_command_stream_pairs": {
+    "direct": 10,
+    "selfhost": 10
+  },
+  "ci_driver": {
+    "bytes": 26499,
+    "sha256": "26848c1a6b44edad6b4983a1299b7184e41e705405e77796e94a4bad90b18d82"
+  },
+  "fresh_ci_execution": false,
+  "negative_cases": [
+    {
+      "case": "scope-mutation",
+      "reason": "Checkpoint scope changed: mutation_coordinator_qualified",
+      "status": "REFUSED"
+    },
+    {
+      "case": "wrong-count",
+      "reason": "Actual checkpoint census differs",
+      "status": "REFUSED"
+    },
+    {
+      "case": "reused-image",
+      "reason": "Checkpoint scope changed: old_native_images_reused",
+      "status": "REFUSED"
+    },
+    {
+      "case": "oracle-input",
+      "reason": "Checkpoint scope changed: oracle_result_supplied_to_native",
+      "status": "REFUSED"
+    },
+    {
+      "case": "missing-case",
+      "reason": "Actual native case order differs",
+      "status": "REFUSED"
+    },
+    {
+      "case": "changed-command-stream",
+      "reason": "Actual command stream changed",
+      "status": "REFUSED"
+    },
+    {
+      "case": "changed-native-output",
+      "reason": "Retained native result differs from actual command output",
+      "status": "REFUSED"
+    }
+  ],
+  "positive_validation_completed": true,
+  "producer_root": "/workspace/scratch/ceb08145d1de/Trillionnium-Chain-publication",
+  "publication_sources_exact": 187,
+  "qualification_command_stream_pairs": 23,
+  "schema": "trnm.generation-checkpoint-ci-validator-review.v22",
+  "status": "PASS",
+  "validated_qualification": {
+    "bytes": 442707,
+    "sha256": "3f49bb822a44fd197fb7aa25a1b7271a20ac62b33f3fe57c0823375c988aacda"
+  },
+  "workflow": {
+    "bytes": 6286,
+    "sha256": "c87b970722f19e4e3eaef41fe30e5ec393e7d8a7b69679c34daf32412fb49077"
+  }
+}

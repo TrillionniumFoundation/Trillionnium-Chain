@@ -1,0 +1,137 @@
+{
+  "baseline_report": {
+    "identity": {
+      "bytes": 572522,
+      "sha256": "640a6539d39e51abe90613a055f9cf2b81fa940594dc34eec3c46a83b8bd52ce"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-remote-8089632-worker-v16-report-r1.json"
+  },
+  "checks": {
+    "added_functions": [
+      "worker_parent_binding"
+    ],
+    "capture": {
+      "missing_q_attributes": [],
+      "q_attributes": [
+        "BASE",
+        "LOCK",
+        "MATERIALIZED_SCHEMA",
+        "N",
+        "NODE_SCOPE",
+        "PREPARED_SCHEMA",
+        "REQUEST_SCHEMA",
+        "TREE",
+        "W",
+        "WORKER_MODES",
+        "WORKER_SCOPE",
+        "WORKER_SUITES",
+        "canonical",
+        "fixed",
+        "fixed_json",
+        "git",
+        "history",
+        "identity",
+        "previous_execution",
+        "product_result",
+        "protected_state",
+        "read",
+        "relative",
+        "repository_state",
+        "require",
+        "save",
+        "source_manifest",
+        "valid_identity",
+        "verify_native_sequence"
+      ]
+    },
+    "changed_functions": [
+      "capture_phase_dispatch",
+      "capture_runtime_dispatch",
+      "main"
+    ],
+    "publisher": {
+      "missing_q_attributes": [],
+      "q_attributes": [
+        "BASE",
+        "TREE",
+        "canonical",
+        "fixed",
+        "fixed_json",
+        "git",
+        "history",
+        "identity",
+        "protected_state",
+        "read",
+        "relative",
+        "repository_state",
+        "require",
+        "save",
+        "source_manifest",
+        "verify_native_sequence"
+      ]
+    }
+  },
+  "control_module_loaded": true,
+  "full_capture_called": false,
+  "helper_result": {
+    "identity": {
+      "bytes": 200511,
+      "sha256": "4ef34520aab545e5ff1d5bdf714a195b77c160acfc91cc9a487cbceac27a99f2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/remote-parent-binding.json"
+  },
+  "inputs": {
+    "capture": {
+      "identity": {
+        "bytes": 50118,
+        "sha256": "0c8d0999321b23c97b1b28b896a900dd9d3005cbde172dd54890698886ef7525"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1/candidate-r2/capture_journal_repair.py"
+    },
+    "pending": {
+      "identity": {
+        "bytes": 47668,
+        "sha256": "9f38727bf506c50070ba45ae3a675439ff639e9362d0331115f3e48f64315a26"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1/candidate-r1/capture_pending.py"
+    },
+    "phase": {
+      "identity": {
+        "bytes": 22430,
+        "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/phase_contracts.py"
+    },
+    "publisher": {
+      "identity": {
+        "bytes": 25680,
+        "sha256": "01f58de41506ccd6ab2ef9f00ebab3cfd2f060182385899df0385dd042bea2ec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1/candidate-r1/publish_journal_repair.py"
+    },
+    "worker_failure": {
+      "identity": {
+        "bytes": 1734595,
+        "sha256": "f4a481d83555ff62ef310d4947e2cbf5c15082b51f9fee7c07ec4be28e09b951"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r2/result.json"
+    },
+    "worker_request": {
+      "identity": {
+        "bytes": 6270,
+        "sha256": "1f449ac868dfdfea76ccab0f93d6b0a680daefd7b41d3554c1c2d16907b335a5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-worker-phase-preparation-r2/request.json"
+    }
+  },
+  "old_worker_failures_relabelled": false,
+  "old_worker_status_after": "FAIL",
+  "old_worker_status_before": "FAIL",
+  "product_modules_imported": false,
+  "publication_called": false,
+  "reviewed_input_interval_unchanged": true,
+  "schema": "trnm.remote808.journal-publication-peer-review.v1",
+  "source_or_index_written": false,
+  "status": "PASS_REVIEWED_FINAL_INTERFACE_AND_ORIGINAL_BASELINE_METADATA",
+  "tests_or_product_executed": false
+}

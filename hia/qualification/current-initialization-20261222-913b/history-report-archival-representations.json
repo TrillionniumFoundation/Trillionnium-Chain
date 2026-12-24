@@ -1,0 +1,31 @@
+{
+  "worker-ingress-original-stdout": {
+    "archive_reference": {
+      "identity": {
+        "bytes": 296201,
+        "sha256": "b0b2308b9d1b45b580806f4cdaad48a065cd5632277e50a02c07587fcf010229"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-p0-history-archive-repair-r1/validation-r1/archive/history-worker-ingress-original-stdout.json"
+    },
+    "encoding": "strict-utf8-and-lowercase-hex",
+    "history_name": "worker-ingress-original-stdout",
+    "original_bytes_preserved": true,
+    "original_reference": {
+      "identity": {
+        "bytes": 97280,
+        "sha256": "18bd75badfbe99ed11a57c15fbe85d36b3a5b6251ac043c448f5ced027af2368"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-sixteenth-cohort-r2/worker-qualification-r1/commands/060-ingress-trnm-worker-agent-run/stdout.raw"
+    },
+    "report_filename": "history-worker-ingress-original-stdout.json",
+    "report_role": "history_worker_ingress_original_stdout",
+    "retained_history_reference": {
+      "identity": {
+        "bytes": 10209,
+        "sha256": "d7e339a226552f229fc3196024fa7381a65501bd2ea1efb098d7d9330998de49"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r2/retained-history.json"
+    },
+    "schema": "trnm.retained-history.report-archival-representation.v1"
+  }
+}

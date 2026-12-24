@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<v7-format>", line 29, in <module>
+  File "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source/hia/tests/check_worker_task_lock_consumer.py", line 243, in fixed_toolchain
+    cargo, build_env, runtime = rust_tools.toolchain()
+                                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/trnm-chain-hia-v7-adapter-b95d52bd/source/hia/platform/auth_delta_candidate/run_signed_h1.py", line 97, in toolchain
+    rustc = Path(os.environ["TRNM_HIA_RUSTC"])
+                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 685, in __getitem__
+KeyError: 'TRNM_HIA_RUSTC'

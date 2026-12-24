@@ -1,0 +1,66 @@
+{
+  "schema": "trnm.hia.row-stream-focused-development.v1",
+  "status": "FOCUSED_SEMANTIC_PASS",
+  "full_qualification_passed": false,
+  "source_checkpoint": {
+    "local_commit": "fec0a0b9e9c1ddbcfc90cf896fe9fa42c35f8b26",
+    "tree": "64b8a1da28159ed768e53a529a34e94199969c56",
+    "qualification_inputs_sha256": "8edafdb6fd2843f37e8f37b1fe5952feb7badca54602ff88b31b09f6b867b2ac"
+  },
+  "elapsed_seconds": 69.392215998,
+  "semantic_controls": 8,
+  "original_rust_cases": 22,
+  "sqlite_cases": 3,
+  "native_processes": 8,
+  "native_wire_commands": 832,
+  "guarded_native_calls": 7,
+  "source_after": {
+    "errors": [],
+    "status": "PASS"
+  },
+  "focused_driver": {
+    "bytes": 3892,
+    "sha256": "4a2663d9542ab15966080c666d27cfb25cdc193d1f252bf6c4ce537038e92259"
+  },
+  "canonical_full_qualifier": {
+    "bytes": 31183,
+    "sha256": "377c9f786010a055a1945a18fa9e025b2c03a963410e6ee5045e8fabb1f51942"
+  },
+  "native_executable": {
+    "bytes": 405008,
+    "sha256": "5a5724b5e807dddaca8efbda99bb1820605f4f6b59b054d9227288ae8af1dd97"
+  },
+  "full_qualification_status": "FAIL",
+  "physical_status": "NOT_EXECUTED_BY_AUTHORIZED_SCOPE",
+  "physical_child_created": false,
+  "full_100m_capacity_executed": false,
+  "single_production_snapshot_owner": false,
+  "source_finality_verified": false,
+  "application_root_recomputed": false,
+  "production_activation": false,
+  "whole_chain_native": false,
+  "archive": {
+    "bytes": 40643778,
+    "sha256": "fb065d181695ab0584da3981335a24f16f4cd61b7417c5d93edfe7a85671b10e",
+    "members": 753,
+    "regular_and_hardlinked_files": 682,
+    "logical_file_bytes": 355547006,
+    "omitted_files": [],
+    "independent_parent_readback": "PASS",
+    "reassembled_file": "observations.tar.gz",
+    "parts_manifest": "archive-parts.json",
+    "parts": 5,
+    "original_archive_bytes_unchanged": true
+  },
+  "limitations": [
+    "Local scope executes original ordinary semantics and private owner controls, with a pre-child stop at the mandatory physical phase. No new traced process or syscall injection was executed.",
+    "The repository full qualifier and mandatory CI entrance remain unchanged. The canonical full report is FAIL, not a full qualification pass.",
+    "The two 16 MiB scans use a qualification-only transport between actual provider/digest and native row owner; production single-process snapshot custody is a separate next implementation.",
+    "100 million is the admitted original row-count limit. Only one row was actually exercised in that limit admission control.",
+    "Observed source inputs and original/native evidence are bound to this checkpoint; these results do not qualify later source changes."
+  ],
+  "publication_transport": {
+    "single_blob_attempt": "REJECTED_MCP_REQUEST_16_MIB_LIMIT",
+    "resolution": "Five exact ordered parts, each no larger than 8 MiB decoded; complete archive hash and every observation are unchanged."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/tmp/trnm-hia-f59f538fc358-validation/selfhost/artifacts/trnm_generation_prepare_boundary"
+  ],
+  "cwd": "/tmp/trnm-hia-f59f538fc358-validation/selfhost/run-trnm_generation_prepare_boundary",
+  "executable_sha256_after": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+  "executable_sha256_before": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+  "executable_unchanged": true,
+  "exit_code": 0,
+  "finished_utc": "2026-12-19T01:14:19Z",
+  "seconds": 0.11468974594026804,
+  "started_utc": "2026-12-19T01:14:19Z",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 2088,
+  "stdout_sha256": "bc6315399375a532e3f3676bb60b571f4ee2e2bce815c0fb609214e0a405773c",
+  "test_result_lines": [
+    "test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s"
+  ],
+  "timed_out": false,
+  "unfiltered_original_harness": true
+}

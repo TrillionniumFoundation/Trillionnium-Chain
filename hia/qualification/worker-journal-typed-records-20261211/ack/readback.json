@@ -1,0 +1,38 @@
+{
+  "all_failed_attempts_retained": true,
+  "excluded": [],
+  "handoff": {
+    "bytes": 10570,
+    "sha256": "1392dd71c8e6e807e36fe2453d84147b221dbc931a04d76681932a277e937df6"
+  },
+  "hardlink_members": 492,
+  "manifest": {
+    "bytes": 2416,
+    "sha256": "815f4266bdf3dd84a2bae454dbb3d3d72d5d198d8de100c1e62fd8d858eac0c9"
+  },
+  "members": 1501,
+  "parts": [
+    {
+      "bytes": 38444548,
+      "path": "worker-ack-record-complete-v1.tar.xz.part-00",
+      "sha256": "c2dfdc1d8ac3a40a80ca39187dbf31a42ebbb78eadc837c53da9b92feb03f981"
+    }
+  ],
+  "qualified_source_files": 72,
+  "regular_bytes": 383753930,
+  "rust_retired": false,
+  "schema": "trnm.complete-ack-record-evidence-readback.v1",
+  "second_independent_readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 492,
+    "members": 1501,
+    "unique_regular_payloads": 628,
+    "xz_integrity_test_passed": true
+  },
+  "sources_unchanged": true,
+  "status": "PASS",
+  "unique_regular_payloads": 628,
+  "unknown_launch_fenced_historical_outcome_unknown": true,
+  "whole_worker_native": false
+}

@@ -6054,3 +6054,38 @@ fn bounded_state_log_loaders_reject_oversized_and_malformed_input() {
     let _ = std::fs::remove_file(ack_log);
     let _ = std::fs::remove_file(ingress_log);
 }
+
+#[test]
+fn shell_program_candidate_actual_parser_preserves_policy_and_precedence() {
+    let names = ["sh", "bash", "zsh", "dash", "ksh", "csh", "tcsh", "fish",
+        "cmd", "powershell", "pwsh", "bash.exe", "python3", "BＡSH", "ſh", "ésh",
+        "bash\\cmd", ".", "..", "普通"];
+    let prefixes = ["", "/", "//", "dir/", "./", "../", "dir/./", "dir/../"];
+    let suffixes = ["", "/", "//", "/.", "/./", "/.."];
+    for name in names {
+        for spelling in [name.to_owned(), name.to_ascii_uppercase(), name.to_ascii_lowercase()] {
+            for prefix in prefixes {
+                for suffix in suffixes {
+                    let program = format!("{prefix}{spelling}{suffix}");
+                    let spec = format!("'{program}' --literal 'bash'");
+                    let verdict = parse_command_spec(&spec);
+                    if is_forbidden_shell_program(&program) {
+                        assert_eq!(verdict.unwrap_err().to_string(),
+                            "shell interpreter is forbidden in adapter command spec", "{program:?}");
+                    } else {
+                        assert_eq!(verdict.unwrap(), (program, vec!["--literal".into(), "bash".into()]));
+                    }
+                }
+            }
+        }
+    }
+    for (spec, expected) in [
+        ("", "empty command spec"),
+        ("   ", "empty command spec"),
+        ("bash '", "invalid command spec quoting"),
+        ("'bash", "invalid command spec quoting"),
+    ] {
+        assert_eq!(parse_command_spec(spec).unwrap_err().to_string(), expected);
+    }
+    assert_eq!(parse_command_spec("''").unwrap(), (String::new(), Vec::new()));
+}

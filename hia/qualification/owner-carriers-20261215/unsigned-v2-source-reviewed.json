@@ -1,0 +1,68 @@
+{
+  "independent_review": {
+    "kind": "read-only source review",
+    "native_executed": false,
+    "normal_path_blocker_found": false,
+    "old_a_failure_changed": false,
+    "qualification_executed": false,
+    "reviewed_boundaries": [
+      "actual old --repository donor API",
+      "producer-native source and generator identities",
+      "frozen 205890-byte 79-function program and thirteen body inputs",
+      "strict JSON and typed canonical old-graph relation",
+      "all added include closures through original checked_source before/after",
+      "original 017 complete source export",
+      "separate Cargo test artifact/list/full-suite/doctest evidence",
+      "all final source/tool/dependency/native/reference/suite/environment checks before PASS"
+    ],
+    "reviewer": "/root/migration_gap"
+  },
+  "next": "Commit these actual sources before executing the complete v2 qualification; preserve source-only and runtime evidence separately.",
+  "package": {
+    "bytes": 17267,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/unsigned-v2-source-reviewed.zip",
+    "sha256": "fac4c2574fb9be05ae6632d270d9b78042a970e703a6d5dd21f169aa2f6ad881"
+  },
+  "preflight": {
+    "exit_code": 0,
+    "stderr": "",
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--dev\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-8163ac-integration\", \"remote_policy_mutated\": false}\n"
+  },
+  "registration_fragment": {
+    "component_unittest_added": false,
+    "components_include_change_required": false,
+    "dedicated_ci_driver": "scripts/ci/hia_release_unsigned_full_v2.py",
+    "legacy_sources_modified": false,
+    "new_hia_sources": [],
+    "new_native_sources": [],
+    "new_paths": [
+      "hia/platform/release_unsigned_full_v2/contract.py",
+      "scripts/ci/hia_release_unsigned_full_v2.py",
+      "hia/platform/release_unsigned_full_v2/README.md"
+    ],
+    "qualification_executed": false,
+    "qualifier_requires_clean_exact_committed_producer": true,
+    "runtime_business_logic_changed": false
+  },
+  "schema": "trnm.release-unsigned-v2-reviewed-source-delivery.v1",
+  "source_static_report": {
+    "bytes": 23190,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/unsigned-v2-source-static01/source-authoring.json",
+    "sha256": "9be8a36425bb76520ece672ad8262cea65ef8f4035922e642bd44f9a55b12994"
+  },
+  "sources": {
+    "hia/platform/release_unsigned_full_v2/README.md": {
+      "bytes": 8135,
+      "sha256": "ab27cdb4e310ff1a14a62401aa53262558b9386379f792d9c0ce7d3c09276f36"
+    },
+    "hia/platform/release_unsigned_full_v2/contract.py": {
+      "bytes": 21051,
+      "sha256": "c5656302ee4710ad5b83514d45f34b6a599647d08c0e10d18b68c6ea240241fc"
+    },
+    "scripts/ci/hia_release_unsigned_full_v2.py": {
+      "bytes": 25809,
+      "sha256": "2b7ba0234ced35f3bf9596e6c18e1735128f77dd332525c1b49844bd1ac2cdcf"
+    }
+  },
+  "status": "SOURCE_ONLY_REVIEWED"
+}

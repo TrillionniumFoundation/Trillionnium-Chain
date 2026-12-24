@@ -1,0 +1,23 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "http.sslCAInfo=/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+    "fetch",
+    "--depth=1",
+    "--filter=blob:none",
+    "--no-tags",
+    "origin",
+    "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+    "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+    "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+    "b77f9783e0b8c6dfbfda4770347f9082ff5f9f54",
+    "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+    "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+    "c8f1837dd06584ad3b6d4924588386e6e50cc87a",
+    "dca41bf0a11451e7e19f01f49708eae26124713a",
+    "f8b26a32b3767600c15be1167bf76b5dc7eb4a04"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 7.497
+}

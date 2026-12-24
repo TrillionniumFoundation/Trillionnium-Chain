@@ -1,0 +1,89 @@
+{
+  "archive": {
+    "bytes": 117982,
+    "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+  },
+  "backend": "selfhost",
+  "code": {
+    "bytes": 117106,
+    "sha256": "16c077c1b23793652ba26bcffc29d8b2bb1348bf43a21f3214771f6f20a08b54"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "fallback_used": false,
+  "imports": [],
+  "original_object": {
+    "bytes": 117688,
+    "sha256": "8d9befb7b01b572e69a026bd49f93b62eddc1fb202dd815272c4e4bc2ec69df1"
+  },
+  "renamed_object": {
+    "bytes": 117728,
+    "sha256": "0e727f283257cfe85b4684dd8105964e1aad24516c88dc1c2cd3376b1c669e98"
+  },
+  "schema": "trnm.worker-ingress-flush-update-static.v1",
+  "self_hosted": true,
+  "sources": {
+    "hia/components.json": {
+      "bytes": 1016868,
+      "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+    },
+    "hia/platform/worker_ingress_flush_update/authoring/generate_update.py": {
+      "bytes": 26768,
+      "sha256": "bea7ab694804d80644c2bb7d880fe0ec318b0d186a9534b4253285193d3094a7"
+    },
+    "hia/platform/worker_ingress_flush_update/authoring/receipt.json": {
+      "bytes": 1823,
+      "sha256": "ea87bc1b92594c18879341b47bf9689e9cc08856e922995929e229dc532518bd"
+    },
+    "hia/platform/worker_ingress_flush_update/contract.py": {
+      "bytes": 1011,
+      "sha256": "35be90d7daecc6da6f2cecafcbc0a8a4ab1c22da3f51fbd7e7ade49b644509c6"
+    },
+    "hia/platform/worker_ingress_flush_update/static_build.py": {
+      "bytes": 10334,
+      "sha256": "3ce30ae6716a09bc5c730f92ab94754ae5c592922a0294ade22ff4d060773efa"
+    },
+    "hia/platform/worker_ingress_flush_update/update.hepta": {
+      "bytes": 103957,
+      "sha256": "e6b385b91082cb977935fc379ec5ab245137e19c6cd0b98f4676b80fc841348b"
+    },
+    "hia/platform/worker_journal_file/contract.py": {
+      "bytes": 3345,
+      "sha256": "b3c9a3dd9da8145c1cdd2201a091ff3f39799ec1bdff15a26f7709c9777576bf"
+    },
+    "hia/platform/worker_journal_write/contract.py": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/types/request_status.hepta": {
+      "bytes": 33847,
+      "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    }
+  },
+  "symbol": "trnm_worker_ingress_flush_update_hia_v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "toolchain_commit": "f33d8da316de8fdf27b504371f1a5310997ff548"
+}

@@ -1,0 +1,29 @@
+{
+  "actual_metadata_result": {
+    "bytes": 138415,
+    "sha256": "637a114d32e77235081b0be71fdb9b065f718b28d3643918e15d8b2e2465b09c"
+  },
+  "actual_metadata_source": "/home/qian-qi/chain-hia-913b-index-validation-cargo-cache-repair-r1/metadata-r1/result.json",
+  "execution_host": "desktop",
+  "final_successful_result": {
+    "bytes": 549348,
+    "sha256": "2e5e0a7463cfbd9c25e9e7368a56115b3979f81fa426311d812be5f66d5945e9"
+  },
+  "metadata_job": "1a29f2aacf2-d253-c3e8",
+  "metadata_or_tests_reexecuted": false,
+  "original_first_failed_result": {
+    "bytes": 29396,
+    "sha256": "d40018914ab3cb46c5c8537e82b9d7e6c2c2719c79f76f5790d68c3f28979372"
+  },
+  "prior_local_handoff": {
+    "availability": "local environment offline",
+    "bytes": 7192,
+    "identical_bytes_recovered": false,
+    "path": "control/b/desktop-cache-handoff-r1.json",
+    "sha256": "26c661652dd1f48ff9d5156601f9e7d20a6e811f647c892aa39e1837fae96526"
+  },
+  "schema": "trnm.eleventh-cache-recovery-reconstructed-handoff.v1",
+  "scope": "Preserve authoritative existing offline metadata and original failed qualification; no registry/cache tree included.",
+  "status": "DERIVED_FROM_FIXED_METADATA",
+  "this_is_a_new_derived_record_not_the_former_handoff": true
+}

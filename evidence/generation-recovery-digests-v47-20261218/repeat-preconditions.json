@@ -1,0 +1,36 @@
+{
+  "direct": {
+    "preexisting_output": "/workspace/scratch/f59f538fc358/cargo-target/debug/build/trnm-generation-prepare-boundary-f4707a8084b52768/out/v37-bulk-prepare",
+    "directory_nonempty": true,
+    "members": [
+      "commands",
+      "fold-core.json",
+      "g32-prepare-raw.o",
+      "g32-prepare.o",
+      "g34-fold-raw.o",
+      "g34-fold.o",
+      "libtrnm_generation_bulk_prepare_v37.a",
+      "prepare-core.json",
+      "v37-native-build.json"
+    ],
+    "prior_retained_build": "/workspace/scratch/f59f538fc358/validation/direct-build-03",
+    "package_clean_invoked_for_this_followup": false
+  },
+  "selfhost": {
+    "preexisting_output": "/workspace/scratch/f59f538fc358/cargo-selfhost/debug/build/trnm-generation-prepare-boundary-f4707a8084b52768/out/v37-bulk-prepare",
+    "directory_nonempty": true,
+    "members": [
+      "commands",
+      "fold-core.json",
+      "g32-prepare-raw.o",
+      "g32-prepare.o",
+      "g34-fold-raw.o",
+      "g34-fold.o",
+      "libtrnm_generation_bulk_prepare_v37.a",
+      "prepare-core.json",
+      "v37-native-build.json"
+    ],
+    "prior_retained_build": "/workspace/scratch/f59f538fc358/validation/selfhost-build-02",
+    "package_clean_invoked_for_this_followup": false
+  }
+}

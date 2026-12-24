@@ -1,0 +1,876 @@
+{
+  "archives": {
+    "boundary-source-observations.tar.xz": {
+      "bytes": 3018216,
+      "sha256": "4b580528905b07cac5ce08d021024af24c5630abece2dd5045ba61bae0825bdc"
+    },
+    "original-rust-differential.tar.xz": {
+      "bytes": 1656792,
+      "sha256": "801ea87ebcf065e8298dd6b5086942c2d5b47724111289fddc5a3dcf8f4f3e36"
+    }
+  },
+  "boundary": {
+    "cases": 33,
+    "consumer": {
+      "bytes": 4514552,
+      "sha256": "7ffc42847147630044377248655e51ea6a797ae04e064b6208d6d67c69dc54e1"
+    },
+    "input_owner_dropped_before_result_consumption": true,
+    "native": {
+      "measure": {
+        "namespaced_object": {
+          "bytes": 32808,
+          "sha256": "12283c3543eea4c7d6b2d6d577b7adc17636a1705c02016b45a266584573332f"
+        },
+        "original_object": {
+          "bytes": 32768,
+          "sha256": "4dc4752a1eff1827ff15af1b8c2c1b2b2a38db73fa6780e66723dd837e3e6e0c"
+        },
+        "source": {
+          "bytes": 31896,
+          "sha256": "350ecdee9c0493dd7bd4ef4943a9e2fbee25a000b618580cc2b083c496d2b203"
+        },
+        "symbol": "trnm_worker_persisted_ack_measure_hia_v2",
+        "text": {
+          "bytes": 32190,
+          "sha256": "05ae7035be8cb71d857b1d4a063b743e12343309b9326dcca8f9b42945f03478"
+        },
+        "text_unchanged_by_static_namespacing": true
+      },
+      "select": {
+        "namespaced_object": {
+          "bytes": 114008,
+          "sha256": "533150c02162fa88028a52595570f7b60bbd66c0bc93237e4944c3f9200f034a"
+        },
+        "original_object": {
+          "bytes": 113968,
+          "sha256": "f2fb2f0ca76623aad7c31404c231cfc2247a77d7892f28728a672097433df5a2"
+        },
+        "source": {
+          "bytes": 110717,
+          "sha256": "e8764d3363e64b6c15b53590c411d83b48a91c7cf14f16f8974a9bd04f32182e"
+        },
+        "symbol": "trnm_worker_persisted_ack_select_hia_v2",
+        "text": {
+          "bytes": 113387,
+          "sha256": "74a41cbf5bf9b500ee36476ef9d395435527b69e1a73ed7cf27a580bb9fd6714"
+        },
+        "text_unchanged_by_static_namespacing": true
+      }
+    },
+    "observations": [
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 24,
+            "sha256": "a14f69d4c526084dc5e6f6d3850e8eac13297ee66d08285c6c87c4cb424d3f1b"
+          },
+          "original-stdout.raw": {
+            "bytes": 44,
+            "sha256": "6db4ea7189d4b6a05be2fa0768107ec1a11ef820694aef25e0a32c438b050ba3"
+          },
+          "typed-view.raw": {
+            "bytes": 160,
+            "sha256": "8f356659eb727e02d4a653516febaf1f9b1660c104eadc3f8bb5277002584719"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/000",
+        "queries": 2
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 24,
+            "sha256": "53afea624a503a0bf39e469e8979f67fcb1890ea0392adf9e155124f5ede9ebb"
+          },
+          "original-stdout.raw": {
+            "bytes": 60,
+            "sha256": "b15f7ec424af238f9499ca1c6bdff52f61e6d79d5298b6668bfa17e948237bb9"
+          },
+          "typed-view.raw": {
+            "bytes": 799,
+            "sha256": "dd68f20c58c71ae336967a341ab6ba231dd52c4d23e7eddf080f76efd3c4749d"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/001",
+        "queries": 2
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 16,
+            "sha256": "814dd7b9784d57c15b9c2972e9b4fd6cf7e164f8162a934bdb2452a413dab1f7"
+          },
+          "original-stdout.raw": {
+            "bytes": 42,
+            "sha256": "9c4ac5aebc0b7c03d1dbea650c8f8ca081ef68eac67004c2a2205e5f6ff7b63b"
+          },
+          "typed-view.raw": {
+            "bytes": 803,
+            "sha256": "f0dc77e45c00696ba55bc9a387d7fe4eb803146ffa9606cd6488c27a098b726b"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/002",
+        "queries": 1
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 32,
+            "sha256": "81b61ebe3dc134c913ddfad12081868e24a970caa24ac9c7be19368fd3d6f851"
+          },
+          "original-stdout.raw": {
+            "bytes": 94,
+            "sha256": "d23686431ad74bc57be47ee5e0fcf55c660356e167e0d616ea12d7c75f3f9c53"
+          },
+          "typed-view.raw": {
+            "bytes": 1135,
+            "sha256": "720627f864f9677c9b6d1af48397dd218663ad8d6dc8b7a9a38e1e93725664d3"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/003",
+        "queries": 3
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 24,
+            "sha256": "d5d803265e9576f280f343e0788f719a604003532c235c275c84481b05c3ba58"
+          },
+          "original-stdout.raw": {
+            "bytes": 61,
+            "sha256": "c761a5ee2fffea9be883320ea0abffb04af41f24dcf118bc1c38e116485c97b9"
+          },
+          "typed-view.raw": {
+            "bytes": 795,
+            "sha256": "3f2fa7c180fa67e80e0a873f17139d137c4ed820b4bc3ee83d3948e8acdbf514"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/004",
+        "queries": 2
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 24,
+            "sha256": "52584ae755b894b0e77f66b34287b1d1fce684d49611631b427d788a1e028bb5"
+          },
+          "original-stdout.raw": {
+            "bytes": 60,
+            "sha256": "768ec3b837d73f817376465f54fcc29ea7df82ffd4897874a2de33c7d0e9362a"
+          },
+          "typed-view.raw": {
+            "bytes": 1119,
+            "sha256": "e32e2d84c3ab380bac9f457a7a6b1a43098d47fc6257c47f616437d7f8822970"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/005",
+        "queries": 2
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 32,
+            "sha256": "6439b5da19b0125c12b01c7469e6a3e589c47d7efcf8f18ae99f1cd408531f96"
+          },
+          "original-stdout.raw": {
+            "bytes": 86,
+            "sha256": "ba4003668d36f9ba165586e54af0daa7067c533a149240c0f8b19227d127e52a"
+          },
+          "typed-view.raw": {
+            "bytes": 823,
+            "sha256": "c6607ccf5f95acd3fce1965ffe527a5733c5b1589c57af390018974e8289a040"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/006",
+        "queries": 3
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 127,
+            "sha256": "442f884cb11da24dcbddc3a3c2767d38337a3880a9b8b5c4dbc0db46dbc76ba0"
+          },
+          "typed-view.raw": {
+            "bytes": 803,
+            "sha256": "a033e578513eac0453e914d2a20316d8451524ce55ecdb4fd5c05ffd233b4e5f"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/007",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 224,
+            "sha256": "cb9929fa4b686c3c6c98f2e19b6b03cbe156d81b1cfb025a6be7be14f4123d1f"
+          },
+          "typed-view.raw": {
+            "bytes": 10496,
+            "sha256": "53c24f93d9929420cfe51ced3f35c826670e4a464141a55bca926f6e8d146f29"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/008",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 149,
+            "sha256": "292755e769e22169b72cde361718f35fa54cf95450377ecea7e96b27671bce5c"
+          },
+          "typed-view.raw": {
+            "bytes": 1146,
+            "sha256": "58c54adcb88cada4c51c4d9363cb580c575bab74486bc7acbfc127824e256357"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/009",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 184,
+            "sha256": "01e4776e18eb59e391bf486e8b3a2e03c6a05f7b91a3087f32c0ff8ca78dc408"
+          },
+          "typed-view.raw": {
+            "bytes": 2479,
+            "sha256": "294b3797dbdda0789c6665fb6165c9985082a2d61ad753b6e21d797fd5589fc2"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/010",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 220,
+            "sha256": "7b9c757636056f3cef97bd5f7ca1a8448c6f206c1c2f81314958fa2cb9585634"
+          },
+          "typed-view.raw": {
+            "bytes": 6129,
+            "sha256": "327ed07a47e79514915b34506232d3f07ce6127526b730168c073a749944e6b3"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/011",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 230,
+            "sha256": "6a87e05316d1cde9ed5b36be603e967c54e8d846c5760b4efee016958630c68f"
+          },
+          "typed-view.raw": {
+            "bytes": 9421,
+            "sha256": "632d93ad4d1387e5f9c025c77cacb1eed2deea206e17277912a1e0a00e78f552"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/012",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 204,
+            "sha256": "30c2b0f42489e3c90574cef4fb4cb07208a7eb121fd2489c4906812810d20926"
+          },
+          "typed-view.raw": {
+            "bytes": 3497,
+            "sha256": "fa99073e18c3f7f8a24f853587e987a7282859efa546fe04f2e777403d8d9767"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/013",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 224,
+            "sha256": "8cd41a754ea445a9a2f1c8e74b8b7ec5be479b3fe13fe645bea410ad33f53429"
+          },
+          "typed-view.raw": {
+            "bytes": 12379,
+            "sha256": "b6ecb40a944910b44ff104a3735a468743e8180ae441d69640f03b228d9f5f6f"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/014",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 176,
+            "sha256": "9028894420a7a03a6c896d0351ff6e6439e9526554e8a88fdf74e7be4e76c561"
+          },
+          "typed-view.raw": {
+            "bytes": 2461,
+            "sha256": "4bcb03e7fb4999840572011342975f43b490b5ebd473b70f20efdf2273a38275"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/015",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 208,
+            "sha256": "bb7df01b3007995fb84ca2e1016d2e6a19113a9398a20750240b99bc430c4d2b"
+          },
+          "typed-view.raw": {
+            "bytes": 9126,
+            "sha256": "6d700942a0515865ec3488c6cafb6803000948676d0d1a12cef3f18e1bce31c2"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/016",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 221,
+            "sha256": "9a8de526b14de11bc9bbebba57d1e5688cd610ba4e2c1fabaffb9f04db4db017"
+          },
+          "typed-view.raw": {
+            "bytes": 7441,
+            "sha256": "8abdb0b7e3cbe13d3db9b893bb63078650bb0b71799b3f8df46ac6589675d8ed"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/017",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 199,
+            "sha256": "9e767dec2157585af20a7e040b31cb07508ce5860deeaee36b279d40d0d68944"
+          },
+          "typed-view.raw": {
+            "bytes": 8426,
+            "sha256": "844bb2c624928cf122c2c65653b13cf04e6e6e192420039e8a9e5115e4b487ae"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/018",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 148,
+            "sha256": "f8ba4d9495123ee4b51f33756d271018ca83f4fa25552a29a8754465988a9725"
+          },
+          "typed-view.raw": {
+            "bytes": 1487,
+            "sha256": "65478742037e3d9866d216a9a54d3a0b5fa7a4e7638ed6b823020e97246ce3ed"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/019",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 211,
+            "sha256": "b991a31f3629f48d875f7b58f8f0cb0e166f07772ddd1b227a56e2abe1c3b168"
+          },
+          "typed-view.raw": {
+            "bytes": 5826,
+            "sha256": "dcd2cc65a4a20353d1e2597017f1e74ef876a745a9465151c32c495df9b6135a"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/020",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 138,
+            "sha256": "57d5579b5e25c67f985c8d457d86a72c172ab88195f567aaffccf72a196d8298"
+          },
+          "typed-view.raw": {
+            "bytes": 831,
+            "sha256": "998091825a6158df2ffeb73e579fad93c5511887cceadc9100ca018c4a76ac05"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/021",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 179,
+            "sha256": "785d5b4b4ae1e6ec30de4a8bbb654c48dfeb989e36494f6272d6db3c252b046c"
+          },
+          "typed-view.raw": {
+            "bytes": 3735,
+            "sha256": "ac3f9353ad180ec3904d50513ada5c45c3ddd4a86f6516f10e241daaad6766a0"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/022",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 138,
+            "sha256": "a671fa70ecdd991b7e1837f23e19049bed59144d0a64df98155c1bb59f3435e2"
+          },
+          "typed-view.raw": {
+            "bytes": 495,
+            "sha256": "ada17402a9a3ffc91f6c84ae387fb0cc97c521c59ccfbc0cf9e8d31884709a75"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/023",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 138,
+            "sha256": "43f8455867fef55488d9c17acf167af83afeae2ec17eb1211e60eda84329a467"
+          },
+          "typed-view.raw": {
+            "bytes": 797,
+            "sha256": "3b937b5645b6c0ad09e325f6df11682e5d636fbf10784bfe5ad11dad25f82952"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/024",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 124,
+            "sha256": "9e1f350bed9c681f73a11b00045b7ad78075973c7d09da807b26491fa37f2b49"
+          },
+          "typed-view.raw": {
+            "bytes": 1116,
+            "sha256": "43afeeadac670116ca54c1a3cbd8c580d80925c0dea78160f7d3b1f9da6104c9"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/025",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 221,
+            "sha256": "14ea0b918d90ce564cf334fa9750958112fdc61152cb4772dd21421f9107b602"
+          },
+          "typed-view.raw": {
+            "bytes": 5461,
+            "sha256": "e4a134ee1fab48ec70ff18d2e9715796d01a8c2e0c91acd4f33b0d0813d4c70e"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/026",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 192,
+            "sha256": "44006038eec49043d120af7c8e1ad561a85059cb5b05535555d26345e25f0ce6"
+          },
+          "typed-view.raw": {
+            "bytes": 5553,
+            "sha256": "d2d93b008b6c92bfd1edf76d4c697ddc4a61358d6a81dfcfbb94bdc825323c78"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/027",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 216,
+            "sha256": "08cd8b9ea0887794b0e6e00721df0c58eaef76b87035d41220886e5baee0d04c"
+          },
+          "typed-view.raw": {
+            "bytes": 8603,
+            "sha256": "462c8eab1dda58cac7f076ffba234893a721ac1458f5f301ac12cbdaab55100c"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/028",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 221,
+            "sha256": "9d9aabd15a37e0c481c3147ee7dd318c6132233869b7b8daa73a20945e2936da"
+          },
+          "typed-view.raw": {
+            "bytes": 6825,
+            "sha256": "4ed8fea2f17942d3e97af81b2350ebf91f3397a8c9f69d3cb98cda1f039a8fa8"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/029",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 56,
+            "sha256": "579b02385bb8c763c17e6006399aa424d2e16ae18ab4425db9550949816e4e04"
+          },
+          "original-stdout.raw": {
+            "bytes": 233,
+            "sha256": "0125ec1e4b247df397d4e9cefc8908f8eee99657ca5e9b1d505b975ed87497cb"
+          },
+          "typed-view.raw": {
+            "bytes": 5530,
+            "sha256": "540360b3ada72ccf8c6a7074499d3724f8e72586830c47e70a3740c64b537060"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/03-selfhost-selection/030",
+        "queries": 6
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 40,
+            "sha256": "9587f7fb14b8caa9b7bc66438caa3d0889dfb3df29105166a3750799431ace47"
+          },
+          "original-stdout.raw": {
+            "bytes": 116,
+            "sha256": "96208f0fb0537d1493e50fc3afbeeb2714455a8a066bcbdcd9055d4d1ffa789d"
+          },
+          "typed-view.raw": {
+            "bytes": 32400159,
+            "sha256": "11df6c9664ca2d3be41b08ddcf078e244a79f5474988ebf6c04cd3827aa3ac97"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/08-selfhost-record-limit/record-limit",
+        "queries": 4
+      },
+      {
+        "inputs": {
+          "original-stdin.raw": {
+            "bytes": 24,
+            "sha256": "8aa985b963aec6cddba899089b630406fc9089269a90c64f2da809ec261b8f7d"
+          },
+          "original-stdout.raw": {
+            "bytes": 52,
+            "sha256": "fad78a1f39211e117331e6b4d2f535aa45f895485b188f1a7d4cc58ce9dca48c"
+          },
+          "typed-view.raw": {
+            "bytes": 67109170,
+            "sha256": "1491b5c378f96a5e145cc6d7a2c01eaad7d658503a6f8e9d4dbe398073ed434e"
+          }
+        },
+        "owned_results_match_original": true,
+        "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/10-selfhost-journal-limit/journal-limit",
+        "queries": 2
+      }
+    ],
+    "original_panic_equivalence": false,
+    "original_results": "reused immutable differential01 observations",
+    "production_activation": false,
+    "queries": 165,
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "scope": "actual Rust boundary with actual measured HIA and typed owner fixture",
+    "service_budget_qualified": false,
+    "source_unchanged": true,
+    "status": "PASS",
+    "whole_native_read_owner_exercised": false,
+    "whole_worker_integrated": false
+  },
+  "migration": {
+    "all_hia_source_files": 1007,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 196,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "original_rust_differential": {
+    "compiler_identity_pin": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "observations": [
+      {
+        "backend": "direct",
+        "cases": 398,
+        "kind": "normal",
+        "maximum_input_bytes": 138,
+        "zero_differences": true
+      },
+      {
+        "backend": "selfhost",
+        "cases": 398,
+        "kind": "normal",
+        "maximum_input_bytes": 138,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 362,
+        "backend": "direct",
+        "cases": 31,
+        "kind": "selection",
+        "queries": 159,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 362,
+        "backend": "selfhost",
+        "cases": 31,
+        "kind": "selection",
+        "queries": 159,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 2,
+        "backend": "direct",
+        "capacity_checks": 17,
+        "kind": "admission",
+        "queries": 1,
+        "raw_journal_bytes": 352,
+        "records": 2,
+        "typed_view_bytes": 801,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 2,
+        "backend": "selfhost",
+        "capacity_checks": 17,
+        "kind": "admission",
+        "queries": 1,
+        "raw_journal_bytes": 352,
+        "records": 2,
+        "typed_view_bytes": 801,
+        "zero_differences": true
+      },
+      {
+        "backend": "direct",
+        "cases": 3,
+        "kind": "lengths",
+        "maximum_input_bytes": 131089,
+        "zero_differences": true
+      },
+      {
+        "backend": "selfhost",
+        "cases": 3,
+        "kind": "lengths",
+        "maximum_input_bytes": 1048593,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 4,
+        "backend": "selfhost",
+        "kind": "record-limit",
+        "queries": 4,
+        "raw_journal_bytes": 18150000,
+        "records": 100000,
+        "typed_view_bytes": 32400159,
+        "zero_differences": true
+      },
+      {
+        "backend": "selfhost",
+        "cases": 1,
+        "kind": "full-value",
+        "maximum_input_bytes": 67108864,
+        "zero_differences": true
+      },
+      {
+        "actual_decoder_calls": 1,
+        "backend": "selfhost",
+        "kind": "journal-limit",
+        "queries": 2,
+        "raw_journal_bytes": 67108864,
+        "records": 1,
+        "typed_view_bytes": 67109170,
+        "zero_differences": true
+      }
+    ],
+    "original": {
+      "identity": {
+        "bytes": 4388720,
+        "sha256": "8ebef62a29b8c5f92b6c77542f79e91da85e64ad6e73364bb8731d929788162c"
+      },
+      "path": "/workspace/scratch/acc7bb0c9f99/persisted_hia_observations/differential01/original.elf"
+    },
+    "original_panic_equivalence": false,
+    "original_rust_differential": true,
+    "original_source_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+    "production_activation": false,
+    "scope": "original seven Rust functions versus actual HIA components",
+    "service_budget_qualified": false,
+    "source_unchanged": true,
+    "status": "PASS",
+    "whole_reader_exercised": false,
+    "whole_repository_source_gate": false,
+    "whole_worker_integrated": false
+  },
+  "preserved_failure_observations": [
+    "source gate01: runner omitted HIA_TOOLCHAIN_ROOT; corrected environment gate02 passes",
+    "format01: shared-inode source rejected; single-link source checked in format02",
+    "v8 run01: package adapter namespace defect; fixed",
+    "v8 run03: compiler /tmp quota exceeded; failure retained on original device",
+    "v8 run04: 41 candidate fixture writes in hardcoded /tmp exceeded quota; full gate FAIL, both integration suites executed"
+  ],
+  "production_activation": false,
+  "rust_packages_retired": 0,
+  "schema": "trnm.worker-persisted-ack-values-v2.component-observation.v1",
+  "scope": "exact original Rust function differential, true emitted HIA, ordinary owned Rust boundary and source controls; whole Worker qualification remains pending",
+  "source_gate": {
+    "environment": {
+      "CARGO_HOME": "/workspace/scratch/acc7bb0c9f99/registry_recovery/cargo-home",
+      "HIA_NATIVE_COMPILER": "/workspace/scratch/acc7bb0c9f99/compiler_recovery/run01/E3.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/workspace/scratch/acc7bb0c9f99/toolchain_recovery/checkout",
+      "TRNM_HIA_RUSTC": "/workspace/scratch/acc7bb0c9f99/rust_recovery/bundle/toolchain/bin/rustc"
+    },
+    "exit": 0,
+    "full_worker": false,
+    "gate": "v9 source/outcome unittest only",
+    "producer_head": "f11f84e83efb62e46dd8e1b23fc58fb041af00ec"
+  },
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_integrated_qualified": false
+}

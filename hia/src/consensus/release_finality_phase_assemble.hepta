@@ -1,0 +1,123 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_phase_assemble_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rfpa_assemble"}
+  ret(status)
+end
+
+fn rfpa_assemble(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  lo:usize = const() {"value":272}
+  hi:usize = const() {"value":6896}
+  above:bool = compare.ge(n,lo)
+  below:bool = compare.le(n,hi)
+  within:bool = bool.and(above,below)
+  branch within head(r,o,n) invalid()
+block head(r_h:readbuf,o_h:mutbuf,n_h:usize)
+  at:usize = const() {"value":0}
+  phase_at:usize = const() {"value":8}
+  size_at:usize = const() {"value":80}
+  want:u64 = const() {"value":3544385890703264850}
+  one:u64 = const() {"value":1}
+  full:u64 = const() {"value":1088}
+  minimum:u64 = const() {"value":96}
+  mask:u64 = const() {"value":31}
+  zero:u64 = const() {"value":0}
+  got:u64 = call(r_h,at) {"function":"rfv_read64"}
+  phase:u64 = call(r_h,phase_at) {"function":"rfv_read64"}
+  size:u64 = call(r_h,size_at) {"function":"rfv_read64"}
+  good:bool = compare.eq(got,want)
+  is_phase:bool = compare.le(phase,one)
+  small:bool = compare.le(size,full)
+  large:bool = compare.ge(size,minimum)
+  remainder:u64 = bit.and(size,mask)
+  aligned:bool = compare.eq(remainder,zero)
+  legal:bool = bool.and(small,large)
+  okay:bool = bool.and(good,is_phase)
+  shape:bool = bool.and(legal,aligned)
+  valid:bool = bool.and(okay,shape)
+  branch valid committee(r_h,o_h,n_h,phase,size) invalid()
+block committee(r_c:readbuf,o_c:mutbuf,n_c:usize,phase_c:u64,size_c:u64)
+  base:usize = const() {"value":88}
+  q_at:usize = const() {"value":112}
+  tag:u64 = const() {"value":3544385890686487634}
+  start_of_roster:u64 = const() {"value":64}
+  upper_shift:u64 = const() {"value":5}
+  zero_c:u64 = const() {"value":0}
+  roster_bytes:u64 = int.sub.checked(size_c,start_of_roster)
+  member_count:u64 = int.shr.checked(roster_bytes,upper_shift)
+  committee_size:usize = int.cast(size_c) {"mode":"wrap"}
+  vote_input:usize = int.add.checked(base,committee_size)
+  prefix:usize = const() {"value":88}
+  needed:usize = int.add.checked(vote_input,prefix)
+  enough:bool = compare.le(needed,n_c)
+  magic:u64 = call(r_c,base) {"function":"rfv_read64"}
+  quorum:u64 = call(r_c,q_at) {"function":"rfv_read64"}
+  tag_ok:bool = compare.eq(tag,magic)
+  nonzero:bool = compare.gt(quorum,zero_c)
+  within_c:bool = compare.le(quorum,member_count)
+  q_ok:bool = bool.and(nonzero,within_c)
+  built:bool = bool.and(tag_ok,q_ok)
+  fits:bool = bool.and(built,enough)
+  branch fits cert(r_c,o_c,n_c,phase_c,vote_input,needed,quorum,member_count,roster_bytes) invalid()
+block cert(r_b:readbuf,o_b:mutbuf,n_b:usize,phase_b:u64,start_b:usize,votes_b:usize,q_b:u64,m_b:u64,roster_b:u64)
+  count:u64 = call(r_b,start_b) {"function":"rfv_read64"}
+  max_b:u64 = const() {"value":32}
+  size_ok:bool = compare.le(count,max_b)
+  branch size_ok extent(r_b,o_b,n_b,phase_b,start_b,votes_b,q_b,m_b,roster_b,count) invalid()
+block extent(r_e:readbuf,o_e:mutbuf,n_e:usize,phase_e:u64,start_e:usize,votes_e:usize,q_e:u64,m_e:u64,roster_e:u64,count_e:u64)
+  row_width:u64 = const() {"value":176}
+  bytes64:u64 = int.mul.checked(count_e,row_width)
+  row_bytes:usize = int.cast(bytes64) {"mode":"wrap"}
+  total:usize = int.add.checked(votes_e,row_bytes)
+  exact:bool = compare.eq(total,n_e)
+  eight:usize = const() {"value":8}
+  body:usize = int.add.checked(start_e,eight)
+  actual:u64 = call(r_e,body) {"function":"rfv_read64"}
+  one_e:u64 = const() {"value":1}
+  actual_ok:bool = compare.le(actual,one_e)
+  framed:bool = bool.and(exact,actual_ok)
+  branch framed output_gate(r_e,o_e,phase_e,body,votes_e,q_e,m_e,roster_e,count_e,row_bytes,actual) invalid()
+block output_gate(r_g:readbuf,o_g:mutbuf,phase_g:u64,body_g:usize,votes_g:usize,q_g:u64,m_g:u64,roster_g:u64,count_g:u64,rows_g:usize,a_g:u64)
+  header:usize = const() {"value":176}
+  roster_width:usize = int.cast(roster_g) {"mode":"wrap"}
+  output_votes:usize = int.add.checked(header,roster_width)
+  total_g:usize = int.add.checked(output_votes,rows_g)
+  room:usize = buffer.len(o_g)
+  space:bool = compare.ge(room,total_g)
+  branch space publish(r_g,o_g,phase_g,body_g,votes_g,q_g,m_g,roster_width,count_g,rows_g,a_g,output_votes) short()
+block publish(r_p:readbuf,o_p:mutbuf,phase_p:u64,body_p:usize,votes_p:usize,q_p:u64,m_p:u64,roster_p:usize,count_p:u64,rows_p:usize,a_p:u64,dst_rows:usize)
+  at_p:usize = const() {"value":0}
+  eight_p:usize = const() {"value":8}
+  view_p:usize = const() {"value":16}
+  pin_in:usize = const() {"value":16}
+  pins_out:usize = const() {"value":88}
+  body_width:usize = const() {"value":72}
+  pin_width:usize = const() {"value":64}
+  roster_in:usize = const() {"value":152}
+  roster_out:usize = const() {"value":176}
+  tag_p:u64 = const() {"value":3544385890585824338}
+  phase_shift:u64 = const() {"value":8}
+  expected:u64 = int.shl.checked(phase_p,phase_shift)
+  flags:u64 = bit.or(a_p,expected)
+  body_in:usize = int.add.checked(body_p,eight_p)
+  _magic:usize = call(o_p,at_p,tag_p,eight_p) {"function":"rfv_put"}
+  _flags:usize = call(o_p,eight_p,flags,eight_p) {"function":"rfv_put"}
+  _body:usize = call(r_p,o_p,body_in,view_p,body_width) {"function":"rfc_copy"}
+  _pins:usize = call(r_p,o_p,pin_in,pins_out,pin_width) {"function":"rfc_copy"}
+  q_at_p:usize = const() {"value":152}
+  m_at:usize = call(o_p,q_at_p,q_p,eight_p) {"function":"rfv_put"}
+  c_at:usize = call(o_p,m_at,m_p,eight_p) {"function":"rfv_put"}
+  _count:usize = call(o_p,c_at,count_p,eight_p) {"function":"rfv_put"}
+  _roster:usize = call(r_p,o_p,roster_in,roster_out,roster_p) {"function":"rfc_copy"}
+  _votes:usize = call(r_p,o_p,votes_p,dst_rows,rows_p) {"function":"rfc_copy"}
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block invalid()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block short()
+  capacity:u32 = const() {"value":2}
+  ret(capacity)
+end

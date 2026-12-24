@@ -1,0 +1,181 @@
+{
+  "cache_v4_reuse_requires_fresh_no_active_use_check": true,
+  "container": {
+    "returncode": 1,
+    "stderr": "Error response from daemon: No such container: trnm-c70609a5-general-worker-ubuntu2404-v4\n",
+    "stdout": "\n"
+  },
+  "expected_head": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "full_group_pass": false,
+  "full_test_count_available": false,
+  "general_worker_stage": {
+    "argv": [
+      "python3",
+      "-B",
+      "hia/tools/qualify.py",
+      "--require-rust-oracle",
+      "--shard",
+      "general-worker",
+      "--output",
+      "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v4/qualification.json"
+    ],
+    "elapsed_seconds": 592.9327907809056,
+    "exit_code": 120,
+    "name": "general-worker",
+    "remaining_seconds": 1162.4087445912883,
+    "stderr": {
+      "bytes": 28672,
+      "sha256": "bbc126bd4e1b35b170be8d74cf1c312225b585d8c1b19e5452405fdf8fd5331d"
+    },
+    "stdout": {
+      "bytes": 8323,
+      "sha256": "8b93840da1374ee6437fd6a234765367e4e99733d2f4e8f08ec75c33125085bd"
+    },
+    "timed_out": false
+  },
+  "head": "f8c17a45ded6d562ef137066a989809ef8337c6a",
+  "matching_processes": [],
+  "observed_component_errors": [
+    "hia.tests.test_worker_journal_next_task.WorkerJournalNextTaskOrdinaryTests.test_complete_original_native_ordinary_qualification",
+    "hia.tests.test_worker_journal_next_task_consumers.WorkerJournalNextTaskPublicConsumerTests.test_original_native_public_consumers",
+    "setUpClass (hia.tests.test_worker_journal_write.WorkerJournalWriteTests)",
+    "setUpClass (hia.tests.test_worker_subreaper_shared.WorkerSharedSubreaperTests)"
+  ],
+  "observed_utc": "2026-12-11T14:19:59.936939+00:00",
+  "original_evidence_modified": false,
+  "original_host_source_after_zero_bytes": true,
+  "original_job_id": "1a26565accf-10ced-95c2",
+  "original_qualification_report_present": false,
+  "original_receipt_present": false,
+  "original_runtime_terminal_outcome": "UNKNOWN",
+  "original_top_files": {
+    "cache-preparation.json": {
+      "bytes": 247,
+      "sha256": "64bc4cadc42743baecbad9265f9bb294596de8de65cb663caa32d60f591431e3"
+    },
+    "campaign.py": {
+      "bytes": 6354,
+      "sha256": "3fa8dcd4f6b22bd8986b79514e463854d44a39438c5de74e4db485657ce974b8"
+    },
+    "container-command.json": {
+      "bytes": 2921,
+      "sha256": "3f5e3063f0c2db30ad3b97f5cdab7c0a769e9a195d79fdba488c72c06ae99b19"
+    },
+    "container.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "container.stdout.raw": {
+      "bytes": 1948,
+      "sha256": "fc38bc88d5539dc370683845f12f1d501bb11992643eee48563940f8b7821cc8"
+    },
+    "environment-admission.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment-admission.stdout.raw": {
+      "bytes": 94,
+      "sha256": "222b0f23c508fa1aa16d3f2fd861a3451c767cae7ba967addb66a737ff2af9fe"
+    },
+    "evidence-env.json": {
+      "bytes": 701,
+      "sha256": "500a6a3d761e5ca4097a2bada60647038ffbcfa6ad66b4c3ffea6661361e151b"
+    },
+    "general-worker.stderr.raw": {
+      "bytes": 28672,
+      "sha256": "bbc126bd4e1b35b170be8d74cf1c312225b585d8c1b19e5452405fdf8fd5331d"
+    },
+    "general-worker.stdout.raw": {
+      "bytes": 8323,
+      "sha256": "8b93840da1374ee6437fd6a234765367e4e99733d2f4e8f08ec75c33125085bd"
+    },
+    "github.env": {
+      "bytes": 812,
+      "sha256": "829a051534d57a018ba1c526ef2e9f9a8b2472d37d4fcb2ae1843736cbb020f1"
+    },
+    "host-source-after.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "host-source-before.json": {
+      "bytes": 579927,
+      "sha256": "c8dab80196d129e4a2ad1cd3641288220a91b70d2fdf10af68aa47536b955829"
+    },
+    "launch.json": {
+      "bytes": 454,
+      "sha256": "773bcf01eb32755e3577982d0b09aeae3cfef1419cb0169705a816ed09f6d2fb"
+    },
+    "original-policies.stderr.raw": {
+      "bytes": 3266,
+      "sha256": "095ec84165fb180433ad00c99c64054d3a9d1920a241587a9cbd5ad13ead85cb"
+    },
+    "original-policies.stdout.raw": {
+      "bytes": 97899,
+      "sha256": "8cfdf3a817103ff006303275d8382a0654889190ed0571d5cae19830730341db"
+    },
+    "original-rust-build.jsonl": {
+      "bytes": 96230,
+      "sha256": "65f013f66ebb513968e43ba8dce21b871860c7c09b16a7ee9cf6a9ef2f04ca6e"
+    },
+    "preflight.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "preflight.stdout.raw": {
+      "bytes": 157,
+      "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+    },
+    "producer-failure.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "progress.json": {
+      "bytes": 75,
+      "sha256": "95e947fb5f824632379e475b02e00aa5333b284b69d49f87367c11c53bf494f8"
+    },
+    "runtime.json": {
+      "bytes": 243,
+      "sha256": "381087fbcd05f139f82135139644e47e998ae14214a8b668fead75797d42c973"
+    },
+    "source-before.json": {
+      "bytes": 579927,
+      "sha256": "c8dab80196d129e4a2ad1cd3641288220a91b70d2fdf10af68aa47536b955829"
+    },
+    "stages.json": {
+      "bytes": 2371,
+      "sha256": "305995638566ab73a24ac9d3e2eed4a848d8169425dd5ecb5562d45f9afa6fb9"
+    },
+    "trnm-hia-rust-reference": {
+      "bytes": 4402776,
+      "sha256": "4b110d26d89fb7f9b396c8ecf0a5eb690020dbbfc155a11ed79bd66720c9aacb"
+    },
+    "trnm-rust-checkpoint": {
+      "bytes": 4791920,
+      "sha256": "6d9b3292cbac975babcfdd426133e5b4abaf4ee5daf107655e020c849f879907"
+    },
+    "trnm-rust-crypto": {
+      "bytes": 21419776,
+      "sha256": "722304fd027a7cf91ec51c76315f78bc93a6a684424ce7324f513ac4798f5e11"
+    },
+    "trnm-rust-original-tests": {
+      "bytes": 7359144,
+      "sha256": "f35fb90a160be595184f0c74a7a5c82bebb42d516443c688d5fc6cb9fb6366b7"
+    },
+    "trnm-rust-protocol": {
+      "bytes": 8425576,
+      "sha256": "c41a1f32c663af8dce9cb4e808b11a3117f5d30fbb2d2d43cc712923219aa0e2"
+    },
+    "trnm-rust-state": {
+      "bytes": 49806768,
+      "sha256": "8444dcfd76f3cebeb3e82259546361c6a66918784471101bdb9c43d7d5deb18e"
+    }
+  },
+  "run": "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v4",
+  "schema": "trnm.general-worker-incomplete-finalization-reconciliation.v1",
+  "source_after_sha256": "c8dab80196d129e4a2ad1cd3641288220a91b70d2fdf10af68aa47536b955829",
+  "source_check_is_delayed_reconciliation_not_original_terminal_receipt": true,
+  "source_count": 4614,
+  "source_unchanged": true,
+  "status": "FAIL_COMMAND_INCOMPLETE_FINALIZATION",
+  "stderr_ends_mid_traceback": true
+}

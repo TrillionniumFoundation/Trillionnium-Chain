@@ -1,0 +1,547 @@
+{
+  "schema": "trnm.hia.native-content-history-development.v1",
+  "observed_at_utc": "2026-12-08T05:25:45.968444+00:00",
+  "baseline_commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922",
+  "original_rust_tree": "07aa0e024e9133f8ea152e0d868e5995ba3a8660",
+  "original_source_overlay": false,
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "native_tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_integer_factor_binding",
+      "hia.tests.test_pq_content_checked",
+      "hia.tests.test_relay_auth_history"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 114.05322892999902,
+    "log": "/tmp/trnm-third-batch-native.log",
+    "base_commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922",
+    "passed": 32,
+    "failed": 0,
+    "unittest_seconds": 113.793,
+    "actual_observations": [
+      {
+        "actual_original_admit": true,
+        "complete_original_m06_build": true,
+        "native": {
+          "direct": "714ed9970f4ab6e848bcdfe1647cac368f093f2fc86be48953729703291bf28c",
+          "selfhost": "565c8d25d6c334995a8e93d639979478ed3fc02c08c8307fe6f4221ed3d030ac"
+        },
+        "native_calls": {
+          "direct": 187,
+          "selfhost": 187
+        },
+        "original_cases": 213,
+        "proof_sha256": "99142a13e8c43251cb47eca0bb662b08febe48de15450d5407e7be1d5d3c0621",
+        "source_count": 219,
+        "source_overlay": false
+      },
+      {
+        "artifact_sha256": "3c221162ae0a0c7b2982f7d29f7215090da7aeaacd2717ee289f78e47fbc8436",
+        "complete_original_crypto_build": true,
+        "native_processes": 289,
+        "original_attempts": 816,
+        "original_batches": 80,
+        "source_count": 282,
+        "source_overlay": false
+      },
+      {
+        "relay_history": {
+          "capacity_fixture_artifacts": {
+            "direct": "e56a24e3048cf0ab295fb9d8abcc0eb2ec4bcec15ca6b371235f18161760a7d4",
+            "selfhost": "3bba9ede70f24342557336ed28e165e55d27312179cdd2094ca8c3cc5e0949c9"
+          },
+          "history_envelopes": 350,
+          "native_artifacts": {
+            "direct": "844443b25290c41c47258de29bf02d55121ff64d03ee1037607a5aab2cec6681",
+            "selfhost": "ba24e44dc78f0d2ccee1278b8fdfa3a071576d4df81d89c6a6304a4c0ed3d022"
+          },
+          "native_capacity_records_constructed": 1799996,
+          "native_cases": 430,
+          "native_worker_processes": 238,
+          "original_capacity_records_constructed": 999998,
+          "original_processes": 44,
+          "original_requests": 295,
+          "original_source_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979"
+        }
+      }
+    ]
+  },
+  "source_integrity_tests": {
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_native_support",
+      "hia.tests.test_component_partition",
+      "hia.tests.test_migration_inventory"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 62.512043836000885,
+    "log": "/tmp/trnm-third-batch-integrity.log",
+    "base_commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922",
+    "passed": 61,
+    "failed": 0,
+    "unittest_seconds": 62.208
+  },
+  "retained_original_library_tests": {
+    "name": "original-tests",
+    "command": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "trnm-types",
+      "-p",
+      "trnm-verification-profiles",
+      "-p",
+      "trnm-mvcc-fee",
+      "-p",
+      "trnm-crypto-primitives",
+      "-p",
+      "trnm-protocol",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 90.10599956599981,
+    "log": "/tmp/trnm-third-batch-original-tests.log",
+    "passed": 759,
+    "failed": 0,
+    "existing_ignored": 12,
+    "per_crate_results": [
+      [
+        "231",
+        "0",
+        "0"
+      ],
+      [
+        "195",
+        "0",
+        "10"
+      ],
+      [
+        "114",
+        "0",
+        "2"
+      ],
+      [
+        "214",
+        "0",
+        "0"
+      ],
+      [
+        "5",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "workspace_format": {
+    "name": "workspace-format",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 17.03267702500125,
+    "log": "/tmp/trnm-third-batch-workspace-format.log"
+  },
+  "workspace_clippy": {
+    "name": "workspace-clippy",
+    "command": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 68.4911254159997,
+    "log": "/tmp/trnm-third-batch-workspace-clippy-retry.log",
+    "environment_overrides": {
+      "CARGO_BUILD_JOBS": "1"
+    },
+    "retry_reason": "Earlier parallel rustc process was terminated by signal 9; identical source and gate scope",
+    "build_script_warning": "SQLite I/O boundary remains UNQUALIFIED because Cargo supplied nonabsolute RUSTC"
+  },
+  "independent_review": {
+    "factor_binding": {
+      "original_requests": 282,
+      "native_calls": 538,
+      "mismatches": 0,
+      "proof": "factor-independent-review.proof.json",
+      "script": "factor-independent-review.py"
+    },
+    "pq_content": {
+      "original_batches": 69,
+      "attempts": 479,
+      "mismatches": 0,
+      "proof": "pq-independent-review.proof.json",
+      "script": "pq-independent-review.py",
+      "raw_observations": "pq-independent-observations.tar.xz"
+    },
+    "relay_full_capacity": {
+      "original_batches": 4,
+      "native_calls": 8,
+      "native_complete_records": 800000,
+      "original_complete_records": 400000,
+      "envelope_observations": 32,
+      "mismatches": 0,
+      "receipt": "relay-capacity-independent-review.receipt.json",
+      "script": "relay-capacity-independent-review.py",
+      "permanent_regression": "hia.tests.test_relay_auth_history.RelayAuthHistoryTests.test_full_capacity_maps_retain_actual_first_middle_and_last_keys"
+    }
+  },
+  "candidate_sources": {
+    ".gitattributes": "1242dbae7f4978dce203cc378b118c0307b4b3c8998f0c3acf38b701ab22a28f",
+    "config/hia-migration-v1.json": "947109cb0e0db57ab5e1643d868cd505fec7a7fffb216336b8f6bc1611683129",
+    "hia/AUDIT.md": "a724e3e5467a960ecee9d93295e66bd2342036e69c6fadbb725e3682829654ce",
+    "hia/README.md": "0db2a0947f45d2feed5440e990fc0ab9670f4e8d4e102d1e8ef14c5694d501ea",
+    "hia/components.json": "d7851ae39afb9015ab1e42baeb4390934e70331cc301b4a5771ffd1512395cca",
+    "hia/platform/pq_content_checked/README.md": "900b54225874cbdbdc27ea12848e769a7d127228828874e1de3c617026cba631",
+    "hia/platform/pq_content_checked/build.py": "fc2b429f7321db9cd38b4e8f1ac525d6537ca38d2289d4dec7cc9e8280b15d6b",
+    "hia/platform/pq_content_checked/controller.hepta": "a1a873fd59a8dc87f5fa45efcb5ef49287b3cd67175dc15b4e1e38d8686b56c9",
+    "hia/platform/pq_content_checked/emitter.hepta": "68fb7bdb6ef323686d7f86423fcb5033ad31d04a722e42014e153de9415b9817",
+    "hia/platform/relay_auth_capacity/README.md": "e6a5584e9e83f1bb2108dbac3cac82527610a536d085ab7a4c6fbc88174085db",
+    "hia/platform/relay_auth_capacity/fixture.hepta": "c3d67a6bd6de36d8b5d20446d3509f6e67fee8dcfa0ae313ce7158b3ffeb7a75",
+    "hia/src/state/INTEGER_FACTOR_BINDING.md": "911afffc59f046d08705743f6b36d53e991cc79c4acf5411f482930c388d029e",
+    "hia/src/state/integer_factor_binding.hepta": "ab96a8964b154084eee0284f5c13840c35910a1d9ab0062f9759a64c72cb8f37",
+    "hia/src/types/RELAY_AUTH_HISTORY.md": "7ff73a5b692ec8898162bd671195f32598523c13c01736a9e3d203147bb902c2",
+    "hia/src/types/relay_auth_history.hepta": "3c01d9e93cb79c963fbd773ecbea08fd073d47f05339db71b96325905baf143b",
+    "hia/tests/rust_integer_factor_binding_reference.rs": "539df0b53a56e625b2cf74fc7fe0b625508d13dede00703e7dfe4189e7b4ec4f",
+    "hia/tests/rust_pq_content_checked_reference.rs": "597ed331d7773e3ce85c86eb0626a4c9784a60453dadb5aac701cbfcbeb3ffda",
+    "hia/tests/rust_relay_auth_history_reference.rs": "076f251ebe99fc1b466f22f31845531c527c8787e654b21e74fcac4b522de14a",
+    "hia/tests/test_component_partition.py": "dc4ce4b7ecab14d8d244bb1edd2b6498b15ac65f0710feee8ff1edee89fbe1eb",
+    "hia/tests/test_integer_factor_binding.py": "ccd4d09c55ef1e5e46d043e940a400c5b792482033a07323f5b80722b72d1353",
+    "hia/tests/test_pq_content_checked.py": "d5057f37285354801cfe4a46bb78d8dfc54fca2728994b8ae2ef64480c7ec7f9",
+    "hia/tests/test_relay_auth_history.py": "77c8470310ca45f788146fe38e1995ae988bc3c224751cf94868be55532a2aa9",
+    "hia/tools/component_partition.py": "1f347372228a55a14369be6631dc52dda629e2dcd6c1dc0b58660458a2a8718a",
+    "hia/tools/qualify.py": "78ae0e4530dbb6f12013d8f38d969b8d70edcaf66d7840f5abac26ffe1741071"
+  },
+  "qualified_closures": "qualified-closures.json",
+  "retained_graph": {
+    "workspace_packages": 28,
+    "retained_original_packages": 26,
+    "auxiliary_packages": 2,
+    "cargo_toml_sha256": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+    "cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "unchanged_original_tree": true
+  },
+  "failed_observations_preserved": [
+    {
+      "observation": "Initial factor Core admission rejected duplicate SSA definitions and a missing trap effect before emission",
+      "record": "factor-core-refusal-notes.txt",
+      "record_type": "author preserved refusal notes",
+      "resolution": "Disambiguated identifiers and declared existing checked-division effect; no arithmetic or bounds relaxed"
+    },
+    {
+      "observation": "Original full M06 rejected the initial fixture configuration with PUBLIC_EVAL_NATIVE_REPLAY_REQUIRED",
+      "raw_log": "factor-original-profile-refusal.log.txt",
+      "resolution": "Used actual original public_eval configuration required for the v2 factor path"
+    },
+    {
+      "observation": "Initial capacity test expected Capacity instead of the earlier SeqGap after an uncommitted failed sequence",
+      "raw_log": "relay-capacity-wrong-expectation.log.txt",
+      "resolution": "Corrected manual expected status to actual original behavior; native and original agreed throughout"
+    },
+    {
+      "observation": "Parallel Clippy rustc for trnm-pon-node was terminated by signal 9",
+      "raw_log": "workspace-clippy-parallel-sigkill.log.txt",
+      "receipt": "original-gates-first-attempt.json",
+      "resolution": "Identical source and all-workspace/all-target/all-feature strict gate passed with CARGO_BUILD_JOBS=1"
+    },
+    {
+      "observation": "Staged whitespace gate found one extra blank EOF line in each of the new factor source and test",
+      "raw_log": "factor-first-staged-whitespace.log.txt",
+      "resolution": "Removed only those bytes; composed HIA and Python AST unchanged; 10 exact-source factor methods passed and both artifact hashes unchanged"
+    }
+  ],
+  "scope": {
+    "inventory": {
+      "all_hia_source_files": 908,
+      "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+      "legacy_packages_accounted_for": 26,
+      "native_foundations": 151,
+      "native_source_units": 533,
+      "old_stack_can_be_removed": false,
+      "open_gates": [
+        "system-io",
+        "persistent-node",
+        "cryptography",
+        "node-integration",
+        "service-budget",
+        "cross-target",
+        "model-loop",
+        "consensus-research",
+        "retirement"
+      ],
+      "result": "PASS",
+      "retained_compiler_qualification": {
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "nested_checks": 5049,
+        "outer_checks": 11,
+        "wall_seconds": 154.807339324
+      },
+      "retired_packages": 0,
+      "whole_chain_native": false
+    },
+    "whole_chain_native": false,
+    "old_stack_can_be_removed": false,
+    "production_activation": false,
+    "factor_context_authenticated": false,
+    "pq_profile_pins_authenticated": false,
+    "relay_trusted_clock_or_key_provider": false,
+    "relay_persistent_recovery": false,
+    "capacity_prefill_is_test_only": true,
+    "live_node_integration": false,
+    "post_push_ci": "not_yet_observed",
+    "prior_integration_ci": {
+      "commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922",
+      "runs": [
+        {
+          "id": 47990938335,
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 47990938327,
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 47990938565,
+          "status": "pending",
+          "conclusion": null
+        }
+      ]
+    }
+  },
+  "observations": {
+    "factor-core-refusal-notes.txt": {
+      "bytes": 840,
+      "sha256": "0638a59656b35550902ba7800699918f0feb87a05e74d5d6b28bd0a8c556d88d"
+    },
+    "factor-final-source-proof.json": {
+      "bytes": 49865,
+      "sha256": "5103b5d388bac0f96074e699b8a9edab4244ca48abcb9c52a3c2cbff5a8f1e21"
+    },
+    "factor-final-source-tests.log.txt": {
+      "bytes": 2464,
+      "sha256": "0f82aeec90dbe03fa91f518d3a2bf5dfe5ec5b4a929c7d3787b02c8c3802ea0c"
+    },
+    "factor-final-source.receipt.json": {
+      "bytes": 964,
+      "sha256": "104ff5413a07a24cdd12ef1adf685d428655e7daad8eaef0f96d79b56efcb2b9"
+    },
+    "factor-first-staged-whitespace.log.txt": {
+      "bytes": 141,
+      "sha256": "9ea29bd7ccfaafe858a9d6f02cf8efeffcca0b7d694dea059546c7b453c3821c"
+    },
+    "factor-independent-review.log.txt": {
+      "bytes": 628,
+      "sha256": "b8407034d8a539c1f8a96cc72024e3f02e8ef7ae3d038b3937a0d0555d97cd77"
+    },
+    "factor-independent-review.proof.json": {
+      "bytes": 46612,
+      "sha256": "9a4f3fdabfc2354a62f3e251804d2a8d3a8a730a79ced17d90f513ca23989752"
+    },
+    "factor-independent-review.py": {
+      "bytes": 2055,
+      "sha256": "af9505be9fadf63edfec861c98ba00f97d4cf9ce05f85445ffae7723599bd864"
+    },
+    "factor-independent-review.stderr.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "factor-original-native-proof.json": {
+      "bytes": 49865,
+      "sha256": "64aba7da3a527c371ed9c9d8e2bf334f5ca269a3cf1986c87ca1391ffb191620"
+    },
+    "factor-original-profile-refusal.log.txt": {
+      "bytes": 264,
+      "sha256": "e0eb3aba7e3afd1c15b2cc5fabf10f5eb1809ec18300eb3138bd5525eb0d5227"
+    },
+    "native-tests.log.txt": {
+      "bytes": 7812,
+      "sha256": "4c04aa7bb689034dc514c3695d009f338fc7ff86f98c33282d1e409cd820d107"
+    },
+    "native-tests.receipt.json": {
+      "bytes": 372,
+      "sha256": "7e7a0f3670eac19800b8e106914fcc8d8c63aabce4e1bac608800400e1996a67"
+    },
+    "original-gates-first-attempt.json": {
+      "bytes": 1013,
+      "sha256": "9cea98cd0311e1cd9e338b635d914b4420624976f8ab7f53af52a33568d67286"
+    },
+    "original-tests.log.txt": {
+      "bytes": 83210,
+      "sha256": "b309e579969a76a1b3be51340dbf69c1ff544fa421bff2c90ade3fd9402d51f0"
+    },
+    "pq-independent-build.json": {
+      "bytes": 16967,
+      "sha256": "fe8101e8cde5dc9f3503d01228db61c18705522c6828e53be82ed5a4171aa82b"
+    },
+    "pq-independent-observations.tar.xz": {
+      "bytes": 955544,
+      "sha256": "d73500fc95dc72faa425974b7530207599e0ea52dc48aa02be9f1f4d0df63471"
+    },
+    "pq-independent-original-build.json": {
+      "bytes": 40834,
+      "sha256": "3ef955f6455b1fdbb57156f68f0a506424233e14d6fd679ddb2d38bdc087543f"
+    },
+    "pq-independent-review.log.txt": {
+      "bytes": 657,
+      "sha256": "7e0e3b3a6cba586e6b7fb1edd63a65d0810821e5610dd2e42a74d771b80f845f"
+    },
+    "pq-independent-review.md": {
+      "bytes": 1843,
+      "sha256": "a2821ac4479bd557067096f2becfda072d4a19dd08cd86d143187bd58fd69097"
+    },
+    "pq-independent-review.proof.json": {
+      "bytes": 138776,
+      "sha256": "7d2763f9739bd3c93674a9e3e9cbc55737c18b7bd14a907753da63cc288db04c"
+    },
+    "pq-independent-review.py": {
+      "bytes": 10878,
+      "sha256": "2b9cf8ab26710aa659d81841c1de77d98746f26a3086945a3d6929d0448c1eb1"
+    },
+    "pq-independent-review.stderr.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "pq-original-native-proof.json": {
+      "bytes": 59430,
+      "sha256": "0bf78953a9d219505bc3920d5fa82b650c2a855f213ae8f90f0a742aac7671d0"
+    },
+    "qualified-closures.json": {
+      "bytes": 61969,
+      "sha256": "0ce9f8aba3e7d28010197867df5e7cc1262027718bc6e408fcad1f907d521ca2"
+    },
+    "relay-author-counts.json": {
+      "bytes": 213,
+      "sha256": "c53bb6f9e6479a59066a0d57743c2699562f962cfbb251b3507a6c37f178cdb9"
+    },
+    "relay-author-proof.json": {
+      "bytes": 1280,
+      "sha256": "31aabb6df64350949aa1414b9047a0f1cb3a4c0a0af2db3208525b5e8bd78b54"
+    },
+    "relay-author-tests.log.txt": {
+      "bytes": 2923,
+      "sha256": "c59480347b6284178dd04a4ef40d636502c6e02b4abad89075d0d018d15b32f1"
+    },
+    "relay-capacity-direct.receipt.json": {
+      "bytes": 9723,
+      "sha256": "321689dae5a674ceeaedc335ab4b67bd7284d709a51f8c8bb16f5c4aecf8c670"
+    },
+    "relay-capacity-independent-review.log.txt": {
+      "bytes": 908,
+      "sha256": "eaeea2add1386b14a94c01410401b71c36fa80816fbcad1d62ca4c2068519f20"
+    },
+    "relay-capacity-independent-review.py": {
+      "bytes": 2511,
+      "sha256": "bdba9766af3690d019ce5d6862d156672d67934728886c6bae8b49d1a8ba312f"
+    },
+    "relay-capacity-independent-review.receipt.json": {
+      "bytes": 334,
+      "sha256": "78bf7271bf262fd83afe445308dc1e58998339fcf9a92779a94f06d62bf65a44"
+    },
+    "relay-capacity-independent-review.stderr.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "relay-capacity-selfhost.receipt.json": {
+      "bytes": 3580,
+      "sha256": "3cd2b9478df7b1fc224513eefaab45b4a564a8e98f56bbbfaeb4c097c1c6a897"
+    },
+    "relay-capacity-wrong-expectation.log.txt": {
+      "bytes": 3343,
+      "sha256": "2de74dc40f4f409c0fab1c2fd3c9021def7ccc59156fcadd53b154bcab45ac39"
+    },
+    "relay-history-direct.receipt.json": {
+      "bytes": 9537,
+      "sha256": "0a23a134ee32e968c8312a422a3886313934c5da477d745bed0aa7e912671a93"
+    },
+    "relay-history-selfhost.receipt.json": {
+      "bytes": 3416,
+      "sha256": "9e8870026d8fcfe089a8de054792eba7f9aa07b95e0c7622c6bf910229b69245"
+    },
+    "source-integrity-tests.log.txt": {
+      "bytes": 11880,
+      "sha256": "8cacecc82ba005ebaa57e1b443b5e608cba638d7ce49cf2f132862cf16a4350a"
+    },
+    "source-integrity-tests.receipt.json": {
+      "bytes": 369,
+      "sha256": "f7a0baf5dd333a3c3602b72d5a7843465fb7790a41aa52895b7ef5d469b2e172"
+    },
+    "workspace-clippy-parallel-sigkill.log.txt": {
+      "bytes": 7183,
+      "sha256": "94f0ef026c5b9ec48fafc7aaf9cd43e69b660aaf6a549e9d33db006cc4009aac"
+    },
+    "workspace-clippy.log.txt": {
+      "bytes": 276,
+      "sha256": "d96c460d46a20f1b38617d56ac6a7fe55dd7100ed4356ff343faa48de31de36e"
+    },
+    "workspace-clippy.receipt.json": {
+      "bytes": 482,
+      "sha256": "c84de4d23d9da2336f4ae5faec72c3635e069650bd1b5ac9031b8075a650e5fd"
+    },
+    "workspace-format.log.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "markdown_links": {
+    "changed_guides": 6,
+    "local_links": 221,
+    "result": "PASS",
+    "sparse_absent_targets_checked_against_git_tree": true
+  },
+  "final_source_rebinding": {
+    "exit_code": 0,
+    "wall_seconds": 13.119363580000936,
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_integer_factor_binding"
+    ],
+    "formatting_only": [
+      {
+        "path": "hia/src/state/integer_factor_binding.hepta",
+        "before_sha256": "83007572fd27211c05585a0bfd5611332e5aa50da29718c54fa8d56a87ed7ef9",
+        "after_sha256": "ab96a8964b154084eee0284f5c13840c35910a1d9ab0062f9759a64c72cb8f37",
+        "removed_bytes": 1
+      },
+      {
+        "path": "hia/tests/test_integer_factor_binding.py",
+        "before_sha256": "2a82b9dfb4842c789c127b0642c2fe62d9a515d2f5af5d111702fc25c4a8f7cd",
+        "after_sha256": "ccd4d09c55ef1e5e46d043e940a400c5b792482033a07323f5b80722b72d1353",
+        "removed_bytes": 1
+      }
+    ],
+    "composed_source_sha256_unchanged": "eaabcb13e1060abe03084d195761ccdc1f3e5784cee5859df6b3c5bde20a6234",
+    "reason": "staged whitespace check refused one extra blank EOF line in each new source",
+    "passed": 10,
+    "unittest_seconds": 12.981,
+    "native_artifacts_unchanged": true,
+    "test_python_ast_unchanged": true,
+    "proof": "factor-final-source-proof.json",
+    "prior_exact_source_proof": "factor-original-native-proof.json",
+    "prior_32_method_run_preserved": true
+  }
+}

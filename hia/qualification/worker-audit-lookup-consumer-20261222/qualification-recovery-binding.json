@@ -1,0 +1,95 @@
+{
+  "all_source_native_clock_inputs_identical": {
+    "clock": {
+      "all_six_snapshots_equal": true,
+      "count": 7
+    },
+    "native": {
+      "all_six_snapshots_equal": true,
+      "count": 32
+    },
+    "source": {
+      "all_six_snapshots_equal": true,
+      "count": 680
+    }
+  },
+  "all_ten_formal_executable_bytes_equal": true,
+  "diagnostic_setup_failure": {
+    "bytes": 2645,
+    "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+  },
+  "execution_host": "desktop",
+  "external_recovery": {
+    "bytes": 12778,
+    "sha256": "0716eac8e1529fbf973241c82800fd7d4639bdc97c2d2888e7830744469bfe4e"
+  },
+  "external_recovery_path": "/home/qq/chain-hia-913b-lookup-qualification-recovery-r1/result.json",
+  "final_execution_environment": {
+    "default": {
+      "identity": {
+        "bytes": 649,
+        "sha256": "fbf5f22ca350a41498d6b4d7e4cb348edad5f0db45e521e75344f6ae7e835872"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/default/build-environment.json",
+      "values": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-lookup-default-target",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc"
+      }
+    },
+    "selfhost": {
+      "identity": {
+        "bytes": 697,
+        "sha256": "a857e4018661356411d7947c26810fc2bbb30716f2338afa0bae85f106fa381a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2/selfhost/build-environment.json",
+      "values": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-lookup-selected-target",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_WORKER_DECISIONS_PROFILE": "selfhost"
+      }
+    }
+  },
+  "final_qualification": {
+    "bytes": 555784,
+    "sha256": "1a195c0547600a15a0e5370954d0dcef90dd66bdcf181985fea65f4011ccb20a"
+  },
+  "first_qualification": {
+    "bytes": 548756,
+    "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+  },
+  "first_qualification_status": "FAIL",
+  "full_suite_tests_filtered": false,
+  "initial_failure_root_cause_established": false,
+  "mirror_receipt": {
+    "bytes": 2787,
+    "sha256": "4e8ee5595c5fbddf69e7dbeacd516c51da8a3b7cec847b11bb02baf99c78be9c"
+  },
+  "original_failure_preserved": true,
+  "original_lock_deadline_milliseconds": 500,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "runtime_failure_relabelled_as_pass": false,
+  "same_binary_diagnostic": {
+    "bytes": 5071,
+    "sha256": "c39ad691bbd9edba0d68e92ddbc203298751348e797959778e80bc06b816f2cc"
+  },
+  "schema": "trnm.twelfth-journal-recovery-capture-binding.v1",
+  "status": "PASS",
+  "tests_or_input_source_modified_for_rerun": false
+}

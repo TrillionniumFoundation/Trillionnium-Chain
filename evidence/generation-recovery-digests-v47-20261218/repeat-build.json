@@ -1,0 +1,246 @@
+{
+  "schema": "trnm.v37.cargo-repeat-observation.v1",
+  "package_clean_invoked": false,
+  "backends": {
+    "direct": {
+      "build": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-service-settlement",
+          "-p",
+          "trnm-generation-prepare-boundary",
+          "--all-features",
+          "--lib",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "backend": "direct",
+        "exit_code": 0,
+        "original_profile": true,
+        "seconds": 88.15322303771973,
+        "source_count": 5189,
+        "source_unchanged": true
+      },
+      "clippy": {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-service-settlement",
+          "-p",
+          "trnm-generation-prepare-boundary",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "backend": "direct",
+        "exit_code": 0,
+        "seconds": 68.72803735733032,
+        "source_count": 5189,
+        "source_unchanged": true
+      },
+      "executables": [
+        {
+          "bytes": 14716464,
+          "name": "trnm_generation_prepare_boundary",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "retained": "/workspace/scratch/f59f538fc358/validation/direct-build-04/artifacts/trnm_generation_prepare_boundary",
+          "sha256": "ae386eea9bed2abd036333a73c5c01375042b1a00e10d46fd74d2df45442ef06",
+          "source": "/workspace/scratch/f59f538fc358/cargo-target/debug/deps/trnm_generation_prepare_boundary-15d6077b49121584"
+        },
+        {
+          "bytes": 60338032,
+          "name": "trnm_service_settlement",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "retained": "/workspace/scratch/f59f538fc358/validation/direct-build-04/artifacts/trnm_service_settlement",
+          "sha256": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3",
+          "source": "/workspace/scratch/f59f538fc358/cargo-target/debug/deps/trnm_service_settlement-2274a6bbc0cc85d2"
+        }
+      ],
+      "same_executables_as_prior_desktop_execution": true,
+      "object_archive_count": 35,
+      "objects_archives": {
+        "recovery-checkpoint-v47/checkpoint-raw.o": "4f58ebb74edb05a8bdf3ce315d327a631954218e6794eb4594c5a3f908594c6b",
+        "recovery-checkpoint-v47/checkpoint.o": "d2004f459b22fecb027e7b67f635738111a4d123050724552ad15e1765e83cd1",
+        "recovery-checkpoint-v47/libtrnm_generation_recovery_checkpoint_v47.a": "132f3ecc32103945bcd7fc88b6598cedef81ef73b797d2cd40e64d74038c500f",
+        "reobserve-v43/libtrnm_generation_reobserve_v43.a": "cffe396623fecbfd7dac185ea94d4469266ebc0525a84ce1bc3163a42bb81b17",
+        "reobserve-v43/reobserve-raw.o": "cc2933419d93565909131ead290119f7bd0f7fb542983dc99a0086f5f908f4d3",
+        "reobserve-v43/reobserve.o": "eaf5a4f8a4bfe0b0d2402de381a66aa7ae9cad2e33dcb16c59321ebe4c589a90",
+        "checkpoint-v45/libtrnm_generation_checkpoint_v45.a": "9cce2e90e8809c10f4b76217f29a848171745248017e54b66c368b64df6055d6",
+        "checkpoint-v45/checkpoint-raw.o": "036bac937ce474ef72b5040ac054f6976b394bc5d24441529c70b24d6f15562b",
+        "checkpoint-v45/checkpoint.o": "d10a87c3a93af8912a2b6f506c28b3d7cb5413c6a0186d2d12c9602022fa2fd9",
+        "settlement-v42/settlement-raw.o": "c19fc150ccddd73c24ff88699d6122d3c2b315454e93a26120707601354eca5c",
+        "settlement-v42/settlement.o": "5c89bdbf68e94cfcf421f4ec5e3b92515480485088b48ba0b76354b9d6b556a9",
+        "settlement-v42/libtrnm_generation_settlement_v42.a": "77224f5b25f777dcd05d31b590fd569884a67e935253c2690ea0ebda577ec4b3",
+        "verify-v39/verify-raw.o": "3c7113986e38fd3f263aca15a940a3324539f336b1e1f8f88adc8845702d7ef6",
+        "verify-v39/verify.o": "14f706c662672224007e043d20370f68eebc2982b7003c28125a103468bfccab",
+        "verify-v39/libtrnm_generation_verify_v39.a": "7074041a5fe8357c47b097a9af06839cb7a818947d95035767ac03859b37e3db",
+        "local-mutation-v33/mutation.o": "f2d2cec05b4ccd0de38a8367bce691b7a8e4dc20df20e4e96f5640f5002f70cb",
+        "local-mutation-v33/libtrnm_generation_local_mutation_v33.a": "c4dd7a322bb3f15203e83ebd4c0480fe6d7015e618d72938014f83aa99ff2756",
+        "local-mutation-v33/mutation-raw.o": "0ea65e9451db099d3f4636b0f1b201db39430987a45a8407fe557d9aa60bca71",
+        "readback-v44/readback.o": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d",
+        "readback-v44/libtrnm_generation_readback_v44.a": "c0609b48dc72aa15e03545d847c68b41648829766673a730650f6102f40c2243",
+        "readback-v44/readback-raw.o": "5267a5f861ac64c4638e7429c93cb0b78926e1f54cca8b46e5bf9def0e6f07c4",
+        "recovery-context-v47/context.o": "deae7d629b2de53556728686b93fd0f9eb0ea11846343d0f1a139643bee6b3ba",
+        "recovery-context-v47/libtrnm_generation_recovery_context_v47.a": "137b1641493b96186778eb1d65026e6512a473ccd4f783a0f6de24d393363519",
+        "recovery-context-v47/context-raw.o": "9b401d48c42054eaf8b640bc1a8d29c2c86528c8a61e8aa60c8c99d490a2410d",
+        "v37-bulk-prepare/libtrnm_generation_bulk_prepare_v37.a": "37785719e9bfc058a9553d33fc3d6ce4c3884c5321c4bff5d1960252f782cac5",
+        "v37-bulk-prepare/g32-prepare.o": "abe3e2f0864a851aaaa32b04e8d13b5f4cc7f71b94eb1a9d5e4690a8d899cf4a",
+        "v37-bulk-prepare/g34-fold.o": "306e213da969b021894dfc7a262d4e8de860f6b486275458de28c416ccb41ccd",
+        "v37-bulk-prepare/g34-fold-raw.o": "2d5c0827fd80373c86f903bba5f563a764a16fa718167f8625374c89c04c7698",
+        "v37-bulk-prepare/g32-prepare-raw.o": "8fdaa8da5989bf52e269e153b9bc68c72f0fedcbd67e757a35312713964898dc",
+        "payment-v41/libtrnm_generation_payment_v41.a": "70e956da715bf60f7f599b82d8a1e6e16e330e8168e4a6dcf75931f1f09cdab6",
+        "payment-v41/payment-raw.o": "3af6652140c8d1a91973bea2aebae4af49e235bf8e950c2678eba5f08f0d3163",
+        "payment-v41/payment.o": "3de45ee80a295536098a2e262219b1848f6e285dd533688d290e4d1f3f74a6ea",
+        "dispatch-v40/libtrnm_generation_dispatch_v40.a": "374310d09a3f3001bc2f44cc517ef0763f62bd5f9a74810ad9f5920ca1629036",
+        "dispatch-v40/dispatch-raw.o": "aad48a90ddbf2acd0b0bf34829d649a79fbe212be90f9b5cd52e00a6ea4a576e",
+        "dispatch-v40/dispatch.o": "5139c6cd4a6f3b358b6f0b0fdb35074ab417d740bbc31b47f7b53d6b7c7c5135"
+      },
+      "all_raw_normalized_objects_and_archives_equal": true
+    },
+    "selfhost": {
+      "build": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-service-settlement",
+          "-p",
+          "trnm-generation-prepare-boundary",
+          "--all-features",
+          "--lib",
+          "--no-run",
+          "--message-format=json"
+        ],
+        "backend": "selfhost",
+        "exit_code": 0,
+        "original_profile": true,
+        "seconds": 73.4012815952301,
+        "source_count": 5189,
+        "source_unchanged": true
+      },
+      "clippy": {
+        "argv": [
+          "cargo",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-service-settlement",
+          "-p",
+          "trnm-generation-prepare-boundary",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "backend": "selfhost",
+        "exit_code": 0,
+        "seconds": 65.1445860862732,
+        "source_count": 5189,
+        "source_unchanged": true
+      },
+      "executables": [
+        {
+          "bytes": 14713160,
+          "name": "trnm_generation_prepare_boundary",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "retained": "/workspace/scratch/f59f538fc358/validation/selfhost-build-03/artifacts/trnm_generation_prepare_boundary",
+          "sha256": "822aa015b632cd9e0754b91ecdcd0cf740f513c01322de1965f71abd797c62a3",
+          "source": "/workspace/scratch/f59f538fc358/cargo-selfhost/debug/deps/trnm_generation_prepare_boundary-15d6077b49121584"
+        },
+        {
+          "bytes": 60198392,
+          "name": "trnm_service_settlement",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "retained": "/workspace/scratch/f59f538fc358/validation/selfhost-build-03/artifacts/trnm_service_settlement",
+          "sha256": "2cce1fa722a2049d78e9c5e2969cd2dc969ab439de9522dbf082eff3e3fe3182",
+          "source": "/workspace/scratch/f59f538fc358/cargo-selfhost/debug/deps/trnm_service_settlement-2274a6bbc0cc85d2"
+        }
+      ],
+      "same_executables_as_prior_desktop_execution": true,
+      "object_archive_count": 35,
+      "objects_archives": {
+        "recovery-checkpoint-v47/checkpoint-raw.o": "fa147984dbf190fb6b03c377829dc59fe032a22175fd77a0a899a6f13d8d903e",
+        "recovery-checkpoint-v47/checkpoint.o": "3b0ea81fce4c8a07fba0b2a85d73dfe33a548ed531fca336177c698ce846e9a7",
+        "recovery-checkpoint-v47/libtrnm_generation_recovery_checkpoint_v47.a": "cb52d7012e6df6c7d52730ff9ec3b249aaabefb80ef44e3c140a474a115e9c02",
+        "reobserve-v43/libtrnm_generation_reobserve_v43.a": "07706b05f13d2c00f4f6251da514da8950de0b74702fd5abfb28970f0c013964",
+        "reobserve-v43/reobserve-raw.o": "7f779ca9daea73658f8f75d1e32ea14403890d7b2cfbade49e1a8fcbdc9d6571",
+        "reobserve-v43/reobserve.o": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2",
+        "checkpoint-v45/libtrnm_generation_checkpoint_v45.a": "21310f67ddc0d519890807c159485723afd229822f13b0edc10afa2c3072f41e",
+        "checkpoint-v45/checkpoint-raw.o": "77ec9aec210a0988f1f4bedfa834194b79abcdf8508fe3291aa746451a0a40fe",
+        "checkpoint-v45/checkpoint.o": "85cc84ba05c68b388458744f11040836eb165e973303e8443c03e9d3b6991b48",
+        "settlement-v42/settlement-raw.o": "e309e03e091b397ee734e49786893ddc4cb540448530f5e36617a3b579f7f3ac",
+        "settlement-v42/settlement.o": "f3ce46ec53f7e1fa06b7a8152055751a89ecb498d125bd199d07a506e202504b",
+        "settlement-v42/libtrnm_generation_settlement_v42.a": "6abb4225c2eaa671be2103f8753ffbf7f38d9de7d11695e06f8b2fea39cb117b",
+        "verify-v39/verify-raw.o": "cb7ba35fab5f8f21a83a94063b3d4d94a6bf45e00ec2522a0b6ac3be9ff6d0fa",
+        "verify-v39/verify.o": "ab3bd866ca3b09b5dbe01c6ca7382d2658b2604a4a472b20619487f82be48f42",
+        "verify-v39/libtrnm_generation_verify_v39.a": "e2cd75a22ab38c276c048de71ae10be2bd75f36ebefc7be292cf8736d8c51e95",
+        "local-mutation-v33/mutation.o": "c2efe6ceaf4d6a55c6301d202a3e1198b7fb29f0bbda31165dff1918928b34eb",
+        "local-mutation-v33/libtrnm_generation_local_mutation_v33.a": "6405b9a6773db7d3b19c06357c7aa8fcb3a1acb9dc11c654a4aa60a25415ce01",
+        "local-mutation-v33/mutation-raw.o": "cdc70482972cf8534dfcf619075d2655447de8efadd3fe32312acd2ee2117243",
+        "readback-v44/readback.o": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21",
+        "readback-v44/libtrnm_generation_readback_v44.a": "1e5569b13adf987a42b50feb5cbe52acae6613812d1c23c964cb5b4e33fc4a93",
+        "readback-v44/readback-raw.o": "3907b170a90d0413bb677cd1f4b4892e6d89d8949f0ef49432e9fdaedd0429be",
+        "recovery-context-v47/context.o": "a905f440b260708d0ca0faa6299a1fc61c755f33afb39155856035e8f22db32a",
+        "recovery-context-v47/libtrnm_generation_recovery_context_v47.a": "8e4332c229a151c17f5fefeddcc47c1115341fc93b0aba9986851b86288e6f44",
+        "recovery-context-v47/context-raw.o": "817e86c73298644ebda61d74eae1e275ebcbcc79bdbf72ded42b17000f4a0cf9",
+        "v37-bulk-prepare/libtrnm_generation_bulk_prepare_v37.a": "0e201cb7e4ce69fc6e80406de35009840c6b8615d76e072d5d6282360359fea3",
+        "v37-bulk-prepare/g32-prepare.o": "a56ff1fe4ace10ba2314b3162212160a9905f2c867c0c30c042525078d7bcf2b",
+        "v37-bulk-prepare/g34-fold.o": "0b4b272ba6595f995369fda83eaac25645af428895875402fdca04d27bb59e8a",
+        "v37-bulk-prepare/g34-fold-raw.o": "1f58de507d07ec3e4cf7adc681983ff1530ec0c4b07cde122645eee4887a8b43",
+        "v37-bulk-prepare/g32-prepare-raw.o": "a590f1c9db6a0de1cad82d55dc78c0bbcb7dba269891eaffcc0dff3faf9585a7",
+        "payment-v41/libtrnm_generation_payment_v41.a": "c2c81251d9596ca79ec3c032d5fee62554bce08168db4d8902f343d185f21d4d",
+        "payment-v41/payment-raw.o": "6df2ee656acc217fd0d7b53666394fcd8bd0e191fea00d122467d084048e1926",
+        "payment-v41/payment.o": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0",
+        "dispatch-v40/libtrnm_generation_dispatch_v40.a": "16dcbfc377c03cb97f67f43becaa111e02e423787bdcaa69c9d482dfd79d9f12",
+        "dispatch-v40/dispatch-raw.o": "c127462df0619dd459a4e492dab8d53ebed1b734ddafc1a2e0db0a23dab080a9",
+        "dispatch-v40/dispatch.o": "9fe0a1a47ee5be5ee49c6f6e6c51d0a32b15fb27f29cb038c1459d5d030183ac"
+      },
+      "all_raw_normalized_objects_and_archives_equal": true
+    }
+  }
+}

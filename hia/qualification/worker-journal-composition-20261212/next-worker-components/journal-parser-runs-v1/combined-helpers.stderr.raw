@@ -1,0 +1,13 @@
+test_ascii_run_boundaries_and_nonascii_transitions (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_ascii_run_boundaries_and_nonascii_transitions) ... ok
+test_every_byte_and_utf8_boundary_truncation_preserves_complete_context (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_every_byte_and_utf8_boundary_truncation_preserves_complete_context) ... ok
+test_generator_and_frozen_helpers_have_exact_scope (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_generator_and_frozen_helpers_have_exact_scope) ... ok
+test_seeded_arbitrary_bytes_preserve_all_context_and_canary_bytes (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_seeded_arbitrary_bytes_preserve_all_context_and_canary_bytes) ... ok
+test_control_error_positions_and_deferred_utf8_in_ignored_mode (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_control_error_positions_and_deferred_utf8_in_ignored_mode) ... ok
+test_exact_generated_function_and_frozen_reference (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_exact_generated_function_and_frozen_reference) ... ok
+test_literal_runs_all_escape_forms_and_complete_context (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_literal_runs_all_escape_forms_and_complete_context) ... ok
+test_truncations_bad_escape_and_surrogate_state (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_truncations_bad_escape_and_surrogate_state) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 21.322s
+
+OK

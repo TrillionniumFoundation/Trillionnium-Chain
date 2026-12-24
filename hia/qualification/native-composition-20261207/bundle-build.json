@@ -1,0 +1,93 @@
+{
+  "artifact_bytes": 267600,
+  "artifact_sha256": "9fabde304e473ada2492690557c2e6dea15d3b7c54e22e242fd77bb6af5ebde2",
+  "borrowed_entry_profile": "legacy-f0-private-buffers",
+  "chain_migration": {
+    "backend": "selfhost",
+    "composed_source_sha256": "66f9b3bd19f07dee1d8bfe745534200e5a730dddb2ab494a6d304f385a57d7e8",
+    "core_sha256": "46f3cbffa7c18425c4ae559324d15b78d4168926a7cb9f661d955f0e438cd683",
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "path": "src/consensus/release_finality_bundle.hepta",
+        "sha256": "5fa5abee526342d493bedc2e0761108f047e5bef0145c3743f08397fecc33e98"
+      },
+      {
+        "path": "components.json",
+        "sha256": "d229e21acd9227a6969a967e0925884ce804230793556aefbf30a7d33b1b49ee"
+      },
+      {
+        "path": "src/consensus/release_finality_bindings.hepta",
+        "sha256": "860d92b1235f096f5ca81f5c00ec89791c29cea0b37c85aafd9aa984e30c3cf4"
+      },
+      {
+        "path": "src/consensus/release_finality_vote_transcript.hepta",
+        "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+      },
+      {
+        "path": "src/peer_lease/values.hepta",
+        "sha256": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+      },
+      {
+        "path": "src/crypto/sha256_stream.hepta",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      {
+        "path": "src/codec/json_primitives.hepta",
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      {
+        "path": "src/consensus/release_finality_certificate.hepta",
+        "sha256": "c22ccd285194dd0a1727ae31e55dbe999085c6069e0b37299d352645f406ca53"
+      },
+      {
+        "path": "src/crypto/ed25519_group.hepta",
+        "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+      },
+      {
+        "path": "src/crypto/sha512_arena.hepta",
+        "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+      },
+      {
+        "path": "src/crypto/ed25519_verify_joint.hepta",
+        "sha256": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41"
+      },
+      {
+        "path": "src/consensus/release_finality_quorum.hepta",
+        "sha256": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176"
+      },
+      {
+        "path": "src/consensus/release_finality_vote_verify.hepta",
+        "sha256": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42"
+      },
+      {
+        "path": "src/consensus/release_finality_committee.hepta",
+        "sha256": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33"
+      }
+    ],
+    "source_sha256": "5fa5abee526342d493bedc2e0761108f047e5bef0145c3743f08397fecc33e98",
+    "toolchain_repository": "TrillionniumFoundation/Hepta",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "whole_chain_native": false
+  },
+  "claims": {
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "python_emitter_used": false,
+    "self_hosted": true,
+    "whole_native_delivery_qualified": false
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_wire_sha256": "6c57fa2259230475b7ccc11350f6481ab8588ea98b84b7f2bc49b69f0b531357",
+  "exports": [
+    "f0"
+  ],
+  "kind": "shared",
+  "object_sha256": "a6dddd31ddafcfc5503d22f6c00d4f55e7b69b5616cb033fd61150b61eca3b22",
+  "ok": true,
+  "output": "/tmp/release-finality-bundle.so",
+  "output_profile_selection": "selfhost_elf",
+  "schema": "trnm.hia.selfhost-build.v1",
+  "status": "native_emitted_not_executed"
+}

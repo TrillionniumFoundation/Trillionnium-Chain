@@ -1,0 +1,218 @@
+{
+  "archives": {
+    "compact": {
+      "bytes": 9576976,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/v11-normal01-compact.zip",
+      "sha256": "0ed873cb69479d88cf7ded573152cbd1aa8ba9b84fdb79dfde445709a720dd0c"
+    },
+    "complete": {
+      "bytes": 22027740,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/v11-normal01-complete.zip",
+      "sha256": "e4cbd231f6be0fae732b15ef79c857f30d504185a8344653c5301ce8c4866f50"
+    }
+  },
+  "compact_files": 819,
+  "normal_files": 859,
+  "normal_result": {
+    "bytes": 1103143,
+    "sha256": "8399d0361630f12b8a2490d7239dd00e93510404f5d878ddc230180a962786cc"
+  },
+  "source_zip_unchanged": true,
+  "summary": {
+    "actual_cold_witness_reopen": true,
+    "actual_native_witness_current_calls": 14,
+    "all_error_equivalence": false,
+    "all_native_calls_completed_before_original_public_current": true,
+    "authenticated_witness_client_retired": false,
+    "checkpoint_match_before_query": true,
+    "compiler": {
+      "bytes": 673903,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/compiler/E3.elf",
+      "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+    },
+    "complete_original_fields": 9,
+    "current_is_a_lease": false,
+    "git": [
+      "29062d0a67869a9d524c595e898cb8d4748604a2",
+      "238d4b5e27c3bb65bd5c0876170bcd8e910a0dbc"
+    ],
+    "host_business_decision_proxy": false,
+    "native": {
+      "direct": {
+        "build": {
+          "bytes": 80139,
+          "sha256": "95bfccefdf39378f38d1b8e506a5f68449c9a3d6dbdf209802b7d57eb730e484"
+        },
+        "carrier_object_sha256": "cd1abd9ab6968597a027fbc684cf20714493934a9e1cbe00e760287b88991532",
+        "image": {
+          "bytes": 2490152,
+          "sha256": "155d1676cec73e422ce4cac243bb25f9844b5b5b1313b2f73cb8623a85facb36"
+        },
+        "normal_result": {
+          "bytes": 133968,
+          "sha256": "a6835b834d264af6e977d7e002f5caef517f020c20e68614c8bae1fcc8b6aff0"
+        },
+        "public_exports": [
+          "trnm_generation_current_v11_close",
+          "trnm_generation_current_v11_is_quarantined",
+          "trnm_generation_current_v11_new",
+          "trnm_generation_current_v11_read"
+        ],
+        "service_exchanges": 16
+      },
+      "selfhost": {
+        "build": {
+          "bytes": 61658,
+          "sha256": "1706f2b8a51cd7476022d16aa8cac32ea64f277deb53c56e6aa69889b3072e3d"
+        },
+        "carrier_object_sha256": "cd1abd9ab6968597a027fbc684cf20714493934a9e1cbe00e760287b88991532",
+        "image": {
+          "bytes": 2467552,
+          "sha256": "dc66a0b6cf2925963544170882dea0f3a32b87af6ef8cacf2b9adf1bdb849dda"
+        },
+        "normal_result": {
+          "bytes": 134052,
+          "sha256": "410fe75d8f40bb8caa09ad2a5a99153f735a1fdfebc49b4cef3d92e8c8121e8b"
+        },
+        "public_exports": [
+          "trnm_generation_current_v11_close",
+          "trnm_generation_current_v11_is_quarantined",
+          "trnm_generation_current_v11_new",
+          "trnm_generation_current_v11_read"
+        ],
+        "service_exchanges": 16
+      }
+    },
+    "native_core_stage_calls": 56,
+    "native_current_calls": 14,
+    "native_leaf_calls": 900,
+    "native_owner_constructors": 4,
+    "normal_calls_per_backend": 7,
+    "normal_groups_per_backend": 6,
+    "original_public_current_calls": 7,
+    "original_reference": {
+      "bundled_sqlite": {
+        "bytes": 3226994,
+        "sha256": "92c5aac252614fe88e6c177c3067ce3bb981bd8cf93b8f9d15668ecb5a524d0e"
+      },
+      "cargo_build_jobs": 1,
+      "cargo_configuration_inputs": {},
+      "cargo_incremental": false,
+      "cargo_locked": true,
+      "cargo_offline": true,
+      "cargo_version": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+      "dev_debuginfo": 0,
+      "fresh_original_node_build": true,
+      "libraries": {
+        "borsh": {
+          "artifact": "debug/deps/libborsh-b19e6af383bfc884.rlib",
+          "bytes": 694906,
+          "sha256": "3be59a86312aa8a3987648ae75bd24285b07f69de959e41382b3785d18caf0de"
+        },
+        "hex": {
+          "artifact": "debug/deps/libhex-2fc7d26d85c71ab4.rlib",
+          "bytes": 359282,
+          "sha256": "0b8c7c43f854a5f85b1e7b9fdb42f187a237b4cc79a59eb1a557cd6324bb5f4e"
+        },
+        "libc": {
+          "artifact": "debug/deps/liblibc-eaf4040ef80e2ccf.rlib",
+          "bytes": 5360970,
+          "sha256": "a75c9520fe6d5fbce3e2de3629e22dff7ad13a458967185d114dbb74c007d3b5"
+        },
+        "rusqlite": {
+          "artifact": "debug/deps/librusqlite-f8e160bd52b06597.rlib",
+          "bytes": 3043270,
+          "sha256": "d839993fd55c848e03d047522a6aea6f3574843dde3a294946e27ab44aca6b0a"
+        },
+        "serde_json": {
+          "artifact": "debug/deps/libserde_json-84bdf67e8a4f8ab2.rlib",
+          "bytes": 2404162,
+          "sha256": "2719110129aa364b8bb6320765d1f9e4c1d441009d43a33c1ed6888a6786aa41"
+        },
+        "trnm_crypto_primitives": {
+          "artifact": "debug/deps/libtrnm_crypto_primitives-454891c80c7ede07.rlib",
+          "bytes": 8020956,
+          "sha256": "1d6971af86d1730b29133d9c37235e27b43653173d36096e98849cca6aca3982"
+        },
+        "trnm_mvcc_fee": {
+          "artifact": "debug/deps/libtrnm_mvcc_fee-39b8938f051cf99b.rlib",
+          "bytes": 23947530,
+          "sha256": "a13601eabe76f945e4e6c1cbf533d7abcf3efc5f25dd1ffac5d29787c07ec27f"
+        },
+        "trnm_pon_node": {
+          "artifact": "debug/libtrnm_pon_node.rlib",
+          "bytes": 107417022,
+          "sha256": "990cb73e8c19a597d1d3fd18728471757b594a23d06aa63d5c333cbccfbb3dc5"
+        },
+        "trnm_protocol": {
+          "artifact": "debug/deps/libtrnm_protocol-c6ba6ed5c251a209.rlib",
+          "bytes": 4611924,
+          "sha256": "f64384c081c04f1bbd8936972c6bc740d12a56d8ae4bb0f4de4c2029f42233db"
+        },
+        "trnm_service_settlement": {
+          "artifact": "debug/deps/libtrnm_service_settlement-0b247072e7a9dac7.rlib",
+          "bytes": 7556916,
+          "sha256": "4168392a44edb56b06efc5f5022bb62b33f0c44c4762a5ec6fe76e3433e75a36"
+        },
+        "zeroize": {
+          "artifact": "debug/deps/libzeroize-22e78dcb89288127.rlib",
+          "bytes": 462326,
+          "sha256": "50445e2b4291b5964908a7e0c25d99048bbcd95ccc03691bcc67687fef0bb667"
+        }
+      },
+      "native_libraries": {
+        "debug/build/libsqlite3-sys-e5db0954e76dc24e/out/libsqlite3.a": {
+          "bytes": 3226994,
+          "sha256": "92c5aac252614fe88e6c177c3067ce3bb981bd8cf93b8f9d15668ecb5a524d0e"
+        },
+        "debug/build/sha2-asm-7b2123667de20e96/out/libsha256.a": {
+          "bytes": 9492,
+          "sha256": "e30bf794baf2f739b712a86420c3f0ec44e087666364aea3dbe6748a44c75fdd"
+        },
+        "debug/build/sha2-asm-7b2123667de20e96/out/libsha512.a": {
+          "bytes": 14420,
+          "sha256": "022839b3d25866fd3dc47f8fb24ce9505511ab16d6ddbc7f0b4a49b74eebf1ca"
+        }
+      },
+      "reference": {
+        "bytes": 26525224,
+        "sha256": "eb0e382a03906a5fe8542307ebedd511e5b66b97bd234497d56eb7aca1ae7b88"
+      },
+      "reference_path": "original-node-current-reference",
+      "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+      "target_removed_after_reference_link": true,
+      "tools": {
+        "cargo": {
+          "bytes": 42185192,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/cargo",
+          "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+        },
+        "rustc": {
+          "bytes": 644784,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+          "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+        }
+      }
+    },
+    "original_service_exchanges": 16,
+    "original_v3_constructor_retired": false,
+    "private_persistent_hia_fence": true,
+    "production_activation": false,
+    "proof_callbacks_executed": 0,
+    "rollback_or_fault_qualification": false,
+    "runtime_c_carrier": false,
+    "schema": "trnm.generation-current-readback-normal-gate.v11",
+    "scope": "normal-private-current-owner-with-retained-authenticated-witness-client",
+    "seconds": 85.87188833858818,
+    "source_count": 1908,
+    "source_unchanged": true,
+    "source_zip": {
+      "bytes": 68305,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/v11-source-draft04.zip",
+      "sha256": "1eddd0ed76a9bb470f662b6e0685d518565659bc07fc1e2f5cb15a97f7c0a9b9"
+    },
+    "status": "NORMAL_DOMAIN_PASS",
+    "two_real_closed_snapshots_per_call": true,
+    "valid_unknown_does_not_quarantine": true
+  }
+}

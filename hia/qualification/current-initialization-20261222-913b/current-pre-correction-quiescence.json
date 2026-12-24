@@ -1,0 +1,27 @@
+{
+  "products_executed": false,
+  "scans": [
+    {
+      "at_unix_ns": 1798021891700471609,
+      "disappeared_during_scan_count": 0,
+      "eligible_same_uid_processes": 373,
+      "environment_read": false,
+      "exact_unit": "hepta-runtime-job-1a2a24350d3-d253-11dfa",
+      "matched_processes": [],
+      "unreadable_same_uid_count": 0,
+      "unrelated_process_ids_or_commands_recorded": false
+    },
+    {
+      "at_unix_ns": 1798021891984652028,
+      "disappeared_during_scan_count": 0,
+      "eligible_same_uid_processes": 371,
+      "environment_read": false,
+      "exact_unit": "hepta-runtime-job-1a2a24350d3-d253-11dfa",
+      "matched_processes": [],
+      "unreadable_same_uid_count": 0,
+      "unrelated_process_ids_or_commands_recorded": false
+    }
+  ],
+  "schema": "trnm.remote808.cancelled-node-pre-correction-quiescence.v1",
+  "status": "NO_OWN_UNIT_DESCENDANTS_OBSERVED"
+}

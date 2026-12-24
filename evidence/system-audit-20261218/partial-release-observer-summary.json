@@ -1,0 +1,46 @@
+{
+  "source_commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+  "observation_jsonl_sha256": "c479360a93bed0ef381fa26028d6f11552add6bc07086e8238a695d66ce8b937",
+  "cases": 6,
+  "phases": 12,
+  "all_pass": true,
+  "verified_wire_and_outputs": true,
+  "measure": "complete release bytes / phase wall time, includes acquisition, complete readback, admission and all typed outputs",
+  "metrics": {
+    "empty_consumer_cas": {
+      "observations": 6,
+      "total_verified_release_bytes": 75499704,
+      "total_wall_ns": 3810721854,
+      "pooled_goodput_mib_s": 18.8946166526155,
+      "per_case_median_mib_s": 20.018077587571064,
+      "per_case_min_mib_s": 16.743528905179353,
+      "per_case_max_mib_s": 22.445757684874675,
+      "total_received_network_bytes": 75569856,
+      "total_sent_network_bytes": 82764,
+      "total_new_connections": 30,
+      "total_output_elements_checked": 18868590
+    },
+    "warm_consumer_cas": {
+      "observations": 6,
+      "total_verified_release_bytes": 75499704,
+      "total_wall_ns": 3101305244,
+      "pooled_goodput_mib_s": 23.216717780481144,
+      "per_case_median_mib_s": 25.931896280851475,
+      "per_case_min_mib_s": 13.726637557829845,
+      "per_case_max_mib_s": 35.716105160100696,
+      "total_received_network_bytes": 0,
+      "total_sent_network_bytes": 0,
+      "total_new_connections": 0,
+      "total_output_elements_checked": 18868590
+    }
+  },
+  "limitations": [
+    "single process and machine",
+    "real loopback TCP and separate SQLite CAS",
+    "source pages warmed by fixture creation",
+    "fixed synthetic affine F32 model",
+    "three observations for each of two payload sizes",
+    "no WAN, independent operator, durable DA, model efficacy, CURRENT or FinalUse qualification",
+    "no baseline/candidate controlled comparison or tail confidence claim"
+  ]
+}

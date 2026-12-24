@@ -1,0 +1,37 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "--print",
+    "sysroot"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "finished_unix_ns": 1798035952862429008,
+  "process_returncode": 0,
+  "selected_profiles": {},
+  "started_unix_ns": 1798035952820289745,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1/commands/002-original-toolchain/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 65,
+      "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-worker-diagnostic-build-r1/commands/002-original-toolchain/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 10,
+  "wall_seconds": 0.03704883484169841
+}

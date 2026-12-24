@@ -1,0 +1,42 @@
+{
+  "key": "src/worker_agent/journal_state_parse.hepta",
+  "manifest": "hia/components.json",
+  "new_entry": [
+    {
+      "functions": [
+        "jf_fixup",
+        "jf_pow10_hi",
+        "jf_pow10_lo",
+        "jf_pow10_m",
+        "jf_power",
+        "jn_parts",
+        "jn_pow10"
+      ],
+      "source": "src/codec/json_number.hepta"
+    },
+    {
+      "functions": [
+        "fp64_div",
+        "fp64_exponent",
+        "fp64_from_u64",
+        "fp64_jam",
+        "fp64_mantissa",
+        "fp64_mul",
+        "fp64_pack",
+        "fp64_product_high",
+        "fp64_product_low"
+      ],
+      "source": "src/math/binary64.hepta"
+    },
+    {
+      "functions": [
+        "tr_get",
+        "tr_put"
+      ],
+      "source": "src/crypto/sha256_stream.hepta"
+    }
+  ],
+  "old_entry": null,
+  "precondition": "entry absent or byte-equivalent; preserve every other existing declaration",
+  "schema": "trnm.component-declaration-delta.v1"
+}

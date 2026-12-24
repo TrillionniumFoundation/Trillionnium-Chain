@@ -1,0 +1,44 @@
+[
+  {
+    "script": "test_hia_generation_current_consumers_v41.py",
+    "exit_code": 1,
+    "seconds": 0.33288280299893813,
+    "stderr_sha256": "ce94384a555a88a0a24014db1443544a0cd8bbabe4b32e9c2a0e0eae0bc8a060",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 32 tests in 0.082s",
+      "",
+      "FAILED (errors=1)"
+    ]
+  },
+  {
+    "script": "test_hia_generation_current_join_v41.py",
+    "exit_code": 0,
+    "seconds": 0.4717634120006551,
+    "stderr_sha256": "005d1383fcdbba2e513697eef59004c663029c57165f79384395ef3b9350e034",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "",
+      "----------------------------------------------------------------------",
+      "Ran 20 tests in 0.167s",
+      "",
+      "OK"
+    ]
+  },
+  {
+    "script": "test_hia_dispatch_qualification_inputs_v40.py",
+    "exit_code": 1,
+    "seconds": 0.22981260800042946,
+    "stderr_sha256": "fc90e1dbcd787f4cca67716c92b93d9a3a8f5fbeef31973b3f665acbe3e6c48f",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tail": [
+      "         ^^^^^^^^^^^^^^^^^^^^",
+      "  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py\", line 1013, in open",
+      "    return io.open(self, mode, buffering, encoding, errors, newline)",
+      "           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+      "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/chain-audit-16de6d-source/hia/platform/generation_streaming_prepare_v32/error-abi.json'"
+    ]
+  }
+]

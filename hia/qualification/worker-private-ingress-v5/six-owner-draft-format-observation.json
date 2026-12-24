@@ -1,0 +1,41 @@
+{
+  "after": {
+    "build.rs": {
+      "bytes": 23801,
+      "sha256": "9dacc03c9136d30cbd86945fc02aeae54a16a6336091e1364431d472b00fa779"
+    },
+    "rust_boundary.rs": {
+      "bytes": 20414,
+      "sha256": "0ebc98a993bcf8dc828153f4eab0b036ec1d2127112b9fd324c674c677f96f56"
+    },
+    "worker_adapter.rs": {
+      "bytes": 20164,
+      "sha256": "17c4864d18bccb3845a6547c97843147e195fa5f55f46e1057a81c1d5e46f387"
+    }
+  },
+  "all_four_original_test_bodies_unchanged": true,
+  "before": {
+    "build.rs": {
+      "bytes": 23442,
+      "sha256": "f98ca86f5144257a8081313b86301322b6a012c474e93385f5fd2154eb736a6c"
+    },
+    "rust_boundary.rs": {
+      "bytes": 20414,
+      "sha256": "0ebc98a993bcf8dc828153f4eab0b036ec1d2127112b9fd324c674c677f96f56"
+    },
+    "worker_adapter.rs": {
+      "bytes": 20164,
+      "sha256": "17c4864d18bccb3845a6547c97843147e195fa5f55f46e1057a81c1d5e46f387"
+    }
+  },
+  "drafts_only": true,
+  "initial_format_exit": 1,
+  "native_link_or_runtime_executed": false,
+  "new_actual_worker_tests": 4,
+  "original_ack_adapter": {
+    "bytes": 13541,
+    "sha256": "da1ef207cffcbe2e24e6a089df7a87f51f73fc3efc3cb5c6f1df44af91a7ada1"
+  },
+  "repository_source_modified": false,
+  "status": "PASS"
+}

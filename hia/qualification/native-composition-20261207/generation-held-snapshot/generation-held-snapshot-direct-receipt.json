@@ -1,0 +1,308 @@
+{
+  "schema": "hepta.hia.program.direct-native.v1",
+  "ok": true,
+  "status": "native_emitted_not_executed",
+  "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+  "target": "x86_64-unknown-linux-gnu",
+  "kind": "shared",
+  "output": "/tmp/trnm-hia-native-53x_7to3/module.so",
+  "supported_core_schemas": [
+    "hepta.hia.program.v1",
+    "hepta.hia.program.v2",
+    "hepta.hia.program.v3",
+    "hepta.hia.program.v4",
+    "hepta.hia.program.v5",
+    "hepta.hia.program.v6",
+    "hepta.hia.program.v7",
+    "hepta.hia.program.v8"
+  ],
+  "supported_opcodes": [
+    "bit.and",
+    "bit.not",
+    "bit.or",
+    "bit.xor",
+    "bool.and",
+    "bool.not",
+    "bool.or",
+    "borrow.mut",
+    "borrow.read",
+    "buffer.copy",
+    "buffer.copy_range",
+    "buffer.fill",
+    "buffer.fill_range",
+    "buffer.len",
+    "buffer.load",
+    "buffer.move_within",
+    "buffer.new",
+    "buffer.store",
+    "buffer.swap",
+    "buffer.try_new",
+    "call",
+    "chain.empty",
+    "chain.head_mut",
+    "chain.head_read",
+    "chain.is_empty",
+    "chain.pop",
+    "chain.try_push",
+    "compare.eq",
+    "compare.ge",
+    "compare.gt",
+    "compare.le",
+    "compare.lt",
+    "compare.ne",
+    "const",
+    "int.add.checked",
+    "int.add.wrap",
+    "int.cast",
+    "int.div.checked",
+    "int.mul.checked",
+    "int.mul.wrap",
+    "int.neg.checked",
+    "int.rem.checked",
+    "int.shl.checked",
+    "int.shr.checked",
+    "int.sub.checked",
+    "int.sub.wrap",
+    "loan.end",
+    "owner.drop",
+    "owner.move",
+    "select"
+  ],
+  "input_sha256": "e7605551a645f9acd92ecf58e76d0d18f687856cd483feb94c86e6d01cbb7b42",
+  "core_sha256": "e7605551a645f9acd92ecf58e76d0d18f687856cd483feb94c86e6d01cbb7b42",
+  "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+  "machine_text_sha256": "00ad0ac5c1ccd25085b9af255c9dd4aadbf0ae6a6f77f0441c0e1852617e744e",
+  "object_sha256": "05aeb46318ae9fc02571bbb319bda553bb8e0effe1c2afda8be762c5bd69f9c8",
+  "artifact_sha256": "2f7f6c478405d65306c79ca64a231d3de8deca76464ea6a5135cc21a2bdf122c",
+  "artifact_bytes": 205120,
+  "machine_text_bytes": 189764,
+  "exports": [
+    "f0",
+    "tr_sha_rotr"
+  ],
+  "binary_inventory": {
+    "schema": "hepta.elf-shared-abi.v1",
+    "format": "ELF64",
+    "machine": 62,
+    "kind": "ET_DYN",
+    "dynamic_exports": [
+      "f0",
+      "tr_sha_rotr"
+    ],
+    "unresolved_imports": [
+      "abort",
+      "calloc",
+      "free",
+      "memcpy",
+      "memmove",
+      "memset"
+    ],
+    "source_exports_rechecked": true,
+    "claims": {
+      "binary_abi_observed": true,
+      "native_execution_proven": false,
+      "whole_language_memory_safety_proven": false,
+      "backend_refinement_proven": false
+    }
+  },
+  "build_host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "byteorder": "little",
+    "pointer_bits": 64,
+    "long_bits": 64,
+    "size_t_bits": 64
+  },
+  "toolchain": {
+    "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+    "version": "GNU ld (GNU Binutils for Debian) 2.44",
+    "default_target": "elf_x86_64 (explicit emulation)",
+    "mode": "gnu-ld",
+    "role": "link_generated_object_only"
+  },
+  "flags": [
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=both"
+  ],
+  "function_frames": {
+    "f0": 752,
+    "gsh_tune": 688,
+    "gsh_boundary": 1472,
+    "gsh_command": 800,
+    "gsh_fenced_step": 1152,
+    "gsf_stat": 944,
+    "cp_get": 336,
+    "cp_put": 320,
+    "cp_copy": 448,
+    "gso_open": 192,
+    "gso_prepare_trusted": 304,
+    "gso_trusted_prep": 208,
+    "gso_trusted_step": 192,
+    "gso_trusted_end": 144,
+    "gso_prepare_begin": 256,
+    "gso_begin_prep": 208,
+    "gso_begin_step": 192,
+    "gso_query_step": 176,
+    "gso_journal": 400,
+    "gso_configuration": 368,
+    "gso_count": 400,
+    "gso_query_end": 144,
+    "gso_prepare_commit": 240,
+    "gso_commit_prep": 208,
+    "gso_commit_step": 192,
+    "gso_commit_end": 192,
+    "gso_close": 192,
+    "gso_status": 192,
+    "gso_value": 320,
+    "gso_same": 368,
+    "gso_column": 224,
+    "gso_handle": 208,
+    "gso_issue": 224,
+    "tr_get": 576,
+    "tr_put": 480,
+    "tr_read": 336,
+    "tr_sha_compress": 10768,
+    "tr_sha_feed_limit": 784,
+    "tr_sha_final": 128,
+    "tr_sha_final_limit": 1808,
+    "tr_sha_init": 1968,
+    "tr_sha_rotr": 144,
+    "tr_sha_update": 224,
+    "tr_sha_update_limit": 1648,
+    "tr_sha_update_work": 176,
+    "tr_sha_update_work_limit": 1408,
+    "gss_response": 3328,
+    "gss_begin_end": 4544,
+    "gss_query_prep": 208,
+    "gss_head": 336,
+    "gss_sequence": 720,
+    "gss_root": 336,
+    "gss_payload": 560,
+    "gss_next": 160,
+    "gss_row_step": 688,
+    "gss_compare": 464,
+    "gsc_payload": 1376,
+    "gsc_copy32": 320,
+    "gsc_matches": 384,
+    "gev2_validate": 1440,
+    "gev2_span": 464,
+    "gev2_read_u32": 256,
+    "utf8": 1024,
+    "gsa_payload": 656,
+    "gsp_issue": 208
+  },
+  "machine_plan_sha256": null,
+  "foreign_buffer_exports": [
+    [
+      "f0",
+      1048576
+    ]
+  ],
+  "implicit_profitability_optimizer_used": false,
+  "parent_death_guarded_linker": false,
+  "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+  "runtime_assumptions": [
+    "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+    "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+    "free releases a live allocation; libc memory functions implement their standard byte semantics",
+    "abort terminates execution; traps do not promise cleanup",
+    "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+    "foreign caller supplies live, correctly sized allocations for the synchronous call",
+    "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+    "numeric guards do not prove allocation provenance or pointer liveness"
+  ],
+  "claims": {
+    "standalone_core_reverified": true,
+    "direct_machine_code": true,
+    "llvm_ir_used": false,
+    "llvm_codegen_used": false,
+    "assembler_used": false,
+    "source_ast_required": false,
+    "rust_reference_required": false,
+    "rust_codegen_used": false,
+    "c_codegen_used": false,
+    "fallback_used": false,
+    "external_linker_used": true,
+    "native_execution_qualified": false,
+    "backend_refinement_proved": false,
+    "whole_language_soundness_proved": false,
+    "self_hosted": false,
+    "foreign_buffer_entrypoints_exposed": true
+  },
+  "chain_migration": {
+    "toolchain_repository": "TrillionniumFoundation/Hepta",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "source_sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac",
+    "composed_source_sha256": "fb29526460a13742c4d141b37502ff088a172851e1194dbce5b68e4ab71ada47",
+    "core_sha256": "e7605551a645f9acd92ecf58e76d0d18f687856cd483feb94c86e6d01cbb7b42",
+    "inputs": [
+      {
+        "path": "platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+        "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+      },
+      {
+        "path": "components.json",
+        "sha256": "8d9eac33f9a124f99f35f7636f9cea15e9061269511df1bbf26d5118b88d4f6d"
+      },
+      {
+        "path": "platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+        "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+      },
+      {
+        "path": "platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+        "sha256": "cf650a4df37d7955d5ecc5b36b1041640e9d4dedc33ff3a67af4cfe6e07ebe65"
+      },
+      {
+        "path": "src/control_plane/core.hepta",
+        "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+      },
+      {
+        "path": "src/crypto/sha256_stream.hepta",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      {
+        "path": "platform/generation_sqlite_observation_v2/observation.hepta",
+        "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+      },
+      {
+        "path": "platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+        "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+      },
+      {
+        "path": "platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+        "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+      },
+      {
+        "path": "src/service_settlement/generation_event_codec_v2.hepta",
+        "sha256": "91dbd6b55eab1202f20a40b4a7f5672512f44c97235c2d844705a1008b10357d"
+      },
+      {
+        "path": "src/verification/closed_round.hepta",
+        "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+      },
+      {
+        "path": "platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+        "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+      },
+      {
+        "path": "platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+        "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+      }
+    ],
+    "backend": "direct",
+    "hosted_build_driver": true,
+    "whole_chain_native": false
+  }
+}

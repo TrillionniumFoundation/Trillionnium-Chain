@@ -1,0 +1,12 @@
+{
+  "declaration_sha256": "db9fb3eb14430847d44463994832d917c0147fcac34d51fe0ce2d819d4592e2a",
+  "declaration_utf8": "wjw_path_parts:\n test rsi,rsi\n jz wjw_no_filename\n xor r8d,r8d\n cmp byte ptr [rdi],47\n sete r8b\n mov rax,rsi\n call wjw_trim_back\n cmp rax,r8\n jbe wjw_no_filename\n mov r10,rax\n mov rcx,rax\nwjw_find_start:\n cmp rcx,r8\n jbe wjw_found_start\n cmp byte ptr [rdi+rcx-1],47\n je wjw_found_start\n dec rcx\n jmp wjw_find_start\nwjw_found_start:\n mov r9,r10\n sub r9,rcx\n cmp r9,1\n jne wjw_maybe_parent\n cmp byte ptr [rdi+rcx],46\n je wjw_no_filename\n jmp wjw_path_named\nwjw_maybe_parent:\n cmp r9,2\n jne wjw_path_named\n cmp word ptr [rdi+rcx],0x2e2e\n je wjw_no_filename\nwjw_path_named:\n mov r11,rcx\n mov rax,rcx\n call wjw_trim_back\n mov [rdx],r11\n sub r10,r11\n mov [rdx+8],r10\n mov [rdx+16],rax\n test rax,rax\n sete cl\n movzx ecx,cl\n mov [rdx+24],rcx\n mov eax,1\n ret\nwjw_no_filename:\n xor eax,eax\n ret\nwjw_trim_back:\n cmp rax,r8\n jbe wjw_trim_done\n cmp byte ptr [rdi+rax-1],47\n je wjw_trim_one\n cmp byte ptr [rdi+rax-1],46\n jne wjw_trim_done\n cmp rax,1\n je wjw_trim_done\n cmp byte ptr [rdi+rax-2],47\n jne wjw_trim_done\nwjw_trim_one:\n dec rax\n jmp wjw_trim_back\nwjw_trim_done:\n ret\n",
+  "native_prefix": "wjl_",
+  "observation_cases": 2717,
+  "observation_is_complete_lock_qualification": false,
+  "original_path_observations_sha256": "786aa32eaeeb1a730e38d8e0bec92be22c1fbccd59e1471cb45c31ca77cb76e9",
+  "original_prefix": "wjw_",
+  "schema": "trnm.worker-journal-lock-path-source.v1",
+  "source_path": "hia/platform/worker_journal_write/adapter_linux_x64.S",
+  "source_sha256": "233cdfbb207b50f1c9084a1456795e5dd8b25a6c38006f737634d7f177885eb7"
+}

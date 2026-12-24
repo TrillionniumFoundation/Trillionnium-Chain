@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "python3",
+    "scripts/ci/risc0_advisory_inventory.py",
+    "--require-current"
+  ],
+  "cwd": "/tmp/chain-audit-16de6d-source",
+  "display": "python3 scripts/ci/risc0_advisory_inventory.py --require-current",
+  "duration_ns": 1017285420,
+  "exit_code": 2,
+  "finished_at": {
+    "america_new_york": "2026-12-18T03:30:44.679420-05:00",
+    "utc": "2026-12-18T08:30:44.679420+00:00"
+  },
+  "label": "require-current",
+  "local_git_no_lazy_fetch": true,
+  "started_at": {
+    "america_new_york": "2026-12-18T03:30:43.662013-05:00",
+    "utc": "2026-12-18T08:30:43.662013+00:00"
+  },
+  "stderr": {
+    "bytes": 248,
+    "path": "039-require-current.stderr",
+    "sha256": "ce808839b4c4ac16d3b920b67ea7904f68539de3bdb58b077ebfa4bd023d540a"
+  },
+  "stdout": {
+    "bytes": 138167,
+    "path": "039-require-current.stdout",
+    "sha256": "fe3fbdb901d56adabcd7f8417fcdc5a788c4ed98a3be4d3c6dd5cfcad538f692"
+  },
+  "tls_verification_disabled": false
+}

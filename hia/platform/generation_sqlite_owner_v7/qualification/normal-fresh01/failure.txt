@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py", line 255, in run
+    with LinkedOwner(backend, provider.parent, observed=observed,
+         ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     output=output / profile) as image:
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 137, in __init__
+    need(symbols["defined"] == {"trnm_generation_owner_v3_observe"} and
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+         symbols["undefined"] <= {"getenv", "strtoul", "kill", "getpid", "_exit",
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  "read", "write", "__errno_location"}, "Observer has foreign effects")
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py", line 35, in need
+    raise ValueError(reason)
+ValueError: Observer has foreign effects

@@ -1,0 +1,230 @@
+{
+  "entries": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 525351,
+      "sha256": "1c3e95ba5defb7a0591eb8ecb1232ed5fb1f774858494d672602f6d37a224026"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "bytes": 1484839,
+      "sha256": "7895f30330cb7be456761800b00409609dde1087ea9cfa3e1d8a97d3bb9402ac"
+    },
+    "hia/platform/state_import_snapshot/qualification/build_sqlite_observer.py": {
+      "bytes": 9647,
+      "sha256": "002e11789632f53b808798cbc43718d4a8dd8d31cdf99393f252f34c74ada3d6"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/README.md": {
+      "bytes": 7992,
+      "sha256": "84e89c606a52be0960eae62cafe932f1d39fd0a939b2e2a5c830fc078478389e"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite/abi.json": {
+      "bytes": 2627,
+      "sha256": "8baac5c2dd2875baefbdeb2af795e1ee5e4be30dae679aaa30399f4b96d8604d"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_qualification.py": {
+      "bytes": 31274,
+      "sha256": "3d4e6ca49f40621f53fc01e365a7eb710ff4479c2c9aeb2157bc7ebe0458fbaa"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_source.py": {
+      "bytes": 6069,
+      "sha256": "46f04302f825a806086b403f2f0b35f1cd2c696afe2c58a5d45faa742ff012ce"
+    },
+    "hia/platform/state_import_snapshot/qualification/sqlite_trace.py": {
+      "bytes": 11420,
+      "sha256": "b955273bc599b518d0c4a9a8560038f0bcd722fc93dbefdb981bfc1da7a0dca1"
+    },
+    "hia/platform/state_import_snapshot/qualify.py": {
+      "bytes": 25558,
+      "sha256": "ecc1319d3017fef41fe30c75f6779d27432d890a38b97eebf04d28d328230783"
+    },
+    "hia/platform/state_import_snapshot/strict_qualification.json": {
+      "bytes": 3149,
+      "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/README.md": {
+      "bytes": 12885,
+      "sha256": "25d57bb89d2f28e9743363c605fa66467f24a077f894c38bc016e2bfb2dff0e8"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/actual-build-validation.json": {
+      "bytes": 688,
+      "sha256": "c1d856f8c3f16a67a18ec1d082a1c29d4c4a9032ba0e94d0bdc839a3f4d5f857"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/actual-close-source-proof.json": {
+      "bytes": 34241,
+      "sha256": "e4aa4d59bd2c14549cfe85ad3303667b6a7c45e4f310966981ab51a23b67e77f"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/actual-controls.json": {
+      "bytes": 40918,
+      "sha256": "d55857b8538aad6776ab72565a134860057b6009d81b74893473439d41db6b7f"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/archive.json": {
+      "bytes": 14788,
+      "sha256": "abafae656687b94cf179a8eaa1fdac74a8653a81489e0e12ac991a831e2ecea9"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/candidate-sources.json": {
+      "bytes": 1892,
+      "sha256": "f08b2cdff8e2fc2bfd1b5b112e6281fbdb2a837c7a77e66cdd12a3e56a698cfe"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/ci-parent-adoption.json": {
+      "bytes": 23567,
+      "sha256": "90b2b831bd12028919933c09f4af7b02bf9e8287e9aeac94a748830ac5132da4"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/coverage-review-binding.json": {
+      "bytes": 1482,
+      "sha256": "57ab252270b0777104b033a26bfa630b9a97c7c82a315dd457b49afce8614aed"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-archive-compression.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-archive-xz-test.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-archive-xz-test.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence-manifest.json.xz": {
+      "bytes": 454076,
+      "sha256": "1c4e67db1ffb44a7bb36c51046f9bc6d38a8ca143f759dd939445e5c19850c59"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-00": {
+      "bytes": 67108864,
+      "sha256": "bfb4dce6ba11dc1a881af53c7223b22e0c01a9a2f6777da313eafb128c3c4611"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-01": {
+      "bytes": 67108864,
+      "sha256": "4aad1651f71099ba3589627ff4dfc2c168ae93ab7f9ccd5b94290be4e72152aa"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-02": {
+      "bytes": 67108864,
+      "sha256": "76ef23343caa7c3a5f79265cbfdeba5557c2acc66972fcea498a6ecf2bfe371b"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/execution-evidence.tar.xz.part-03": {
+      "bytes": 42018020,
+      "sha256": "217cf6375fcd18a9867a9758361a731676878aa6e9ffbb86cb10eb69e46b1d63"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-durable-status.json": {
+      "bytes": 735,
+      "sha256": "33e7999f003463fbf03f035ae97112d726c49148b5ce7208e87ef37899edd126"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-execution.json": {
+      "bytes": 250822,
+      "sha256": "ebd0577d7d7a92dbcfebf08e6f5d7d68495e54b89d7980e3154a514710f81096"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-metadata-preparation.json": {
+      "bytes": 1018,
+      "sha256": "aa1711844780732cae10da944e73c74c650b9d53ed0a2908a897e165ff374cec"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-project-boundary.stderr.raw": {
+      "bytes": 4966,
+      "sha256": "cabcd265b334442b11cd8f9d460572bf01b1c7a77b26c20ea6284e36a9907463"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-project-boundary.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-source-map.json.xz": {
+      "bytes": 182948,
+      "sha256": "3318af6f0c22cb5b5926d0a085eb98dde55c23e5fe29b3859019107dbc7dee55"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/final-tested-files.json": {
+      "bytes": 3005,
+      "sha256": "b18a8f42aeec63ded35ee020d82c0ae7d397d21ebbd66d9faf2a6853789717cd"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/initial-durable-status.json": {
+      "bytes": 733,
+      "sha256": "1077be527b12e959e3e71fbf705e11422cb338fe3062bcf219c3a11cad3bbb8e"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/initial-eleven-execution.json": {
+      "bytes": 249006,
+      "sha256": "ef2443e736adaaea55f7a5828ddb175f4226bfce60027c3ddf7898c9eb22d980"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/parent-ci-seven-frozen.json": {
+      "bytes": 1116,
+      "sha256": "9c6512bcff4e25f434c6f0b0083a735b28e0a61019a698bb10fb9cd15afce621"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/publication-gates.json": {
+      "bytes": 6495,
+      "sha256": "869614a1a65f77cda222b25411d3c0a03be36c1575a29d2fc89ef4422efa492f"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/raw-evidence-manifest.json.xz": {
+      "bytes": 458208,
+      "sha256": "702d3b90c6356bf9a5e4bc5b3d723d012d7b417f2304aaebdbd0a0636e29b3b9"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/report.json": {
+      "bytes": 44708,
+      "sha256": "df6268a7ab9d5423f85a73d472df783745d786d4f0f3c33f1bc37b1624aaf78b"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/runtime-dependency-source-preservation.json": {
+      "bytes": 3762,
+      "sha256": "f738c1114beedbfba97af6a4ac03156fa4731e5c28e08b21af0d1dc4c8747fde"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/runtime-observation.json": {
+      "bytes": 361,
+      "sha256": "90fcc120804316815477ebe97267d17a0db6b7cd82ff240dc5e6d6083e4529d0"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/source-coverage-review.md": {
+      "bytes": 14598,
+      "sha256": "bd5d888722c2d3a90479dfdd7d69da974415b1adf1b28156d568fc8cb175a2c3"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/source-coverage-summary.json": {
+      "bytes": 36349,
+      "sha256": "87a633a8a870890437efad43b0e6f1919b1289314bb772bc271e13c77902a48a"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/source-pin-change.json": {
+      "bytes": 655,
+      "sha256": "4fd13ec765ad7903706c325ca410b8fc882e29ff6db980b2bf292b8e1b9d6715"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/staged-diff-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/staged-diff-before.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/staged-preflight-before.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/staged-preflight-before.stdout.raw": {
+      "bytes": 175,
+      "sha256": "2a8aa3819e84600a63c1135f065ede00ecffd287f97b42e1a3d661877d18d217"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-archive-compression.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-archive-xz-test.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-archive-xz-test.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-evidence-manifest.json.xz": {
+      "bytes": 4720,
+      "sha256": "322b63c882378e028fc0e02181058b405dd195db444340fbadd3f1c2facc4ecb"
+    },
+    "hia/qualification/snapshot-late-sqlite-required-20261210/supplementary-evidence.tar.xz": {
+      "bytes": 2363636,
+      "sha256": "0adf3fca66d6df93db20b4fea618df772bfa8974047b264597f409cd9620695c"
+    },
+    "hia/tests/snapshot_sqlite_close_return_contract.json": {
+      "bytes": 8877,
+      "sha256": "4642be9b78981e8a38aa096a2a13b7a029dc211936a02983e7c22c5eed502d70"
+    },
+    "hia/tests/snapshot_sqlite_observer.c": {
+      "bytes": 11634,
+      "sha256": "2161251ad9a8428f89ae099bc0b5349aa51fad2c99a5b99a223671c425c0b71e"
+    },
+    "hia/tests/test_state_import_snapshot_owner.py": {
+      "bytes": 28697,
+      "sha256": "b9e8b93c7a46d63d02518c9cab734f92e033cc0fb94e67806de415cdb1b590e4"
+    }
+  },
+  "parent": "09fa3c211873bc1601ee09924f82bdad7a25be43",
+  "self_entry_excluded": true
+}

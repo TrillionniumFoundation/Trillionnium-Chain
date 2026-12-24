@@ -1,0 +1,58 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_service_budget_wait4_measurement
+exports(wait4_kind,wait4_time_us)
+fn wait4_kind(expected:u64,got:u64,status:u64) -> (u64) effects() entry(entry)
+block entry(expected:u64,got:u64,status:u64)
+  zero:u64 = const() {"value":0}
+  max_pid:u64 = const() {"value":2147483647}
+  positive:bool = compare.gt(expected,zero)
+  in_domain:bool = compare.le(expected,max_pid)
+  valid:bool = bool.and(positive,in_domain)
+  branch valid observed(expected,got,status) invalid()
+block observed(ep:u64,g:u64,s:u64)
+  z:u64 = const() {"value":0}
+  pending:bool = compare.eq(g,z)
+  branch pending no_terminal() exact(ep,g,s)
+block no_terminal()
+  code0:u64 = const() {"value":0}
+  ret(code0)
+block exact(x:u64,y:u64,v:u64)
+  matched:bool = compare.eq(x,y)
+  branch matched checked_status(v) check_errno(y)
+block checked_status(st:u64)
+  mask:u64 = const() {"value":127}
+  status_max:u64 = const() {"value":65535}
+  lo:u64 = bit.and(st,mask)
+  terminal:bool = compare.lt(lo,mask)
+  status_valid:bool = compare.le(st,status_max)
+  safe:bool = bool.and(terminal,status_valid)
+  branch safe retired() invalid()
+block retired()
+  code1:u64 = const() {"value":1}
+  ret(code1)
+block check_errno(raw:u64)
+  min_error:u64 = const() {"value":18446744073709547521}
+  is_error:bool = compare.ge(raw,min_error)
+  branch is_error kernel_error() invalid()
+block kernel_error()
+  code2:u64 = const() {"value":2}
+  ret(code2)
+block invalid()
+  code3:u64 = const() {"value":3}
+  ret(code3)
+end
+fn wait4_time_us(sec:u64,usec:u64) -> (u64) effects() entry(entry)
+block entry(sec:u64,usec:u64)
+  max_sec:u64 = const() {"value":18446744073708}
+  cap:u64 = const() {"value":1000000}
+  bounded_sec:bool = compare.le(sec,max_sec)
+  bounded_usec:bool = compare.lt(usec,cap)
+  finite:bool = bool.and(bounded_sec,bounded_usec)
+  branch finite arithmetic(sec,usec,cap) unknown()
+block arithmetic(s:u64,u:u64,scale:u64)
+  scaled:u64 = int.mul.wrap(s,scale)
+  us:u64 = int.add.wrap(scaled,u)
+  ret(us)
+block unknown()
+  no_use:u64 = const() {"value":18446744073709551615}
+  ret(no_use)
+end

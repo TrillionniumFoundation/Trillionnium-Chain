@@ -1,0 +1,24 @@
+{
+  "all_30_objects_byte_identical": true,
+  "archive": {
+    "bytes": 1078370,
+    "sha256": "39cc8bec377c3c9bf5a6f9750313821c52ccbb05ee8a064b62f2ad105d8b6fba"
+  },
+  "archive_byte_identical": true,
+  "build": "/home/qq/chain-hia-c9ac-worker-decisions-native-r3",
+  "changed_sources": [
+    "hia/src/worker_agent/audit_path_format.md",
+    "hia/tests/rust_worker_audit_path_format_boundary.rs",
+    "hia/tests/test_worker_audit_path_format_boundary.py",
+    "hia/tests/test_worker_audit_path_format_original.py",
+    "hia/tests/test_worker_audit_query_offsets_original.py",
+    "hia/tests/worker_audit_original.py",
+    "hia/tests/worker_audit_verified_thirteenth_parent.py",
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs"
+  ],
+  "clock_source_map_and_all_publication_files_unchanged": true,
+  "prior_packed_status_production_interpretation_withdrawn": true,
+  "return_contract": "Selfhost f0(readbuf,mutbuf,mutbuf)->u32",
+  "source_files": 174,
+  "status": "REFRESHED_NOT_YET_REQUALIFIED"
+}

@@ -1,0 +1,872 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-display-20261222",
+      "directory": "000-project-preflight",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "project-preflight",
+      "seconds": 0.06456411816179752,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 176,
+        "sha256": "fd75ef2f5f5281096f480ede3b27b4fa899ab5d957acdde3477caa3f705ef36f"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      },
+      "tool_before": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_retry_main_original",
+        "hia.tests.test_worker_numeric_config_main_original",
+        "hia.tests.test_worker_clock_main_original",
+        "hia.tests.test_worker_error_truncate_main_original",
+        "hia.tests.test_worker_audit_original"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-display-20261222",
+      "directory": "001-source-guards",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "source-guards",
+      "seconds": 0.2146212002262473,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 14518,
+        "sha256": "dc189111e6b68adc10233d1c4fef6aab819a192f0b379f6e6adeacc5834a0ac9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 420,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_audit_display_labels",
+        "hia.tests.test_worker_audit_display_cli"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-display-20261222",
+      "directory": "002-native-display-and-cli-oracles",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "native-display-and-cli-oracles",
+      "seconds": 3.869204140268266,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 4505,
+        "sha256": "3250c8fb391b5ca542bf25dae2afd905437833e6e39e2edf352c5dff2e41cecf"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 420,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "hia.tools.check_migration"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-display-20261222",
+      "directory": "003-migration",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "migration",
+      "seconds": 0.4649931499734521,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 686,
+        "sha256": "a7cc0017f1fb84826b39db27810b5c81bd20c68c5bd64ccdf20206811ec40473"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-display-20261222",
+      "directory": "004-source-diff-check",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "source-diff-check",
+      "seconds": 0.06464066542685032,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    }
+  ],
+  "schema": "trnm.worker-audit-display-prevalidation.v1",
+  "source_unchanged": true,
+  "sources_after": {
+    "hia/components.json": {
+      "bytes": 1088082,
+      "sha256": "9afe41d11be1c77aa9aaac352903ef8d11742fe8111d798802e58e212563e81a"
+    },
+    "hia/platform/worker_decisions/audit_display_cli.py": {
+      "bytes": 26144,
+      "sha256": "337a7e56a677d09c4521af36eec0e9d84cf0f30b081814790e4fee14a35caa94"
+    },
+    "hia/platform/worker_decisions/audit_selection_cli.py": {
+      "bytes": 24532,
+      "sha256": "aeab1b75590b57a4476cd264a9adeeed4dcc0d8abbd75ce860a80aeb2cba46a3"
+    },
+    "hia/platform/worker_decisions/static_build.py": {
+      "bytes": 18742,
+      "sha256": "15387aef1dcd6e7253f2e8d1e7e274ce2aa0fde3b3516e6be62d18390e7243fd"
+    },
+    "hia/platform/worker_journal_write/contract.py": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/types/request_status.hepta": {
+      "bytes": 33847,
+      "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+    },
+    "hia/src/worker_agent/ack_flush_verdict.hepta": {
+      "bytes": 2405,
+      "sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c"
+    },
+    "hia/src/worker_agent/adapter_attempt_transition.hepta": {
+      "bytes": 5403,
+      "sha256": "4ac3cfb3cac10e7f90241579288d9d4cc8db4dc39c6469a5a72503c2a2a17673"
+    },
+    "hia/src/worker_agent/adapter_error_truncate_v2.hepta": {
+      "bytes": 6046,
+      "sha256": "de84719445b2f07814af487f7fa6036acbc3982b616955bacd43a5dd4b934a62"
+    },
+    "hia/src/worker_agent/adapter_retry_config_v2.hepta": {
+      "bytes": 12999,
+      "sha256": "11a264d48845e60f9931df766c92f4a8b2a1add373a20b312b859af2f65e22db"
+    },
+    "hia/src/worker_agent/adapter_retry_policy.hepta": {
+      "bytes": 3774,
+      "sha256": "fde8f82aaec6f996b13b7107f9461e47263c40eef3698166bda3ea72d2136abd"
+    },
+    "hia/src/worker_agent/adapter_terminal_strip.hepta": {
+      "bytes": 9647,
+      "sha256": "6b355e0a43057b24e8ef7f60975db5fc77f0405d4129f51c30a73df919d8ffd8"
+    },
+    "hia/src/worker_agent/assigned_eligibility.hepta": {
+      "bytes": 6934,
+      "sha256": "dc0c885ea23596577038f6aad8e294891329ea675cd3e72a32f6b5cf645f4d3e"
+    },
+    "hia/src/worker_agent/audit_active_table_tokens.hepta": {
+      "bytes": 10388,
+      "sha256": "a0fa2412ef5515165443e407b6d289622adc801815d3087f78feab2852145228"
+    },
+    "hia/src/worker_agent/audit_cell_fragment.hepta": {
+      "bytes": 3234,
+      "sha256": "d2211295f1706d3cd47e1d74cbf072601c8467c61e966ecc88c0b1af66a532a9"
+    },
+    "hia/src/worker_agent/audit_display_labels.hepta": {
+      "bytes": 10574,
+      "sha256": "0ea9a6770c8f16c688e39a4c41af8247c45a4d45f8b21957e484c8cd66721944"
+    },
+    "hia/src/worker_agent/audit_report.hepta": {
+      "bytes": 26240,
+      "sha256": "04ff32f4e00ec61591ee428ddd030ba0828f42ac7c6372e162a9e116c5dbfdd1"
+    },
+    "hia/src/worker_agent/audit_reputation_fragment.hepta": {
+      "bytes": 6477,
+      "sha256": "ec6c089a580298c2a75f8d934e1163190b8adb6bdfc60c7cfb3c727ed8a5df78"
+    },
+    "hia/src/worker_agent/audit_reputation_projection.hepta": {
+      "bytes": 10858,
+      "sha256": "492a942a803d050b3c1d66f16519d0a5826e4c651d93470236509e9ad4116f6a"
+    },
+    "hia/src/worker_agent/audit_select.hepta": {
+      "bytes": 9171,
+      "sha256": "eb4489db05b65e93a5a02994984ea9443571adc2f41e1a302539c0ba53103781"
+    },
+    "hia/src/worker_agent/audit_text.hepta": {
+      "bytes": 3980,
+      "sha256": "397e5e0388008a8398b38cd742ed99ada7522cfbb0145b288557e5a4683012d1"
+    },
+    "hia/src/worker_agent/llm_attempt_transition.hepta": {
+      "bytes": 4684,
+      "sha256": "626bef95bcbd0189a59f20cd1c71b211b7735b1ec472afa0be6bfed9ba96aa6a"
+    },
+    "hia/src/worker_agent/llm_attempt_transition.md": {
+      "bytes": 3376,
+      "sha256": "d431874094f22485060f190f83480f01a615899cf281a4d424b5d636ad26b95e"
+    },
+    "hia/src/worker_agent/model_output_verify.hepta": {
+      "bytes": 5533,
+      "sha256": "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c"
+    },
+    "hia/src/worker_agent/workflow_templates.hepta": {
+      "bytes": 22133,
+      "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
+    },
+    "hia/tests/rust_worker_audit_display_boundary.rs": {
+      "bytes": 8888,
+      "sha256": "4310fa6a74305dad2a5fb4e0915d019a00937991ca7495c7497f634929b5dea7"
+    },
+    "hia/tests/test_worker_audit_active_composition.py": {
+      "bytes": 3974,
+      "sha256": "a3bc5929cb55230b4f98337809f9b4abaced55d67fb533d4e114f27ddb183af0"
+    },
+    "hia/tests/test_worker_audit_active_scope.py": {
+      "bytes": 5519,
+      "sha256": "1d016decedbcd8981b4a107fee495a359b958bab6f04da686500e6f0e46df3e3"
+    },
+    "hia/tests/test_worker_audit_active_table_tokens.py": {
+      "bytes": 7431,
+      "sha256": "40ac7f72a9968db33170347f7073a44d6c93eea6383c509e4b005b42e3862044"
+    },
+    "hia/tests/test_worker_audit_cell_fragment.py": {
+      "bytes": 6567,
+      "sha256": "706f5084b4e9978971735246c50989dbfe68aa37634768cd48ffaf129f40bc91"
+    },
+    "hia/tests/test_worker_audit_display_cli.py": {
+      "bytes": 22467,
+      "sha256": "75e843868a7da31cb9bf0f7901642ef34f4b6568cf31b4f8d203831d92ff2e60"
+    },
+    "hia/tests/test_worker_audit_display_labels.py": {
+      "bytes": 10464,
+      "sha256": "a4520ae4cb5b20eae81d5d402a35f680ab9074c554041a0048f101e19b07b3e5"
+    },
+    "hia/tests/test_worker_audit_export_preselection.py": {
+      "bytes": 13253,
+      "sha256": "f83dc81af89804343cc002ca4135e97f4e225b7cd8d214eed7794354fa36431e"
+    },
+    "hia/tests/test_worker_audit_original.py": {
+      "bytes": 40432,
+      "sha256": "f023a04b0635226230555c318e3376c1e4ffcbdf96a2947429461db1636b14ee"
+    },
+    "hia/tests/test_worker_audit_reputation_fragment.py": {
+      "bytes": 8251,
+      "sha256": "259660c2891c4415919a2068e79e2cd1615d31e2a9b9b68f4098f85f3218f83b"
+    },
+    "hia/tests/test_worker_audit_select.py": {
+      "bytes": 13932,
+      "sha256": "63b6113213e2914de39de4c262ddce58590a1868cc8cb26a8a60979e4b37cd43"
+    },
+    "hia/tests/test_worker_audit_selection_cli.py": {
+      "bytes": 18238,
+      "sha256": "59e541eaae7cb2435d592c71580013c6e7bbd041d62b78725fd84da6e638cdb6"
+    },
+    "hia/tests/test_worker_llm_attempt_transition.py": {
+      "bytes": 6860,
+      "sha256": "400dcc3abb49bc081c1383583ac5d4a3467316b4dfd860694f9b495b1678882b"
+    },
+    "hia/tests/test_worker_retry_main_original.py": {
+      "bytes": 13091,
+      "sha256": "f5fcf3aacc4a179642d30cedd4db0ca39374148faf508eb1b11deb52d693f1f5"
+    },
+    "hia/tests/worker_audit_original.py": {
+      "bytes": 19822,
+      "sha256": "6f366ea29847a050f525bd7622a8ff3113bec3389da358301b6b4f4619606176"
+    },
+    "hia/tests/worker_journal_original_v2.py": {
+      "bytes": 5548,
+      "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1048,
+      "sha256": "985a30d130c0ba72c28f8d26d3e7d26bc3c6e1dc754d42d5c86d15dea1969077"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 9836,
+      "sha256": "ca9b62f1478219a4a9c3ec0dc88a604de05f8bd8dc7f415acd19893925ff2b17"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/assigned.rs": {
+      "bytes": 13232,
+      "sha256": "4b7732cfa315a208a88038a4a23799a4ef1a5053b36b404484c5c0ccca0a9bd2"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs": {
+      "bytes": 57890,
+      "sha256": "906f3dfa5508861680739f62cd79825150c622037c0216461d7606064f49c6a3"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs": {
+      "bytes": 35731,
+      "sha256": "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 78851,
+      "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs": {
+      "bytes": 64567,
+      "sha256": "43bdd773503c60fbcdc51a9cd595deea7894f214faa98457168b95424c7e65c2"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "bytes": 17316,
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": {
+      "bytes": 10067,
+      "sha256": "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 312,
+      "sha256": "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+      "bytes": 8455,
+      "sha256": "403013505f43d2a42f2f7244bd3ba28e932ba07a70bfda4052f010d2d7aefe45"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs": {
+      "bytes": 8150,
+      "sha256": "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs": {
+      "bytes": 5369,
+      "sha256": "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs": {
+      "bytes": 2473,
+      "sha256": "64b5754e0f408194a199f57364afc2cfaf0f4542530a2bb106cb75c0119ebae5"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs": {
+      "bytes": 8652,
+      "sha256": "bf5d6ef9cb99ebd18637f066a8be701f5f2778477f2dd32dd0b11d5a88e706af"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_display.rs": {
+      "bytes": 4805,
+      "sha256": "5e56a8928ee80d474270b18aed2300580617cf36386a5e4bdd6ee399155f99ee"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs": {
+      "bytes": 6629,
+      "sha256": "92ce70a3251b3bd05e7ca7d54bee43f84b27f756271cba4964ca3c288cdc1a04"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs": {
+      "bytes": 4152,
+      "sha256": "1246e735dc493d82d1bc670f6485761f0d22816ce6f7bb219f5de792ccb7082c"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_selection.rs": {
+      "bytes": 4172,
+      "sha256": "24bc0eae81981430007ea6e627088aaef8769c7b0e857759beb7ed3a87007aab"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs": {
+      "bytes": 6072,
+      "sha256": "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs": {
+      "bytes": 4958,
+      "sha256": "632a28e6dc3ada9c802f6c10b94e0f0279ec7d40f09c5409f4d72af3576538fa"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/error_truncate.rs": {
+      "bytes": 3104,
+      "sha256": "52f9cf671210f81f27a5beab9b94b5ba04d8b3ebdefe9b6977665376ab43b568"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "bytes": 5129,
+      "sha256": "e44307ff4a79142bf6c5e99effbafdbddf9e8605e0c706caba1b683d5122beb0"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs": {
+      "bytes": 2469,
+      "sha256": "77c3378298d226b494ff1ec5b15673ce533760fe5f31ed2774f0a2d53e553789"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs": {
+      "bytes": 2318,
+      "sha256": "f67d3dc49c02edcf0ba3c620c7b2e356781882a2943a03049a7d080d524e28cb"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs": {
+      "bytes": 4722,
+      "sha256": "5a0225af24b325173592ff7f2ea23c007f16a7a118dd5c3fffdbf99d8f57ea1c"
+    }
+  },
+  "sources_before": {
+    "hia/components.json": {
+      "bytes": 1088082,
+      "sha256": "9afe41d11be1c77aa9aaac352903ef8d11742fe8111d798802e58e212563e81a"
+    },
+    "hia/platform/worker_decisions/audit_display_cli.py": {
+      "bytes": 26144,
+      "sha256": "337a7e56a677d09c4521af36eec0e9d84cf0f30b081814790e4fee14a35caa94"
+    },
+    "hia/platform/worker_decisions/audit_selection_cli.py": {
+      "bytes": 24532,
+      "sha256": "aeab1b75590b57a4476cd264a9adeeed4dcc0d8abbd75ce860a80aeb2cba46a3"
+    },
+    "hia/platform/worker_decisions/static_build.py": {
+      "bytes": 18742,
+      "sha256": "15387aef1dcd6e7253f2e8d1e7e274ce2aa0fde3b3516e6be62d18390e7243fd"
+    },
+    "hia/platform/worker_journal_write/contract.py": {
+      "bytes": 10053,
+      "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/oracle/values.hepta": {
+      "bytes": 180671,
+      "sha256": "4b7ccdbf345a94c1e2599406ba4717107c130d5a091797afbe5b7a3835b891ed"
+    },
+    "hia/src/types/request_status.hepta": {
+      "bytes": 33847,
+      "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+    },
+    "hia/src/worker_agent/ack_flush_verdict.hepta": {
+      "bytes": 2405,
+      "sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c"
+    },
+    "hia/src/worker_agent/adapter_attempt_transition.hepta": {
+      "bytes": 5403,
+      "sha256": "4ac3cfb3cac10e7f90241579288d9d4cc8db4dc39c6469a5a72503c2a2a17673"
+    },
+    "hia/src/worker_agent/adapter_error_truncate_v2.hepta": {
+      "bytes": 6046,
+      "sha256": "de84719445b2f07814af487f7fa6036acbc3982b616955bacd43a5dd4b934a62"
+    },
+    "hia/src/worker_agent/adapter_retry_config_v2.hepta": {
+      "bytes": 12999,
+      "sha256": "11a264d48845e60f9931df766c92f4a8b2a1add373a20b312b859af2f65e22db"
+    },
+    "hia/src/worker_agent/adapter_retry_policy.hepta": {
+      "bytes": 3774,
+      "sha256": "fde8f82aaec6f996b13b7107f9461e47263c40eef3698166bda3ea72d2136abd"
+    },
+    "hia/src/worker_agent/adapter_terminal_strip.hepta": {
+      "bytes": 9647,
+      "sha256": "6b355e0a43057b24e8ef7f60975db5fc77f0405d4129f51c30a73df919d8ffd8"
+    },
+    "hia/src/worker_agent/assigned_eligibility.hepta": {
+      "bytes": 6934,
+      "sha256": "dc0c885ea23596577038f6aad8e294891329ea675cd3e72a32f6b5cf645f4d3e"
+    },
+    "hia/src/worker_agent/audit_active_table_tokens.hepta": {
+      "bytes": 10388,
+      "sha256": "a0fa2412ef5515165443e407b6d289622adc801815d3087f78feab2852145228"
+    },
+    "hia/src/worker_agent/audit_cell_fragment.hepta": {
+      "bytes": 3234,
+      "sha256": "d2211295f1706d3cd47e1d74cbf072601c8467c61e966ecc88c0b1af66a532a9"
+    },
+    "hia/src/worker_agent/audit_display_labels.hepta": {
+      "bytes": 10574,
+      "sha256": "0ea9a6770c8f16c688e39a4c41af8247c45a4d45f8b21957e484c8cd66721944"
+    },
+    "hia/src/worker_agent/audit_report.hepta": {
+      "bytes": 26240,
+      "sha256": "04ff32f4e00ec61591ee428ddd030ba0828f42ac7c6372e162a9e116c5dbfdd1"
+    },
+    "hia/src/worker_agent/audit_reputation_fragment.hepta": {
+      "bytes": 6477,
+      "sha256": "ec6c089a580298c2a75f8d934e1163190b8adb6bdfc60c7cfb3c727ed8a5df78"
+    },
+    "hia/src/worker_agent/audit_reputation_projection.hepta": {
+      "bytes": 10858,
+      "sha256": "492a942a803d050b3c1d66f16519d0a5826e4c651d93470236509e9ad4116f6a"
+    },
+    "hia/src/worker_agent/audit_select.hepta": {
+      "bytes": 9171,
+      "sha256": "eb4489db05b65e93a5a02994984ea9443571adc2f41e1a302539c0ba53103781"
+    },
+    "hia/src/worker_agent/audit_text.hepta": {
+      "bytes": 3980,
+      "sha256": "397e5e0388008a8398b38cd742ed99ada7522cfbb0145b288557e5a4683012d1"
+    },
+    "hia/src/worker_agent/llm_attempt_transition.hepta": {
+      "bytes": 4684,
+      "sha256": "626bef95bcbd0189a59f20cd1c71b211b7735b1ec472afa0be6bfed9ba96aa6a"
+    },
+    "hia/src/worker_agent/llm_attempt_transition.md": {
+      "bytes": 3376,
+      "sha256": "d431874094f22485060f190f83480f01a615899cf281a4d424b5d636ad26b95e"
+    },
+    "hia/src/worker_agent/model_output_verify.hepta": {
+      "bytes": 5533,
+      "sha256": "ca4c332a8f892ce370daf719a9b9f6a24e43e9d780ef1ac7fffe9e658a1f414c"
+    },
+    "hia/src/worker_agent/workflow_templates.hepta": {
+      "bytes": 22133,
+      "sha256": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d"
+    },
+    "hia/tests/rust_worker_audit_display_boundary.rs": {
+      "bytes": 8888,
+      "sha256": "4310fa6a74305dad2a5fb4e0915d019a00937991ca7495c7497f634929b5dea7"
+    },
+    "hia/tests/test_worker_audit_active_composition.py": {
+      "bytes": 3974,
+      "sha256": "a3bc5929cb55230b4f98337809f9b4abaced55d67fb533d4e114f27ddb183af0"
+    },
+    "hia/tests/test_worker_audit_active_scope.py": {
+      "bytes": 5519,
+      "sha256": "1d016decedbcd8981b4a107fee495a359b958bab6f04da686500e6f0e46df3e3"
+    },
+    "hia/tests/test_worker_audit_active_table_tokens.py": {
+      "bytes": 7431,
+      "sha256": "40ac7f72a9968db33170347f7073a44d6c93eea6383c509e4b005b42e3862044"
+    },
+    "hia/tests/test_worker_audit_cell_fragment.py": {
+      "bytes": 6567,
+      "sha256": "706f5084b4e9978971735246c50989dbfe68aa37634768cd48ffaf129f40bc91"
+    },
+    "hia/tests/test_worker_audit_display_cli.py": {
+      "bytes": 22467,
+      "sha256": "75e843868a7da31cb9bf0f7901642ef34f4b6568cf31b4f8d203831d92ff2e60"
+    },
+    "hia/tests/test_worker_audit_display_labels.py": {
+      "bytes": 10464,
+      "sha256": "a4520ae4cb5b20eae81d5d402a35f680ab9074c554041a0048f101e19b07b3e5"
+    },
+    "hia/tests/test_worker_audit_export_preselection.py": {
+      "bytes": 13253,
+      "sha256": "f83dc81af89804343cc002ca4135e97f4e225b7cd8d214eed7794354fa36431e"
+    },
+    "hia/tests/test_worker_audit_original.py": {
+      "bytes": 40432,
+      "sha256": "f023a04b0635226230555c318e3376c1e4ffcbdf96a2947429461db1636b14ee"
+    },
+    "hia/tests/test_worker_audit_reputation_fragment.py": {
+      "bytes": 8251,
+      "sha256": "259660c2891c4415919a2068e79e2cd1615d31e2a9b9b68f4098f85f3218f83b"
+    },
+    "hia/tests/test_worker_audit_select.py": {
+      "bytes": 13932,
+      "sha256": "63b6113213e2914de39de4c262ddce58590a1868cc8cb26a8a60979e4b37cd43"
+    },
+    "hia/tests/test_worker_audit_selection_cli.py": {
+      "bytes": 18238,
+      "sha256": "59e541eaae7cb2435d592c71580013c6e7bbd041d62b78725fd84da6e638cdb6"
+    },
+    "hia/tests/test_worker_llm_attempt_transition.py": {
+      "bytes": 6860,
+      "sha256": "400dcc3abb49bc081c1383583ac5d4a3467316b4dfd860694f9b495b1678882b"
+    },
+    "hia/tests/test_worker_retry_main_original.py": {
+      "bytes": 13091,
+      "sha256": "f5fcf3aacc4a179642d30cedd4db0ca39374148faf508eb1b11deb52d693f1f5"
+    },
+    "hia/tests/worker_audit_original.py": {
+      "bytes": 19822,
+      "sha256": "6f366ea29847a050f525bd7622a8ff3113bec3389da358301b6b4f4619606176"
+    },
+    "hia/tests/worker_journal_original_v2.py": {
+      "bytes": 5548,
+      "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": {
+      "bytes": 1048,
+      "sha256": "985a30d130c0ba72c28f8d26d3e7d26bc3c6e1dc754d42d5c86d15dea1969077"
+    },
+    "trillionnium/crates/trnm-worker-agent/build.rs": {
+      "bytes": 9836,
+      "sha256": "ca9b62f1478219a4a9c3ec0dc88a604de05f8bd8dc7f415acd19893925ff2b17"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/assigned.rs": {
+      "bytes": 13232,
+      "sha256": "4b7732cfa315a208a88038a4a23799a4ef1a5053b36b404484c5c0ccca0a9bd2"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs": {
+      "bytes": 57890,
+      "sha256": "906f3dfa5508861680739f62cd79825150c622037c0216461d7606064f49c6a3"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs": {
+      "bytes": 35731,
+      "sha256": "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": {
+      "bytes": 78851,
+      "sha256": "047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/proof_adapter.rs": {
+      "bytes": 64567,
+      "sha256": "43bdd773503c60fbcdc51a9cd595deea7894f214faa98457168b95424c7e65c2"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "bytes": 17316,
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/workflow_ops.rs": {
+      "bytes": 10067,
+      "sha256": "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml": {
+      "bytes": 312,
+      "sha256": "02577c2e29d6a9ccd14fe2cf912b0b6469dd44a61b36eee6a45ae495bffcee3f"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs": {
+      "bytes": 8455,
+      "sha256": "403013505f43d2a42f2f7244bd3ba28e932ba07a70bfda4052f010d2d7aefe45"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/clock_build.rs": {
+      "bytes": 8150,
+      "sha256": "7d6816c011ebc7e706cb5ef77ebf61ada587af1323759e9a10e5a8e858ab6488"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/decisions_build.rs": {
+      "bytes": 5369,
+      "sha256": "d1151b6134c17e688de2cf0d64295b66be2bb7e5953bd5a1f5608b8af0fc6946"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/ack_flush_verdict.rs": {
+      "bytes": 2473,
+      "sha256": "64b5754e0f408194a199f57364afc2cfaf0f4542530a2bb106cb75c0119ebae5"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/adapter_retry.rs": {
+      "bytes": 8652,
+      "sha256": "bf5d6ef9cb99ebd18637f066a8be701f5f2778477f2dd32dd0b11d5a88e706af"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_display.rs": {
+      "bytes": 4805,
+      "sha256": "5e56a8928ee80d474270b18aed2300580617cf36386a5e4bdd6ee399155f99ee"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_markdown.rs": {
+      "bytes": 6629,
+      "sha256": "92ce70a3251b3bd05e7ca7d54bee43f84b27f756271cba4964ca3c288cdc1a04"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_reputation.rs": {
+      "bytes": 4152,
+      "sha256": "1246e735dc493d82d1bc670f6485761f0d22816ce6f7bb219f5de792ccb7082c"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_selection.rs": {
+      "bytes": 4172,
+      "sha256": "24bc0eae81981430007ea6e627088aaef8769c7b0e857759beb7ed3a87007aab"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/clock.rs": {
+      "bytes": 6072,
+      "sha256": "fdd55927fd7dceed97bfbff7b4d9e8327b92d6f7c524150845519d4757e22937"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/decisions.rs": {
+      "bytes": 4958,
+      "sha256": "632a28e6dc3ada9c802f6c10b94e0f0279ec7d40f09c5409f4d72af3576538fa"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/error_truncate.rs": {
+      "bytes": 3104,
+      "sha256": "52f9cf671210f81f27a5beab9b94b5ba04d8b3ebdefe9b6977665376ab43b568"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "bytes": 5129,
+      "sha256": "e44307ff4a79142bf6c5e99effbafdbddf9e8605e0c706caba1b683d5122beb0"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/numeric_config.rs": {
+      "bytes": 2469,
+      "sha256": "77c3378298d226b494ff1ec5b15673ce533760fe5f31ed2774f0a2d53e553789"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/terminal_control.rs": {
+      "bytes": 2318,
+      "sha256": "f67d3dc49c02edcf0ba3c620c7b2e356781882a2943a03049a7d080d524e28cb"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/workflow_templates.rs": {
+      "bytes": 4722,
+      "sha256": "5a0225af24b325173592ff7f2ea23c007f16a7a118dd5c3fffdbf99d8f57ea1c"
+    }
+  },
+  "status": "PASS",
+  "test_rosters": {
+    "native-display-and-cli-oracles": [
+      "hia.tests.test_worker_audit_display_labels.WorkerAuditDisplayLabels.test_exact_display_controls_and_no_partial_output",
+      "hia.tests.test_worker_audit_display_labels.WorkerAuditDisplayLabels.test_invalid_frame_and_utf8_are_distinct_from_null",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_comparison_retains_complete_bytes_and_both_formats",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_complete_markdown_keeps_pipe_control_and_none_empty_distinctions",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_each_real_wide_fixture_has_one_field_over_17mib_and_stays_under_64mib",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_fixed_roster_rejects_missing_scenario_profile_format_and_call",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_index_validator_uses_canonical_keys_and_duplicate_ordinals",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_label_presence_printable_ascii_case_and_trimmed_byte_limits",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_label_trim_uses_exact_original_25_scalars_and_rejects_python_extras",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_near_limit_is_an_exact_valid_selected_unicode_journal_not_four_large_fields",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_observation_rejects_input_metadata_and_executable_byte_changes",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_observation_rejects_nonzero_unlaunched_and_timed_out_processes",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_observation_rejects_raw_stream_changes_without_relabelling_rc",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_observation_rejects_unrecorded_side_effects_and_output_metadata_changes",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_observation_rejects_unrelated_command_and_changed_disk_receipt",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_optional_projection_preserves_exact_selection_and_duplicate_order",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_projection_validator_keeps_v1_protocol_and_compliance_absent",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_projection_validator_rejects_four_wrong_values_and_selected_order",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_projection_validator_requires_all_18_fields_and_complete_jsonl",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_schema_aliases_filter_ascii_before_ascii_case_folding",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_sized_value_and_near_journal_arithmetic_cover_all_utf8_remainders",
+      "hia.tests.test_worker_audit_display_cli.AuditDisplayCli.test_small_scenario_journals_roundtrip_without_unicode_line_splitting"
+    ],
+    "source-guards": [
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_changed_original_arithmetic_is_refused",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_complete_selected_llm_semantics_cannot_change",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_complete_selected_transaction_semantics_cannot_change",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_current_llm_composition_refuses_all_retained_transaction_mutations",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_each_selected_region_is_exactly_bound",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_historical_main_is_returned_verbatim",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_linked_original_inputs_are_refused",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_llm_inverse_preserves_retained_declarations_and_neighboring_main",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_llm_inverse_recovers_the_exact_complete_transaction_predecessor",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_llm_selected_boundary_cannot_be_missing_duplicated_or_escaped",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_missing_or_duplicate_new_test_module_is_refused",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_other_main_bytes_cannot_change",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_recovery_matches_the_unchanged_complete_historical_pin",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_retained_original_cannot_reach_the_selected_wrapper",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_transition_declaration_gates_and_neighboring_main_are_bound",
+      "hia.tests.test_worker_retry_main_original.WorkerRetryMainOriginalTests.test_transition_inverse_preserves_every_prior_complete_main_pin",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_actual_transaction_caller_copy_allows_only_explicit_renames",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_current_composition_refuses_every_retained_numeric_mutation",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_current_transition_composes_with_the_exact_numeric_predecessor",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_duplicate_retained_resolver_is_refused",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_exact_eighth_and_original_main_pins_are_preserved",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_retained_normalization_and_default_rules_cannot_change",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_retained_resolvers_cannot_reach_selected_wrappers",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_selected_dispatch_cannot_change_or_add_a_rust_fallback",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_selection_boundaries_and_module_are_not_optional",
+      "hia.tests.test_worker_numeric_config_main_original.WorkerNumericConfigMainOriginal.test_unrelated_prior_consumers_are_not_laundered",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_complete_previous_and_original_pins_remain_unchanged",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_main_symlink_and_hardlink_aliases_are_refused",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_older_retry_and_diagnostic_changes_are_not_laundered",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_prior_main_and_historical_main_return_verbatim_at_their_layers",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_retained_clock_is_the_exact_original_body",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_retained_declaration_cannot_be_duplicated",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_selected_call_and_profile_order_are_exact",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_selected_import_header_is_not_normalized_or_discarded",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_tail_and_other_callers_remain_in_the_complete_source_pin",
+      "hia.tests.test_worker_clock_main_original.WorkerClockMainOriginalTests.test_test_module_cannot_be_missing_or_duplicated",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_both_complete_prior_source_hashes_are_preserved",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_duplicate_retained_declaration_is_refused",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_each_active_diagnostic_caller_is_bound",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_missing_and_duplicate_test_module_are_refused",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_original_body_cannot_be_substituted",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_previous_sources_are_returned_verbatim",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_selected_dispatch_region_is_exactly_bound",
+      "hia.tests.test_worker_error_truncate_main_original.WorkerDiagnosticMainOriginalTests.test_unrelated_source_cannot_be_laundered_by_composition",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_current_display_projects_all_original_fields_before_derived_provenance",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_binding_reports_current_parent_and_refuses_older_rollbacks",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_extractors_refuse_changed_consumer_before_native_or_rust_tools",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_inverse_restores_exact_selection_parent_and_every_original_layer",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_missing_duplicate_partial_boundary_and_extra_bytes_refuse",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_native_kinds_inputs_outputs_and_derived_branch_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditDisplayRecovery.test_display_schema_cfg_retained_converter_and_new_test_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_actual_export_caller_and_unrelated_helpers_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_current_cli_materializes_selected_native_markdown_before_single_write",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_current_cli_reaches_selected_native_conversion",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_exact_whole_file_and_original_converter_are_retained",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_binding_refuses_parent_rollback",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_extractors_recover_original_before_selected_mutation_or_tools",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_outer_inverse_restores_exact_parent_before_original",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_retained_renderer_escape_and_cfg_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_selected_region_missing_duplicate_and_suffix_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_markdown_selected_tokens_cells_numbers_and_tests_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_missing_duplicate_boundary_cfg_rename_and_tail_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_missing_symlink_and_hardlinked_sources_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_preselection_keeps_independent_status_copy_guard",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_preselection_reads_verified_original_before_native_work",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_retained_original_and_status_dependency_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditOriginalRecovery.test_selected_dispatch_native_input_output_and_test_mutations_refuse",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_binding_rejects_markdown_parent_rollback",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_caller_finishes_full_load_and_collection_before_output_side_effects",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_dispatch_sends_every_raw_status_before_conversion",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_missing_duplicate_cfg_signature_boundary_and_suffix_refuse",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_outer_inverse_restores_exact_markdown_parent_and_original_chain",
+      "hia.tests.test_worker_audit_original.AuditSelectionRecovery.test_selection_selected_caller_mask_retained_loop_and_test_mutations_refuse"
+    ]
+  },
+  "tests": {
+    "native-display-and-cli-oracles": 22,
+    "source-guards": 73
+  }
+}

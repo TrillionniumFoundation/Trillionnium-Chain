@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+    "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+    "--repeat-public"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.002040138468146324,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/041.stderr.raw",
+  "stdout": {
+    "bytes": 608,
+    "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+  },
+  "stdout_path": "commands/041.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

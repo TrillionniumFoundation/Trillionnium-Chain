@@ -1,0 +1,191 @@
+{
+  "status": "FAIL",
+  "head": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "tree": "3ed596ff9c6b4af2920a55120d0557348ab3fb40",
+  "failure": "RuntimeError('private-resource-custody: None test_source_bound_native_resource_custody (hia.tests.test_worker_private_resource_custody_v3.WorkerPrivateResourceCustodyV3Tests.test_source_bound_native_resource_custody) ... ERROR\\n\\n======================================================================\\nERROR: test_source_bound_native_resource_custody (hia.tests.test_worker_private_resource_custody_v3.WorkerPrivateResourceCustodyV3Tests.test_source_bound_native_resource_custody)\\n----------------------------------------------------------------------\\nTraceback (most recent call last):\\n  File \"/home/qq/chain-90ce-static384/hia/tests/test_worker_private_resource_custody_v3.py\", line 22, in test_source_bound_native_resource_custody\\n    result = qualify(evidence)\\n  File \"/home/qq/chain-90ce-static384/hia/platform/worker_private_resource_custody_v3/qualify.py\", line 333, in qualify\\n    _, original_proof = original.compile_original(output / \"original\")\\n                        ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\\n  File \"/home/qq/chain-90ce-static384/hia/platform/worker_private_manual_submission/original.py\", line 54, in compile_original\\n    guard = check_environment(ROOT, os.environ)\\n  File \"/home/qq/chain-90ce-static384/hia/tools/ml_dsa_original.py\", line 55, in check_environment\\n    raise ValueError(\"Unbound original compilation/runtime override: \" + key)\\nValueError: Unbound original compilation/runtime override: RUSTC\\n\\n----------------------------------------------------------------------\\nRan 1 test in 11.105s\\n\\nFAILED (errors=1)\\n')",
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.06570442905649543,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 163,
+        "sha256": "c36978ab9baa08f1ebe6a5778bade4195021e094558adfd9816fcb1b8bc6e83b"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-head",
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.007662490010261536,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 82,
+        "sha256": "aec917799e8bdd4325409a3b17054a3aafcf947300066c437d1fd48cfa285a25"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "source-clean-before",
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 0.965088321827352,
+      "timeout_seconds": 240,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "private-owner-ci",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 28.309465069323778,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 299,
+        "sha256": "5a1da6f97c862ef969d2abb950e7298c58cbdef5d5d8f3cb6cbedb1f883902bb"
+      }
+    },
+    {
+      "name": "private-source-v2",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_consumer_source_v2_qualification"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 24.95332031697035,
+      "timeout_seconds": 300,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 331,
+        "sha256": "ce6f495a7c517397e958ca01938e0858cf1a966ba5d7ad0eaeff996372ebf374"
+      }
+    },
+    {
+      "name": "private-live-json-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 107.70804586075246,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 275,
+        "sha256": "e4be2b6e1b25b5ee32dc2ce5d48c991633856c6bbf12ef803b41d6d87ac1655e"
+      }
+    },
+    {
+      "name": "private-io-errors",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_owner_io_error_bridge"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 0,
+      "failure": null,
+      "seconds": 24.902358633000404,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 293,
+        "sha256": "93e0762bc8e997f675bdf91e348fbd552f188739b11a3f973fd71687873a630f"
+      }
+    },
+    {
+      "name": "private-resource-custody",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_private_resource_custody_v3"
+      ],
+      "cwd": "/home/qq/chain-90ce-static384",
+      "exit_code": 1,
+      "failure": null,
+      "seconds": 11.279309452045709,
+      "timeout_seconds": 900,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 1509,
+        "sha256": "60b7e5d01873b9833f5d7d36403bc546a80c6502b531406bf7680f0b8883c9c1"
+      }
+    }
+  ]
+}

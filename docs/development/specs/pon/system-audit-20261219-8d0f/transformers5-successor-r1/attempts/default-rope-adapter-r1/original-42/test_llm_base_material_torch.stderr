@@ -1,0 +1,30 @@
+test_actual_rope_and_rms_config_changes_are_refused (__main__.ActualBaseMaterialTests.test_actual_rope_and_rms_config_changes_are_refused) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 12675.09it/s]
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 8683.86it/s]
+ok
+test_make_contract_uses_loaded_configuration_even_after_source_directory_removal (__main__.ActualBaseMaterialTests.test_make_contract_uses_loaded_configuration_even_after_source_directory_removal) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 8241.75it/s]
+ok
+test_real_bytes_loading_matches_original_path_loader_and_forward (__main__.ActualBaseMaterialTests.test_real_bytes_loading_matches_original_path_loader_and_forward) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 4115.36it/s]
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 6099.60it/s]
+FAIL
+test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer (__main__.ActualBaseMaterialTests.test_replaced_all_disk_members_cannot_change_captured_model_or_tokenizer) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 8246.17it/s]
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 9021.77it/s]
+ok
+test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change (__main__.ActualBaseMaterialTests.test_unchanged_vocab_size_and_template_do_not_hide_loaded_tokenizer_change) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 13455.04it/s]
+ok
+test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered (__main__.ActualBaseMaterialTests.test_undeclared_adapter_template_index_and_pickle_files_are_never_discovered) ... Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 9630.00it/s]
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 6977.82it/s]
+ok
+test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor (__main__.ActualBaseMaterialTests.test_wrong_bf16_inventory_and_nonfinite_refuse_before_model_constructor) ... ok
+
+======================================================================
+FAIL: test_real_bytes_loading_matches_original_path_loader_and_forward (__main__.ActualBaseMaterialTests.test_real_bytes_loading_matches_original_path_loader_and_forward)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts/test_llm_base_material_torch.py", line 113, in test_real_bytes_loading_matches_original_path_loader_and_forward
+    self.assertEqual(base._tokenizer_state(tokenizer), base._tokenizer_state(original_tokenizer))
+AssertionError: b'{"a[431 chars]der":null,"model":{"type":"WordLevel","unk_tok[1103 chars]ht"}' != b'{"a[431 chars]der":{"add_prefix_space":true,"trim_offsets":t[1362 chars]ht"}'
+
+----------------------------------------------------------------------
+Ran 7 tests in 15.698s
+
+FAILED (failures=1)

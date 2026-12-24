@@ -1,0 +1,287 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_retry_config_v2
+fn f0(input:readbuf,output:mutbuf,metadata:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,metadata:mutbuf)
+  metadata_size:usize = buffer.len(metadata)
+  expected_size:usize = const() {"value":36}
+  exact:bool = compare.eq(metadata_size,expected_size)
+  branch exact header(input,output,metadata) malformed()
+block header(hi:readbuf,ho:mutbuf,hm:mutbuf)
+  magic_at:usize = const() {"value":0}
+  magic:u64 = call(hm,magic_at) {"function":"nc_word"}
+  expected_magic:u64 = const() {"value":3616443484304789079}
+  magic_ok:bool = compare.eq(magic,expected_magic)
+  width_at:usize = const() {"value":8}
+  cli_at:usize = const() {"value":9}
+  env_at:usize = const() {"value":10}
+  reserved_at:usize = const() {"value":11}
+  width:u8 = buffer.load(hm,width_at)
+  cli_tag:u8 = buffer.load(hm,cli_at)
+  env_tag:u8 = buffer.load(hm,env_at)
+  reserved:u8 = buffer.load(hm,reserved_at)
+  narrow_value:u8 = const() {"value":32}
+  wide_value:u8 = const() {"value":64}
+  one_tag:u8 = const() {"value":1}
+  zero_tag:u8 = const() {"value":0}
+  narrow:bool = compare.eq(width,narrow_value)
+  wide:bool = compare.eq(width,wide_value)
+  width_ok:bool = bool.or(narrow,wide)
+  cli_ok:bool = compare.le(cli_tag,one_tag)
+  env_ok:bool = compare.le(env_tag,one_tag)
+  reserved_ok:bool = compare.eq(reserved,zero_tag)
+  a:bool = bool.and(magic_ok,width_ok)
+  b:bool = bool.and(cli_ok,env_ok)
+  c:bool = bool.and(a,b)
+  shape_ok:bool = bool.and(c,reserved_ok)
+  have_cli:bool = compare.eq(cli_tag,one_tag)
+  have_env:bool = compare.eq(env_tag,one_tag)
+  branch shape_ok numbers(hi,ho,hm,narrow,have_cli,have_env) malformed()
+block numbers(ni:readbuf,no:mutbuf,nm:mutbuf,n32:bool,nc:bool,ne:bool)
+  value_at:usize = const() {"value":12}
+  default_at:usize = const() {"value":20}
+  minimum_at:usize = const() {"value":28}
+  cli:u64 = call(nm,value_at) {"function":"nc_word"}
+  default:u64 = call(nm,default_at) {"function":"nc_word"}
+  minimum:u64 = call(nm,minimum_at) {"function":"nc_word"}
+  small_cap:u64 = const() {"value":4294967295}
+  large_cap:u64 = const() {"value":18446744073709551615}
+  cap:u64 = select(n32,small_cap,large_cap)
+  first_bits:u64 = bit.or(cli,default)
+  all_bits:u64 = bit.or(first_bits,minimum)
+  numbers_width_ok:bool = compare.le(all_bits,cap)
+  zero:u64 = const() {"value":0}
+  unused_cli_zero:bool = compare.eq(cli,zero)
+  canonical_cli:bool = bool.or(nc,unused_cli_zero)
+  input_size:usize = buffer.len(ni)
+  empty_extent:usize = const() {"value":0}
+  input_empty:bool = compare.eq(input_size,empty_extent)
+  canonical_env:bool = bool.or(ne,input_empty)
+  presence_ok:bool = bool.and(canonical_cli,canonical_env)
+  numbers_shape_ok:bool = bool.and(numbers_width_ok,presence_ok)
+  branch numbers_shape_ok precedence(ni,no,nc,ne,cli,default,minimum,cap) malformed()
+block precedence(pi:readbuf,po:mutbuf,pc:bool,pe:bool,pv:u64,pd:u64,pm:u64,pl:u64)
+  at_minimum:bool = compare.ge(pv,pm)
+  cli_wins:bool = bool.and(pc,at_minimum)
+  branch cli_wins emit(po,pv) environment(pi,po,pe,pd,pm,pl)
+block environment(ei:readbuf,eo:mutbuf,ep:bool,ed:u64,em:u64,ec:u64)
+  branch ep validate(ei,eo,ed,em,ec) emit(eo,ed)
+block validate(vi:readbuf,vo:mutbuf,vd:u64,vm:u64,vc:u64)
+  size:usize = buffer.len(vi)
+  extent:u64 = int.cast(size) {"mode":"wrap"}
+  start:u64 = const() {"value":0}
+  validity:u64 = call(vi,start,extent) {"function":"value_utf8"}
+  yes:u64 = const() {"value":1}
+  valid:bool = compare.eq(validity,yes)
+  branch valid resolve(vi,vo,extent,vd,vm,vc) malformed()
+block resolve(ri:readbuf,ro:mutbuf,re:u64,rd:u64,rm:u64,rc:u64)
+  selected:u64 = call(ri,re,rd,rm,rc) {"function":"nc_resolve"}
+  jump emit(ro,selected)
+block emit(wo:mutbuf,wv:u64)
+  capacity:usize = buffer.len(wo)
+  required:usize = const() {"value":8}
+  enough:bool = compare.ge(capacity,required)
+  first:usize = const() {"value":0}
+  branch enough write(wo,first,wv) insufficient()
+block write(oo:mutbuf,op:usize,ov:u64)
+  byte:u8 = int.cast(ov) {"mode":"wrap"}
+  _ = buffer.store(oo,op,byte)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(op,one)
+  end:usize = const() {"value":8}
+  complete:bool = compare.eq(next,end)
+  bits:u64 = const() {"value":8}
+  rest:u64 = int.shr.checked(ov,bits)
+  branch complete success() write(oo,next,rest)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+block insufficient()
+  short:u32 = const() {"value":102}
+  ret(short)
+end
+
+fn nc_word(metadata:mutbuf,start:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(metadata:mutbuf,start:usize)
+  eight:usize = const() {"value":8}
+  end:usize = int.add.checked(start,eight)
+  zero:u64 = const() {"value":0}
+  jump read(metadata,start,end,zero)
+block read(ri:mutbuf,rs:usize,rp:usize,rv:u64)
+  one:usize = const() {"value":1}
+  prior:usize = int.sub.checked(rp,one)
+  raw:u8 = buffer.load(ri,prior)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  eight_bits:u64 = const() {"value":8}
+  shifted:u64 = int.shl.checked(rv,eight_bits)
+  word:u64 = bit.or(shifted,byte)
+  complete:bool = compare.eq(prior,rs)
+  branch complete result(word) read(ri,rs,prior,word)
+block result(value:u64)
+  ret(value)
+end
+
+fn nc_resolve(input:readbuf,end:u64,default:u64,minimum:u64,cap:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,end:u64,default:u64,minimum:u64,cap:u64)
+  ten:u64 = const() {"value":10}
+  cutoff:u64 = int.div.checked(cap,ten)
+  scaled_cutoff:u64 = int.mul.checked(cutoff,ten)
+  last_digit:u64 = int.sub.checked(cap,scaled_cutoff)
+  zero:u64 = const() {"value":0}
+  initial:u8 = const() {"value":0}
+  jump scan(input,zero,end,default,minimum,cutoff,last_digit,zero,initial)
+block scan(si:readbuf,sp:u64,se:u64,sd:u64,sm:u64,sc:u64,sl:u64,sv:u64,ss:u8)
+  finished:bool = compare.eq(sp,se)
+  branch finished accept(sv,ss,sm,sd) scalar(si,sp,se,sd,sm,sc,sl,sv,ss)
+block scalar(ci:readbuf,cp:u64,ce:u64,cd:u64,cm:u64,cc:u64,cl:u64,cv:u64,cs:u8)
+  point:u64 = call(ci,cp) {"function":"or_character"}
+  width:u64 = call(ci,cp) {"function":"or_char_size"}
+  next:u64 = int.add.checked(cp,width)
+  ignored:u64 = call(point) {"function":"mo_ignored"}
+  yes:u64 = const() {"value":1}
+  discard:bool = compare.eq(ignored,yes)
+  branch discard scan(ci,next,ce,cd,cm,cc,cl,cv,cs) classify(ci,next,ce,cd,cm,cc,cl,cv,cs,point)
+block classify(ki:readbuf,kp:u64,ke:u64,kd:u64,km:u64,kc:u64,kl:u64,kv:u64,ks:u8,kpoint:u64)
+  white:u64 = call(kpoint) {"function":"or_space"}
+  quote:u64 = call(kpoint) {"function":"nc_quote"}
+  trim_bits:u64 = bit.or(white,quote)
+  trim_zero:u64 = const() {"value":0}
+  trim:bool = compare.ne(trim_bits,trim_zero)
+  branch trim boundary(ki,kp,ke,kd,km,kc,kl,kv,ks) retained(ki,kp,ke,kd,km,kc,kl,kv,ks,kpoint)
+block boundary(bi:readbuf,bp:u64,be:u64,bd:u64,bm:u64,bc:u64,bl:u64,bv:u64,bs:u8)
+  boundary_plus_state:u8 = const() {"value":1}
+  boundary_digit_state:u8 = const() {"value":2}
+  boundary_plus_tail:u8 = const() {"value":3}
+  boundary_digit_tail:u8 = const() {"value":4}
+  after_plus:bool = compare.eq(bs,boundary_plus_state)
+  after_digit:bool = compare.eq(bs,boundary_digit_state)
+  with_plus_tail:u8 = select(after_plus,boundary_plus_tail,bs)
+  boundary_state:u8 = select(after_digit,boundary_digit_tail,with_plus_tail)
+  jump scan(bi,bp,be,bd,bm,bc,bl,bv,boundary_state)
+block retained(ti:readbuf,tp:u64,te:u64,td:u64,tm:u64,tc:u64,tl:u64,tv:u64,ts:u8,tpoint:u64)
+  tail_begin:u8 = const() {"value":3}
+  interior_trim:bool = compare.ge(ts,tail_begin)
+  branch interior_trim fallback(td) token(ti,tp,te,td,tm,tc,tl,tv,ts,tpoint)
+block token(ni:readbuf,np:u64,ne:u64,nd:u64,nm:u64,nc:u64,nl:u64,nv:u64,ns:u8,npoint:u64)
+  plus_ascii:u64 = const() {"value":43}
+  plus_full:u64 = const() {"value":65291}
+  ascii_plus:bool = compare.eq(npoint,plus_ascii)
+  full_plus:bool = compare.eq(npoint,plus_full)
+  plus:bool = bool.or(ascii_plus,full_plus)
+  leading:u8 = const() {"value":0}
+  at_start:bool = compare.eq(ns,leading)
+  allowed_plus:bool = bool.and(plus,at_start)
+  token_plus_state:u8 = const() {"value":1}
+  branch allowed_plus scan(ni,np,ne,nd,nm,nc,nl,nv,token_plus_state) digit_shape(ni,np,ne,nd,nm,nc,nl,nv,npoint)
+block digit_shape(di:readbuf,dp:u64,de:u64,dd:u64,dm:u64,dc:u64,dl:u64,dv:u64,dpoint:u64)
+  ascii_zero:u64 = const() {"value":48}
+  ascii_nine:u64 = const() {"value":57}
+  full_zero:u64 = const() {"value":65296}
+  full_nine:u64 = const() {"value":65305}
+  ascii_low:bool = compare.ge(dpoint,ascii_zero)
+  ascii_high:bool = compare.le(dpoint,ascii_nine)
+  ascii:bool = bool.and(ascii_low,ascii_high)
+  full_low:bool = compare.ge(dpoint,full_zero)
+  full_high:bool = compare.le(dpoint,full_nine)
+  full:bool = bool.and(full_low,full_high)
+  is_digit:bool = bool.or(ascii,full)
+  base:u64 = select(ascii,ascii_zero,full_zero)
+  branch is_digit digit(di,dp,de,dd,dm,dc,dl,dv,dpoint,base) fallback(dd)
+block digit(gi:readbuf,gp:u64,ge:u64,gd:u64,gm:u64,gc:u64,gl:u64,gv:u64,gpoint:u64,gbase:u64)
+  digit:u64 = int.sub.checked(gpoint,gbase)
+  below:bool = compare.lt(gv,gc)
+  equal:bool = compare.eq(gv,gc)
+  last_fits:bool = compare.le(digit,gl)
+  exact:bool = bool.and(equal,last_fits)
+  fits:bool = bool.or(below,exact)
+  branch fits accumulate(gi,gp,ge,gd,gm,gc,gl,gv,digit) fallback(gd)
+block accumulate(ai:readbuf,ap:u64,ae:u64,ad:u64,am:u64,ac:u64,al:u64,av:u64,an:u64)
+  acc_ten:u64 = const() {"value":10}
+  scaled:u64 = int.mul.checked(av,acc_ten)
+  acc_value:u64 = int.add.checked(scaled,an)
+  acc_digit_state:u8 = const() {"value":2}
+  jump scan(ai,ap,ae,ad,am,ac,al,acc_value,acc_digit_state)
+block accept(accept_value:u64,accept_state:u8,accept_minimum:u64,accept_default:u64)
+  accept_digit_state:u8 = const() {"value":2}
+  accept_digit_tail:u8 = const() {"value":4}
+  digits:bool = compare.eq(accept_state,accept_digit_state)
+  tail:bool = compare.eq(accept_state,accept_digit_tail)
+  seen_digits:bool = bool.or(digits,tail)
+  large_enough:bool = compare.ge(accept_value,accept_minimum)
+  accepted:bool = bool.and(seen_digits,large_enough)
+  selected:u64 = select(accepted,accept_value,accept_default)
+  ret(selected)
+block fallback(default_value:u64)
+  ret(default_value)
+end
+
+fn nc_quote(point:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(point:u64)
+  quote_0:u64 = const() {"value":34}
+  match_0:bool = compare.eq(point,quote_0)
+  quote_1:u64 = const() {"value":39}
+  match_1:bool = compare.eq(point,quote_1)
+  any_1:bool = bool.or(match_0,match_1)
+  quote_2:u64 = const() {"value":96}
+  match_2:bool = compare.eq(point,quote_2)
+  any_2:bool = bool.or(any_1,match_2)
+  quote_3:u64 = const() {"value":8220}
+  match_3:bool = compare.eq(point,quote_3)
+  any_3:bool = bool.or(any_2,match_3)
+  quote_4:u64 = const() {"value":8221}
+  match_4:bool = compare.eq(point,quote_4)
+  any_4:bool = bool.or(any_3,match_4)
+  quote_5:u64 = const() {"value":8216}
+  match_5:bool = compare.eq(point,quote_5)
+  any_5:bool = bool.or(any_4,match_5)
+  quote_6:u64 = const() {"value":8217}
+  match_6:bool = compare.eq(point,quote_6)
+  any_6:bool = bool.or(any_5,match_6)
+  quote_7:u64 = const() {"value":171}
+  match_7:bool = compare.eq(point,quote_7)
+  any_7:bool = bool.or(any_6,match_7)
+  quote_8:u64 = const() {"value":187}
+  match_8:bool = compare.eq(point,quote_8)
+  any_8:bool = bool.or(any_7,match_8)
+  quote_9:u64 = const() {"value":8249}
+  match_9:bool = compare.eq(point,quote_9)
+  any_9:bool = bool.or(any_8,match_9)
+  quote_10:u64 = const() {"value":8250}
+  match_10:bool = compare.eq(point,quote_10)
+  any_10:bool = bool.or(any_9,match_10)
+  quote_11:u64 = const() {"value":12296}
+  match_11:bool = compare.eq(point,quote_11)
+  any_11:bool = bool.or(any_10,match_11)
+  quote_12:u64 = const() {"value":12297}
+  match_12:bool = compare.eq(point,quote_12)
+  any_12:bool = bool.or(any_11,match_12)
+  quote_13:u64 = const() {"value":12298}
+  match_13:bool = compare.eq(point,quote_13)
+  any_13:bool = bool.or(any_12,match_13)
+  quote_14:u64 = const() {"value":12299}
+  match_14:bool = compare.eq(point,quote_14)
+  any_14:bool = bool.or(any_13,match_14)
+  quote_15:u64 = const() {"value":10216}
+  match_15:bool = compare.eq(point,quote_15)
+  any_15:bool = bool.or(any_14,match_15)
+  quote_16:u64 = const() {"value":10217}
+  match_16:bool = compare.eq(point,quote_16)
+  any_16:bool = bool.or(any_15,match_16)
+  quote_17:u64 = const() {"value":12300}
+  match_17:bool = compare.eq(point,quote_17)
+  any_17:bool = bool.or(any_16,match_17)
+  quote_18:u64 = const() {"value":12301}
+  match_18:bool = compare.eq(point,quote_18)
+  any_18:bool = bool.or(any_17,match_18)
+  quote_19:u64 = const() {"value":12302}
+  match_19:bool = compare.eq(point,quote_19)
+  any_19:bool = bool.or(any_18,match_19)
+  quote_20:u64 = const() {"value":12303}
+  match_20:bool = compare.eq(point,quote_20)
+  any_20:bool = bool.or(any_19,match_20)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  value:u64 = select(any_20,yes,no)
+  ret(value)
+end

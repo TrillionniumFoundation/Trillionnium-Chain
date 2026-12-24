@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "scripts.ci.test_project_boundary",
+    "scripts.ci.test_ci_source_integrity",
+    "scripts.ci.test_integration_push_source",
+    "-v"
+  ],
+  "exit_code": 1,
+  "stdout": "stdout.txt",
+  "stderr": "stderr.txt"
+}

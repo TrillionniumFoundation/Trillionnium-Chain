@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,time\nfrom pathlib import Path\nout=Path(\"/home/qian-qi/chain-hia-913b-current-convergence-eof-worker-qualification-r1\")\nserial=Path(\"/home/qian-qi/chain-hia-913b-current-convergence-eof-execute-worker-r1/result.json\")\nlast=None\nfor tick in range(4320):\n profiles={};suites={};active=[]\n if out.is_dir():\n  for d in sorted(out.iterdir()):\n   if not d.is_dir() or d.name==\"commands\":continue\n   completed=d/\"result.json\"\n   try:\n    if completed.is_file():\n     r=json.loads(completed.read_bytes())\n     if r.get(\"mode\")==d.name:profiles[d.name]={\"status\":r.get(\"status\"),\"actual_images\":len(r.get(\"actual_image_identities\",{}))}\n    found=list(d.glob(\"*-suite.json\"))\n    for p in sorted(found):\n     r=json.loads(p.read_bytes());e=r.get(\"execution\",{})\n     suites[d.name+\"/\"+p.stem]={\"status\":e.get(\"status\"),\"complete_roster_executed\":e.get(\"complete_roster_executed\"),\"passed\":e.get(\"passed\")}\n    if found and d.name not in profiles:active.append(d.name)\n   except (ValueError,OSError):pass\n state={\"phase\":\"worker\",\"completed_profiles\":len(profiles),\"completed_suites\":len(suites),\"actual_rust_tests\":sum(r[\"passed\"] for r in suites.values() if type(r[\"passed\"]) is int),\"profiles\":profiles,\"active_profiles_with_completed_suites\":active,\"all_completed_suites_pass\":all(r[\"status\"]==\"PASS\" and r[\"complete_roster_executed\"] is True for r in suites.values())}\n if serial.is_file():\n  try:\n   r=json.loads(serial.read_bytes());state[\"serial_status\"]=r[\"status\"];state[\"serial_exit_code\"]=r.get(\"exit_code\");state[\"finished\"]=True\n  except (ValueError,OSError):pass\n if state!=last:\n  print(json.dumps(state,sort_keys=True),flush=True);last=state\n if state.get(\"finished\"):break\n time.sleep(10)\nelse:print(json.dumps({\"observer_elapsed_limit\":True,\"qualification_inferred\":False}),flush=True)\n"
+    ],
+    "created_unix_ms": 1798079442816,
+    "cwd": "/home/qian-qi",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a5e2ef80-d253-177a9",
+    "idempotency_key": "chain-913b-p0-eof-worker-live-profile-observer-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a5e2ef80-d253-177a9",
+    "request_digest": "ba110d4e589edcd06a761ea6b5ca72264c9698b8f9ed8a12554db76e9a9f9daf",
+    "request_fingerprint": 13407512195804093648,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a5e2ef80-d253-177a9"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a5e2ef80-d253-177a9"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

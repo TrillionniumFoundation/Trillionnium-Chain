@@ -1,0 +1,263 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  code:u32 = call(input,output,scratch) {"function":"rfm_validate"}
+  ret(code)
+end
+fn rfm_validate(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  header:usize = const() {"value":72}
+  enough:bool = compare.ge(n,header)
+  branch enough frame(input,output,scratch,n,header) frame_error()
+block frame(r_f:readbuf,o_f:mutbuf,w_f:mutbuf,n_f:usize,h_f:usize)
+  start:usize = const() {"value":0}
+  flags_at:usize = const() {"value":8}
+  magic:u64 = call(r_f,start) {"function":"rfv_read64"}
+  flags:u64 = call(r_f,flags_at) {"function":"rfv_read64"}
+  expected:u64 = const() {"value":3544385890753596498}
+  one:u64 = const() {"value":1}
+  known:bool = compare.eq(magic,expected)
+  flags_ok:bool = compare.le(flags,one)
+  payload:usize = int.sub.checked(n_f,h_f)
+  mask:usize = const() {"value":31}
+  low:usize = bit.and(payload,mask)
+  aligned:bool = compare.eq(low,start)
+  header_ok:bool = bool.and(known,flags_ok)
+  okay:bool = bool.and(header_ok,aligned)
+  branch okay schema(r_f,o_f,w_f,n_f,payload,flags) frame_error()
+block schema(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:usize,p_s:usize,tag_s:u64)
+  valid_tag:u64 = const() {"value":1}
+  correct:bool = compare.eq(tag_s,valid_tag)
+  branch correct numbers(r_s,o_s,w_s,n_s,p_s) committee_error()
+block numbers(r_num:readbuf,o_num:mutbuf,w_num:mutbuf,n_num:usize,p_num:usize)
+  epoch_at:usize = const() {"value":48}
+  fault_at:usize = const() {"value":56}
+  quorum_at:usize = const() {"value":64}
+  epoch:u64 = call(r_num,epoch_at) {"function":"rfv_read64"}
+  fault:u64 = call(r_num,fault_at) {"function":"rfv_read64"}
+  quorum:u64 = call(r_num,quorum_at) {"function":"rfv_read64"}
+  ceiling:u64 = const() {"value":9223372036854775807}
+  positive:u64 = const() {"value":1}
+  epoch_ok:bool = compare.le(epoch,ceiling)
+  fault_ok:bool = compare.le(fault,ceiling)
+  quorum_hi:bool = compare.le(quorum,ceiling)
+  quorum_lo:bool = compare.ge(quorum,positive)
+  ef:bool = bool.and(epoch_ok,fault_ok)
+  qq:bool = bool.and(quorum_hi,quorum_lo)
+  integers:bool = bool.and(ef,qq)
+  branch integers count(r_num,o_num,w_num,n_num,p_num,epoch,fault,quorum) integer_error()
+block count(r_n:readbuf,o_n:mutbuf,w_n:mutbuf,n_n:usize,p_n:usize,e_n:u64,f_n:u64,q_n:u64)
+  shift:usize = const() {"value":5}
+  count_s:usize = int.shr.checked(p_n,shift)
+  one_s:usize = const() {"value":1}
+  max_s:usize = const() {"value":32}
+  has_members:bool = compare.ge(count_s,one_s)
+  bounded:bool = compare.le(count_s,max_s)
+  members_ok:bool = bool.and(has_members,bounded)
+  count_u:u64 = int.cast(count_s) {"mode":"wrap"}
+  branch members_ok scratch_gate(r_n,o_n,w_n,n_n,e_n,f_n,q_n,count_u) committee_error()
+block scratch_gate(r_sc:readbuf,o_sc:mutbuf,w_sc:mutbuf,n_sc:usize,e_sc:u64,f_sc:u64,q_sc:u64,count_sc:u64)
+  required:usize = const() {"value":140800}
+  available:usize = buffer.len(w_sc)
+  adequate:bool = compare.ge(available,required)
+  branch adequate initialize(r_sc,o_sc,w_sc,n_sc,e_sc,f_sc,q_sc,count_sc) scratch_error()
+block initialize(r_i:readbuf,o_i:mutbuf,w_i:mutbuf,n_i:usize,e_i:u64,f_i:u64,q_i:u64,count_i:u64)
+  _initialized:u32 = call(w_i) {"function":"ed_init"}
+  first:usize = const() {"value":72}
+  zero:usize = const() {"value":0}
+  jump key(r_i,o_i,w_i,n_i,e_i,f_i,q_i,count_i,first,zero)
+block key(r_k:readbuf,o_k:mutbuf,w_k:mutbuf,n_k:usize,e_k:u64,f_k:u64,q_k:u64,count_k:u64,current:usize,previous:usize)
+  encoded:usize = const() {"value":140160}
+  point:usize = const() {"value":134400}
+  _copied:usize = call(r_k,w_k,current,encoded) {"function":"rfs_copy32"}
+  decode:u32 = call(w_k,point,encoded) {"function":"ed_point_decode"}
+  success:u32 = const() {"value":0}
+  valid_point:bool = compare.eq(decode,success)
+  branch valid_point strength(r_k,o_k,w_k,n_k,e_k,f_k,q_k,count_k,current,previous) committee_error()
+block strength(r_st:readbuf,o_st:mutbuf,w_st:mutbuf,n_st:usize,e_st:u64,f_st:u64,q_st:u64,count_st:u64,current_st:usize,previous_st:usize)
+  point_st:usize = const() {"value":134400}
+  weak:bool = call(w_st,point_st) {"function":"ed_is_weak"}
+  branch weak committee_error() order(r_st,o_st,w_st,n_st,e_st,f_st,q_st,count_st,current_st,previous_st)
+block order(r_or:readbuf,o_or:mutbuf,w_or:mutbuf,n_or:usize,e_or:u64,f_or:u64,q_or:u64,count_or:u64,current_or:usize,previous_or:usize)
+  no_previous:usize = const() {"value":0}
+  first_key:bool = compare.eq(previous_or,no_previous)
+  branch first_key advance(r_or,o_or,w_or,n_or,e_or,f_or,q_or,count_or,current_or) compare_order(r_or,o_or,w_or,n_or,e_or,f_or,q_or,count_or,current_or,previous_or)
+block compare_order(r_co:readbuf,o_co:mutbuf,w_co:mutbuf,n_co:usize,e_co:u64,f_co:u64,q_co:u64,count_co:u64,current_co:usize,previous_co:usize)
+  ascending:bool = call(r_co,previous_co,current_co) {"function":"rfq_key_less"}
+  branch ascending advance(r_co,o_co,w_co,n_co,e_co,f_co,q_co,count_co,current_co) committee_error()
+block advance(r_a:readbuf,o_a:mutbuf,w_a:mutbuf,n_a:usize,e_a:u64,f_a:u64,q_a:u64,count_a:u64,current_a:usize)
+  width:usize = const() {"value":32}
+  next:usize = int.add.checked(current_a,width)
+  more:bool = compare.lt(next,n_a)
+  branch more key(r_a,o_a,w_a,n_a,e_a,f_a,q_a,count_a,next,current_a) policy_bounds(r_a,o_a,w_a,n_a,e_a,f_a,q_a,count_a)
+block policy_bounds(r_b:readbuf,o_b:mutbuf,w_b:mutbuf,n_b:usize,e_b:u64,f_b:u64,q_b:u64,count_b:u64)
+  small_f:bool = compare.lt(f_b,count_b)
+  small_q:bool = compare.le(q_b,count_b)
+  bounded_policy:bool = bool.and(small_f,small_q)
+  branch bounded_policy policy(r_b,o_b,w_b,n_b,e_b,f_b,q_b,count_b) committee_error()
+block policy(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,n_p:usize,e_p:u64,f_p:u64,q_p:u64,count_p:u64)
+  three:u64 = const() {"value":3}
+  two:u64 = const() {"value":2}
+  three_f:u64 = int.mul.checked(f_p,three)
+  two_q:u64 = int.mul.checked(q_p,two)
+  n_plus_f:u64 = int.add.checked(count_p,f_p)
+  n_minus_f:u64 = int.sub.checked(count_p,f_p)
+  resilient:bool = compare.gt(count_p,three_f)
+  overlap:bool = compare.gt(two_q,n_plus_f)
+  reachable:bool = compare.le(q_p,n_minus_f)
+  first_two:bool = bool.and(resilient,overlap)
+  safe:bool = bool.and(first_two,reachable)
+  branch safe output_gate(r_p,o_p,w_p,n_p,e_p,f_p,q_p,count_p) committee_error()
+block output_gate(r_out:readbuf,o_out:mutbuf,w_out:mutbuf,n_out:usize,e_out:u64,f_out:u64,q_out:u64,count_out:u64)
+  need_out:usize = const() {"value":88}
+  available_out:usize = buffer.len(o_out)
+  enough_out:bool = compare.ge(available_out,need_out)
+  branch enough_out digest(r_out,o_out,w_out,n_out,e_out,f_out,q_out,count_out) output_error()
+block digest(r_d:readbuf,o_d:mutbuf,w_d:mutbuf,n_d:usize,e_d:u64,f_d:u64,q_d:u64,count_d:u64)
+  start_json:usize = const() {"value":1536}
+  end_json:usize = call(r_d,w_d,start_json,n_d,e_d,f_d,q_d) {"function":"rfm_canonical"}
+  _hashed:usize = call(w_d,start_json,end_json) {"function":"rfb_hash"}
+  zero_out:usize = const() {"value":0}
+  genesis_at:usize = const() {"value":16}
+  hash_at:usize = const() {"value":1280}
+  hash_out:usize = const() {"value":32}
+  epoch_out:usize = const() {"value":64}
+  word_width:usize = const() {"value":8}
+  _genesis:usize = call(r_d,o_d,genesis_at,zero_out) {"function":"rfs_copy32"}
+  _digest:usize = call(w_d,o_d,hash_at,hash_out) {"function":"rfb_copy32"}
+  next_epoch:usize = call(o_d,epoch_out,e_d,word_width) {"function":"rfv_put"}
+  next_q:usize = call(o_d,next_epoch,q_d,word_width) {"function":"rfv_put"}
+  _end:usize = call(o_d,next_q,count_d,word_width) {"function":"rfv_put"}
+  final_success:u32 = const() {"value":0}
+  ret(final_success)
+block frame_error()
+  frame_code:u32 = const() {"value":1}
+  ret(frame_code)
+block output_error()
+  output_code:u32 = const() {"value":2}
+  ret(output_code)
+block scratch_error()
+  scratch_code:u32 = const() {"value":3}
+  ret(scratch_code)
+block integer_error()
+  integer_code:u32 = const() {"value":16}
+  ret(integer_code)
+block committee_error()
+  committee_code:u32 = const() {"value":17}
+  ret(committee_code)
+end
+fn rfm_canonical(r:readbuf,w:mutbuf,start:usize,end:usize,epoch:u64,fault:u64,quorum:u64) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,start:usize,end:usize,epoch:u64,fault:u64,quorum:u64)
+  a:usize = call(w,start) {"function":"rfm_literal0"}
+  epoch_digits:usize = call(epoch) {"function":"rfv_digits"}
+  b:usize = call(w,a,epoch,epoch_digits) {"function":"rfv_decimal"}
+  c:usize = call(w,b) {"function":"rfm_literal1"}
+  fault_digits:usize = call(fault) {"function":"rfv_digits"}
+  d:usize = call(w,c,fault,fault_digits) {"function":"rfv_decimal"}
+  e:usize = call(w,d) {"function":"rfm_literal2"}
+  genesis_at:usize = const() {"value":16}
+  f:usize = call(r,w,genesis_at,e) {"function":"rfv_hex32"}
+  g:usize = call(w,f) {"function":"rfm_literal3"}
+  first_key:usize = const() {"value":72}
+  jump members(r,w,g,end,quorum,first_key)
+block members(r_m:readbuf,w_m:mutbuf,pos_m:usize,end_m:usize,q_m:u64,cursor_m:usize)
+  quote:u64 = const() {"value":34}
+  width:usize = const() {"value":1}
+  opened:usize = call(w_m,pos_m,quote,width) {"function":"rfv_put"}
+  encoded:usize = call(r_m,w_m,cursor_m,opened) {"function":"rfv_hex32"}
+  closed:usize = call(w_m,encoded,quote,width) {"function":"rfv_put"}
+  key_width:usize = const() {"value":32}
+  next_key:usize = int.add.checked(cursor_m,key_width)
+  more:bool = compare.lt(next_key,end_m)
+  branch more comma(r_m,w_m,closed,end_m,q_m,next_key) suffix(w_m,closed,q_m)
+block comma(r_c:readbuf,w_c:mutbuf,pos_c:usize,end_c:usize,q_c:u64,next_c:usize)
+  comma_byte:u64 = const() {"value":44}
+  width_c:usize = const() {"value":1}
+  after_comma:usize = call(w_c,pos_c,comma_byte,width_c) {"function":"rfv_put"}
+  jump members(r_c,w_c,after_comma,end_c,q_c,next_c)
+block suffix(w_s:mutbuf,pos_s:usize,q_s:u64)
+  after_members:usize = call(w_s,pos_s) {"function":"rfm_literal4"}
+  q_digits:usize = call(q_s) {"function":"rfv_digits"}
+  after_q:usize = call(w_s,after_members,q_s,q_digits) {"function":"rfv_decimal"}
+  finish:usize = call(w_s,after_q) {"function":"rfm_literal5"}
+  ret(finish)
+end
+fn rfm_literal0(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":5495889274799542868}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":8}
+  bytes8:u64 = const() {"value":5641117168508813637}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  width16:usize = const() {"value":8}
+  bytes16:u64 = const() {"value":3627136411582942273}
+  next16:usize = call(w,next8,bytes16,width16) {"function":"rfv_put"}
+  width24:usize = const() {"value":8}
+  bytes24:u64 = const() {"value":7521978331162639104}
+  next24:usize = call(w,next16,bytes24,width24) {"function":"rfv_put"}
+  width32:usize = const() {"value":2}
+  bytes32:u64 = const() {"value":14882}
+  next32:usize = call(w,next24,bytes32,width32) {"function":"rfv_put"}
+  ret(next32)
+end
+fn rfm_literal1(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":6878241782302646828}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":7}
+  bytes8:u64 = const() {"value":16363363394482018}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  ret(next8)
+end
+fn rfm_literal2(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":7598528521126224428}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":4}
+  bytes8:u64 = const() {"value":574235251}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  ret(next8)
+end
+fn rfm_literal3(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":7305521827938446370}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":5}
+  bytes8:u64 = const() {"value":391817360242}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  ret(next8)
+end
+fn rfm_literal4(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":8462949199982505053}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":3}
+  bytes8:u64 = const() {"value":3809901}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  ret(next8)
+end
+fn rfm_literal5(w:mutbuf,start:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,start:usize)
+  width0:usize = const() {"value":8}
+  bytes0:u64 = const() {"value":7020378893159965228}
+  next0:usize = call(w,start,bytes0,width0) {"function":"rfv_put"}
+  width8:usize = const() {"value":8}
+  bytes8:u64 = const() {"value":3273393942021945890}
+  next8:usize = call(w,next0,bytes8,width8) {"function":"rfv_put"}
+  width16:usize = const() {"value":8}
+  bytes16:u64 = const() {"value":3271147566505158002}
+  next16:usize = call(w,next8,bytes16,width16) {"function":"rfv_put"}
+  width24:usize = const() {"value":8}
+  bytes24:u64 = const() {"value":7310596091285434211}
+  next24:usize = call(w,next16,bytes24,width24) {"function":"rfv_put"}
+  width32:usize = const() {"value":6}
+  bytes32:u64 = const() {"value":137585828965733}
+  next32:usize = call(w,next24,bytes32,width32) {"function":"rfv_put"}
+  ret(next32)
+end

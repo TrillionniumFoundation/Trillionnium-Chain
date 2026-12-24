@@ -1,0 +1,169 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_pair_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"r2_verify_pair"}
+  ret(status)
+end
+
+fn r2_verify_pair(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  minimum:usize = const() {"value":360}
+  maximum:usize = const() {"value":12616}
+  lo:bool = compare.ge(n,minimum)
+  hi:bool = compare.le(n,maximum)
+  range:bool = bool.and(lo,hi)
+  branch range header(r,o,w,n) bad()
+block header(r_h:readbuf,o_h:mutbuf,w_h:mutbuf,n_h:usize)
+  zero:usize = const() {"value":0}
+  tag:u64 = call(r_h,zero) {"function":"rfv_read64"}
+  want:u64 = const() {"value":3544386027739565138}
+  mr:usize = const() {"value":72}
+  ar:usize = const() {"value":80}
+  m:u64 = call(r_h,mr) {"function":"rfv_read64"}
+  a:u64 = call(r_h,ar) {"function":"rfv_read64"}
+  mlo:u64 = const() {"value":96}
+  mhi:u64 = const() {"value":1088}
+  alo:u64 = const() {"value":88}
+  ahi:u64 = const() {"value":5720}
+  m0:bool = compare.ge(m,mlo)
+  m1:bool = compare.le(m,mhi)
+  a0:bool = compare.ge(a,alo)
+  a1:bool = compare.le(a,ahi)
+  mok:bool = bool.and(m0,m1)
+  aok:bool = bool.and(a0,a1)
+  both:bool = bool.and(mok,aok)
+  known:bool = compare.eq(tag,want)
+  valid:bool = bool.and(known,both)
+  branch valid extent(r_h,o_h,w_h,n_h,m,a) bad()
+block extent(r_e:readbuf,o_e:mutbuf,w_e:mutbuf,n_e:usize,m_e:u64,a_e:u64)
+  base:usize = const() {"value":88}
+  min:usize = const() {"value":88}
+  max:usize = const() {"value":5720}
+  mr_e:usize = int.cast(m_e) {"mode":"wrap"}
+  av_e:usize = int.cast(a_e) {"mode":"wrap"}
+  start_a:usize = int.add.checked(base,mr_e)
+  start_c:usize = int.add.checked(start_a,av_e)
+  min_end:usize = int.add.checked(start_c,min)
+  max_end:usize = int.add.checked(start_c,max)
+  enough:bool = compare.ge(n_e,min_end)
+  bounded:bool = compare.le(n_e,max_end)
+  exact:bool = bool.and(enough,bounded)
+  branch exact capacity(r_e,o_e,w_e,n_e,mr_e,start_a,av_e,start_c) bad()
+block capacity(r_c:readbuf,o_c:mutbuf,w_c:mutbuf,n_c:usize,m_c:usize,at_a:usize,len_a:usize,at_c:usize)
+  len_c:usize = int.sub.checked(n_c,at_c)
+  wlen:usize = buffer.len(w_c)
+  olen:usize = buffer.len(o_c)
+  min_w:usize = const() {"value":140800}
+  min_o:usize = const() {"value":24}
+  w_ok:bool = compare.ge(wlen,min_w)
+  o_ok:bool = compare.ge(olen,min_o)
+  fit:bool = bool.and(w_ok,o_ok)
+  branch fit allocate(r_c,o_c,w_c,m_c,at_a,len_a,at_c,len_c) short()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf,m_a:usize,at_a1:usize,len_a1:usize,at_c1:usize,len_c1:usize)
+  needed:usize = const() {"value":16}
+  results:buffer,allocated:bool = buffer.try_new(needed)
+  branch allocated availability(r_a,o_a,w_a,m_a,at_a1,len_a1,at_c1,len_c1,results) no_alloc(results)
+block availability(r_av:readbuf,o_av:mutbuf,w_av:mutbuf,m_av:usize,at_av:usize,len_av:usize,at_cv:usize,len_cv:usize,result_av:buffer)
+  target:mutbuf = borrow.mut(result_av)
+  phase:u64 = const() {"value":0}
+  status:u32 = call(r_av,target,w_av,m_av,at_av,len_av,phase) {"function":"r2_phase"}
+  _ = loan.end(target)
+  zero_av:u32 = const() {"value":0}
+  success_av:bool = compare.eq(status,zero_av)
+  branch success_av commit(r_av,o_av,w_av,m_av,at_cv,len_cv,result_av) refused(result_av,status)
+block commit(r_cm:readbuf,o_cm:mutbuf,w_cm:mutbuf,m_cm:usize,at_cm:usize,len_cm:usize,result_cm:buffer)
+  prev:readbuf = borrow.read(result_cm)
+  count_at:usize = const() {"value":8}
+  availability_count:u64 = call(prev,count_at) {"function":"rfv_read64"}
+  _ = loan.end(prev)
+  next:mutbuf = borrow.mut(result_cm)
+  commit_phase:u64 = const() {"value":1}
+  status_cm:u32 = call(r_cm,next,w_cm,m_cm,at_cm,len_cm,commit_phase) {"function":"r2_phase"}
+  _ = loan.end(next)
+  zero_cm:u32 = const() {"value":0}
+  success_cm:bool = compare.eq(status_cm,zero_cm)
+  branch success_cm publish(o_cm,result_cm,availability_count) refused(result_cm,status_cm)
+block publish(o_pub:mutbuf,result_pub:buffer,count_pub:u64)
+  final:readbuf = borrow.read(result_pub)
+  zero_pub:usize = const() {"value":0}
+  eight_pub:usize = const() {"value":8}
+  view:u64 = call(final,zero_pub) {"function":"rfv_read64"}
+  commit_count:u64 = call(final,eight_pub) {"function":"rfv_read64"}
+  _ = loan.end(final)
+  _ = owner.drop(result_pub)
+  count_at_pub:usize = call(o_pub,zero_pub,view,eight_pub) {"function":"rfv_put"}
+  count_c_at:usize = call(o_pub,count_at_pub,count_pub,eight_pub) {"function":"rfv_put"}
+  _commit_count:usize = call(o_pub,count_c_at,commit_count,eight_pub) {"function":"rfv_put"}
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block refused(owner_r:buffer,code:u32)
+  _ = owner.drop(owner_r)
+  ret(code)
+block no_alloc(owner_n:buffer)
+  _ = owner.drop(owner_n)
+  code_n:u32 = const() {"value":4}
+  ret(code_n)
+block bad()
+  malformed:u32 = const() {"value":1}
+  ret(malformed)
+block short()
+  capfail:u32 = const() {"value":2}
+  ret(capfail)
+end
+fn r2_phase(r:readbuf,o:mutbuf,w:mutbuf,m:usize,at:usize,len:usize,phase:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,m:usize,at:usize,len:usize,phase:u64)
+  header:usize = const() {"value":88}
+  p0:usize = int.add.checked(m,header)
+  total:usize = int.add.checked(p0,len)
+  frame:buffer,allocated:bool = buffer.try_new(total)
+  branch allocated pack(r,o,w,m,at,len,phase,frame,p0,total) alloc_failure(frame)
+block pack(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,m_p:usize,at_p:usize,len_p:usize,phase_p:u64,frame_p:buffer,p0_p:usize,total_p:usize)
+  f:mutbuf = borrow.mut(frame_p)
+  tag:u64 = const() {"value":3544385890703264850}
+  zero:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  input_pins:usize = const() {"value":8}
+  output_pins:usize = const() {"value":16}
+  width_pins:usize = const() {"value":64}
+  roster_size:usize = const() {"value":80}
+  start_roster:usize = const() {"value":88}
+  m64:u64 = int.cast(m_p) {"mode":"wrap"}
+  tag_end:usize = call(f,zero,tag,eight) {"function":"rfv_put"}
+  _phase:usize = call(f,tag_end,phase_p,eight) {"function":"rfv_put"}
+  _pins:usize = call(r_p,f,input_pins,output_pins,width_pins) {"function":"rfc_copy"}
+  _len:usize = call(f,roster_size,m64,eight) {"function":"rfv_put"}
+  _roster:usize = call(r_p,f,start_roster,start_roster,m_p) {"function":"rfc_copy"}
+  _source:usize = call(r_p,f,at_p,p0_p,len_p) {"function":"rfc_copy"}
+  _ = loan.end(f)
+  off:usize = const() {"value":64}
+  typed_bytes:usize = int.sub.checked(total_p,off)
+  typed:buffer,typed_ok:bool = buffer.try_new(typed_bytes)
+  branch typed_ok assemble(o_p,w_p,frame_p,typed) second_failure(frame_p,typed)
+block assemble(o_a:mutbuf,w_a:mutbuf,frame_a:buffer,typed_a:buffer)
+  fr:readbuf = borrow.read(frame_a)
+  typed_w:mutbuf = borrow.mut(typed_a)
+  code_a:u32 = call(fr,typed_w,w_a) {"function":"rfpa_assemble"}
+  _ = loan.end(typed_w)
+  _ = loan.end(fr)
+  _ = owner.drop(frame_a)
+  zero_a:u32 = const() {"value":0}
+  good:bool = compare.eq(code_a,zero_a)
+  branch good verify(o_a,w_a,typed_a) failed(typed_a,code_a)
+block verify(o_v:mutbuf,w_v:mutbuf,typed_v:buffer)
+  actual:readbuf = borrow.read(typed_v)
+  result:u32 = call(actual,o_v,w_v) {"function":"rfc_verify_phase"}
+  _ = loan.end(actual)
+  _ = owner.drop(typed_v)
+  ret(result)
+block failed(typed_f:buffer,code_f:u32)
+  _ = owner.drop(typed_f)
+  ret(code_f)
+block second_failure(frame_f:buffer,empty_f:buffer)
+  _ = owner.drop(empty_f)
+  jump alloc_failure(frame_f)
+block alloc_failure(owner_f:buffer)
+  _ = owner.drop(owner_f)
+  no_mem:u32 = const() {"value":4}
+  ret(no_mem)
+end

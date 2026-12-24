@@ -1,0 +1,49 @@
+{
+  "all_error_equivalence_qualified": false,
+  "build_receipt": {
+    "bytes": 282225,
+    "sha256": "744f982a9410def664071516b21f6f81ad4848f06004636ef795f07a36a8dc9e"
+  },
+  "constant_time_qualified": false,
+  "cross_backend_cache_snapshot_identities_equal": true,
+  "cross_backend_new_native_object_bytes_equal": true,
+  "cross_backend_public_rows_equal": true,
+  "fresh_original_rust_execution": false,
+  "head": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+  "host": "ai395",
+  "image": {
+    "bytes": 2031112,
+    "sha256": "0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5"
+  },
+  "live_public_handles_remaining": 0,
+  "normal_receipt": {
+    "bytes": 34383,
+    "sha256": "e1e0ef59bece2764402657bd5745379432971b03f82603e052b01d9fe67842a6"
+  },
+  "ordinary_accepted": 2,
+  "original_native_recoveries": 1,
+  "production_activation": false,
+  "public_return_projections_compared": 7,
+  "public_states_compared": 10,
+  "retirement_accepted": false,
+  "root_return_projections_compared": 1,
+  "root_rotations": 1,
+  "runner": {
+    "bytes": 12833,
+    "sha256": "a9771caf63968a47e8bc46de1015cbb6631e15f6fa77ab53af37e137312282df"
+  },
+  "same_call_accepted": 5,
+  "schema": "trnm.pq-prepared-owner-ai395-direct.v2",
+  "seconds": 21.341058754362166,
+  "shared_material_reference_observations": [
+    3,
+    2,
+    1
+  ],
+  "source_root": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain",
+  "status": "DIRECT_NORMAL_DOMAIN_PASS",
+  "toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "tree": "440f9dbfd7adb6d48543ff84595f88cc25841f86",
+  "whole_owner_gate": false,
+  "work": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2"
+}

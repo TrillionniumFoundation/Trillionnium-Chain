@@ -1,0 +1,167 @@
+{
+  "B_result_sha256": "1f93c9ae4dad8ec988edbdf844a5480e4164db54fbf2cf14771e91a4481c9bfb",
+  "C_frozen_sha256": "7c01b73b027dad10a56744031d23e79f338f5b702c76a7a95372019c38af0078",
+  "authority": {
+    "hepta_final_use": false,
+    "independent_accepted": false,
+    "installation_authorized": false,
+    "prospective_accepted": false,
+    "public_reward_eligible": false,
+    "selection_authorized": false
+  },
+  "base_from_verified_replica_after_both_peers_stopped": true,
+  "cold_fresh_artifact_directory": true,
+  "cold_observation": [
+    {
+      "correct": false,
+      "observation": {
+        "action_ids": [
+          "no",
+          "yes"
+        ],
+        "artifact": "e95d5735b9b3de7796d460b1a12001c9d518236c2c6eae65375a00e05cd6822a",
+        "authority": {
+          "hepta_final_use": false,
+          "independent_accepted": false,
+          "installation_authorized": false,
+          "prospective_accepted": false,
+          "public_reward_eligible": false,
+          "selection_authorized": false
+        },
+        "contract": "efdbc579a14e31def909aff3cf3c0e9f3403f132c2d96a1309e217b44baa5eec",
+        "execution_ns": 73102408,
+        "file_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+        "input_sha256": "ec12a34165697d4c24beddb169160203bb90397c8b75302c55a989ecca4b4ffe",
+        "input_tokens": 51,
+        "logits_sha256": "0cfd6a565a06a2b23daf68ceba2bd1e19f5e198123ab984c84391e38daea5826",
+        "observed_rss_bytes": 1511333888,
+        "profile": "hepta-smollm-single-token-action-score-v1",
+        "request_id": "public-next-task-current-7854-C-v1",
+        "schema": "hepta-smollm-neural-read-worker-v2",
+        "scores_q32": [
+          162331852800,
+          157585653760
+        ]
+      },
+      "predicted": "no",
+      "request": {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 12345 greater than 987?",
+        "request_id": "public-next-task-current-7854-C-v1"
+      }
+    }
+  ],
+  "exact_replay_excluding_resource_measurements": true,
+  "independent_operators": false,
+  "legal_owner_adopt": false,
+  "legal_owner_no_update": false,
+  "live_observation": [
+    {
+      "correct": false,
+      "observation": {
+        "action_ids": [
+          "no",
+          "yes"
+        ],
+        "artifact": "e95d5735b9b3de7796d460b1a12001c9d518236c2c6eae65375a00e05cd6822a",
+        "authority": {
+          "hepta_final_use": false,
+          "independent_accepted": false,
+          "installation_authorized": false,
+          "prospective_accepted": false,
+          "public_reward_eligible": false,
+          "selection_authorized": false
+        },
+        "contract": "efdbc579a14e31def909aff3cf3c0e9f3403f132c2d96a1309e217b44baa5eec",
+        "execution_ns": 71763443,
+        "file_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+        "input_sha256": "ec12a34165697d4c24beddb169160203bb90397c8b75302c55a989ecca4b4ffe",
+        "input_tokens": 51,
+        "logits_sha256": "0cfd6a565a06a2b23daf68ceba2bd1e19f5e198123ab984c84391e38daea5826",
+        "observed_rss_bytes": 1510985728,
+        "profile": "hepta-smollm-single-token-action-score-v1",
+        "request_id": "public-next-task-current-7854-C-v1",
+        "schema": "hepta-smollm-neural-read-worker-v2",
+        "scores_q32": [
+          162331852800,
+          157585653760
+        ]
+      },
+      "predicted": "no",
+      "request": {
+        "expected_output": "yes",
+        "prompt": "Answer with only yes or no. Is 12345 greater than 987?",
+        "request_id": "public-next-task-current-7854-C-v1"
+      }
+    }
+  ],
+  "native_cache_members": {
+    "artifact.safetensors": {
+      "bytes": 933544,
+      "chunks": 1,
+      "cold_fetch": {
+        "bytes": 933544,
+        "cached_chunks": 1,
+        "connection_attempts": 0,
+        "downloaded_bytes": 0,
+        "downloaded_chunks": 0,
+        "manifest": "509218b9d51caa9caf032f749d0a16a58efc97575d293e2b5089d90bc786a28f",
+        "max_response_bytes": 0,
+        "payload_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+        "received_response_bytes": 0,
+        "rejected_responses": 0,
+        "schema": "trnm.cell.fetch.v1",
+        "suppliers": 0
+      },
+      "manifest": "509218b9d51caa9caf032f749d0a16a58efc97575d293e2b5089d90bc786a28f",
+      "payload_sha256": "02ab309eea053c3b59c8ba43651ab92500f61f8e178b36a1f0b392ffa6bcf7b1",
+      "schema": "trnm.cell.pack.v1"
+    },
+    "target-contract.json": {
+      "bytes": 56809,
+      "chunks": 1,
+      "cold_fetch": {
+        "bytes": 56809,
+        "cached_chunks": 1,
+        "connection_attempts": 0,
+        "downloaded_bytes": 0,
+        "downloaded_chunks": 0,
+        "manifest": "6987091633d34028639e295b68099e2f298e628f94542b4b4f8ea6b5d2f710ba",
+        "max_response_bytes": 0,
+        "payload_sha256": "64a0c6f73353edf5a0fd976ad27167b0675f469cdd2be8d0bee142a0580d162a",
+        "received_response_bytes": 0,
+        "rejected_responses": 0,
+        "schema": "trnm.cell.fetch.v1",
+        "suppliers": 0
+      },
+      "manifest": "6987091633d34028639e295b68099e2f298e628f94542b4b4f8ea6b5d2f710ba",
+      "payload_sha256": "64a0c6f73353edf5a0fd976ad27167b0675f469cdd2be8d0bee142a0580d162a",
+      "schema": "trnm.cell.pack.v1"
+    },
+    "wrapped-adapter.json": {
+      "bytes": 20962,
+      "chunks": 1,
+      "cold_fetch": {
+        "bytes": 20962,
+        "cached_chunks": 1,
+        "connection_attempts": 0,
+        "downloaded_bytes": 0,
+        "downloaded_chunks": 0,
+        "manifest": "8bd62980b09aecf293740f3b00dfd7b91fb1903b71d492c2626cf2ad699afe25",
+        "max_response_bytes": 0,
+        "payload_sha256": "5b705a3244ac3bf45bb8d3be80923d88f15280fc09177b06dd2945f951cff544",
+        "received_response_bytes": 0,
+        "rejected_responses": 0,
+        "schema": "trnm.cell.fetch.v1",
+        "suppliers": 0
+      },
+      "manifest": "8bd62980b09aecf293740f3b00dfd7b91fb1903b71d492c2626cf2ad699afe25",
+      "payload_sha256": "5b705a3244ac3bf45bb8d3be80923d88f15280fc09177b06dd2945f951cff544",
+      "schema": "trnm.cell.pack.v1"
+    }
+  },
+  "ordinary_hepta_final_use": false,
+  "retained_parent": "e95d5735b9b3de7796d460b1a12001c9d518236c2c6eae65375a00e05cd6822a",
+  "schema": "trnm-current-smollm-retained-parent-cold-process-observation-v1",
+  "status": "same-operator-research-C-exact-readback"
+}

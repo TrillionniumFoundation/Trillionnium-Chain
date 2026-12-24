@@ -1,0 +1,1500 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_m13_handoff_fence
+fn f0(raw:readbuf,state:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,state:mutbuf,work:mutbuf)
+  b_entry_available:usize = buffer.len(state)
+  b_entry_scratch:usize = buffer.len(work)
+  b_entry_required:usize = const() {"value":1048576}
+  b_entry_state_ok:bool = compare.eq(b_entry_available,b_entry_required)
+  b_entry_work_ok:bool = compare.eq(b_entry_scratch,b_entry_required)
+  b_entry_both:bool = bool.and(b_entry_state_ok,b_entry_work_ok)
+  branch b_entry_both classify(raw,state,work) bad()
+block classify(b_classify_r:readbuf,b_classify_s:mutbuf,b_classify_w:mutbuf)
+  b_classify_at:u64 = const() {"value":0}
+  b_classify_phase:u64 = call(b_classify_s,b_classify_at) {"function":"cp_get"}
+  b_classify_fresh:bool = compare.eq(b_classify_phase,b_classify_at)
+  branch b_classify_fresh fresh(b_classify_r,b_classify_s,b_classify_w) preflight(b_classify_r,b_classify_s,b_classify_w,b_classify_phase)
+block fresh(b_fresh_r:readbuf,b_fresh_s:mutbuf,b_fresh_w:mutbuf)
+  b_fresh_n:usize = buffer.len(b_fresh_r)
+  b_fresh_minimum:usize = const() {"value":34}
+  b_fresh_maximum:usize = const() {"value":544}
+  b_fresh_enough:bool = compare.ge(b_fresh_n,b_fresh_minimum)
+  b_fresh_bounded:bool = compare.le(b_fresh_n,b_fresh_maximum)
+  b_fresh_size_ok:bool = bool.and(b_fresh_enough,b_fresh_bounded)
+  branch b_fresh_size_ok reason(b_fresh_r,b_fresh_s,b_fresh_w) bad()
+block reason(b_reason_r:readbuf,b_reason_s:mutbuf,b_reason_w:mutbuf)
+  b_reason_start:u64 = const() {"value":0}
+  b_reason_at:u64 = const() {"value":128}
+  b_reason_width:u64 = const() {"value":32}
+  b_reason__reason:u64 = call(b_reason_r,b_reason_start,b_reason_s,b_reason_at,b_reason_width) {"function":"cp_copy"}
+  b_reason_nonzero:bool = call(b_reason_s,b_reason_at) {"function":"hf_nonzero"}
+  b_reason_offset:usize = const() {"value":32}
+  branch b_reason_nonzero start_path(b_reason_r,b_reason_s,b_reason_offset) bad()
+block start_path(b_start_path_r:readbuf,b_start_path_s:mutbuf,b_start_path_offset:usize)
+  b_start_path_result:u32 = call(b_start_path_r,b_start_path_s,b_start_path_offset) {"function":"pf_start"}
+  ret(b_start_path_result)
+block preflight(b_preflight_r:readbuf,b_preflight_s:mutbuf,b_preflight_w:mutbuf,b_preflight_phase:u64)
+  b_preflight_last:u64 = const() {"value":5}
+  b_preflight_path_phase:bool = compare.le(b_preflight_phase,b_preflight_last)
+  branch b_preflight_path_phase resume_path(b_preflight_r,b_preflight_s,b_preflight_w) later(b_preflight_r,b_preflight_s,b_preflight_w,b_preflight_phase)
+block resume_path(b_resume_path_r:readbuf,b_resume_path_s:mutbuf,b_resume_path_w:mutbuf)
+  b_resume_path_checked:u32 = call(b_resume_path_r,b_resume_path_s) {"function":"pf_resume"}
+  b_resume_path_zero:u32 = const() {"value":0}
+  b_resume_path_done:bool = compare.eq(b_resume_path_checked,b_resume_path_zero)
+  branch b_resume_path_done open(b_resume_path_s) return_code(b_resume_path_checked)
+block open(b_open_s:mutbuf)
+  b_open_result:u32 = call(b_open_s) {"function":"fw_open"}
+  ret(b_open_result)
+block later(b_later_r:readbuf,b_later_s:mutbuf,b_later_w:mutbuf,b_later_phase:u64)
+  b_later_opened_phase:u64 = const() {"value":10}
+  b_later_opened:bool = compare.eq(b_later_phase,b_later_opened_phase)
+  branch b_later_opened opened(b_later_r,b_later_s) dispatch11(b_later_r,b_later_s,b_later_w,b_later_phase)
+block opened(b_opened_r:readbuf,b_opened_s:mutbuf)
+  b_opened_zero:u64 = const() {"value":0}
+  b_opened_valid:bool = call(b_opened_r,b_opened_zero) {"function":"fw_status"}
+  branch b_opened_valid save_db(b_opened_r,b_opened_s) bad()
+block save_db(b_save_db_r:readbuf,b_save_db_s:mutbuf)
+  b_save_db_from:u64 = const() {"value":8}
+  b_save_db_at:u64 = const() {"value":32}
+  b_save_db_db:u64 = call(b_save_db_r,b_save_db_from) {"function":"tr_read"}
+  b_save_db__db:u64 = call(b_save_db_s,b_save_db_at,b_save_db_db) {"function":"cp_put"}
+  b_save_db_one:u64 = const() {"value":1}
+  b_save_db_next:u32 = call(b_save_db_s,b_save_db_one) {"function":"fw_prepare"}
+  ret(b_save_db_next)
+block dispatch11(b_dispatch11_r:readbuf,b_dispatch11_s:mutbuf,b_dispatch11_w:mutbuf,b_dispatch11_phase:u64)
+  b_dispatch11_expected:u64 = const() {"value":11}
+  b_dispatch11_matched:bool = compare.eq(b_dispatch11_phase,b_dispatch11_expected)
+  branch b_dispatch11_matched configured(b_dispatch11_r,b_dispatch11_s) dispatch20(b_dispatch11_r,b_dispatch11_s,b_dispatch11_w,b_dispatch11_phase)
+block configured(b_configured_r:readbuf,b_configured_s:mutbuf)
+  b_configured_zero:u64 = const() {"value":0}
+  b_configured_valid:bool = call(b_configured_r,b_configured_zero) {"function":"fw_status"}
+  b_configured_command:u64 = const() {"value":4}
+  branch b_configured_valid prepare(b_configured_s,b_configured_command) bad()
+block dispatch20(b_dispatch20_r:readbuf,b_dispatch20_s:mutbuf,b_dispatch20_w:mutbuf,b_dispatch20_phase:u64)
+  b_dispatch20_expected:u64 = const() {"value":20}
+  b_dispatch20_matched:bool = compare.eq(b_dispatch20_phase,b_dispatch20_expected)
+  branch b_dispatch20_matched prepared(b_dispatch20_r,b_dispatch20_s) dispatch21(b_dispatch20_r,b_dispatch20_s,b_dispatch20_w,b_dispatch20_phase)
+block prepared(b_prepared_r:readbuf,b_prepared_s:mutbuf)
+  b_prepared_result:u32 = call(b_prepared_r,b_prepared_s) {"function":"fw_prepared"}
+  ret(b_prepared_result)
+block dispatch21(b_dispatch21_r:readbuf,b_dispatch21_s:mutbuf,b_dispatch21_w:mutbuf,b_dispatch21_phase:u64)
+  b_dispatch21_expected:u64 = const() {"value":21}
+  b_dispatch21_matched:bool = compare.eq(b_dispatch21_phase,b_dispatch21_expected)
+  branch b_dispatch21_matched stepped(b_dispatch21_r,b_dispatch21_s) dispatch22(b_dispatch21_r,b_dispatch21_s,b_dispatch21_w,b_dispatch21_phase)
+block stepped(b_stepped_r:readbuf,b_stepped_s:mutbuf)
+  b_stepped_result:u32 = call(b_stepped_r,b_stepped_s) {"function":"fw_stepped"}
+  ret(b_stepped_result)
+block dispatch22(b_dispatch22_r:readbuf,b_dispatch22_s:mutbuf,b_dispatch22_w:mutbuf,b_dispatch22_phase:u64)
+  b_dispatch22_expected:u64 = const() {"value":22}
+  b_dispatch22_matched:bool = compare.eq(b_dispatch22_phase,b_dispatch22_expected)
+  branch b_dispatch22_matched column(b_dispatch22_r,b_dispatch22_s,b_dispatch22_w) dispatch23(b_dispatch22_r,b_dispatch22_s,b_dispatch22_w,b_dispatch22_phase)
+block column(b_column_r:readbuf,b_column_s:mutbuf,b_column_w:mutbuf)
+  b_column_valid:bool = call(b_column_r,b_column_s,b_column_w) {"function":"fw_column"}
+  b_column_phase:u64 = const() {"value":23}
+  b_column_operation:u64 = const() {"value":7}
+  branch b_column_valid statement(b_column_s,b_column_phase,b_column_operation) bad()
+block dispatch23(b_dispatch23_r:readbuf,b_dispatch23_s:mutbuf,b_dispatch23_w:mutbuf,b_dispatch23_phase:u64)
+  b_dispatch23_expected:u64 = const() {"value":23}
+  b_dispatch23_matched:bool = compare.eq(b_dispatch23_phase,b_dispatch23_expected)
+  branch b_dispatch23_matched selected(b_dispatch23_r,b_dispatch23_s) dispatch24(b_dispatch23_r,b_dispatch23_s,b_dispatch23_w,b_dispatch23_phase)
+block selected(b_selected_r:readbuf,b_selected_s:mutbuf)
+  b_selected_done:u64 = const() {"value":101}
+  b_selected_valid:bool = call(b_selected_r,b_selected_done) {"function":"fw_status"}
+  b_selected_phase:u64 = const() {"value":24}
+  b_selected_operation:u64 = const() {"value":9}
+  branch b_selected_valid statement(b_selected_s,b_selected_phase,b_selected_operation) bad()
+block dispatch24(b_dispatch24_r:readbuf,b_dispatch24_s:mutbuf,b_dispatch24_w:mutbuf,b_dispatch24_phase:u64)
+  b_dispatch24_expected:u64 = const() {"value":24}
+  b_dispatch24_matched:bool = compare.eq(b_dispatch24_phase,b_dispatch24_expected)
+  branch b_dispatch24_matched finalized(b_dispatch24_r,b_dispatch24_s,b_dispatch24_w) dispatch25(b_dispatch24_r,b_dispatch24_s,b_dispatch24_w,b_dispatch24_phase)
+block finalized(b_finalized_r:readbuf,b_finalized_s:mutbuf,b_finalized_w:mutbuf)
+  b_finalized_zero:u64 = const() {"value":0}
+  b_finalized_valid:bool = call(b_finalized_r,b_finalized_zero) {"function":"fw_status"}
+  branch b_finalized_valid command_done(b_finalized_s,b_finalized_w) bad()
+block command_done(b_command_done_s:mutbuf,b_command_done_w:mutbuf)
+  b_command_done_result:u32 = call(b_command_done_s,b_command_done_w) {"function":"fw_command_done"}
+  ret(b_command_done_result)
+block dispatch25(b_dispatch25_r:readbuf,b_dispatch25_s:mutbuf,b_dispatch25_w:mutbuf,b_dispatch25_phase:u64)
+  b_dispatch25_expected:u64 = const() {"value":25}
+  b_dispatch25_matched:bool = compare.eq(b_dispatch25_phase,b_dispatch25_expected)
+  branch b_dispatch25_matched bound(b_dispatch25_r,b_dispatch25_s) dispatch26(b_dispatch25_r,b_dispatch25_s,b_dispatch25_w,b_dispatch25_phase)
+block bound(b_bound_r:readbuf,b_bound_s:mutbuf)
+  b_bound_zero:u64 = const() {"value":0}
+  b_bound_valid:bool = call(b_bound_r,b_bound_zero) {"function":"fw_status"}
+  branch b_bound_valid next_bind(b_bound_s) bad()
+block next_bind(b_next_bind_s:mutbuf)
+  b_next_bind_at:u64 = const() {"value":104}
+  b_next_bind_previous:u64 = call(b_next_bind_s,b_next_bind_at) {"function":"cp_get"}
+  b_next_bind_one:u64 = const() {"value":1}
+  b_next_bind_next:u64 = int.add.wrap(b_next_bind_previous,b_next_bind_one)
+  b_next_bind_last:u64 = const() {"value":5}
+  b_next_bind_more:bool = compare.le(b_next_bind_next,b_next_bind_last)
+  b_next_bind_phase:u64 = const() {"value":21}
+  b_next_bind_op:u64 = const() {"value":7}
+  branch b_next_bind_more bind(b_next_bind_s,b_next_bind_next) statement(b_next_bind_s,b_next_bind_phase,b_next_bind_op)
+block bind(b_bind_s:mutbuf,b_bind_n:u64)
+  b_bind_result:u32 = call(b_bind_s,b_bind_n) {"function":"fw_bind"}
+  ret(b_bind_result)
+block dispatch26(b_dispatch26_r:readbuf,b_dispatch26_s:mutbuf,b_dispatch26_w:mutbuf,b_dispatch26_phase:u64)
+  b_dispatch26_expected:u64 = const() {"value":26}
+  b_dispatch26_matched:bool = compare.eq(b_dispatch26_phase,b_dispatch26_expected)
+  branch b_dispatch26_matched changes(b_dispatch26_r,b_dispatch26_s) dispatch30(b_dispatch26_r,b_dispatch26_s,b_dispatch26_w,b_dispatch26_phase)
+block changes(b_changes_r:readbuf,b_changes_s:mutbuf)
+  b_changes_zero:u64 = const() {"value":0}
+  b_changes_valid:bool = call(b_changes_r,b_changes_zero) {"function":"fw_status"}
+  branch b_changes_valid changes_count(b_changes_r,b_changes_s) bad()
+block changes_count(b_changes_count_r:readbuf,b_changes_count_s:mutbuf)
+  b_changes_count_at:u64 = const() {"value":8}
+  b_changes_count_count:u64 = call(b_changes_count_r,b_changes_count_at) {"function":"tr_read"}
+  b_changes_count_one:u64 = const() {"value":1}
+  b_changes_count_exact:bool = compare.eq(b_changes_count_count,b_changes_count_one)
+  b_changes_count_command:u64 = const() {"value":7}
+  branch b_changes_count_exact prepare(b_changes_count_s,b_changes_count_command) bad()
+block dispatch30(b_dispatch30_r:readbuf,b_dispatch30_s:mutbuf,b_dispatch30_w:mutbuf,b_dispatch30_phase:u64)
+  b_dispatch30_expected:u64 = const() {"value":30}
+  b_dispatch30_matched:bool = compare.eq(b_dispatch30_phase,b_dispatch30_expected)
+  branch b_dispatch30_matched closed(b_dispatch30_r,b_dispatch30_s) dispatch31(b_dispatch30_r,b_dispatch30_s,b_dispatch30_w,b_dispatch30_phase)
+block closed(b_closed_r:readbuf,b_closed_s:mutbuf)
+  b_closed_zero:u64 = const() {"value":0}
+  b_closed_valid:bool = call(b_closed_r,b_closed_zero) {"function":"fw_status"}
+  branch b_closed_valid closed_stage(b_closed_s) bad()
+block closed_stage(b_closed_stage_s:mutbuf)
+  b_closed_stage_at:u64 = const() {"value":176}
+  b_closed_stage_stage:u64 = call(b_closed_stage_s,b_closed_stage_at) {"function":"cp_get"}
+  b_closed_stage_zero:u64 = const() {"value":0}
+  b_closed_stage_original:bool = compare.eq(b_closed_stage_stage,b_closed_stage_zero)
+  branch b_closed_stage_original sync_open(b_closed_stage_s) publish(b_closed_stage_s)
+block sync_open(b_sync_open_s:mutbuf)
+  b_sync_open_result:u32 = call(b_sync_open_s) {"function":"fw_sync_open"}
+  ret(b_sync_open_result)
+block dispatch31(b_dispatch31_r:readbuf,b_dispatch31_s:mutbuf,b_dispatch31_w:mutbuf,b_dispatch31_phase:u64)
+  b_dispatch31_expected:u64 = const() {"value":31}
+  b_dispatch31_matched:bool = compare.eq(b_dispatch31_phase,b_dispatch31_expected)
+  branch b_dispatch31_matched fs_opened(b_dispatch31_r,b_dispatch31_s) dispatch32(b_dispatch31_r,b_dispatch31_s,b_dispatch31_w,b_dispatch31_phase)
+block fs_opened(b_fs_opened_r:readbuf,b_fs_opened_s:mutbuf)
+  b_fs_opened_zero:u64 = const() {"value":0}
+  b_fs_opened_valid:bool = call(b_fs_opened_r,b_fs_opened_zero) {"function":"fw_status"}
+  branch b_fs_opened_valid fs_sync(b_fs_opened_r,b_fs_opened_s) bad()
+block fs_sync(b_fs_sync_r:readbuf,b_fs_sync_s:mutbuf)
+  b_fs_sync_from:u64 = const() {"value":8}
+  b_fs_sync_at:u64 = const() {"value":168}
+  b_fs_sync_descriptor:u64 = call(b_fs_sync_r,b_fs_sync_from) {"function":"tr_read"}
+  b_fs_sync__fd:u64 = call(b_fs_sync_s,b_fs_sync_at,b_fs_sync_descriptor) {"function":"cp_put"}
+  b_fs_sync_phase:u64 = const() {"value":32}
+  b_fs_sync_op:u64 = const() {"value":19}
+  b_fs_sync_result:u32 = call(b_fs_sync_s,b_fs_sync_phase,b_fs_sync_op,b_fs_sync_descriptor) {"function":"sr_handle"}
+  ret(b_fs_sync_result)
+block dispatch32(b_dispatch32_r:readbuf,b_dispatch32_s:mutbuf,b_dispatch32_w:mutbuf,b_dispatch32_phase:u64)
+  b_dispatch32_expected:u64 = const() {"value":32}
+  b_dispatch32_matched:bool = compare.eq(b_dispatch32_phase,b_dispatch32_expected)
+  branch b_dispatch32_matched fs_synced(b_dispatch32_r,b_dispatch32_s) dispatch33(b_dispatch32_r,b_dispatch32_s,b_dispatch32_w,b_dispatch32_phase)
+block fs_synced(b_fs_synced_r:readbuf,b_fs_synced_s:mutbuf)
+  b_fs_synced_zero:u64 = const() {"value":0}
+  b_fs_synced_valid:bool = call(b_fs_synced_r,b_fs_synced_zero) {"function":"fw_status"}
+  branch b_fs_synced_valid parent_open(b_fs_synced_s) bad()
+block parent_open(parent_open_s:mutbuf)
+  parent_open_code:u32 = call(parent_open_s) {"function":"fw_parent_open"}
+  ret(parent_open_code)
+block fs_close(b_fs_close_s:mutbuf)
+  b_fs_close_at:u64 = const() {"value":168}
+  b_fs_close_fd:u64 = call(b_fs_close_s,b_fs_close_at) {"function":"cp_get"}
+  b_fs_close_phase:u64 = const() {"value":33}
+  b_fs_close_op:u64 = const() {"value":18}
+  b_fs_close_result:u32 = call(b_fs_close_s,b_fs_close_phase,b_fs_close_op,b_fs_close_fd) {"function":"sr_handle"}
+  ret(b_fs_close_result)
+block dispatch33(b_dispatch33_r:readbuf,b_dispatch33_s:mutbuf,b_dispatch33_w:mutbuf,b_dispatch33_phase:u64)
+  b_dispatch33_expected:u64 = const() {"value":33}
+  b_dispatch33_matched:bool = compare.eq(b_dispatch33_phase,b_dispatch33_expected)
+  branch b_dispatch33_matched fs_closed(b_dispatch33_r,b_dispatch33_s) dispatch34(b_dispatch33_r,b_dispatch33_s,b_dispatch33_phase)
+block dispatch34(d34r:readbuf,d34s:mutbuf,d34p:u64)
+  d34want:u64 = const() {"value":34}
+  d34same:bool = compare.eq(d34p,d34want)
+  branch d34same parent_opened(d34r,d34s) dispatch35(d34r,d34s,d34p)
+block parent_opened(por:readbuf,pos:mutbuf)
+  pozero:u64 = const() {"value":0}
+  pook:bool = call(por,pozero) {"function":"fw_status"}
+  branch pook parent_sync(por,pos) bad()
+block parent_sync(psr:readbuf,pss:mutbuf)
+  psfrom:u64 = const() {"value":8}
+  psat:u64 = const() {"value":192}
+  psfd:u64 = call(psr,psfrom) {"function":"tr_read"}
+  psstored:u64 = call(pss,psat,psfd) {"function":"cp_put"}
+  psphase:u64 = const() {"value":35}
+  psop:u64 = const() {"value":19}
+  pscode:u32 = call(pss,psphase,psop,psfd) {"function":"sr_handle"}
+  ret(pscode)
+block dispatch35(d35r:readbuf,d35s:mutbuf,d35p:u64)
+  d35want:u64 = const() {"value":35}
+  d35same:bool = compare.eq(d35p,d35want)
+  branch d35same parent_synced(d35r,d35s) dispatch36(d35r,d35s,d35p)
+block parent_synced(pyr:readbuf,pys:mutbuf)
+  pyzero:u64 = const() {"value":0}
+  pyok:bool = call(pyr,pyzero) {"function":"fw_status"}
+  branch pyok parent_close(pys) bad()
+block parent_close(pcs:mutbuf)
+  pcat:u64 = const() {"value":192}
+  pcfd:u64 = call(pcs,pcat) {"function":"cp_get"}
+  pcphase:u64 = const() {"value":36}
+  pcop:u64 = const() {"value":18}
+  pccode:u32 = call(pcs,pcphase,pcop,pcfd) {"function":"sr_handle"}
+  ret(pccode)
+block dispatch36(d36r:readbuf,d36s:mutbuf,d36p:u64)
+  d36want:u64 = const() {"value":36}
+  d36same:bool = compare.eq(d36p,d36want)
+  branch d36same parent_closed(d36r,d36s) bad()
+block parent_closed(pcr:readbuf,pcss:mutbuf)
+  pczero:u64 = const() {"value":0}
+  pcok:bool = call(pcr,pczero) {"function":"fw_status"}
+  branch pcok fs_close(pcss) bad()
+block fs_closed(b_fs_closed_r:readbuf,b_fs_closed_s:mutbuf)
+  b_fs_closed_zero:u64 = const() {"value":0}
+  b_fs_closed_valid:bool = call(b_fs_closed_r,b_fs_closed_zero) {"function":"fw_status"}
+  branch b_fs_closed_valid restart(b_fs_closed_s) bad()
+block restart(b_restart_s:mutbuf)
+  b_restart_result:u32 = call(b_restart_s) {"function":"fw_restart"}
+  ret(b_restart_result)
+block statement(b_statement_s:mutbuf,b_statement_phase:u64,b_statement_op:u64)
+  b_statement_result:u32 = call(b_statement_s,b_statement_phase,b_statement_op) {"function":"fw_statement"}
+  ret(b_statement_result)
+block prepare(b_prepare_s:mutbuf,b_prepare_command:u64)
+  b_prepare_result:u32 = call(b_prepare_s,b_prepare_command) {"function":"fw_prepare"}
+  ret(b_prepare_result)
+block publish(b_publish_s:mutbuf)
+  b_publish_size_at:u64 = const() {"value":64}
+  b_publish_published_at:u64 = const() {"value":24}
+  b_publish_size:u64 = call(b_publish_s,b_publish_size_at) {"function":"cp_get"}
+  b_publish__output:u64 = call(b_publish_s,b_publish_published_at,b_publish_size) {"function":"cp_put"}
+  b_publish_zero:u32 = const() {"value":0}
+  ret(b_publish_zero)
+block return_code(b_return_code_code:u32)
+  ret(b_return_code_code)
+block bad()
+  b_bad_refused:u32 = const() {"value":100}
+  ret(b_bad_refused)
+end
+
+fn fw_status(raw:readbuf,expected:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,expected:u64)
+  b_entry_size:usize = buffer.len(raw)
+  b_entry_valid:bool = call(raw,b_entry_size,expected) {"function":"sr_status"}
+  ret(b_entry_valid)
+end
+
+
+fn fw_open(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_path_source:u64 = const() {"value":4096}
+  b_entry_path_saved:u64 = const() {"value":2000}
+  b_entry_path_length_at:u64 = const() {"value":72}
+  b_entry_saved_length_at:u64 = const() {"value":160}
+  b_entry_length:u64 = call(state,b_entry_path_length_at) {"function":"cp_get"}
+  b_entry__path:u64 = call(state,b_entry_path_source,b_entry_path_saved,b_entry_length) {"function":"cp_wcopy"}
+  b_entry__saved_length:u64 = call(state,b_entry_saved_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_flags_at:u64 = const() {"value":256}
+  b_entry_flags:u64 = const() {"value":16777218}
+  b_entry_wire_length:u64 = const() {"value":264}
+  b_entry_wire_path:u64 = const() {"value":272}
+  b_entry__flags:u64 = call(state,b_entry_flags_at,b_entry_flags) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_wire_length,b_entry_length) {"function":"cp_put"}
+  b_entry__wire_path:u64 = call(state,b_entry_path_saved,b_entry_wire_path,b_entry_length) {"function":"cp_wcopy"}
+  b_entry_prefix:u64 = const() {"value":16}
+  b_entry_request_length:u64 = int.add.wrap(b_entry_length,b_entry_prefix)
+  b_entry_phase:u64 = const() {"value":10}
+  b_entry_op:u64 = const() {"value":2}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_request_length) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_restart(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_stage_at:u64 = const() {"value":176}
+  b_entry_one:u64 = const() {"value":1}
+  b_entry__stage:u64 = call(state,b_entry_stage_at,b_entry_one) {"function":"cp_put"}
+  b_entry_source:u64 = const() {"value":2000}
+  b_entry_target:u64 = const() {"value":4096}
+  b_entry_length_at:u64 = const() {"value":160}
+  b_entry_path_length_at:u64 = const() {"value":72}
+  b_entry_length:u64 = call(state,b_entry_length_at) {"function":"cp_get"}
+  b_entry__path:u64 = call(state,b_entry_source,b_entry_target,b_entry_length) {"function":"cp_wcopy"}
+  b_entry__length:u64 = call(state,b_entry_path_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_code:u32 = call(state,b_entry_length,b_entry_one) {"function":"pf_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sync_open(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_flags_at:u64 = const() {"value":256}
+  b_entry_mode_at:u64 = const() {"value":264}
+  b_entry_length_at:u64 = const() {"value":272}
+  b_entry_wire_path:u64 = const() {"value":280}
+  b_entry_path_at:u64 = const() {"value":2000}
+  b_entry_saved_length_at:u64 = const() {"value":160}
+  b_entry_length:u64 = call(state,b_entry_saved_length_at) {"function":"cp_get"}
+  b_entry_zero:u64 = const() {"value":0}
+  b_entry_cloexec:u64 = const() {"value":524288}
+  b_entry__flags:u64 = call(state,b_entry_flags_at,b_entry_cloexec) {"function":"cp_put"}
+  b_entry__mode:u64 = call(state,b_entry_mode_at,b_entry_zero) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry__path:u64 = call(state,b_entry_path_at,b_entry_wire_path,b_entry_length) {"function":"cp_wcopy"}
+  b_entry_prefix:u64 = const() {"value":24}
+  b_entry_request_length:u64 = int.add.wrap(b_entry_length,b_entry_prefix)
+  b_entry_phase:u64 = const() {"value":31}
+  b_entry_op:u64 = const() {"value":17}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_request_length) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_parent_open(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  length_at:u64 = const() {"value":160}
+  length:u64 = call(state,length_at) {"function":"cp_get"}
+  saved_path:u64 = const() {"value":2000}
+  path_scan:u64 = const() {"value":4096}
+  _scan:u64 = call(state,saved_path,path_scan,length) {"function":"cp_wcopy"}
+  parent_length:u64 = call(state,length) {"function":"pf_parent"}
+  flags_at:u64 = const() {"value":256}
+  mode_at:u64 = const() {"value":264}
+  wire_length:u64 = const() {"value":272}
+  wire_path:u64 = const() {"value":280}
+  zero:u64 = const() {"value":0}
+  cloexec:u64 = const() {"value":524288}
+  _flags:u64 = call(state,flags_at,cloexec) {"function":"cp_put"}
+  _mode:u64 = call(state,mode_at,zero) {"function":"cp_put"}
+  _length:u64 = call(state,wire_length,parent_length) {"function":"cp_put"}
+  _path:u64 = call(state,saved_path,wire_path,parent_length) {"function":"cp_wcopy"}
+  prefix:u64 = const() {"value":24}
+  total:u64 = int.add.wrap(parent_length,prefix)
+  phase:u64 = const() {"value":34}
+  op:u64 = const() {"value":17}
+  code:u32 = call(state,phase,op,total) {"function":"sr_issue"}
+  ret(code)
+end
+
+fn fw_statement(state:mutbuf,phase:u64,operation:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,phase:u64,operation:u64)
+  b_entry_at:u64 = const() {"value":40}
+  b_entry_handle:u64 = call(state,b_entry_at) {"function":"cp_get"}
+  b_entry_code:u32 = call(state,phase,operation,b_entry_handle) {"function":"sr_handle"}
+  ret(b_entry_code)
+end
+
+fn fw_prepared(raw:readbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,state:mutbuf)
+  b_entry_zero:u64 = const() {"value":0}
+  b_entry_valid:bool = call(raw,b_entry_zero) {"function":"fw_status"}
+  branch b_entry_valid handle(raw,state) bad()
+block handle(b_handle_r:readbuf,b_handle_s:mutbuf)
+  b_handle_from:u64 = const() {"value":8}
+  b_handle_to:u64 = const() {"value":40}
+  b_handle_capability:u64 = call(b_handle_r,b_handle_from) {"function":"tr_read"}
+  b_handle__handle:u64 = call(b_handle_s,b_handle_to,b_handle_capability) {"function":"cp_put"}
+  b_handle_command_at:u64 = const() {"value":48}
+  b_handle_command:u64 = call(b_handle_s,b_handle_command_at) {"function":"cp_get"}
+  b_handle_update:u64 = const() {"value":6}
+  b_handle_needs_bind:bool = compare.eq(b_handle_command,b_handle_update)
+  branch b_handle_needs_bind bind(b_handle_s) step(b_handle_s)
+block bind(b_bind_s:mutbuf)
+  b_bind_first:u64 = const() {"value":1}
+  b_bind_code:u32 = call(b_bind_s,b_bind_first) {"function":"fw_bind"}
+  ret(b_bind_code)
+block step(b_step_s:mutbuf)
+  b_step_phase:u64 = const() {"value":21}
+  b_step_op:u64 = const() {"value":7}
+  b_step_code:u32 = call(b_step_s,b_step_phase,b_step_op) {"function":"fw_statement"}
+  ret(b_step_code)
+block bad()
+  b_bad_invalid:u32 = const() {"value":100}
+  ret(b_bad_invalid)
+end
+
+fn fw_stepped(raw:readbuf,state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,state:mutbuf)
+  b_entry_at:u64 = const() {"value":48}
+  b_entry_command:u64 = call(state,b_entry_at) {"function":"cp_get"}
+  b_entry_four:u64 = const() {"value":4}
+  b_entry_five:u64 = const() {"value":5}
+  b_entry_eight:u64 = const() {"value":8}
+  b_entry_preliminary:bool = compare.lt(b_entry_command,b_entry_four)
+  b_entry_record:bool = compare.eq(b_entry_command,b_entry_five)
+  b_entry_checkpoint:bool = compare.eq(b_entry_command,b_entry_eight)
+  b_entry_first:bool = bool.or(b_entry_preliminary,b_entry_record)
+  b_entry_row:bool = bool.or(b_entry_first,b_entry_checkpoint)
+  b_entry_row_status:u64 = const() {"value":100}
+  b_entry_done_status:u64 = const() {"value":101}
+  b_entry_expected:u64 = select(b_entry_row,b_entry_row_status,b_entry_done_status)
+  b_entry_valid:bool = call(raw,b_entry_expected) {"function":"fw_status"}
+  branch b_entry_valid type(state,b_entry_row,b_entry_checkpoint) bad()
+block type(b_type_s:mutbuf,b_type_row:bool,b_type_checkpoint:bool)
+  branch b_type_row row(b_type_s,b_type_checkpoint) done(b_type_s)
+block row(b_row_s:mutbuf,b_row_checkpoint:bool)
+  branch b_row_checkpoint remaining(b_row_s) column(b_row_s)
+block remaining(b_remaining_s:mutbuf)
+  b_remaining_phase:u64 = const() {"value":23}
+  b_remaining_op:u64 = const() {"value":7}
+  b_remaining_code:u32 = call(b_remaining_s,b_remaining_phase,b_remaining_op) {"function":"fw_statement"}
+  ret(b_remaining_code)
+block column(b_column_s:mutbuf)
+  b_column_phase:u64 = const() {"value":22}
+  b_column_column:u64 = const() {"value":0}
+  b_column_code:u32 = call(b_column_s,b_column_phase,b_column_column) {"function":"sr_col"}
+  ret(b_column_code)
+block done(b_done_s:mutbuf)
+  b_done_phase:u64 = const() {"value":24}
+  b_done_op:u64 = const() {"value":9}
+  b_done_code:u32 = call(b_done_s,b_done_phase,b_done_op) {"function":"fw_statement"}
+  ret(b_done_code)
+block bad()
+  b_bad_invalid:u32 = const() {"value":100}
+  ret(b_bad_invalid)
+end
+
+fn fw_column(raw:readbuf,state:mutbuf,work:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(raw:readbuf,state:mutbuf,work:mutbuf)
+  b_entry_at:u64 = const() {"value":48}
+  b_entry_command:u64 = call(state,b_entry_at) {"function":"cp_get"}
+  b_entry_record_command:u64 = const() {"value":5}
+  b_entry_record:bool = compare.eq(b_entry_command,b_entry_record_command)
+  branch b_entry_record record(raw,state,work) scalar(raw,state,b_entry_command)
+block record(b_record_r:readbuf,b_record_s:mutbuf,b_record_w:mutbuf)
+  b_record_n:usize = buffer.len(b_record_r)
+  b_record_header:usize = const() {"value":24}
+  b_record_minimum:usize = const() {"value":870}
+  b_record_maximum:usize = const() {"value":2236}
+  b_record_enough:bool = compare.ge(b_record_n,b_record_minimum)
+  b_record_bounded:bool = compare.le(b_record_n,b_record_maximum)
+  b_record_size_ok:bool = bool.and(b_record_enough,b_record_bounded)
+  branch b_record_size_ok record_type(b_record_r,b_record_s,b_record_w,b_record_n) bad()
+block record_type(b_record_type_r:readbuf,b_record_type_s:mutbuf,b_record_type_w:mutbuf,b_record_type_n:usize)
+  b_record_type_kind:u64 = const() {"value":3}
+  b_record_type_typed:bool = call(b_record_type_r,b_record_type_n,b_record_type_kind) {"function":"sr_value"}
+  branch b_record_type_typed record_extent(b_record_type_r,b_record_type_s,b_record_type_w,b_record_type_n) bad()
+block record_extent(b_record_extent_r:readbuf,b_record_extent_s:mutbuf,b_record_extent_w:mutbuf,b_record_extent_n:usize)
+  b_record_extent_extent:u64 = int.cast(b_record_extent_n) {"mode":"wrap"}
+  b_record_extent_header:u64 = const() {"value":24}
+  b_record_extent_text_length:u64 = int.sub.wrap(b_record_extent_extent,b_record_extent_header)
+  b_record_extent_two:u64 = const() {"value":2}
+  b_record_extent_decoded:u64 = int.div.checked(b_record_extent_text_length,b_record_extent_two)
+  b_record_extent_remainder:u64 = int.rem.checked(b_record_extent_text_length,b_record_extent_two)
+  b_record_extent_zero:u64 = const() {"value":0}
+  b_record_extent_even:bool = compare.eq(b_record_extent_remainder,b_record_extent_zero)
+  b_record_extent_admitted:bool = call(b_record_extent_decoded) {"function":"fw_record_extent"}
+  b_record_extent_valid:bool = bool.and(b_record_extent_even,b_record_extent_admitted)
+  branch b_record_extent_valid decode(b_record_extent_r,b_record_extent_s,b_record_extent_w,b_record_extent_decoded) bad()
+block decode(b_decode_r:readbuf,b_decode_s:mutbuf,b_decode_w:mutbuf,b_decode_n:u64)
+  b_decode_decoded:bool = call(b_decode_r,b_decode_s,b_decode_n) {"function":"hf_decode"}
+  branch b_decode_decoded validate(b_decode_s,b_decode_w,b_decode_n) bad()
+block validate(b_validate_s:mutbuf,b_validate_w:mutbuf,b_validate_n:u64)
+  b_validate_valid:bool = call(b_validate_s,b_validate_w,b_validate_n) {"function":"hf_record"}
+  branch b_validate_valid stage(b_validate_s,b_validate_n) bad()
+block stage(b_stage_s:mutbuf,b_stage_n:u64)
+  b_stage_length_at:u64 = const() {"value":64}
+  b_stage__length:u64 = call(b_stage_s,b_stage_length_at,b_stage_n) {"function":"cp_put"}
+  b_stage_stage_at:u64 = const() {"value":176}
+  b_stage_stage:u64 = call(b_stage_s,b_stage_stage_at) {"function":"cp_get"}
+  b_stage_zero:u64 = const() {"value":0}
+  b_stage_original:bool = compare.eq(b_stage_stage,b_stage_zero)
+  branch b_stage_original good() compare(b_stage_s,b_stage_n)
+block compare(b_compare_s:mutbuf,b_compare_n:u64)
+  b_compare_expected_at:u64 = const() {"value":184}
+  b_compare_expected:u64 = call(b_compare_s,b_compare_expected_at) {"function":"cp_get"}
+  b_compare_same:bool = compare.eq(b_compare_expected,b_compare_n)
+  branch b_compare_same compare_bytes(b_compare_s,b_compare_n) bad()
+block compare_bytes(b_compare_bytes_s:mutbuf,b_compare_bytes_n:u64)
+  b_compare_bytes_a:u64 = const() {"value":4096}
+  b_compare_bytes_b:u64 = const() {"value":8192}
+  b_compare_bytes_exact:bool = call(b_compare_bytes_s,b_compare_bytes_a,b_compare_bytes_b,b_compare_bytes_n) {"function":"fw_same"}
+  ret(b_compare_bytes_exact)
+block scalar(b_scalar_r:readbuf,b_scalar_s:mutbuf,b_scalar_command:u64)
+  b_scalar_wal_command:u64 = const() {"value":2}
+  b_scalar_wal:bool = compare.eq(b_scalar_command,b_scalar_wal_command)
+  branch b_scalar_wal wal(b_scalar_r) integer(b_scalar_r)
+block integer(b_integer_r:readbuf)
+  b_integer_n:usize = buffer.len(b_integer_r)
+  b_integer_expected:usize = const() {"value":32}
+  b_integer_sized:bool = compare.eq(b_integer_n,b_integer_expected)
+  branch b_integer_sized integer_type(b_integer_r,b_integer_n) bad()
+block integer_type(b_integer_type_r:readbuf,b_integer_type_n:usize)
+  b_integer_type_kind:u64 = const() {"value":1}
+  b_integer_type_typed:bool = call(b_integer_type_r,b_integer_type_n,b_integer_type_kind) {"function":"sr_value"}
+  branch b_integer_type_typed integer_value(b_integer_type_r) bad()
+block integer_value(b_integer_value_r:readbuf)
+  b_integer_value_at:u64 = const() {"value":24}
+  b_integer_value_actual:u64 = call(b_integer_value_r,b_integer_value_at) {"function":"tr_read"}
+  b_integer_value_expected:u64 = const() {"value":1}
+  b_integer_value_exact:bool = compare.eq(b_integer_value_actual,b_integer_value_expected)
+  ret(b_integer_value_exact)
+block wal(b_wal_r:readbuf)
+  b_wal_n:usize = buffer.len(b_wal_r)
+  b_wal_exact:usize = const() {"value":27}
+  b_wal_sized:bool = compare.eq(b_wal_n,b_wal_exact)
+  branch b_wal_sized wal_type(b_wal_r,b_wal_n) bad()
+block wal_type(b_wal_type_r:readbuf,b_wal_type_n:usize)
+  b_wal_type_kind:u64 = const() {"value":3}
+  b_wal_type_typed:bool = call(b_wal_type_r,b_wal_type_n,b_wal_type_kind) {"function":"sr_value"}
+  branch b_wal_type_typed wal_value(b_wal_type_r) bad()
+block wal_value(b_wal_value_r:readbuf)
+  b_wal_value_first:usize = const() {"value":24}
+  b_wal_value_second:usize = const() {"value":25}
+  b_wal_value_third:usize = const() {"value":26}
+  b_wal_value_a:u8 = buffer.load(b_wal_value_r,b_wal_value_first)
+  b_wal_value_b:u8 = buffer.load(b_wal_value_r,b_wal_value_second)
+  b_wal_value_c:u8 = buffer.load(b_wal_value_r,b_wal_value_third)
+  b_wal_value_w:u8 = const() {"value":119}
+  b_wal_value_aa:u8 = const() {"value":97}
+  b_wal_value_l:u8 = const() {"value":108}
+  b_wal_value_first_ok:bool = compare.eq(b_wal_value_a,b_wal_value_w)
+  b_wal_value_second_ok:bool = compare.eq(b_wal_value_b,b_wal_value_aa)
+  b_wal_value_third_ok:bool = compare.eq(b_wal_value_c,b_wal_value_l)
+  b_wal_value_pair:bool = bool.and(b_wal_value_first_ok,b_wal_value_second_ok)
+  b_wal_value_all:bool = bool.and(b_wal_value_pair,b_wal_value_third_ok)
+  ret(b_wal_value_all)
+block good()
+  b_good_yes:bool = const() {"value":true}
+  ret(b_good_yes)
+block bad()
+  b_bad_no:bool = const() {"value":false}
+  ret(b_bad_no)
+end
+
+fn fw_same(state:mutbuf,first:u64,second:u64,length:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,first:u64,second:u64,length:u64)
+  jump bytes(state,first,second,length)
+block bytes(b_bytes_s:mutbuf,b_bytes_a:u64,b_bytes_b:u64,b_bytes_left:u64)
+  b_bytes_ai:usize = int.cast(b_bytes_a) {"mode":"wrap"}
+  b_bytes_bi:usize = int.cast(b_bytes_b) {"mode":"wrap"}
+  b_bytes_x:u8 = buffer.load(b_bytes_s,b_bytes_ai)
+  b_bytes_y:u8 = buffer.load(b_bytes_s,b_bytes_bi)
+  b_bytes_equal:bool = compare.eq(b_bytes_x,b_bytes_y)
+  branch b_bytes_equal advance(b_bytes_s,b_bytes_a,b_bytes_b,b_bytes_left) bad()
+block advance(b_advance_s:mutbuf,b_advance_a:u64,b_advance_b:u64,b_advance_left:u64)
+  b_advance_one:u64 = const() {"value":1}
+  b_advance_aa:u64 = int.add.wrap(b_advance_a,b_advance_one)
+  b_advance_bb:u64 = int.add.wrap(b_advance_b,b_advance_one)
+  b_advance_remains:u64 = int.sub.wrap(b_advance_left,b_advance_one)
+  b_advance_done:bool = compare.eq(b_advance_left,b_advance_one)
+  branch b_advance_done good() bytes(b_advance_s,b_advance_aa,b_advance_bb,b_advance_remains)
+block good()
+  b_good_yes:bool = const() {"value":true}
+  ret(b_good_yes)
+block bad()
+  b_bad_no:bool = const() {"value":false}
+  ret(b_bad_no)
+end
+
+fn fw_command_done(state:mutbuf,work:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,work:mutbuf)
+  b_entry_at:u64 = const() {"value":48}
+  b_entry_command:u64 = call(state,b_entry_at) {"function":"cp_get"}
+  b_entry_three:u64 = const() {"value":3}
+  b_entry_preliminary:bool = compare.lt(b_entry_command,b_entry_three)
+  branch b_entry_preliminary next(state,b_entry_command) configured(state,work,b_entry_command)
+block next(b_next_s:mutbuf,b_next_command:u64)
+  b_next_one:u64 = const() {"value":1}
+  b_next_following:u64 = int.add.wrap(b_next_command,b_next_one)
+  b_next_code:u32 = call(b_next_s,b_next_following) {"function":"fw_prepare"}
+  ret(b_next_code)
+block configured(b_configured_s:mutbuf,b_configured_w:mutbuf,b_configured_command:u64)
+  b_configured_expected:u64 = const() {"value":3}
+  b_configured_same:bool = compare.eq(b_configured_command,b_configured_expected)
+  branch b_configured_same busy(b_configured_s) begin(b_configured_s,b_configured_w,b_configured_command)
+block busy(b_busy_s:mutbuf)
+  b_busy_at:u64 = const() {"value":32}
+  b_busy_request:u64 = const() {"value":256}
+  b_busy_timeout_at:u64 = const() {"value":264}
+  b_busy_timeout:u64 = const() {"value":250}
+  b_busy_db:u64 = call(b_busy_s,b_busy_at) {"function":"cp_get"}
+  b_busy__db:u64 = call(b_busy_s,b_busy_request,b_busy_db) {"function":"cp_put"}
+  b_busy__timeout:u64 = call(b_busy_s,b_busy_timeout_at,b_busy_timeout) {"function":"cp_put"}
+  b_busy_phase:u64 = const() {"value":11}
+  b_busy_op:u64 = const() {"value":4}
+  b_busy_width:u64 = const() {"value":16}
+  b_busy_code:u32 = call(b_busy_s,b_busy_phase,b_busy_op,b_busy_width) {"function":"sr_issue"}
+  ret(b_busy_code)
+block begin(b_begin_s:mutbuf,b_begin_w:mutbuf,b_begin_command:u64)
+  b_begin_expected:u64 = const() {"value":4}
+  b_begin_same:bool = compare.eq(b_begin_command,b_begin_expected)
+  b_begin_five:u64 = const() {"value":5}
+  branch b_begin_same prepare(b_begin_s,b_begin_five) selected(b_begin_s,b_begin_w,b_begin_command)
+block selected(b_selected_s:mutbuf,b_selected_w:mutbuf,b_selected_command:u64)
+  b_selected_expected:u64 = const() {"value":5}
+  b_selected_same:bool = compare.eq(b_selected_command,b_selected_expected)
+  branch b_selected_same selected_stage(b_selected_s,b_selected_w) updated(b_selected_s,b_selected_command)
+block selected_stage(b_selected_stage_s:mutbuf,b_selected_stage_w:mutbuf)
+  b_selected_stage_at:u64 = const() {"value":176}
+  b_selected_stage_stage:u64 = call(b_selected_stage_s,b_selected_stage_at) {"function":"cp_get"}
+  b_selected_stage_zero:u64 = const() {"value":0}
+  b_selected_stage_initial:bool = compare.eq(b_selected_stage_stage,b_selected_stage_zero)
+  b_selected_stage_commit:u64 = const() {"value":7}
+  branch b_selected_stage_initial candidate(b_selected_stage_s,b_selected_stage_w) prepare(b_selected_stage_s,b_selected_stage_commit)
+block candidate(b_candidate_s:mutbuf,b_candidate_w:mutbuf)
+  b_candidate_valid:bool = call(b_candidate_s,b_candidate_w) {"function":"fw_make_fence"}
+  b_candidate_update:u64 = const() {"value":6}
+  branch b_candidate_valid prepare(b_candidate_s,b_candidate_update) bad()
+block updated(b_updated_s:mutbuf,b_updated_command:u64)
+  b_updated_expected:u64 = const() {"value":6}
+  b_updated_same:bool = compare.eq(b_updated_command,b_updated_expected)
+  branch b_updated_same changes(b_updated_s) committed(b_updated_s,b_updated_command)
+block changes(b_changes_s:mutbuf)
+  b_changes_at:u64 = const() {"value":32}
+  b_changes_db:u64 = call(b_changes_s,b_changes_at) {"function":"cp_get"}
+  b_changes_phase:u64 = const() {"value":26}
+  b_changes_op:u64 = const() {"value":10}
+  b_changes_code:u32 = call(b_changes_s,b_changes_phase,b_changes_op,b_changes_db) {"function":"sr_handle"}
+  ret(b_changes_code)
+block committed(b_committed_s:mutbuf,b_committed_command:u64)
+  b_committed_expected:u64 = const() {"value":7}
+  b_committed_same:bool = compare.eq(b_committed_command,b_committed_expected)
+  branch b_committed_same commit_stage(b_committed_s) checkpointed(b_committed_s,b_committed_command)
+block commit_stage(b_commit_stage_s:mutbuf)
+  b_commit_stage_at:u64 = const() {"value":176}
+  b_commit_stage_stage:u64 = call(b_commit_stage_s,b_commit_stage_at) {"function":"cp_get"}
+  b_commit_stage_zero:u64 = const() {"value":0}
+  b_commit_stage_initial:bool = compare.eq(b_commit_stage_stage,b_commit_stage_zero)
+  b_commit_stage_checkpoint:u64 = const() {"value":8}
+  branch b_commit_stage_initial prepare(b_commit_stage_s,b_commit_stage_checkpoint) close(b_commit_stage_s)
+block checkpointed(b_checkpointed_s:mutbuf,b_checkpointed_command:u64)
+  b_checkpointed_expected:u64 = const() {"value":8}
+  b_checkpointed_same:bool = compare.eq(b_checkpointed_command,b_checkpointed_expected)
+  branch b_checkpointed_same close(b_checkpointed_s) bad()
+block close(b_close_s:mutbuf)
+  b_close_at:u64 = const() {"value":32}
+  b_close_db:u64 = call(b_close_s,b_close_at) {"function":"cp_get"}
+  b_close_phase:u64 = const() {"value":30}
+  b_close_op:u64 = const() {"value":3}
+  b_close_code:u32 = call(b_close_s,b_close_phase,b_close_op,b_close_db) {"function":"sr_handle"}
+  ret(b_close_code)
+block prepare(b_prepare_s:mutbuf,b_prepare_command:u64)
+  b_prepare_code:u32 = call(b_prepare_s,b_prepare_command) {"function":"fw_prepare"}
+  ret(b_prepare_code)
+block bad()
+  b_bad_refused:u32 = const() {"value":100}
+  ret(b_bad_refused)
+end
+
+fn fw_make_fence(state:mutbuf,work:mutbuf) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,work:mutbuf)
+  b_entry_revision_at:u64 = const() {"value":4096}
+  b_entry_revision:u64 = call(state,b_entry_revision_at) {"function":"hf_be_u64"}
+  b_entry_maximum:u64 = const() {"value":9223372036854775807}
+  b_entry_next_fits:bool = compare.lt(b_entry_revision,b_entry_maximum)
+  branch b_entry_next_fits retain(state,work,b_entry_revision) bad()
+block retain(b_retain_s:mutbuf,b_retain_w:mutbuf,b_retain_revision:u64)
+  b_retain_size_at:u64 = const() {"value":64}
+  b_retain_size:u64 = call(b_retain_s,b_retain_size_at) {"function":"cp_get"}
+  b_retain_source:u64 = const() {"value":4096}
+  b_retain_previous:u64 = const() {"value":6144}
+  b_retain__previous:u64 = call(b_retain_s,b_retain_source,b_retain_previous,b_retain_size) {"function":"cp_wcopy"}
+  b_retain_old_at:u64 = const() {"value":80}
+  b_retain_new_at:u64 = const() {"value":88}
+  b_retain_one:u64 = const() {"value":1}
+  b_retain_next:u64 = int.add.wrap(b_retain_revision,b_retain_one)
+  b_retain__old_revision:u64 = call(b_retain_s,b_retain_old_at,b_retain_revision) {"function":"cp_put"}
+  b_retain__next_revision:u64 = call(b_retain_s,b_retain_new_at,b_retain_next) {"function":"cp_put"}
+  b_retain_phase_at:usize = const() {"value":4142}
+  b_retain_phase:u8 = buffer.load(b_retain_s,b_retain_phase_at)
+  b_retain_fence:u8 = const() {"value":255}
+  b_retain_already_fenced:bool = compare.eq(b_retain_phase,b_retain_fence)
+  b_retain_reason_width:u64 = const() {"value":32}
+  b_retain_extended:u64 = int.add.wrap(b_retain_size,b_retain_reason_width)
+  b_retain_result_size:u64 = select(b_retain_already_fenced,b_retain_size,b_retain_extended)
+  b_retain_next_size_at:u64 = const() {"value":184}
+  b_retain__size:u64 = call(b_retain_s,b_retain_size_at,b_retain_result_size) {"function":"cp_put"}
+  b_retain__next_size:u64 = call(b_retain_s,b_retain_next_size_at,b_retain_result_size) {"function":"cp_put"}
+  b_retain_raw_revision:u64 = const() {"value":4143}
+  b_retain__column_revision:u64 = call(b_retain_s,b_retain_source,b_retain_next) {"function":"fw_be_write"}
+  b_retain__record_revision:u64 = call(b_retain_s,b_retain_raw_revision,b_retain_next) {"function":"fw_be_write"}
+  _ = buffer.store(b_retain_s,b_retain_phase_at,b_retain_fence)
+  b_retain_prefix:u64 = const() {"value":72}
+  b_retain_record:u64 = const() {"value":4136}
+  b_retain_option_width:u64 = const() {"value":33}
+  b_retain_body_size:u64 = int.sub.wrap(b_retain_result_size,b_retain_prefix)
+  b_retain_body_end:u64 = int.add.wrap(b_retain_record,b_retain_body_size)
+  b_retain_option_at:u64 = int.sub.wrap(b_retain_body_end,b_retain_option_width)
+  b_retain_option_index:usize = int.cast(b_retain_option_at) {"mode":"wrap"}
+  b_retain_present:u8 = const() {"value":1}
+  _ = buffer.store(b_retain_s,b_retain_option_index,b_retain_present)
+  b_retain_reason_at:u64 = int.add.wrap(b_retain_option_at,b_retain_one)
+  b_retain_reason_saved:u64 = const() {"value":128}
+  b_retain__reason:u64 = call(b_retain_s,b_retain_reason_saved,b_retain_reason_at,b_retain_reason_width) {"function":"cp_wcopy"}
+  b_retain_sealed:bool = call(b_retain_s,b_retain_w,b_retain_result_size) {"function":"fw_seal_record"}
+  branch b_retain_sealed validate(b_retain_s,b_retain_w,b_retain_result_size) bad()
+block validate(b_validate_s:mutbuf,b_validate_w:mutbuf,b_validate_size:u64)
+  b_validate_valid:bool = call(b_validate_s,b_validate_w,b_validate_size) {"function":"hf_record"}
+  branch b_validate_valid save(b_validate_s,b_validate_size) bad()
+block save(b_save_s:mutbuf,b_save_size:u64)
+  b_save_current:u64 = const() {"value":4096}
+  b_save_expected:u64 = const() {"value":8192}
+  b_save__expected:u64 = call(b_save_s,b_save_current,b_save_expected,b_save_size) {"function":"cp_wcopy"}
+  b_save_yes:bool = const() {"value":true}
+  ret(b_save_yes)
+block bad()
+  b_bad_no:bool = const() {"value":false}
+  ret(b_bad_no)
+end
+
+fn fw_be_write(state:mutbuf,at:u64,value:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,at:u64,value:u64)
+  b_entry_shift:u64 = const() {"value":56}
+  jump bytes(state,at,value,b_entry_shift)
+block bytes(b_bytes_s:mutbuf,b_bytes_i:u64,b_bytes_value:u64,b_bytes_shift:u64)
+  b_bytes_shifted:u64 = int.shr.checked(b_bytes_value,b_bytes_shift)
+  b_bytes_byte:u8 = int.cast(b_bytes_shifted) {"mode":"wrap"}
+  b_bytes_index:usize = int.cast(b_bytes_i) {"mode":"wrap"}
+  _ = buffer.store(b_bytes_s,b_bytes_index,b_bytes_byte)
+  b_bytes_zero:u64 = const() {"value":0}
+  b_bytes_done:bool = compare.eq(b_bytes_shift,b_bytes_zero)
+  branch b_bytes_done finish() advance(b_bytes_s,b_bytes_i,b_bytes_value,b_bytes_shift)
+block advance(b_advance_s:mutbuf,b_advance_i:u64,b_advance_value:u64,b_advance_shift:u64)
+  b_advance_one:u64 = const() {"value":1}
+  b_advance_eight:u64 = const() {"value":8}
+  b_advance_next_i:u64 = int.add.wrap(b_advance_i,b_advance_one)
+  b_advance_next_shift:u64 = int.sub.wrap(b_advance_shift,b_advance_eight)
+  jump bytes(b_advance_s,b_advance_next_i,b_advance_value,b_advance_next_shift)
+block finish()
+  b_finish_zero:u64 = const() {"value":0}
+  ret(b_finish_zero)
+end
+
+fn fw_bind(state:mutbuf,index:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,index:u64)
+  b_entry_saved_index:u64 = const() {"value":104}
+  b_entry__index:u64 = call(state,b_entry_saved_index,index) {"function":"cp_put"}
+  b_entry_stmt_at:u64 = const() {"value":40}
+  b_entry_request:u64 = const() {"value":256}
+  b_entry_index_at:u64 = const() {"value":264}
+  b_entry_stmt:u64 = call(state,b_entry_stmt_at) {"function":"cp_get"}
+  b_entry__stmt:u64 = call(state,b_entry_request,b_entry_stmt) {"function":"cp_put"}
+  b_entry__wire_index:u64 = call(state,b_entry_index_at,index) {"function":"cp_put"}
+  b_entry_one:u64 = const() {"value":1}
+  b_entry_first:bool = compare.eq(index,b_entry_one)
+  b_entry_current_revision:u64 = const() {"value":88}
+  branch b_entry_first integer(state,b_entry_current_revision) second(state,index)
+block second(b_second_s:mutbuf,b_second_index:u64)
+  b_second_two:u64 = const() {"value":2}
+  b_second_same:bool = compare.eq(b_second_index,b_second_two)
+  b_second_current_digest:u64 = const() {"value":8200}
+  b_second_digest_width:u64 = const() {"value":32}
+  branch b_second_same blob(b_second_s,b_second_current_digest,b_second_digest_width) third(b_second_s,b_second_index)
+block third(b_third_s:mutbuf,b_third_index:u64)
+  b_third_three:u64 = const() {"value":3}
+  b_third_same:bool = compare.eq(b_third_index,b_third_three)
+  branch b_third_same record(b_third_s) fourth(b_third_s,b_third_index)
+block record(b_record_s:mutbuf)
+  b_record_length_at:u64 = const() {"value":184}
+  b_record_total:u64 = call(b_record_s,b_record_length_at) {"function":"cp_get"}
+  b_record_prefix:u64 = const() {"value":40}
+  b_record_length:u64 = int.sub.wrap(b_record_total,b_record_prefix)
+  b_record_at:u64 = const() {"value":8232}
+  jump blob(b_record_s,b_record_at,b_record_length)
+block fourth(b_fourth_s:mutbuf,b_fourth_index:u64)
+  b_fourth_four:u64 = const() {"value":4}
+  b_fourth_same:bool = compare.eq(b_fourth_index,b_fourth_four)
+  b_fourth_old_revision:u64 = const() {"value":80}
+  branch b_fourth_same integer(b_fourth_s,b_fourth_old_revision) fifth(b_fourth_s,b_fourth_index)
+block fifth(b_fifth_s:mutbuf,b_fifth_index:u64)
+  b_fifth_five:u64 = const() {"value":5}
+  b_fifth_same:bool = compare.eq(b_fifth_index,b_fifth_five)
+  b_fifth_old_digest:u64 = const() {"value":6152}
+  b_fifth_digest_width:u64 = const() {"value":32}
+  branch b_fifth_same blob(b_fifth_s,b_fifth_old_digest,b_fifth_digest_width) bad()
+block integer(b_integer_s:mutbuf,b_integer_source:u64)
+  b_integer_at:u64 = const() {"value":272}
+  b_integer_kind:u64 = const() {"value":1}
+  b_integer_value_at:u64 = const() {"value":280}
+  b_integer_value:u64 = call(b_integer_s,b_integer_source) {"function":"cp_get"}
+  b_integer__kind:u64 = call(b_integer_s,b_integer_at,b_integer_kind) {"function":"cp_put"}
+  b_integer__value:u64 = call(b_integer_s,b_integer_value_at,b_integer_value) {"function":"cp_put"}
+  b_integer_length:u64 = const() {"value":32}
+  jump issue(b_integer_s,b_integer_length)
+block blob(b_blob_s:mutbuf,b_blob_source:u64,b_blob_length:u64)
+  b_blob_at:u64 = const() {"value":272}
+  b_blob_kind:u64 = const() {"value":4}
+  b_blob_value_at:u64 = const() {"value":280}
+  b_blob__kind:u64 = call(b_blob_s,b_blob_at,b_blob_kind) {"function":"cp_put"}
+  b_blob__value:u64 = call(b_blob_s,b_blob_source,b_blob_value_at,b_blob_length) {"function":"cp_wcopy"}
+  b_blob_header:u64 = const() {"value":24}
+  b_blob_total:u64 = int.add.wrap(b_blob_length,b_blob_header)
+  jump issue(b_blob_s,b_blob_total)
+block issue(b_issue_s:mutbuf,b_issue_length:u64)
+  b_issue_phase:u64 = const() {"value":25}
+  b_issue_op:u64 = const() {"value":6}
+  b_issue_code:u32 = call(b_issue_s,b_issue_phase,b_issue_op,b_issue_length) {"function":"sr_issue"}
+  ret(b_issue_code)
+block bad()
+  b_bad_invalid:u32 = const() {"value":100}
+  ret(b_bad_invalid)
+end
+
+fn fw_record_extent(size:u64) -> (bool) effects() entry(entry)
+block entry(size:u64)
+  b_entry_width0:u64 = const() {"value":423}
+  b_entry_match0:bool = compare.eq(size,b_entry_width0)
+  b_entry_width1:u64 = const() {"value":455}
+  b_entry_match1:bool = compare.eq(size,b_entry_width1)
+  b_entry_any1:bool = bool.or(b_entry_match0,b_entry_match1)
+  b_entry_width2:u64 = const() {"value":799}
+  b_entry_match2:bool = compare.eq(size,b_entry_width2)
+  b_entry_any2:bool = bool.or(b_entry_any1,b_entry_match2)
+  b_entry_width3:u64 = const() {"value":831}
+  b_entry_match3:bool = compare.eq(size,b_entry_width3)
+  b_entry_any3:bool = bool.or(b_entry_any2,b_entry_match3)
+  b_entry_width4:u64 = const() {"value":975}
+  b_entry_match4:bool = compare.eq(size,b_entry_width4)
+  b_entry_any4:bool = bool.or(b_entry_any3,b_entry_match4)
+  b_entry_width5:u64 = const() {"value":1007}
+  b_entry_match5:bool = compare.eq(size,b_entry_width5)
+  b_entry_any5:bool = bool.or(b_entry_any4,b_entry_match5)
+  b_entry_width6:u64 = const() {"value":1074}
+  b_entry_match6:bool = compare.eq(size,b_entry_width6)
+  b_entry_any6:bool = bool.or(b_entry_any5,b_entry_match6)
+  b_entry_width7:u64 = const() {"value":1106}
+  b_entry_match7:bool = compare.eq(size,b_entry_width7)
+  b_entry_any7:bool = bool.or(b_entry_any6,b_entry_match7)
+  ret(b_entry_any7)
+end
+
+fn fw_prepare(state:mutbuf,command:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,command:u64)
+  jump dispatch1(state,command)
+block dispatch1(b_dispatch1_s:mutbuf,b_dispatch1_c:u64)
+  b_dispatch1_want:u64 = const() {"value":1}
+  b_dispatch1_match:bool = compare.eq(b_dispatch1_c,b_dispatch1_want)
+  branch b_dispatch1_match command1(b_dispatch1_s) dispatch2(b_dispatch1_s,b_dispatch1_c)
+block command1(b_command1_s:mutbuf)
+  b_command1_result:u32 = call(b_command1_s) {"function":"fw_sql1"}
+  ret(b_command1_result)
+block dispatch2(b_dispatch2_s:mutbuf,b_dispatch2_c:u64)
+  b_dispatch2_want:u64 = const() {"value":2}
+  b_dispatch2_match:bool = compare.eq(b_dispatch2_c,b_dispatch2_want)
+  branch b_dispatch2_match command2(b_dispatch2_s) dispatch3(b_dispatch2_s,b_dispatch2_c)
+block command2(b_command2_s:mutbuf)
+  b_command2_result:u32 = call(b_command2_s) {"function":"fw_sql2"}
+  ret(b_command2_result)
+block dispatch3(b_dispatch3_s:mutbuf,b_dispatch3_c:u64)
+  b_dispatch3_want:u64 = const() {"value":3}
+  b_dispatch3_match:bool = compare.eq(b_dispatch3_c,b_dispatch3_want)
+  branch b_dispatch3_match command3(b_dispatch3_s) dispatch4(b_dispatch3_s,b_dispatch3_c)
+block command3(b_command3_s:mutbuf)
+  b_command3_result:u32 = call(b_command3_s) {"function":"fw_sql3"}
+  ret(b_command3_result)
+block dispatch4(b_dispatch4_s:mutbuf,b_dispatch4_c:u64)
+  b_dispatch4_want:u64 = const() {"value":4}
+  b_dispatch4_match:bool = compare.eq(b_dispatch4_c,b_dispatch4_want)
+  branch b_dispatch4_match command4(b_dispatch4_s) dispatch5(b_dispatch4_s,b_dispatch4_c)
+block command4(b_command4_s:mutbuf)
+  b_command4_stage_at:u64 = const() {"value":176}
+  b_command4_stage:u64 = call(b_command4_s,b_command4_stage_at) {"function":"cp_get"}
+  b_command4_zero:u64 = const() {"value":0}
+  b_command4_cold:bool = compare.ne(b_command4_stage,b_command4_zero)
+  branch b_command4_cold cold_begin(b_command4_s) write_begin(b_command4_s)
+block dispatch5(b_dispatch5_s:mutbuf,b_dispatch5_c:u64)
+  b_dispatch5_want:u64 = const() {"value":5}
+  b_dispatch5_match:bool = compare.eq(b_dispatch5_c,b_dispatch5_want)
+  branch b_dispatch5_match command5(b_dispatch5_s) dispatch6(b_dispatch5_s,b_dispatch5_c)
+block command5(b_command5_s:mutbuf)
+  b_command5_issued:u32 = call(b_command5_s) {"function":"hf_select"}
+  b_command5_command_at:u64 = const() {"value":48}
+  b_command5_five:u64 = const() {"value":5}
+  b_command5__command:u64 = call(b_command5_s,b_command5_command_at,b_command5_five) {"function":"cp_put"}
+  b_command5_phase_at:u64 = const() {"value":0}
+  b_command5_phase:u64 = const() {"value":20}
+  b_command5__phase:u64 = call(b_command5_s,b_command5_phase_at,b_command5_phase) {"function":"cp_put"}
+  ret(b_command5_issued)
+block dispatch6(b_dispatch6_s:mutbuf,b_dispatch6_c:u64)
+  b_dispatch6_want:u64 = const() {"value":6}
+  b_dispatch6_match:bool = compare.eq(b_dispatch6_c,b_dispatch6_want)
+  branch b_dispatch6_match command6(b_dispatch6_s) dispatch7(b_dispatch6_s,b_dispatch6_c)
+block command6(b_command6_s:mutbuf)
+  b_command6_result:u32 = call(b_command6_s) {"function":"fw_sql6"}
+  ret(b_command6_result)
+block dispatch7(b_dispatch7_s:mutbuf,b_dispatch7_c:u64)
+  b_dispatch7_want:u64 = const() {"value":7}
+  b_dispatch7_match:bool = compare.eq(b_dispatch7_c,b_dispatch7_want)
+  branch b_dispatch7_match command7(b_dispatch7_s) dispatch8(b_dispatch7_s,b_dispatch7_c)
+block command7(b_command7_s:mutbuf)
+  b_command7_result:u32 = call(b_command7_s) {"function":"fw_sql7"}
+  ret(b_command7_result)
+block dispatch8(b_dispatch8_s:mutbuf,b_dispatch8_c:u64)
+  b_dispatch8_want:u64 = const() {"value":8}
+  b_dispatch8_match:bool = compare.eq(b_dispatch8_c,b_dispatch8_want)
+  branch b_dispatch8_match command8(b_dispatch8_s) bad()
+block command8(b_command8_s:mutbuf)
+  b_command8_result:u32 = call(b_command8_s) {"function":"fw_sql8"}
+  ret(b_command8_result)
+block cold_begin(b_cold_begin_s:mutbuf)
+  b_cold_begin_result:u32 = call(b_cold_begin_s) {"function":"fw_sql4_cold"}
+  ret(b_cold_begin_result)
+block write_begin(b_write_begin_s:mutbuf)
+  b_write_begin_result:u32 = call(b_write_begin_s) {"function":"fw_sql4"}
+  ret(b_write_begin_result)
+block bad()
+  b_bad_refused:u32 = const() {"value":100}
+  ret(b_bad_refused)
+end
+
+fn fw_sql1(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":301}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":3539921955015378259}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:u64 = const() {"value":280}
+  b_entry_sql_word8:u64 = const() {"value":2891387180423862048}
+  b_entry__sql_8:u64 = call(state,b_entry_sql_at8,b_entry_sql_word8) {"function":"cp_put"}
+  b_entry_sql_at16:u64 = const() {"value":288}
+  b_entry_sql_word16:u64 = const() {"value":6998686468835919187}
+  b_entry__sql_16:u64 = call(state,b_entry_sql_at16,b_entry_sql_word16) {"function":"cp_put"}
+  b_entry_sql_at24:u64 = const() {"value":296}
+  b_entry_sql_word24:u64 = const() {"value":7598805550879240304}
+  b_entry__sql_24:u64 = call(state,b_entry_sql_at24,b_entry_sql_word24) {"function":"cp_put"}
+  b_entry_sql_at32:u64 = const() {"value":304}
+  b_entry_sql_word32:u64 = const() {"value":5928461575116516975}
+  b_entry__sql_32:u64 = call(state,b_entry_sql_at32,b_entry_sql_word32) {"function":"cp_put"}
+  b_entry_sql_at40:u64 = const() {"value":312}
+  b_entry_sql_word40:u64 = const() {"value":7883376816870673743}
+  b_entry__sql_40:u64 = call(state,b_entry_sql_at40,b_entry_sql_word40) {"function":"cp_put"}
+  b_entry_sql_at48:u64 = const() {"value":320}
+  b_entry_sql_word48:u64 = const() {"value":7163375912487051105}
+  b_entry__sql_48:u64 = call(state,b_entry_sql_at48,b_entry_sql_word48) {"function":"cp_put"}
+  b_entry_sql_at56:u64 = const() {"value":328}
+  b_entry_sql_word56:u64 = const() {"value":7235419204267635809}
+  b_entry__sql_56:u64 = call(state,b_entry_sql_at56,b_entry_sql_word56) {"function":"cp_put"}
+  b_entry_sql_at64:u64 = const() {"value":336}
+  b_entry_sql_word64:u64 = const() {"value":3832901044257504553}
+  b_entry__sql_64:u64 = call(state,b_entry_sql_at64,b_entry_sql_word64) {"function":"cp_put"}
+  b_entry_sql_at72:u64 = const() {"value":344}
+  b_entry_sql_word72:u64 = const() {"value":4921943049333258292}
+  b_entry__sql_72:u64 = call(state,b_entry_sql_at72,b_entry_sql_word72) {"function":"cp_put"}
+  b_entry_sql_at80:u64 = const() {"value":352}
+  b_entry_sql_word80:u64 = const() {"value":6071772916508469280}
+  b_entry__sql_80:u64 = call(state,b_entry_sql_at80,b_entry_sql_word80) {"function":"cp_put"}
+  b_entry_sql_at88:u64 = const() {"value":360}
+  b_entry_sql_word88:u64 = const() {"value":7311135990015554848}
+  b_entry__sql_88:u64 = call(state,b_entry_sql_at88,b_entry_sql_word88) {"function":"cp_put"}
+  b_entry_sql_at96:u64 = const() {"value":368}
+  b_entry_sql_word96:u64 = const() {"value":5928461618167509874}
+  b_entry__sql_96:u64 = call(state,b_entry_sql_at96,b_entry_sql_word96) {"function":"cp_put"}
+  b_entry_sql_at104:u64 = const() {"value":376}
+  b_entry_sql_word104:u64 = const() {"value":7883376816870673743}
+  b_entry__sql_104:u64 = call(state,b_entry_sql_at104,b_entry_sql_word104) {"function":"cp_put"}
+  b_entry_sql_at112:u64 = const() {"value":384}
+  b_entry_sql_word112:u64 = const() {"value":8529661999317344097}
+  b_entry__sql_112:u64 = call(state,b_entry_sql_at112,b_entry_sql_word112) {"function":"cp_put"}
+  b_entry_sql_at120:u64 = const() {"value":392}
+  b_entry_sql_word120:u64 = const() {"value":4407175135148339813}
+  b_entry__sql_120:u64 = call(state,b_entry_sql_at120,b_entry_sql_word120) {"function":"cp_put"}
+  b_entry_sql_at128:u64 = const() {"value":400}
+  b_entry_sql_word128:u64 = const() {"value":5992074781959200817}
+  b_entry__sql_128:u64 = call(state,b_entry_sql_at128,b_entry_sql_word128) {"function":"cp_put"}
+  b_entry_sql_at136:u64 = const() {"value":408}
+  b_entry_sql_word136:u64 = const() {"value":8026294507182312517}
+  b_entry__sql_136:u64 = call(state,b_entry_sql_at136,b_entry_sql_word136) {"function":"cp_put"}
+  b_entry_sql_at144:u64 = const() {"value":416}
+  b_entry_sql_word144:u64 = const() {"value":5053084042953780853}
+  b_entry__sql_144:u64 = call(state,b_entry_sql_at144,b_entry_sql_word144) {"function":"cp_put"}
+  b_entry_sql_at152:u64 = const() {"value":424}
+  b_entry_sql_word152:u64 = const() {"value":7596571410744299346}
+  b_entry__sql_152:u64 = call(state,b_entry_sql_at152,b_entry_sql_word152) {"function":"cp_put"}
+  b_entry_sql_at160:u64 = const() {"value":432}
+  b_entry_sql_word160:u64 = const() {"value":7882821499128604020}
+  b_entry__sql_160:u64 = call(state,b_entry_sql_at160,b_entry_sql_word160) {"function":"cp_put"}
+  b_entry_sql_at168:u64 = const() {"value":440}
+  b_entry_sql_word168:u64 = const() {"value":2325355240126619745}
+  b_entry__sql_168:u64 = call(state,b_entry_sql_at168,b_entry_sql_word168) {"function":"cp_put"}
+  b_entry_sql_at176:u64 = const() {"value":448}
+  b_entry_sql_word176:u64 = const() {"value":6075160323393675630}
+  b_entry__sql_176:u64 = call(state,b_entry_sql_at176,b_entry_sql_word176) {"function":"cp_put"}
+  b_entry_sql_at184:u64 = const() {"value":456}
+  b_entry_sql_word184:u64 = const() {"value":8297636320441355296}
+  b_entry__sql_184:u64 = call(state,b_entry_sql_at184,b_entry_sql_word184) {"function":"cp_put"}
+  b_entry_sql_at192:u64 = const() {"value":464}
+  b_entry_sql_word192:u64 = const() {"value":2820765630966885489}
+  b_entry__sql_192:u64 = call(state,b_entry_sql_at192,b_entry_sql_word192) {"function":"cp_put"}
+  b_entry_sql_at200:u64 = const() {"value":472}
+  b_entry_sql_word200:u64 = const() {"value":2325069349249957161}
+  b_entry__sql_200:u64 = call(state,b_entry_sql_at200,b_entry_sql_word200) {"function":"cp_put"}
+  b_entry_sql_at208:u64 = const() {"value":480}
+  b_entry_sql_word208:u64 = const() {"value":5992130925856118853}
+  b_entry__sql_208:u64 = call(state,b_entry_sql_at208,b_entry_sql_word208) {"function":"cp_put"}
+  b_entry_sql_at216:u64 = const() {"value":488}
+  b_entry_sql_word216:u64 = const() {"value":2319670829350472773}
+  b_entry__sql_216:u64 = call(state,b_entry_sql_at216,b_entry_sql_word216) {"function":"cp_put"}
+  b_entry_sql_at224:u64 = const() {"value":496}
+  b_entry_sql_word224:u64 = const() {"value":7814153411037712966}
+  b_entry__sql_224:u64 = call(state,b_entry_sql_at224,b_entry_sql_word224) {"function":"cp_put"}
+  b_entry_sql_at232:u64 = const() {"value":504}
+  b_entry_sql_word232:u64 = const() {"value":7307199742581503081}
+  b_entry__sql_232:u64 = call(state,b_entry_sql_at232,b_entry_sql_word232) {"function":"cp_put"}
+  b_entry_sql_at240:u64 = const() {"value":512}
+  b_entry_sql_word240:u64 = const() {"value":4995131113709003117}
+  b_entry__sql_240:u64 = call(state,b_entry_sql_at240,b_entry_sql_word240) {"function":"cp_put"}
+  b_entry_sql_at248:u64 = const() {"value":520}
+  b_entry_sql_word248:u64 = const() {"value":7865322780061953568}
+  b_entry__sql_248:u64 = call(state,b_entry_sql_at248,b_entry_sql_word248) {"function":"cp_put"}
+  b_entry_sql_at256:u64 = const() {"value":528}
+  b_entry_sql_word256:u64 = const() {"value":7957695015158966121}
+  b_entry__sql_256:u64 = call(state,b_entry_sql_at256,b_entry_sql_word256) {"function":"cp_put"}
+  b_entry_sql_at264:u64 = const() {"value":536}
+  b_entry_sql_word264:u64 = const() {"value":7378707516632426591}
+  b_entry__sql_264:u64 = call(state,b_entry_sql_at264,b_entry_sql_word264) {"function":"cp_put"}
+  b_entry_sql_at272:u64 = const() {"value":544}
+  b_entry_sql_word272:u64 = const() {"value":6873744754008748639}
+  b_entry__sql_272:u64 = call(state,b_entry_sql_at272,b_entry_sql_word272) {"function":"cp_put"}
+  b_entry_sql_at280:u64 = const() {"value":552}
+  b_entry_sql_word280:u64 = const() {"value":2325069349249298550}
+  b_entry__sql_280:u64 = call(state,b_entry_sql_at280,b_entry_sql_word280) {"function":"cp_put"}
+  b_entry_sql_at288:u64 = const() {"value":560}
+  b_entry_sql_word288:u64 = const() {"value":7022280863625804148}
+  b_entry__sql_288:u64 = call(state,b_entry_sql_at288,b_entry_sql_word288) {"function":"cp_put"}
+  b_entry_sql_at296:usize = const() {"value":568}
+  b_entry_sql_byte296:u8 = const() {"value":98}
+  _ = buffer.store(state,b_entry_sql_at296,b_entry_sql_byte296)
+  b_entry_sql_at297:usize = const() {"value":569}
+  b_entry_sql_byte297:u8 = const() {"value":108}
+  _ = buffer.store(state,b_entry_sql_at297,b_entry_sql_byte297)
+  b_entry_sql_at298:usize = const() {"value":570}
+  b_entry_sql_byte298:u8 = const() {"value":101}
+  _ = buffer.store(state,b_entry_sql_at298,b_entry_sql_byte298)
+  b_entry_sql_at299:usize = const() {"value":571}
+  b_entry_sql_byte299:u8 = const() {"value":39}
+  _ = buffer.store(state,b_entry_sql_at299,b_entry_sql_byte299)
+  b_entry_sql_at300:usize = const() {"value":572}
+  b_entry_sql_byte300:u8 = const() {"value":41}
+  _ = buffer.store(state,b_entry_sql_at300,b_entry_sql_byte300)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":1}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":317}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql2(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":23}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":7647183967438852688}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:u64 = const() {"value":280}
+  b_entry_sql_word8:u64 = const() {"value":7881137038642279791}
+  b_entry__sql_8:u64 = call(state,b_entry_sql_at8,b_entry_sql_word8) {"function":"cp_put"}
+  b_entry_sql_at16:usize = const() {"value":288}
+  b_entry_sql_byte16:u8 = const() {"value":111}
+  _ = buffer.store(state,b_entry_sql_at16,b_entry_sql_byte16)
+  b_entry_sql_at17:usize = const() {"value":289}
+  b_entry_sql_byte17:u8 = const() {"value":100}
+  _ = buffer.store(state,b_entry_sql_at17,b_entry_sql_byte17)
+  b_entry_sql_at18:usize = const() {"value":290}
+  b_entry_sql_byte18:u8 = const() {"value":101}
+  _ = buffer.store(state,b_entry_sql_at18,b_entry_sql_byte18)
+  b_entry_sql_at19:usize = const() {"value":291}
+  b_entry_sql_byte19:u8 = const() {"value":61}
+  _ = buffer.store(state,b_entry_sql_at19,b_entry_sql_byte19)
+  b_entry_sql_at20:usize = const() {"value":292}
+  b_entry_sql_byte20:u8 = const() {"value":87}
+  _ = buffer.store(state,b_entry_sql_at20,b_entry_sql_byte20)
+  b_entry_sql_at21:usize = const() {"value":293}
+  b_entry_sql_byte21:u8 = const() {"value":65}
+  _ = buffer.store(state,b_entry_sql_at21,b_entry_sql_byte21)
+  b_entry_sql_at22:usize = const() {"value":294}
+  b_entry_sql_byte22:u8 = const() {"value":76}
+  _ = buffer.store(state,b_entry_sql_at22,b_entry_sql_byte22)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":2}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":39}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql3(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":125}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":3539921955015378259}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:u64 = const() {"value":280}
+  b_entry_sql_word8:u64 = const() {"value":2891387180423862048}
+  b_entry__sql_8:u64 = call(state,b_entry_sql_at8,b_entry_sql_word8) {"function":"cp_put"}
+  b_entry_sql_at16:u64 = const() {"value":288}
+  b_entry_sql_word16:u64 = const() {"value":7791320003253126483}
+  b_entry__sql_16:u64 = call(state,b_entry_sql_at16,b_entry_sql_word16) {"function":"cp_put"}
+  b_entry_sql_at24:u64 = const() {"value":296}
+  b_entry_sql_word24:u64 = const() {"value":8462098946802939759}
+  b_entry__sql_24:u64 = call(state,b_entry_sql_at24,b_entry_sql_word24) {"function":"cp_put"}
+  b_entry_sql_at32:u64 = const() {"value":304}
+  b_entry_sql_word32:u64 = const() {"value":7237123382815321714}
+  b_entry__sql_32:u64 = call(state,b_entry_sql_at32,b_entry_sql_word32) {"function":"cp_put"}
+  b_entry_sql_at40:u64 = const() {"value":312}
+  b_entry_sql_word40:u64 = const() {"value":2327603797202839909}
+  b_entry__sql_40:u64 = call(state,b_entry_sql_at40,b_entry_sql_word40) {"function":"cp_put"}
+  b_entry_sql_at48:u64 = const() {"value":320}
+  b_entry_sql_word48:u64 = const() {"value":7664952213321642608}
+  b_entry__sql_48:u64 = call(state,b_entry_sql_at48,b_entry_sql_word48) {"function":"cp_put"}
+  b_entry_sql_at56:u64 = const() {"value":328}
+  b_entry_sql_word56:u64 = const() {"value":7881137038642279791}
+  b_entry__sql_56:u64 = call(state,b_entry_sql_at56,b_entry_sql_word56) {"function":"cp_put"}
+  b_entry_sql_at64:u64 = const() {"value":336}
+  b_entry_sql_word64:u64 = const() {"value":7023125287548576879}
+  b_entry__sql_64:u64 = call(state,b_entry_sql_at64,b_entry_sql_word64) {"function":"cp_put"}
+  b_entry_sql_at72:u64 = const() {"value":344}
+  b_entry_sql_word72:u64 = const() {"value":2891386063662622572}
+  b_entry__sql_72:u64 = call(state,b_entry_sql_at72,b_entry_sql_word72) {"function":"cp_put"}
+  b_entry_sql_at80:u64 = const() {"value":352}
+  b_entry_sql_word80:u64 = const() {"value":8295723161518622035}
+  b_entry__sql_80:u64 = call(state,b_entry_sql_at80,b_entry_sql_word80) {"function":"cp_put"}
+  b_entry_sql_at88:u64 = const() {"value":360}
+  b_entry_sql_word88:u64 = const() {"value":8029477722816474745}
+  b_entry__sql_88:u64 = call(state,b_entry_sql_at88,b_entry_sql_word88) {"function":"cp_put"}
+  b_entry_sql_at96:u64 = const() {"value":368}
+  b_entry_sql_word96:u64 = const() {"value":2327603797202858869}
+  b_entry__sql_96:u64 = call(state,b_entry_sql_at96,b_entry_sql_word96) {"function":"cp_put"}
+  b_entry_sql_at104:u64 = const() {"value":376}
+  b_entry_sql_word104:u64 = const() {"value":8313470559662994032}
+  b_entry__sql_104:u64 = call(state,b_entry_sql_at104,b_entry_sql_word104) {"function":"cp_put"}
+  b_entry_sql_at112:u64 = const() {"value":384}
+  b_entry_sql_word112:u64 = const() {"value":8029477722816474745}
+  b_entry__sql_112:u64 = call(state,b_entry_sql_at112,b_entry_sql_word112) {"function":"cp_put"}
+  b_entry_sql_at120:usize = const() {"value":392}
+  b_entry_sql_byte120:u8 = const() {"value":117}
+  _ = buffer.store(state,b_entry_sql_at120,b_entry_sql_byte120)
+  b_entry_sql_at121:usize = const() {"value":393}
+  b_entry_sql_byte121:u8 = const() {"value":115}
+  _ = buffer.store(state,b_entry_sql_at121,b_entry_sql_byte121)
+  b_entry_sql_at122:usize = const() {"value":394}
+  b_entry_sql_byte122:u8 = const() {"value":41}
+  _ = buffer.store(state,b_entry_sql_at122,b_entry_sql_byte122)
+  b_entry_sql_at123:usize = const() {"value":395}
+  b_entry_sql_byte123:u8 = const() {"value":61}
+  _ = buffer.store(state,b_entry_sql_at123,b_entry_sql_byte123)
+  b_entry_sql_at124:usize = const() {"value":396}
+  b_entry_sql_byte124:u8 = const() {"value":50}
+  _ = buffer.store(state,b_entry_sql_at124,b_entry_sql_byte124)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":3}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":141}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql4(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":15}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":5569017934829274434}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:usize = const() {"value":280}
+  b_entry_sql_byte8:u8 = const() {"value":77}
+  _ = buffer.store(state,b_entry_sql_at8,b_entry_sql_byte8)
+  b_entry_sql_at9:usize = const() {"value":281}
+  b_entry_sql_byte9:u8 = const() {"value":69}
+  _ = buffer.store(state,b_entry_sql_at9,b_entry_sql_byte9)
+  b_entry_sql_at10:usize = const() {"value":282}
+  b_entry_sql_byte10:u8 = const() {"value":68}
+  _ = buffer.store(state,b_entry_sql_at10,b_entry_sql_byte10)
+  b_entry_sql_at11:usize = const() {"value":283}
+  b_entry_sql_byte11:u8 = const() {"value":73}
+  _ = buffer.store(state,b_entry_sql_at11,b_entry_sql_byte11)
+  b_entry_sql_at12:usize = const() {"value":284}
+  b_entry_sql_byte12:u8 = const() {"value":65}
+  _ = buffer.store(state,b_entry_sql_at12,b_entry_sql_byte12)
+  b_entry_sql_at13:usize = const() {"value":285}
+  b_entry_sql_byte13:u8 = const() {"value":84}
+  _ = buffer.store(state,b_entry_sql_at13,b_entry_sql_byte13)
+  b_entry_sql_at14:usize = const() {"value":286}
+  b_entry_sql_byte14:u8 = const() {"value":69}
+  _ = buffer.store(state,b_entry_sql_at14,b_entry_sql_byte14)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":4}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":31}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql4_cold(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":14}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":4991149807642297666}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:usize = const() {"value":280}
+  b_entry_sql_byte8:u8 = const() {"value":70}
+  _ = buffer.store(state,b_entry_sql_at8,b_entry_sql_byte8)
+  b_entry_sql_at9:usize = const() {"value":281}
+  b_entry_sql_byte9:u8 = const() {"value":69}
+  _ = buffer.store(state,b_entry_sql_at9,b_entry_sql_byte9)
+  b_entry_sql_at10:usize = const() {"value":282}
+  b_entry_sql_byte10:u8 = const() {"value":82}
+  _ = buffer.store(state,b_entry_sql_at10,b_entry_sql_byte10)
+  b_entry_sql_at11:usize = const() {"value":283}
+  b_entry_sql_byte11:u8 = const() {"value":82}
+  _ = buffer.store(state,b_entry_sql_at11,b_entry_sql_byte11)
+  b_entry_sql_at12:usize = const() {"value":284}
+  b_entry_sql_byte12:u8 = const() {"value":69}
+  _ = buffer.store(state,b_entry_sql_at12,b_entry_sql_byte12)
+  b_entry_sql_at13:usize = const() {"value":285}
+  b_entry_sql_byte13:u8 = const() {"value":68}
+  _ = buffer.store(state,b_entry_sql_at13,b_entry_sql_byte13)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":4}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":30}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql6(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":132}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":7863361177563451477}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:u64 = const() {"value":280}
+  b_entry_sql_word8:u64 = const() {"value":7957695015158966121}
+  b_entry__sql_8:u64 = call(state,b_entry_sql_at8,b_entry_sql_word8) {"function":"cp_put"}
+  b_entry_sql_at16:u64 = const() {"value":288}
+  b_entry_sql_word16:u64 = const() {"value":7378707516632426591}
+  b_entry__sql_16:u64 = call(state,b_entry_sql_at16,b_entry_sql_word16) {"function":"cp_put"}
+  b_entry_sql_at24:u64 = const() {"value":296}
+  b_entry_sql_word24:u64 = const() {"value":6873744754008748639}
+  b_entry__sql_24:u64 = call(state,b_entry_sql_at24,b_entry_sql_word24) {"function":"cp_put"}
+  b_entry_sql_at32:u64 = const() {"value":304}
+  b_entry_sql_word32:u64 = const() {"value":8223665576302620790}
+  b_entry__sql_32:u64 = call(state,b_entry_sql_at32,b_entry_sql_word32) {"function":"cp_put"}
+  b_entry_sql_at40:u64 = const() {"value":312}
+  b_entry_sql_word40:u64 = const() {"value":4426597982450316901}
+  b_entry__sql_40:u64 = call(state,b_entry_sql_at40,b_entry_sql_word40) {"function":"cp_put"}
+  b_entry_sql_at48:u64 = const() {"value":320}
+  b_entry_sql_word48:u64 = const() {"value":8245918730097013055}
+  b_entry__sql_48:u64 = call(state,b_entry_sql_at48,b_entry_sql_word48) {"function":"cp_put"}
+  b_entry_sql_at56:u64 = const() {"value":328}
+  b_entry_sql_word56:u64 = const() {"value":8391162025545588580}
+  b_entry__sql_56:u64 = call(state,b_entry_sql_at56,b_entry_sql_word56) {"function":"cp_put"}
+  b_entry_sql_at64:u64 = const() {"value":336}
+  b_entry_sql_word64:u64 = const() {"value":8026370501946523453}
+  b_entry__sql_64:u64 = call(state,b_entry_sql_at64,b_entry_sql_word64) {"function":"cp_put"}
+  b_entry_sql_at72:u64 = const() {"value":344}
+  b_entry_sql_word72:u64 = const() {"value":5212670498181047410}
+  b_entry__sql_72:u64 = call(state,b_entry_sql_at72,b_entry_sql_word72) {"function":"cp_put"}
+  b_entry_sql_at80:u64 = const() {"value":352}
+  b_entry_sql_word80:u64 = const() {"value":7453010376528319045}
+  b_entry__sql_80:u64 = call(state,b_entry_sql_at80,b_entry_sql_word80) {"function":"cp_put"}
+  b_entry_sql_at88:u64 = const() {"value":360}
+  b_entry_sql_word88:u64 = const() {"value":2319702827598112108}
+  b_entry__sql_88:u64 = call(state,b_entry_sql_at88,b_entry_sql_word88) {"function":"cp_put"}
+  b_entry_sql_at96:u64 = const() {"value":368}
+  b_entry_sql_word96:u64 = const() {"value":7599372962076315201}
+  b_entry__sql_96:u64 = call(state,b_entry_sql_at96,b_entry_sql_word96) {"function":"cp_put"}
+  b_entry_sql_at104:u64 = const() {"value":376}
+  b_entry_sql_word104:u64 = const() {"value":2320549241080998259}
+  b_entry__sql_104:u64 = call(state,b_entry_sql_at104,b_entry_sql_word104) {"function":"cp_put"}
+  b_entry_sql_at112:u64 = const() {"value":384}
+  b_entry_sql_word112:u64 = const() {"value":8026370501746380353}
+  b_entry__sql_112:u64 = call(state,b_entry_sql_at112,b_entry_sql_word112) {"function":"cp_put"}
+  b_entry_sql_at120:u64 = const() {"value":392}
+  b_entry_sql_word120:u64 = const() {"value":8315165989362689138}
+  b_entry__sql_120:u64 = call(state,b_entry_sql_at120,b_entry_sql_word120) {"function":"cp_put"}
+  b_entry_sql_at128:usize = const() {"value":400}
+  b_entry_sql_byte128:u8 = const() {"value":116}
+  _ = buffer.store(state,b_entry_sql_at128,b_entry_sql_byte128)
+  b_entry_sql_at129:usize = const() {"value":401}
+  b_entry_sql_byte129:u8 = const() {"value":61}
+  _ = buffer.store(state,b_entry_sql_at129,b_entry_sql_byte129)
+  b_entry_sql_at130:usize = const() {"value":402}
+  b_entry_sql_byte130:u8 = const() {"value":63}
+  _ = buffer.store(state,b_entry_sql_at130,b_entry_sql_byte130)
+  b_entry_sql_at131:usize = const() {"value":403}
+  b_entry_sql_byte131:u8 = const() {"value":53}
+  _ = buffer.store(state,b_entry_sql_at131,b_entry_sql_byte131)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":6}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":148}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql7(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":6}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:usize = const() {"value":272}
+  b_entry_sql_byte0:u8 = const() {"value":67}
+  _ = buffer.store(state,b_entry_sql_at0,b_entry_sql_byte0)
+  b_entry_sql_at1:usize = const() {"value":273}
+  b_entry_sql_byte1:u8 = const() {"value":79}
+  _ = buffer.store(state,b_entry_sql_at1,b_entry_sql_byte1)
+  b_entry_sql_at2:usize = const() {"value":274}
+  b_entry_sql_byte2:u8 = const() {"value":77}
+  _ = buffer.store(state,b_entry_sql_at2,b_entry_sql_byte2)
+  b_entry_sql_at3:usize = const() {"value":275}
+  b_entry_sql_byte3:u8 = const() {"value":77}
+  _ = buffer.store(state,b_entry_sql_at3,b_entry_sql_byte3)
+  b_entry_sql_at4:usize = const() {"value":276}
+  b_entry_sql_byte4:u8 = const() {"value":73}
+  _ = buffer.store(state,b_entry_sql_at4,b_entry_sql_byte4)
+  b_entry_sql_at5:usize = const() {"value":277}
+  b_entry_sql_byte5:u8 = const() {"value":84}
+  _ = buffer.store(state,b_entry_sql_at5,b_entry_sql_byte5)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":7}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":22}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_sql8(state:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf)
+  b_entry_db_at:u64 = const() {"value":32}
+  b_entry_handle_at:u64 = const() {"value":256}
+  b_entry_length_at:u64 = const() {"value":264}
+  b_entry_length:u64 = const() {"value":31}
+  b_entry_db:u64 = call(state,b_entry_db_at) {"function":"cp_get"}
+  b_entry__handle:u64 = call(state,b_entry_handle_at,b_entry_db) {"function":"cp_put"}
+  b_entry__length:u64 = call(state,b_entry_length_at,b_entry_length) {"function":"cp_put"}
+  b_entry_sql_at0:u64 = const() {"value":272}
+  b_entry_sql_word0:u64 = const() {"value":8583932689931915856}
+  b_entry__sql_0:u64 = call(state,b_entry_sql_at0,b_entry_sql_word0) {"function":"cp_put"}
+  b_entry_sql_at8:u64 = const() {"value":280}
+  b_entry_sql_word8:u64 = const() {"value":7738140083770846305}
+  b_entry__sql_8:u64 = call(state,b_entry_sql_at8,b_entry_sql_word8) {"function":"cp_put"}
+  b_entry_sql_at16:u64 = const() {"value":288}
+  b_entry_sql_word16:u64 = const() {"value":5932411089687506800}
+  b_entry__sql_16:u64 = call(state,b_entry_sql_at16,b_entry_sql_word16) {"function":"cp_put"}
+  b_entry_sql_at24:usize = const() {"value":296}
+  b_entry_sql_byte24:u8 = const() {"value":85}
+  _ = buffer.store(state,b_entry_sql_at24,b_entry_sql_byte24)
+  b_entry_sql_at25:usize = const() {"value":297}
+  b_entry_sql_byte25:u8 = const() {"value":78}
+  _ = buffer.store(state,b_entry_sql_at25,b_entry_sql_byte25)
+  b_entry_sql_at26:usize = const() {"value":298}
+  b_entry_sql_byte26:u8 = const() {"value":67}
+  _ = buffer.store(state,b_entry_sql_at26,b_entry_sql_byte26)
+  b_entry_sql_at27:usize = const() {"value":299}
+  b_entry_sql_byte27:u8 = const() {"value":65}
+  _ = buffer.store(state,b_entry_sql_at27,b_entry_sql_byte27)
+  b_entry_sql_at28:usize = const() {"value":300}
+  b_entry_sql_byte28:u8 = const() {"value":84}
+  _ = buffer.store(state,b_entry_sql_at28,b_entry_sql_byte28)
+  b_entry_sql_at29:usize = const() {"value":301}
+  b_entry_sql_byte29:u8 = const() {"value":69}
+  _ = buffer.store(state,b_entry_sql_at29,b_entry_sql_byte29)
+  b_entry_sql_at30:usize = const() {"value":302}
+  b_entry_sql_byte30:u8 = const() {"value":41}
+  _ = buffer.store(state,b_entry_sql_at30,b_entry_sql_byte30)
+  b_entry_command_at:u64 = const() {"value":48}
+  b_entry_command:u64 = const() {"value":8}
+  b_entry__command:u64 = call(state,b_entry_command_at,b_entry_command) {"function":"cp_put"}
+  b_entry_phase:u64 = const() {"value":20}
+  b_entry_op:u64 = const() {"value":5}
+  b_entry_extent:u64 = const() {"value":47}
+  b_entry_code:u32 = call(state,b_entry_phase,b_entry_op,b_entry_extent) {"function":"sr_issue"}
+  ret(b_entry_code)
+end
+
+fn fw_seal_record(state:mutbuf,work:mutbuf,extent:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(state:mutbuf,work:mutbuf,extent:u64)
+  b_entry_started:u64 = call(work) {"function":"tr_sha_init"}
+  b_entry_domain_at0:u64 = const() {"value":1208}
+  b_entry_domain_word0:u64 = const() {"value":2305843009213693952}
+  b_entry__domain_0:u64 = call(work,b_entry_domain_at0,b_entry_domain_word0) {"function":"cp_put"}
+  b_entry_domain_at8:u64 = const() {"value":1216}
+  b_entry_domain_word8:u64 = const() {"value":7451607104633074292}
+  b_entry__domain_8:u64 = call(work,b_entry_domain_at8,b_entry_domain_word8) {"function":"cp_put"}
+  b_entry_domain_at16:u64 = const() {"value":1224}
+  b_entry_domain_word16:u64 = const() {"value":7507059053662855538}
+  b_entry__domain_16:u64 = call(work,b_entry_domain_at16,b_entry_domain_word16) {"function":"cp_put"}
+  b_entry_domain_at24:u64 = const() {"value":1232}
+  b_entry_domain_word24:u64 = const() {"value":8227344684417314401}
+  b_entry__domain_24:u64 = call(work,b_entry_domain_at24,b_entry_domain_word24) {"function":"cp_put"}
+  b_entry_domain_at32:u64 = const() {"value":1240}
+  b_entry_domain_word32:u64 = const() {"value":3492029570023908197}
+  b_entry__domain_32:u64 = call(work,b_entry_domain_at32,b_entry_domain_word32) {"function":"cp_put"}
+  b_entry_overhead:u64 = const() {"value":72}
+  b_entry_body:u64 = int.sub.wrap(extent,b_entry_overhead)
+  b_entry_length_at:u64 = const() {"value":1248}
+  b_entry__length:u64 = call(work,b_entry_length_at,b_entry_body) {"function":"fw_be_write"}
+  b_entry_record:u64 = const() {"value":4136}
+  b_entry_payload:u64 = const() {"value":1256}
+  b_entry__body:u64 = call(state,b_entry_record,work,b_entry_payload,b_entry_body) {"function":"cp_wout"}
+  b_entry_start:u64 = const() {"value":1208}
+  b_entry_prefix_width:u64 = const() {"value":48}
+  b_entry_count:u64 = int.add.wrap(b_entry_prefix_width,b_entry_body)
+  b_entry_fed:u64 = call(work,b_entry_start,b_entry_count) {"function":"tr_sha_update_work"}
+  b_entry_ended:u64 = call(work) {"function":"tr_sha_final"}
+  b_entry_first:u64 = bit.or(b_entry_started,b_entry_fed)
+  b_entry_status:u64 = bit.or(b_entry_first,b_entry_ended)
+  b_entry_zero:u64 = const() {"value":0}
+  b_entry_valid:bool = compare.eq(b_entry_status,b_entry_zero)
+  branch b_entry_valid publish(state,work,b_entry_body) bad()
+block publish(b_publish_s:mutbuf,b_publish_w:mutbuf,b_publish_body:u64)
+  b_publish_digest:u64 = const() {"value":1168}
+  b_publish_width:u64 = const() {"value":32}
+  b_publish_record:u64 = const() {"value":4136}
+  b_publish_embedded:u64 = int.add.wrap(b_publish_record,b_publish_body)
+  b_publish_column:u64 = const() {"value":4104}
+  b_publish__embedded:u64 = call(b_publish_w,b_publish_digest,b_publish_s,b_publish_embedded,b_publish_width) {"function":"cp_wout"}
+  b_publish__column:u64 = call(b_publish_w,b_publish_digest,b_publish_s,b_publish_column,b_publish_width) {"function":"cp_wout"}
+  b_publish_yes:bool = const() {"value":true}
+  ret(b_publish_yes)
+block bad()
+  b_bad_no:bool = const() {"value":false}
+  ret(b_bad_no)
+end

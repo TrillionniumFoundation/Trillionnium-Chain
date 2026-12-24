@@ -14,6 +14,28 @@ consensus_authority = false
 
 [features]
 default = []
+# Explicit Linux x86-64 HIA frame I/O; production remains disabled.
+hia-tcp-frame-native = ["trnm-transport/hia-tcp-frame-native"]
+# Separately selected Linux x86-64 borrowed ordinary socket setup only.
+hia-socket-nonblocking-native = ["trnm-transport/hia-socket-nonblocking-native"]
+# Explicit native ordinary initialization marker and file-I/O owner.
+hia-node-init-io-native = ["trnm-sqlite-io-boundary/hia-node-init-io-native"]
+# Compile-time ordinary M12 prepare consumer; preserves the existing V3 owner.
+hia-generation-prepare-native = ["trnm-service-settlement/hia-generation-prepare-native"]
+# Separately selected ordinary bind_job/fail/cancel consumers; V3 ownership stays in place.
+hia-generation-local-mutation-native = ["trnm-service-settlement/hia-generation-local-mutation-native"]
+# Explicit combined prepare/local profile using the checked-copy HIA fold.
+hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", "hia-generation-local-mutation-native", "trnm-service-settlement/hia-generation-checked-bulk-fold-native"]
+# Ordinary verify dispatch retains the trusted original verifier callback.
+hia-generation-verify-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-verify-native"]
+# Ordinary begin dispatch retains the original Node-owned funding and claim calls.
+hia-generation-dispatch-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-dispatch-native"]
+hia-generation-payment-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-payment-native"]
+hia-generation-settlement-native = ["hia-generation-checked-bulk-fold-native", "trnm-service-settlement/hia-generation-settlement-native"]
+# Explicit development HIA verifier bridge; no production activation.
+hia-classical-auth-native = []
+# Explicit research-only checked history arithmetic; no native admission switch.
+hia-research-schedule-precheck-native = []
 pq-root-v3 = ["pq-native-openssl", "trnm-release-bundle/pq-root-v3"]
 # Explicit fresh native network-owner namespace and separately selected
 # PQG1/QTX1 transfer-only account import. This is not whole-chain PQ activation.

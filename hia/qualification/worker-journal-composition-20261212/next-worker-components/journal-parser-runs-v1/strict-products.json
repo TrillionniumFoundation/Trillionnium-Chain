@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "strict_product_builds": [
+    {
+      "component": "state",
+      "seconds": 8.049293914998998,
+      "product": "/tmp/trnm-a73dad-combined-builds-v2/state/owner.elf",
+      "status": "PASS"
+    },
+    {
+      "component": "ack",
+      "seconds": 3.317185513002187,
+      "product": "/tmp/trnm-a73dad-combined-builds-v2/ack/owner.so",
+      "status": "PASS"
+    },
+    {
+      "component": "ingress",
+      "seconds": 5.681884072000685,
+      "product": "/tmp/trnm-a73dad-combined-builds-v2/ingress/owner.so",
+      "status": "PASS"
+    },
+    {
+      "component": "submission",
+      "seconds": 3.913693301001331,
+      "product": "/tmp/trnm-a73dad-combined-builds-v2/submission/owner.so",
+      "status": "PASS"
+    }
+  ],
+  "scope": "construction and actual complete fixed-output/linked-instruction readback; original-consumer execution remains separate"
+}

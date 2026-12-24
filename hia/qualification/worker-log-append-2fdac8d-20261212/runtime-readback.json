@@ -1,0 +1,208 @@
+{
+  "status": "PASS",
+  "commit": "2fdac8da6ba6264e6e241144d6ef9e585db93a94",
+  "clean": true,
+  "source_count": 556,
+  "source_unchanged": true,
+  "command_count": 57,
+  "wall_seconds": 173.82889833999798,
+  "profiles": {
+    "default": {
+      "flush_bounded_runtime": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "private_submit_stdio": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "trnm-worker-agent": {
+        "roster": 390,
+        "execution": {
+          "status": "PASS",
+          "passed": 390,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      }
+    },
+    "feature-unselected": {
+      "flush_bounded_runtime": {
+        "roster": 5,
+        "execution": null
+      },
+      "private_submit_stdio": {
+        "roster": 5,
+        "execution": null
+      },
+      "trnm-worker-agent": {
+        "roster": 390,
+        "execution": null
+      }
+    },
+    "ack-selfhost": {
+      "flush_bounded_runtime": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "private_submit_stdio": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "trnm-worker-agent": {
+        "roster": 399,
+        "execution": {
+          "status": "PASS",
+          "passed": 399,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      }
+    },
+    "log-and-ack-selfhost": {
+      "flush_bounded_runtime": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "private_submit_stdio": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "trnm-worker-agent": {
+        "roster": 399,
+        "execution": {
+          "status": "PASS",
+          "passed": 399,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      }
+    },
+    "log-ack-task-lock-selfhost": {
+      "flush_bounded_runtime": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "private_submit_stdio": {
+        "roster": 5,
+        "execution": {
+          "status": "PASS",
+          "passed": 5,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      },
+      "trnm-worker-agent": {
+        "roster": 404,
+        "execution": {
+          "status": "PASS",
+          "passed": 404,
+          "failed": 0,
+          "complete_roster_executed": true,
+          "timed_out": false
+        }
+      }
+    }
+  },
+  "bridge": {
+    "groups": 54,
+    "component_tests": 12,
+    "ordinary_requests": 116,
+    "private_observer_refusals": 42,
+    "filesystem_pairs": 35,
+    "capacity_pairs": 17
+  },
+  "paired_branch_cases": 15,
+  "executed_profiles": 4,
+  "built_profiles": 5,
+  "decoder_tests": 3,
+  "negative_controls": 10,
+  "result": {
+    "bytes": 652413,
+    "sha256": "251bc153d13a1c37a817c2b09ef32bdfa6f880935d9aabef761169b06bb4918d"
+  },
+  "bridge_result": {
+    "bytes": 182865,
+    "sha256": "3feca6d305d0789b10326213e6bf8ef966f67ca1a2a4c80ac8af8009013f57c6"
+  },
+  "sources_before": {
+    "bytes": 98626,
+    "sha256": "b96791a0a9615fb644b559eada6ad99dbd9aabfbf1253e7e2fd63f306c8d8483"
+  },
+  "sources_after": {
+    "bytes": 98626,
+    "sha256": "b96791a0a9615fb644b559eada6ad99dbd9aabfbf1253e7e2fd63f306c8d8483"
+  },
+  "commands": {
+    "bytes": 78976,
+    "sha256": "d8358ad0a9513c214f15f76eb7beedab1d80347231c3dc14c44351f5334dc610"
+  },
+  "paired_observations": {
+    "bytes": 3271,
+    "sha256": "949ebc89bf50cd4c4059a4429208dd65332ffbf757dec673c345bc8dd23bbc12"
+  },
+  "launch_result": {
+    "bytes": 437,
+    "sha256": "36b67656ff73dfff3a6adcf8e71384e06db96388110b4ac9c9c9191959d4b337"
+  },
+  "original_unknown_retained": true,
+  "original_unknown_future_launch_fenced": true,
+  "unknown_raw": {
+    "bytes": 13994,
+    "sha256": "98e321abe1bb051f1ef1ca01d3b5949d69c60e66089f83318545c71d94950d76"
+  },
+  "recovery_admission": {
+    "bytes": 276,
+    "sha256": "0e51170197f32a26b19495eba0d525fb981daacd071588c54a4a82fa7fbc5d89"
+  },
+  "allocation_failure_equivalence": false,
+  "panic_source_location_equivalence": false,
+  "production_activation": false,
+  "whole_worker_native": false
+}

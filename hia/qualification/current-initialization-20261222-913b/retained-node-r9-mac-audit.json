@@ -1,0 +1,290 @@
+{
+  "actor_attribution": null,
+  "complete_lines_scanned": 414906,
+  "job_id": "1a2a4b7175a-d253-15d9d",
+  "matching_parse_errors": 0,
+  "matching_records": [
+    {
+      "bytes": 177,
+      "offset": 554439588,
+      "projection": {
+        "action": "process_start_intent",
+        "at_unix_ms": 1798059792218,
+        "host": "desktop"
+      },
+      "sha256": "6f490183c55f36bd6c570027f7ecbce9b4203ca01b75d7ca9d3dc4ed256b59c6",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 161,
+      "offset": 554439765,
+      "projection": {
+        "action": "process_start",
+        "at_unix_ms": 1798059792412,
+        "host": "desktop"
+      },
+      "sha256": "ccaf9af6c3aa4d4099cb8e928c25df4ca020e21e84a3ed94eecb2616155406d4",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554441845,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798059796478,
+        "host": "desktop"
+      },
+      "sha256": "3e18a12863b89c0e2093902d342e066c1dc4851bfe643949026ea9cb0faa7731",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554499979,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798059962868,
+        "host": "desktop"
+      },
+      "sha256": "04a0b4860edff7c7f7603efc6cabee4dd6d33e88888d50d724e7048d5e8baf76",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554605699,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798060285836,
+        "host": "desktop"
+      },
+      "sha256": "2373a765318f2b301af1e0996634767206dbab048000efebefa3c8c493ed17db",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554611348,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798060301977,
+        "host": "desktop"
+      },
+      "sha256": "8dc025406833f5e39cc4902b00f0ddc0dc54cdf30f8f61ef054d4e81daf78da3",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554898506,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798061331188,
+        "host": "desktop"
+      },
+      "sha256": "e930b16d562e8cdd8757e61eb4acdccc7c4783f759e8e90185b92549b0248a2b",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554900424,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798061349293,
+        "host": "desktop"
+      },
+      "sha256": "fcef2d7668c7b9a146a01eb864166e4dd65c404761fef06373e1c476ce1016c4",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 554997974,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798061964623,
+        "host": "desktop"
+      },
+      "sha256": "972668bf55904fd6c618259a950978420c47a014e2f635e6d47245505d14d1d5",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 178,
+      "offset": 555003188,
+      "projection": {
+        "action": "process_cancel_intent",
+        "at_unix_ms": 1798061981309,
+        "host": "desktop"
+      },
+      "sha256": "f54f44af438907d606a943f7fa93c545540d42e50efc96431655916909e79326",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 160,
+      "offset": 555004855,
+      "projection": {
+        "action": "process_cancel",
+        "at_unix_ms": 1798061989203,
+        "host": "desktop"
+      },
+      "sha256": "a2cdda5e68843b6923f7c9a08da90e09145b5316487fcd82bd4fe342cb5110e9",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 149,
+      "offset": 555015572,
+      "projection": {
+        "action": "process_read",
+        "at_unix_ms": 1798062024093,
+        "host": "desktop"
+      },
+      "sha256": "038ab9e194af5feee417d25596d9e674316e906fcf8cd079f2bfc2080204a9b3",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 555015721,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798062024657,
+        "host": "desktop"
+      },
+      "sha256": "2bd3eb0a7a5d1b08cc265d79d894658c328065bd556457f45a7ea4396b9b5a2b",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 151,
+      "offset": 555074279,
+      "projection": {
+        "action": "process_status",
+        "at_unix_ms": 1798062242335,
+        "host": "desktop"
+      },
+      "sha256": "1a98c89d03bda95c0f36223d473a15a0884996ed500d1d542b4912c5ff5763de",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    },
+    {
+      "bytes": 149,
+      "offset": 555076352,
+      "projection": {
+        "action": "process_read",
+        "at_unix_ms": 1798062249269,
+        "host": "desktop"
+      },
+      "sha256": "0f37e007743d7972503b84dbc5b9a06f15149716b6d29ed6043a595b3a74e958",
+      "top_level_keys": [
+        "action",
+        "at_unix_ms",
+        "host",
+        "outcome",
+        "subject"
+      ]
+    }
+  ],
+  "observed_unix_ns": 1798062545809465000,
+  "original_cancellation_records": [
+    {
+      "identity": {
+        "bytes": 160,
+        "sha256": "a2cdda5e68843b6923f7c9a08da90e09145b5316487fcd82bd4fe342cb5110e9"
+      },
+      "offset": 555004855,
+      "raw": "{\"action\":\"process_cancel\",\"at_unix_ms\":1798061989203,\"host\":\"desktop\",\"outcome\":{\"outcome_unknown\":false,\"phase\":\"result\"},\"subject\":\"1a2a4b7175a-d253-15d9d\"}\n"
+    }
+  ],
+  "range": {
+    "bytes": 67108864,
+    "offset": 488051895,
+    "readback_equal": true,
+    "sha256": "5d22885baed6b865b8e69233450c59ecfd6e33a57648affc38f674582e150d90"
+  },
+  "runtime_modified": false,
+  "schema": "trnm.remote808.exact-job-runtime-audit-observation.v1",
+  "signals_sent": false,
+  "source": "/Users/qianqi/.local/state/hepta-runtime-mac/audit/events.jsonl",
+  "source_device": 16777232,
+  "source_inode": 586249760,
+  "source_size_after": 555160759,
+  "source_size_before": 555160759,
+  "status": "READ_ONLY_AUDIT_RANGE_OBSERVED",
+  "whole_audit_searched": false
+}

@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_component_partition",
+    "hia.tests.test_sha256_word_evidence",
+    "scripts.ci.test_hia_workflow_bootstrap",
+    "-v"
+  ],
+  "changed_sources_unchanged": true,
+  "exit_code": 0,
+  "seconds": 172.52208467700075,
+  "source_after": {
+    ".github/workflows/hia-native-migration.yml": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e",
+    "hia/tests/test_component_partition.py": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661",
+    "hia/tools/component_partition.py": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6",
+    "hia/tools/qualify.py": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98",
+    "hia/tools/qualify_components_ci.py": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1",
+    "scripts/ci/build_original_rust_core_policies.sh": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+    "scripts/ci/build_original_rust_state_policies.sh": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355",
+    "scripts/ci/test_hia_workflow_bootstrap.py": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+  },
+  "source_inputs": {
+    ".github/workflows/hia-native-migration.yml": "0a3a5423426026e35ee1c6410fa2e6f092bb782f1731993aa0da5b517266f01e",
+    "hia/tests/test_component_partition.py": "fb7c8fcbc26927356d192f38bef4288adc57945f5e3f636823fd65dee3631661",
+    "hia/tools/component_partition.py": "7fc5533e2352c0ff1db02c02ef5abe5e7f58716bb7afd46aecb118b5bb6990d6",
+    "hia/tools/qualify.py": "ae4b01ad3dd5c17cfc0970c53427cb07c7110b0dfe66fb2860414851231fcf98",
+    "hia/tools/qualify_components_ci.py": "a8635d6ffaf5bb6e781ad1429cf17ae3041b95ec84897472724b9e2bda5042c1",
+    "scripts/ci/build_original_rust_core_policies.sh": "171498087a33dc64a553ae9dc40d23af1e9f14d8bbf1a037bba38088e9c9f631",
+    "scripts/ci/build_original_rust_state_policies.sh": "f3e11e01532525a5dfe4fe82fc9474b9cdec46a92fc0374873a0531ab86cf355",
+    "scripts/ci/test_hia_workflow_bootstrap.py": "4fb4e619c9a7f71cd71a6711008502cfad8378cea6178362a0486837611dbc52"
+  },
+  "streams": {
+    "stderr.raw": {
+      "bytes": 18787,
+      "sha256": "c5980f4e7703bd39fb00ec32851b26464c455207e3e23f2396cbe7a741196507"
+    },
+    "stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "all_archive_bytes_rechecked": true,
+  "archive_manifest": {
+    "bytes": 15352,
+    "sha256": "ea2cd5162a195dbb4afbc358371060653b96d31490d8541e3fced18d904015da"
+  },
+  "archived_content_bytes": 8660,
+  "archived_files": 31,
+  "corrected_allocated_bytes": 69632,
+  "independent_inode_reduction": 48,
+  "independent_quota_reduction_bytes": 69632,
+  "original_field": "original_allocated_bytes",
+  "original_result": {
+    "bytes": 2281,
+    "sha256": "b9d79ec703650682a57781a1f18ebad63e569bd47dcb8b5945e230666864d46c"
+  },
+  "original_result_preserved": true,
+  "original_value": 136,
+  "original_value_actual_unit": "512-byte filesystem blocks",
+  "quota_limits_unchanged": true,
+  "removed_directories": 17,
+  "schema": "trnm.worker-query-owned-temp-recovery-units.v1",
+  "scope": "correct units in a derived receipt; original cleanup result and original job preserved",
+  "status": "PASS",
+  "tmp_probe": {
+    "allocated_bytes": 4096,
+    "bytes": 25,
+    "status": "PASS"
+  }
+}

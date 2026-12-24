@@ -1,0 +1,32 @@
+{
+  "argv": [
+    "/usr/bin/bash",
+    "/home/qq/chain-hia-c9ac-20261223/scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223",
+  "directory": "000-project-preflight",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "project-preflight",
+  "seconds": 0.06418044771999121,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 175,
+    "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+  },
+  "timed_out": false,
+  "timeout_seconds": 60,
+  "tool_after": {
+    "bytes": 1540520,
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "tool_before": {
+    "bytes": 1540520,
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  }
+}

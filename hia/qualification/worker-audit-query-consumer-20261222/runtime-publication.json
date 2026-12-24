@@ -1,0 +1,292 @@
+{
+  "all_45_original_streams_public": false,
+  "all_original_metadata_nonce_intent_child_exit_witness_bindings_verified": true,
+  "auxiliary_sealing_failures": [
+    {
+      "counted_in_qualification_roster": false,
+      "exit_code": 1,
+      "job_id": "1a29ecdb52f-d253-bd78",
+      "original_records_and_partial_output_preserved": true,
+      "state": "failed"
+    }
+  ],
+  "closed_jobs": 45,
+  "complete_original_failed_jobs_public": 4,
+  "complete_original_jobs_public": 43,
+  "complete_original_successful_jobs_public": 39,
+  "complete_private_original_jobs": 45,
+  "complete_public_manifest_identity": {
+    "bytes": 102055,
+    "sha256": "d502ea96f582a01f5516594db6cc09aeda1516d693ec0ba387358687dc2478fa"
+  },
+  "complete_public_original_metadata_files": 301,
+  "complete_public_raw_stream_files": 86,
+  "complete_public_stderr_bytes": 789,
+  "complete_public_stdout_bytes": 50626,
+  "failed_jobs": 4,
+  "global_temporary_inventory_files_published": false,
+  "host": "ai395",
+  "metadata_only_emission_and_actual_execution_scopes_remain_separate": true,
+  "new_tests_or_builds_executed": false,
+  "original_complete_logs_match_independent_api_byte_cursors": true,
+  "original_failed_job_ids": [
+    "1a29e526d27-d253-b2f3",
+    "1a29e5fd89d-d253-b430",
+    "1a29e643d93-d253-b48a",
+    "1a29e902e2d-d253-b7ea"
+  ],
+  "private_directory": "/home/qq/chain-hia-913b-audit-query-runtime-private-r1",
+  "private_full_stderr_bytes": 789,
+  "private_full_stdout_bytes": 214857,
+  "private_manifest_identity": {
+    "bytes": 108625,
+    "sha256": "73b26659f0d01f78dd0d57e493520362371343f424b623b30c38fd8aa9541cf0"
+  },
+  "private_originals_published": false,
+  "repository_source_index_or_refs_changed": false,
+  "schema": "trnm.worker-audit-query-runtime-publication.v1",
+  "seal_operations_in_qualification_roster": false,
+  "selective_disclosures": [
+    {
+      "complete_original_stdout_public": false,
+      "disclosure": "Eight original task-owned JSONL records retained exactly; unrelated active-reference scan record withheld in full. Complete safe follow-up job 1a29ea0e62a-d253-b973 preserves aggregate counts.",
+      "exit_code": 0,
+      "job_id": "1a29ea01669-d253-b958",
+      "no_original_read_api_pages_published": true,
+      "original_complete_stream_identity": {
+        "bytes": 147580,
+        "sha256": "73e454e498c76e67c30446f660b0b0f0cacf3b0bda723f07220a2d414bb4fd30"
+      },
+      "original_metadata_identities": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "51a30e1f8e571347f6ed3f8c81762e93d9e40afc6d9638fa4d9f677c282ac653"
+        },
+        "exit.json": {
+          "bytes": 504,
+          "sha256": "9be72b56b214c120cd831e5f9bcf9b7fa9d513403ce91d98489fbb424161d43d"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "c5e0954df198dabab3d0a57d477897884e1fd3b2aace0f9f153ee8353fd7e2ac"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "1abddb2314fb5101984aa190cd57b6265d23874014af97a8f6522cae18851fa7"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "fcbf832e61d634757568b3bb27cfe5b84cf19d73e58e3483175183eb73749887"
+        },
+        "request.json": {
+          "bytes": 5039,
+          "sha256": "5552daa8f1b917f75bca41eb9a55db85723f9bafa46ebe47771db719eddc3fc3"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "fcbf832e61d634757568b3bb27cfe5b84cf19d73e58e3483175183eb73749887"
+        }
+      },
+      "original_status_identity": {
+        "bytes": 735,
+        "sha256": "c79962201243c2c6fdce16d58af3211935159ec52e8be8ca66356f0825ac66bd"
+      },
+      "original_stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "private_archive_manifest": {
+        "bytes": 108625,
+        "sha256": "73b26659f0d01f78dd0d57e493520362371343f424b623b30c38fd8aa9541cf0"
+      },
+      "private_originals_unchanged": true,
+      "retained_exact_byte_ranges": [
+        {
+          "bytes": 34597,
+          "file": "retained-records/000.jsonl",
+          "length": 34597,
+          "offset": 0,
+          "record": 0,
+          "sha256": "b52a38c1ef9764d4d38c4dfe3d731fc3b32b52edb1fc9d3e663b811bb554e695"
+        },
+        {
+          "bytes": 2139,
+          "file": "retained-records/001.jsonl",
+          "length": 2139,
+          "offset": 34597,
+          "record": 1,
+          "sha256": "ede387ab07819c09b50ebfcd207c417af4f057467853bd54d98906381b0fd8c2"
+        },
+        {
+          "bytes": 367,
+          "file": "retained-records/002.jsonl",
+          "length": 367,
+          "offset": 36736,
+          "record": 2,
+          "sha256": "09ead8241d0149e7c59619f72b4570e0c70ca6a206e74e7c7aa1fe0f7a022e8f"
+        },
+        {
+          "bytes": 746,
+          "file": "retained-records/003.jsonl",
+          "length": 746,
+          "offset": 37103,
+          "record": 3,
+          "sha256": "b22f3557fb0c8ad4b9e299dba59d565892288ce0f5b831faf2b740b2bcdca4f6"
+        },
+        {
+          "bytes": 463,
+          "file": "retained-records/004.jsonl",
+          "length": 463,
+          "offset": 37849,
+          "record": 4,
+          "sha256": "32da52b60938eb55af71fb3c4bbca873eb27549c5e5df7169f95874ca0bad93c"
+        },
+        {
+          "bytes": 12635,
+          "file": "retained-records/005.jsonl",
+          "length": 12635,
+          "offset": 38312,
+          "record": 5,
+          "sha256": "aaa0b7de62474c9e6e716ff0f9f8999811b950e02ff0092490b4a3d98d446592"
+        },
+        {
+          "bytes": 83364,
+          "file": "retained-records/006.jsonl",
+          "length": 83364,
+          "offset": 50947,
+          "record": 6,
+          "sha256": "47e68074f1a3bc0f445fe4a81daf53ca91d8d0c0a984929da89716d10f4fb2b4"
+        },
+        {
+          "bytes": 96,
+          "file": "retained-records/008.jsonl",
+          "length": 96,
+          "offset": 147484,
+          "record": 8,
+          "sha256": "cca78bd23238fdbb2d9f76b9e18fba066b1976067650303cdda0d2b8e013d2e5"
+        }
+      ],
+      "schema": "trnm.worker-audit-query-runtime-selective-disclosure.v1",
+      "selected_value_or_record_bytes_not_reserialized": true,
+      "state": "succeeded",
+      "withheld_ranges": [
+        {
+          "bytes": 13173,
+          "length": 13173,
+          "offset": 134311,
+          "reason": "Unrelated process identifiers and process-error details withheld.",
+          "record": 7,
+          "sha256": "0f37021d9da6f48571906e415b31229778cd4edf185ae0fbfeaf2ba61ee678f9"
+        }
+      ]
+    },
+    {
+      "complete_original_stdout_public": false,
+      "disclosure": "Only exact status, report-identity and candidate-count value spans published. Global names and candidate-name lists withheld. Private diagnostic report is not copied. Punctuation and field keys outside retained ranges are not claimed as complete original stdout.",
+      "exit_code": 0,
+      "job_id": "1a29e9a46cd-d253-b8ca",
+      "no_original_read_api_pages_published": true,
+      "original_complete_stream_identity": {
+        "bytes": 16651,
+        "sha256": "0fae139647aea6eb9eb73559ee491f2ebe2791ff53300a36bf066b115804a814"
+      },
+      "original_metadata_identities": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "83df5d68a9588a4fd05627a3b535e07c2551d283196b583161b40b675dc74ff8"
+        },
+        "exit.json": {
+          "bytes": 502,
+          "sha256": "26e5006593871b438d2f25fa29bb365fe3ddea1a7ee90f700839ff8e30f63836"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "be1f0d2f6cd39e5edf4068a5456470b0de95da266a4109a5137418fc671d543a"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "7a63d5055ae23e0afb240cc7c4f0a4c49443bfe72c17ef2db4df489da2c79819"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "5c0d08e2e8c9809a4387d4f36be6dddfbd6fe56d73dfb316c107e50aeaaaf12b"
+        },
+        "request.json": {
+          "bytes": 3089,
+          "sha256": "9706e86e747918ac7596874c3010bbf99cf07661e88cc0aff2d6c5dbfe1ea402"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "5c0d08e2e8c9809a4387d4f36be6dddfbd6fe56d73dfb316c107e50aeaaaf12b"
+        }
+      },
+      "original_status_identity": {
+        "bytes": 733,
+        "sha256": "8fb59330282606a56e157ac367c578f88319264981bc0f4edbf6d9b01f97e7da"
+      },
+      "original_stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "private_archive_manifest": {
+        "bytes": 108625,
+        "sha256": "73b26659f0d01f78dd0d57e493520362371343f424b623b30c38fd8aa9541cf0"
+      },
+      "private_originals_unchanged": true,
+      "retained_exact_byte_ranges": [
+        {
+          "bytes": 94,
+          "field": "report",
+          "file": "retained-values/report.json",
+          "length": 94,
+          "offset": 15652,
+          "sha256": "2050bde3f60c88a1e118fb148ab4113eeac9e0c54843c55aea1f18fe0e0ddc42"
+        },
+        {
+          "bytes": 10,
+          "field": "status",
+          "file": "retained-values/status.json",
+          "length": 10,
+          "offset": 15758,
+          "sha256": "827761a810e70fe2741d3562eb2ad45028f503e043d8cda7edf26a06d726b638"
+        },
+        {
+          "bytes": 1,
+          "field": "task_related_candidate_count",
+          "file": "retained-values/task_related_candidate_count.json",
+          "length": 1,
+          "offset": 15802,
+          "sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+        }
+      ],
+      "schema": "trnm.worker-audit-query-runtime-selective-disclosure.v1",
+      "selected_value_or_record_bytes_not_reserialized": true,
+      "state": "succeeded",
+      "withheld_ranges": [
+        {
+          "bytes": 15629,
+          "field": "groups",
+          "length": 15629,
+          "offset": 11,
+          "reason": "Global or unselected temporary-name inventory withheld.",
+          "sha256": "d712af20445fc8ec38051ce6a4f0abb93805e2ea146c6315a3c83d4dd4894b24"
+        },
+        {
+          "bytes": 817,
+          "field": "task_related_candidates",
+          "length": 817,
+          "offset": 15832,
+          "reason": "Global or unselected temporary-name inventory withheld.",
+          "sha256": "65f14149275e915c9659000591feba56980258358603e3d94f793862a70853ca"
+        }
+      ]
+    }
+  ],
+  "selective_job_ids": [
+    "1a29ea01669-d253-b958",
+    "1a29e9a46cd-d253-b8ca"
+  ],
+  "selective_jobs_public": 2,
+  "status": "PASS",
+  "successful_jobs": 41
+}

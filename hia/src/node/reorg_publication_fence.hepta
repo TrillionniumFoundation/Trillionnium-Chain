@@ -1,0 +1,136 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_reorg_publication_fence_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  h:usize = const() {"value":218}
+  bound:bool = compare.ge(n,h)
+  branch bound extent(r,n,h) malformed()
+block extent(x:readbuf,xn:usize,xh:usize)
+  z:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  e:u8 = buffer.load(x,z)
+  a:u8 = buffer.load(x,one)
+  cap:u8 = const() {"value":64}
+  e_ok:bool = compare.le(e,cap)
+  a_ok:bool = compare.le(a,cap)
+  c_ok:bool = bool.and(e_ok,a_ok)
+  ce:usize = int.cast(e) {"mode":"wrap"}
+  ca:usize = int.cast(a) {"mode":"wrap"}
+  row:usize = const() {"value":48}
+  es:usize = int.mul.wrap(ce,row)
+  az:usize = int.mul.wrap(ca,row)
+  af:usize = int.add.wrap(xh,es)
+  end:usize = int.add.wrap(af,az)
+  n_ok:bool = compare.eq(end,xn)
+  shape:bool = bool.and(c_ok,n_ok)
+  same:bool = compare.eq(e,a)
+  branch shape fields(x,xh,af,es,same) malformed()
+block fields(fi:readbuf,fe:usize,fa:usize,fl:usize,fc:bool)
+  left_0:usize = const() {"value":34}
+  right_0:usize = const() {"value":82}
+  extent_0:usize = const() {"value":32}
+  check_0:bool = call(fi,left_0,right_0,extent_0) {"function":"same_bytes"}
+  left_1:usize = const() {"value":66}
+  right_1:usize = const() {"value":114}
+  extent_1:usize = const() {"value":8}
+  check_1:bool = call(fi,left_1,right_1,extent_1) {"function":"same_bytes"}
+  ok_1:bool = bool.and(check_0,check_1)
+  left_2:usize = const() {"value":66}
+  right_2:usize = const() {"value":122}
+  extent_2:usize = const() {"value":8}
+  check_2:bool = call(fi,left_2,right_2,extent_2) {"function":"same_bytes"}
+  ok_2:bool = bool.and(ok_1,check_2)
+  left_3:usize = const() {"value":2}
+  right_3:usize = const() {"value":130}
+  extent_3:usize = const() {"value":32}
+  check_3:bool = call(fi,left_3,right_3,extent_3) {"function":"same_bytes"}
+  ok_3:bool = bool.and(ok_2,check_3)
+  left_4:usize = const() {"value":34}
+  right_4:usize = const() {"value":162}
+  extent_4:usize = const() {"value":32}
+  check_4:bool = call(fi,left_4,right_4,extent_4) {"function":"same_bytes"}
+  ok_4:bool = bool.and(ok_3,check_4)
+  left_5:usize = const() {"value":66}
+  right_5:usize = const() {"value":194}
+  extent_5:usize = const() {"value":8}
+  check_5:bool = call(fi,left_5,right_5,extent_5) {"function":"same_bytes"}
+  ok_5:bool = bool.and(ok_4,check_5)
+  left_6:usize = const() {"value":74}
+  right_6:usize = const() {"value":202}
+  extent_6:usize = const() {"value":8}
+  check_6:bool = call(fi,left_6,right_6,extent_6) {"function":"same_bytes"}
+  ok_6:bool = bool.and(ok_5,check_6)
+  true_idx:usize = const() {"value":210}
+  done_low:u8 = buffer.load(fi,true_idx)
+  yes:u8 = const() {"value":1}
+  done_low_ok:bool = compare.eq(done_low,yes)
+  done_high:bool = call(fi,true_idx) {"function":"zero_tail"}
+  done_ok:bool = bool.and(done_low_ok,done_high)
+  meta_ok:bool = bool.and(ok_6,done_ok)
+  branch meta_ok events(fi,fe,fa,fl,fc) bad_meta()
+block events(ei:readbuf,ee:usize,ea:usize,el:usize,ec:bool)
+  branch ec equal_rows(ei,ee,ea,el) bad_events()
+block equal_rows(ri:readbuf,re:usize,ra:usize,rl:usize)
+  eq:bool = call(ri,re,ra,rl) {"function":"same_bytes"}
+  branch eq passed() bad_events()
+block passed()
+  code_passed:u32 = const() {"value":0}
+  ret(code_passed)
+block bad_events()
+  code_event:u32 = const() {"value":1}
+  ret(code_event)
+block bad_meta()
+  code_meta:u32 = const() {"value":2}
+  ret(code_meta)
+block malformed()
+  code_bad:u32 = const() {"value":100}
+  ret(code_bad)
+end
+
+fn same_bytes(r:readbuf,a:usize,b:usize,n:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:usize,b:usize,n:usize)
+  jump loop(r,a,b,n)
+block loop(lr:readbuf,la:usize,lb:usize,ln:usize)
+  z:usize = const() {"value":0}
+  done:bool = compare.eq(ln,z)
+  branch done equal() compare_byte(lr,la,lb,ln)
+block compare_byte(xr:readbuf,xa:usize,xb:usize,xn:usize)
+  x:u8 = buffer.load(xr,xa)
+  y:u8 = buffer.load(xr,xb)
+  same:bool = compare.eq(x,y)
+  one:usize = const() {"value":1}
+  na:usize = int.add.wrap(xa,one)
+  nb:usize = int.add.wrap(xb,one)
+  left:usize = int.sub.wrap(xn,one)
+  branch same loop(xr,na,nb,left) unequal()
+block equal()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block unequal()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn zero_tail(r:readbuf,start:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:usize)
+  one:usize = const() {"value":1}
+  done:usize = const() {"value":218}
+  first:usize = int.add.wrap(start,one)
+  jump examine(r,first,done)
+block examine(zi:readbuf,za:usize,ze:usize)
+  end:bool = compare.eq(za,ze)
+  branch end all_zero() check(zi,za,ze)
+block check(ci:readbuf,ca:usize,ce:usize)
+  v:u8 = buffer.load(ci,ca)
+  z:u8 = const() {"value":0}
+  clean:bool = compare.eq(v,z)
+  step:usize = const() {"value":1}
+  later:usize = int.add.wrap(ca,step)
+  branch clean examine(ci,later,ce) not_zero()
+block all_zero()
+  true_value:bool = const() {"value":true}
+  ret(true_value)
+block not_zero()
+  false_value:bool = const() {"value":false}
+  ret(false_value)
+end

@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Bind retained native profiles to genuine V42 inputs without old-receipt projection.
+
+The generated current drivers are ordinary tracked source files. This module
+checks their complete declared source relation; it never executes a rewritten
+historical module or changes an old reader's globals.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+import re
+import stat
+import subprocess
+import types
+
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG = "scripts/ci/hia_current_profiles_v42.json"
+RELATIONS = "scripts/ci/hia_current_profile_adapters_v42.json"
+HELPER = "scripts/ci/hia_current_profile_v42.py"
+INPUT_SCHEMA = "trnm.hia-public-exact-ci-inputs.v8"
+GRAPH_SCHEMA = "trnm.generation-settlement-producer-graph.v42"
+V44_BASE_DRIVERS = {
+    "generation-checked-bulk-consumer-v37": {"bytes": 61547,
+        "sha256": "b60916051933c48f428e74320936ab1054da39dac8d05700dbecc6f0d2e52455"},
+    "generation-verify-consumer-v39": {"bytes": 64768,
+        "sha256": "0f5653bbe364016813a470659bbd510131702f964b8c1a45793316749b866e9d"},
+}
+V45_BASE_DRIVERS = {
+    "generation-checked-bulk-consumer-v37": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_checked_bulk_consumer_v37.py",
+        "base_current_identity": {"bytes": 63101, "sha256": "0f856b8ffa7b9d3a72ac3cc2bb309c1797b8cd5477917836e6b4d3cab8a5f8ab"},
+        "base_edit_count": 20,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"},
+    "generation-verify-consumer-v39": {
+        "base_current_driver": "scripts/ci/run_current_profile_v42_generation_verify_consumer_v39.py",
+        "base_current_identity": {"bytes": 66289, "sha256": "d392f4349a597d82665737e0e136cebc1e1c2ceaa5d80b13b6d260ec166f79a6"},
+        "base_edit_count": 23,
+        "source_scope": "scripts/ci/hia_current_execution_scope_v45.json"},
+}
+WORKER_V12_BASE_DRIVER = "scripts/ci/run_current_profile_v42_worker_current_v42.py"
+WORKER_V12_BASE_IDENTITY = {"bytes": 6054,
+    "sha256": "98f31941506bf852da7a80782a6331766a4c5973be189174aec75280521463f7"}
+RELEASE_V6_BASES = {
+    "release-unsigned-current-v6": {
+        "base_edit_count": 10,
+        "base_identity": {"bytes": 24448, "sha256": "06893733d9ee67ca4e64481848ac9a327e57081dcfa5d1b9613f2c22bcfcba1c"},
+        "previous_path": "scripts/ci/run_current_profile_v42_release_unsigned_current_v5.py"},
+    "hia/platform/release_unsigned_current_graph_v6/contract.py": {
+        "base_edit_count": 20,
+        "base_identity": {"bytes": 12710, "sha256": "548efe7e553ed0b11d3c24682a5ab2c2ad77b6fe6418e67833b0d387b182c280"},
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/contract.py"},
+    "hia/platform/release_unsigned_current_graph_v6/current.py": {
+        "base_edit_count": 3,
+        "base_identity": {"bytes": 19213, "sha256": "2211dda366c7590eb2374bdef4b730e6be42b7a21ae75db8c91446872d5067b4"},
+        "previous_path": "hia/platform/release_unsigned_current_graph_v5/current.py"},
+}
+COMMON_SOURCES = (HELPER, CATALOG, RELATIONS,
+    "scripts/ci/hia_exact_ci_inputs_v42.py", "scripts/ci/hia_exact_ci_graph_v42.py",
+    "scripts/ci/hia_current_graph_compat_v42.py",
+    "scripts/ci/test_hia_current_profiles_v42.py",
+    "scripts/ci/hia_current_workflow_v42.py",
+    "scripts/ci/hia_workflow_source_scope_v42.py",
+    "scripts/ci/test_hia_workflow_source_scope_v42.py",
+    "scripts/ci/README-hia-current-source-routing-v42.md",
+    ".github/workflows/hia-current-profiles-v42.yml",
+    ".github/workflows/generation-current-consumers-v42.yml",
+    ".github/workflow-history/exact-source-v1/generation-current-consumers-v42-initial.yml")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+
+def regular(root, name):
+    require(type(name) is str and name and not name.startswith("/")
+            and all(part not in ("", ".", "..") for part in name.split("/")),
+            "Noncanonical current profile source path")
+    path = Path(root) / name
+    info = path.lstat()
+    require(path.resolve(strict=True) == path and stat.S_ISREG(info.st_mode)
+            and info.st_nlink == 1, "Linked or nonregular current profile source")
+    return path.read_bytes(), info.st_mode
+
+
+def transform(raw, relation):
+    require(type(relation) is dict and identity(raw) == relation.get("retained_identity"),
+            "Retained native driver differs from its reviewed source relation")
+    text = raw.decode("utf-8")
+    require(type(relation.get("edits")) is list and relation["edits"],
+            "An explicit complete current-adapter relation is required")
+    for change in relation["edits"]:
+        require(type(change) is dict and set(change) == {"old", "new", "occurrences"}
+                and type(change["old"]) is str and change["old"]
+                and type(change["new"]) is str and change["new"]
+                and type(change["occurrences"]) is int and change["occurrences"] > 0
+                and text.count(change["old"]) == change["occurrences"],
+                "Ambiguous or incomplete current-adapter source relation")
+        text = text.replace(change["old"], change["new"])
+    actual = text.encode("utf-8")
+    require(identity(actual) == relation.get("current_identity"),
+            "Complete current driver relation does not reproduce its identity")
+    return actual
+
+
+def source_files(profile, root=ROOT):
+    catalog = json.loads(regular(root, CATALOG)[0])
+    require(catalog.get("schema") == "trnm.hia-current-profile-source-routing.v42"
+            and catalog.get("historical_execution_qualifies_current") is False
+            and profile in catalog.get("profiles", {}), "Unknown current native profile")
+    spec = catalog["profiles"][profile]
+    relations = json.loads(regular(root, RELATIONS)[0])
+    controls = spec.get("current_control_scripts", ())
+    components = spec.get("component_relations", ())
+    return tuple(dict.fromkeys((*COMMON_SOURCES, spec["retained_driver"],
+        spec["current_driver"], *controls, *components, *spec.get("extra_source_files", ()),
+        *(relations["controls"][name]["retained_driver"] for name in controls),
+        *(relations["components"][name]["retained_driver"] for name in components),
+        *(row["archive"] for row in catalog["workflows"]
+                                 if profile in row["current_profiles"]),
+        *(scope["archive"] for row in catalog["workflows"]
+          if profile in row["current_profiles"]
+          for scope in row.get("historical_job_scopes", {}).values()))))
+
+
+def source_relation(profile, root=ROOT):
+    catalog = json.loads(regular(root, CATALOG)[0])
+    relations = json.loads(regular(root, RELATIONS)[0])
+    require(relations.get("schema") == "trnm.hia-current-profile-adapter-relations.v42"
+            and profile in catalog.get("profiles", {}) and profile in relations.get("profiles", {}),
+            "The complete native profile relation is missing")
+    spec, relation = catalog["profiles"][profile], relations["profiles"][profile]
+    require(relation["retained_driver"] == spec["retained_driver"]
+            and relation["current_driver"] == spec["current_driver"]
+            and relation["current_schema"] == spec["current_schema"]
+            and spec.get("require_original_native_profile_and_commands") is True,
+            "Current profile source map and relation disagree")
+    if profile == "worker-current-v42":
+        previous = worker_v12_base(regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, WORKER_V12_BASE_DRIVER)[0] == previous
+                and relation["current_schema"] == "trnm.hia-current-profile.worker-current-v42.v12"
+                and WORKER_V12_BASE_DRIVER in spec.get("extra_source_files", ()),
+                "V12 Worker route must preserve the exact prior current adapter")
+    if profile == "release-unsigned-current-v6":
+        previous = release_v6_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, RELEASE_V6_BASES[profile]["previous_path"])[0] == previous,
+                "V6 Release must preserve the complete prior current driver separately")
+    if profile in V44_BASE_DRIVERS:
+        execution_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        previous = execution_v45_base(profile, regular(root, relation["retained_driver"])[0], relation)
+        require(regular(root, V45_BASE_DRIVERS[profile]["base_current_driver"])[0] == previous
+                and spec.get("execution_scope") == "scripts/ci/hia_current_execution_scope_v45.json"
+                and relation["current_schema"].endswith(".v45")
+                and {"scripts/ci/hia_current_execution_scope_v45.py", spec["execution_scope"],
+                     "scripts/ci/test_hia_current_execution_scope_v45.py",
+                     V45_BASE_DRIVERS[profile]["base_current_driver"]}
+                    <= set(spec.get("extra_source_files", ())),
+                "Common V45 execution lacks both components or its retained V44 source scope")
+    expected = transform(regular(root, relation["retained_driver"])[0], relation)
+    require(regular(root, relation["current_driver"])[0] == expected,
+            "The actual current driver changes more than its declared source admission")
+    for name in spec.get("current_control_scripts", ()):
+        control = relations["controls"][name]
+        require(control["current_driver"] == name
+                and control.get("historical_workflow_checks_qualify_current") is False,
+                "A retained historical source control cannot qualify current execution")
+        require(regular(root, name)[0] == transform(regular(root, control["retained_driver"])[0], control),
+                "Retained native controls changed beyond the explicit workflow source scope")
+    for name in spec.get("component_relations", ()):
+        component = relations["components"][name]
+        if profile == "release-unsigned-current-v6":
+            release_v6_base(name, regular(root, component["retained_driver"])[0], component)
+        require(component["current_driver"] == name
+                and regular(root, name)[0] == transform(regular(root, component["retained_driver"])[0], component),
+                "A new internal component changes more than its explicit source-domain relation")
+    return relation
+
+
+def release_v6_base(name, retained, relation):
+    """Keep the whole prior V42 implementation before its explicit namespace move."""
+    require(name in RELEASE_V6_BASES, "Unknown Release namespace migration")
+    extension = relation.get("release_v6_extension")
+    expected = RELEASE_V6_BASES[name]
+    require(type(extension) is dict
+            and json.dumps(extension, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False)
+            and type(extension.get("base_edit_count")) is int
+            and len(relation["edits"]) > extension["base_edit_count"],
+            "V6 Release must preserve its exact complete earlier current source relation")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": expected["base_identity"]})
+
+
+def worker_v12_base(retained, relation):
+    """Keep the complete previous current Worker driver as a separate exact source."""
+    extension = relation.get("worker_v12_extension")
+    require(type(extension) is dict and set(extension) == {
+                "base_current_driver", "base_current_identity", "base_edit_count", "component"}
+            and extension["base_current_driver"] == WORKER_V12_BASE_DRIVER
+            and extension["base_current_identity"] == WORKER_V12_BASE_IDENTITY
+            and type(extension["base_edit_count"]) is int
+            and 0 < extension["base_edit_count"] < len(relation["edits"])
+            and extension["component"] == "hia/platform/worker_ingress_current_graph_v12/contract.py",
+            "V12 Worker extension must preserve its genuine prior current source relation")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": WORKER_V12_BASE_IDENTITY})
+
+
+def execution_base(profile, retained, relation):
+    """Reproduce the exact prior current adapter before the reviewed V44 additions."""
+    require(profile in V44_BASE_DRIVERS, "Unknown V44 current adapter extension")
+    extension = relation.get("v44_execution_extension")
+    require(type(extension) is dict and set(extension) == {
+                "base_current_identity", "base_edit_count", "source_scope"}
+            and extension["base_current_identity"] == V44_BASE_DRIVERS[profile]
+            and type(extension["base_edit_count"]) is int
+            and 0 < extension["base_edit_count"] < len(relation["edits"])
+            and extension["source_scope"] == "scripts/ci/hia_current_execution_scope_v44.json",
+            "V44 extension must preserve its exact prior current adapter")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": V44_BASE_DRIVERS[profile]})
+
+
+def execution_v45_base(profile, retained, relation):
+    """Reproduce the entire V44 adapter before adding the common checkpoint."""
+    require(profile in V45_BASE_DRIVERS, "Unknown V45 current adapter extension")
+    extension = relation.get("v45_execution_extension")
+    expected = V45_BASE_DRIVERS[profile]
+    require(type(extension) is dict
+            and json.dumps(extension, sort_keys=True, allow_nan=False)
+                == json.dumps(expected, sort_keys=True, allow_nan=False)
+            and type(extension.get("base_edit_count")) is int
+            and len(relation["edits"]) > extension["base_edit_count"],
+            "V45 extension must preserve its complete earlier V44 adapter")
+    return transform(retained, {**relation,
+        "edits": relation["edits"][:extension["base_edit_count"]],
+        "current_identity": expected["base_current_identity"]})
+
+
+def tracked(root, expected_head, name):
+    raw, mode = regular(root, name)
+    env = {"PATH": "/usr/bin:/bin", "LC_ALL": "C", "LANG": "C",
+           "GIT_NO_REPLACE_OBJECTS": "1", "GIT_NO_LAZY_FETCH": "1",
+           "GIT_OPTIONAL_LOCKS": "0", "GIT_TERMINAL_PROMPT": "0"}
+    record = subprocess.check_output(["/usr/bin/git", "--no-replace-objects", "ls-tree",
+        "-z", expected_head, "--", name], cwd=root, env=env, stderr=subprocess.PIPE, timeout=60)
+    rows = [row for row in record.split(b"\0") if row]
+    require(len(rows) == 1, "Current native profile source is absent from actual Git")
+    header, actual_name = rows[0].split(b"\t", 1)
+    git_mode, kind, oid = header.decode("ascii").split()
+    observed = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw,
+                            usedforsecurity=False).hexdigest()
+    require(actual_name.decode("utf-8") == name and kind == "blob"
+            and git_mode in ("100644", "100755") and observed == oid
+            and bool(mode & 0o111) == (git_mode == "100755"),
+            "Current native profile bytes or mode differ from the actual triggering source")
+    return raw
+
+
+def admit_pair(prepared):
+    require(type(prepared) is dict and prepared.get("schema") == INPUT_SCHEMA
+            and type(prepared.get("workspace_members")) is int
+            and prepared["workspace_members"] == 29
+            and type(prepared.get("producer_graph")) is dict,
+            "Current native profiles require genuine exact inputs.v8")
+    graph = prepared["producer_graph"]
+    require(graph.get("schema") == GRAPH_SCHEMA
+            and type(graph.get("workspace_members")) is int and graph["workspace_members"] == 29
+            and type(graph.get("registry_packages")) is int and graph["registry_packages"] == 162,
+            "Current native profiles require the actual V42 graph authority")
+    return prepared
+
+
+def load_inputs(profile, receipt, root, expected_head):
+    root = Path(root).resolve(strict=True)
+    require(root == ROOT and Path(__file__).absolute() == root / HELPER
+            and type(expected_head) is str and re.fullmatch(r"[0-9a-f]{40}", expected_head),
+            "Current profile admission belongs to another source")
+    source_relation(profile, root)
+    captured = {name: tracked(root, expected_head, name) for name in source_files(profile, root)}
+    compat_name = "scripts/ci/hia_current_graph_compat_v42.py"
+    compat = types.ModuleType("trnm_actual_v42_native_profile_compat")
+    compat.__file__ = str(root / compat_name)
+    exec(compile(captured[compat_name], compat.__file__, "exec", dont_inherit=True), compat.__dict__)
+    reader = compat.load_reader(root, expected_head)
+    prepared, env = reader.load_inputs(receipt, root, expected_head)
+    admit_pair(prepared)
+    compat.input_profile(prepared)
+    require(not any(value for name, value in env.items()
+                    if re.match(r"TRNM_V[0-9]+_GRAPH_TEST_", name)),
+            "A current native profile cannot consume a synthetic graph control")
+    require(captured == {name: tracked(root, expected_head, name) for name in captured},
+            "Current native profile admission source changed while loading actual inputs")
+    return prepared, env

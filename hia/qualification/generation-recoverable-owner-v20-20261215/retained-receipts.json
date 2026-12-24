@@ -1,0 +1,37 @@
+{
+  "actual_producer_base": "85bc7c84ff688a777914300505b36be9b3e63163",
+  "actual_producer_overlay": "V20 source and additive include/foundation registration; source identities retained in result.json",
+  "exact_published_head_execution_claimed": false,
+  "images_reused": false,
+  "receipts": {
+    "direct/build.json": {
+      "bytes": 306002,
+      "sha256": "c278784fa6ba70445b9b064900ae415e1c9fc638c5329c6ba4ba28aab91f3725"
+    },
+    "direct/production-observation.json": {
+      "bytes": 1185,
+      "sha256": "7d11bd3a24e38af34ed5e945f9850fce617c3276f0d72133a7e239210c867375"
+    },
+    "direct/retained-close-observation.json": {
+      "bytes": 2023,
+      "sha256": "bdb0f5aaf29ccab29fa9327657fe4350a6fa64c4dc3b94df60a17898d2510942"
+    },
+    "result.json": {
+      "bytes": 103724,
+      "sha256": "fad73177ef90cc1ec183fc8eea685037b2ef274fad897e042d226d8469828721"
+    },
+    "selfhost/build.json": {
+      "bytes": 276782,
+      "sha256": "5280e1a02465602145ae209d43c567ac7394d5ed11a2a40ec80676dabaf60b9a"
+    },
+    "selfhost/production-observation.json": {
+      "bytes": 1185,
+      "sha256": "ad5029ef88628434cb34ca1994c30147de36047a2bb2d7afda13d330de88bc2a"
+    },
+    "selfhost/retained-close-observation.json": {
+      "bytes": 2023,
+      "sha256": "8b07a9e34e63275b95a599dbb1ad65be6aaa6e20adc33124f57bb5cd937041c7"
+    }
+  },
+  "schema": "trnm.generation-recoverable-owner-retained-receipts.v20"
+}

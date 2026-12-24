@@ -1,0 +1,159 @@
+{
+  "actual_worker_phases": {
+    "candidate": {
+      "actual_context": {
+        "clean_worktree": true,
+        "head": "b187b440e81c5815ece099797f1d88fc13f04ceb",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": null,
+        "role": "candidate",
+        "root": "/home/runner/work/_temp/worker-persisted-v9-49479886270-1/worker/qualification/candidate-checkout",
+        "tree": "3e959636c261de9e7a80807ea9f573ce6115c4b0"
+      },
+      "counts": {
+        "flush_bounded_runtime": {
+          "failed": 0,
+          "passed": 5,
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "failed": 0,
+          "passed": 5,
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "failed": 0,
+          "passed": 458,
+          "roster": 458
+        }
+      },
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      }
+    },
+    "reference": {
+      "actual_context": {
+        "clean_worktree": true,
+        "head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+        "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+        "reference_is_original_rust_commit": false,
+        "role": "reference",
+        "root": "/home/runner/work/_temp/worker-persisted-v9-49479886270-1/worker/qualification/reference-checkout",
+        "tree": "b21a7b4984c743c12e86e3e56e97cae988480f73"
+      },
+      "counts": {
+        "flush_bounded_runtime": {
+          "failed": 0,
+          "passed": 5,
+          "roster": 5
+        },
+        "private_submit_stdio": {
+          "failed": 0,
+          "passed": 5,
+          "roster": 5
+        },
+        "trnm-worker-agent": {
+          "failed": 0,
+          "passed": 390,
+          "roster": 390
+        }
+      },
+      "fmt": {
+        "command_directory": "012-workspace-rustfmt",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      },
+      "strict_clippy": {
+        "command_directory": "013-strict-worker-clippy",
+        "exit_code": 0,
+        "status": "PASS",
+        "timed_out": false
+      }
+    }
+  },
+  "expected_head": "d7624f818394c5d365f5d610dbd125396aa3cf7d",
+  "full_worker_accepted": true,
+  "gate_exit_code": 0,
+  "native_package": {
+    "manifest": {
+      "bytes": 425323,
+      "sha256": "08d0eb9c166b9b1a321edfaca68ece94f07055f61ae40e7e33bf243303037465"
+    },
+    "native_globals": 116,
+    "native_roster": {
+      "external_imports": [
+        "__errno_location",
+        "__libc_start_main",
+        "abort",
+        "calloc",
+        "clock_gettime",
+        "close",
+        "dlsym",
+        "free",
+        "open",
+        "poll",
+        "read",
+        "syscall"
+      ],
+      "globals_by_role": {
+        "ack": 12,
+        "ack_lookup": 19,
+        "flush": 1,
+        "ingress": 17,
+        "log": 4,
+        "persisted": 2,
+        "private": 43,
+        "replace": 14,
+        "task_lock": 4
+      },
+      "log_native_imports_resolved_by_ack": [
+        "trnm_worker_journal_append_v2"
+      ],
+      "native_globals": 116,
+      "native_objects": 49,
+      "objects_by_role": {
+        "ack": 6,
+        "ack_lookup": 7,
+        "flush": 1,
+        "ingress": 6,
+        "log": 2,
+        "persisted": 2,
+        "private": 19,
+        "replace": 4,
+        "task_lock": 2
+      },
+      "roles": [
+        "private",
+        "ingress",
+        "replace",
+        "flush",
+        "task_lock",
+        "ack",
+        "log",
+        "ack_lookup",
+        "persisted"
+      ]
+    },
+    "objects": 49,
+    "original_private_binding_changed": false
+  },
+  "old_results_reused": false,
+  "production_activation": false,
+  "qualification_receipt": {
+    "bytes": 1175153,
+    "sha256": "3d46eedcf72dab936f7501347b52c4598ab2ba00ae539080b588594a5ce7eea9"
+  },
+  "schema": "trnm.worker-persisted-v9-public-ci.v1",
+  "source_unchanged": true,
+  "status": "PASS"
+}

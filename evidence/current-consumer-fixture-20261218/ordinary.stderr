@@ -1,0 +1,20 @@
+test_a_bare_ok_requires_one_unique_pending_name (__main__.InterleavedLibtestObservation.test_a_bare_ok_requires_one_unique_pending_name) ... ok
+test_actual_failed_library_remains_refused (__main__.InterleavedLibtestObservation.test_actual_failed_library_remains_refused) ... ok
+test_actual_raw_failure_and_success_bytes_keep_their_recorded_identities (__main__.InterleavedLibtestObservation.test_actual_raw_failure_and_success_bytes_keep_their_recorded_identities) ... ok
+test_actual_short_path_library_preserves_every_named_outer_test (__main__.InterleavedLibtestObservation.test_actual_short_path_library_preserves_every_named_outer_test) ... ok
+test_child_counts_cannot_replace_named_results_or_its_completion (__main__.InterleavedLibtestObservation.test_child_counts_cannot_replace_named_results_or_its_completion) ... ok
+test_completed_nested_test_is_not_counted_as_a_second_outer_test (__main__.InterleavedLibtestObservation.test_completed_nested_test_is_not_counted_as_a_second_outer_test) ... ok
+test_nested_failure_is_refused_even_if_outer_summary_claims_success (__main__.InterleavedLibtestObservation.test_nested_failure_is_refused_even_if_outer_summary_claims_success) ... ok
+test_original_ignore_reasons_and_unique_outer_summary_remain_required (__main__.InterleavedLibtestObservation.test_original_ignore_reasons_and_unique_outer_summary_remain_required) ... ok
+test_outer_counts_cannot_replace_a_missing_named_parent (__main__.InterleavedLibtestObservation.test_outer_counts_cannot_replace_a_missing_named_parent) ... ok
+test_unregistered_duplicate_and_unframed_child_results_are_refused (__main__.InterleavedLibtestObservation.test_unregistered_duplicate_and_unframed_child_results_are_refused) ... ok
+test_actual_path_budget_counts_filesystem_bytes_and_retained_rust_suffix (__main__.ShortTemporaryDirectory.test_actual_path_budget_counts_filesystem_bytes_and_retained_rust_suffix) ... ok
+test_long_tmpdir_is_refused_before_opening_a_socket_and_failure_is_retained (__main__.ShortTemporaryDirectory.test_long_tmpdir_is_refused_before_opening_a_socket_and_failure_is_retained) ... ok
+test_preexisting_probe_directory_is_never_removed (__main__.ShortTemporaryDirectory.test_preexisting_probe_directory_is_never_removed) ... ok
+test_socket_denial_is_preserved_without_qualifying_the_host (__main__.ShortTemporaryDirectory.test_socket_denial_is_preserved_without_qualifying_the_host) ... ok
+test_workflow_uses_a_short_evidence_root_and_keeps_actual_tmp_inside_it (__main__.ShortTemporaryDirectory.test_workflow_uses_a_short_evidence_root_and_keeps_actual_tmp_inside_it) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.008s
+
+OK

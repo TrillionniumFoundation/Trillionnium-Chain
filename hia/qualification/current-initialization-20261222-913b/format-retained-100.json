@@ -1,0 +1,56 @@
+{
+  "schema": "trnm.remote808.pre-format-capture-checkpoint-runtime-originals.v1",
+  "status": "READ_ONLY_ORIGINAL_GATES_COMPLETE",
+  "controller": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/pre_format_checkpoint-r2.py",
+    "identity": {
+      "bytes": 17033,
+      "sha256": "b2aba77abf4f1b8f6b492a6368024403b9d16c7ce07131ff2b8ff1dc2dbf4a67"
+    }
+  },
+  "configuration": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/inputs-r1.json",
+    "identity": {
+      "bytes": 3091,
+      "sha256": "d6366cf9aacb6be6bb69bebd47d5e3869078bf1443f3ce1bcfbaacb5cc788e31"
+    }
+  },
+  "result": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/validation-r1/result.json",
+    "identity": {
+      "bytes": 105000,
+      "sha256": "74340d11a0c1c598e207b927dfe37c34ad5cdd31859c38e8a72fa279559eda45"
+    }
+  },
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/pre_format_checkpoint-r2.py",
+      "--inputs",
+      "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/inputs-r1.json",
+      "--inputs-sha256",
+      "d6366cf9aacb6be6bb69bebd47d5e3869078bf1443f3ce1bcfbaacb5cc788e31"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1",
+    "env": {
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PATH": "/usr/bin:/bin",
+      "LC_ALL": "C"
+    },
+    "timeout_seconds": 300,
+    "idempotency_key": "chain-913b-original-capture-pre-format-readonly-checkpoint-r1"
+  },
+  "original_tool_json": {
+    "launch": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/pre_format_checkpoint-r2.py\",\n      \"--inputs\",\n      \"/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/inputs-r1.json\",\n      \"--inputs-sha256\",\n      \"d6366cf9aacb6be6bb69bebd47d5e3869078bf1443f3ce1bcfbaacb5cc788e31\"\n    ],\n    \"created_unix_ms\": 1798028728625,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1\",\n    \"env_keys\": [\n      \"LC_ALL\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a2dd1931-d253-12ee7\",\n    \"idempotency_key\": \"chain-913b-original-capture-pre-format-readonly-checkpoint-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2dd1931-d253-12ee7\",\n    \"request_digest\": \"5b30daee0baf7826b74ef30eb985a31ba9155973e2a414c811707814524986e2\",\n    \"request_fingerprint\": 6570992572266674214,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a2dd1931-d253-12ee7\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a2dd1931-d253-12ee7\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+    "terminal": "{\n  \"at_unix_ms\": 1798028749934,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a2dd1931-d253-12ee7\",\n  \"launch_nonce\": \"0679b3b8b3d6ffeb9d7559b9a56455c2\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 610,\n      \"stored\": 610\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+    "streams": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a2dd1931-d253-12ee7\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22726573756c74223a207b226964656e74697479223a207b226279746573223a203130353030302c2022736861323536223a202237343334306431316130633163353938653230376239323764666533376333346164356364643331383539633338653861373266613237393535396564613435227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d7072652d666f726d61742d636170747572652d636865636b706f696e742d72312f76616c69646174696f6e2d72312f726573756c742e6a736f6e227d2c202273636f7065223a207b22636f6d706c6574655f636170747572655f6578656375746564223a2066616c73652c2022686973746f726963616c5f7265706f7274735f72656c6162656c6c6564223a2066616c73652c20226e61746976655f6275696c6465725f6578656375746564223a2066616c73652c20226e61746976655f656e7472795f6578656375746564223a2066616c73652c20226e65775f70726f647563745f706173735f636c61696d6564223a2066616c73652c20226e6f64655f6578656375746564223a2066616c73652c202270726f647563745f657865637574696f6e5f706572666f726d6564223a2066616c73652c2022736f757263655f6f725f696e6465785f7772697474656e223a2066616c73652c2022776f726b65725f6578656375746564223a2066616c73657d2c2022737461747573223a202256455249464945445f4f524947494e414c5f434150545552455f47415445535f4245464f52455f464f524d4154227d0a\",\n    \"eof\": true,\n    \"next_offset\": 610,\n    \"offset\": 0,\n    \"size\": 610,\n    \"text\": \"{\\\"result\\\": {\\\"identity\\\": {\\\"bytes\\\": 105000, \\\"sha256\\\": \\\"74340d11a0c1c598e207b927dfe37c34ad5cdd31859c38e8a72fa279559eda45\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-pre-format-capture-checkpoint-r1/validation-r1/result.json\\\"}, \\\"scope\\\": {\\\"complete_capture_executed\\\": false, \\\"historical_reports_relabelled\\\": false, \\\"native_builder_executed\\\": false, \\\"native_entry_executed\\\": false, \\\"new_product_pass_claimed\\\": false, \\\"node_executed\\\": false, \\\"product_execution_performed\\\": false, \\\"source_or_index_written\\\": false, \\\"worker_executed\\\": false}, \\\"status\\\": \\\"VERIFIED_ORIGINAL_CAPTURE_GATES_BEFORE_FORMAT\\\"}\\n\"\n  }\n}"
+  },
+  "retained_intermediate_stream_observation": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a2dd1931-d253-12ee7\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}",
+  "actual_job_id": "1a2a2dd1931-d253-12ee7",
+  "actual_launch_nonce": "0679b3b8b3d6ffeb9d7559b9a56455c2",
+  "product_execution_performed": false,
+  "native_builder_executed": false,
+  "full_capture_executed": false
+}

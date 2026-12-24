@@ -1,0 +1,48 @@
+{
+  "base": "0635dd3a0c755860a90eb17e05ac5e222aade51f",
+  "schema": "trnm.release-v3-qualified-production-inputs.v1",
+  "semantic_sources_changed_after_gate": false,
+  "sources": {
+    ".github/workflows/release-unsigned-source-pair-v3.yml": {
+      "bytes": 5282,
+      "mode": 420,
+      "original_git_entry": null,
+      "sha256": "b69034c4759160d7561491690e1a7eb10c61ce0904033000da75dccb0d5fe3f4",
+      "tested_git_blob": "137f51b0b3553e778e7177f0ed4f8f6f70dfa0d0",
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+    },
+    "hia/platform/release_unsigned_full_v3/README.md": {
+      "bytes": 5252,
+      "mode": 420,
+      "original_git_entry": null,
+      "sha256": "6f91db1403bb13d039cbdefdfd45405e63101a9e92ead3ef70b1303167494b08",
+      "tested_git_blob": "8c400b108bcfe71495f00531dff01e75043a7c68",
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+    },
+    "hia/platform/release_unsigned_full_v3/contract.py": {
+      "bytes": 5166,
+      "mode": 420,
+      "original_git_entry": null,
+      "sha256": "530aba7902112d1d2ce8e541246de761008895580dff19b3411985a3df27f1d0",
+      "tested_git_blob": "b10abca58107a2c98d4fd261f8feb4f4bba1dfaf",
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+    },
+    "hia/platform/release_unsigned_full_v3/current.py": {
+      "bytes": 18778,
+      "mode": 420,
+      "original_git_entry": null,
+      "sha256": "0d866cef2171d7021ec0e6f80e3b49c5b6b1ec14d416e80a816716f12007621d",
+      "tested_git_blob": "b511d31c18e13a4db9489f47db0fb2427604afc7",
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+    },
+    "scripts/ci/hia_release_unsigned_full_v3.py": {
+      "bytes": 20982,
+      "mode": 493,
+      "original_git_entry": null,
+      "sha256": "ff855f8a9039e85364228e63bb4ba7888e508143df9aac03070caa5047c20f62",
+      "tested_git_blob": "8cd9ad7de9d7dc0fa64cc300ac5104b7145eb45e",
+      "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+    }
+  },
+  "tested_head": "641bfa435ce98cb0a859f8724180205d7e4fe274"
+}

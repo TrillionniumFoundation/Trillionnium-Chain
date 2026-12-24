@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File "/usr/lib/python3.14/ast.py", line 60, in literal_eval
+    node_or_string = parse(node_or_string.lstrip(" \t"), mode='eval')
+  File "/usr/lib/python3.14/ast.py", line 46, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "<unknown>", line 2
+    b'9 query_offsets guards through the verified thirteenth parent."""\n    from h'
+IndentationError: unexpected indent

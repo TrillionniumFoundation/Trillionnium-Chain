@@ -1,0 +1,229 @@
+{
+  "schema": "trnm.replicated-domain-bounds.preregistration.v1",
+  "frozen_before_enumeration_utc": "2026-12-17T12:31:32.924118+00:00",
+  "source_file": "replicated_domain_bounds.py",
+  "source_sha256": "d7479fd9855104222657ec2bfa7ba655042cbb65ac1b3f9fa9f59580c7856df3",
+  "results_observed_at_registration": false,
+  "grid": [
+    {
+      "D": 1,
+      "n": 1,
+      "labelled_placements": 2,
+      "all_stored_placements": 1,
+      "profile_count": 1
+    },
+    {
+      "D": 1,
+      "n": 2,
+      "labelled_placements": 4,
+      "all_stored_placements": 1,
+      "profile_count": 2
+    },
+    {
+      "D": 1,
+      "n": 3,
+      "labelled_placements": 8,
+      "all_stored_placements": 1,
+      "profile_count": 3
+    },
+    {
+      "D": 1,
+      "n": 4,
+      "labelled_placements": 16,
+      "all_stored_placements": 1,
+      "profile_count": 4
+    },
+    {
+      "D": 2,
+      "n": 1,
+      "labelled_placements": 4,
+      "all_stored_placements": 3,
+      "profile_count": 2
+    },
+    {
+      "D": 2,
+      "n": 2,
+      "labelled_placements": 16,
+      "all_stored_placements": 9,
+      "profile_count": 4
+    },
+    {
+      "D": 2,
+      "n": 3,
+      "labelled_placements": 64,
+      "all_stored_placements": 27,
+      "profile_count": 6
+    },
+    {
+      "D": 2,
+      "n": 4,
+      "labelled_placements": 256,
+      "all_stored_placements": 81,
+      "profile_count": 8
+    },
+    {
+      "D": 3,
+      "n": 1,
+      "labelled_placements": 8,
+      "all_stored_placements": 7,
+      "profile_count": 3
+    },
+    {
+      "D": 3,
+      "n": 2,
+      "labelled_placements": 64,
+      "all_stored_placements": 49,
+      "profile_count": 6
+    },
+    {
+      "D": 3,
+      "n": 3,
+      "labelled_placements": 512,
+      "all_stored_placements": 343,
+      "profile_count": 9
+    },
+    {
+      "D": 3,
+      "n": 4,
+      "labelled_placements": 4096,
+      "all_stored_placements": 2401,
+      "profile_count": 12
+    },
+    {
+      "D": 4,
+      "n": 1,
+      "labelled_placements": 16,
+      "all_stored_placements": 15,
+      "profile_count": 4
+    },
+    {
+      "D": 4,
+      "n": 2,
+      "labelled_placements": 256,
+      "all_stored_placements": 225,
+      "profile_count": 8
+    },
+    {
+      "D": 4,
+      "n": 3,
+      "labelled_placements": 4096,
+      "all_stored_placements": 3375,
+      "profile_count": 12
+    },
+    {
+      "D": 4,
+      "n": 4,
+      "labelled_placements": 65536,
+      "all_stored_placements": 50625,
+      "profile_count": 16
+    },
+    {
+      "D": 3,
+      "n": 6,
+      "labelled_placements": 262144,
+      "all_stored_placements": 117649,
+      "profile_count": 18
+    }
+  ],
+  "expected_labelled_placements": 337098,
+  "expected_profile_count": 118,
+  "support_space": "All labelled n-tuples of subsets of D domains, including empty supports; the nonempty/all-stored subspace is counted independently. No symmetry reduction.",
+  "thresholds": "For each (D,n), all f=0,...,D-1 and k=1,...,n. All 2^D failure sets are used for representation equivalence; robustness profiles use exactly f.",
+  "model_assumptions": [
+    "D and n finite positive integers; k is positive and <=n; f<D.",
+    "Each row R_d is a set of complete authenticated shard labels for one fixed MDS codeword/version/coding matrix. Same label copied within/across domains does not supply another coding row.",
+    "Online domains deliver all declared assigned shards in this abstract model; network deadlines, malicious responses, discovery, retention and decoding cost are not measured.",
+    "m=sum_d |R_d| counts shard-index/domain incidences. It is not a bound on unique deduplicated CAS objects, compressed bytes or cross-version physical storage.",
+    "Domain independence is not assumed for worst-case exact/at-most-f guarantees. A separate declared Bernoulli law is used solely for one illustrative exact joint-probability example."
+  ],
+  "predeclared_invariants": [
+    "Domain-row survivor union agrees with n minus shard supports wholly contained in F.",
+    "Worst loss <=n-k is equivalent to every n-k+1-label support union spanning at least f+1 domains.",
+    "Exact uniform-size-f average loss equals sum_i C(f,r_i)/C(D,r_i), with r_i=0 giving1 and r_i>f giving0.",
+    "Robust placements satisfy ceil(D*k/(D-f)); all-stored robust placements also satisfy m>=n.",
+    "For f=0 the unrestricted optimum is k and all-stored optimum is n; for k=n the optimum is n*(f+1)."
+  ],
+  "predeclared_examples": [
+    {
+      "D": 3,
+      "n": 3,
+      "k": 3,
+      "f": 1,
+      "predicted_incidence_lower_bound": 5,
+      "predicted_optimum": 6,
+      "reason": "All labels required; each needs at least f+1 domain supports."
+    },
+    {
+      "D": 3,
+      "n": 6,
+      "k": 4,
+      "f": 2,
+      "predicted_optimum": 12,
+      "candidate_support_masks": [
+        5,
+        5,
+        3,
+        3,
+        6,
+        6
+      ],
+      "reason": "Any one surviving domain must contain four distinct labels."
+    },
+    {
+      "D": 3,
+      "n": 6,
+      "k": 4,
+      "f": 2,
+      "candidate_support_masks": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "prediction": "Same replication degrees/m=12/average loss2 as the cyclic placement, but fails under F={0,1}."
+    },
+    {
+      "D": 3,
+      "n": 3,
+      "k": 1,
+      "f": 1,
+      "candidate_support_masks": [
+        3,
+        0,
+        0
+      ],
+      "prediction": "Empty-support extension robust with m=2<n; this is outside the all-stored assumption and is not a counterexample to its m>=n bound."
+    }
+  ],
+  "joint_example": {
+    "domain_online_probability": {
+      "numerator": 19,
+      "denominator": 20
+    },
+    "placements": "Two copies of the cyclic RS6/4 placement on the same three domains, compared with placements on two disjoint three-domain sets.",
+    "prediction": "Shared-domain joint equals the single event; disjoint independent-domain joint equals its square."
+  },
+  "resource_limits": {
+    "processes": 1,
+    "threads": 1,
+    "wall_clock_watchdog_seconds": 60,
+    "maximum_Dn": 18,
+    "maximum_one_grid_placements": 262144,
+    "no_network": true,
+    "no_native_workload": true,
+    "no_default16_activity": true
+  },
+  "execution_command": [
+    "python3",
+    "replicated_domain_bounds.py",
+    "--manifest",
+    "preregistration.json",
+    "--output",
+    "results.json"
+  ],
+  "failure_policy": "Preserve stdout/stderr/exit or watchdog failure; do not change the grid or retry under the same preregistration to obtain a preferred result.",
+  "production_source_changes": false,
+  "deployment_or_retention_qualification_granted": false
+}

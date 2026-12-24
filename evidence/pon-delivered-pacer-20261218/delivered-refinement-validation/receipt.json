@@ -1,0 +1,31 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "formal/pon-nakamoto-v1/pacer_resource_envelope_refinement_v1.py",
+        "--output",
+        "/workspace/scratch/16de6ded2c95/pon-joint-r2/delivered-refinement-validation/pacer_resource_envelope_refinement_v1.json"
+      ],
+      "returncode": 0,
+      "seconds": 1.4904762299993308,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "formal/pon-nakamoto-v1/delivered_pacer_bridge_v1.py",
+        "--output",
+        "/workspace/scratch/16de6ded2c95/pon-joint-r2/delivered-refinement-validation/delivered_pacer_bridge_v1.json"
+      ],
+      "returncode": 0,
+      "seconds": 5.758333647001564,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "sources_unchanged": true
+}

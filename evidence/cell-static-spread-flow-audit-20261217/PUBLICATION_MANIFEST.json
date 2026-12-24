@@ -1,0 +1,114 @@
+{
+  "schema": "cell-static-spread-flow-publication-manifest-v1",
+  "repository": "TrillionniumFoundation/Trillionnium-Chain",
+  "base_commit": "50724e39340bb4525b5b4c7311284364c9ab78f8",
+  "scope": "Pure research: restricted-class equivalence and general-model sufficiency only; no production qualification.",
+  "self_excluded": true,
+  "files": [
+    {
+      "path": "docs/development/specs/pon/CELL_STATIC_SPREAD_FLOW_V1.md",
+      "bytes": 5224,
+      "sha256": "60801e79c67252658e68621957c698a2f5fa3e81ebeea1c9a9ee9da11e947088"
+    },
+    {
+      "path": "evidence/cell-static-spread-flow-audit-20261217/README.md",
+      "bytes": 2335,
+      "sha256": "70c2e7db09f93e0f315d8b16becdf139de56b7aa10c66be8cc650d7eff9f05df"
+    },
+    {
+      "path": "evidence/cell-static-spread-flow-audit-20261217/independent_math_review.json",
+      "bytes": 1275,
+      "sha256": "8d4465d9b5e1da353b428059d3d612a40a46eb5dc3e9a44842eb53ad23c6b417"
+    },
+    {
+      "path": "evidence/cell-static-spread-flow-audit-20261217/local_byte_verification.json",
+      "bytes": 172,
+      "sha256": "f2785f8b7e4dfbdbe00cbe679ce3d70da5f50dcca462f3dee38672fc7f297da7"
+    },
+    {
+      "path": "evidence/cell-static-spread-flow-audit-20261217/observed-v1/spread_campaign_result.json",
+      "bytes": 2206,
+      "sha256": "2a977532c0c45e8e71755c2d96c3033a7c34503d4609e5d5a347bab555cb9b6a"
+    },
+    {
+      "path": "evidence/cell-static-spread-flow-audit-20261217/observed-v1/spread_comparisons.jsonl.gz",
+      "bytes": 113200,
+      "sha256": "ad2f9c7e27c2fe13d89bf8b39c1cbacd41380d6941340e5cdde2c7da802fed64"
+    },
+    {
+      "path": "formal/cell-static-spread-flow-v1/README.md",
+      "bytes": 3169,
+      "sha256": "746c5b31f06c22be273df926d435e5e584400acbed61b94e97ca3f0d897dc07c"
+    },
+    {
+      "path": "formal/cell-static-spread-flow-v1/preregistration.json",
+      "bytes": 1095,
+      "sha256": "c80321a8694277fbeb719d9c8e0b4ea5e289faf67c29d222229c935c5d5e3ea4"
+    },
+    {
+      "path": "formal/cell-static-spread-flow-v1/run_spread_campaign.py",
+      "bytes": 5160,
+      "sha256": "5733a7b8b1d264f38b470494a6cd73515067c013793f702edcee4252671018d8"
+    },
+    {
+      "path": "formal/cell-static-spread-flow-v1/spread_flow_reference.py",
+      "bytes": 4040,
+      "sha256": "5550959a5bee691f22bf4aea264523459383d639501041603e9df474431a3d9e"
+    }
+  ],
+  "original_to_repository": [
+    {
+      "original": "spread_flow_reference.py",
+      "repository": "formal/cell-static-spread-flow-v1/spread_flow_reference.py",
+      "sha256": "5550959a5bee691f22bf4aea264523459383d639501041603e9df474431a3d9e",
+      "byte_preserved": true
+    },
+    {
+      "original": "run_spread_campaign.py",
+      "repository": "formal/cell-static-spread-flow-v1/run_spread_campaign.py",
+      "sha256": "5733a7b8b1d264f38b470494a6cd73515067c013793f702edcee4252671018d8",
+      "byte_preserved": true
+    },
+    {
+      "original": "preregistration.json",
+      "repository": "formal/cell-static-spread-flow-v1/preregistration.json",
+      "sha256": "c80321a8694277fbeb719d9c8e0b4ea5e289faf67c29d222229c935c5d5e3ea4",
+      "byte_preserved": true
+    },
+    {
+      "original": "STATIC_SPREAD_FLOW_ZH.md",
+      "repository": "docs/development/specs/pon/CELL_STATIC_SPREAD_FLOW_V1.md",
+      "sha256": "60801e79c67252658e68621957c698a2f5fa3e81ebeea1c9a9ee9da11e947088",
+      "byte_preserved": true
+    },
+    {
+      "original": "observed-v1/spread_campaign_result.json",
+      "repository": "evidence/cell-static-spread-flow-audit-20261217/observed-v1/spread_campaign_result.json",
+      "sha256": "2a977532c0c45e8e71755c2d96c3033a7c34503d4609e5d5a347bab555cb9b6a",
+      "byte_preserved": true
+    },
+    {
+      "original": "observed-v1/spread_comparisons.jsonl.gz",
+      "repository": "evidence/cell-static-spread-flow-audit-20261217/observed-v1/spread_comparisons.jsonl.gz",
+      "sha256": "ad2f9c7e27c2fe13d89bf8b39c1cbacd41380d6941340e5cdde2c7da802fed64",
+      "byte_preserved": true
+    },
+    {
+      "original": "local_byte_verification.json",
+      "repository": "evidence/cell-static-spread-flow-audit-20261217/local_byte_verification.json",
+      "sha256": "f2785f8b7e4dfbdbe00cbe679ce3d70da5f50dcca462f3dee38672fc7f297da7",
+      "byte_preserved": true
+    },
+    {
+      "original": "independent_math_review.json",
+      "repository": "evidence/cell-static-spread-flow-audit-20261217/independent_math_review.json",
+      "sha256": "8d4465d9b5e1da353b428059d3d612a40a46eb5dc3e9a44842eb53ad23c6b417",
+      "byte_preserved": true
+    }
+  ],
+  "source_files_modified": false,
+  "previous_publication_files_modified": false,
+  "sequence_sha256": "290ff01d1332b0cd67ca09a254378ff710b928f7294be698a98515669ccd1539",
+  "original_compressed_sha256": "ad2f9c7e27c2fe13d89bf8b39c1cbacd41380d6941340e5cdde2c7da802fed64",
+  "cross_python_rerun_acceptance": "Same frozen source identities, complete uncompressed record-stream SHA256 and semantic counts; retain new gzip identity separately."
+}

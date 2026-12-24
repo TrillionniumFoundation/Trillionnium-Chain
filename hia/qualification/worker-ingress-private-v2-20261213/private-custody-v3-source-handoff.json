@@ -1,0 +1,68 @@
+{
+  "base_head": "55f08a7949aec3ea033d5ded331cdcf473b48432",
+  "entries": {
+    "hia/platform/worker_private_resource_custody_v3/README.md": {
+      "bytes": 5240,
+      "mode": 384,
+      "sha256": "248ae5bde3eeac9a093f5f2b8555a852bd91c73a4802f5350082302ae8d3e8b0"
+    },
+    "hia/platform/worker_private_resource_custody_v3/abi_client.c": {
+      "bytes": 1933,
+      "mode": 384,
+      "sha256": "1aaf104c28c5465c1e4bfdfb6aa1ac00d8f9f81bb70267b170a908e422bf81e3"
+    },
+    "hia/platform/worker_private_resource_custody_v3/adapter_linux_x64.S": {
+      "bytes": 5955,
+      "mode": 384,
+      "sha256": "b0af39e51ed0283ec8b901c0db2fa95fa69d433b98195e754f14bf37abd6252e"
+    },
+    "hia/platform/worker_private_resource_custody_v3/build.py": {
+      "bytes": 9805,
+      "mode": 384,
+      "sha256": "3385a6e255f1787e31c85c78df946188149327006993a5652f8eeccffa2ff72b"
+    },
+    "hia/platform/worker_private_resource_custody_v3/emitter.hepta": {
+      "bytes": 59168,
+      "mode": 384,
+      "sha256": "04944b9067754b65785f371cf26a4dd2cf4fe8f23092ed047716f3897f646890"
+    },
+    "hia/platform/worker_private_resource_custody_v3/generate.py": {
+      "bytes": 1531,
+      "mode": 384,
+      "sha256": "c158dc9ba3b64e402bd8dc368859556393b0e0c542718fb4320e14fa5cd56131"
+    },
+    "hia/platform/worker_private_resource_custody_v3/qualification.rs": {
+      "bytes": 13723,
+      "mode": 384,
+      "sha256": "64ef1ac94fe27c691394afa4c0ea7790ffba450dcc05607d717837d983b9ca4b"
+    },
+    "hia/platform/worker_private_resource_custody_v3/qualify.py": {
+      "bytes": 28563,
+      "mode": 384,
+      "sha256": "fe42a0f4548e863c96289e46ede86392984d5edbf86ce44cd8f3f9100e7092f2"
+    },
+    "hia/platform/worker_private_resource_custody_v3/release_consumption.c": {
+      "bytes": 5819,
+      "mode": 384,
+      "sha256": "44da62c0791e2cc712e451857e39d31811f7b90b4bab6dea89a069294b4babed"
+    },
+    "hia/platform/worker_private_resource_custody_v3/rust_boundary.rs": {
+      "bytes": 8926,
+      "mode": 384,
+      "sha256": "6e496908b049623aa542688f26289a5dda5f53858c7b685b55ca1e0c49dce6ab"
+    },
+    "hia/platform/worker_private_resource_custody_v3/worker_private_resource_custody_v3.h": {
+      "bytes": 3088,
+      "mode": 384,
+      "sha256": "2dc019a15ccc388d39f34de09a4e4c76d749931e3ceaedd18c731dde538c63e7"
+    },
+    "hia/tests/test_worker_private_resource_custody_v3.py": {
+      "bytes": 1540,
+      "mode": 384,
+      "sha256": "fb36d3f0d4d731910b2c34427f30eb5d346f0bcc547689cb5c18d43316cb83f8"
+    }
+  },
+  "release_consumption_implemented": true,
+  "schema": "trnm.private-resource-custody-consumed-source.v3",
+  "tracked_sources_unchanged": true
+}

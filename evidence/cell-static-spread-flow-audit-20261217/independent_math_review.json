@@ -1,0 +1,6 @@
+{
+  "schema": "cell-static-spread-flow-independent-math-review-v1",
+  "reviewer": "/root/protocol_research",
+  "scope": "Mathematical graph construction and proof only; no claim of independent source review or experiment rerun.",
+  "review_text": "数学快审：该构造成立，且你的“受限类必要充分、一般静态模型仅充分”界限准确。请明确 row 节点为 (Cell i, row r)，防止不同 Cell 同编号行意外合并；整数容量使满流可分解为 0/1 预约。总流等于 Σ_i(k_i+f) 强制所有 source→Cell 边饱和，row 入边 cap1 给不重复行，(i,d)→d cap1 给一 Cell 一域最多一行，d→sink 的 c_d 汇总跨 Cell 容量。任意 |F|≤f 只损每 Cell 至多 f 条已选行，故余 ≥k_i；MDS/同版本/完整 shard 假设仍必需。你给的 MDS(4,2)、两域各持两不同行、各 cap2 的反例正确。共享入口若未包含在 jointly-feasible c_d 假设内，需要另设公共瓶颈边/约束（单一总入口至少 Σ_i(k_i+f)≤B），不能由逐域容量自动保证；多个共享链路也须显式编码或另证可同时预约。k_i=0 可先删去该 Cell；活跃 Cell 需 k_i+f≤n_i，域不足时受限构造不可行不代表一般模型不可行。未修改定理或启动实验。"
+}

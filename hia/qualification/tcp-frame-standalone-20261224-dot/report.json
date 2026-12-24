@@ -1,0 +1,65 @@
+{
+  "backends": {
+    "direct": {
+      "executable_sha256": "3a04261364440a1bc3a1f8f2295cdc46527fd5abb159e31789c73cf031cd2bf6",
+      "exit": 0,
+      "object_sha256": "dd3f1a91cb43baacab656d93b6146654f6b14b7cb046b12c69add7ad5e24f2d7",
+      "test_count": 10,
+      "test_names": [
+        "native_slow::unchanged_fixture",
+        "reference::slow::unchanged_fixture",
+        "tests::actual_eintr_retries_under_original_absolute_deadline",
+        "tests::blocking_timeouts_remain_raw_os_errors",
+        "tests::broken_peer_is_os_error_not_sigpipe",
+        "tests::limit_eof_and_expired_order",
+        "tests::loopback_partial_read_and_borrowed_socket_reuse",
+        "tests::max_frame_roundtrip_and_nonblocking_partial_write",
+        "tests::slow_partial_frame_absolute_deadline",
+        "tests::state_machine_geometry_and_edges"
+      ]
+    },
+    "selfhost": {
+      "executable_sha256": "d9652274ba3ac819262b08f8fd936139319411b100318d13eae41f4e00b0f734",
+      "exit": 0,
+      "object_sha256": "e167ddd02d1cbf0b493760daf6056f7dc12c0f14d6278668196a4a5fae0f321f",
+      "test_count": 10,
+      "test_names": [
+        "native_slow::unchanged_fixture",
+        "reference::slow::unchanged_fixture",
+        "tests::actual_eintr_retries_under_original_absolute_deadline",
+        "tests::blocking_timeouts_remain_raw_os_errors",
+        "tests::broken_peer_is_os_error_not_sigpipe",
+        "tests::limit_eof_and_expired_order",
+        "tests::loopback_partial_read_and_borrowed_socket_reuse",
+        "tests::max_frame_roundtrip_and_nonblocking_partial_write",
+        "tests::slow_partial_frame_absolute_deadline",
+        "tests::state_machine_geometry_and_edges"
+      ]
+    }
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "execution_context_parent": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+  "ingress_sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
+  "limits": {
+    "cross_target_qualified": false,
+    "node_integration_complete": false,
+    "ordinary_consumer_selected": false,
+    "production_activation": false,
+    "retirement_accepted": false,
+    "scope": "actual Linux x86_64 standalone localhost comparison only",
+    "whole_chain_native": false
+  },
+  "original_raw_report_sha256": "bb8d69c52e4d5bf381bef72096f4d1b3ff2e31e52bb073f6f10b8ddb1b6a117b",
+  "schema": "trnm.hia.tcp-frame-standalone-observation.v1",
+  "source_reference": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "source_sha256": {
+    "CONTRACT.md": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa",
+    "frame_io.rs": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947",
+    "ingress-original-exact.rs": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275",
+    "ingress-slow-original-exact.rs": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d",
+    "linux_x64.S": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0",
+    "qualify.py": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad",
+    "step.hepta": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+  },
+  "transport_sha256": "03c6eb41b7d243a50d0be8b9e44262561c6ab69746be4088579108fdf23efeb7"
+}

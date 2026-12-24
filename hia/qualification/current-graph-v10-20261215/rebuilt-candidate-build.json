@@ -1,0 +1,153 @@
+{
+  "actual_ci_bundle_sha256": "add895d04e9d212a5c4b2bfc9151610d06edaa17926056ade4df9482c761a431",
+  "artifact": {
+    "bytes": 10011632,
+    "sha256": "ebf7d0ce8ae4988fe642ce39987fe6e3b8a6f2b30e71cc7cd147fd4aaf1ec996"
+  },
+  "binary": "/var/tmp/c010-worker-candidate-replay/worker-dev",
+  "cargo_build_jobs": "2",
+  "commands": [
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/var/tmp/c010-worker-candidate-replay/checkout",
+      "directory": "000-rust-toolchain",
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.01505738403648138,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/var/tmp/c010-worker-candidate-replay/checkout",
+      "directory": "001-rust-toolchain",
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.009248028509318829,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 46,
+        "sha256": "f80f646cfd711c8849ebd1bdb676e1772fb50b792806dd7c876d43e9d8cf9c47"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/var/tmp/c010-worker-candidate-replay/checkout",
+      "directory": "002-rust-toolchain",
+      "exit_code": 0,
+      "name": "rust-toolchain",
+      "seconds": 0.0035383254289627075,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/var/tmp/c010-worker-candidate-replay/checkout/trillionnium/Cargo.toml",
+        "-p",
+        "trnm-worker-agent",
+        "--target-dir",
+        "/var/tmp/c010-worker-candidate-replay/target",
+        "--message-format=json",
+        "--bin",
+        "trnm-worker-agent",
+        "--features",
+        "worker-composed-native-v9-candidate"
+      ],
+      "cwd": "/var/tmp/c010-worker-candidate-replay/checkout/trillionnium",
+      "directory": "003-ordinary-worker-build",
+      "exit_code": 0,
+      "name": "ordinary-worker-build",
+      "seconds": 10.44911121763289,
+      "stderr": {
+        "bytes": 2105,
+        "sha256": "87be5a74ca0a55efd8081b92ac5739ba70d28597660d0574dd26296a0425a5c9"
+      },
+      "stdout": {
+        "bytes": 74567,
+        "sha256": "adb734675e308cbb523393d5e5783966f51dca1cc03a4f9b43e466388ea5ef25"
+      },
+      "timed_out": false,
+      "timeout_seconds": 240,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    }
+  ],
+  "context": {
+    "clean_worktree": true,
+    "head": "259951048ed7118246296939996bde615510ee0d",
+    "origin": "https://github.com/TrillionniumFoundation/Trillionnium-Chain",
+    "reference_is_original_rust_commit": null,
+    "role": "candidate",
+    "root": "/var/tmp/c010-worker-candidate-replay/checkout",
+    "tree": "de082ebc6adfdd31ec2046624929bd2fa889c778"
+  },
+  "native_inspection_executed": false,
+  "source_unchanged": true,
+  "status": "BUILT_NOT_QUALIFIED"
+}

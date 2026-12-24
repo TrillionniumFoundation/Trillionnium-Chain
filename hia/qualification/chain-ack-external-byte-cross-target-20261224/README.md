@@ -1,0 +1,24 @@
+# Experimental external Ack byte ABI across x86-64 and AArch64 (2026-12-24)
+
+This observation executes the exact Chain Ack f0 source, blob b18a1ad02da4fb78769d5f9321215f06fbd85218, at context commit 4e6de45cde63be5df266388683c2470d046eb5bd through an **actual external C pointer/length ABI**. It does not repeat the internal-owned adapter observation. The actual pinned Rust original value-core extraction and raw observer from the prior exact-source observation supply all 256 original valid expected verdicts and 1,545 original refusal fixtures.
+
+The separately reviewable experimental upstream patch adds a module and admission tests at Hepta f33d8da316de8fdf27b504371f1a5310997ff548. No stock LLVM or Direct implementation was changed. Its default scalar-only admission still refuses this three-loan f0. The experimental API is explicit, limited to primitive v8 f0(readbuf,mutbuf,mutbuf)->u32 with no allocating effect, and independently regenerates verified Core LLVM before object compilation and publication. The original existing Direct x86 borrowed-byte policy supplies the immutable manifest and 1-MiB extent contract.
+
+The wrapper **reuses the existing Chain ABR1 guard lowering** from scripts/ci/hia_arm64_abr1_borrowed.py (blob 320c6eb909176588be1620bd2095bda978f9996d). The original ABR1 AArch64 IR was reproduced byte-for-byte at SHA-256 bb61f8d6974b1938e16352ac080b87b2fded94c11d044c16b48226b12066740f; no ABR1 native execution was repeated. The new experiment extends that guard lowering to a real selected Ack component and compares against the original Rust value core and stock Direct x86 native reference. The three focused admission tests pass. A subsequent fail-closed missing-inventory hardening of experimental compilation freshly re-emitted identical bytes for both actually executed experimental objects, without modifying either emitted wrapper or linked ELF.
+
+| Observation | Each of three routes |
+| --- | ---: |
+| Exact original Rust-valid Ack cases | 256 |
+| Exact original atomic-refusal cases | 1,545 |
+| External descriptor controls | 30 |
+| External descriptor wrap/priority controls returning ABI 3 | 6 |
+| Total compared cases | 1,831 |
+| Exact raw observation bytes | 158,968 |
+
+Three actual linked ELF artifacts ran: experimental LLVM x86-64 directly, experimental LLVM AArch64 on exact reviewed Linux userspace QEMU 8.2.2, and unchanged stock Direct x86-64 as an independent reference. Each exited zero without stderr and matched all expected bytes, SHA-256 bb988850ba0bd0de07e06ba07c66354ab318d05e38bc7c80f4675433b05ecec1. Input fixtures are in read-only ELF PT_LOAD segments (PF_R, not PF_W), confirmed for all three artifacts. The C observer captures the packed result, full input/output/scratch storage, and checks the entire fixed backing on every descriptor control. The 30 guards include eight admitted boundary cases, five extent refusals, six null refusals, six wrap refusals, and five mutable-overlap refusals, with multi-invalid precedence. In contrast, the original ABR1 experiment explicitly did not cover address wrap.
+
+The ABI returns high 32-bit admission status and low 32-bit Core result. The guard policy performs checked extent/null/address and pairwise half-open overlap admission before entering Core. Admitted empty spans and adjacent nonempty spans are covered. Numeric admission does **not** prove pointer allocation provenance, mapping/liveness, or concurrent access ownership; those are caller obligations. Core atomic refusal is established only for these fixtures, not arbitrary kernels or traps.
+
+[observation.json](observation.json) binds compiler and source hashes, original Rust oracle, reused ABR1 identities, separately testable upstream patch, read-only ELF segment measurements, tool/object/stream identities and scope. The archive preserves the exact patch, source, original Rust oracle inputs/output, generated C driver, corpus, emitted IR, checked objects and executables, raw results and report, and final byte-identical compiler re-emission receipts. The original Direct compiler receipt includes private path metadata and is retained outside this archive; its original digest and explicit field projection are recorded. All archived member bytes were reread and digest checked; private-local-path scans passed.
+
+**Integration limits:** current Chain toolchain selects x86_64-linux-gnu and admits Direct and Selfhost explicitly. The Selfhost profile is a private legacy buffer route; this experiment does not establish equivalent foreign-pointer guards there. The original ABR1 hosted experiment and this separate actual Ack experiment are not production compiler integration. The stock compiler pin, Chain code, migration and production gates remain unchanged. Native Linux AArch64 host qualification of this actual Ack experiment, reviewed upstream adoption, caller ownership/liveness policy, other ABI/OS coverage, and full Node/Worker integration remain open.

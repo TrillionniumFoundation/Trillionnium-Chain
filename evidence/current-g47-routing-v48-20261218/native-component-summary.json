@@ -1,0 +1,117 @@
+{
+  "components": {
+    "checkpoint": {
+      "backends": {
+        "direct": {
+          "case_stream": {
+            "bytes": 1348408,
+            "sha256": "a0e55b7b3ab06004b23b8e6f91b853290d349ca4b78c59e04a053dbb362094ac"
+          },
+          "cases": 96,
+          "native_calls": 11575
+        },
+        "selfhost": {
+          "case_stream": {
+            "bytes": 1348408,
+            "sha256": "a0e55b7b3ab06004b23b8e6f91b853290d349ca4b78c59e04a053dbb362094ac"
+          },
+          "cases": 96,
+          "native_calls": 11575
+        }
+      },
+      "recorded_result": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/checkpoint-component/result.json",
+      "result_identity": {
+        "bytes": 7094914,
+        "sha256": "5210239f4f8af8769658af767972f4e6ced2ed2655fa41f9c8866a3778bae918"
+      },
+      "source_interval_unchanged": true,
+      "status": "ACTUAL_NATIVE_CHECKPOINT_AND_MACHINE_READBACK_PASS"
+    },
+    "readback": {
+      "backends": {
+        "direct": {
+          "case_stream": {
+            "bytes": 2505980,
+            "sha256": "92f64abab2ee70bf561abdd3bfb6b17e309a5b1061d67e98dacfaaba101fd3f2"
+          },
+          "cases": 60,
+          "native_calls": 17340
+        },
+        "selfhost": {
+          "case_stream": {
+            "bytes": 2505980,
+            "sha256": "92f64abab2ee70bf561abdd3bfb6b17e309a5b1061d67e98dacfaaba101fd3f2"
+          },
+          "cases": 60,
+          "native_calls": 17340
+        }
+      },
+      "recorded_result": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/readback-component/result.json",
+      "result_identity": {
+        "bytes": 7095132,
+        "sha256": "cd55b63e688178bfde3e09e939a0ea2a323c8bb301e9a12a9e7fdef78c47f2d7"
+      },
+      "source_interval_unchanged": true,
+      "status": "ACTUAL_NATIVE_READBACK_AND_MACHINE_READBACK_PASS"
+    },
+    "recovery-digests": {
+      "backends": {
+        "direct": {
+          "checkpoint": {
+            "abi_refusals": 8,
+            "case_stream": {
+              "bytes": 576073,
+              "sha256": "51aa754fb27a4dcf21dbf203ef71c0c72f9f77c063a2f41228af097ca99d5933"
+            },
+            "native_calls": 889,
+            "successes": 877,
+            "typed_sequence_overflows": 4
+          },
+          "context": {
+            "abi_refusals": 8,
+            "case_stream": {
+              "bytes": 721001,
+              "sha256": "73aaa72fb92ae5d5ce0f24cd0ee2723a695f8c20d893f0cb012d046e8f3cf857"
+            },
+            "native_calls": 1072,
+            "successes": 1064,
+            "typed_sequence_overflows": 0
+          }
+        },
+        "selfhost": {
+          "checkpoint": {
+            "abi_refusals": 8,
+            "case_stream": {
+              "bytes": 576073,
+              "sha256": "51aa754fb27a4dcf21dbf203ef71c0c72f9f77c063a2f41228af097ca99d5933"
+            },
+            "native_calls": 889,
+            "successes": 877,
+            "typed_sequence_overflows": 4
+          },
+          "context": {
+            "abi_refusals": 8,
+            "case_stream": {
+              "bytes": 721001,
+              "sha256": "73aaa72fb92ae5d5ce0f24cd0ee2723a695f8c20d893f0cb012d046e8f3cf857"
+            },
+            "native_calls": 1072,
+            "successes": 1064,
+            "typed_sequence_overflows": 0
+          }
+        }
+      },
+      "recorded_result": "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke-02/recovery-digests-component/result.json",
+      "result_identity": {
+        "bytes": 53656,
+        "sha256": "a12d69345a400ba08740ce229cf02da94208ef66392d24ef469dcce003f16c23"
+      },
+      "source_interval_unchanged": true,
+      "status": "ACTUAL_NATIVE_DIGESTS_REFERENCE_AND_MACHINE_READBACK_PASS"
+    }
+  },
+  "current_31_contexts_qualified": false,
+  "native_component_calls": 61752,
+  "new_rust_consumer_execution": false,
+  "whole_chain_native": false
+}

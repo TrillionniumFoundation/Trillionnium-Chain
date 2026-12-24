@@ -1,0 +1,35 @@
+{
+  "external_owner_state_projection_accepted": false,
+  "inputs": {
+    "hia/platform/pq_release_owner/owner_linux_x64.S": {
+      "bytes": 24341,
+      "sha256": "2f9bf8cff7bfd50e35bae3957a653dcf20cc6c653a9d67235729f1567f677d79"
+    },
+    "hia/platform/pq_release_rotation/owner_linux_x64.S": {
+      "bytes": 27382,
+      "sha256": "f5e5ded3b70344973eef5db15a62095e784adb2ac24086db93081ee25b0f6ea3"
+    },
+    "hia/platform/pq_release_transition/owner_linux_x64.S": {
+      "bytes": 20366,
+      "sha256": "910ddd89122bc85c8c0b566291359044ad9ec36beafe53c1c48e8b27599191b8"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/lib.rs": {
+      "bytes": 21158,
+      "sha256": "e41410d1151ad6edf17cfa20cf2a592baf9fc23225b78d6596c838fa9445b5ce"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release.rs": {
+      "bytes": 32181,
+      "sha256": "eb17390e1d16fe7fa82c773c0ed81004374687469f6081a2ad5ce9bd7d87ac9b"
+    },
+    "trillionnium/crates/trnm-release-bundle/src/pq_release/bundle_quorum.rs": {
+      "bytes": 1732,
+      "sha256": "abfb3a53626e4f22c765490e4548474cdd5470ab6eeb5d536a6f4def18cb732f"
+    }
+  },
+  "original_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+  "root_layout_bytes": 256,
+  "rotation_owner_bytes": 131136,
+  "same_actual_owner_required": true,
+  "schema": "trnm.pq-bundle-private-owner-layout.v1",
+  "transition_owner_bytes": 164352
+}

@@ -1,0 +1,60 @@
+{
+  "configuration": {
+    "identity": {
+      "bytes": 11328,
+      "sha256": "80572bbfc2e33959160ba1c799a2256ee373d77e795f987da330417ff145c80a"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/native-inputs-r1/config.json"
+  },
+  "controls": {
+    "adapter": {
+      "identity": {
+        "bytes": 17348,
+        "sha256": "e66adc2d47fc07ca71e28746c50c0bae58f6f706f076f72da16da8c274bd87a1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/node_source_rebind.py"
+    },
+    "contract": {
+      "identity": {
+        "bytes": 10890,
+        "sha256": "7534730cf0b2490268295ac4fc4447baf493c77e82f76360e825ddd0447e1b34"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/eof_source_contract.py"
+    },
+    "generation": {
+      "identity": {
+        "bytes": 1130322,
+        "sha256": "018584851a09114ec596ed8aad0ab83882d3d65568793f4164c871f6fc58dcd1"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-r1/result.json"
+    },
+    "native": {
+      "identity": {
+        "bytes": 88600,
+        "sha256": "09de35ae05236ab5610fefccdc10da1587876d17ef0e46699650958f7f93af94"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/native_sequence.py"
+    }
+  },
+  "full_source_interval_verified": true,
+  "native_or_product_executed": false,
+  "previous_configuration": {
+    "identity": {
+      "bytes": 10027,
+      "sha256": "d4834211a9e358800b9a557185a3450aa27b60b4d5c40fd96f7d4577539484c8"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r4/inputs-ready-r4.json"
+  },
+  "publications": 26,
+  "schema": "trnm.remote808.eof-native-input-preparation.v1",
+  "source_count": 3923,
+  "source_generation": {
+    "identity": {
+      "bytes": 1130322,
+      "sha256": "018584851a09114ec596ed8aad0ab83882d3d65568793f4164c871f6fc58dcd1"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-r1/result.json"
+  },
+  "source_or_publication_written": false,
+  "status": "PASS"
+}

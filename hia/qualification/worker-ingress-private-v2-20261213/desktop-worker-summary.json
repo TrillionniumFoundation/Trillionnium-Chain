@@ -1,0 +1,511 @@
+{
+  "causality_limit": "Same baseline binary reproduces the deadline. Storage sensitivity is observed. Aggregate I/O statistics are not a per-syscall causal trace.",
+  "complete_gate": {
+    "all_original_tests_executed": true,
+    "all_original_tests_retained": true,
+    "allocation_failure_equivalence": false,
+    "branch_comparisons": {
+      "expected_cases": [
+        "already_acked_after_lock-error",
+        "already_acked_after_lock-success",
+        "already_acked_skip-error",
+        "already_acked_skip-success",
+        "concurrent_replay_skip-error",
+        "concurrent_replay_skip-success",
+        "dry_run_only-error",
+        "dry_run_only-success",
+        "event-error",
+        "final-progress-error",
+        "ingress-error",
+        "processing-error",
+        "terminal-nohash",
+        "terminal-ok",
+        "terminal-reject"
+      ],
+      "profiles": {
+        "default": {
+          "complete_original_comparison": true,
+          "different_cases": [],
+          "missing_cases": [],
+          "observed_cases": [
+            "already_acked_after_lock-error",
+            "already_acked_after_lock-success",
+            "already_acked_skip-error",
+            "already_acked_skip-success",
+            "concurrent_replay_skip-error",
+            "concurrent_replay_skip-success",
+            "dry_run_only-error",
+            "dry_run_only-success",
+            "event-error",
+            "final-progress-error",
+            "ingress-error",
+            "processing-error",
+            "terminal-nohash",
+            "terminal-ok",
+            "terminal-reject"
+          ],
+          "same_cases_as_original": true
+        },
+        "ingress-log-ack-task-lock-selfhost": {
+          "complete_original_comparison": true,
+          "different_cases": [],
+          "missing_cases": [],
+          "observed_cases": [
+            "already_acked_after_lock-error",
+            "already_acked_after_lock-success",
+            "already_acked_skip-error",
+            "already_acked_skip-success",
+            "concurrent_replay_skip-error",
+            "concurrent_replay_skip-success",
+            "dry_run_only-error",
+            "dry_run_only-success",
+            "event-error",
+            "final-progress-error",
+            "ingress-error",
+            "processing-error",
+            "terminal-nohash",
+            "terminal-ok",
+            "terminal-reject"
+          ],
+          "same_cases_as_original": true
+        },
+        "ingress-selfhost": {
+          "complete_original_comparison": true,
+          "different_cases": [],
+          "missing_cases": [],
+          "observed_cases": [
+            "already_acked_after_lock-error",
+            "already_acked_after_lock-success",
+            "already_acked_skip-error",
+            "already_acked_skip-success",
+            "concurrent_replay_skip-error",
+            "concurrent_replay_skip-success",
+            "dry_run_only-error",
+            "dry_run_only-success",
+            "event-error",
+            "final-progress-error",
+            "ingress-error",
+            "processing-error",
+            "terminal-nohash",
+            "terminal-ok",
+            "terminal-reject"
+          ],
+          "same_cases_as_original": true
+        }
+      },
+      "status": "PASS"
+    },
+    "command_count": 44,
+    "failure": "A complete Worker suite or original/native flush observation failed; see retained streams",
+    "frozen_owner_source_counts": {
+      "ack": 138,
+      "log": 167,
+      "task_lock": 109
+    },
+    "negative_controls": {
+      "checkout_untouched": true,
+      "missing_feature": true,
+      "source_archive_mutations": [
+        {
+          "mutated_bytes": {
+            "bytes": 103957,
+            "sha256": "a316e46acfaabc2a5310c148c9e5635aafc6674fb9163d080efa7b40cddcaca2"
+          },
+          "name": "stale-ingress-hia",
+          "path": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/full-consumer-v3/evidence/source-refusal/hia/platform/worker_ingress_flush_update/update.hepta"
+        },
+        {
+          "mutated_bytes": {
+            "bytes": 26768,
+            "sha256": "83bd63f6efa784074b2804c89400e127764c8b7a27728d85e02c190f3ca977ac"
+          },
+          "name": "stale-ingress-generator",
+          "path": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/full-consumer-v3/evidence/source-refusal/hia/platform/worker_ingress_flush_update/authoring/generate_update.py"
+        },
+        {
+          "mutated_bytes": {
+            "bytes": 238422,
+            "sha256": "59cf7b82af3eeade67dd765d453b04657eaeca2eb6ab8b329df438e422d9fa9a"
+          },
+          "name": "stale-ingress-archive",
+          "path": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/full-consumer-v3/evidence/source-refusal/trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex"
+        },
+        {
+          "mutated_bytes": {
+            "bytes": 3359,
+            "sha256": "b9d4f7570413bdd3fcbe7b2bd365e1a8d6734617c7b660288f1b8166e7905c36"
+          },
+          "name": "stale-ingress-manifest",
+          "path": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/full-consumer-v3/evidence/source-refusal/trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json"
+        }
+      ],
+      "staged_outputs": [],
+      "unknown_profile": true,
+      "unsupported_target": true
+    },
+    "panic_unwind_equivalence": false,
+    "production_activation": false,
+    "profiles": {
+      "default": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 390,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "390",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 390
+        }
+      },
+      "feature-unselected": {
+        "flush_bounded_runtime": {
+          "execution": null,
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": null,
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": null,
+          "roster_count": 390
+        }
+      },
+      "ingress-log-ack-task-lock-selfhost": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 410,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "410",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 410
+        }
+      },
+      "ingress-selfhost": {
+        "flush_bounded_runtime": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "private_submit_stdio": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 0,
+            "failed": 0,
+            "failed_names": [],
+            "passed": 5,
+            "status": "PASS",
+            "summary": [
+              [
+                "ok",
+                "5",
+                "0",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 5
+        },
+        "trnm-worker-agent": {
+          "execution": {
+            "complete_roster_executed": true,
+            "exit_code": 101,
+            "failed": 1,
+            "failed_names": [
+              "tests_journal_security::concurrent_task_identity_allocation_is_unique_and_survives_reopen"
+            ],
+            "passed": 395,
+            "status": "FAIL",
+            "summary": [
+              [
+                "FAILED",
+                "395",
+                "1",
+                "0",
+                "0",
+                "0"
+              ]
+            ],
+            "timed_out": false
+          },
+          "roster_count": 396
+        }
+      }
+    },
+    "result_identity": {
+      "bytes": 510858,
+      "sha256": "15910a2970a3699f1b2020ccd199588ef2308925cbef7f859270ecd2bf5dc48b"
+    },
+    "schema": "trnm.worker-ingress-flush-update-consumer.v1",
+    "source_unchanged": true,
+    "status": "FAIL",
+    "wall_seconds": 853.342476314865,
+    "whole_worker_native": false
+  },
+  "complete_gate_remains_failed": true,
+  "established_new_ingress_code_defect": false,
+  "exact_failure": "Original concurrent_task_identity allocation hits unchanged 500ms journal lock deadline; no ID-duplicate or replaced-inode diagnostic",
+  "head": "d2de7e45588d84ba578d341eca3c53f19f5fd764",
+  "paired_ext4_diagnosis": {
+    "context": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/task-id-deadline-diagnosis-v2/context.json",
+    "full_gate_still_failed": true,
+    "observations": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/task-id-deadline-diagnosis-v2/observations.json",
+    "runs": [
+      {
+        "exit_code": 0,
+        "name": "00-default",
+        "profile": "default",
+        "timed_out": false,
+        "wall_seconds": 0.5661610681563616
+      },
+      {
+        "exit_code": 0,
+        "name": "01-ingress-selfhost",
+        "profile": "ingress-selfhost",
+        "timed_out": false,
+        "wall_seconds": 0.31565376790240407
+      },
+      {
+        "exit_code": 0,
+        "name": "02-ingress-selfhost",
+        "profile": "ingress-selfhost",
+        "timed_out": false,
+        "wall_seconds": 0.31540778698399663
+      },
+      {
+        "exit_code": 0,
+        "name": "03-default",
+        "profile": "default",
+        "timed_out": false,
+        "wall_seconds": 0.31661105807870626
+      },
+      {
+        "exit_code": 101,
+        "name": "04-default",
+        "profile": "default",
+        "timed_out": false,
+        "wall_seconds": 0.5668527646921575
+      },
+      {
+        "exit_code": 0,
+        "name": "05-ingress-selfhost",
+        "profile": "ingress-selfhost",
+        "timed_out": false,
+        "wall_seconds": 0.31564950523898005
+      }
+    ],
+    "runtime_filesystem": {
+      "device": 2050,
+      "mount": "27 2 8:2 / / rw,relatime shared:1 - ext4 /dev/sda2 rw",
+      "statvfs": [
+        4096,
+        4096,
+        239804694,
+        78613035,
+        73730644,
+        60981248,
+        50138972,
+        50138972,
+        4096,
+        255
+      ],
+      "tempdir": "/home/qian-qi/chain-90ce-work/validation/d2de7e4/full-consumer-v3/compiler-tmp"
+    },
+    "source_unchanged": true,
+    "status": "OBSERVATIONS_COMPLETE",
+    "unchanged_binaries": true
+  },
+  "physical_storage_or_durability_qualified": false,
+  "schema": "trnm.desktop-worker-validation-handoff.v1",
+  "single_paired_tmpfs_control": {
+    "full_gate_still_failed": true,
+    "metadata": {
+      "device": 24,
+      "mounts": [
+        "30 27 0:7 / /dev rw,nosuid,relatime shared:2 - devtmpfs udev rw,size=60890756k,nr_inodes=15222689,mode=755,inode64",
+        "27 2 8:2 / / rw,relatime shared:1 - ext4 /dev/sda2 rw",
+        "34 30 0:24 / /dev/shm rw,nosuid,nodev shared:4 - tmpfs tmpfs rw,inode64"
+      ],
+      "runtime_tmpdir": "/dev/shm/chain-90ce-task-id-diagnosis-jyaiojsa",
+      "sda": {
+        "device/model": "SSD HEORIADY 1TB",
+        "queue/logical_block_size": "512",
+        "queue/nr_requests": "64",
+        "queue/physical_block_size": "512",
+        "queue/rotational": "0",
+        "queue/scheduler": "none [mq-deadline]",
+        "queue/write_cache": "write back"
+      },
+      "statvfs": [
+        4096,
+        4096,
+        16470098,
+        1544736,
+        1544736,
+        16470098,
+        15982514,
+        15982514,
+        6,
+        255
+      ]
+    },
+    "physical_storage_or_durability_qualification": false,
+    "remaining_entries": [],
+    "runs": [
+      {
+        "exit_code": 0,
+        "profile": "default",
+        "timed_out": false,
+        "wall_seconds": 0.01633302913978696
+      },
+      {
+        "exit_code": 0,
+        "profile": "ingress-selfhost",
+        "timed_out": false,
+        "wall_seconds": 0.016412592958658934
+      }
+    ],
+    "runtime_tmpdir": "/dev/shm/chain-90ce-task-id-diagnosis-jyaiojsa",
+    "source_and_binaries_unchanged": true,
+    "status": "OBSERVATIONS_COMPLETE",
+    "test_arguments_unchanged": true,
+    "test_deadline_changed": false,
+    "tmpdir_removed_if_empty": true
+  },
+  "tree": "a5ef642469f8cd50b933376c94f8cda9f4289b3d"
+}

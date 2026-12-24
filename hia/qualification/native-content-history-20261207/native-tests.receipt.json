@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_integer_factor_binding",
+    "hia.tests.test_pq_content_checked",
+    "hia.tests.test_relay_auth_history"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 114.05322892999902,
+  "log": "/tmp/trnm-third-batch-native.log",
+  "base_commit": "647ddd3c51ae6ef13bfb0c0771a1faab6cc63922"
+}

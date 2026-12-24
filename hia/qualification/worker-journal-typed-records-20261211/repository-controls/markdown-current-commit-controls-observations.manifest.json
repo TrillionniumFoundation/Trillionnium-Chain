@@ -1,0 +1,56 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 3585572,
+    "sha256": "9ba9e0d90b03774f28691c8cbcced08e8b2ada70128fbae9877a038950626c62"
+  },
+  "bytes": 3585572,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/Users/qianqi/chain-c70609a5-markdown-observations-package-v1/markdown-current-commit-controls-observations.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 5.610947540961206,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 76,
+  "maximum_part_bytes": 67108864,
+  "members": 159,
+  "members_manifest": {
+    "bytes": 4288,
+    "path": "markdown-current-commit-controls-observations.members.json.xz",
+    "sha256": "9c8f434c1e18a5c4b9cf80c7c92759395889f6e06a61eb67b008758061e5a14d"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 42236068,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "9ba9e0d90b03774f28691c8cbcced08e8b2ada70128fbae9877a038950626c62",
+  "source_roots": [
+    "markdown-observations"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 3585572,
+      "path": "markdown-current-commit-controls-observations.tar.xz.part-00",
+      "sha256": "9ba9e0d90b03774f28691c8cbcced08e8b2ada70128fbae9877a038950626c62"
+    }
+  ],
+  "unique_regular_payloads": 70,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.4"
+}

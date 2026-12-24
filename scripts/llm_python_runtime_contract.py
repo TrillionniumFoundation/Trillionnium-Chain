@@ -16,6 +16,7 @@ from pathlib import Path
 import stat
 import sys
 import sysconfig
+import types
 
 SCHEMA = "hepta-controlled-cold-runtime-snapshot-v2"
 MAX_SNAPSHOT = 16 * 1024 * 1024
@@ -50,10 +51,22 @@ def read_regular(path, maximum):
     return raw
 
 
+def canonical_path(path):
+    """Strict POSIX resolution without lazy imports inside the import finder."""
+    # pathlib.Path.__init__ on CPython 3.12.3 imports ntpath lazily. Reentering
+    # the active finder before admission would recurse. os.path is already
+    # imported by this pinned helper; strict realpath still rejects missing
+    # files, non-directory components and symlink loops.
+    path = os.fspath(path)
+    if type(path) is not str:
+        raise TypeError("runtime paths must be text")
+    return os.path.realpath(path, strict=True)
+
+
 def file_digest(path):
     # Existing v2 snapshots include the venv's interpreter symlink as well as
     # its canonical target. Hash the resolved regular file through one FD.
-    path = Path(path).resolve(strict=True)
+    path = canonical_path(path)
     flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
     with os.fdopen(os.open(path, flags), "rb") as source:
         before = os.fstat(source.fileno())
@@ -271,10 +284,10 @@ class _GeneratedSourceAdmission:
     @staticmethod
     def directory(module):
         value = getattr(module, "INSTANTIATED_TEMPLATE_DIR_PATH", None)
-        require(type(value) is str and Path(value).is_absolute(), "GENERATED_DIRECTORY")
-        path = Path(value)
-        require(path.resolve(strict=True) == path, "GENERATED_DIRECTORY")
-        entry = path.stat()
+        require(type(value) is str and os.path.isabs(value), "GENERATED_DIRECTORY")
+        path = value
+        require(canonical_path(path) == path, "GENERATED_DIRECTORY")
+        entry = os.stat(path)
         require(stat.S_ISDIR(entry.st_mode) and entry.st_uid == os.geteuid() and
                 entry.st_mode & 0o077 == 0, "GENERATED_DIRECTORY")
         return str(path), (entry.st_dev, entry.st_ino, entry.st_mode, entry.st_uid, entry.st_gid)
@@ -290,7 +303,7 @@ class _GeneratedSourceAdmission:
                 sys.modules.get(TORCH_INSTANTIATOR) is self.producer[0] and
                 self.producer[0].__file__ == self.instantiator_path and
                 self.directory(self.producer[0]) == self.producer[1], "GENERATED_PRODUCER")
-        expected_path = str(Path(self.producer[1][0]) / (TORCH_GENERATED_NAME + ".py"))
+        expected_path = os.path.join(self.producer[1][0], TORCH_GENERATED_NAME + ".py")
         require(origin == expected_path, "GENERATED_ORIGIN")
         require(self.origin is None, "GENERATED_ALREADY_ADMITTED")
         raw, identity = _stable_regular_bytes(origin, MAX_GENERATED_SOURCE)
@@ -384,7 +397,7 @@ class PinnedImports(importlib.abc.MetaPathFinder):
         spec = importlib.machinery.PathFinder.find_spec(fullname, path, target)
         if spec is None or spec.origin is None:
             return spec
-        resolved = str(Path(spec.origin).resolve(strict=True))
+        resolved = canonical_path(spec.origin)
         if resolved not in self.files:
             require(self.generated is not None and fullname == TORCH_GENERATED_NAME and
                     isinstance(spec.loader, importlib.machinery.SourceFileLoader),
@@ -413,7 +426,7 @@ def install_import_guard(value, sources):
         require(type(path) is str and Path(path).is_absolute() and valid_digest(expected),
                 "SOURCE_PIN")
         require(file_digest(path)[0] == expected, "SOURCE_BYTE_DRIFT")
-        resolved = str(Path(path).resolve(strict=True))
+        resolved = canonical_path(path)
         require(resolved not in allowed, "SOURCE_RUNTIME_ALIAS")
         allowed[resolved] = expected
     # Builtin/frozen modules stay with the interpreter. Replace the ordinary
@@ -424,6 +437,60 @@ def install_import_guard(value, sources):
     return guard
 
 
+def runtime_module_origin(value, guard, name, module):
+    # These two objects are virtual namespaces created by the pinned Torch
+    # source. Their __file__ markers are not filesystem paths. Bind them to
+    # their exact loaded owner, class and singleton; never exempt a pathname.
+    virtual = {
+        'torch.ops': ('_ops', '_Ops', 'ops', '_ops.py'),
+        'torch.classes': ('_classes', '_Classes', 'classes', '_classes.py'),
+    }
+    if name not in virtual:
+        path = getattr(module, '__file__', None)
+        if path is None:
+            return None
+        require(type(path) is str and os.path.isabs(path), 'MODULE_ORIGIN')
+        return canonical_path(path)
+    child, class_name, export, marker = virtual[name]
+    owner_name = 'torch.' + child
+    root, owner = sys.modules.get('torch'), sys.modules.get(owner_name)
+    origins = {}
+    for expected_name, source in (('torch', root), (owner_name, owner)):
+        require(type(source) is types.ModuleType, 'VIRTUAL_MODULE_SOURCE')
+        values = vars(source)
+        path, loader, spec = (values.get('__file__'), values.get('__loader__'),
+                              values.get('__spec__'))
+        require(type(path) is str and os.path.isabs(path)
+            and canonical_path(path) == path, 'VIRTUAL_MODULE_ORIGIN')
+        expected = value['files'].get(path)
+        require(valid_digest(expected) and guard.files.get(path) == expected
+            and type(loader) is PinnedPythonSource
+            and loader.path == path and loader.name == expected_name
+            and loader.expected == expected and spec is not None
+            and spec.name == expected_name and spec.origin == path
+            and spec.loader is loader and values.get('__name__') == expected_name,
+            'VIRTUAL_MODULE_PINNED_LOADER')
+        require(file_digest(path)[0] == expected, 'VIRTUAL_MODULE_SOURCE_BYTES')
+        origins[expected_name] = path
+    require(os.path.basename(origins['torch']) == '__init__.py'
+        and origins[owner_name] == os.path.join(os.path.dirname(origins['torch']), marker)
+        and vars(root).get(child) is owner, 'VIRTUAL_MODULE_PACKAGE')
+    cls = vars(owner).get(class_name)
+    require(type(cls) is type and type(module) is cls
+        and cls.__module__ == owner_name and cls.__name__ == class_name
+        and issubclass(cls, types.ModuleType)
+        and type(cls.__init__) is types.FunctionType
+        and cls.__init__.__code__.co_filename == origins[owner_name]
+        and cls.__init__.__globals__ is vars(owner), 'VIRTUAL_MODULE_CLASS')
+    require(vars(cls).get('__file__') == marker
+        and vars(module).get('__file__', marker) == marker
+        and vars(module).get('__name__') == name
+        and sys.modules.get(name) is module
+        and vars(owner).get(export) is module and vars(root).get(export) is module,
+        'VIRTUAL_MODULE_SINGLETON')
+    return origins[owner_name]
+
+
 def verify_loaded(value, sources, guard):
     """Reject imported/mapped origins outside the pinned runtime/project set.
 
@@ -431,24 +498,23 @@ def verify_loaded(value, sources, guard):
     Python module origins are a consistency check, not a code attestation.
     """
     allowed = dict(value["files"])
-    allowed.update({str(Path(path).resolve(strict=True)): digest for path, digest in sources.items()})
+    allowed.update({canonical_path(path): digest for path, digest in sources.items()})
     require(isinstance(guard, PinnedImports) and guard.files == allowed and guard in sys.meta_path,
             "IMPORT_GUARD_IDENTITY")
     generated_origin = guard.generated.verify_loaded() if guard.generated is not None else None
     origins = set()
-    for module in tuple(sys.modules.values()):
-        path = getattr(module, "__file__", None)
+    for name, module in tuple(sys.modules.items()):
+        path = runtime_module_origin(value, guard, name, module)
         if path is not None:
-            require(type(path) is str, "MODULE_ORIGIN")
-            origins.add(str(Path(path).resolve(strict=True)))
-    with Path("/proc/self/maps").open() as source:
+            origins.add(path)
+    with open("/proc/self/maps") as source:
         raw = source.read(8 * 1024 * 1024 + 1)
     require(len(raw) <= 8 * 1024 * 1024, "MAPS_BOUND")
     for row in raw.splitlines():
         parts = row.split(maxsplit=5)
         if len(parts) == 6 and "x" in parts[1] and parts[5].startswith("/"):
             require(not parts[5].endswith(" (deleted)"), "DELETED_NATIVE_MAPPING")
-            origins.add(str(Path(parts[5]).resolve(strict=True)))
+            origins.add(canonical_path(parts[5]))
     require(len(origins) <= MAX_FILES, "LOADED_BOUND")
     for path in sorted(origins):
         if path == generated_origin:

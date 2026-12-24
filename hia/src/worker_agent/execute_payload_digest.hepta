@@ -1,0 +1,77 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_execute_payload_digest_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  extent:usize = buffer.len(scratch)
+  work_min:usize = const() {"value":1208}
+  fits:bool = compare.ge(extent,work_min)
+  branch fits output_gate(input,output,scratch) short_work()
+block output_gate(oi:readbuf,oo:mutbuf,os:mutbuf)
+  extent_o:usize = buffer.len(oo)
+  output_min:usize = const() {"value":64}
+  fits_o:bool = compare.ge(extent_o,output_min)
+  branch fits_o init(oi,oo,os) short_output()
+block init(ii:readbuf,io:mutbuf,is:mutbuf)
+  status:u64 = call(is) {"function":"tr_sha_init"}
+  zero:u64 = const() {"value":0}
+  valid:bool = compare.eq(status,zero)
+  branch valid update(ii,io,is) hash_failure()
+block update(ui:readbuf,uo:mutbuf,us:mutbuf)
+  extent_u:usize = buffer.len(ui)
+  length:u64 = int.cast(extent_u) {"mode":"wrap"}
+  at:u64 = const() {"value":0}
+  status_u:u64 = call(ui,at,length,us) {"function":"tr_sha_update_full"}
+  valid_u:bool = compare.eq(status_u,at)
+  branch valid_u finish(uo,us) hash_failure()
+block finish(fo:mutbuf,fs:mutbuf)
+  status_f:u64 = call(fs) {"function":"tr_sha_final_full"}
+  zero_f:u64 = const() {"value":0}
+  valid_f:bool = compare.eq(status_f,zero_f)
+  branch valid_f encode(fo,fs,zero_f) hash_failure()
+block encode(eo:mutbuf,es:mutbuf,index:u64)
+  digest_at:u64 = const() {"value":1168}
+  cell:u64 = int.add.wrap(digest_at,index)
+  source_index:usize = int.cast(cell) {"mode":"wrap"}
+  b:u8 = buffer.load(es,source_index)
+  b64:u64 = int.cast(b) {"mode":"wrap"}
+  four:u64 = const() {"value":4}
+  mask:u64 = const() {"value":15}
+  high:u64 = int.shr.checked(b64,four)
+  low:u64 = bit.and(b64,mask)
+  h:u8 = call(high) {"function":"worker_hex_digit"}
+  l:u8 = call(low) {"function":"worker_hex_digit"}
+  two:u64 = const() {"value":2}
+  one:u64 = const() {"value":1}
+  target:u64 = int.mul.wrap(index,two)
+  following:u64 = int.add.wrap(target,one)
+  first:usize = int.cast(target) {"mode":"wrap"}
+  second:usize = int.cast(following) {"mode":"wrap"}
+  _ = buffer.store(eo,first,h)
+  _ = buffer.store(eo,second,l)
+  next:u64 = int.add.wrap(index,one)
+  end_at:u64 = const() {"value":32}
+  done:bool = compare.eq(next,end_at)
+  branch done success() encode(eo,es,next)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block short_work()
+  work_error:u32 = const() {"value":100}
+  ret(work_error)
+block short_output()
+  output_error:u32 = const() {"value":101}
+  ret(output_error)
+block hash_failure()
+  hash_error:u32 = const() {"value":102}
+  ret(hash_error)
+end
+fn worker_hex_digit(nibble:u64) -> (u8) effects() entry(entry)
+block entry(nibble:u64)
+  nine:u64 = const() {"value":9}
+  is_ascii_number:bool = compare.le(nibble,nine)
+  ascii_zero:u64 = const() {"value":48}
+  ascii_a_minus_ten:u64 = const() {"value":87}
+  base:u64 = select(is_ascii_number,ascii_zero,ascii_a_minus_ten)
+  value:u64 = int.add.wrap(base,nibble)
+  byte:u8 = int.cast(value) {"mode":"wrap"}
+  ret(byte)
+end

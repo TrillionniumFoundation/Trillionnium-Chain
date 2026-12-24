@@ -1,0 +1,23 @@
+{
+  "schema": "trnm.worker-private-manual-append-abi.v1",
+  "target": "linux-x86_64-sysv",
+  "public_exports": ["trnm_worker_private_manual_append_v1", "trnm_worker_private_owner_context_v1"],
+  "result_bytes": 128,
+  "context": "one opaque process-local singleton per loaded common owner image",
+  "path": "live immutable caller-owned raw Unix byte span",
+  "line": "live immutable caller-owned UTF-8 byte span; literal CR and LF refused",
+  "history": "opaque bytes; only nonempty final LF checked; no record count cap",
+  "capacity_bytes": 67108864,
+  "capacity_order": "after parent creation, local owner, open, flock and metadata privacy",
+  "result_return": "(outcome << 32) | detail",
+  "outcomes": {"0": "success", "1": "standard I/O", "2": "rustix I/O", "3": "domain", "4": "ABI", "5": "allocation"},
+  "domain_details": {"1": "literal CR/LF", "2": "private metadata required", "3": "length overflow", "4": "capacity", "5": "incomplete history", "6": "named inode replaced"},
+  "close_not_attempted": "INT64_MIN",
+  "genuine_hia": ["line admission", "metadata privacy", "checked capacity and tail requirement", "tail LF", "named device/inode equality"],
+  "reviewed_isa": ["OS and ABI", "shared futex mutex", "path representation", "directory creation", "descriptor ownership", "metadata conversion", "allocation and cleanup"],
+  "runtime_host_business_proxy": false,
+  "automatic_submission_implemented": false,
+  "whole_worker_native": false,
+  "allocator_panic_unwind_equivalence": false,
+  "production_activation": false
+}

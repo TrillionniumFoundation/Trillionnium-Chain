@@ -1,0 +1,14 @@
+{
+  "schema": "trnm.task-binding-v2.canonical-graph.lossless.v1",
+  "status": "FULL_MEMBER_AND_COMPLETE_XZ_READBACK_PASS",
+  "bytes": 508908,
+  "sha256": "40425bd5c78cebc87d79b89d7e009dfd90d1e6413641091284c677d4d9b219d7",
+  "data_files": 50,
+  "total_regular_members": 51,
+  "manifest_sha256": "6883bcc52c3dfa53771fbbfb207b0690df2082d0a06b5cf61ae6bb1014f96f7b",
+  "profile": "CANONICAL_GRAPH_VALUE_DIFFERENTIAL_WITH_RETAINED_ORIGINAL",
+  "formal_unit_status": "FAIL_THREE_ORIGINAL_COMPILER_ATTEMPTS",
+  "native_calls": 6628,
+  "full_service_qualification": false,
+  "independent_readback": "canonical-archive-independent-readback.json"
+}

@@ -1,0 +1,175 @@
+{
+  "schema": "trnm.worker-journal-integration-evidence.v2",
+  "status": "PASS",
+  "parent": "d4b7d68b14e8bfa1ab9884aee965b617726d605a",
+  "orchestration_tests": 93,
+  "orchestration_seconds": 78.69942964008078,
+  "source_count": 4455,
+  "source_manifest_sha256": "82bf212aaafccf513826db2116337bf4c7ddf10b403388ce8b095629d58c7be8",
+  "native_source_inputs_unchanged": 69,
+  "boundary_tests": 28,
+  "archive": {
+    "path": "integration-observations.tar.xz",
+    "bytes": 409784,
+    "sha256": "ae7f28c719021117c91d48ef0315a4143fd7402d3c1b7afdcb76f1de2dae29c5"
+  },
+  "members": [
+    {
+      "path": "superseded/prior-integration.tar.xz",
+      "bytes": 217388,
+      "sha256": "8b5e9db23af046b4b809f353ab3ea3a8317670b3a771d9179f529b8799b69d55"
+    },
+    {
+      "path": "superseded/prior-integration-receipt.json",
+      "bytes": 24518,
+      "sha256": "235a01bd5b95a17ada9fdff41e7ca8c01e1c0c125157ceb658f9129bae538d07"
+    },
+    {
+      "path": "superseded/staged-diff-check.stdout",
+      "bytes": 397,
+      "sha256": "39ac0be68a9eab94ce3332da46e888d7a15e42fcbe51f22f3890cb72f0a2d06b"
+    },
+    {
+      "path": "journal-final-integration-v9/checks.json",
+      "bytes": 2576,
+      "sha256": "3dfd42b73d390555652d43df8c599a777f4aa27773d42baca760ec9e25c1f557"
+    },
+    {
+      "path": "journal-final-integration-v9/diff-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/diff-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/head.stdout",
+      "bytes": 41,
+      "sha256": "52a338a3ad85d42ed98d769d3084b147932d0b73aaa74f7dfd96daf4a5bd11c9"
+    },
+    {
+      "path": "journal-final-integration-v9/migration.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/migration.stdout",
+      "bytes": 685,
+      "sha256": "d1d4447c29dd6fe5e5f4e9d4e38f7a0f4f21d8076e85ef9db8679f4d122572ca"
+    },
+    {
+      "path": "journal-final-integration-v9/orchestration.stderr",
+      "bytes": 18184,
+      "sha256": "998c336037d0b4794319a69b0684659d082e503c5b209a13aa6221fe30d95fb6"
+    },
+    {
+      "path": "journal-final-integration-v9/orchestration.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/preflight.stdout",
+      "bytes": 167,
+      "sha256": "d11c1e9fcf925807382f275d27125f26ca5177cc319424c14d82e168344ad88c"
+    },
+    {
+      "path": "journal-final-integration-v9/report.json",
+      "bytes": 3208,
+      "sha256": "aa7c85bf60d066cad48d7731f83c1f4bbed44d483ece071535774c8c7e8bf7e5"
+    },
+    {
+      "path": "journal-final-integration-v9/sources-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/sources-after.stdout",
+      "bytes": 559998,
+      "sha256": "82bf212aaafccf513826db2116337bf4c7ddf10b403388ce8b095629d58c7be8"
+    },
+    {
+      "path": "journal-final-integration-v9/sources-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-final-integration-v9/sources-before.stdout",
+      "bytes": 559998,
+      "sha256": "82bf212aaafccf513826db2116337bf4c7ddf10b403388ce8b095629d58c7be8"
+    },
+    {
+      "path": "journal-file-eof-repair-v1/preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-file-eof-repair-v1/preflight.stdout",
+      "bytes": 167,
+      "sha256": "d11c1e9fcf925807382f275d27125f26ca5177cc319424c14d82e168344ad88c"
+    },
+    {
+      "path": "journal-file-eof-repair-v1/source-changes.json",
+      "bytes": 1357,
+      "sha256": "1b21812f6cb18cf633ab46b5044ff9dbe33af710f6183186ab568afacadc862b"
+    },
+    {
+      "path": "journal-package-update-v5/preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-package-update-v5/preflight.stdout",
+      "bytes": 167,
+      "sha256": "d11c1e9fcf925807382f275d27125f26ca5177cc319424c14d82e168344ad88c"
+    },
+    {
+      "path": "journal-package-update-v5/report.json",
+      "bytes": 500,
+      "sha256": "4a4f21277d02fd2224d1de04ed3fb782aa6bce4d2d0a14d5ad63179f30b9443a"
+    },
+    {
+      "path": "journal-package-update-v5/staged-diff-check.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "journal-package-update-v5/staged-diff-check.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-seal/boundary-tests.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "final-seal/boundary-tests.stderr",
+      "bytes": 4966,
+      "sha256": "c8f5c81d23c14e43b242184db516e592ace780877154280274f69bc12cd78eb6"
+    },
+    {
+      "path": "final-seal/preflight.stdout",
+      "bytes": 167,
+      "sha256": "d11c1e9fcf925807382f275d27125f26ca5177cc319424c14d82e168344ad88c"
+    },
+    {
+      "path": "final-seal/preflight.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_members_independently_read_back": true,
+  "prior_failed_observations_preserved": true
+}

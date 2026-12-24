@@ -1,0 +1,58 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/Cargo.toml",
+    "-p",
+    "trnm-worker-agent",
+    "--target-dir",
+    "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/default",
+    "--message-format=json",
+    "--bin",
+    "trnm-worker-agent"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium",
+  "environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-targets-r4/default",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/tmp"
+  },
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "default-build",
+  "process_returncode": 0,
+  "selected_profiles": {},
+  "source_after": {
+    "bytes": 121656,
+    "sha256": "40bf36f6bab73a69ac4d7ccc7464ee0db903dd41658357f5cf96235e29cc7eb2"
+  },
+  "source_before": {
+    "bytes": 121656,
+    "sha256": "40bf36f6bab73a69ac4d7ccc7464ee0db903dd41658357f5cf96235e29cc7eb2"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 2139,
+    "sha256": "6ab9bafaeff1eec8d62174515b12d91c03ad48cc586ff2007d25118e4e6fb613"
+  },
+  "stdout": {
+    "bytes": 73916,
+    "sha256": "f15d5e4edac2905409c67e487c13727061b2245801b1f44a5e3f064cc414a1dc"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 26.754769375082105
+}

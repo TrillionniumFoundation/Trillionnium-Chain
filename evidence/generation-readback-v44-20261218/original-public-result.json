@@ -1,0 +1,100 @@
+{
+  "actual_compiled_caller": [
+    "src/main.rs"
+  ],
+  "actual_compiled_dep_info": 63,
+  "actual_original_source_files": 20,
+  "actual_registry_packages": 60,
+  "build_profiles": [
+    {
+      "debug_assertions": true,
+      "debuginfo": 2,
+      "opt_level": "0",
+      "overflow_checks": true,
+      "test": false
+    }
+  ],
+  "caller_input_sha256": {
+    "Cargo.lock": {
+      "bytes": 18115,
+      "sha256": "fa0346aeb5f6d681ebdb2a10d518879b32724d7580e34658d139b8019ced84c0"
+    },
+    "Cargo.toml": {
+      "bytes": 354,
+      "sha256": "904c669c90fcd8f5126f035794cb0a458ed054b70d5eb1e519fff4af348ddd2e"
+    },
+    "src/main.rs": {
+      "bytes": 8521,
+      "sha256": "f17057e4d128bf152053ae408b638232b9978d87720690ac07d9dcee887bf89f"
+    }
+  },
+  "caller_inputs_captured": true,
+  "caller_package": "trnm-original-readback-observer-v44-b14f973272fb89ed",
+  "cases": 60,
+  "executable": {
+    "bytes": 26590072,
+    "path": "/home/qq/tr44-f735-o1/original-01/target/debug/trnm-original-readback-observer-v44-b14f973272fb89ed",
+    "sha256": "cdda5c6bddaa0157824c1002d1204582de84225d248c8a0d4fdd5b5f798686d3"
+  },
+  "explicit_environment": {
+    "CARGO_BUILD_JOBS": "1",
+    "CARGO_HOME": "/home/qq/tr44-f735-o1/cargo-home",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TARGET_DIR": "/home/qq/tr44-f735-o1/original-01/target",
+    "RUSTC": "/home/qq/trnm-hia-v40-f735ee76b68c-20261218/validation-runtime/rustup-home/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "fixtures": {
+    "bytes": 2118478,
+    "path": "/home/qq/tr44-f735-o1/inputs/fixtures.jsonl",
+    "sha256": "2835766f187ddff4b7d50844b2e496f4bc09d220f2a9c6a0ef43cea646e93b2e"
+  },
+  "native_consumer_integrated": false,
+  "new_caller_compiled": true,
+  "observations": {
+    "bytes": 2483955,
+    "path": "/home/qq/tr44-f735-o1/original-01/observe.stdout",
+    "sha256": "cafa7692f932861f10c258318c2f6594d55de9e5ff2fd4847ee39f3c58390f9e"
+  },
+  "observer": {
+    "bytes": 8521,
+    "sha256": "f17057e4d128bf152053ae408b638232b9978d87720690ac07d9dcee887bf89f"
+  },
+  "observer_project": "/home/qq/tr44-f735-o1/original-01/observer",
+  "original_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+  "original_public_method_executed": true,
+  "original_public_nine_fields_observed": true,
+  "production_activation": false,
+  "protected_cache_inputs_unchanged": true,
+  "read_only_database_unchanged": true,
+  "registry_interval_unchanged": true,
+  "resolved_registry_packages": 76,
+  "runner": {
+    "bytes": 23729,
+    "sha256": "971fd44de09e5c6a977afca2d1fb33a48dae8da1e67967370373bd610262429c"
+  },
+  "rust_commit": "59807616e1fa2540724bfbac14d7976d7e4a3860",
+  "schema": "trnm.original-public-readback-observation.v44",
+  "source_interval_unchanged": true,
+  "status": "ORIGINAL_PUBLIC_READBACK_EXECUTED",
+  "strict_clippy_passed": true,
+  "target_cache": {
+    "path": "/home/qq/tr44-f735-o1/original-01/target",
+    "reused": false
+  },
+  "tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "whole_chain_native": false
+}

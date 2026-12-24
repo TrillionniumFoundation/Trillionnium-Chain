@@ -1,0 +1,120 @@
+{
+  "controls": 10,
+  "rows": [
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 0,
+      "name": "eof",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf",
+        "extra"
+      ],
+      "exit_code": 64,
+      "name": "arguments",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 64,
+      "name": "partial",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 64,
+      "name": "unknown",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 64,
+      "name": "invalid-fd",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 64,
+      "name": "duplicate-fd",
+      "pass_fds": [],
+      "responses": 0,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 0,
+      "name": "absent",
+      "pass_fds": [],
+      "responses": 4,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 64,
+      "name": "prefix-preserved",
+      "pass_fds": [],
+      "responses": 1,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 0,
+      "name": "repeated",
+      "pass_fds": [],
+      "responses": 32,
+      "timed_out": false,
+      "timeout_seconds": 3
+    },
+    {
+      "argv": [
+        "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/worker-pipe-drain.elf"
+      ],
+      "exit_code": 0,
+      "name": "actual-inherited-pipes",
+      "pass_fds": [
+        4,
+        6
+      ],
+      "responses": 5,
+      "timed_out": false,
+      "timeout_seconds": 3
+    }
+  ],
+  "status": "PASS"
+}

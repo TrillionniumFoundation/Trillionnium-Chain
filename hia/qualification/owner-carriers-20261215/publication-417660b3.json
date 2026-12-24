@@ -1,0 +1,823 @@
+{
+  "schema": "trnm.hia.confirmed-publication.v1",
+  "candidate": {
+    "schema": "trnm.hia.publication-candidate.v1",
+    "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef",
+    "parent": "f26884ed65c3cc80163e36230ae949d92dedd395",
+    "branch": "feature/chain-hia-native",
+    "local_branch": "feature/chain-hia-8163ac-integration",
+    "bundle": {
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/sqlite-prepare-owner-v12-417660b3e8cba897b5dcf23a3bd0a2463404c6c3.bundle",
+      "bytes": 29271307,
+      "sha256": "8e37716684f26dced00d086ec1889b4c8d2b800a80aca0e8e6df32233089817a"
+    },
+    "remote_refs_updated": false,
+    "source_controls_pending": true,
+    "whole_chain_native": false,
+    "retirement_accepted": false
+  },
+  "push": {
+    "operation": "publish-exact-qualified-commit",
+    "expected_commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "expected_tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef",
+    "expected_parent": "f26884ed65c3cc80163e36230ae949d92dedd395",
+    "expected_remote_base": "f26884ed65c3cc80163e36230ae949d92dedd395",
+    "branch": "refs/heads/feature/chain-hia-native",
+    "force": false,
+    "started_utc": "2026-12-15T12:43:25.030750+00:00",
+    "preflight_basis": {
+      "source_controls": {
+        "commands": [
+          {
+            "argv": [
+              "bash",
+              "scripts/project-preflight.sh",
+              "--dev"
+            ],
+            "elapsed_seconds": 0.03040966112166643,
+            "exit_code": 0,
+            "label": "preflight",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+          },
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "-m",
+              "unittest",
+              "-v",
+              "hia.tests.test_migration_inventory",
+              "hia.tests.test_component_partition"
+            ],
+            "elapsed_seconds": 70.89047543797642,
+            "exit_code": 0,
+            "label": "source-controls",
+            "stderr_sha256": "0aab5f357a6fe552447b3228d741525afd83781fc687b87541c959d9168c3217",
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "compiler_recompiled_for_this_gate": false,
+        "head_after": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+        "head_before": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+        "original_test_roster_unchanged": true,
+        "passed_rows": 88,
+        "runtime_component_builds_requested": false,
+        "rust_reinstalled_for_this_gate": false,
+        "schema": "trnm.source-controls-exact-commit.v1",
+        "source_after": {
+          "bytes": 809434,
+          "count": 6168,
+          "sha256": "ecb2dbeb88a5cf21cc303640996356742502ae39bdad996bd07647a07fc94a12"
+        },
+        "source_before": {
+          "bytes": 809434,
+          "count": 6168,
+          "sha256": "ecb2dbeb88a5cf21cc303640996356742502ae39bdad996bd07647a07fc94a12"
+        },
+        "source_unchanged": true,
+        "status": "PASS",
+        "supplemental_after": {
+          "config/hia-migration-additions-v2.json": "f646c0ff2400563afb17ef1ace54a95c5648d21db3b06df67fbcbf21d35d7f23",
+          "hia/tests/test_component_partition.py": "3bf96521d29e7e39bc991e71886b963dedff06cb77e9295440c2e5554b843d59",
+          "hia/tests/test_migration_inventory.py": "477538308d87da6ba49b67af7ebe049cfce0cf76156dfde00bcc2b26b7fe8c62",
+          "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+          "hia/tools/qualify.py": "5932c02e9413d67761c1e8fc873bb916208d14d816df0ec7922fc3f91cf38944"
+        },
+        "supplemental_before": {
+          "config/hia-migration-additions-v2.json": "f646c0ff2400563afb17ef1ace54a95c5648d21db3b06df67fbcbf21d35d7f23",
+          "hia/tests/test_component_partition.py": "3bf96521d29e7e39bc991e71886b963dedff06cb77e9295440c2e5554b843d59",
+          "hia/tests/test_migration_inventory.py": "477538308d87da6ba49b67af7ebe049cfce0cf76156dfde00bcc2b26b7fe8c62",
+          "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+          "hia/tools/qualify.py": "5932c02e9413d67761c1e8fc873bb916208d14d816df0ec7922fc3f91cf38944"
+        },
+        "temp_remaining_entries": [],
+        "test_wall_seconds": 70.71,
+        "tests_run": 88
+      },
+      "source_controls_terminal": {
+        "at_unix_ms": 1797338246856,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a279b40c77-10ced-1d6a2",
+        "launch_nonce": "cc2dd690cfbdbdb8babb54641bcf4649",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3048,
+            "stored": 3048
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "exact_pre_push": {
+        "argv": [
+          "/bin/bash",
+          "scripts/project-preflight.sh",
+          "--push",
+          "origin",
+          "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+        ],
+        "stdin": "refs/heads/feature/chain-hia-8163ac-integration 417660b3e8cba897b5dcf23a3bd0a2463404c6c3 refs/heads/feature/chain-hia-native f26884ed65c3cc80163e36230ae949d92dedd395\n",
+        "exit_code": 0,
+        "stdout": "{\"result\": \"PASS\", \"mode\": \"--push\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-8163ac-integration\", \"remote_policy_mutated\": false}\n",
+        "stderr": "",
+        "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+        "working_tree_clean": true
+      },
+      "exact_pre_push_terminal": {
+        "at_unix_ms": 1797338437082,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a279b81128-10ced-1d6cf",
+        "launch_nonce": "8de05136806b54fffc8bdbee31965835",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 3223,
+            "stored": 3223
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "exact_native": {
+        "actual_node_owner_calls": 56,
+        "archive_contents_note": "Operator result is the pre-archive-identity snapshot; original normal output bytes are unchanged.",
+        "archive_members": 1392,
+        "archive_policy": "all existing normal bytes, including linked images and source snapshots",
+        "checkout": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "commands": [
+          {
+            "argv": [
+              "/bin/bash",
+              "scripts/project-preflight.sh",
+              "--dev"
+            ],
+            "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+            "exit_code": 0,
+            "label": "preflight",
+            "seconds": 0.028009199537336826,
+            "stderr": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "stdout": {
+              "bytes": 167,
+              "sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+            },
+            "timed_out": false,
+            "timeout_seconds": 30
+          },
+          {
+            "argv": [
+              "/usr/bin/python3",
+              "-B",
+              "-m",
+              "unittest",
+              "-v",
+              "hia.tests.test_settlement_generation_sqlite_prepare_owner_v12"
+            ],
+            "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+            "exit_code": 0,
+            "label": "unittest",
+            "seconds": 110.31145006977022,
+            "stderr": {
+              "bytes": 526,
+              "sha256": "f40b45fabe0abb30b60bcc32272a868d168dc128b4a6fe11eed2f1741f92fbdd"
+            },
+            "stdout": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            "timed_out": false,
+            "timeout_seconds": 1500
+          }
+        ],
+        "complete_original_fields": 9,
+        "complete_raw_archive": {
+          "bytes": 14479652,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-owner-v12-exact-native01-417660b3e8cb.tar.xz",
+          "sha256": "06cdef0c8b5dc6ebf1cda3870317f01455eb2db73aed030dbcc100a32dc8a88f"
+        },
+        "complete_raw_manifest": {
+          "bytes": 244149,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-owner-v12-exact-native01-417660b3e8cb.manifest.json",
+          "sha256": "a3202b88bad577497c31aa330249509e36bdb5675dd6c1c608bd3e3ca21bac16"
+        },
+        "expected_commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+        "expected_tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef",
+        "gate_result": {
+          "bytes": 818613,
+          "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-owner-v12-exact-native01-runner/hia-observations/generation-sqlite-prepare-owner-v12/result.json",
+          "sha256": "69121c09f241ba125efd82ffe84cd322a8a76bede8e0a19220a502b4620b83af"
+        },
+        "gate_source_git_interval": [
+          "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+          "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+        ],
+        "gate_status": "NORMAL_OWNER_PASS",
+        "git_after": {
+          "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+          "status_porcelain": "",
+          "tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+        },
+        "git_before": {
+          "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+          "status_porcelain": "",
+          "tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+        },
+        "native_calls": 64,
+        "native_images": {
+          "direct-observed": {
+            "bytes": 3122424,
+            "sha256": "a74167e855b5b95dee6c08382a4fdf4826a9236f76a2812f1d3377bdc95ae982"
+          },
+          "direct-plain": {
+            "bytes": 3117992,
+            "sha256": "cf0211a37563921d4b631499ed1d7e0603182fd0883417a53bd7df1943a09f6b"
+          },
+          "selfhost-observed": {
+            "bytes": 3069888,
+            "sha256": "36b57615bbef210439e505619ce1150f7e6659821d6e8462a941b29a2fce248d"
+          },
+          "selfhost-plain": {
+            "bytes": 3069552,
+            "sha256": "e885f9ab61c3b22b6b87bb7c97bb2de662fe9da8c0b8c53bdc2843609908859d"
+          }
+        },
+        "native_owner_calls": 32,
+        "native_validation_calls": 32,
+        "node_owner_retired": false,
+        "normal_seconds": 110.19613866880536,
+        "observed_node_callback_prefixes": 28,
+        "original_public_prepare_calls": 32,
+        "production_activation": false,
+        "provider_origin": "fresh_build",
+        "provider_traces": 16,
+        "retirement_accepted": false,
+        "runner_temp": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-owner-v12-exact-native01-runner",
+        "runtime_sources_changed": false,
+        "schema": "trnm.prepare-owner-v12-exact-commit-normal.v1",
+        "seconds": 127.1621583327651,
+        "seconds_before_archive": 110.44585843663663,
+        "source_count": 1924,
+        "source_unchanged": true,
+        "special_evidence_env_set": false,
+        "status": "PASS",
+        "whole_chain_native": false
+      },
+      "exact_native_terminal": {
+        "at_unix_ms": 1797338409275,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a279b5b540-10ced-1d6b0",
+        "launch_nonce": "fad5961b6c66cdae0c7f1d63b1bcf862",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 4827,
+            "stored": 4827
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "transport": {
+        "path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-prepare-J-transport-audit.json",
+        "bytes": 27748,
+        "sha256": "823d94b30f6d767a190f22aed89180e0c2911f878609881d361e1c6052b4d006"
+      }
+    },
+    "origin": {
+      "exit_code": 0,
+      "stdout_bytes": 65,
+      "stderr_bytes": 0
+    },
+    "commit-tree": {
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    "commit-parent": {
+      "exit_code": 0,
+      "stdout_bytes": 41,
+      "stderr_bytes": 0
+    },
+    "fast-forward-proof": {
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    },
+    "identity": {
+      "exit_code": 0,
+      "stdout_bytes": 191,
+      "stderr_bytes": 0
+    },
+    "verified_identity": {
+      "login": "ProfHepta",
+      "id": "U_kgDOBhbTiA"
+    },
+    "verified_permission": "ADMIN",
+    "observed_head": "f26884ed65c3cc80163e36230ae949d92dedd395",
+    "ls-remote-before": {
+      "exit_code": 0,
+      "stdout_bytes": 77,
+      "stderr_bytes": 0
+    },
+    "push": {
+      "exit_code": 0,
+      "stdout_bytes": 169,
+      "stderr_bytes": 286
+    },
+    "status": "GIT_PUSH_EXIT_ZERO",
+    "push_stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \t417660b3e8cba897b5dcf23a3bd0a2463404c6c3:refs/heads/feature/chain-hia-native\tf26884e..417660b\nDone\n",
+    "finished_utc": "2026-12-15T12:43:56.476777+00:00"
+  },
+  "terminal": {
+    "at_unix_ms": 1797338636539,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a279baa51c-10ced-1d6f1",
+    "launch_nonce": "94444041c7051844a881c45df14b2488",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 10611,
+        "stored": 10611
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "github_ref": {
+    "ref": "refs/heads/feature/chain-hia-native",
+    "node_id": "REF_kwDOTty1_doAI3JlZnMvaGVhZHMvZmVhdHVyZS9jaGFpbi1oaWEtbmF0aXZl",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/refs/heads/feature/chain-hia-native",
+    "object": {
+      "sha": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+      "type": "commit",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/417660b3e8cba897b5dcf23a3bd0a2463404c6c3"
+    }
+  },
+  "github_commit": {
+    "sha": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "node_id": "C_kwDOTty1_doAKDQxNzY2MGIzZThjYmE4OTdiNWRjZjIzYTNiZDBhMjQ2MzQwNGM2YzM",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "author": {
+      "name": "Codex",
+      "email": "codex@openai.com",
+      "date": "2026-12-15T12:36:14Z"
+    },
+    "committer": {
+      "name": "Codex",
+      "email": "codex@openai.com",
+      "date": "2026-12-15T12:36:14Z"
+    },
+    "tree": {
+      "sha": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/trees/9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+    },
+    "message": "feat(hia): own prepare replay transactions and add current graph worker gate",
+    "parents": [
+      {
+        "sha": "f26884ed65c3cc80163e36230ae949d92dedd395",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/Trillionnium-Chain/git/commits/f26884ed65c3cc80163e36230ae949d92dedd395",
+        "html_url": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/commit/f26884ed65c3cc80163e36230ae949d92dedd395"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "source_controls": {
+    "commands": [
+      {
+        "argv": [
+          "bash",
+          "scripts/project-preflight.sh",
+          "--dev"
+        ],
+        "elapsed_seconds": 0.03040966112166643,
+        "exit_code": 0,
+        "label": "preflight",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_migration_inventory",
+          "hia.tests.test_component_partition"
+        ],
+        "elapsed_seconds": 70.89047543797642,
+        "exit_code": 0,
+        "label": "source-controls",
+        "stderr_sha256": "0aab5f357a6fe552447b3228d741525afd83781fc687b87541c959d9168c3217",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "compiler_recompiled_for_this_gate": false,
+    "head_after": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "head_before": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "original_test_roster_unchanged": true,
+    "passed_rows": 88,
+    "runtime_component_builds_requested": false,
+    "rust_reinstalled_for_this_gate": false,
+    "schema": "trnm.source-controls-exact-commit.v1",
+    "source_after": {
+      "bytes": 809434,
+      "count": 6168,
+      "sha256": "ecb2dbeb88a5cf21cc303640996356742502ae39bdad996bd07647a07fc94a12"
+    },
+    "source_before": {
+      "bytes": 809434,
+      "count": 6168,
+      "sha256": "ecb2dbeb88a5cf21cc303640996356742502ae39bdad996bd07647a07fc94a12"
+    },
+    "source_unchanged": true,
+    "status": "PASS",
+    "supplemental_after": {
+      "config/hia-migration-additions-v2.json": "f646c0ff2400563afb17ef1ace54a95c5648d21db3b06df67fbcbf21d35d7f23",
+      "hia/tests/test_component_partition.py": "3bf96521d29e7e39bc991e71886b963dedff06cb77e9295440c2e5554b843d59",
+      "hia/tests/test_migration_inventory.py": "477538308d87da6ba49b67af7ebe049cfce0cf76156dfde00bcc2b26b7fe8c62",
+      "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+      "hia/tools/qualify.py": "5932c02e9413d67761c1e8fc873bb916208d14d816df0ec7922fc3f91cf38944"
+    },
+    "supplemental_before": {
+      "config/hia-migration-additions-v2.json": "f646c0ff2400563afb17ef1ace54a95c5648d21db3b06df67fbcbf21d35d7f23",
+      "hia/tests/test_component_partition.py": "3bf96521d29e7e39bc991e71886b963dedff06cb77e9295440c2e5554b843d59",
+      "hia/tests/test_migration_inventory.py": "477538308d87da6ba49b67af7ebe049cfce0cf76156dfde00bcc2b26b7fe8c62",
+      "hia/tools/component_partition.py": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c",
+      "hia/tools/qualify.py": "5932c02e9413d67761c1e8fc873bb916208d14d816df0ec7922fc3f91cf38944"
+    },
+    "temp_remaining_entries": [],
+    "test_wall_seconds": 70.71,
+    "tests_run": 88
+  },
+  "source_controls_terminal": {
+    "at_unix_ms": 1797338246856,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a279b40c77-10ced-1d6a2",
+    "launch_nonce": "cc2dd690cfbdbdb8babb54641bcf4649",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 3048,
+        "stored": 3048
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "exact_pre_push": {
+    "argv": [
+      "/bin/bash",
+      "scripts/project-preflight.sh",
+      "--push",
+      "origin",
+      "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git"
+    ],
+    "stdin": "refs/heads/feature/chain-hia-8163ac-integration 417660b3e8cba897b5dcf23a3bd0a2463404c6c3 refs/heads/feature/chain-hia-native f26884ed65c3cc80163e36230ae949d92dedd395\n",
+    "exit_code": 0,
+    "stdout": "{\"result\": \"PASS\", \"mode\": \"--push\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-8163ac-integration\", \"remote_policy_mutated\": false}\n",
+    "stderr": "",
+    "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "working_tree_clean": true
+  },
+  "exact_native": {
+    "actual_node_owner_calls": 56,
+    "archive_contents_note": "Operator result is the pre-archive-identity snapshot; original normal output bytes are unchanged.",
+    "archive_members": 1392,
+    "archive_policy": "all existing normal bytes, including linked images and source snapshots",
+    "checkout": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+    "commands": [
+      {
+        "argv": [
+          "/bin/bash",
+          "scripts/project-preflight.sh",
+          "--dev"
+        ],
+        "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "exit_code": 0,
+        "label": "preflight",
+        "seconds": 0.028009199537336826,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 167,
+          "sha256": "deb82f2275fda07f8d65d570c6d5274178daa54dacb0b67cc8844860c5b5579b"
+        },
+        "timed_out": false,
+        "timeout_seconds": 30
+      },
+      {
+        "argv": [
+          "/usr/bin/python3",
+          "-B",
+          "-m",
+          "unittest",
+          "-v",
+          "hia.tests.test_settlement_generation_sqlite_prepare_owner_v12"
+        ],
+        "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source",
+        "exit_code": 0,
+        "label": "unittest",
+        "seconds": 110.31145006977022,
+        "stderr": {
+          "bytes": 526,
+          "sha256": "f40b45fabe0abb30b60bcc32272a868d168dc128b4a6fe11eed2f1741f92fbdd"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "timed_out": false,
+        "timeout_seconds": 1500
+      }
+    ],
+    "complete_original_fields": 9,
+    "complete_raw_archive": {
+      "bytes": 14479652,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-owner-v12-exact-native01-417660b3e8cb.tar.xz",
+      "sha256": "06cdef0c8b5dc6ebf1cda3870317f01455eb2db73aed030dbcc100a32dc8a88f"
+    },
+    "complete_raw_manifest": {
+      "bytes": 244149,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/prepare-owner-v12-exact-native01-417660b3e8cb.manifest.json",
+      "sha256": "a3202b88bad577497c31aa330249509e36bdb5675dd6c1c608bd3e3ca21bac16"
+    },
+    "expected_commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+    "expected_tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef",
+    "gate_result": {
+      "bytes": 818613,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-owner-v12-exact-native01-runner/hia-observations/generation-sqlite-prepare-owner-v12/result.json",
+      "sha256": "69121c09f241ba125efd82ffe84cd322a8a76bede8e0a19220a502b4620b83af"
+    },
+    "gate_source_git_interval": [
+      "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+      "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+    ],
+    "gate_status": "NORMAL_OWNER_PASS",
+    "git_after": {
+      "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+      "status_porcelain": "",
+      "tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+    },
+    "git_before": {
+      "commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+      "status_porcelain": "",
+      "tree": "9d0ba331c9ecfb196888ab2b8601f36b5be333ef"
+    },
+    "native_calls": 64,
+    "native_images": {
+      "direct-observed": {
+        "bytes": 3122424,
+        "sha256": "a74167e855b5b95dee6c08382a4fdf4826a9236f76a2812f1d3377bdc95ae982"
+      },
+      "direct-plain": {
+        "bytes": 3117992,
+        "sha256": "cf0211a37563921d4b631499ed1d7e0603182fd0883417a53bd7df1943a09f6b"
+      },
+      "selfhost-observed": {
+        "bytes": 3069888,
+        "sha256": "36b57615bbef210439e505619ce1150f7e6659821d6e8462a941b29a2fce248d"
+      },
+      "selfhost-plain": {
+        "bytes": 3069552,
+        "sha256": "e885f9ab61c3b22b6b87bb7c97bb2de662fe9da8c0b8c53bdc2843609908859d"
+      }
+    },
+    "native_owner_calls": 32,
+    "native_validation_calls": 32,
+    "node_owner_retired": false,
+    "normal_seconds": 110.19613866880536,
+    "observed_node_callback_prefixes": 28,
+    "original_public_prepare_calls": 32,
+    "production_activation": false,
+    "provider_origin": "fresh_build",
+    "provider_traces": 16,
+    "retirement_accepted": false,
+    "runner_temp": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-owner-v12-exact-native01-runner",
+    "runtime_sources_changed": false,
+    "schema": "trnm.prepare-owner-v12-exact-commit-normal.v1",
+    "seconds": 127.1621583327651,
+    "seconds_before_archive": 110.44585843663663,
+    "source_count": 1924,
+    "source_unchanged": true,
+    "special_evidence_env_set": false,
+    "status": "PASS",
+    "whole_chain_native": false
+  },
+  "native_terminal": {
+    "at_unix_ms": 1797338409275,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a279b5b540-10ced-1d6b0",
+    "launch_nonce": "fad5961b6c66cdae0c7f1d63b1bcf862",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 4827,
+        "stored": 4827
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "transport": {
+    "path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/sqlite-prepare-J-transport-audit.json",
+    "bytes": 27748,
+    "sha256": "823d94b30f6d767a190f22aed89180e0c2911f878609881d361e1c6052b4d006"
+  },
+  "failed_push_attempts": [
+    {
+      "tag": "git-push-J",
+      "job_id": "1a279b86ca1-10ced-1d6d9",
+      "terminal": {
+        "at_unix_ms": 1797338581690,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 1,
+        "job_id": "1a279b86ca1-10ced-1d6d9",
+        "launch_nonce": "0ab53b281246ada57781c85b813c3847",
+        "log_bytes": {
+          "stderr": {
+            "seen": 1939,
+            "stored": 1939
+          },
+          "stdout": {
+            "seen": 0,
+            "stored": 0
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "failed",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/publish-exact-qualified-8163ac.py\", line 32, in <module>\n    observed=run('ls-remote-before',pushgit+['ls-remote','--heads','origin',branch],120).strip().split()\n             ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/private/tmp/trnm-hia-8163ac.Vj3bcQ/publish-exact-qualified-8163ac.py\", line 12, in run\n    r=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=env,timeout=timeout)\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 556, in run\n    stdout, stderr = process.communicate(input, timeout=timeout)\n                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1220, in communicate\n    stdout, stderr = self._communicate(input, endtime, timeout)\n                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 2153, in _communicate\n    self._check_timeout(endtime, orig_timeout, stdout, stderr)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.14/3.14.3_1/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py\", line 1267, in _check_timeout\n    raise TimeoutExpired(\n    ...<2 lines>...\n            stderr=b''.join(stderr_seq) if stderr_seq else None)\nsubprocess.TimeoutExpired: Command '['/usr/bin/git', '--no-replace-objects', '-C', '/private/tmp/trnm-hia-8163ac.Vj3bcQ/checkout', '-c', 'credential.helper=', '-c', 'credential.helper=!/opt/homebrew/bin/gh auth git-credential', 'ls-remote', '--heads', 'origin', 'refs/heads/feature/chain-hia-native']' timed out after 120 seconds\n",
+      "audit_path": "/private/tmp/trnm-hia-8163ac.Vj3bcQ/git-push-J-audit.json",
+      "phase": "ls-remote-before",
+      "git_push_executed": false
+    }
+  ],
+  "whole_chain_native": false,
+  "retirement_accepted": false
+}

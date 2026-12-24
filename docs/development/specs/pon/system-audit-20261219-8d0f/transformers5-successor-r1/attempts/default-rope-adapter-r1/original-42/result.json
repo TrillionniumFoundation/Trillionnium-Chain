@@ -1,0 +1,235 @@
+{
+  "Rust_native_executed": false,
+  "commands": [
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];target=sys.argv[3];sys.argv=[target,'-v'];runpy.run_path(target,run_name='__main__')",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/formal/pon-nakamoto-v1",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts/test_llm_base_material_torch.py"
+      ],
+      "executed_methods": 7,
+      "exit_code": 1,
+      "expected_methods": 7,
+      "label": "test_llm_base_material_torch",
+      "passed": false,
+      "seconds": 16.91069468902424,
+      "source_after": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+        "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+        "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+        "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+        "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+        "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+      },
+      "stderr": {
+        "bytes": 3703,
+        "sha256": "2896c21cbb5e19cdb57f0b9bbb3b62cb6ba9b0a163d66402361ec561659d5179"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];target=sys.argv[3];sys.argv=[target,'-v'];runpy.run_path(target,run_name='__main__')",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/formal/pon-nakamoto-v1",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts/test_llm_runtime_artifact_loading_torch.py"
+      ],
+      "executed_methods": 12,
+      "exit_code": 0,
+      "expected_methods": 12,
+      "label": "test_llm_runtime_artifact_loading_torch",
+      "passed": true,
+      "seconds": 5.578929939307272,
+      "source_after": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+        "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+        "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+        "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+        "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+        "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+      },
+      "stderr": {
+        "bytes": 2273,
+        "sha256": "7a5953147f4b2085e4bb328a58c8abb1243bb147ab02729b9c38b046847ae9c4"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];target=sys.argv[3];sys.argv=[target,'-v'];runpy.run_path(target,run_name='__main__')",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/formal/pon-nakamoto-v1",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts/test_llm_runtime_decode.py"
+      ],
+      "executed_methods": 10,
+      "exit_code": 0,
+      "expected_methods": 10,
+      "label": "test_llm_runtime_decode",
+      "passed": true,
+      "seconds": 4.878591596148908,
+      "source_after": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+        "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+        "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+        "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+        "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+        "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+      },
+      "stderr": {
+        "bytes": 1845,
+        "sha256": "e2e443ca945d2452522c5c28e9d987f256bc904da83676784925244d7d4987cc"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "-c",
+        "import runpy,sys;sys.path[:0]=[sys.argv[1],sys.argv[2]];target=sys.argv[3];sys.argv=[target,'-v'];runpy.run_path(target,run_name='__main__')",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/formal/pon-nakamoto-v1",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection/scripts/test_llm_initial_trainable_setup_v2.py"
+      ],
+      "executed_methods": 13,
+      "exit_code": 0,
+      "expected_methods": 13,
+      "label": "test_llm_initial_trainable_setup_v2",
+      "passed": true,
+      "seconds": 23.825268273241818,
+      "source_after": {
+        "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+        "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+        "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+        "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+        "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+        "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+        "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+        "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+        "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+        "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+        "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+        "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+        "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+        "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+        "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+        "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+        "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+        "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+      },
+      "stderr": {
+        "bytes": 2288,
+        "sha256": "fd643ca3b738675fc7713c4d9e06e55154bc78fa565b7542df4db4696f9b2d03"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "executed_methods": 42,
+  "finished_utc": "2026-12-19T10:05:57.701763+00:00",
+  "full_original_pilot_executed": false,
+  "installation_sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35",
+  "lock_sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+  "original_42_test_bytes_unchanged": true,
+  "production_qualified": false,
+  "python_optimize": 0,
+  "runner_sha256": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+  "schema": "trnm-original-42-runtime-tests-source-adapter-v1",
+  "source_base_commit": "81ebfd0edda1668a5bf80860e650b15ac3c1f05f",
+  "source_before": {
+    "config/pon/devnet-v1.json": "4491b96ead11a020e8d71f27713368b65e663eef5cfc6fd0800a166b0c2a20d4",
+    "config/pon/ledger-v1.json": "6755e36aab0ab9f4743da331a8dcd3374d657ff80f027ecf28db922e6d5ea39a",
+    "config/pon/model-family-smollm2-135m-v1.json": "0837bbfb31f3f2b9a8731545c9f742aee1ebd32daed392a936a3ec9719537e52",
+    "config/pon/model-family-v1.json": "30b250db074e7fbb5776c1474371258a6110cc1742e0e9970232a799ab790ca1",
+    "config/pon/work-profile-v1.json": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880",
+    "formal/pon-nakamoto-v1/contract_wire.py": "cbe45d72ad20ed5683d50dceaa97b93bc74cdafced7d0896386edf9cbe9f98f6",
+    "formal/pon-nakamoto-v1/llm_adapter_contract.py": "e46311a08584ad7becfc56cd0b699d9bc6921adcfe39319e50aa14faa984ced5",
+    "formal/pon-nakamoto-v1/test_llm_adapter_contract.py": "a1e9ca018f5e37b4e2e94d6ea2861f25bcc0304be17e47df1776597c97320219",
+    "scripts/llm_base_material.py": "10d4c21419dd297dcdee6bd128c7cc1fdc1d343e1a62017da61bc1787fde113b",
+    "scripts/llm_initial_trainable_setup_v2.py": "f5efaed18989631d4453357e36d839e8f5adc64dfd7d7121d1e6921a5473de79",
+    "scripts/llm_parent_material.py": "c39877c2219c1417eee912f43b1af703b62b704d768ec6f76ccce9ece96fd98a",
+    "scripts/llm_runtime_parent_step.py": "e5034a325645e73df977305eb0286a1d3319d52d13d3690ad79d68f171dd0c31",
+    "scripts/llm_runtime_pilot.py": "1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794",
+    "scripts/test_llm_base_material_torch.py": "7740f63d1346a21f915a53152f3b873bb3a6f6a3e2375d994c3b9290bef08d5d",
+    "scripts/test_llm_initial_trainable_setup_v2.py": "e3f5fa3a34f8fb1dd24fdfc824b86ee1e903b5c2f6529380c6394e2cf41cf6bf",
+    "scripts/test_llm_runtime_artifact_loading.py": "a64f6a6f6f1d5a751abaa0fd2a92fe6c66e661e925c55ac3ad9201865f4f8312",
+    "scripts/test_llm_runtime_artifact_loading_torch.py": "4b20b87b4b14d42a8814761dd9a04a0b2acc4c057b3375d78c7e383af529e3d7",
+    "scripts/test_llm_runtime_decode.py": "c81071202df3d10633c40269e9cdb8ccf8f5d7c4f3e0e96e8acdd48c1a912674"
+  },
+  "source_manifest_sha256": "ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b",
+  "source_revision": "default-rope-adapter-r1",
+  "source_uncommitted": true,
+  "started_utc": "2026-12-19T10:05:06.451853+00:00",
+  "state": "FAILED_ORIGINAL_RUNTIME_CONTROLS",
+  "versions": {
+    "accelerate": "1.15.0",
+    "huggingface-hub": "1.5.0",
+    "numpy": "1.26.4",
+    "peft": "0.19.1",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.1",
+    "torch": "2.13.0+cpu",
+    "transformers": "5.17.0"
+  }
+}

@@ -1365,6 +1365,55 @@ class ConfirmationObservationTests(unittest.TestCase):
         self.assertEqual(replay['accepted_in_original_window'], 0)
         self.assertEqual(replay['calling_thread_cpu']['missing_samples'], 1)
 
+    @classmethod
+    def fail_after_bound_history_fetch(cls, doc):
+        cls.fail_pressure(doc)
+        phase = doc['phases'][1]
+        phase['honest_history'] = phase['honest_history'][:1]
+        stage = phase['independent_history_page_replay'][0]
+        stage.update(history_request_ended_ns=105, replay_started_ns=110,
+                     replay_wall_ns=4_000_000_001-110, replay_thread_cpu_ns=90,
+                     replay_error='PUBLIC_REQUEST_DEADLINE',
+                     clock_scope='independent verifier caller thread; wall spans all waits, CPU only this thread')
+
+    def test_last_replay_timing_distinguishes_fetch_and_replay_on_failed_original_offer(self):
+        result = self.summarize(self.fail_after_bound_history_fetch)
+        phase = result['phases'][1]
+        timing = phase['independent_page_replay']['last_bound_timing']
+        self.assertFalse(result['original_gate_validated'])
+        self.assertEqual(result['original_gate_validation_error'], 'CONFIRMATION_TARGET')
+        self.assertEqual(phase['business']['reported_independently_confirmed_in_window'], 0)
+        self.assertEqual(timing['status'], 'bound')
+        self.assertFalse(timing['replay_accepted'])
+        self.assertEqual(timing['replay_error'], 'PUBLIC_REQUEST_DEADLINE')
+        self.assertEqual(timing['intervals'], dict(
+            fetch_wall_ns=5, between_fetch_and_replay_ns=5, replay_wall_ns=3_999_999_891,
+            replay_calling_thread_cpu_ns=90, replay_wall_minus_calling_thread_cpu_ns=3_999_999_801,
+            window_remaining_at_replay_start_ns=3_999_999_890, replay_end_over_original_window_ns=1))
+
+    def test_last_replay_timing_leaves_ambiguous_bindings_and_unknown_cpu_unmeasured(self):
+        for key, odd in [('history_call_index', True), ('history_request_ended_ns', 106),
+                         ('clock_scope', 'unknown')]:
+            def edit(doc):
+                self.fail_after_bound_history_fetch(doc)
+                doc['phases'][1]['independent_history_page_replay'][0][key] = odd
+            with self.subTest(key=key):
+                phase = self.summarize(edit)['phases'][1]
+                timing = phase['independent_page_replay']['last_bound_timing']
+                self.assertEqual(timing['status'], 'unbound')
+                self.assertIsNone(timing['intervals'])
+
+        for cpu in (None, 4_000_000_000):
+            def edit(doc):
+                self.fail_after_bound_history_fetch(doc)
+                doc['phases'][1]['independent_history_page_replay'][0]['replay_thread_cpu_ns'] = cpu
+            with self.subTest(cpu=cpu):
+                phase = self.summarize(edit)['phases'][1]
+                timing = phase['independent_page_replay']['last_bound_timing']
+                self.assertEqual(timing['status'], 'bound')
+                self.assertEqual(timing['intervals']['replay_calling_thread_cpu_ns'], cpu)
+                self.assertIsNone(timing['intervals']['replay_wall_minus_calling_thread_cpu_ns'])
+
     def test_missing_confirmation_is_unknown_instead_of_zero(self):
         def edit(doc):
             self.fail_pressure(doc)

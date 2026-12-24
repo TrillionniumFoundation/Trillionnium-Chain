@@ -1,0 +1,157 @@
+{
+  "base_commit": "30b7b5c5ef52f0721d93d7d4fc81be537d00e1c9",
+  "claims": {
+    "authenticated_caller_unchanged": true,
+    "cross_target_qualification": false,
+    "crypto_original_functions_unchanged": true,
+    "production_activation": false,
+    "selected_existing_manifest_consumer_candidate": true,
+    "whole_chain_native": false,
+    "whole_workspace_qualification": false
+  },
+  "native_source_sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d",
+  "rustc": "1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.manifest.hash32.actual-caller-observation.v1",
+  "source_bound_dependencies": {
+    "add_reviewed_new_closure": [
+      "trillionnium/crates/trnm-data-availability/build.rs",
+      "trillionnium/crates/trnm-data-availability/native/manifest_hash32_selfhost.hex",
+      "trillionnium/crates/trnm-data-availability/src/bin/cell_manifest_hash32_native/mod.rs",
+      "trillionnium/crates/trnm-data-availability/tests/cell_manifest_hash32_cli.rs",
+      "hia/platform/fixed_hash32_text_caller_v1/build_static.py",
+      "hia/platform/fixed_hash32_text_caller_v1/README.md",
+      "hia/src/crypto/fixed_hash32_text.hepta"
+    ],
+    "current_path_references": [
+      "config/pon/applicability-v1.json",
+      "config/pon/module-maturity-v1.json",
+      "scripts/ci/check_applicability.py",
+      "scripts/ci/check_pq_research_integration.py",
+      "scripts/ci/test_pq_research_integration.py"
+    ],
+    "note": "These frozen historical artifacts were located by path census, not requalified or rewritten; current-source roster changes remain separate. Exact 1245/1245 tracked crate src Rust path census found only two non-test direct decode_hash32 call sites (public/private key parsing).",
+    "preserve_frozen_evidence": [
+      "hia/qualification/cell-original-lock-20261210",
+      "hia/qualification/history-original-lock-20261210",
+      "hia/qualification/original-workspace-binding-20261209"
+    ],
+    "rebind_existing_pq_corpus_paths": [
+      "trillionnium/crates/trnm-data-availability/Cargo.toml",
+      "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs"
+    ]
+  },
+  "source_candidates": {
+    "hia/platform/fixed_hash32_text_caller_v1/README.md": {
+      "bytes": 3327,
+      "git_blob": "e399fd3dbd13a9d24b004a5f7983ee47eb81514c",
+      "sha256": "9e80c4a051d869b231cf92226f2ac8900d8f2c1a378c47d3d8f96f7422ed62bb"
+    },
+    "hia/platform/fixed_hash32_text_caller_v1/build_static.py": {
+      "bytes": 3592,
+      "git_blob": "c35f8713e4267560872dadf8446008fd44bb1cfc",
+      "sha256": "c05a17b4ce64268def43df4a99c0a10c4873a792a575e0eb6ef951192b68c56a"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1329,
+      "git_blob": "156f21e2ca4f8d7513be63399bee86ca17593a3a",
+      "sha256": "a411e308043ec01d1d3b3901d2ab630ee31442eab7ebd24a395573cb3649f997"
+    },
+    "trillionnium/crates/trnm-data-availability/build.rs": {
+      "bytes": 6614,
+      "git_blob": "289d57b8f20fc1361bd78a8f924fa231b0b94def",
+      "sha256": "8b85ba923a1a44860cabff8cd0d5e9e36fefb95f7d7b82b4fe95c1c7dbd6e3ff"
+    },
+    "trillionnium/crates/trnm-data-availability/native/manifest_hash32_selfhost.hex": {
+      "bytes": 10141,
+      "git_blob": "62004e7d7925821be426f2bf664d29d27709fb78",
+      "sha256": "1e430dbf4fcbb1dd6a3078a6e2ddb8e33bc5206e7726d3be52a1b84f13269805"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/cell_manifest_hash32_native/mod.rs": {
+      "bytes": 2984,
+      "git_blob": "7a98fb91c017a576e73e73496c399a6209aac141",
+      "sha256": "dc09e72c17139c6fa826c2b67eaaee8a8af744360212d0b63a9c3db833046739"
+    },
+    "trillionnium/crates/trnm-data-availability/src/bin/trnm-cell.rs": {
+      "bytes": 39350,
+      "git_blob": "71fb7660dcd66cd6143d26f1a519e064f21e5540",
+      "sha256": "9770c79b07a70d875cc0fa40ff4edc439cd805662c6b0a98c9ff510c679b4cc7"
+    },
+    "trillionnium/crates/trnm-data-availability/tests/cell_manifest_hash32_cli.rs": {
+      "bytes": 3942,
+      "git_blob": "e089620faf841a8fedc2696b8dac1a9b4da0bed5",
+      "sha256": "ecdc82cb1a08bd7d708eb05815426513560d5fc05e260d3d60c7bfbc71e28228"
+    }
+  },
+  "static_reproduction": {
+    "artifacts": {
+      "fixed_hash32_text.o": [
+        4824,
+        "dc8c75d94c6e31162f1328ede5427e72d94e70d01049b938f9a61c4bd98a5a38"
+      ],
+      "fixed_hash32_text.original.o": [
+        4800,
+        "f5c99fa072cd4d1e37fcb920b5d5e08278aa094b6dc6302e31aaa6e431afa779"
+      ],
+      "libtrnm_manifest_hash32_hia.a": [
+        5070,
+        "c5d615ed06aec35174818f37e4894facb71009f07f1ced7f1a4b03736e5a4cf5"
+      ]
+    },
+    "chain_migration": {
+      "backend": "selfhost",
+      "composed_source_sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d",
+      "core_sha256": "6fc91c029e5395e6ed3c289ae40d9d21a8aa3d30eac22b14309cd8c3f723eaa9",
+      "hosted_build_driver": true,
+      "inputs": [
+        {
+          "path": "src/crypto/fixed_hash32_text.hepta",
+          "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+        },
+        {
+          "path": "components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        }
+      ],
+      "source_sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d",
+      "toolchain_repository": "TrillionniumFoundation/Hepta",
+      "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "whole_chain_native": false
+    },
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "compiler_wire_sha256": "dae05c4ae7324e0c90dca7ed245073d2a36f988d8f7382f4198cc61d2b69a578",
+    "object_sha256": "f5c99fa072cd4d1e37fcb920b5d5e08278aa094b6dc6302e31aaa6e431afa779",
+    "production_activation": false,
+    "schema": "trnm.manifest.hash32.static.v1",
+    "status": "emitted_not_executed"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "test_results": {
+    "cargo_lock_unchanged": true,
+    "default": {
+      "binary_sha256": "eaa2e0d9a6fa455ee4ecb71ec5162e4ccd3339d3ae411f647d201e3d9948d67b",
+      "cargo_test_passed": 1,
+      "native_symbol_linked": false,
+      "strict_scoped_clippy": "PASS"
+    },
+    "native": {
+      "actual_original_parse_digest_parity_cases": 8845,
+      "bin_only_link": true,
+      "cargo_build_binary_sha256": "d2bce3f6dad5d12213eac78c1ab3a60d969c0bfe5768ac45318c28cb99c7ecb0",
+      "cargo_test_passed": 2,
+      "cli_test_binary_sha256": "5acd605d239b4e6afaa47a5f40e2d0ef65d429ef300bb944136c16e9eaeb172c",
+      "feature_library_native_symbol_embedded": false,
+      "feature_library_rlib_sha256": "97956483e1096e07e0f1bd4129ec11809cd13d14ff3f60a4cbb128d2673a1994",
+      "native_symbol_linked": true,
+      "strict_scoped_clippy": "PASS"
+    },
+    "project_preflight_dev": "PASS",
+    "source_gate_negatives": {
+      "exact_restored_check": "PASS",
+      "same_byte_source_symlink": "REFUSED",
+      "same_length_HIA_source_mutation": "REFUSED",
+      "same_length_hex_archive_mutation": "REFUSED",
+      "same_length_real_caller_mutation": "REFUSED",
+      "scope": "before final bin-only link directive; pin validation logic unchanged"
+    }
+  }
+}

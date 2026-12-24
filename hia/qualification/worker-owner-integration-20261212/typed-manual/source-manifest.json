@@ -1,0 +1,101 @@
+{
+  "files": {
+    "hia/platform/worker_private_manual_submission/README.md": {
+      "bytes": 6411,
+      "sha256": "4133bacd5a8c54ade7f6d25c6ddd7a61ffa361e583118bd0d47a0b84a194ec46"
+    },
+    "hia/platform/worker_private_manual_submission/adapter_linux_x64.S": {
+      "bytes": 7576,
+      "sha256": "f942943d6b4420c7711c4d1d4bd3c874fb68299ec90624e186058b919098d066"
+    },
+    "hia/platform/worker_private_manual_submission/authoring/generate_emitter.py": {
+      "bytes": 4795,
+      "sha256": "abbd4d3f7eb9946be5270fdafc43ab2e1ebcccf2bbc19686a574abfaf7f87826"
+    },
+    "hia/platform/worker_private_manual_submission/authoring/generate_values.py": {
+      "bytes": 6851,
+      "sha256": "c96bab8521ba80d85a237191960442094b8b864a9491eaf556561a00d671f8c4"
+    },
+    "hia/platform/worker_private_manual_submission/build.py": {
+      "bytes": 10199,
+      "sha256": "dcb4c3a66a3cec3d3fe9d2ca92a367e9b40c64a209f9f50013924e2675f47086"
+    },
+    "hia/platform/worker_private_manual_submission/cases.py": {
+      "bytes": 6693,
+      "sha256": "ecc7830ecd6bf3f4bba2816c6b53f8a75b591782a0d1e1a400afc640805d239e"
+    },
+    "hia/platform/worker_private_manual_submission/concurrency.py": {
+      "bytes": 7740,
+      "sha256": "7460820a4b3b99f84a8fb0df5376ae03460708a24c4bb9d5796d18095cf866bc"
+    },
+    "hia/platform/worker_private_manual_submission/contract.py": {
+      "bytes": 2628,
+      "sha256": "09dd81a896b8bb580133aaee04b58767c3e7e64dad527df9852c4a78ac1a6d5a"
+    },
+    "hia/platform/worker_private_manual_submission/emitter.hepta": {
+      "bytes": 68884,
+      "sha256": "2319d711482344db0a5b7cbfe36991808277ad372f8f19b310b968ca76eb7301"
+    },
+    "hia/platform/worker_private_manual_submission/observe.py": {
+      "bytes": 10813,
+      "sha256": "4920eefdec1b2d8699fbe088a434e974fd68e1d300d72fc0af25adc896c56478"
+    },
+    "hia/platform/worker_private_manual_submission/original.py": {
+      "bytes": 7234,
+      "sha256": "5fb7fa071b660deb11d961646b34a700c4f786fd6e1850613f6cd89910feeac1"
+    },
+    "hia/platform/worker_private_manual_submission/owned.map": {
+      "bytes": 206,
+      "sha256": "29bc675d5de96b08f8a9a29409d9202c3eea55911a33c04befcb0ad763277d4c"
+    },
+    "hia/platform/worker_private_manual_submission/prepare.hepta": {
+      "bytes": 17049,
+      "sha256": "e3028d0df29906755ed6343cba86c89ac56e79f83df2c30dfa2f48e7abf6bddb"
+    },
+    "hia/platform/worker_private_manual_submission/qualification/caller.c": {
+      "bytes": 2535,
+      "sha256": "f773660b388c28c012259842346fec47478573e2334c5e553f869b6277a0d6f7"
+    },
+    "hia/platform/worker_private_manual_submission/qualification/caller_common.h": {
+      "bytes": 3400,
+      "sha256": "fca474b3e00d8560d2f3f063dea6f8e17dd6723994fba0ece4fb4b0b695bcfde"
+    },
+    "hia/platform/worker_private_manual_submission/qualification/reuse_client.c": {
+      "bytes": 6798,
+      "sha256": "04d3c528b46c34a4195aa3d3bbb75db7e2506c74fc1b39fddfe6b0ab74eebb21"
+    },
+    "hia/platform/worker_private_manual_submission/qualification/thread_client.c": {
+      "bytes": 4018,
+      "sha256": "5bcc85b1deb268e9823004df8a4f8e6aafb3bf2ac9e8346f3df9fc553cbfadcf"
+    },
+    "hia/platform/worker_private_manual_submission/qualify.py": {
+      "bytes": 13520,
+      "sha256": "4c95d4c9dd867a4e12fad468a87cac0ebc22ca8d7e3ad7145d6183b9f4cbab59"
+    },
+    "hia/platform/worker_private_manual_submission/record.hepta": {
+      "bytes": 19039,
+      "sha256": "7f266739b0e2dd1f167147b34479e0dee862afb1b97bc972fc1f990fe29e2f08"
+    },
+    "hia/platform/worker_private_manual_submission/rust_reference.rs": {
+      "bytes": 2188,
+      "sha256": "1d0ae9d445a565c56e74f8f4c992e44fe3c42c04736e60b527a738a2c8e56d2e"
+    },
+    "hia/platform/worker_private_manual_submission/value-helper-pins.json": {
+      "bytes": 292,
+      "sha256": "dfc8de363693d0e5ead7c22f2aa17ab20a334f5b0985f5097439165ed0d27582"
+    },
+    "hia/platform/worker_private_manual_submission/value_qualification.py": {
+      "bytes": 6895,
+      "sha256": "8dfd3a202df412f007141f2e68bcb285a7b8cd155e315643f57c60bab7de5e8f"
+    },
+    "hia/platform/worker_private_manual_submission/worker_private_manual_submission.h": {
+      "bytes": 1909,
+      "sha256": "1aee98851a2b520bb26a55147d29520b9bd70f0dbd54233e76fa53d5a6059b48"
+    },
+    "hia/tests/test_worker_private_manual_submission.py": {
+      "bytes": 6414,
+      "sha256": "bf15e23cfb2891f5d2863625e49fedfdc91b5456a752e1575ed0e36df7923502"
+    }
+  },
+  "schema": "trnm.typed-manual-source-checkpoint.v1"
+}

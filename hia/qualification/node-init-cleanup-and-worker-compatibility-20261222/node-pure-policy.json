@@ -1,0 +1,366 @@
+{
+  "added_case_ids": [
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin"
+  ],
+  "case_roster": {
+    "bytes": 27325,
+    "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/preparation-r1/pure-case-roster.json",
+    "sha256": "1389b4624f5da2547c9521058491849b3e44ce20276fa1b2f53d6489dc7aeeec"
+  },
+  "frozen_source_pins": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 197727,
+      "sha256": "f3486c992d96ad9956caa89a523a5af85c4b3979df071983892554a78569285e"
+    },
+    "hia/components.json": {
+      "bytes": 1099916,
+      "sha256": "0612d72c25bbb5f02a53083c3628e5cbc53a66cd3b6365be12096174fa5ea98b"
+    },
+    "hia/platform/node_init_cleanup_v1/CONTRACT.md": {
+      "bytes": 6686,
+      "sha256": "f5a5377a518e6e2e53e23ff87eda6f444c6fb53982f5d6369e5eec00846c38c8"
+    },
+    "hia/platform/node_init_cleanup_v1/PUBLICATION.md": {
+      "bytes": 7180,
+      "sha256": "c6d4b5ea172faea3eb9719bb66a862ae1770c5a9f8f3421d5db0c49570c3a840"
+    },
+    "hia/platform/node_init_cleanup_v1/QUALIFICATION.md": {
+      "bytes": 12131,
+      "sha256": "d125af0306b24330dae1a0f59602885df75c85df0d74f9b35274ff78a693d45d"
+    },
+    "hia/platform/node_init_cleanup_v1/install_publication.py": {
+      "bytes": 28225,
+      "sha256": "2ac4d77a4c6fb1c13478ac932ef9590063d5d6a8716307b9af1c43cd523c26c8"
+    },
+    "hia/platform/node_init_cleanup_v1/linux_x64.S": {
+      "bytes": 1968,
+      "sha256": "605cf12da5bd7d5208c20dbd219ef6f4cbf6c4b3b5d386bffa1887531508f07e"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_cleanup.h": {
+      "bytes": 428,
+      "sha256": "9f90c5808a9119f02ed9278fc4d9b19b21117151378514d5f8979a6bad5ae3af"
+    },
+    "hia/platform/node_init_cleanup_v1/node_init_elf.py": {
+      "bytes": 18950,
+      "sha256": "7c4b12c8e2d69a1f858767df996d0629db0799503d53278f7e22628474516bb9"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_common.py": {
+      "bytes": 39024,
+      "sha256": "b32327fbcdad324453fdbaea73dd2b3a27c1582b7402ba2f0386dbbf0e0c060f"
+    },
+    "hia/platform/node_init_cleanup_v1/qualification_controller.py": {
+      "bytes": 8633,
+      "sha256": "790885be93195703c40dc03f0bc140f4bb8893ca37d00bfb057fbe1455d637d1"
+    },
+    "hia/platform/node_init_cleanup_v1/qualify.py": {
+      "bytes": 26036,
+      "sha256": "2a67df0d19c7c2ae396a85b9dd26bbd783b390c0971115f2db83478f896acb3c"
+    },
+    "hia/platform/node_init_cleanup_v1/static_build.py": {
+      "bytes": 12669,
+      "sha256": "506bb3b7ac801bcdd5a4847493deefa064d6d7da4375421d81889a2b368086e8"
+    },
+    "hia/platform/node_init_cleanup_v1/step.hepta": {
+      "bytes": 29273,
+      "sha256": "7e175c2b0aac449fe7a7ddd83f97bf60c4639b3be96ca2ac04e5757c1538990b"
+    },
+    "hia/platform/node_init_cleanup_v1/store_inverse.json": {
+      "bytes": 3708,
+      "sha256": "acef5f83dbaf2600b7441d26725d14b69c14a46ede5d6d90003af37e74eb3425"
+    },
+    "hia/platform/node_init_cleanup_v1/store_original.py": {
+      "bytes": 3154,
+      "sha256": "69170f9dbe334a1f92856ba808476e917ce2306df7a9303ed76a2bc1a2b5e962"
+    },
+    "hia/platform/node_init_io_v1/TEST_FIXTURES.md": {
+      "bytes": 5832,
+      "sha256": "a4f17bdfb210c7c14eea4a4ee4139f48a8cf5e4f751b52e565a114e50d0fa662"
+    },
+    "hia/platform/node_init_io_v1/qualification_common.py": {
+      "bytes": 34597,
+      "sha256": "54d83811fb73108211f1b104ddb099ae808365c2eed740d683ceca2eaf0b79a1"
+    },
+    "hia/tests/node_init_cleanup_publication_original.py": {
+      "bytes": 16355,
+      "sha256": "5d196cf0441c5dececad51f433e3d8eb098ee1959eaa93385638dfa34d65ed28"
+    },
+    "hia/tests/node_init_cleanup_qualification_original.py": {
+      "bytes": 27496,
+      "sha256": "a4ba7efa1e1f57c71f902655d44829ed3d987e85bd4cd0e78e7f3051d4e04b2b"
+    },
+    "hia/tests/node_init_cleanup_vectors.py": {
+      "bytes": 6629,
+      "sha256": "aba794300bb2dc8c4ebfebd588870ef3e37499bf1ebf66466c321caf6e96055f"
+    },
+    "hia/tests/node_init_io_publication_original.py": {
+      "bytes": 20792,
+      "sha256": "3f39684df342e24fd5403cf02d40a9b6379f2d95e69b573fad34180b1d465fba"
+    },
+    "hia/tests/node_init_io_qualification_original.py": {
+      "bytes": 23283,
+      "sha256": "15c7e8aee9a7062a0f5de6df5b61c99306deea405b744333b51a8c216ebbcf84"
+    },
+    "hia/tests/node_init_test_fixtures.py": {
+      "bytes": 47535,
+      "sha256": "937de2d1a5b7370490461c3f3882e15602c14e7781868bf32bbf1931efcaf6ce"
+    },
+    "hia/tests/rust_node_init_cleanup_boundary.rs": {
+      "bytes": 8451,
+      "sha256": "f3fccefe8a28ea14e5cd0d755b521dba718eb965f6d28caadba517be761b1518"
+    },
+    "hia/tests/test_node_init_cleanup_original.py": {
+      "bytes": 4231,
+      "sha256": "6999838e01cd47cdcb1ed066989204a5b94f4220f05a2f8ad767f28120665060"
+    },
+    "hia/tests/test_node_init_cleanup_publication.py": {
+      "bytes": 255,
+      "sha256": "4a329d39758a9eecc378c676c2020f90c2a3df10346c3147d0c75651a1265bbd"
+    },
+    "hia/tests/test_node_init_cleanup_qualification.py": {
+      "bytes": 905,
+      "sha256": "e86b18d7cda00703ce68de39ce16ab611118e2aa067f917ff13368219b6b5ef9"
+    },
+    "hia/tests/test_node_init_cleanup_step.py": {
+      "bytes": 1884,
+      "sha256": "03c5bc1395b77d54df7c62054e51faa66eb065f0c4edd1952ccb3136d9c2f32a"
+    },
+    "hia/tests/test_node_init_io_publication.py": {
+      "bytes": 250,
+      "sha256": "816358ef14d51a75ac868aa50d5dab29f4c356ff3a1965bb725ee574c4e5b6f4"
+    },
+    "hia/tests/test_node_init_io_qualification.py": {
+      "bytes": 900,
+      "sha256": "43683f5cb5d7c28c0f3df8d5a994857a66befd0038283e76f531da14631cce3a"
+    },
+    "hia/tests/test_node_init_source_includes.py": {
+      "bytes": 9208,
+      "sha256": "2a3684f507f9301e0c8a00ba7c63b8f31771136641d29e4e0bf721c2a53e0ee1"
+    },
+    "hia/tests/test_node_init_test_fixtures.py": {
+      "bytes": 12733,
+      "sha256": "3b287f8c4393ac8747fc7e3253561a03428905a7610ff324879dd47273cc5167"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store.rs": {
+      "bytes": 397038,
+      "sha256": "e329bb588b7b95c162fa58b501d2321ec96afa56647fcc6997ed6b61ca9d86a0"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 2939,
+      "sha256": "4cb5fd527fe309202a3800fbd69b4b009ecc1ad888a92920b069d7f5fa269da6"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_cleanup.rs": {
+      "bytes": 7775,
+      "sha256": "edca47f7156716703a56202ef3fa44b09fd09e3c4bb34ee20eb7238338c72bb2"
+    }
+  },
+  "modules": [
+    "hia.tests.test_node_init_cleanup_publication",
+    "hia.tests.test_node_init_cleanup_qualification",
+    "hia.tests.test_node_init_io_publication",
+    "hia.tests.test_node_init_io_qualification",
+    "hia.tests.test_node_init_test_fixtures",
+    "hia.tests.test_node_init_source_includes"
+  ],
+  "new_case_ids": [
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_both_generations_receipts_bind_complete_current_registry",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_complete_source_union_and_prior_source_groups_are_required",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_complete_synthetic_composition_preserves_every_prior_record",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_dynamic_caller_closure_and_generated_cycle_rejection",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_exact_binding_constants_sorted_roster_and_parent_profile_are_retained",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_five_member_archive_rejects_mutation_reordering_and_old_only",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_full_registration_restores_exact_fourteenth_then_thirteenth_graph",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_member_symbol_call_and_scope_changes_are_rejected",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_predecessor_code_and_initial_native_members_remain_exact",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_publication_replacement_requires_exact_complete_prior_set",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_registration_rejects_partial_graph_prior_mutation_and_duplicate_owners",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_unbound_current_caller_set_refuses_before_build",
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+    "hia.tests.test_node_init_cleanup_qualification.NodeArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_historical_source_pins_and_parent_inverse_remain_exact",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_metadata_requires_both_package_feature_selections",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_predecessor_and_two_transport_contracts_cannot_be_reduced",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_real_selected_elf_full_text_and_sixteen_exact_controls",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_selected_inspection_cannot_use_only_the_old_three_members",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_ar_decoder_preserves_long_member_names_order_and_complete_extent",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_binding_has_exact_constants_sorted_complete_sources_and_no_cycle",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_build_command_selects_same_roots_selfhost_and_every_caller",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_caller_closure_contains_nested_production_sources_and_limited_roster",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_complete_registration_inverse_retains_every_prior_entry",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_complete_synthetic_metadata_is_accepted_without_artifact_execution",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_isolated_or_changed_prior_component_graph_is_rejected",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_malformed_source_identities_do_not_become_rust_binding",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_manifest_rejects_different_object_scope_and_call_target",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_manifest_rejects_incomplete_or_conflicting_caller_and_support_maps",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_migration_and_owner_controls_do_not_accept_replacing_history",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_publication_installation_commits_binding_last_and_checks_prior_identity",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_publication_installation_requires_all_three_and_refuses_partial_existing",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_read_regular_rejects_file_links_without_following_them",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_receipts_must_bind_this_registry_selfhost_and_original_objects",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_source_paths_and_generated_source_cycles_are_rejected",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_action_environments_match_plan_without_expanding_scope",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_artifact_from_another_build_role_is_refused",
+    "hia.tests.test_node_init_io_qualification.NodeArtifactOutputIsolationTests.test_original_and_copied_artifacts_survive_integration_implicit_bin",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_metadata_requires_both_package_feature_selections",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_real_selected_elf_full_text_and_ten_exact_controls",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_bytes_and_text_rust_named_data_never_recurse",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_code_cycle_has_finite_metadata_walk",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_comments_literals_and_nested_comments_do_not_create_edges",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_escaping_symlink_and_hardlink_inputs_are_refused",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_exact_inverse_retains_all_other_common_gates",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_included_code_keeps_original_crate_environment",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_missing_data_is_bound_but_missing_code_fails",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_nested_concat_raw_string_and_rust_escapes",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_transitive_code_include_adds_concat_manifest_data",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_unknown_expressions_and_unbound_environments_are_refused",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_all_capsules_keep_exact_original_rosters",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_changed_capsule_is_refused_before_helpers_load",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_changed_current_graph_is_not_accepted_as_a_historical_fixture",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_class_fixture_exception_restores_private_root_and_environment",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_explicit_bad_elf_never_falls_back_to_linking",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_failed_private_import_restores_search_path_and_partial_modules",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_normal_unittest_cases_retain_ids_without_suite_wrappers",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_private_helpers_ignore_global_aliases_and_keep_versions_distinct",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_registration_scope_is_exact_and_never_promotes_node14_to_node15",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_unknown_version_and_duplicate_json_refuse_without_processes"
+  ],
+  "old_case_ids": [
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_both_generations_receipts_bind_complete_current_registry",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_complete_source_union_and_prior_source_groups_are_required",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_complete_synthetic_composition_preserves_every_prior_record",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_dynamic_caller_closure_and_generated_cycle_rejection",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_exact_binding_constants_sorted_roster_and_parent_profile_are_retained",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_five_member_archive_rejects_mutation_reordering_and_old_only",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_full_registration_restores_exact_fourteenth_then_thirteenth_graph",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_member_symbol_call_and_scope_changes_are_rejected",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_predecessor_code_and_initial_native_members_remain_exact",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_publication_replacement_requires_exact_complete_prior_set",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_registration_rejects_partial_graph_prior_mutation_and_duplicate_owners",
+    "hia.tests.test_node_init_cleanup_publication.NodeInitCleanupPublicationTests.test_unbound_current_caller_set_refuses_before_build",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_historical_source_pins_and_parent_inverse_remain_exact",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_metadata_requires_both_package_feature_selections",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_predecessor_and_two_transport_contracts_cannot_be_reduced",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_real_selected_elf_full_text_and_sixteen_exact_controls",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_selected_inspection_cannot_use_only_the_old_three_members",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_shared_module_export_and_complete_library_inverse_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+    "hia.tests.test_node_init_cleanup_qualification.NodeCleanupQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_ar_decoder_preserves_long_member_names_order_and_complete_extent",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_binding_has_exact_constants_sorted_complete_sources_and_no_cycle",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_build_command_selects_same_roots_selfhost_and_every_caller",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_caller_closure_contains_nested_production_sources_and_limited_roster",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_complete_registration_inverse_retains_every_prior_entry",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_complete_synthetic_metadata_is_accepted_without_artifact_execution",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_isolated_or_changed_prior_component_graph_is_rejected",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_malformed_source_identities_do_not_become_rust_binding",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_manifest_rejects_different_object_scope_and_call_target",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_manifest_rejects_incomplete_or_conflicting_caller_and_support_maps",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_migration_and_owner_controls_do_not_accept_replacing_history",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_publication_installation_commits_binding_last_and_checks_prior_identity",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_publication_installation_requires_all_three_and_refuses_partial_existing",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_read_regular_rejects_file_links_without_following_them",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_receipts_must_bind_this_registry_selfhost_and_original_objects",
+    "hia.tests.test_node_init_io_publication.NodeInitIoPublicationTests.test_source_paths_and_generated_source_cycles_are_rejected",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_actual_artifact_role_source_and_features_are_required",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_clean_environment_drops_ambient_profiles_and_flags",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_declared_source_closure_retains_all_groups_and_rejects_cycles",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_frozen_archive_and_manifest_cannot_silently_shrink",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_launch_failure_and_changed_command_streams_never_pass",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_metadata_refuses_unreviewed_build_helper_or_generation_native",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_metadata_requires_both_package_feature_selections",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_negative_control_rejects_unrelated_exception_and_false_success",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_original_roster_rejects_omission_duplicate_and_extra",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_plan_is_exact_benign_scope_and_cross_profile_reopen",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_process_cut_witnesses_must_be_complete_and_ordered",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_real_libtest_interleaving_and_zero_test_refusal",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_real_selected_elf_full_text_and_ten_exact_controls",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_selected_build_needs_actual_archive_cfg_and_profile_metadata",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_source_contract_refusal_precedes_any_process_launch",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_status_full_schema_and_interval_equality_are_required",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_store_lifecycle_snapshot_refuses_remaining_marker_or_links",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_strict_inverse_restores_whole_original_and_refuses_region_mutation",
+    "hia.tests.test_node_init_io_qualification.NodeInitializationQualificationTests.test_timeout_racing_zero_exit_is_recorded_as_failure",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_bytes_and_text_rust_named_data_never_recurse",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_code_cycle_has_finite_metadata_walk",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_comments_literals_and_nested_comments_do_not_create_edges",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_escaping_symlink_and_hardlink_inputs_are_refused",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_exact_inverse_retains_all_other_common_gates",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_included_code_keeps_original_crate_environment",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_missing_data_is_bound_but_missing_code_fails",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_nested_concat_raw_string_and_rust_escapes",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_transitive_code_include_adds_concat_manifest_data",
+    "hia.tests.test_node_init_source_includes.RustIncludeClosureTests.test_unknown_expressions_and_unbound_environments_are_refused",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_all_capsules_keep_exact_original_rosters",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_changed_capsule_is_refused_before_helpers_load",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_changed_current_graph_is_not_accepted_as_a_historical_fixture",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_class_fixture_exception_restores_private_root_and_environment",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_explicit_bad_elf_never_falls_back_to_linking",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_failed_private_import_restores_search_path_and_partial_modules",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_normal_unittest_cases_retain_ids_without_suite_wrappers",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_private_helpers_ignore_global_aliases_and_keep_versions_distinct",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_registration_scope_is_exact_and_never_promotes_node14_to_node15",
+    "hia.tests.test_node_init_test_fixtures.NodeVersionedFixtureTests.test_unknown_version_and_duplicate_json_refuse_without_processes"
+  ],
+  "qualification_required_before_execution": true,
+  "schema": "trnm.node15.final-pure-policy.v1",
+  "source_group": {
+    "bytes": 26862,
+    "path": "/home/qq/chain-hia-913b-node15-cargo-artifact-isolation-design-r2/freeze-r2/source-groups.json",
+    "sha256": "24fcd2a45c10de8a873d02736cb31935251c06285e06f0f1eed4bc8ef61525af"
+  }
+}

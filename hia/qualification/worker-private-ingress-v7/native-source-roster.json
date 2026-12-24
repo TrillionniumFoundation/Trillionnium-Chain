@@ -1,0 +1,134 @@
+{
+  "hia/platform/worker_journal_ack_lookup_static_v2/README.md": {
+    "bytes": 3063,
+    "sha256": "80cd62122d29b9cb2ee91b6eb76ac9a2efa420fdb2784a24baa55ce900880edf"
+  },
+  "hia/platform/worker_journal_ack_lookup_static_v2/__init__.py": {
+    "bytes": 53,
+    "sha256": "10c63a065d354dfb89220eb1f8ad66693ddc191fa3ea72b42d83bd76ea5a93d8"
+  },
+  "hia/platform/worker_journal_ack_lookup_static_v2/build.py": {
+    "bytes": 16050,
+    "sha256": "a01d8ee83375d979f565bad2e20a02178ee256890b5635e28f97cb79f6cbdc1a"
+  },
+  "hia/platform/worker_journal_ack_lookup_static_v2/peers.py": {
+    "bytes": 4339,
+    "sha256": "896a1ff66c01ce3415a48d46fa8057890c2834e27a1fc4d29605716c5dd83a81"
+  },
+  "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py": {
+    "bytes": 10396,
+    "sha256": "bc7ecebd84c1feda7263292965cc2597aa697ddb23ebddd3f1ab6a47dc1bfb35"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/README.md": {
+    "bytes": 3829,
+    "sha256": "3437a02a15160ff7d65746a663f4db58261cae6f2e068ef6a646ae9c22afe978"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/__init__.py": {
+    "bytes": 70,
+    "sha256": "6b7c10f0b2bd7e4f89a4af5c086c0500c31578d5f4288b59127704b36bcca639"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/adapter_linux_x64.S": {
+    "bytes": 6516,
+    "sha256": "06e039e7db4fca4c86b0499bcb44e4b942429a24e9199ed1d7a3cbd07e980e7c"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/authoring/__init__.py": {
+    "bytes": 80,
+    "sha256": "1d31e1230442f2cc77bcfa38e16ca11ef39b0ffd8a20703774a7b13aa25e84b9"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/authoring/derive_caller.py": {
+    "bytes": 1391,
+    "sha256": "92535ff4a0872b7ab33ea4b658e3815575d40aad78b5260f41adfac45d24cc7c"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py": {
+    "bytes": 4225,
+    "sha256": "fc8f1a52045ba4f6e5d4c3aefb564069e8d5de65b2a54ec31be9a103ad77ca28"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_typed.py": {
+    "bytes": 6622,
+    "sha256": "cec9ebae4050dabacd9bbfbd945e02cbd2c85cce5fff418926ab91442d12dd65"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/build.py": {
+    "bytes": 14675,
+    "sha256": "67c186ed568a708c580971211bfa0fdca2ce4428ccd4c70f2d32d96c8b09e761"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py": {
+    "bytes": 1905,
+    "sha256": "8a04362277a79ace2f51c1449e7bf6337d5218b432bdff78f36f96fb4d6a612c"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py": {
+    "bytes": 7813,
+    "sha256": "8a0a9987e58cf7fd66fa5db25658c2ca80eb0cb04135f94f5e551c82a132ae57"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/contract.py": {
+    "bytes": 3638,
+    "sha256": "500c06655bab0ec1dc35134ea799d12215f32128490dad926b4df28af916d5a9"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta": {
+    "bytes": 86085,
+    "sha256": "74f185df7e3bea757487a68c062af7a098e46d59214ca24c34718379bbc390f4"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/frozen_v1.json": {
+    "bytes": 27396,
+    "sha256": "0653e697f95deb9c82be663e0489061204a58eb220c7bd863b07c12ba7776057"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/inspection.py": {
+    "bytes": 7616,
+    "sha256": "049f7c1e977caf06c73e1e1444b7479ad2a502a6274e16d355115f1567305d25"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/observe.py": {
+    "bytes": 11068,
+    "sha256": "9844650a6ff7c8c17f0cf2c9443784ac439ed9c2e535eccd2b2f640e65d43c7c"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/original.py": {
+    "bytes": 4814,
+    "sha256": "b9b523698aaa21108e3d730fad0d97475e6ded63fcc51c3a63ec5bdace165aa4"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/original_caller.c": {
+    "bytes": 1300,
+    "sha256": "4e75d982c0a4b74eaeca5460b9e1a1792862417804afc3b38c7a419dd8bb3b90"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/owned.map": {
+    "bytes": 398,
+    "sha256": "bcd89664c668dc5a0e47acb1678efc5bb2386fe88992cbb6f42b1838c5d597d0"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/owner_sections.ld": {
+    "bytes": 389,
+    "sha256": "51816ec5244431b0a5a0923b7a7e1f17e17c66ebb7eeb84741705bb7578c7ba2"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/ownership_consumer.c": {
+    "bytes": 9312,
+    "sha256": "7f2511201f3324d34b80748616716bef4aae196ac4b7b6675d93a63f178b92eb"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/qualify.py": {
+    "bytes": 16041,
+    "sha256": "120cfdb5b603992155cd0a73007e0e79e67dd5d7a0aeb405a9837014503a925a"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/rust_boundary.rs": {
+    "bytes": 20866,
+    "sha256": "6ffe6c8fd8dfff37d516f5528147c37a3cb6287e0ab385dc8904ca2e05a330a4"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/typed_adapter_linux_x64.S": {
+    "bytes": 16659,
+    "sha256": "a12e1545d3bdcf975fbceac8023d0b000491ed45f9a37deb2eec72df5393b75d"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta": {
+    "bytes": 153920,
+    "sha256": "1493afe730d4eab8b7363940929d1dec190093c13d9dd849beed791ab827f82e"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/worker_adapter.rs": {
+    "bytes": 20328,
+    "sha256": "4f1599748d96807a7ceec6dd6056b53d611887dd59409e2c5a7cbaffe31ba8e8"
+  },
+  "hia/platform/worker_journal_ack_lookup_v2/worker_journal_ack_lookup_v2.h": {
+    "bytes": 3889,
+    "sha256": "e35cfd9090d5b3142bcc93bfb60641a76c1c45768f377720cdbc10309b392c76"
+  },
+  "hia/tests/test_worker_journal_ack_lookup_static_v2.py": {
+    "bytes": 964,
+    "sha256": "7592d5b9613dedfb3f19e21474d3bf08443ef0dcbcc6cdc8dbf28613fc4e20b8"
+  },
+  "hia/tests/test_worker_journal_ack_lookup_v2.py": {
+    "bytes": 758,
+    "sha256": "e19bda40592598da1208ffdef0dc673eac4da5492b4153db81bb9590ee233360"
+  }
+}

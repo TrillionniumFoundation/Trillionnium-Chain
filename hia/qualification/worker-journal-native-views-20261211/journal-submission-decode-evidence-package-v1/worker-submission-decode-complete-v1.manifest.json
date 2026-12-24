@@ -1,0 +1,74 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 50006672,
+    "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4"
+  },
+  "bytes": 50006672,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-submission-decode-evidence-package-v1/worker-submission-decode-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 40.748046000953764,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 830,
+  "maximum_part_bytes": 67108864,
+  "members": 1982,
+  "members_manifest": {
+    "bytes": 37900,
+    "path": "worker-submission-decode-complete-v1.members.json.xz",
+    "sha256": "b16d79439bd957ebdb0288e22da741431aa87e27b2bfa974efe3efd045b2c1f7"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 543748249,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4",
+  "source_roots": [
+    "bootstrap-driver.py",
+    "bootstrap-v1-pass",
+    "development-differential",
+    "development-differential-driver.py",
+    "formal-v1-fail",
+    "formal-v2-pass",
+    "formal-wrapper-v1.py",
+    "formal-wrapper-v2.py",
+    "handoff-driver.py",
+    "lane-admission",
+    "lane-driver.py",
+    "original-development-driver.py",
+    "original-development-probe",
+    "package-driver.py",
+    "qualified-handoff",
+    "request-readback-repair",
+    "request-readback-repair-driver.py",
+    "runtime-records",
+    "strict-packager.py"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 50006672,
+      "path": "worker-submission-decode-complete-v1.tar.xz.part-00",
+      "sha256": "9b4847443c49cf7262dd7f0519d1ae7a940bcba6b88c8e6d1a976df5f0e4eae4"
+    }
+  ],
+  "unique_regular_payloads": 704,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

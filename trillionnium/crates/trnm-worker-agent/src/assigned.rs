@@ -20,6 +20,26 @@ pub(crate) fn assigned_skip_reason(
     rec: &crate::MessageIngressRecord,
     worker: &str,
 ) -> Option<&'static str> {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::decisions::assigned_skip_reason(
+            &rec.status,
+            rec.assigned_worker.as_deref(),
+            worker,
+        )
+        .expect("selected native Worker assigned decision refused its typed request")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        assigned_skip_reason_original(rec, worker)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn assigned_skip_reason_original(
+    rec: &crate::MessageIngressRecord,
+    worker: &str,
+) -> Option<&'static str> {
     match RequestStatus::parse(&rec.status) {
         Ok(RequestStatus::Assigned) => {}
         _ => return Some("status_not_assigned"),
@@ -276,6 +296,62 @@ mod tests {
         assert_eq!(
             format_skip_summary(&skipped),
             "assigned_worker_mismatch=4,assigned_worker_missing=1,status_not_assigned=2"
+        );
+    }
+
+    #[cfg(worker_decisions_hia)]
+    #[test]
+    fn native_assigned_decision_matches_original_precedence_and_exact_workers() {
+        let mut record: crate::MessageIngressRecord = serde_json::from_value(serde_json::json!({
+            "request_id": "native-eligibility-pair", "task_id": 1,
+            "channel": "local", "user_id": "u", "session_id": "s",
+            "text": "payload", "idempotency_key": "pair", "status": "assigned",
+            "created_at_unix_ms": 0
+        }))
+        .expect("ordinary typed ingress fixture");
+        for status in [
+            "assigned",
+            "ASSIGNED",
+            " Assigned ",
+            "\u{3000}assigned\u{00a0}",
+            "created",
+            "commit-queued",
+            "failed_adapter",
+            "",
+            "unknown",
+            "assignéd",
+            "assigned\0",
+            "as signed",
+            "assigned-worker",
+        ] {
+            record.status = status.to_string();
+            for assigned in [
+                None,
+                Some(""),
+                Some("alice"),
+                Some("bob"),
+                Some("爱丽丝"),
+                Some(" alice"),
+                Some("a\0b"),
+                Some("a\u{0301}"),
+            ] {
+                record.assigned_worker = assigned.map(str::to_owned);
+                for worker in ["", "alice", "bob", "爱丽丝", " alice", "a\0b", "á"] {
+                    assert_eq!(
+                        super::assigned_skip_reason(&record, worker),
+                        super::assigned_skip_reason_original(&record, worker),
+                        "status={status:?}, assigned={assigned:?}, worker={worker:?}"
+                    );
+                }
+            }
+        }
+        record.status = "assigned".to_string();
+        let large = "工".repeat(200_000);
+        record.assigned_worker = Some(large.clone());
+        assert_eq!(super::assigned_skip_reason(&record, &large), None);
+        assert_eq!(
+            super::assigned_skip_reason(&record, "different"),
+            super::assigned_skip_reason_original(&record, "different")
         );
     }
 }

@@ -1,0 +1,81 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 5211,
+      "sha256": "a4eeb6556286f2f9574b920cd193578e7aec93742f11fde824dad002df34a076"
+    },
+    "frozen-source-group.json": {
+      "bytes": 26862,
+      "sha256": "24fcd2a45c10de8a873d02736cb31935251c06285e06f0f1eed4bc8ef61525af"
+    },
+    "installation.json": {
+      "bytes": 1706162,
+      "sha256": "ffe89408a1ebf1cf49526ff2a8a8e9857c014263a35d3f023d53e76ddd345fcb"
+    },
+    "integrity-controls.json": {
+      "bytes": 110328,
+      "sha256": "3acdea6ecd6d76516b99da429907c570f550be2fc69a13055952a3711c64826a"
+    },
+    "node-execution-plan.json": {
+      "bytes": 38638,
+      "sha256": "9ecd1490db3029d29bf2881da69ca6f5cb64cd7e9a3d92689c7396b9c041abe5"
+    },
+    "node-plan.json": {
+      "bytes": 14818,
+      "sha256": "66bb679bfc4eb3cbd5d89d234869930436626ae80d7e74b561677e77d0e5118d"
+    },
+    "node-pure-policy.json": {
+      "bytes": 34211,
+      "sha256": "b739a13aaf4974c9ec5b03302d7a88de94460f022a2c73a626706fc265dd2abe"
+    },
+    "node-pure.json": {
+      "bytes": 84922,
+      "sha256": "d2c56e68ceb4a19b24f039e7f50d3e4cfd4873f05e5f9ff678d580cc190fbb1c"
+    },
+    "node-qualification.json": {
+      "bytes": 1087624,
+      "sha256": "3f946b6bf0e652ce47d8221557fd078a47925a22bf37cbdc804d58d7d70e04c6"
+    },
+    "node-source-contract.json": {
+      "bytes": 451085,
+      "sha256": "64f69c0e1296fdd126535ea2bd4bc5467ac7fef288634b188220ef425303c3e7"
+    },
+    "report.json": {
+      "bytes": 8917,
+      "sha256": "add4dbc457068e85d0947bdae0800ae9bd2abc0aca0c9ee9815953386e43a55c"
+    },
+    "source-index-binding.json": {
+      "bytes": 503068,
+      "sha256": "86975302eb3a037ca4077003a4ca14a7ddd18d4a838b53d6250f95a74e614442"
+    },
+    "transfer-manifest.json": {
+      "bytes": 2081452,
+      "sha256": "f768d242439e7dde5c60b69b26a64d5420a719b2fa3cb51c811dee763e42a154"
+    },
+    "worker-cli-binding.json": {
+      "bytes": 17565,
+      "sha256": "94956c25a2e5d0252fbbdc427bd85e0fd8b8c661acf5b770c66e2259e3b89e95"
+    },
+    "worker-cli.json": {
+      "bytes": 2796289,
+      "sha256": "059d77f1839e96b258c56b17437be52343b4d594472454b1f448a73645ccb4a5"
+    },
+    "worker-profiles-binding.json": {
+      "bytes": 625,
+      "sha256": "8db555447b4610c3555171f743348e9a086a1b85d76af5cb2ca61358c1fcc680"
+    },
+    "worker-profiles.json": {
+      "bytes": 494760,
+      "sha256": "94d331f14d6843476de5643aa0f4d346d6db243310e421da98882d5f2e5bb8d5"
+    },
+    "worker-qualification.json": {
+      "bytes": 570786,
+      "sha256": "00036f078606f30782216b1b35e60c2da736da722557122e81fe69f615a6ae45"
+    }
+  },
+  "manifest_covers_itself": false,
+  "raw_archive_committed": false,
+  "raw_streams_committed": false,
+  "schema": "trnm.node-init-cleanup.fixed-core-reports.v1",
+  "status": "PASS"
+}

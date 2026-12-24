@@ -1,0 +1,49 @@
+{
+  "legacy_test_bytes_changed": false,
+  "members": [
+    {
+      "bytes": 7674,
+      "git_blob": "0ba882e2d1f63f1d06afd0aeb2de55a6f3bf1a9c",
+      "path": "docs/development/specs/pon/LLM_TOKENIZER_CAPTURED_BACKEND_V2.md",
+      "sha256": "6c17a936142d69a4465f158acce41c6d17d36a6b8cd172d85d2bf993901532b9"
+    },
+    {
+      "bytes": 2562,
+      "git_blob": "560c2cfddcbead6a6e352ca3ed9f5cc400f07f37",
+      "path": "evidence/tokenizer-captured-backend-v2-20261219-8d0f/native.stderr",
+      "sha256": "270ae54ce2aae5f46dfc3c6dfc330419171b37f1f6767245d2567d09a9ad5e79"
+    },
+    {
+      "bytes": 8924,
+      "git_blob": "12a6dba0849341854c6627e8190382b0ea9345dd",
+      "path": "evidence/tokenizer-captured-backend-v2-20261219-8d0f/observations.json",
+      "sha256": "f8ccdc665980a121850beacdb3ec92732cc84da7d564bd09fbc61bdb4d522513"
+    },
+    {
+      "bytes": 5292,
+      "git_blob": "8b87ceb77ce588ea3bbbb98ca30a427b0ae6e3a8",
+      "path": "evidence/tokenizer-captured-backend-v2-20261219-8d0f/validation.json",
+      "sha256": "bf2b1249fcc75b7b3a7e9b3cbfa0d2e1433655cb982bc5cbf7539a8498a20924"
+    },
+    {
+      "bytes": 17307,
+      "git_blob": "e22946be3fe497ce8710bd0b2eb69b018d8948f2",
+      "path": "scripts/llm_tokenizer_contract_v2.py",
+      "sha256": "810abcd1f8a94bf41e59f1946a7a2c996c6f94d4d9cf4ebfc4040d150e8b964d"
+    },
+    {
+      "bytes": 15906,
+      "git_blob": "b7134c2ad7c9556c6841d5bb4cc7370449579e19",
+      "path": "scripts/test_llm_tokenizer_contract_v2.py",
+      "sha256": "ce46785e9d783fee3869cb276c9dcb356779e28b4d489f786b69415ec3a173d6"
+    }
+  ],
+  "original_input_manifest_sha256": "4e450b5775b996a0ff5d4478b041c9ad103a9a9236c01aef5248a1095c816edd",
+  "original_private_result_sha256": "c718c4d81059b14f7397aa0e841db33fc3e491e32abc48c7ef3194ac6afdf486",
+  "production_qualification": false,
+  "repository_default_runtime_changed": false,
+  "schema": "trnm-tokenizer-v2-public-source-manifest-v1",
+  "scope": "explicit opt-in tokenizer interface and new finite controls only",
+  "self_excluded": "evidence/tokenizer-captured-backend-v2-20261219-8d0f/SOURCE_MANIFEST.json",
+  "source_parent": "5428da399ff31a274d7fe6c60caac7040ef314c2"
+}

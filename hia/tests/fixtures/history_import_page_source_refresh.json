@@ -1,0 +1,39 @@
+{
+  "schema": "trnm.history-page-original-source-refresh.v1",
+  "base_commit": "b1f437345c9ea1fa965b97e5a5ef83303ac8869e",
+  "old_commit": "03dbb3a2f33f179aa06978c3029c3ff1c37a0609",
+  "native_auth_commits": [
+    "1083e91402f7fe2b4741f4790e56a51dcc522c65",
+    "c2260ab754cea9962b038374e755f89e5f7f308e"
+  ],
+  "sources": {
+    "ingress.rs": {
+      "old_sha256": "b04d1c8a2812fb17f8fd7b58c42cd3c430c42babd6889ac89f5d558cd7d07f2f",
+      "current_sha256": "e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964",
+      "extracted_bytes": 42,
+      "extracted_sha256": "00897f95e74bc5e970966bc27cdef905efcde6879459d4b2e822b3b74b135cfe",
+      "extracted_identical": true
+    },
+    "lib.rs": {
+      "old_sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+      "current_sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d",
+      "extracted_bytes": 138,
+      "extracted_sha256": "4028b5b5397cca032fd17a0918d258e698d559bbe3fa032b782c642693dcc64c",
+      "extracted_identical": true
+    },
+    "ingress/history_import.rs": {
+      "old_sha256": "79c092cfd3cddec2c72553619669df5e13208e69f4e6bbead016f4d3571cf884",
+      "current_sha256": "79c092cfd3cddec2c72553619669df5e13208e69f4e6bbead016f4d3571cf884",
+      "extracted_bytes": 998,
+      "extracted_sha256": "119aa13d5c99ec737609daff84032bfc0637e73415c57b725b54c4bc6b926e87",
+      "extracted_identical": true
+    }
+  },
+  "concatenated_bytes": 1178,
+  "concatenated_sha256": "e6d9164795436f424b37b4c093a8f049f8e70b977237d5d2cc2341027d91dc63",
+  "full_ingress_diff_sha256": "8ab2aba097a0964e79de24def9f40aa82fc51679f5491050998f61be7b0a33c0",
+  "full_file_pins_remain_mandatory": true,
+  "dirty_source_refusal_remains_mandatory": true,
+  "original_rust_body_changed": false,
+  "original_witness_changed": false
+}

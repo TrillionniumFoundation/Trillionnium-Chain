@@ -1,0 +1,215 @@
+{
+  "cell_and_numeric_abi_backend": "selfhost",
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-20261222",
+      "directory": "000-project-preflight",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "project-preflight",
+      "seconds": 0.06388293113559484,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 179,
+        "sha256": "e34cc6f5ab5d2940e3153a636da34a3e3560c90657df185eec093126b4d8687e"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      },
+      "tool_before": {
+        "bytes": 1540520,
+        "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_retry_main_original",
+        "hia.tests.test_worker_numeric_config_main_original",
+        "hia.tests.test_worker_clock_main_original",
+        "hia.tests.test_worker_error_truncate_main_original",
+        "hia.tests.test_worker_audit_original"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-20261222",
+      "directory": "001-source-guards",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "source-guards",
+      "seconds": 0.16434471402317286,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 11723,
+        "sha256": "d855586703a2cf968967044d2c398e3b47b8b517eef440f68447e31b2e5e8040"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "unittest",
+        "-v",
+        "hia.tests.test_worker_audit_active_scope",
+        "hia.tests.test_worker_audit_active_table_tokens",
+        "hia.tests.test_worker_audit_cell_fragment",
+        "hia.tests.test_worker_audit_reputation_fragment",
+        "hia.tests.test_worker_audit_active_composition"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-20261222",
+      "directory": "002-native-markdown-oracles",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "native-markdown-oracles",
+      "seconds": 6.228365856222808,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 2378,
+        "sha256": "8f3058208674a0edd49f9eb9ffd6bd7ad7c274824581e12822288cda146f2083"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/python3.14",
+        "-B",
+        "-m",
+        "hia.tools.check_migration"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-20261222",
+      "directory": "003-migration",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "migration",
+      "seconds": 0.46556378435343504,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 686,
+        "sha256": "a7cc0017f1fb84826b39db27810b5c81bd20c68c5bd64ccdf20206811ec40473"
+      },
+      "timed_out": false,
+      "timeout_seconds": 120,
+      "tool_after": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      },
+      "tool_before": {
+        "bytes": 7477160,
+        "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "diff",
+        "--check"
+      ],
+      "cwd": "/home/qq/chain-hia-913b-20261222",
+      "directory": "004-source-diff-check",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "source-diff-check",
+      "seconds": 0.11534832697361708,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      },
+      "tool_before": {
+        "bytes": 4551864,
+        "sha256": "d568b97d259381d6dc350a67339e62f1043b8136a08783e1a956e0b80907aac7"
+      }
+    }
+  ],
+  "migration": {
+    "all_hia_source_files": 1100,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 242,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "native_and_oracle_tests": 12,
+  "source_guard_tests": 60,
+  "status": "PASS",
+  "table_and_composition_backends": [
+    "selfhost",
+    "direct"
+  ]
+}

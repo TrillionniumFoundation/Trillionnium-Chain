@@ -1,0 +1,31 @@
+{
+  "after": {
+    "rust_boundary.rs": {
+      "bytes": 9349,
+      "sha256": "4c94279bdc36cc754095674a73241184ea96e356a4847dc1b2b29214770b1989"
+    },
+    "worker_adapter.rs": {
+      "bytes": 28693,
+      "sha256": "7c572be8424895b37cb5b240ce809273c42df225a1549d5ee38280fca3f40228"
+    }
+  },
+  "before": {
+    "rust_boundary.rs": {
+      "bytes": 9214,
+      "sha256": "fe0d9227d8095a0d0dbc5daa1b00a342fb7d6f4dab76b63e4a667ade52d0fad4"
+    },
+    "worker_adapter.rs": {
+      "bytes": 27764,
+      "sha256": "4494e850d4e7a69260b53c0e746e8681cc1d602b7162c3c600b5fc9062cd491e"
+    }
+  },
+  "drafts_only": true,
+  "native_link_or_runtime_executed": false,
+  "parent_ack_identity": {
+    "bytes": 20414,
+    "sha256": "0ebc98a993bcf8dc828153f4eab0b036ec1d2127112b9fd324c674c677f96f56"
+  },
+  "repository_source_modified": false,
+  "seven_original_log_tests_retained_byte_for_byte": true,
+  "status": "PASS"
+}

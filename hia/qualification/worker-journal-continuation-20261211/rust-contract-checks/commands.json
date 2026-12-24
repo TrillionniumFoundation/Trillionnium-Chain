@@ -1,0 +1,139 @@
+[
+  {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--audit"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "preflight",
+    "passed": true,
+    "seconds": 0.03297177376225591,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "922d3f58a4e0409a20728cf23036d487ddd4679ca6a872d2c5aeede04f0156d0",
+    "timed_out": false,
+    "timeout_seconds": 120
+  },
+  {
+    "argv": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "format",
+    "passed": true,
+    "seconds": 7.541234342847019,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 120
+  },
+  {
+    "argv": [
+      "cargo",
+      "metadata",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--format-version",
+      "1"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "locked-graph",
+    "passed": true,
+    "seconds": 0.455271206330508,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b097317c3113aa9e930d57d1278e2f069f05bbc75f0afafbfbad71b0b46e8b11",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/ci/test_ci_source_integrity.py"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "source-integrity",
+    "passed": true,
+    "seconds": 1.8747656620107591,
+    "stderr_sha256": "593e7541a5b3e921221296ee1849a0dd7539a068d112a909a7a9ced53aae23b4",
+    "stdout_sha256": "1117f859ea3fed79088954c142135e0672c35e5470326670328d9d61461ed1a7",
+    "timed_out": false,
+    "timeout_seconds": 180
+  },
+  {
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/ci/test_project_boundary.py"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "project-boundary",
+    "passed": true,
+    "seconds": 3.9868973870761693,
+    "stderr_sha256": "acd2f051bd3aaf34cf715ba2498f9a71f64a0342a667486b4e0df3eec5e82d19",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 300
+  },
+  {
+    "argv": [
+      "cargo",
+      "test",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "-p",
+      "trnm-worker-agent",
+      "--all-targets",
+      "--all-features"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "worker-retained-tests",
+    "passed": true,
+    "seconds": 18.101748370099813,
+    "stderr_sha256": "c154b7a8f65b2ca10c107575e930270439e470754cf187fbe35998592d19e5d0",
+    "stdout_sha256": "a0d801bc5b814dcefeef2aa807978fccf343750ff23977f2ffebc194554c4045",
+    "timed_out": false,
+    "timeout_seconds": 1200
+  },
+  {
+    "argv": [
+      "cargo",
+      "clippy",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "trillionnium/Cargo.toml",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/source",
+    "exit_code": 0,
+    "name": "strict-clippy",
+    "passed": true,
+    "seconds": 74.07440240401775,
+    "stderr_sha256": "1f3c845bdacbda564c2964a5f9933dfbb022f64c97241233eb48fe9e18fe3eb4",
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "timed_out": false,
+    "timeout_seconds": 1800
+  }
+]

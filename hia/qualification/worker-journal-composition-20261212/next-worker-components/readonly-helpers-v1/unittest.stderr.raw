@@ -1,0 +1,17 @@
+test_canonical_generator_changes_only_the_pinned_string_function (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_canonical_generator_changes_only_the_pinned_string_function) ... ok
+test_literal_runs_all_escapes_unicode_and_complete_private_buffers (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_literal_runs_all_escapes_unicode_and_complete_private_buffers) ... ok
+test_measurement_overflow_and_sticky_errors_match_all_scratch_bytes (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_measurement_overflow_and_sticky_errors_match_all_scratch_bytes) ... ok
+test_public_ack_and_three_log_types_preserve_output_and_scratch (hia.tests.test_worker_journal_string_runs.WorkerJournalStringRuns.test_public_ack_and_three_log_types_preserve_output_and_scratch) ... ok
+test_ascii_run_boundaries_and_nonascii_transitions (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_ascii_run_boundaries_and_nonascii_transitions) ... ok
+test_every_byte_and_utf8_boundary_truncation_preserves_complete_context (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_every_byte_and_utf8_boundary_truncation_preserves_complete_context) ... ok
+test_generator_and_frozen_helpers_have_exact_scope (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_generator_and_frozen_helpers_have_exact_scope) ... ok
+test_seeded_arbitrary_bytes_preserve_all_context_and_canary_bytes (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs.test_seeded_arbitrary_bytes_preserve_all_context_and_canary_bytes) ... ok
+test_control_error_positions_and_deferred_utf8_in_ignored_mode (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_control_error_positions_and_deferred_utf8_in_ignored_mode) ... ok
+test_exact_generated_function_and_frozen_reference (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_exact_generated_function_and_frozen_reference) ... ok
+test_literal_runs_all_escape_forms_and_complete_context (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_literal_runs_all_escape_forms_and_complete_context) ... ok
+test_truncations_bad_escape_and_surrogate_state (hia.tests.test_worker_journal_string_decode_runs.WorkerJournalStringDecodeRuns.test_truncations_bad_escape_and_surrogate_state) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 39.037s
+
+OK

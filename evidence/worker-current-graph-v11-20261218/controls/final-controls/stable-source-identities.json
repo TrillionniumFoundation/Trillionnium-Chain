@@ -1,0 +1,45 @@
+{
+  "source_scope": "New V11 source only; controls do not establish native qualification",
+  "files": [
+    {
+      "path": "hia/platform/worker_ingress_graph_v11/contract.py",
+      "bytes": 27430,
+      "sha256": "7399910d3c058ef284ecd44bd774f33b33560f823f803386c460bb2700f06cd3"
+    },
+    {
+      "path": "hia/platform/worker_ingress_graph_v11/worker.py",
+      "bytes": 145,
+      "sha256": "5f602557e257d4c7daa7c46c5fa5d2f9d06c5117672cf99bdd799e55887d206a"
+    },
+    {
+      "path": "hia/platform/worker_ingress_graph_v11/package.py",
+      "bytes": 147,
+      "sha256": "fe9e461490712b7e627c4fb392b3f3f39de89321aca25c1318290acab61d7053"
+    },
+    {
+      "path": "hia/platform/worker_ingress_graph_v11/qualify.py",
+      "bytes": 147,
+      "sha256": "ee9757790cb42a36877f0b5802dfad10e2a76ee89642edb55f22e5de975def8f"
+    },
+    {
+      "path": "hia/platform/worker_ingress_graph_v11/README.md",
+      "bytes": 4234,
+      "sha256": "4bf42dfdcaec8bf3f6d6b9dcf8d3460841695450e7521539509791fbe245aa77"
+    },
+    {
+      "path": "scripts/ci/run_worker_current_graph_v11.py",
+      "bytes": 7343,
+      "sha256": "ada369d785eeda25c0e27f5e6372ad7af1d986c4a2de78a137925c01e78df6d4"
+    },
+    {
+      "path": "scripts/ci/test_worker_current_graph_v11.py",
+      "bytes": 8221,
+      "sha256": "62ac1b9fbd8fc581a686e6b83f3e8405c0ee430e7bf6f3e3bad1386d0e1767cd"
+    },
+    {
+      "path": ".github/workflows/worker-current-graph-v11.yml",
+      "bytes": 6789,
+      "sha256": "0e1e9f9e0a567ac9e495421b177e381d6853d9f38592a8530d352e2ab2a88e4a"
+    }
+  ]
+}

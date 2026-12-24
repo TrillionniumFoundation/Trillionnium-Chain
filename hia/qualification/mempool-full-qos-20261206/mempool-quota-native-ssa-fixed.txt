@@ -1,0 +1,9 @@
+test_complete_qos_snapshot_saturates_total_and_preserves_spans (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_complete_qos_snapshot_saturates_total_and_preserves_spans) ... ok
+test_native_full_u64_and_reserve_boundaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_native_full_u64_and_reserve_boundaries) ... ok
+test_malformed_frames_do_not_publish_an_output (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_malformed_frames_do_not_publish_an_output) ... ok
+test_composite_projection_one_call_and_canaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_composite_projection_one_call_and_canaries) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 2.711s
+
+OK

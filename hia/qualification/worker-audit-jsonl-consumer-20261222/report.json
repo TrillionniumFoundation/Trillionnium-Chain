@@ -1,0 +1,499 @@
+{
+  "actual_audit_query_invocations": 30,
+  "actual_cli_fixture_count": 10,
+  "actual_clock_observations": 104,
+  "actual_jsonl_export_invocations": 40,
+  "actual_rust_test_executions": 863,
+  "additional_reviewed_registration_inputs": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 165022,
+      "sha256": "eb8050fe18f76ab82a6db629bee7128bf0b084a1b6fa4305d7d048ab95aec518"
+    }
+  },
+  "archive": {
+    "bytes": 42897092,
+    "sha256": "5abf9772e17897b5a6b5ef5b0ae0432b5b266e55101106c95dbb5c681dc2c9ee"
+  },
+  "archive_member_count": 5192,
+  "cli_binding": {
+    "bytes": 8903,
+    "sha256": "9a3feb4b9ae12db69f4267637e228166811cd37139314848864a45273a4551ef"
+  },
+  "clock_archive": {
+    "bytes": 8992,
+    "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+  },
+  "clock_objects_and_archive_unchanged": true,
+  "complete_cli_fixtures": {
+    "all-excluded": {
+      "actual_queries_expected": false,
+      "archive_directory": "jsonl-cli-r1/fixtures/all-excluded",
+      "identity": {
+        "bytes": 59936,
+        "sha256": "618f5528ed5d561af9c333b30f7afd5b8b9a370afb5847e117ec7e3f963facb6"
+      },
+      "input_records": 129,
+      "journal_bytes": 59936,
+      "maximum_raw_request_bytes": 57,
+      "selected_records": 0
+    },
+    "complete-eighteen-fields": {
+      "actual_queries_expected": true,
+      "archive_directory": "jsonl-cli-r1/fixtures/complete-eighteen-fields",
+      "identity": {
+        "bytes": 242065,
+        "sha256": "59f833b1440eb3d3eeaa3587b7c6cc42973bcc1d53f4d3908b5d157114907660"
+      },
+      "input_records": 513,
+      "journal_bytes": 242065,
+      "maximum_raw_request_bytes": 57,
+      "selected_records": 513
+    },
+    "empty": {
+      "actual_queries_expected": true,
+      "archive_directory": "jsonl-cli-r1/fixtures/empty",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "input_records": 0,
+      "journal_bytes": 0,
+      "maximum_raw_request_bytes": 0,
+      "selected_records": 0
+    },
+    "escaped-unicode": {
+      "actual_queries_expected": true,
+      "archive_directory": "jsonl-cli-r1/fixtures/escaped-unicode",
+      "identity": {
+        "bytes": 161424,
+        "sha256": "63de1a8be2b45f22fc63ec955a46a4ffb6b5c571f561e868557d80cd779572fe"
+      },
+      "input_records": 256,
+      "journal_bytes": 161424,
+      "maximum_raw_request_bytes": 66,
+      "selected_records": 256
+    },
+    "full-100000": {
+      "actual_queries_expected": true,
+      "archive_directory": "jsonl-cli-r1/fixtures/full-100000",
+      "identity": {
+        "bytes": 43323093,
+        "sha256": "6d6a5cf8409cd5f07413376fb55ace7b463a3c08b4c18070218be7020451e447"
+      },
+      "input_records": 100000,
+      "journal_bytes": 43323093,
+      "maximum_raw_request_bytes": 17,
+      "selected_records": 100000
+    },
+    "many-rows-1025": {
+      "actual_queries_expected": true,
+      "archive_directory": "jsonl-cli-r1/fixtures/many-rows-1025",
+      "identity": {
+        "bytes": 484492,
+        "sha256": "b7b1988370b6c2ef9ec77bc9458d35cbab05c97aef52615b734c0ce4a9014598"
+      },
+      "input_records": 1025,
+      "journal_bytes": 484492,
+      "maximum_raw_request_bytes": 57,
+      "selected_records": 1025
+    },
+    "near-journal-limit": {
+      "actual_queries_expected": false,
+      "archive_directory": "jsonl-cli-r1/fixtures/near-journal-limit",
+      "identity": {
+        "bytes": 67104768,
+        "sha256": "7043b47dbade50544473a333631eb9085f3af3b12a283105da59284a255b54a6"
+      },
+      "input_records": 3,
+      "journal_bytes": 67104768,
+      "maximum_raw_request_bytes": 67103734,
+      "selected_records": 3
+    },
+    "wide-escaped-request": {
+      "actual_queries_expected": false,
+      "archive_directory": "jsonl-cli-r1/fixtures/wide-escaped-request",
+      "identity": {
+        "bytes": 18924560,
+        "sha256": "1ccc59dc23958f92d9d3b811000963bea3845d704a9e91c41f49ab5b8afcc434"
+      },
+      "input_records": 3,
+      "journal_bytes": 18924560,
+      "maximum_raw_request_bytes": 3153921,
+      "selected_records": 3
+    },
+    "wide-request": {
+      "actual_queries_expected": false,
+      "archive_directory": "jsonl-cli-r1/fixtures/wide-request",
+      "identity": {
+        "bytes": 17830923,
+        "sha256": "8a6dbc381c5d20cfcc8bbcdc3ee4b704f13686ccc3553a3d304b16bc9c6ef537"
+      },
+      "input_records": 3,
+      "journal_bytes": 17830923,
+      "maximum_raw_request_bytes": 17829889,
+      "selected_records": 3
+    },
+    "wide-utf8-request": {
+      "actual_queries_expected": false,
+      "archive_directory": "jsonl-cli-r1/fixtures/wide-utf8-request",
+      "identity": {
+        "bytes": 17830923,
+        "sha256": "adba9b8dbd23f005878acb94c50051594671647d3b346023318b92b40bc1cab5"
+      },
+      "input_records": 3,
+      "journal_bytes": 17830923,
+      "maximum_raw_request_bytes": 17829889,
+      "selected_records": 3
+    }
+  },
+  "complete_original_export_field_count": 18,
+  "complete_unfiltered_suites": 6,
+  "component_readme_is_qualified_source": false,
+  "evidence_manifest": {
+    "bytes": 1186861,
+    "sha256": "74f1d7821143d80c2eae7115ae5126ad8b21f5fdb19a089bf21af956ef00684a"
+  },
+  "exact_elf_refusals": 44,
+  "existing_audit_cli_invocations": 16,
+  "external_file_identities": {
+    "README.md": {
+      "bytes": 8841,
+      "sha256": "782c56186097dd1fefaa60837b02a00854251408882aa73ddaa587a3f1bd74fc"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 8903,
+      "sha256": "9a3feb4b9ae12db69f4267637e228166811cd37139314848864a45273a4551ef"
+    },
+    "cli.json": {
+      "bytes": 414614,
+      "sha256": "aa6baa3d00270b3e440f841e84f497bfc769ffc4ab50210071a751e2b2b3ed27"
+    },
+    "integrity-controls.json": {
+      "bytes": 78203,
+      "sha256": "8b6487976b96d8b48d1613fb98d8c8a6ddaefe3fde20ff24226924a25f4d8073"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "9087794d9b376aa551f03e43938f26755175a2944d1173d22b94895ac311889d"
+    },
+    "prevalidation.json": {
+      "bytes": 262606,
+      "sha256": "f94e40e5e471a893f3cacd94ee8373834789e674d2afb26464b0eb2aac843f04"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 561,
+      "sha256": "bdbb88b4830f7f3b3bb75bf3a3b1fdd087f8caf96d530def5737d2a534a18483"
+    },
+    "profiles.json": {
+      "bytes": 384987,
+      "sha256": "8cd14c652be51cd9d73585b182b24f88ef54d3aaf332e85b0115936bf8945688"
+    },
+    "qualification.json": {
+      "bytes": 494592,
+      "sha256": "36b80f5527746be2db4f1bd7c0fddfdd1f1269edd819f199cd3d2bf5e3564766"
+    },
+    "source-index-binding.json": {
+      "bytes": 126814,
+      "sha256": "0417cffc8eaaa2c5e34d54d6fd5eec8692a3bf9461addccecd30aa2c1389dcb8"
+    }
+  },
+  "final_commit_and_push_receipt": "Recorded after commit in independent eighth publication evidence",
+  "fixture_size_caps_introduced": false,
+  "fmt": {
+    "command_directory": "145-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "formal_schema": "trnm.worker-decisions-complete-retry-markdown-selection-display-index-jsonl-audit-consumer-qualification.v9",
+  "formal_source_files": 632,
+  "full_qualifier_or_tests_reexecuted": false,
+  "independent_boundary": {
+    "all_18_original_fields_compared": true,
+    "all_32768_optional_presence_masks_executed": true,
+    "ordinary_worker_qualified": false,
+    "passed": 11,
+    "result": {
+      "bytes": 17179,
+      "sha256": "26b0f9b863f6dd558df9619a65b99eb650d127ffb12e76f3800ba5fe81e24ee4"
+    },
+    "typed_frame_and_output_above_64_mib_executed": true
+  },
+  "independent_large_native": {
+    "actual_native_calls": 18,
+    "ordinary_worker_qualified": false,
+    "result": {
+      "bytes": 30221,
+      "sha256": "102fae08addcd3413d66cce1f78af5e3110188978884d6c0d74912380095c71c"
+    }
+  },
+  "independent_rust_abi_tests": 11,
+  "integration_parent": "b676afe8e4a108d99c149fee4a95776ca9b834eb",
+  "internal_concurrency_changed": false,
+  "internal_parallel_workers": 8,
+  "journal_deadline_changed": false,
+  "journal_limit_bytes": 67108864,
+  "journal_limit_records": 100000,
+  "journal_lock_deadline_ms": 500,
+  "json_output_excludes_lf": true,
+  "later_actual_execution_qualification_status": "PASS",
+  "migration": {
+    "all_hia_source_files": 1104,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 246,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "native_and_jsonl_cli_oracle_tests": 16,
+  "native_archive": {
+    "bytes": 553196,
+    "sha256": "528d87b26be4646d32070ecaf511b15fe729deabc639c2406f1f19f4f28b6b53"
+  },
+  "native_build_receipt_states": {
+    "clock": "EMITTED_NOT_EXECUTED",
+    "native": "EMITTED_NOT_EXECUTED"
+  },
+  "native_decision_objects": 21,
+  "native_optional_presence_masks": 32768,
+  "old_stack_can_be_removed": false,
+  "open_global_gates": 9,
+  "ordinary_required_objects": 20,
+  "original_nineteen_native_objects_unchanged": true,
+  "original_per_row_json_then_lf_writes_retained": true,
+  "package_retirement_accepted": false,
+  "parent_publication": {
+    "commit": "b676afe8e4a108d99c149fee4a95776ca9b834eb",
+    "files": 198,
+    "manifest": {
+      "bytes": 36023,
+      "sha256": "48a33d4734da8f8492ec26260f24b9c5ab74edbf5f653b50bb7a6a99b90e1b9d"
+    }
+  },
+  "prevalidation": {
+    "bytes": 262606,
+    "sha256": "f94e40e5e471a893f3cacd94ee8373834789e674d2afb26464b0eb2aac843f04"
+  },
+  "production_activation": false,
+  "profile_observations": 10,
+  "profiles_binding": {
+    "bytes": 561,
+    "sha256": "bdbb88b4830f7f3b3bb75bf3a3b1fdd087f8caf96d530def5737d2a534a18483"
+  },
+  "qualified_base": "b676afe8e4a108d99c149fee4a95776ca9b834eb",
+  "qualified_snapshots_match_staged_blobs": true,
+  "qualified_sources_match_staged_blobs": true,
+  "read_only_source_hardlinks_materialized_as_independent_regular_members": {
+    "jsonl-design-r1": {
+      "oracle-r1/target/debug/build/proc-macro2-316806f75172d424/build-script-build": {
+        "bytes": 606752,
+        "device": 66306,
+        "inode": 58213961,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/proc-macro2-316806f75172d424/build-script-build",
+        "regular": true,
+        "sha256": "2bf3cd715a0d7e6dda58f11fdba9a6809a5fac59b7b88e3078d43a53c81a35d3",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/proc-macro2-316806f75172d424/build_script_build-316806f75172d424": {
+        "bytes": 606752,
+        "device": 66306,
+        "inode": 58213961,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/proc-macro2-316806f75172d424/build_script_build-316806f75172d424",
+        "regular": true,
+        "sha256": "2bf3cd715a0d7e6dda58f11fdba9a6809a5fac59b7b88e3078d43a53c81a35d3",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/quote-d68556ab9f92f941/build-script-build": {
+        "bytes": 552432,
+        "device": 66306,
+        "inode": 58213972,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/quote-d68556ab9f92f941/build-script-build",
+        "regular": true,
+        "sha256": "e698acaa2da14c68df8088d3e36d4ac06455d63a634a6faa0c1b3f5a9e3e4c74",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/quote-d68556ab9f92f941/build_script_build-d68556ab9f92f941": {
+        "bytes": 552432,
+        "device": 66306,
+        "inode": 58213972,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/quote-d68556ab9f92f941/build_script_build-d68556ab9f92f941",
+        "regular": true,
+        "sha256": "e698acaa2da14c68df8088d3e36d4ac06455d63a634a6faa0c1b3f5a9e3e4c74",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde-c49b9d8e54ebd077/build-script-build": {
+        "bytes": 582272,
+        "device": 66306,
+        "inode": 58214053,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde-c49b9d8e54ebd077/build-script-build",
+        "regular": true,
+        "sha256": "53015d744ec8988c48cbb28608b631d6978bcc5b8f06ea116f128039975d543a",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde-c49b9d8e54ebd077/build_script_build-c49b9d8e54ebd077": {
+        "bytes": 582272,
+        "device": 66306,
+        "inode": 58214053,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde-c49b9d8e54ebd077/build_script_build-c49b9d8e54ebd077",
+        "regular": true,
+        "sha256": "53015d744ec8988c48cbb28608b631d6978bcc5b8f06ea116f128039975d543a",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde_core-b029bfdbbff9a9f8/build-script-build": {
+        "bytes": 585104,
+        "device": 66306,
+        "inode": 58213999,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde_core-b029bfdbbff9a9f8/build-script-build",
+        "regular": true,
+        "sha256": "94620a392437dd0727c246e29aafb3ad8bb59598dc86236fd6eb3362a0386ae1",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde_core-b029bfdbbff9a9f8/build_script_build-b029bfdbbff9a9f8": {
+        "bytes": 585104,
+        "device": 66306,
+        "inode": 58213999,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde_core-b029bfdbbff9a9f8/build_script_build-b029bfdbbff9a9f8",
+        "regular": true,
+        "sha256": "94620a392437dd0727c246e29aafb3ad8bb59598dc86236fd6eb3362a0386ae1",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde_json-98e873d535e954cb/build-script-build": {
+        "bytes": 450888,
+        "device": 66306,
+        "inode": 58214045,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde_json-98e873d535e954cb/build-script-build",
+        "regular": true,
+        "sha256": "caf227a66e39751a7f9e7982cf8bebd5f1191ae1b11ee6e96dce3a4fffba21f4",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/serde_json-98e873d535e954cb/build_script_build-98e873d535e954cb": {
+        "bytes": 450888,
+        "device": 66306,
+        "inode": 58214045,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/serde_json-98e873d535e954cb/build_script_build-98e873d535e954cb",
+        "regular": true,
+        "sha256": "caf227a66e39751a7f9e7982cf8bebd5f1191ae1b11ee6e96dce3a4fffba21f4",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/zmij-d8ab87edb1603018/build-script-build": {
+        "bytes": 556992,
+        "device": 66306,
+        "inode": 58214018,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/zmij-d8ab87edb1603018/build-script-build",
+        "regular": true,
+        "sha256": "bdbeed8f88953b376b1afcfe25d329707aa4af77d0531b454e78b82628670f74",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/build/zmij-d8ab87edb1603018/build_script_build-d8ab87edb1603018": {
+        "bytes": 556992,
+        "device": 66306,
+        "inode": 58214018,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/build/zmij-d8ab87edb1603018/build_script_build-d8ab87edb1603018",
+        "regular": true,
+        "sha256": "bdbeed8f88953b376b1afcfe25d329707aa4af77d0531b454e78b82628670f74",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/deps/trnm_worker_audit_jsonl_reference-3ac595f836ca9750": {
+        "bytes": 922936,
+        "device": 66306,
+        "inode": 58214122,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/deps/trnm_worker_audit_jsonl_reference-3ac595f836ca9750",
+        "regular": true,
+        "sha256": "5276f631eab32e61c9094f993c9f1e1745e850116ceb089fb4784e8a613caa7f",
+        "uid": 1000
+      },
+      "oracle-r1/target/debug/trnm-worker-audit-jsonl-reference": {
+        "bytes": 922936,
+        "device": 66306,
+        "inode": 58214122,
+        "nlink": 2,
+        "path": "oracle-r1/target/debug/trnm-worker-audit-jsonl-reference",
+        "regular": true,
+        "sha256": "5276f631eab32e61c9094f993c9f1e1745e850116ceb089fb4784e8a613caa7f",
+        "uid": 1000
+      }
+    }
+  },
+  "runtime_history": {
+    "api_json_reserialized": true,
+    "failed": 5,
+    "manifest": {
+      "bytes": 97237,
+      "sha256": "933727bdf19f2ae0cc279876b961f81dc826a45924e66adb74153493e4d8e713"
+    },
+    "original_closed_jobs": 41,
+    "original_metadata_files": 287,
+    "raw_stream_files": 82,
+    "seal_operations_counted_as_qualification": false,
+    "stderr_bytes": 3195,
+    "stdout_bytes": 48747,
+    "streams_and_metadata_byte_exact": true,
+    "succeeded": 36,
+    "summary": {
+      "bytes": 91550,
+      "sha256": "8e0e42be86ff8d2148caf2a0b415136ea8d79bdd472804d383b02b50dbe634bd"
+    }
+  },
+  "schema": "trnm.worker-audit-jsonl-consumer-publication.v1",
+  "scope": "Complete native eighteen-field JSON-only row serialization in the actual ordinary Worker JSONL consumer",
+  "separate_large_input_native_calls": 18,
+  "service_budget_qualified": false,
+  "source_binding": {
+    "bytes": 126814,
+    "sha256": "0417cffc8eaaa2c5e34d54d6fd5eec8692a3bf9461addccecd30aa2c1389dcb8"
+  },
+  "source_files": 634,
+  "source_guards": 90,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "074-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "144-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "typed_frame_above_journal_limit_is_cli_acceptance_claimed": false,
+  "unit_required_objects": 21,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

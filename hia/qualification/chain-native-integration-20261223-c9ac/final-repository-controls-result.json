@@ -1,0 +1,77 @@
+{
+  "schema": "trnm.repository-controls.actual.v1",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "scripts.ci.test_project_boundary",
+    "scripts.ci.test_ci_source_integrity",
+    "scripts.ci.test_integration_push_source",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 6.514837678521872,
+  "status": "PASS",
+  "watched_files_before": {
+    "scripts/ci/test_project_boundary.py": {
+      "bytes": 24335,
+      "sha256": "69717cf5e55737a7e911ef84352d8fcac17d4063c61482dd4b7ddb19fe432efc"
+    },
+    "scripts/ci/test_ci_source_integrity.py": {
+      "bytes": 25907,
+      "sha256": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e"
+    },
+    "scripts/ci/test_integration_push_source.py": {
+      "bytes": 16518,
+      "sha256": "f2ce1dcb585bed2f2420bfa29e6673041c14f88cb735b969e42641577264e3b4"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 769569,
+      "sha256": "34c7553d03b40639b68dd864dd0a1a825c8e1f2079d20acc0e332c60cb78ada0"
+    },
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    }
+  },
+  "watched_files_after": {
+    "scripts/ci/test_project_boundary.py": {
+      "bytes": 24335,
+      "sha256": "69717cf5e55737a7e911ef84352d8fcac17d4063c61482dd4b7ddb19fe432efc"
+    },
+    "scripts/ci/test_ci_source_integrity.py": {
+      "bytes": 25907,
+      "sha256": "d46d92b789dc95798e5406a0ccd685e4449dbc38ab040d8035621268fa4f5f6e"
+    },
+    "scripts/ci/test_integration_push_source.py": {
+      "bytes": 16518,
+      "sha256": "f2ce1dcb585bed2f2420bfa29e6673041c14f88cb735b969e42641577264e3b4"
+    },
+    "scripts/ci/project_boundary.py": {
+      "bytes": 12796,
+      "sha256": "e16f2f7de5f774417ab8832c867e340e7def58a4e4b04421eed6de713e03b85c"
+    },
+    "scripts/project-preflight.sh": {
+      "bytes": 242,
+      "sha256": "08645a9c6c8ab5cd9a92aa24e1c19fb71e7330d28e379b805d8e3f81ce8ede1f"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 769569,
+      "sha256": "34c7553d03b40639b68dd864dd0a1a825c8e1f2079d20acc0e332c60cb78ada0"
+    },
+    "AGENTS.md": {
+      "bytes": 1416,
+      "sha256": "082d3f5d3d134efe1273f3bd1cc28a9d41db41be6f8996de8cc9545386094631"
+    }
+  },
+  "watched_files_unchanged": true
+}

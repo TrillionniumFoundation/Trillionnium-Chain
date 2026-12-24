@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/cases/paid-history-prefix-3.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-owner-v9/m12-readback-owner-v9-data/configuration.borsh",
+    "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+    "--repeat-public"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.0023068925365805626,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/016.stderr.raw",
+  "stdout": {
+    "bytes": 724,
+    "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+  },
+  "stdout_path": "commands/016.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

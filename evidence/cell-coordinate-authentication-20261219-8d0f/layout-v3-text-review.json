@@ -1,0 +1,20 @@
+{
+  "schema": "coordinate-authentication-layout-v3-independent-text-review-v1",
+  "source": {
+    "name": "Cell_Repair_Authentication_Layout_20261219_ZH.md",
+    "bytes": 15556,
+    "sha256": "33640c3c31f479d933a206d440f39dd9aff4361bfece6fb49a7595cade2c2153"
+  },
+  "scope": "Full read of final v3; new BEP52 conditional mapping and recorded finite-execution boundaries checked without new native/reference/codec controls",
+  "decision": "PASS_CONDITIONAL_TEXT_REVIEW",
+  "bep52_primary": "https://www.bittorrent.org/beps/bep_0052.html",
+  "reasoning": [
+    "BEP52 defines leaves from 16 KiB file blocks; this is distinct from the new context-bound coordinate tree.",
+    "Given contiguous coordinate vectors, coordinate zero aligned to a 16 KiB boundary and g=4096, each existing leaf contains exactly four coordinates.",
+    "For bit0, bit1 and even-parity selectors each such four-coordinate leaf contains a nonempty proper selected subset; authenticating by receiving complete leaves therefore requires all eight leaves: 32g bytes/helper and 160g for five helpers.",
+    "The 160g figure is conditional on complete-leaf transfer to the verifier, not a general claim that all BEP52 paths are inefficient.",
+    "The result remains 90 valid plus two finite 90-control groups with arbitrary vectors, source/result identities and original limits preserved; no legal-codeword/authorization/CAS/WAN/DA/FinalUse qualification is inferred."
+  ],
+  "new_experiment_executed": false,
+  "production_qualified": false
+}

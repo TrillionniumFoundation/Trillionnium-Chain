@@ -1,0 +1,16 @@
+{
+  "schema": "trnm.actual-observations-archive-readback.v1",
+  "status": "PASS",
+  "archive": {
+    "file": "complete-observations.tar.gz",
+    "bytes": 4013268,
+    "sha256": "d4dcec6735b0dcde90b75902c66f6067e5fc1db7fc5c49b88483e70ac736c9b9"
+  },
+  "payload_members": 57,
+  "manifest_members": 1,
+  "all_member_bytes_modes_and_sha256_verified": true,
+  "gzip_crc_and_tail_verified": true,
+  "complete_original_source_and_target_archive_included": false,
+  "all_build_and_observe_checkpoint_files_included": true,
+  "full_original_sources_identified_by_git_tree_and_source_inventory": true
+}

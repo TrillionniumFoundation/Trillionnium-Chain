@@ -1,0 +1,94 @@
+name: Experimental HIA NDS1 and M04 native replay
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - .github/workflows/hia-nds1-m04-native-replay.yml
+      - scripts/ci/hia_nds1_m04_native_replay.py
+      - scripts/ci/test_hia_nds1_m04_native_replay.py
+      - hia/qualification/chain-nds1-directory-sync-cross-target-20261224/**
+      - hia/qualification/chain-m04-tcp-cross-target-20261224/**
+      - hia/components.json
+      - hia/platform/node_directory_sync_v1/**
+      - hia/platform/node_init_cleanup_v1/step.hepta
+      - hia/tests/node_directory_sync_vectors.py
+      - hia/tests/rust_node_directory_sync_boundary.rs
+      - hia/platform/tcp_frame_io_v1/**
+      - hia/toolchain.lock.json
+      - hia/tools/toolchain.py
+      - config/hia-migration-v1.json
+      - rust-toolchain.toml
+permissions:
+  contents: read
+jobs:
+  native-nds1-m04-experimental-replay:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hia-nds1-m04-native-replay.yml
+            /scripts/ci/hia_nds1_m04_native_replay.py
+            /scripts/ci/test_hia_nds1_m04_native_replay.py
+            /hia/qualification/chain-nds1-directory-sync-cross-target-20261224/
+            /hia/qualification/chain-m04-tcp-cross-target-20261224/
+            /hia/components.json
+            /hia/platform/node_directory_sync_v1/step.hepta
+            /hia/platform/node_directory_sync_v1/CONTRACT.md
+            /hia/platform/node_init_cleanup_v1/step.hepta
+            /hia/tests/node_directory_sync_vectors.py
+            /hia/tests/rust_node_directory_sync_boundary.rs
+            /hia/platform/tcp_frame_io_v1/
+            /hia/toolchain.lock.json
+            /hia/tools/toolchain.py
+            /config/hia-migration-v1.json
+            /rust-toolchain.toml
+          persist-credentials: false
+      - name: Verify native runner, exact historical Rust source and replay refusals
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          export GIT_TERMINAL_PROMPT=0
+          pin=4e6de45cde63be5df266388683c2470d046eb5bd
+          git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin "$pin"
+          test "$(git rev-parse FETCH_HEAD)" = "$pin"
+          # Hydrate only the exact historical public ingress blob, without a
+          # credential-bearing fetch or a checkout of the historical tree.
+          test "$(git -c credential.helper= -c http.extraHeader= show "$pin:trillionnium/crates/trnm-pon-node/src/ingress.rs" | sha256sum | cut -d' ' -f1)" = e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964
+          python3 -B scripts/ci/test_hia_nds1_m04_native_replay.py -v
+          rustup toolchain install 1.95.0 --profile minimal
+      - name: Execute frozen NDS1 and M04 ELF directly on the native runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -B scripts/ci/hia_nds1_m04_native_replay.py             --mode hosted --head "$HIA_DIAGNOSTIC_HEAD"             --rustc "$(rustup which --toolchain 1.95.0 rustc)"             --output "$RUNNER_TEMP/hia-nds1-m04-native-replay"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-nds1-m04-native-replay-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-nds1-m04-native-replay/
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,34 @@
+--- a/hia/tests/worker_suite_fixture_a.py
++++ b/hia/tests/worker_suite_fixture_a.py
+@@ -77,6 +77,8 @@
+ 
+ class Pass(unittest.TestCase):
+     def test_pass(self):
++        from hepta.elf_shared_abi import inspect_owned_shared_elf
++        self.assertTrue(callable(inspect_owned_shared_elf))
+         self.assertEqual(1 + 1, 2)
+ 
+ 
+--- a/hia/tools/WORKER_SUITE_PROCESSES.md
++++ b/hia/tools/WORKER_SUITE_PROCESSES.md
+@@ -10,6 +10,10 @@
+ then module name. A process receives only the exact IDs discovered and selected
+ by the existing partition logic. Fresh process imports are included in the same
+ native build and call observer previously installed by the serial entry point.
++Before loading a suite, this observer calls the existing strict pinned-toolchain
++initializer. It verifies the clean upstream revision and actual loaded package
++path, then makes that exact toolchain available to the fresh process. Tests do
++not depend on an earlier module having initialized the Python import path.
+ No forked interpreter state or shared unittest/native-runner monkeypatches cross
+ module processes. Existing native helpers may create their own bounded children.
+ 
+--- a/hia/tools/qualify.py
++++ b/hia/tools/qualify.py
+@@ -878,6 +878,7 @@
+     NativeModule.__init__, NativeModule.call_many = record_init, record_many
+     toolchain.build_native = record_build
+     try:
++        toolchain.pinned_toolchain()
+         result = action()
+     finally:
+         NativeModule.__init__, NativeModule.call_many = original_init, original_many

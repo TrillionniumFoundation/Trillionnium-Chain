@@ -1,0 +1,30 @@
+[package]
+name = "trnm-generation-prepare-boundary"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["Trillionnium Contributors"]
+publish = false
+links = "trnm_generation_prepare_v32"
+
+[features]
+default = []
+native = ["dep:serde_json"]
+local-mutation = ["native"]
+checked-bulk-fold = ["native"]
+verify = ["native", "checked-bulk-fold"]
+dispatch = ["native", "checked-bulk-fold"]
+payment = ["native", "checked-bulk-fold"]
+settlement = ["native", "checked-bulk-fold"]
+
+[package.metadata.trnm]
+module = "M12"
+role = "native-boundary"
+profile = "generation-streaming-prepare-v32"
+production_activation = false
+consensus_authority = false
+
+[dependencies]
+rusqlite = { version = "=0.41.1", features = ["bundled", "fallible_uint"] }
+fallible-streaming-iterator = "=0.1.9"
+serde_json = { version = "1", optional = true }

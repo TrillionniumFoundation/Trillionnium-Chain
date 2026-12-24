@@ -1,0 +1,108 @@
+{
+  "configured_host_upload_commit": {
+    "content": [
+      {
+        "text": "{\"committed\":true,\"mode\":384,\"reused\":false,\"sha256\":\"98e76d49dd1bb2296d04b801dd6050133ce4ba19ac13233067f2cf2c9f16bec0\",\"size\":9065416,\"version\":\"66306:68049316:9065416:1797138017326773773:1797138055561441697\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": null
+  },
+  "initial_disk_reserve_refusal": {
+    "chunk_id": "4f4319",
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "Traceback (most recent call last):\n  File \"<stdin>\", line 45, in <module>\nAssertionError\n",
+    "wall_time_seconds": 2.4838e-05
+  },
+  "memory_process_terminal": {
+    "chunk_id": "9c14f2",
+    "exit_code": 0,
+    "original_token_count": 26,
+    "output": "QUIT\r\n{\"kind\": \"CLOSED\", \"sha256\": \"98e76d49dd1bb2296d04b801dd6050133ce4ba19ac13233067f2cf2c9f16bec0\"}\r\n",
+    "wall_time_seconds": 0.120840059
+  },
+  "memory_snapshot": {
+    "bytes": 9065416,
+    "earlier_local_disk_reserve_admission": "REFUSED_WITHOUT_WRITING_ARCHIVE",
+    "entries": 3886,
+    "excluded_locations": 5,
+    "factory_observations_included": false,
+    "implementation_source_modified": false,
+    "included_files": 3885,
+    "kind": "ARCHIVE_READY",
+    "memory_only_archive": true,
+    "observations": [
+      {
+        "bytes": 1332,
+        "observation": {
+          "error": "FileNotFoundError(2, 'No such file or directory')",
+          "large_64mib_gate_executed": null,
+          "status": "FAIL",
+          "typed_original_cases": null
+        },
+        "path": "/workspace/scratch/d0bb6b996b60/ingress-update-differential-v1/result.json",
+        "scope": "initial-source",
+        "sha256": "5c85ae583f9889c12aaef6a94413e43cc066f6e37aac14c2d882c50d278412c2"
+      },
+      {
+        "bytes": 53009,
+        "observation": {
+          "error": null,
+          "large_64mib_gate_executed": false,
+          "status": "PASS",
+          "typed_original_cases": 4105
+        },
+        "path": "/workspace/scratch/d0bb6b996b60/ingress-update-differential-v2/result.json",
+        "scope": "initial-regular-only",
+        "sha256": "250078375ac18c002061d58dddaf314e649770486d9c3c89f144eeaef89a9f42"
+      },
+      {
+        "bytes": 1007,
+        "observation": {
+          "error": "ValueError('Large native JSON bytes differ from actual original')",
+          "large_64mib_gate_executed": null,
+          "status": "FAIL",
+          "typed_original_cases": null
+        },
+        "path": "/workspace/scratch/d0bb6b996b60/ingress-update-final-dcba-v1/gate/result.json",
+        "scope": "unfixed-dcba",
+        "sha256": "9e375e54e0d7815e3dd948322bd2d2b7928fb7cfbd31a862b0af1668c1ccbb4d"
+      },
+      {
+        "bytes": 714,
+        "observation": {
+          "authoritative_exit_or_timeout_observed": false,
+          "candidate": "32250ac5d4acbec5bc95c06dfdd5b1a8dc1d754d",
+          "completed_original_commands": [
+            {
+              "command": "version",
+              "exit_code": 0,
+              "receipt_sha256": "1ba15932ba9b97a056bf9887be3f8eab59ae0008de7620b4333493c93d915195"
+            },
+            {
+              "command": "metadata",
+              "exit_code": 0,
+              "receipt_sha256": "63062d179f1e139b3509cb861ffca9436b83f1088731515dc119ce0894084e1f"
+            }
+          ],
+          "full_gate_success_claimed": false,
+          "prior_dcba_failure_preserved": true,
+          "raw_files_preserved": true,
+          "reason": "Local executor disconnected; original unified exec session could not be resumed",
+          "session_id": 33482,
+          "status": "INCOMPLETE"
+        },
+        "path": "/workspace/scratch/d0bb6b996b60/ingress-update-final-32250ac-v1/interrupted-observation.json",
+        "scope": "interrupted-32250ac",
+        "sha256": "2be76af78f1dccef2d8ce0d55bc55c7913e014cae34c026555c24b628e619dab"
+      }
+    ],
+    "per_file_lossless_readback": true,
+    "sha256": "98e76d49dd1bb2296d04b801dd6050133ce4ba19ac13233067f2cf2c9f16bec0"
+  },
+  "schema": "trnm.historical-archive-transfer-observations.v1",
+  "source_modification": false,
+  "source_test_reexecution": false
+}

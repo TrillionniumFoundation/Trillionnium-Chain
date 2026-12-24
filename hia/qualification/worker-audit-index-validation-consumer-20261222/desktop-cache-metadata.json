@@ -1,0 +1,3149 @@
+{
+  "actual_tests": 0,
+  "actual_worker_processes": 0,
+  "cache": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+  "cache_archives_unchanged": true,
+  "cache_fill": {
+    "bytes": 54131,
+    "sha256": "9a7cba56cd1dbfb1d994e4e159df96017ab016bd285a4690525e7a1119e62a77"
+  },
+  "cargo_builds": 0,
+  "cargo_metadata_calls": 2,
+  "commands": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "-Vv"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "000-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.01650186302140355,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 196,
+        "sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--print",
+        "sysroot"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "001-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.03255260968580842,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 65,
+        "sha256": "1487047a34753d4eafa78aa97693d98ab5ea8d9e428839bfbf10dc9f40926223"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      },
+      "tool_before": {
+        "bytes": 644784,
+        "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+      "directory": "002-rust-toolchain",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "rust-toolchain",
+      "seconds": 0.008606426883488894,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "timed_out": false,
+      "timeout_seconds": 10,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium/Cargo.toml"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium",
+      "directory": "003-default-locked-metadata",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "default-locked-metadata",
+      "seconds": 2.0204378124326468,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 910250,
+        "sha256": "f72baa6f0070f31029392724698936cdf20b5ce05d99c08100c9c899b199584b"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium/Cargo.toml",
+        "--features",
+        "trnm-worker-agent/worker-decisions-candidate"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium",
+      "directory": "004-selfhost-locked-metadata",
+      "exit_code": 0,
+      "launch_error": null,
+      "name": "selfhost-locked-metadata",
+      "seconds": 0.21560134692117572,
+      "state": "FINISHED",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 910646,
+        "sha256": "85bc08e9220655aad8bf87d9ec1693dd63f8b5790e2e00ce02db0a3a8f5344ad"
+      },
+      "timed_out": false,
+      "timeout_seconds": 60,
+      "tool_after": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      },
+      "tool_before": {
+        "bytes": 42185192,
+        "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+      }
+    }
+  ],
+  "environment_constructor": "actual retained.fixed_toolchain -> rust_tools.toolchain; actual qualify.run_mode prefix",
+  "files": {
+    "hia/platform/auth_delta_candidate/run_signed_h1.py": {
+      "bytes": 10544,
+      "sha256": "1f6da3939168883f361ba1e6e7474bc03c74a96b9a32a78c7770bcd4fb59fb4a"
+    },
+    "hia/platform/worker_decisions/qualify.py": {
+      "bytes": 49192,
+      "sha256": "d83ea90b2ad9b779c2d77a7b3a6791939a4b9998ac795b0d97d1dfe42921f716"
+    },
+    "hia/tests/check_worker_task_lock_consumer.py": {
+      "bytes": 30404,
+      "sha256": "418092a054684a752aa2088483217d1a5288aa9a1ef1f1b552e145643311d52f"
+    }
+  },
+  "git_index_unchanged": true,
+  "lock_unchanged": true,
+  "modes": {
+    "default": {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium/Cargo.toml"
+      ],
+      "build_environment_exact_to_formal_except_independent_cache_and_selected_mode": true,
+      "command_directory": "003-default-locked-metadata",
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-index-validation-default-target",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "HOME": "/home/qian-qi",
+        "LANG": "C.UTF-8",
+        "LANGUAGE": "C",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "local_dependency_roster": [
+        "trnm-types",
+        "trnm-worker-agent"
+      ],
+      "packages": 186,
+      "registry_manifest_bindings": [
+        {
+          "manifest": {
+            "bytes": 5001,
+            "sha256": "43f306d58209afac8fd535b305716d668fa334e2c27195c1dc6e46eab88bccfc"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstream-1.0.0/Cargo.toml",
+          "name": "anstream",
+          "version": "1.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4166,
+            "sha256": "1464191f3d9cdcddee83a73a16c7cee7e48dba818248b3fd4273757fbed4407e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-1.0.14/Cargo.toml",
+          "name": "anstyle",
+          "version": "1.0.14"
+        },
+        {
+          "manifest": {
+            "bytes": 4521,
+            "sha256": "fb68a322c2a6df11ca66e0f0fb79b9595e9d2f551eb9e062f44bb47de4c74367"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-parse-1.0.0/Cargo.toml",
+          "name": "anstyle-parse",
+          "version": "1.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4184,
+            "sha256": "478a0950938a0e6eea2bb824607c056c9ac517a45716841fe940b6e3488323b7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-query-1.1.5/Cargo.toml",
+          "name": "anstyle-query",
+          "version": "1.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 4450,
+            "sha256": "be7526c599f7d291150912990e4a70cef1e691c96c300c06c784d310dc00efb3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-wincon-3.0.11/Cargo.toml",
+          "name": "anstyle-wincon",
+          "version": "3.0.11"
+        },
+        {
+          "manifest": {
+            "bytes": 2608,
+            "sha256": "dc1557f23ac90829bc4cb26366aa1702934c8c2cdcc50ee95b6ea690d4cf786b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/Cargo.toml",
+          "name": "anyhow",
+          "version": "1.0.103"
+        },
+        {
+          "manifest": {
+            "bytes": 1581,
+            "sha256": "ed7c832b4250c3be736e040d68688c2b83a5b164a93ef533e61532cbe0d44e99"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.1/Cargo.toml",
+          "name": "autocfg",
+          "version": "1.5.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2041,
+            "sha256": "950ec911574afbf038e970968c9bcd03df0fe56d78eabee157012e54d487cb29"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/base64ct-1.8.3/Cargo.toml",
+          "name": "base64ct",
+          "version": "1.8.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2354,
+            "sha256": "2dae965e757af1d20e7ed3588a2ba33918ae94dcfda7efcab0e1f1a9e8a9fa85"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.11.0/Cargo.toml",
+          "name": "bitflags",
+          "version": "2.11.0"
+        },
+        {
+          "manifest": {
+            "bytes": 917,
+            "sha256": "c76e4bd298cd6223882238449e31939d75613e82757ca87e249df843decf5f9a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.10.4/Cargo.toml",
+          "name": "block-buffer",
+          "version": "0.10.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2345,
+            "sha256": "f21191120ab1d04327657b7125f25b0e3f2bce34af5e921d3c66d24de11d5e60"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.12.1/Cargo.toml",
+          "name": "block-buffer",
+          "version": "0.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2342,
+            "sha256": "09836fe1b88b9435bc76325860540b7960423d690258d42550d4775d0103ef27"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.8.1/Cargo.toml",
+          "name": "borsh",
+          "version": "1.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1644,
+            "sha256": "ca91356fb5140b22b6c6155baf7562e03f6686eb711a900113ffccf8b6b48430"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-derive-1.8.1/Cargo.toml",
+          "name": "borsh-derive",
+          "version": "1.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1983,
+            "sha256": "a6d2d81f09f1c739f738032bbcb5ecf4d3ce56d2f75e2e8bae9c753b09a6db4c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bumpalo-3.20.3/Cargo.toml",
+          "name": "bumpalo",
+          "version": "3.20.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2520,
+            "sha256": "dc260d0d04b58aea819f8d6762c2feb51e66f8edd77e4e64cc1eac6f447a8143"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/Cargo.toml",
+          "name": "bytes",
+          "version": "1.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1805,
+            "sha256": "9d24fea2d14fe0d763e2017becf9be4fbb7b88c6d17c4ab28d8d7ff23f452f29"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cc-1.2.59/Cargo.toml",
+          "name": "cc",
+          "version": "1.2.59"
+        },
+        {
+          "manifest": {
+            "bytes": 1239,
+            "sha256": "281d508beb1fe3927cf03d3f2f8c9a5117b1e4fe97ae21b9026cf318e8c35273"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cfg-if-1.0.4/Cargo.toml",
+          "name": "cfg-if",
+          "version": "1.0.4"
+        },
+        {
+          "manifest": {
+            "bytes": 1399,
+            "sha256": "714317efebb5635660abe816709d2a7e5831cd9496bc169d2f898c4bbcf470c1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cfg_aliases-0.2.2/Cargo.toml",
+          "name": "cfg_aliases",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 15155,
+            "sha256": "4c4829a1a916d2c47e3299ca4c3e607721fc62998d2d3628afc10a85f0a8169a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/Cargo.toml",
+          "name": "clap",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 5037,
+            "sha256": "6713390509693d70b80f30cecf55b09b4cc79d536dbd3252d2cacfb1abca9727"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/Cargo.toml",
+          "name": "clap_builder",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 4289,
+            "sha256": "6055bb6c6476792910d3e50a1edd321fda0bf4ae48e0a2d3cb07e89e4736a676"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_derive-4.6.7/Cargo.toml",
+          "name": "clap_derive",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 4119,
+            "sha256": "01d043b9d8911420d51b1b21313278cbcdac10cd852e277b25260a458f5f8fee"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_lex-1.1.0/Cargo.toml",
+          "name": "clap_lex",
+          "version": "1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2763,
+            "sha256": "3f91a59940445ae78e4155fc6bd53efaf277f8369a0c6385f0033d986a3455ad"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cmov-0.5.4/Cargo.toml",
+          "name": "cmov",
+          "version": "0.5.4"
+        },
+        {
+          "manifest": {
+            "bytes": 3977,
+            "sha256": "403ea406945c6d350b0a0f6b5c01d5bee1e59d522059884b7f15a0b44c64b579"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/colorchoice-1.0.5/Cargo.toml",
+          "name": "colorchoice",
+          "version": "1.0.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1854,
+            "sha256": "591ac78fc8cd99d8a31110e8cb572534bb9d04af23bc48db855a34d4a6c78569"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/const-oid-0.10.2/Cargo.toml",
+          "name": "const-oid",
+          "version": "0.10.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1836,
+            "sha256": "25160ea4dfa195721d352d42827b882a41f18f4c55fff58e5c3878ecae84ca44"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.2.17/Cargo.toml",
+          "name": "cpufeatures",
+          "version": "0.2.17"
+        },
+        {
+          "manifest": {
+            "bytes": 2958,
+            "sha256": "2e82ee61a94e8ef99197ca59723e9794d0f08363f28bacab680292af6ccdde61"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.3.1/Cargo.toml",
+          "name": "cpufeatures",
+          "version": "0.3.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1359,
+            "sha256": "303682a6a66fdc98de8a011ac275e18c523f1535ed8de2a291a4fcad91de8348"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.1.7/Cargo.toml",
+          "name": "crypto-common",
+          "version": "0.1.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2481,
+            "sha256": "1b47561054dd2fe13246f2f6e19c29eac256269e02c96162fd6efed28247e78a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.2.2/Cargo.toml",
+          "name": "crypto-common",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 2740,
+            "sha256": "35aab4982b5099c361e077e7981d3d270b626a7b2e4ad499fa5f28f47e788602"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ctutils-0.4.6/Cargo.toml",
+          "name": "ctutils",
+          "version": "0.4.6"
+        },
+        {
+          "manifest": {
+            "bytes": 3875,
+            "sha256": "b9ffc2227204d95c4c217e2b5c1de6daca08911a9676fcc382a6ceea6da4f877"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-5.1.0/Cargo.toml",
+          "name": "curve25519-dalek",
+          "version": "5.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1002,
+            "sha256": "60d2093fbabea9e72ad1350ae4a616ae56b2592742a64d2bd679a749f7a6bb4d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-derive-0.1.1/Cargo.toml",
+          "name": "curve25519-dalek-derive",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 4147,
+            "sha256": "de18a104d776584ebb3c488debd47c25bcce8f899d924be89615401c84aa2d36"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/der-0.8.3/Cargo.toml",
+          "name": "der",
+          "version": "0.8.3"
+        },
+        {
+          "manifest": {
+            "bytes": 1517,
+            "sha256": "f0cc2fc18c6e7f3533658b9e59d71b55e641e7d8226e5d1b915a5e7c0a1d3f36"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.10.7/Cargo.toml",
+          "name": "digest",
+          "version": "0.10.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2957,
+            "sha256": "59c4f2cba7e34831c87e8f4844718d91d0f276af7bd192de76fda7d5a8978eb9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.11.3/Cargo.toml",
+          "name": "digest",
+          "version": "0.11.3"
+        },
+        {
+          "manifest": {
+            "bytes": 3104,
+            "sha256": "7adbaf0eaff63f763bdfaaf6fe82bf3f7e2ef9352e0fba1f7b37cefb610ea06a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-3.0.0/Cargo.toml",
+          "name": "ed25519",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4331,
+            "sha256": "956ebf89493683eebfba8fc50659ce561f70c5ed93524ee98ece80555e02d042"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-dalek-3.0.0/Cargo.toml",
+          "name": "ed25519-dalek",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 946,
+            "sha256": "92fcf6d8b32d99f40a5053b9026e417c958d6f5f19581c632d675211b7eeb9f9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/equivalent-1.0.2/Cargo.toml",
+          "name": "equivalent",
+          "version": "1.0.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1632,
+            "sha256": "a25f16ccaa127602fc0cc9d1c80186619a0b8f42331a27b6f04b6bfa4aa29de2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/errno-0.3.14/Cargo.toml",
+          "name": "errno",
+          "version": "0.3.14"
+        },
+        {
+          "manifest": {
+            "bytes": 852,
+            "sha256": "1eefc77c1092c098db3822fd01220a0015a1e3851320a953665823fb9b46b4c1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fallible-iterator-0.3.0/Cargo.toml",
+          "name": "fallible-iterator",
+          "version": "0.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 840,
+            "sha256": "9af8cd50237f6a32a46ae7d0f3d39555dc7cdb97b247535c191582a4a299d58c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fallible-streaming-iterator-0.1.9/Cargo.toml",
+          "name": "fallible-streaming-iterator",
+          "version": "0.1.9"
+        },
+        {
+          "manifest": {
+            "bytes": 1983,
+            "sha256": "300d90d57922b41007ef4849f1e4defbce4f835e06aba11289b5d4f7d15c5267"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.3.0/Cargo.toml",
+          "name": "fastrand",
+          "version": "2.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1041,
+            "sha256": "7dc5000b7529a87112331c18d477663fee54bc4a3ea9b4b2b8a9faa62107fe08"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0/Cargo.toml",
+          "name": "fiat-crypto",
+          "version": "0.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1175,
+            "sha256": "1162710613011a622ba62b035b570cc13584516082f9cf579cfaf2f144a77a76"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.9/Cargo.toml",
+          "name": "find-msvc-tools",
+          "version": "0.1.9"
+        },
+        {
+          "manifest": {
+            "bytes": 1490,
+            "sha256": "73f8a9098a796d870371f47aaace67ba93a1786b7d54f93c1122223dced77ea3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/foldhash-0.1.5/Cargo.toml",
+          "name": "foldhash",
+          "version": "0.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1551,
+            "sha256": "0a76cc29da1c33f4bdb505f5828ecdc20859c4cb9faa402e000f5f10511a27cc"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/foldhash-0.2.0/Cargo.toml",
+          "name": "foldhash",
+          "version": "0.2.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1210,
+            "sha256": "c47bb59c1d58dc1eb439331bb140e3a4174370f83b0f0b702d41eb64b27cda3f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fs2-0.4.3/Cargo.toml",
+          "name": "fs2",
+          "version": "0.4.3"
+        },
+        {
+          "manifest": {
+            "bytes": 1584,
+            "sha256": "4b5daed75505275d11f4854dd9172f910da61d9856ca2936d95e2e6e0c9040e4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/generic-array-0.14.7/Cargo.toml",
+          "name": "generic-array",
+          "version": "0.14.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2823,
+            "sha256": "032d84ffe843860402ec2339ae4179be20fd6f432109e595a3fa83be54893ec7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.17/Cargo.toml",
+          "name": "getrandom",
+          "version": "0.2.17"
+        },
+        {
+          "manifest": {
+            "bytes": 5110,
+            "sha256": "002ff7c091117de52e339a38db3e3ce6356caec3d693e6f427e02d129278b36b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.2/Cargo.toml",
+          "name": "getrandom",
+          "version": "0.4.2"
+        },
+        {
+          "manifest": {
+            "bytes": 3019,
+            "sha256": "32bc47a47ae4759fd559ca2cbb43a597f679ff4ebcfa67c850794cc4cd52aea5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.15.5/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.15.5"
+        },
+        {
+          "manifest": {
+            "bytes": 3295,
+            "sha256": "e5cbc66eeb71d7544bcbbda22065478c5ea270dd620fbcc6d9757e7b18485d47"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.16.1/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.16.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3847,
+            "sha256": "afcb0e62d498f756bd4ddf69785c8282d01ee4fa40016158c7eac12ceb302f8c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.17.1/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.17.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1546,
+            "sha256": "d6c3b754effe5db64444c53cbaa28b6d3b65641cdabdd95de09b73f929ff58ce"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashlink-0.12.2/Cargo.toml",
+          "name": "hashlink",
+          "version": "0.12.2"
+        },
+        {
+          "manifest": {
+            "bytes": 892,
+            "sha256": "db0e63b72de157a2f5194458b73b6542c3f4e17e33ab34a71d0260bfc035467e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/heck-0.5.0/Cargo.toml",
+          "name": "heck",
+          "version": "0.5.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1578,
+            "sha256": "85a822957796d1aa30bd28d695fae3dc86ca8832d6879a8f71e323cc4a130174"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/Cargo.toml",
+          "name": "hex",
+          "version": "0.4.3"
+        },
+        {
+          "manifest": {
+            "bytes": 3146,
+            "sha256": "0f4ca21a2707a25425c1b7f8977a7534bd350c0c650cdea4c49497397a5a8aa8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.15/Cargo.toml",
+          "name": "hybrid-array",
+          "version": "0.4.15"
+        },
+        {
+          "manifest": {
+            "bytes": 1265,
+            "sha256": "b5764ff265168377e59fc2676a6be6183d70a2eb95b300fdb6cab379b60c5b80"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/id-arena-2.3.0/Cargo.toml",
+          "name": "id-arena",
+          "version": "2.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3009,
+            "sha256": "f25fa87a4c75fa1bb0c6867814ccae5c32c3657dd036d1e71c6a60f1676da344"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/indexmap-2.13.1/Cargo.toml",
+          "name": "indexmap",
+          "version": "2.13.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3922,
+            "sha256": "2aaf3bc62750cad372b84b8fb6a8413a6af7c97c2aff3e1ee01124095291ed06"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/is_terminal_polyfill-1.70.2/Cargo.toml",
+          "name": "is_terminal_polyfill",
+          "version": "1.70.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1669,
+            "sha256": "894c215e4e7e973b556b0e9627bf9b6a719a043fac9b5af9838660816392a09f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.18/Cargo.toml",
+          "name": "itoa",
+          "version": "1.0.18"
+        },
+        {
+          "manifest": {
+            "bytes": 2340,
+            "sha256": "cdd44598eabfed5a9ada1ab03c32445c2f895389997454e3f9901d4bb05db9c2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/js-sys-0.3.106/Cargo.toml",
+          "name": "js-sys",
+          "version": "0.3.106"
+        },
+        {
+          "manifest": {
+            "bytes": 2645,
+            "sha256": "a059fa772f385e2e5929da96fea33916f1f4984e457beaf5919acf42019f076a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/keccak-0.2.2/Cargo.toml",
+          "name": "keccak",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1291,
+            "sha256": "9ce8fd06739a8790247a621ace591117d6b9e8eec9072596a27b0122fa87a2c8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/leb128fmt-0.1.0/Cargo.toml",
+          "name": "leb128fmt",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 6241,
+            "sha256": "4b2a21483db781614abe102f674b8f698fd2f4d45a437da0a9fa0a2e0fc2277f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.184/Cargo.toml",
+          "name": "libc",
+          "version": "0.2.184"
+        },
+        {
+          "manifest": {
+            "bytes": 2641,
+            "sha256": "3fb7e11b7b71251e7e360511000befe692e5aee8d31415d477774f060577bb15"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/Cargo.toml",
+          "name": "libsqlite3-sys",
+          "version": "0.39.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2294,
+            "sha256": "1d24fe227d87b23fc5220ddf2ca4708e5e0d794a3f77961b71cd8140bf33faa5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.12.1/Cargo.toml",
+          "name": "linux-raw-sys",
+          "version": "0.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2813,
+            "sha256": "1471858c37a27ccb84d7274816ead00082c0e4acbbb28acc547a6329e3bdaf22"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.29/Cargo.toml",
+          "name": "log",
+          "version": "0.4.29"
+        },
+        {
+          "manifest": {
+            "bytes": 1833,
+            "sha256": "c7b2adc5a5bb44a0ec872026b063b7f9c81ee39b9ee8085f6d150bcb9683a4b4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.8.0/Cargo.toml",
+          "name": "memchr",
+          "version": "2.8.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4347,
+            "sha256": "8af8ec5dcb78ff9b31eb22f71a9068ee20307146283aa107fef33e9217ad4b0e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ml-dsa-0.1.1/Cargo.toml",
+          "name": "ml-dsa",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3190,
+            "sha256": "eb3383630b860c8598b24b4e45b185d8aecc4b4a05c4de6b8b89f87f0ce7670d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/module-lattice-0.2.3/Cargo.toml",
+          "name": "module-lattice",
+          "version": "0.2.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2961,
+            "sha256": "f70a6f4e89f0347208d6d430e99454e295c41ee7dd93808f21fe041817301dbf"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.30.1/Cargo.toml",
+          "name": "nix",
+          "version": "0.30.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1296,
+            "sha256": "dd701a0da6cce7e6e047cc944b2330f3c5e48cd64329e10942ea7d9299d435be"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/num-traits-0.2.19/Cargo.toml",
+          "name": "num-traits",
+          "version": "0.2.19"
+        },
+        {
+          "manifest": {
+            "bytes": 2542,
+            "sha256": "87e5b7ee438abdef12e46386e86370f54ad70cabdcf949556b9ef012a9da9587"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.4/Cargo.toml",
+          "name": "once_cell",
+          "version": "1.21.4"
+        },
+        {
+          "manifest": {
+            "bytes": 3959,
+            "sha256": "3d7e8253c14f4183fc12c849b31a21a811ece9ceb492e8bfb136958a36841404"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell_polyfill-1.70.2/Cargo.toml",
+          "name": "once_cell_polyfill",
+          "version": "1.70.2"
+        },
+        {
+          "manifest": {
+            "bytes": 3671,
+            "sha256": "7571449407274ea85dd60e16e2d7af169a8f559d135462fcb318dc6b3f34b81d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs8-0.11.0/Cargo.toml",
+          "name": "pkcs8",
+          "version": "0.11.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1165,
+            "sha256": "19b7808a36b6f42c812ba154cdd7b48347511158a7f69f52bcf2c4d073ee4a37"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/pkg-config-0.3.32/Cargo.toml",
+          "name": "pkg-config",
+          "version": "0.3.32"
+        },
+        {
+          "manifest": {
+            "bytes": 2116,
+            "sha256": "fadc7182205c8cebaea0545496490a549f3d102d17d7b13ae26b2f6c24828a0b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/prettyplease-0.2.37/Cargo.toml",
+          "name": "prettyplease",
+          "version": "0.2.37"
+        },
+        {
+          "manifest": {
+            "bytes": 1441,
+            "sha256": "e67f9a551770d5e0eea15db9977f257f390ae893068b1cc6425a0a87ac314bb3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro-crate-3.5.0/Cargo.toml",
+          "name": "proc-macro-crate",
+          "version": "3.5.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2460,
+            "sha256": "7408af188c9656c1c2a6012f61026df0e2dfc0275e0edf1e01f1d59b3e39c194"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/Cargo.toml",
+          "name": "proc-macro2",
+          "version": "1.0.106"
+        },
+        {
+          "manifest": {
+            "bytes": 1753,
+            "sha256": "baa198cfd5e82e453e6b8d9bd5435b7a79289edf86f276fc578ee726d39cc870"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/quote-1.0.45/Cargo.toml",
+          "name": "quote",
+          "version": "1.0.45"
+        },
+        {
+          "manifest": {
+            "bytes": 1548,
+            "sha256": "a021f9fb0645cc5de5770cf7f41594c1deff4b388eca933b289752aa52666829"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/r-efi-6.0.0/Cargo.toml",
+          "name": "r-efi",
+          "version": "6.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1489,
+            "sha256": "4ff4becbb9ef65154f4840262f8d0cffa97d97a265b994b9d53f53925bdd3578"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.10.1/Cargo.toml",
+          "name": "rand_core",
+          "version": "0.10.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1353,
+            "sha256": "2134b8f37e904ca9ed6ae7fb8ffde7e6e93089188dd2378670ccd0af0c468861"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rsqlite-vfs-0.1.1/Cargo.toml",
+          "name": "rsqlite-vfs",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 7544,
+            "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml",
+          "name": "rusqlite",
+          "version": "0.41.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1108,
+            "sha256": "c7d1d07fcb4f604eac7c2f9ad1262f93c81f2e45c6be6031de2d83da5ab59ccb"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustc_version-0.4.1/Cargo.toml",
+          "name": "rustc_version",
+          "version": "0.4.1"
+        },
+        {
+          "manifest": {
+            "bytes": 10263,
+            "sha256": "43d4bcaf19bf857aaa17ada056e7561a50abdcb3201a1722770948ce050c77cb"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/Cargo.toml",
+          "name": "rustix",
+          "version": "1.1.6"
+        },
+        {
+          "manifest": {
+            "bytes": 1817,
+            "sha256": "fc211ccd64d3ad59a0715c1a6f8cbfbbd83045f644194394595d16646eee9947"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustversion-1.0.23/Cargo.toml",
+          "name": "rustversion",
+          "version": "1.0.23"
+        },
+        {
+          "manifest": {
+            "bytes": 2015,
+            "sha256": "854e6f7d112ba94c71abc96b4bed9f4015241ebbb7f1738af40aedc96b1d1827"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/semver-1.0.27/Cargo.toml",
+          "name": "semver",
+          "version": "1.0.27"
+        },
+        {
+          "manifest": {
+            "bytes": 1969,
+            "sha256": "6883caefd46e86eb15d22d3a6d274ad304c5e7934ab70eb58d81b7c4a29ef9db"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/Cargo.toml",
+          "name": "serde",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 1950,
+            "sha256": "c6049e170e4f7c2b48749fefab59db583bfac4e466cde6d0c53e4f49bc5044f7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/Cargo.toml",
+          "name": "serde_core",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 2094,
+            "sha256": "d2581160ffa61baa386f882e08b0db20051dc3c782a82268d6473998b61c926e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/Cargo.toml",
+          "name": "serde_derive",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 3118,
+            "sha256": "65dabeea0112c066ff16c6d93142c4a08c01396f4e99a27d9255d19974eaeb73"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/Cargo.toml",
+          "name": "serde_json",
+          "version": "1.0.149"
+        },
+        {
+          "manifest": {
+            "bytes": 1951,
+            "sha256": "f5b86209df69360114aaee67a66c3fcd31d8c840b8f34b9ad383aacd63cd15da"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/Cargo.toml",
+          "name": "sha2",
+          "version": "0.10.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2099,
+            "sha256": "a2eb64ea4fa73cd686f453b7428c415dad6dda57c4e0b6825ffc6f6d765dcc05"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.1/Cargo.toml",
+          "name": "sha2",
+          "version": "0.11.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1099,
+            "sha256": "2e9b996d8c49f3280b77b4eba9b65b86f89fc8efbb1173303ceb6ec516209ef4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-asm-0.6.4/Cargo.toml",
+          "name": "sha2-asm",
+          "version": "0.6.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2703,
+            "sha256": "b639b7245b417b4fd3c137944e10552425352dbaec80b597eead2c9ba32f607c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shake-0.1.0/Cargo.toml",
+          "name": "shake",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 801,
+            "sha256": "8d50da7b12aec7d56769f1abac730f8d3f57b2aeefde75d43faa8185775d02d1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shell-escape-0.1.5/Cargo.toml",
+          "name": "shell-escape",
+          "version": "0.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1074,
+            "sha256": "d7eb8c4bce681b4dd1dfc2c98c649754390775f38f4796d491948ddbb53aa2ef"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shlex-1.3.0/Cargo.toml",
+          "name": "shlex",
+          "version": "1.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2436,
+            "sha256": "758bad4841d2eaf9f6d79464d99039ef6a96d6bee3c1065b933f682df418e734"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/signature-3.0.0/Cargo.toml",
+          "name": "signature",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2250,
+            "sha256": "23b775d343d15c7c212134c69a791d75fcdfb4527224b20daf401b494dd4f0c9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.1/Cargo.toml",
+          "name": "smallvec",
+          "version": "1.15.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2524,
+            "sha256": "74daff26668d8359ccc05e370c53ce83bb59d1411eb1dd6986e7f97648287319"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.6.1/Cargo.toml",
+          "name": "socket2",
+          "version": "0.6.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3176,
+            "sha256": "3844b342ac20f71540c199a58f91dd751499cbe1cbbd9001d8d8669bb16d6329"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/spki-0.8.1/Cargo.toml",
+          "name": "spki",
+          "version": "0.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2306,
+            "sha256": "ad08b71a941a200c83237dd071cf32c0c2a411c2606c29f3d522680a411b4f23"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sponge-cursor-0.1.0/Cargo.toml",
+          "name": "sponge-cursor",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1788,
+            "sha256": "09f13e5f5d3e2cb866577f1fc84cf02995b9c2255858c8080989510eb83d8741"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sqlite-wasm-rs-0.5.5/Cargo.toml",
+          "name": "sqlite-wasm-rs",
+          "version": "0.5.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1144,
+            "sha256": "e74cc8f9ab1f8680c26aebab519e3fbda7521eebd1e8fdcebdfc2e1bf138a875"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/strsim-0.11.1/Cargo.toml",
+          "name": "strsim",
+          "version": "0.11.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1532,
+            "sha256": "a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/subtle-2.6.1/Cargo.toml",
+          "name": "subtle",
+          "version": "2.6.1"
+        },
+        {
+          "manifest": {
+            "bytes": 5007,
+            "sha256": "43affc9aa6ba5823974fb5ffe300e0f94e29a3f39e4da3dbacaab2e5138e82b5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-2.0.117/Cargo.toml",
+          "name": "syn",
+          "version": "2.0.117"
+        },
+        {
+          "manifest": {
+            "bytes": 4938,
+            "sha256": "b6f7f6069d92142d3e294f84855a68049bebc5b886c557ed4ae980ddbc866e1c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-3.0.9/Cargo.toml",
+          "name": "syn",
+          "version": "3.0.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2321,
+            "sha256": "4ffd8ce684ce8f34075633101c8e627761387b5e66e5efe95010b0aa1414bf1b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/Cargo.toml",
+          "name": "tempfile",
+          "version": "3.27.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2217,
+            "sha256": "d169d8e8b0ec46a191410fbaa6bac609204a411d770a22cb7afbaf71facef6a9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.69/Cargo.toml",
+          "name": "thiserror",
+          "version": "1.0.69"
+        },
+        {
+          "manifest": {
+            "bytes": 2433,
+            "sha256": "4ab1fdd3cba041dbaa5b813dff268978a93b1542dcc31935fb903772cc700a47"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/Cargo.toml",
+          "name": "thiserror",
+          "version": "2.0.21"
+        },
+        {
+          "manifest": {
+            "bytes": 1184,
+            "sha256": "bffd948b1f0555744e242e035597a6c706a4f795986e2650a4bb193df5bf840d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-impl-1.0.69/Cargo.toml",
+          "name": "thiserror-impl",
+          "version": "1.0.69"
+        },
+        {
+          "manifest": {
+            "bytes": 1470,
+            "sha256": "cc5e3660d65270da1302d5b24cbefb50b4993b258d344a9ac9b4b69a612aa27f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-impl-2.0.21/Cargo.toml",
+          "name": "thiserror-impl",
+          "version": "2.0.21"
+        },
+        {
+          "manifest": {
+            "bytes": 4301,
+            "sha256": "97287a69ce6e80e64f90577d254185694042c91903c908001e8c3073e00bea3d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_datetime-1.1.1+spec-1.1.0/Cargo.toml",
+          "name": "toml_datetime",
+          "version": "1.1.1+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 5568,
+            "sha256": "5e8e0dc898e703e55632c72b3bc1a27bdff28659d511b4da1e5ed03c0008a874"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_edit-0.25.13+spec-1.1.0/Cargo.toml",
+          "name": "toml_edit",
+          "version": "0.25.13+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4527,
+            "sha256": "23bf7bc66a7090d0048555ec05a81216a5d335e5648952d7fb266c7529a7ad90"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_parser-1.1.3+spec-1.1.0/Cargo.toml",
+          "name": "toml_parser",
+          "version": "1.1.3+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1697,
+            "sha256": "00785a81eae34b3298dfdde78a6bd96fe3ec000de46edd509bd13b7cab7a9870"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/typenum-1.20.1/Cargo.toml",
+          "name": "typenum",
+          "version": "1.20.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2072,
+            "sha256": "0bb9c0e006a21355cb85c7df72e78dd8ba6fffbb7dc3f1e7a4c19af53cd354da"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.24/Cargo.toml",
+          "name": "unicode-ident",
+          "version": "1.0.24"
+        },
+        {
+          "manifest": {
+            "bytes": 1518,
+            "sha256": "030ed8e60fcd73b831f174ab2df10e0f913d5d1476909c92aee26849323370f3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-xid-0.2.6/Cargo.toml",
+          "name": "unicode-xid",
+          "version": "0.2.6"
+        },
+        {
+          "manifest": {
+            "bytes": 1156,
+            "sha256": "ab073da31fea03203d8e78d4d1169905474f9c9e37fa17d734c65f8e67f72c39"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/utf8parse-0.2.2/Cargo.toml",
+          "name": "utf8parse",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1100,
+            "sha256": "033f71986b9ec8b8d1fcef7fa8c2c02abafb5655e10b1bbe405b9465e80108b4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/vcpkg-0.2.15/Cargo.toml",
+          "name": "vcpkg",
+          "version": "0.2.15"
+        },
+        {
+          "manifest": {
+            "bytes": 1049,
+            "sha256": "399ea74400a173c02eabe91cb9487d0cf351117857a5d2ebc6231f0efde67681"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/Cargo.toml",
+          "name": "version_check",
+          "version": "0.9.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1453,
+            "sha256": "b7125bf2e61f202c7f3074892ab58b5bbc66893026fb0dea17dadae1ad84f0d5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wait-timeout-0.2.1/Cargo.toml",
+          "name": "wait-timeout",
+          "version": "0.2.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1386,
+            "sha256": "25915be68a3057b798a4a6d4e5ceef36047e03bf0353d3f2a99236cd23e410db"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasi-0.11.1+wasi-snapshot-preview1/Cargo.toml",
+          "name": "wasi",
+          "version": "0.11.1+wasi-snapshot-preview1"
+        },
+        {
+          "manifest": {
+            "bytes": 2087,
+            "sha256": "df5f20155009f7a858d67af7755ba85c925b0174559abc8723ec3c97ca6629df"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasip2-1.0.2+wasi-0.2.9/Cargo.toml",
+          "name": "wasip2",
+          "version": "1.0.2+wasi-0.2.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2019,
+            "sha256": "8c68ba791448b5727fb665a4faf8d344494f5dee1f099cd1df8300bd08f48b50"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06/Cargo.toml",
+          "name": "wasip3",
+          "version": "0.4.0+wasi-0.3.0-rc-2026-01-06"
+        },
+        {
+          "manifest": {
+            "bytes": 2997,
+            "sha256": "96843908592c36f81e731f634488401256cc45e23edbf6543895b2bd79813b32"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 1950,
+            "sha256": "a5d61198c3fc14bdf36f57f0e6bffedc824570358329cd4059693471cff958f8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-macro",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 2070,
+            "sha256": "c17f86106f0dd0d2afb678740fccee4b867f62dd1a4fdd3bf22d1f25eadfe11c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-support-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-macro-support",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 1823,
+            "sha256": "0c881c48b419371c15f715f2909ed2e5291601e33e9fd87a356a3d9eb998e611"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-shared-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-shared",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 2527,
+            "sha256": "5918b239d623f4de620208510e5f6f98238d5f381dc6a26e9a4726b48d1436ae"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-encoder-0.244.0/Cargo.toml",
+          "name": "wasm-encoder",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3074,
+            "sha256": "6664f62d0bc39281f4cf2f00e06cd411b58fcd72e7322c03717826cbfaf1c5ac"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-metadata-0.244.0/Cargo.toml",
+          "name": "wasm-metadata",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3424,
+            "sha256": "44fa0c6cd610439798dadcd0b35cf3ddc05df8f300e3df62713317d4e111c659"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasmparser-0.244.0/Cargo.toml",
+          "name": "wasmparser",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 7144,
+            "sha256": "d25b7c71c515a1869c75b3ff957bf845386bec03bcb407532e3726919f0b36c7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-0.3.9/Cargo.toml",
+          "name": "winapi",
+          "version": "0.3.9"
+        },
+        {
+          "manifest": {
+            "bytes": 948,
+            "sha256": "9652222664ffc7e2a26fdcdebdce0917a455b39d8fbcbf451bf0b011a3067bf7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-i686-pc-windows-gnu-0.4.0/Cargo.toml",
+          "name": "winapi-i686-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        {
+          "manifest": {
+            "bytes": 952,
+            "sha256": "a88605a11db5def9b6cf73398e83b3edb72228cb43ea935729fac5cd33cec22c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-x86_64-pc-windows-gnu-0.4.0/Cargo.toml",
+          "name": "winapi-x86_64-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1053,
+            "sha256": "abf0b74b168ec7d7c600f44eb90502c47e44480a199b9adc9ec74ea990605707"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/Cargo.toml",
+          "name": "windows-link",
+          "version": "0.2.1"
+        },
+        {
+          "manifest": {
+            "bytes": 12892,
+            "sha256": "aa08b6b0d5b166fe95ee3e2b6d3956de853140c09486d33367b05d70e4c47aa7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-sys-0.60.2/Cargo.toml",
+          "name": "windows-sys",
+          "version": "0.60.2"
+        },
+        {
+          "manifest": {
+            "bytes": 2219,
+            "sha256": "4d409ff6af2cefe1fea154f20a8a42758806efcb11afcd9b2665188e40962c2a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-targets-0.53.5/Cargo.toml",
+          "name": "windows-targets",
+          "version": "0.53.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1167,
+            "sha256": "9ce883210156a0365aba70b2e002e2603580233e8f989433cb7dd16ea2a52cc2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_aarch64_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_aarch64_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1161,
+            "sha256": "84fa9808eff6f9a8211909bf63957cba796277f63f16bc0a595461595f3fa775"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_aarch64_msvc-0.53.1/Cargo.toml",
+          "name": "windows_aarch64_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1153,
+            "sha256": "de0db004807245aef1740277392774678ae24baa63057d3c6fffd133dbe63b68"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_gnu-0.53.1/Cargo.toml",
+          "name": "windows_i686_gnu",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1161,
+            "sha256": "b603cfa602c233e75859322f81651ea1181e7b5f412e4cfd69e3faf0d2b5b715"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_i686_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1155,
+            "sha256": "8fd07f7e0d0794cd149b8e41c2f279ebc5517621a3d30082b03faaac87150cac"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_msvc-0.53.1/Cargo.toml",
+          "name": "windows_i686_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1157,
+            "sha256": "f0e5d86c89067eccfc351f81bfdab94fbe2a3172f527741379a8a0a6b0e1b9b7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_gnu-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_gnu",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1165,
+            "sha256": "361cb8bf811d54b8387cafef5c11c5eb611a8d039c297fb6fe83c5b2d3d34788"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1159,
+            "sha256": "6e60ae5f5d58fc727d409e212a09b7a3bb14b77d48d08171af12d9602658ced7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_msvc-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 7573,
+            "sha256": "cff392f2e5af8a662aed09551f50bbe74eafa5a53dc051c62add73ea82a3cab0"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winnow-1.0.4/Cargo.toml",
+          "name": "winnow",
+          "version": "1.0.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2285,
+            "sha256": "d1e8b402a3d89bdba12e665298231871b96b3d22f374265145ad51d9e442b461"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-0.51.0/Cargo.toml",
+          "name": "wit-bindgen",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1813,
+            "sha256": "010635b4844a2975e44d42ebf6f3f6daeece2450a50786bdf8ea9c9246fd0ecd"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-core",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2385,
+            "sha256": "eb96275b9fefa6d375d921bde0d325a8981156cdae045d5f10ffc304c45aaf42"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-rust",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1468,
+            "sha256": "798a85b724d8b3e9cfe617d5b30216acf5c3accaa3f9d29c93e37562548c4154"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-macro-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-rust-macro",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4335,
+            "sha256": "8142ea1fdeebc373aa1ef74dbf068351b2995b10ae9629a758dc6ece35f2fffd"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-component-0.244.0/Cargo.toml",
+          "name": "wit-component",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3322,
+            "sha256": "d7bcbbfa75bb0ee12fb76a45b75af7f4f92af9c3ed6046866a2315efb65773fe"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-parser-0.244.0/Cargo.toml",
+          "name": "wit-parser",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2855,
+            "sha256": "71dd9b47dcf1ea92e55517d3543d1524448c76582a0a49d1d4c16c24a09f7cb0"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zeroize-1.9.1/Cargo.toml",
+          "name": "zeroize",
+          "version": "1.9.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1951,
+            "sha256": "08f0f39b8b92d1a11c99d7dcf149455d8430f850cdd67d9b19091b919ca59c85"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/Cargo.toml",
+          "name": "zmij",
+          "version": "1.0.21"
+        }
+      ],
+      "registry_packages": 157,
+      "resolve_nodes": 186,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 910250,
+        "sha256": "f72baa6f0070f31029392724698936cdf20b5ce05d99c08100c9c899b199584b"
+      },
+      "workspace_members": 29
+    },
+    "selfhost": {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--locked",
+        "--offline",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium/Cargo.toml",
+        "--features",
+        "trnm-worker-agent/worker-decisions-candidate"
+      ],
+      "build_environment_exact_to_formal_except_independent_cache_and_selected_mode": true,
+      "command_directory": "004-selfhost-locked-metadata",
+      "cwd": "/home/qian-qi/chain-hia-913b-index-validation-20261222/trillionnium",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_PROFILE_DEV_DEBUG": "0",
+        "CARGO_TARGET_DIR": "/home/qian-qi/chain-hia-913b-index-validation-selected-target",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+        "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+        "HOME": "/home/qian-qi",
+        "LANG": "C.UTF-8",
+        "LANGUAGE": "C",
+        "LC_ALL": "C.UTF-8",
+        "LD_LIBRARY_PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib",
+        "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "RUSTDOC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustdoc",
+        "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "TRNM_WORKER_DECISIONS_PROFILE": "selfhost"
+      },
+      "local_dependency_roster": [
+        "trnm-types",
+        "trnm-worker-agent",
+        "trnm-worker-task-state-boundary"
+      ],
+      "packages": 186,
+      "registry_manifest_bindings": [
+        {
+          "manifest": {
+            "bytes": 5001,
+            "sha256": "43f306d58209afac8fd535b305716d668fa334e2c27195c1dc6e46eab88bccfc"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstream-1.0.0/Cargo.toml",
+          "name": "anstream",
+          "version": "1.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4166,
+            "sha256": "1464191f3d9cdcddee83a73a16c7cee7e48dba818248b3fd4273757fbed4407e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-1.0.14/Cargo.toml",
+          "name": "anstyle",
+          "version": "1.0.14"
+        },
+        {
+          "manifest": {
+            "bytes": 4521,
+            "sha256": "fb68a322c2a6df11ca66e0f0fb79b9595e9d2f551eb9e062f44bb47de4c74367"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-parse-1.0.0/Cargo.toml",
+          "name": "anstyle-parse",
+          "version": "1.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4184,
+            "sha256": "478a0950938a0e6eea2bb824607c056c9ac517a45716841fe940b6e3488323b7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-query-1.1.5/Cargo.toml",
+          "name": "anstyle-query",
+          "version": "1.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 4450,
+            "sha256": "be7526c599f7d291150912990e4a70cef1e691c96c300c06c784d310dc00efb3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anstyle-wincon-3.0.11/Cargo.toml",
+          "name": "anstyle-wincon",
+          "version": "3.0.11"
+        },
+        {
+          "manifest": {
+            "bytes": 2608,
+            "sha256": "dc1557f23ac90829bc4cb26366aa1702934c8c2cdcc50ee95b6ea690d4cf786b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/anyhow-1.0.103/Cargo.toml",
+          "name": "anyhow",
+          "version": "1.0.103"
+        },
+        {
+          "manifest": {
+            "bytes": 1581,
+            "sha256": "ed7c832b4250c3be736e040d68688c2b83a5b164a93ef533e61532cbe0d44e99"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/autocfg-1.5.1/Cargo.toml",
+          "name": "autocfg",
+          "version": "1.5.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2041,
+            "sha256": "950ec911574afbf038e970968c9bcd03df0fe56d78eabee157012e54d487cb29"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/base64ct-1.8.3/Cargo.toml",
+          "name": "base64ct",
+          "version": "1.8.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2354,
+            "sha256": "2dae965e757af1d20e7ed3588a2ba33918ae94dcfda7efcab0e1f1a9e8a9fa85"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.11.0/Cargo.toml",
+          "name": "bitflags",
+          "version": "2.11.0"
+        },
+        {
+          "manifest": {
+            "bytes": 917,
+            "sha256": "c76e4bd298cd6223882238449e31939d75613e82757ca87e249df843decf5f9a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.10.4/Cargo.toml",
+          "name": "block-buffer",
+          "version": "0.10.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2345,
+            "sha256": "f21191120ab1d04327657b7125f25b0e3f2bce34af5e921d3c66d24de11d5e60"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/block-buffer-0.12.1/Cargo.toml",
+          "name": "block-buffer",
+          "version": "0.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2342,
+            "sha256": "09836fe1b88b9435bc76325860540b7960423d690258d42550d4775d0103ef27"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-1.8.1/Cargo.toml",
+          "name": "borsh",
+          "version": "1.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1644,
+            "sha256": "ca91356fb5140b22b6c6155baf7562e03f6686eb711a900113ffccf8b6b48430"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/borsh-derive-1.8.1/Cargo.toml",
+          "name": "borsh-derive",
+          "version": "1.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1983,
+            "sha256": "a6d2d81f09f1c739f738032bbcb5ecf4d3ce56d2f75e2e8bae9c753b09a6db4c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bumpalo-3.20.3/Cargo.toml",
+          "name": "bumpalo",
+          "version": "3.20.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2520,
+            "sha256": "dc260d0d04b58aea819f8d6762c2feb51e66f8edd77e4e64cc1eac6f447a8143"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/bytes-1.12.1/Cargo.toml",
+          "name": "bytes",
+          "version": "1.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1805,
+            "sha256": "9d24fea2d14fe0d763e2017becf9be4fbb7b88c6d17c4ab28d8d7ff23f452f29"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cc-1.2.59/Cargo.toml",
+          "name": "cc",
+          "version": "1.2.59"
+        },
+        {
+          "manifest": {
+            "bytes": 1239,
+            "sha256": "281d508beb1fe3927cf03d3f2f8c9a5117b1e4fe97ae21b9026cf318e8c35273"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cfg-if-1.0.4/Cargo.toml",
+          "name": "cfg-if",
+          "version": "1.0.4"
+        },
+        {
+          "manifest": {
+            "bytes": 1399,
+            "sha256": "714317efebb5635660abe816709d2a7e5831cd9496bc169d2f898c4bbcf470c1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cfg_aliases-0.2.2/Cargo.toml",
+          "name": "cfg_aliases",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 15155,
+            "sha256": "4c4829a1a916d2c47e3299ca4c3e607721fc62998d2d3628afc10a85f0a8169a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap-4.6.7/Cargo.toml",
+          "name": "clap",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 5037,
+            "sha256": "6713390509693d70b80f30cecf55b09b4cc79d536dbd3252d2cacfb1abca9727"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_builder-4.6.7/Cargo.toml",
+          "name": "clap_builder",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 4289,
+            "sha256": "6055bb6c6476792910d3e50a1edd321fda0bf4ae48e0a2d3cb07e89e4736a676"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_derive-4.6.7/Cargo.toml",
+          "name": "clap_derive",
+          "version": "4.6.7"
+        },
+        {
+          "manifest": {
+            "bytes": 4119,
+            "sha256": "01d043b9d8911420d51b1b21313278cbcdac10cd852e277b25260a458f5f8fee"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/clap_lex-1.1.0/Cargo.toml",
+          "name": "clap_lex",
+          "version": "1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2763,
+            "sha256": "3f91a59940445ae78e4155fc6bd53efaf277f8369a0c6385f0033d986a3455ad"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cmov-0.5.4/Cargo.toml",
+          "name": "cmov",
+          "version": "0.5.4"
+        },
+        {
+          "manifest": {
+            "bytes": 3977,
+            "sha256": "403ea406945c6d350b0a0f6b5c01d5bee1e59d522059884b7f15a0b44c64b579"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/colorchoice-1.0.5/Cargo.toml",
+          "name": "colorchoice",
+          "version": "1.0.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1854,
+            "sha256": "591ac78fc8cd99d8a31110e8cb572534bb9d04af23bc48db855a34d4a6c78569"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/const-oid-0.10.2/Cargo.toml",
+          "name": "const-oid",
+          "version": "0.10.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1836,
+            "sha256": "25160ea4dfa195721d352d42827b882a41f18f4c55fff58e5c3878ecae84ca44"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.2.17/Cargo.toml",
+          "name": "cpufeatures",
+          "version": "0.2.17"
+        },
+        {
+          "manifest": {
+            "bytes": 2958,
+            "sha256": "2e82ee61a94e8ef99197ca59723e9794d0f08363f28bacab680292af6ccdde61"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/cpufeatures-0.3.1/Cargo.toml",
+          "name": "cpufeatures",
+          "version": "0.3.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1359,
+            "sha256": "303682a6a66fdc98de8a011ac275e18c523f1535ed8de2a291a4fcad91de8348"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.1.7/Cargo.toml",
+          "name": "crypto-common",
+          "version": "0.1.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2481,
+            "sha256": "1b47561054dd2fe13246f2f6e19c29eac256269e02c96162fd6efed28247e78a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/crypto-common-0.2.2/Cargo.toml",
+          "name": "crypto-common",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 2740,
+            "sha256": "35aab4982b5099c361e077e7981d3d270b626a7b2e4ad499fa5f28f47e788602"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ctutils-0.4.6/Cargo.toml",
+          "name": "ctutils",
+          "version": "0.4.6"
+        },
+        {
+          "manifest": {
+            "bytes": 3875,
+            "sha256": "b9ffc2227204d95c4c217e2b5c1de6daca08911a9676fcc382a6ceea6da4f877"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-5.1.0/Cargo.toml",
+          "name": "curve25519-dalek",
+          "version": "5.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1002,
+            "sha256": "60d2093fbabea9e72ad1350ae4a616ae56b2592742a64d2bd679a749f7a6bb4d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/curve25519-dalek-derive-0.1.1/Cargo.toml",
+          "name": "curve25519-dalek-derive",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 4147,
+            "sha256": "de18a104d776584ebb3c488debd47c25bcce8f899d924be89615401c84aa2d36"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/der-0.8.3/Cargo.toml",
+          "name": "der",
+          "version": "0.8.3"
+        },
+        {
+          "manifest": {
+            "bytes": 1517,
+            "sha256": "f0cc2fc18c6e7f3533658b9e59d71b55e641e7d8226e5d1b915a5e7c0a1d3f36"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.10.7/Cargo.toml",
+          "name": "digest",
+          "version": "0.10.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2957,
+            "sha256": "59c4f2cba7e34831c87e8f4844718d91d0f276af7bd192de76fda7d5a8978eb9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/digest-0.11.3/Cargo.toml",
+          "name": "digest",
+          "version": "0.11.3"
+        },
+        {
+          "manifest": {
+            "bytes": 3104,
+            "sha256": "7adbaf0eaff63f763bdfaaf6fe82bf3f7e2ef9352e0fba1f7b37cefb610ea06a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-3.0.0/Cargo.toml",
+          "name": "ed25519",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4331,
+            "sha256": "956ebf89493683eebfba8fc50659ce561f70c5ed93524ee98ece80555e02d042"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ed25519-dalek-3.0.0/Cargo.toml",
+          "name": "ed25519-dalek",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 946,
+            "sha256": "92fcf6d8b32d99f40a5053b9026e417c958d6f5f19581c632d675211b7eeb9f9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/equivalent-1.0.2/Cargo.toml",
+          "name": "equivalent",
+          "version": "1.0.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1632,
+            "sha256": "a25f16ccaa127602fc0cc9d1c80186619a0b8f42331a27b6f04b6bfa4aa29de2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/errno-0.3.14/Cargo.toml",
+          "name": "errno",
+          "version": "0.3.14"
+        },
+        {
+          "manifest": {
+            "bytes": 852,
+            "sha256": "1eefc77c1092c098db3822fd01220a0015a1e3851320a953665823fb9b46b4c1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fallible-iterator-0.3.0/Cargo.toml",
+          "name": "fallible-iterator",
+          "version": "0.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 840,
+            "sha256": "9af8cd50237f6a32a46ae7d0f3d39555dc7cdb97b247535c191582a4a299d58c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fallible-streaming-iterator-0.1.9/Cargo.toml",
+          "name": "fallible-streaming-iterator",
+          "version": "0.1.9"
+        },
+        {
+          "manifest": {
+            "bytes": 1983,
+            "sha256": "300d90d57922b41007ef4849f1e4defbce4f835e06aba11289b5d4f7d15c5267"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fastrand-2.3.0/Cargo.toml",
+          "name": "fastrand",
+          "version": "2.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1041,
+            "sha256": "7dc5000b7529a87112331c18d477663fee54bc4a3ea9b4b2b8a9faa62107fe08"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fiat-crypto-0.3.0/Cargo.toml",
+          "name": "fiat-crypto",
+          "version": "0.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1175,
+            "sha256": "1162710613011a622ba62b035b570cc13584516082f9cf579cfaf2f144a77a76"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/find-msvc-tools-0.1.9/Cargo.toml",
+          "name": "find-msvc-tools",
+          "version": "0.1.9"
+        },
+        {
+          "manifest": {
+            "bytes": 1490,
+            "sha256": "73f8a9098a796d870371f47aaace67ba93a1786b7d54f93c1122223dced77ea3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/foldhash-0.1.5/Cargo.toml",
+          "name": "foldhash",
+          "version": "0.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1551,
+            "sha256": "0a76cc29da1c33f4bdb505f5828ecdc20859c4cb9faa402e000f5f10511a27cc"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/foldhash-0.2.0/Cargo.toml",
+          "name": "foldhash",
+          "version": "0.2.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1210,
+            "sha256": "c47bb59c1d58dc1eb439331bb140e3a4174370f83b0f0b702d41eb64b27cda3f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/fs2-0.4.3/Cargo.toml",
+          "name": "fs2",
+          "version": "0.4.3"
+        },
+        {
+          "manifest": {
+            "bytes": 1584,
+            "sha256": "4b5daed75505275d11f4854dd9172f910da61d9856ca2936d95e2e6e0c9040e4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/generic-array-0.14.7/Cargo.toml",
+          "name": "generic-array",
+          "version": "0.14.7"
+        },
+        {
+          "manifest": {
+            "bytes": 2823,
+            "sha256": "032d84ffe843860402ec2339ae4179be20fd6f432109e595a3fa83be54893ec7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.2.17/Cargo.toml",
+          "name": "getrandom",
+          "version": "0.2.17"
+        },
+        {
+          "manifest": {
+            "bytes": 5110,
+            "sha256": "002ff7c091117de52e339a38db3e3ce6356caec3d693e6f427e02d129278b36b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/getrandom-0.4.2/Cargo.toml",
+          "name": "getrandom",
+          "version": "0.4.2"
+        },
+        {
+          "manifest": {
+            "bytes": 3019,
+            "sha256": "32bc47a47ae4759fd559ca2cbb43a597f679ff4ebcfa67c850794cc4cd52aea5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.15.5/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.15.5"
+        },
+        {
+          "manifest": {
+            "bytes": 3295,
+            "sha256": "e5cbc66eeb71d7544bcbbda22065478c5ea270dd620fbcc6d9757e7b18485d47"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.16.1/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.16.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3847,
+            "sha256": "afcb0e62d498f756bd4ddf69785c8282d01ee4fa40016158c7eac12ceb302f8c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashbrown-0.17.1/Cargo.toml",
+          "name": "hashbrown",
+          "version": "0.17.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1546,
+            "sha256": "d6c3b754effe5db64444c53cbaa28b6d3b65641cdabdd95de09b73f929ff58ce"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hashlink-0.12.2/Cargo.toml",
+          "name": "hashlink",
+          "version": "0.12.2"
+        },
+        {
+          "manifest": {
+            "bytes": 892,
+            "sha256": "db0e63b72de157a2f5194458b73b6542c3f4e17e33ab34a71d0260bfc035467e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/heck-0.5.0/Cargo.toml",
+          "name": "heck",
+          "version": "0.5.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1578,
+            "sha256": "85a822957796d1aa30bd28d695fae3dc86ca8832d6879a8f71e323cc4a130174"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hex-0.4.3/Cargo.toml",
+          "name": "hex",
+          "version": "0.4.3"
+        },
+        {
+          "manifest": {
+            "bytes": 3146,
+            "sha256": "0f4ca21a2707a25425c1b7f8977a7534bd350c0c650cdea4c49497397a5a8aa8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/hybrid-array-0.4.15/Cargo.toml",
+          "name": "hybrid-array",
+          "version": "0.4.15"
+        },
+        {
+          "manifest": {
+            "bytes": 1265,
+            "sha256": "b5764ff265168377e59fc2676a6be6183d70a2eb95b300fdb6cab379b60c5b80"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/id-arena-2.3.0/Cargo.toml",
+          "name": "id-arena",
+          "version": "2.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3009,
+            "sha256": "f25fa87a4c75fa1bb0c6867814ccae5c32c3657dd036d1e71c6a60f1676da344"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/indexmap-2.13.1/Cargo.toml",
+          "name": "indexmap",
+          "version": "2.13.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3922,
+            "sha256": "2aaf3bc62750cad372b84b8fb6a8413a6af7c97c2aff3e1ee01124095291ed06"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/is_terminal_polyfill-1.70.2/Cargo.toml",
+          "name": "is_terminal_polyfill",
+          "version": "1.70.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1669,
+            "sha256": "894c215e4e7e973b556b0e9627bf9b6a719a043fac9b5af9838660816392a09f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/itoa-1.0.18/Cargo.toml",
+          "name": "itoa",
+          "version": "1.0.18"
+        },
+        {
+          "manifest": {
+            "bytes": 2340,
+            "sha256": "cdd44598eabfed5a9ada1ab03c32445c2f895389997454e3f9901d4bb05db9c2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/js-sys-0.3.106/Cargo.toml",
+          "name": "js-sys",
+          "version": "0.3.106"
+        },
+        {
+          "manifest": {
+            "bytes": 2645,
+            "sha256": "a059fa772f385e2e5929da96fea33916f1f4984e457beaf5919acf42019f076a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/keccak-0.2.2/Cargo.toml",
+          "name": "keccak",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1291,
+            "sha256": "9ce8fd06739a8790247a621ace591117d6b9e8eec9072596a27b0122fa87a2c8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/leb128fmt-0.1.0/Cargo.toml",
+          "name": "leb128fmt",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 6241,
+            "sha256": "4b2a21483db781614abe102f674b8f698fd2f4d45a437da0a9fa0a2e0fc2277f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/libc-0.2.184/Cargo.toml",
+          "name": "libc",
+          "version": "0.2.184"
+        },
+        {
+          "manifest": {
+            "bytes": 2641,
+            "sha256": "3fb7e11b7b71251e7e360511000befe692e5aee8d31415d477774f060577bb15"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/Cargo.toml",
+          "name": "libsqlite3-sys",
+          "version": "0.39.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2294,
+            "sha256": "1d24fe227d87b23fc5220ddf2ca4708e5e0d794a3f77961b71cd8140bf33faa5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/linux-raw-sys-0.12.1/Cargo.toml",
+          "name": "linux-raw-sys",
+          "version": "0.12.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2813,
+            "sha256": "1471858c37a27ccb84d7274816ead00082c0e4acbbb28acc547a6329e3bdaf22"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/log-0.4.29/Cargo.toml",
+          "name": "log",
+          "version": "0.4.29"
+        },
+        {
+          "manifest": {
+            "bytes": 1833,
+            "sha256": "c7b2adc5a5bb44a0ec872026b063b7f9c81ee39b9ee8085f6d150bcb9683a4b4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/memchr-2.8.0/Cargo.toml",
+          "name": "memchr",
+          "version": "2.8.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4347,
+            "sha256": "8af8ec5dcb78ff9b31eb22f71a9068ee20307146283aa107fef33e9217ad4b0e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/ml-dsa-0.1.1/Cargo.toml",
+          "name": "ml-dsa",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3190,
+            "sha256": "eb3383630b860c8598b24b4e45b185d8aecc4b4a05c4de6b8b89f87f0ce7670d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/module-lattice-0.2.3/Cargo.toml",
+          "name": "module-lattice",
+          "version": "0.2.3"
+        },
+        {
+          "manifest": {
+            "bytes": 2961,
+            "sha256": "f70a6f4e89f0347208d6d430e99454e295c41ee7dd93808f21fe041817301dbf"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/nix-0.30.1/Cargo.toml",
+          "name": "nix",
+          "version": "0.30.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1296,
+            "sha256": "dd701a0da6cce7e6e047cc944b2330f3c5e48cd64329e10942ea7d9299d435be"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/num-traits-0.2.19/Cargo.toml",
+          "name": "num-traits",
+          "version": "0.2.19"
+        },
+        {
+          "manifest": {
+            "bytes": 2542,
+            "sha256": "87e5b7ee438abdef12e46386e86370f54ad70cabdcf949556b9ef012a9da9587"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell-1.21.4/Cargo.toml",
+          "name": "once_cell",
+          "version": "1.21.4"
+        },
+        {
+          "manifest": {
+            "bytes": 3959,
+            "sha256": "3d7e8253c14f4183fc12c849b31a21a811ece9ceb492e8bfb136958a36841404"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/once_cell_polyfill-1.70.2/Cargo.toml",
+          "name": "once_cell_polyfill",
+          "version": "1.70.2"
+        },
+        {
+          "manifest": {
+            "bytes": 3671,
+            "sha256": "7571449407274ea85dd60e16e2d7af169a8f559d135462fcb318dc6b3f34b81d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/pkcs8-0.11.0/Cargo.toml",
+          "name": "pkcs8",
+          "version": "0.11.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1165,
+            "sha256": "19b7808a36b6f42c812ba154cdd7b48347511158a7f69f52bcf2c4d073ee4a37"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/pkg-config-0.3.32/Cargo.toml",
+          "name": "pkg-config",
+          "version": "0.3.32"
+        },
+        {
+          "manifest": {
+            "bytes": 2116,
+            "sha256": "fadc7182205c8cebaea0545496490a549f3d102d17d7b13ae26b2f6c24828a0b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/prettyplease-0.2.37/Cargo.toml",
+          "name": "prettyplease",
+          "version": "0.2.37"
+        },
+        {
+          "manifest": {
+            "bytes": 1441,
+            "sha256": "e67f9a551770d5e0eea15db9977f257f390ae893068b1cc6425a0a87ac314bb3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro-crate-3.5.0/Cargo.toml",
+          "name": "proc-macro-crate",
+          "version": "3.5.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2460,
+            "sha256": "7408af188c9656c1c2a6012f61026df0e2dfc0275e0edf1e01f1d59b3e39c194"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/proc-macro2-1.0.106/Cargo.toml",
+          "name": "proc-macro2",
+          "version": "1.0.106"
+        },
+        {
+          "manifest": {
+            "bytes": 1753,
+            "sha256": "baa198cfd5e82e453e6b8d9bd5435b7a79289edf86f276fc578ee726d39cc870"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/quote-1.0.45/Cargo.toml",
+          "name": "quote",
+          "version": "1.0.45"
+        },
+        {
+          "manifest": {
+            "bytes": 1548,
+            "sha256": "a021f9fb0645cc5de5770cf7f41594c1deff4b388eca933b289752aa52666829"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/r-efi-6.0.0/Cargo.toml",
+          "name": "r-efi",
+          "version": "6.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1489,
+            "sha256": "4ff4becbb9ef65154f4840262f8d0cffa97d97a265b994b9d53f53925bdd3578"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rand_core-0.10.1/Cargo.toml",
+          "name": "rand_core",
+          "version": "0.10.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1353,
+            "sha256": "2134b8f37e904ca9ed6ae7fb8ffde7e6e93089188dd2378670ccd0af0c468861"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rsqlite-vfs-0.1.1/Cargo.toml",
+          "name": "rsqlite-vfs",
+          "version": "0.1.1"
+        },
+        {
+          "manifest": {
+            "bytes": 7544,
+            "sha256": "8a18d2cfc64f75140c5d23633bbd2bbbc77d719a0c3d844f8929cd6bc319f9ed"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/Cargo.toml",
+          "name": "rusqlite",
+          "version": "0.41.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1108,
+            "sha256": "c7d1d07fcb4f604eac7c2f9ad1262f93c81f2e45c6be6031de2d83da5ab59ccb"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustc_version-0.4.1/Cargo.toml",
+          "name": "rustc_version",
+          "version": "0.4.1"
+        },
+        {
+          "manifest": {
+            "bytes": 10263,
+            "sha256": "43d4bcaf19bf857aaa17ada056e7561a50abdcb3201a1722770948ce050c77cb"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustix-1.1.6/Cargo.toml",
+          "name": "rustix",
+          "version": "1.1.6"
+        },
+        {
+          "manifest": {
+            "bytes": 1817,
+            "sha256": "fc211ccd64d3ad59a0715c1a6f8cbfbbd83045f644194394595d16646eee9947"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/rustversion-1.0.23/Cargo.toml",
+          "name": "rustversion",
+          "version": "1.0.23"
+        },
+        {
+          "manifest": {
+            "bytes": 2015,
+            "sha256": "854e6f7d112ba94c71abc96b4bed9f4015241ebbb7f1738af40aedc96b1d1827"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/semver-1.0.27/Cargo.toml",
+          "name": "semver",
+          "version": "1.0.27"
+        },
+        {
+          "manifest": {
+            "bytes": 1969,
+            "sha256": "6883caefd46e86eb15d22d3a6d274ad304c5e7934ab70eb58d81b7c4a29ef9db"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde-1.0.229/Cargo.toml",
+          "name": "serde",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 1950,
+            "sha256": "c6049e170e4f7c2b48749fefab59db583bfac4e466cde6d0c53e4f49bc5044f7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/Cargo.toml",
+          "name": "serde_core",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 2094,
+            "sha256": "d2581160ffa61baa386f882e08b0db20051dc3c782a82268d6473998b61c926e"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_derive-1.0.229/Cargo.toml",
+          "name": "serde_derive",
+          "version": "1.0.229"
+        },
+        {
+          "manifest": {
+            "bytes": 3118,
+            "sha256": "65dabeea0112c066ff16c6d93142c4a08c01396f4e99a27d9255d19974eaeb73"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.149/Cargo.toml",
+          "name": "serde_json",
+          "version": "1.0.149"
+        },
+        {
+          "manifest": {
+            "bytes": 1951,
+            "sha256": "f5b86209df69360114aaee67a66c3fcd31d8c840b8f34b9ad383aacd63cd15da"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.10.9/Cargo.toml",
+          "name": "sha2",
+          "version": "0.10.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2099,
+            "sha256": "a2eb64ea4fa73cd686f453b7428c415dad6dda57c4e0b6825ffc6f6d765dcc05"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-0.11.1/Cargo.toml",
+          "name": "sha2",
+          "version": "0.11.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1099,
+            "sha256": "2e9b996d8c49f3280b77b4eba9b65b86f89fc8efbb1173303ceb6ec516209ef4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sha2-asm-0.6.4/Cargo.toml",
+          "name": "sha2-asm",
+          "version": "0.6.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2703,
+            "sha256": "b639b7245b417b4fd3c137944e10552425352dbaec80b597eead2c9ba32f607c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shake-0.1.0/Cargo.toml",
+          "name": "shake",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 801,
+            "sha256": "8d50da7b12aec7d56769f1abac730f8d3f57b2aeefde75d43faa8185775d02d1"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shell-escape-0.1.5/Cargo.toml",
+          "name": "shell-escape",
+          "version": "0.1.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1074,
+            "sha256": "d7eb8c4bce681b4dd1dfc2c98c649754390775f38f4796d491948ddbb53aa2ef"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/shlex-1.3.0/Cargo.toml",
+          "name": "shlex",
+          "version": "1.3.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2436,
+            "sha256": "758bad4841d2eaf9f6d79464d99039ef6a96d6bee3c1065b933f682df418e734"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/signature-3.0.0/Cargo.toml",
+          "name": "signature",
+          "version": "3.0.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2250,
+            "sha256": "23b775d343d15c7c212134c69a791d75fcdfb4527224b20daf401b494dd4f0c9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/smallvec-1.15.1/Cargo.toml",
+          "name": "smallvec",
+          "version": "1.15.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2524,
+            "sha256": "74daff26668d8359ccc05e370c53ce83bb59d1411eb1dd6986e7f97648287319"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/socket2-0.6.1/Cargo.toml",
+          "name": "socket2",
+          "version": "0.6.1"
+        },
+        {
+          "manifest": {
+            "bytes": 3176,
+            "sha256": "3844b342ac20f71540c199a58f91dd751499cbe1cbbd9001d8d8669bb16d6329"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/spki-0.8.1/Cargo.toml",
+          "name": "spki",
+          "version": "0.8.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2306,
+            "sha256": "ad08b71a941a200c83237dd071cf32c0c2a411c2606c29f3d522680a411b4f23"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sponge-cursor-0.1.0/Cargo.toml",
+          "name": "sponge-cursor",
+          "version": "0.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1788,
+            "sha256": "09f13e5f5d3e2cb866577f1fc84cf02995b9c2255858c8080989510eb83d8741"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/sqlite-wasm-rs-0.5.5/Cargo.toml",
+          "name": "sqlite-wasm-rs",
+          "version": "0.5.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1144,
+            "sha256": "e74cc8f9ab1f8680c26aebab519e3fbda7521eebd1e8fdcebdfc2e1bf138a875"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/strsim-0.11.1/Cargo.toml",
+          "name": "strsim",
+          "version": "0.11.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1532,
+            "sha256": "a3b9aefa358b0cd742de62e880ea080414ead838847a95892acaa58575dfc4cf"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/subtle-2.6.1/Cargo.toml",
+          "name": "subtle",
+          "version": "2.6.1"
+        },
+        {
+          "manifest": {
+            "bytes": 5007,
+            "sha256": "43affc9aa6ba5823974fb5ffe300e0f94e29a3f39e4da3dbacaab2e5138e82b5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-2.0.117/Cargo.toml",
+          "name": "syn",
+          "version": "2.0.117"
+        },
+        {
+          "manifest": {
+            "bytes": 4938,
+            "sha256": "b6f7f6069d92142d3e294f84855a68049bebc5b886c557ed4ae980ddbc866e1c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/syn-3.0.9/Cargo.toml",
+          "name": "syn",
+          "version": "3.0.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2321,
+            "sha256": "4ffd8ce684ce8f34075633101c8e627761387b5e66e5efe95010b0aa1414bf1b"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/tempfile-3.27.0/Cargo.toml",
+          "name": "tempfile",
+          "version": "3.27.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2217,
+            "sha256": "d169d8e8b0ec46a191410fbaa6bac609204a411d770a22cb7afbaf71facef6a9"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-1.0.69/Cargo.toml",
+          "name": "thiserror",
+          "version": "1.0.69"
+        },
+        {
+          "manifest": {
+            "bytes": 2433,
+            "sha256": "4ab1fdd3cba041dbaa5b813dff268978a93b1542dcc31935fb903772cc700a47"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-2.0.21/Cargo.toml",
+          "name": "thiserror",
+          "version": "2.0.21"
+        },
+        {
+          "manifest": {
+            "bytes": 1184,
+            "sha256": "bffd948b1f0555744e242e035597a6c706a4f795986e2650a4bb193df5bf840d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-impl-1.0.69/Cargo.toml",
+          "name": "thiserror-impl",
+          "version": "1.0.69"
+        },
+        {
+          "manifest": {
+            "bytes": 1470,
+            "sha256": "cc5e3660d65270da1302d5b24cbefb50b4993b258d344a9ac9b4b69a612aa27f"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/thiserror-impl-2.0.21/Cargo.toml",
+          "name": "thiserror-impl",
+          "version": "2.0.21"
+        },
+        {
+          "manifest": {
+            "bytes": 4301,
+            "sha256": "97287a69ce6e80e64f90577d254185694042c91903c908001e8c3073e00bea3d"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_datetime-1.1.1+spec-1.1.0/Cargo.toml",
+          "name": "toml_datetime",
+          "version": "1.1.1+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 5568,
+            "sha256": "5e8e0dc898e703e55632c72b3bc1a27bdff28659d511b4da1e5ed03c0008a874"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_edit-0.25.13+spec-1.1.0/Cargo.toml",
+          "name": "toml_edit",
+          "version": "0.25.13+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4527,
+            "sha256": "23bf7bc66a7090d0048555ec05a81216a5d335e5648952d7fb266c7529a7ad90"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/toml_parser-1.1.3+spec-1.1.0/Cargo.toml",
+          "name": "toml_parser",
+          "version": "1.1.3+spec-1.1.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1697,
+            "sha256": "00785a81eae34b3298dfdde78a6bd96fe3ec000de46edd509bd13b7cab7a9870"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/typenum-1.20.1/Cargo.toml",
+          "name": "typenum",
+          "version": "1.20.1"
+        },
+        {
+          "manifest": {
+            "bytes": 2072,
+            "sha256": "0bb9c0e006a21355cb85c7df72e78dd8ba6fffbb7dc3f1e7a4c19af53cd354da"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-ident-1.0.24/Cargo.toml",
+          "name": "unicode-ident",
+          "version": "1.0.24"
+        },
+        {
+          "manifest": {
+            "bytes": 1518,
+            "sha256": "030ed8e60fcd73b831f174ab2df10e0f913d5d1476909c92aee26849323370f3"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/unicode-xid-0.2.6/Cargo.toml",
+          "name": "unicode-xid",
+          "version": "0.2.6"
+        },
+        {
+          "manifest": {
+            "bytes": 1156,
+            "sha256": "ab073da31fea03203d8e78d4d1169905474f9c9e37fa17d734c65f8e67f72c39"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/utf8parse-0.2.2/Cargo.toml",
+          "name": "utf8parse",
+          "version": "0.2.2"
+        },
+        {
+          "manifest": {
+            "bytes": 1100,
+            "sha256": "033f71986b9ec8b8d1fcef7fa8c2c02abafb5655e10b1bbe405b9465e80108b4"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/vcpkg-0.2.15/Cargo.toml",
+          "name": "vcpkg",
+          "version": "0.2.15"
+        },
+        {
+          "manifest": {
+            "bytes": 1049,
+            "sha256": "399ea74400a173c02eabe91cb9487d0cf351117857a5d2ebc6231f0efde67681"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/version_check-0.9.5/Cargo.toml",
+          "name": "version_check",
+          "version": "0.9.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1453,
+            "sha256": "b7125bf2e61f202c7f3074892ab58b5bbc66893026fb0dea17dadae1ad84f0d5"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wait-timeout-0.2.1/Cargo.toml",
+          "name": "wait-timeout",
+          "version": "0.2.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1386,
+            "sha256": "25915be68a3057b798a4a6d4e5ceef36047e03bf0353d3f2a99236cd23e410db"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasi-0.11.1+wasi-snapshot-preview1/Cargo.toml",
+          "name": "wasi",
+          "version": "0.11.1+wasi-snapshot-preview1"
+        },
+        {
+          "manifest": {
+            "bytes": 2087,
+            "sha256": "df5f20155009f7a858d67af7755ba85c925b0174559abc8723ec3c97ca6629df"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasip2-1.0.2+wasi-0.2.9/Cargo.toml",
+          "name": "wasip2",
+          "version": "1.0.2+wasi-0.2.9"
+        },
+        {
+          "manifest": {
+            "bytes": 2019,
+            "sha256": "8c68ba791448b5727fb665a4faf8d344494f5dee1f099cd1df8300bd08f48b50"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasip3-0.4.0+wasi-0.3.0-rc-2026-01-06/Cargo.toml",
+          "name": "wasip3",
+          "version": "0.4.0+wasi-0.3.0-rc-2026-01-06"
+        },
+        {
+          "manifest": {
+            "bytes": 2997,
+            "sha256": "96843908592c36f81e731f634488401256cc45e23edbf6543895b2bd79813b32"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 1950,
+            "sha256": "a5d61198c3fc14bdf36f57f0e6bffedc824570358329cd4059693471cff958f8"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-macro",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 2070,
+            "sha256": "c17f86106f0dd0d2afb678740fccee4b867f62dd1a4fdd3bf22d1f25eadfe11c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-macro-support-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-macro-support",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 1823,
+            "sha256": "0c881c48b419371c15f715f2909ed2e5291601e33e9fd87a356a3d9eb998e611"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-bindgen-shared-0.2.129/Cargo.toml",
+          "name": "wasm-bindgen-shared",
+          "version": "0.2.129"
+        },
+        {
+          "manifest": {
+            "bytes": 2527,
+            "sha256": "5918b239d623f4de620208510e5f6f98238d5f381dc6a26e9a4726b48d1436ae"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-encoder-0.244.0/Cargo.toml",
+          "name": "wasm-encoder",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3074,
+            "sha256": "6664f62d0bc39281f4cf2f00e06cd411b58fcd72e7322c03717826cbfaf1c5ac"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasm-metadata-0.244.0/Cargo.toml",
+          "name": "wasm-metadata",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3424,
+            "sha256": "44fa0c6cd610439798dadcd0b35cf3ddc05df8f300e3df62713317d4e111c659"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wasmparser-0.244.0/Cargo.toml",
+          "name": "wasmparser",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 7144,
+            "sha256": "d25b7c71c515a1869c75b3ff957bf845386bec03bcb407532e3726919f0b36c7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-0.3.9/Cargo.toml",
+          "name": "winapi",
+          "version": "0.3.9"
+        },
+        {
+          "manifest": {
+            "bytes": 948,
+            "sha256": "9652222664ffc7e2a26fdcdebdce0917a455b39d8fbcbf451bf0b011a3067bf7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-i686-pc-windows-gnu-0.4.0/Cargo.toml",
+          "name": "winapi-i686-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        {
+          "manifest": {
+            "bytes": 952,
+            "sha256": "a88605a11db5def9b6cf73398e83b3edb72228cb43ea935729fac5cd33cec22c"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winapi-x86_64-pc-windows-gnu-0.4.0/Cargo.toml",
+          "name": "winapi-x86_64-pc-windows-gnu",
+          "version": "0.4.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1053,
+            "sha256": "abf0b74b168ec7d7c600f44eb90502c47e44480a199b9adc9ec74ea990605707"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-link-0.2.1/Cargo.toml",
+          "name": "windows-link",
+          "version": "0.2.1"
+        },
+        {
+          "manifest": {
+            "bytes": 12892,
+            "sha256": "aa08b6b0d5b166fe95ee3e2b6d3956de853140c09486d33367b05d70e4c47aa7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-sys-0.60.2/Cargo.toml",
+          "name": "windows-sys",
+          "version": "0.60.2"
+        },
+        {
+          "manifest": {
+            "bytes": 2219,
+            "sha256": "4d409ff6af2cefe1fea154f20a8a42758806efcb11afcd9b2665188e40962c2a"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows-targets-0.53.5/Cargo.toml",
+          "name": "windows-targets",
+          "version": "0.53.5"
+        },
+        {
+          "manifest": {
+            "bytes": 1167,
+            "sha256": "9ce883210156a0365aba70b2e002e2603580233e8f989433cb7dd16ea2a52cc2"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_aarch64_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_aarch64_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1161,
+            "sha256": "84fa9808eff6f9a8211909bf63957cba796277f63f16bc0a595461595f3fa775"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_aarch64_msvc-0.53.1/Cargo.toml",
+          "name": "windows_aarch64_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1153,
+            "sha256": "de0db004807245aef1740277392774678ae24baa63057d3c6fffd133dbe63b68"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_gnu-0.53.1/Cargo.toml",
+          "name": "windows_i686_gnu",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1161,
+            "sha256": "b603cfa602c233e75859322f81651ea1181e7b5f412e4cfd69e3faf0d2b5b715"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_i686_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1155,
+            "sha256": "8fd07f7e0d0794cd149b8e41c2f279ebc5517621a3d30082b03faaac87150cac"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_i686_msvc-0.53.1/Cargo.toml",
+          "name": "windows_i686_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1157,
+            "sha256": "f0e5d86c89067eccfc351f81bfdab94fbe2a3172f527741379a8a0a6b0e1b9b7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_gnu-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_gnu",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1165,
+            "sha256": "361cb8bf811d54b8387cafef5c11c5eb611a8d039c297fb6fe83c5b2d3d34788"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_gnullvm-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_gnullvm",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1159,
+            "sha256": "6e60ae5f5d58fc727d409e212a09b7a3bb14b77d48d08171af12d9602658ced7"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/windows_x86_64_msvc-0.53.1/Cargo.toml",
+          "name": "windows_x86_64_msvc",
+          "version": "0.53.1"
+        },
+        {
+          "manifest": {
+            "bytes": 7573,
+            "sha256": "cff392f2e5af8a662aed09551f50bbe74eafa5a53dc051c62add73ea82a3cab0"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/winnow-1.0.4/Cargo.toml",
+          "name": "winnow",
+          "version": "1.0.4"
+        },
+        {
+          "manifest": {
+            "bytes": 2285,
+            "sha256": "d1e8b402a3d89bdba12e665298231871b96b3d22f374265145ad51d9e442b461"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-0.51.0/Cargo.toml",
+          "name": "wit-bindgen",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1813,
+            "sha256": "010635b4844a2975e44d42ebf6f3f6daeece2450a50786bdf8ea9c9246fd0ecd"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-core-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-core",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2385,
+            "sha256": "eb96275b9fefa6d375d921bde0d325a8981156cdae045d5f10ffc304c45aaf42"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-rust",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 1468,
+            "sha256": "798a85b724d8b3e9cfe617d5b30216acf5c3accaa3f9d29c93e37562548c4154"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-bindgen-rust-macro-0.51.0/Cargo.toml",
+          "name": "wit-bindgen-rust-macro",
+          "version": "0.51.0"
+        },
+        {
+          "manifest": {
+            "bytes": 4335,
+            "sha256": "8142ea1fdeebc373aa1ef74dbf068351b2995b10ae9629a758dc6ece35f2fffd"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-component-0.244.0/Cargo.toml",
+          "name": "wit-component",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 3322,
+            "sha256": "d7bcbbfa75bb0ee12fb76a45b75af7f4f92af9c3ed6046866a2315efb65773fe"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/wit-parser-0.244.0/Cargo.toml",
+          "name": "wit-parser",
+          "version": "0.244.0"
+        },
+        {
+          "manifest": {
+            "bytes": 2855,
+            "sha256": "71dd9b47dcf1ea92e55517d3543d1524448c76582a0a49d1d4c16c24a09f7cb0"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zeroize-1.9.1/Cargo.toml",
+          "name": "zeroize",
+          "version": "1.9.1"
+        },
+        {
+          "manifest": {
+            "bytes": 1951,
+            "sha256": "08f0f39b8b92d1a11c99d7dcf149455d8430f850cdd67d9b19091b919ca59c85"
+          },
+          "manifest_path": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1/registry/src/index.crates.io-1949cf8c6b5b557f/zmij-1.0.21/Cargo.toml",
+          "name": "zmij",
+          "version": "1.0.21"
+        }
+      ],
+      "registry_packages": 157,
+      "resolve_nodes": 186,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 910646,
+        "sha256": "85bc08e9220655aad8bf87d9ec1693dd63f8b5790e2e00ce02db0a3a8f5344ad"
+      },
+      "workspace_members": 29
+    }
+  },
+  "prior_formal_failure_preserved": true,
+  "root": "/home/qian-qi/chain-hia-913b-index-validation-20261222",
+  "schema": "trnm.worker-actual-qualifier-offline-metadata.v1",
+  "scope": "actual unchanged qualifier environment and metadata prefix only; no Worker build/test/ELF qualification",
+  "source_after_count": 670,
+  "source_count": 670,
+  "source_unchanged": true,
+  "status": "PASS"
+}

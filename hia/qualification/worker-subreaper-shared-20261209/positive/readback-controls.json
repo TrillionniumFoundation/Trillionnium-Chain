@@ -1,0 +1,168 @@
+{
+  "baseline_unchanged": true,
+  "rows": [
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/original/shared-reference.so'",
+      "exception": "FileNotFoundError",
+      "name": "missing-original-library",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/original/shared-reference'",
+      "exception": "FileNotFoundError",
+      "name": "missing-original-executable",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Original actual executable/shared library roster omitted",
+      "exception": "ValueError",
+      "name": "empty-original-commands",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Original compiler family/version changed",
+      "exception": "ValueError",
+      "name": "wrong-original-compiler-version",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/original/dependency-0.command.json'",
+      "exception": "FileNotFoundError",
+      "name": "missing-cargo-execution",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib'",
+      "exception": "FileNotFoundError",
+      "name": "missing-anyhow-dependency",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual retained execution differs: original",
+      "exception": "ValueError",
+      "name": "wrong-case-argv",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual first SET notification omitted or duplicated",
+      "exception": "ValueError",
+      "name": "missing-kernel-notification",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Observed futex did not belong to native shared Once",
+      "exception": "ValueError",
+      "name": "wrong-native-futex-address",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual native W^X split changed",
+      "exception": "ValueError",
+      "name": "writable-executable-native-mapping",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "'NoneType' object is not subscriptable",
+      "exception": "TypeError",
+      "name": "missing-owned-result-lifetime",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual owned fork child execution/lifetime/reap proof differs",
+      "exception": "ValueError",
+      "name": "wrong-fork-wait-status",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Original installation stage/cache/result differs",
+      "exception": "ValueError",
+      "name": "wrong-result-both-observers",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Complete original concurrency/fork phases omitted",
+      "exception": "ValueError",
+      "name": "empty-phase-roster",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Mandatory native source closure omitted",
+      "exception": "ValueError",
+      "name": "empty-native-source-closure",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "'schema'",
+      "exception": "KeyError",
+      "name": "minimal-native-emitter-receipt",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/native/compiler.receipt.json'",
+      "exception": "FileNotFoundError",
+      "name": "missing-held-compiler-execution",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual emitter call roster differs",
+      "exception": "ValueError",
+      "name": "renamed-emitter-controls",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/protocol/repeat-native.stdout.raw'",
+      "exception": "FileNotFoundError",
+      "name": "missing-protocol-raw",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual retained execution differs: repeat-native",
+      "exception": "ValueError",
+      "name": "wrong-protocol-command",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "[Errno 2] No such file or directory: '<mutant>/c-callers/c11'",
+      "exception": "FileNotFoundError",
+      "name": "missing-c-caller",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Complete original/native scenario roster omitted",
+      "exception": "ValueError",
+      "name": "empty-case-roster",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Complete shared native installation image differs",
+      "exception": "ValueError",
+      "name": "changed-image-relabelled",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Unqualified runtime or retirement claim",
+      "exception": "ValueError",
+      "name": "false-whole-worker-claim",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Mandatory actual native inspection-tool identity roster omitted",
+      "exception": "ValueError",
+      "name": "empty-native-inspection-tool-identities",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "'linker_sha256'",
+      "exception": "KeyError",
+      "name": "missing-native-linker-identity",
+      "status": "REFUSED"
+    },
+    {
+      "detail": "Actual owned kernel thread identity absent or unrepresentable",
+      "exception": "ValueError",
+      "name": "zero-initializer-thread-identity",
+      "status": "REFUSED"
+    }
+  ],
+  "status": "PASS"
+}

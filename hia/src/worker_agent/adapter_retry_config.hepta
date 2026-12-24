@@ -1,0 +1,334 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_retry_config_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  total:usize = buffer.len(input)
+  header_size:usize = const() {"value":26}
+  have_header:bool = compare.ge(total,header_size)
+  branch have_header header(input,output,total) malformed()
+block header(hi:readbuf,ho:mutbuf,hn:usize)
+  w_at:usize = const() {"value":0}
+  t_at:usize = const() {"value":1}
+  width:u8 = buffer.load(hi,w_at)
+  tag:u8 = buffer.load(hi,t_at)
+  four:u8 = const() {"value":4}
+  eight:u8 = const() {"value":8}
+  one:u8 = const() {"value":1}
+  narrow:bool = compare.eq(width,four)
+  wide:bool = compare.eq(width,eight)
+  width_ok:bool = bool.or(narrow,wide)
+  tag_ok:bool = compare.le(tag,one)
+  ok:bool = bool.and(width_ok,tag_ok)
+  branch ok numbers(hi,ho,hn,narrow,tag) malformed()
+block numbers(ni:readbuf,no:mutbuf,nn:usize,n32:bool,nt:u8)
+  c_at:usize = const() {"value":2}
+  d_at:usize = const() {"value":10}
+  m_at:usize = const() {"value":18}
+  cli:u64 = call(ni,c_at) {"function":"rc_word"}
+  default:u64 = call(ni,d_at) {"function":"rc_word"}
+  minimum:u64 = call(ni,m_at) {"function":"rc_word"}
+  small_max:u64 = const() {"value":4294967295}
+  large_max:u64 = const() {"value":18446744073709551615}
+  cap:u64 = select(n32,small_max,large_max)
+  bits:u64 = bit.or(cli,default)
+  all_bits:u64 = bit.or(bits,minimum)
+  narrow_ok:bool = compare.le(all_bits,cap)
+  one_tag:u8 = const() {"value":1}
+  present:bool = compare.eq(nt,one_tag)
+  zero:u64 = const() {"value":0}
+  unused_zero:bool = compare.eq(cli,zero)
+  canonical:bool = bool.or(present,unused_zero)
+  shape_ok:bool = bool.and(narrow_ok,canonical)
+  branch shape_ok capacity(ni,no,nn,present,cli,default,minimum,cap) malformed()
+block capacity(ci:readbuf,co:mutbuf,cn:usize,cp:bool,cv:u64,cd:u64,cm:u64,cc:u64)
+  len:usize = buffer.len(co)
+  width_out:usize = const() {"value":8}
+  enough:bool = compare.ge(len,width_out)
+  branch enough precedence(ci,co,cn,cp,cv,cd,cm,cc) insufficient()
+block precedence(pi:readbuf,po:mutbuf,pn:usize,pp:bool,pv:u64,pd:u64,pm:u64,pc:u64)
+  at_minimum:bool = compare.ge(pv,pm)
+  wins:bool = bool.and(pp,at_minimum)
+  branch wins begin_write(po,pv) env(pi,po,pn,pd,pm,pc)
+block env(ei:readbuf,eo:mutbuf,en:usize,ed:u64,em:u64,ec:u64)
+  offset:usize = const() {"value":26}
+  value:u64 = call(ei,offset,en,ed,em,ec) {"function":"rc_resolve_env"}
+  jump begin_write(eo,value)
+block begin_write(bo:mutbuf,bv:u64)
+  zero_at:usize = const() {"value":0}
+  jump write(bo,zero_at,bv)
+block write(wo:mutbuf,wp:usize,wv:u64)
+  byte:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,wp,byte)
+  out_step:usize = const() {"value":1}
+  next:usize = int.add.wrap(wp,out_step)
+  end:usize = const() {"value":8}
+  done:bool = compare.eq(next,end)
+  out_bits:u64 = const() {"value":8}
+  remaining:u64 = int.shr.checked(wv,out_bits)
+  branch done success() write(wo,next,remaining)
+block success()
+  return_ok:u32 = const() {"value":0}
+  ret(return_ok)
+block malformed()
+  bad:u32 = const() {"value":1}
+  ret(bad)
+block insufficient()
+  small:u32 = const() {"value":2}
+  ret(small)
+end
+
+fn rc_word(r:readbuf,start:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:usize)
+  eight:usize = const() {"value":8}
+  end:usize = int.add.wrap(start,eight)
+  zero:u64 = const() {"value":0}
+  jump next(r,start,end,zero)
+block next(ri:readbuf,rs:usize,rp:usize,rv:u64)
+  one:usize = const() {"value":1}
+  prior:usize = int.sub.wrap(rp,one)
+  raw:u8 = buffer.load(ri,prior)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  eight_bits:u64 = const() {"value":8}
+  shift:u64 = int.shl.checked(rv,eight_bits)
+  value:u64 = bit.or(shift,byte)
+  done:bool = compare.eq(prior,rs)
+  branch done finish(value) next(ri,rs,prior,value)
+block finish(fv:u64)
+  ret(fv)
+end
+
+fn rc_resolve_env(r:readbuf,start:usize,end:usize,default:u64,minimum:u64,cap:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,start:usize,end:usize,default:u64,minimum:u64,cap:u64)
+  jump leading(r,start,end,default,minimum,cap)
+block leading(li:readbuf,lp:usize,le:usize,ld:u64,lm:u64,lc:u64)
+  absent:bool = compare.eq(lp,le)
+  branch absent result(ld) lead_byte(li,lp,le,ld,lm,lc)
+block lead_byte(bi:readbuf,bp:usize,be:usize,bd:u64,bm:u64,bc:u64)
+  trim:usize = call(bi,bp,be) {"function":"rc_trim"}
+  zero:usize = const() {"value":0}
+  has_trim:bool = compare.ne(trim,zero)
+  advance:usize = int.add.wrap(bp,trim)
+  branch has_trim leading(bi,advance,be,bd,bm,bc) begin_digits(bi,bp,be,bd,bm,bc)
+block begin_digits(gi:readbuf,gp:usize,ge:usize,gd:u64,gm:u64,gc:u64)
+  first:u8 = buffer.load(gi,gp)
+  plus:u8 = const() {"value":43}
+  has_plus:bool = compare.eq(first,plus)
+  one:usize = const() {"value":1}
+  after_plus:usize = int.add.wrap(gp,one)
+  parse_start:usize = select(has_plus,after_plus,gp)
+  ten:u64 = const() {"value":10}
+  cutoff:u64 = int.div.checked(gc,ten)
+  cutoff_ten:u64 = int.mul.wrap(cutoff,ten)
+  max_digit:u64 = int.sub.wrap(gc,cutoff_ten)
+  empty:bool = compare.eq(parse_start,ge)
+  branch empty result(gd) first_digit(gi,parse_start,ge,gd,gm,cutoff,max_digit)
+block first_digit(fi:readbuf,fp:usize,fe:usize,fd:u64,fm:u64,fc:u64,fl:u64)
+  raw:u8 = buffer.load(fi,fp)
+  ascii_zero:u8 = const() {"value":48}
+  ascii_nine:u8 = const() {"value":57}
+  lower:bool = compare.ge(raw,ascii_zero)
+  upper:bool = compare.le(raw,ascii_nine)
+  is_digit:bool = bool.and(lower,upper)
+  initial:u64 = const() {"value":0}
+  branch is_digit digit(fi,fp,fe,fd,fm,fc,fl,initial,raw) result(fd)
+block scan(si:readbuf,sp:usize,se:usize,sd:u64,sm:u64,sc:u64,sl:u64,sv:u64)
+  done:bool = compare.eq(sp,se)
+  branch done accept(sv,sm,sd) classify(si,sp,se,sd,sm,sc,sl,sv)
+block classify(ci:readbuf,cp:usize,ce:usize,cd:u64,cm:u64,cc:u64,cl:u64,cv:u64)
+  raw_digit:u8 = buffer.load(ci,cp)
+  first_ascii:u8 = const() {"value":48}
+  last_ascii:u8 = const() {"value":57}
+  ge_digit:bool = compare.ge(raw_digit,first_ascii)
+  le_digit:bool = compare.le(raw_digit,last_ascii)
+  matched:bool = bool.and(ge_digit,le_digit)
+  branch matched digit(ci,cp,ce,cd,cm,cc,cl,cv,raw_digit) trim_tail(ci,cp,ce,cd,cm,cv)
+block digit(di:readbuf,dp:usize,de:usize,dd:u64,dm:u64,dc:u64,dl:u64,dv:u64,dr:u8)
+  digit_base:u8 = const() {"value":48}
+  raw_value:u8 = int.sub.wrap(dr,digit_base)
+  value:u64 = int.cast(raw_value) {"mode":"wrap"}
+  below:bool = compare.lt(dv,dc)
+  same:bool = compare.eq(dv,dc)
+  digit_fits:bool = compare.le(value,dl)
+  exact:bool = bool.and(same,digit_fits)
+  fits:bool = bool.or(below,exact)
+  ten_scale:u64 = const() {"value":10}
+  scaled:u64 = int.mul.wrap(dv,ten_scale)
+  number:u64 = int.add.wrap(scaled,value)
+  one_step:usize = const() {"value":1}
+  next:usize = int.add.wrap(dp,one_step)
+  branch fits scan(di,next,de,dd,dm,dc,dl,number) result(dd)
+block trim_tail(ti:readbuf,tp:usize,te:usize,td:u64,tm:u64,tv:u64)
+  trailing:usize = call(ti,tp,te) {"function":"rc_trim"}
+  no_trim:usize = const() {"value":0}
+  invalid:bool = compare.eq(trailing,no_trim)
+  next_trim:usize = int.add.wrap(tp,trailing)
+  branch invalid result(td) tail_check(ti,next_trim,te,td,tm,tv)
+block tail_check(ki:readbuf,kp:usize,ke:usize,kd:u64,km:u64,kv:u64)
+  complete:bool = compare.eq(kp,ke)
+  branch complete accept(kv,km,kd) trim_tail(ki,kp,ke,kd,km,kv)
+block accept(av:u64,am:u64,ad:u64)
+  sufficient:bool = compare.ge(av,am)
+  chosen:u64 = select(sufficient,av,ad)
+  ret(chosen)
+block result(rv:u64)
+  ret(rv)
+end
+
+fn rc_trim(r:readbuf,at:usize,end:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize,end:usize)
+  b:u8 = buffer.load(r,at)
+  ascii_limit:u8 = const() {"value":128}
+  ascii:bool = compare.lt(b,ascii_limit)
+  branch ascii ascii_trim(b) check_two(r,at,end,b)
+block ascii_trim(a:u8)
+  tab:u8 = const() {"value":9}
+  cr:u8 = const() {"value":13}
+  space:u8 = const() {"value":32}
+  low:bool = compare.ge(a,tab)
+  high:bool = compare.le(a,cr)
+  control:bool = bool.and(low,high)
+  gap:bool = compare.eq(a,space)
+  trimmed:bool = bool.or(control,gap)
+  one:usize = const() {"value":1}
+  branch trimmed returned(one) not_trim()
+block check_two(ri:readbuf,ra:usize,re:usize,rb:u8)
+  left:usize = int.sub.wrap(re,ra)
+  two:usize = const() {"value":2}
+  enough_two:bool = compare.ge(left,two)
+  branch enough_two second(ri,ra,left,rb) not_trim()
+block second(si:readbuf,sa:usize,sl:usize,sb:u8)
+  one_idx:usize = const() {"value":1}
+  second_idx:usize = int.add.wrap(sa,one_idx)
+  raw2:u8 = buffer.load(si,second_idx)
+  pfx:u8 = const() {"value":192}
+  cont:u8 = const() {"value":128}
+  bits:u8 = bit.and(raw2,pfx)
+  good:bool = compare.eq(bits,cont)
+  branch good select_width(si,sa,sl,sb,raw2) not_trim()
+block select_width(wi:readbuf,wa:usize,wl:usize,wb:u8,w2:u8)
+  two_min:u8 = const() {"value":194}
+  two_max:u8 = const() {"value":223}
+  ge_two:bool = compare.ge(wb,two_min)
+  le_two:bool = compare.le(wb,two_max)
+  two_byte:bool = bool.and(ge_two,le_two)
+  branch two_byte cp_two(wb,w2) check_three(wi,wa,wl,wb,w2)
+block cp_two(tb:u8,t2:u8)
+  mask:u8 = const() {"value":31}
+  base2:u8 = bit.and(tb,mask)
+  start2:u32 = int.cast(base2) {"mode":"wrap"}
+  two_cp_mask:u8 = const() {"value":63}
+  two_cp_six:u32 = const() {"value":6}
+  two_cp_byte:u8 = bit.and(t2,two_cp_mask)
+  two_cp_low:u32 = int.cast(two_cp_byte) {"mode":"wrap"}
+  two_cp_high:u32 = int.shl.checked(start2,two_cp_six)
+  part2:u32 = bit.or(two_cp_high,two_cp_low)
+  n2:usize = const() {"value":2}
+  jump classify(part2,n2)
+block check_three(ci:readbuf,ca:usize,cl:usize,cb:u8,c2:u8)
+  three:usize = const() {"value":3}
+  enough:bool = compare.ge(cl,three)
+  first:u8 = const() {"value":224}
+  last:u8 = const() {"value":239}
+  min:bool = compare.ge(cb,first)
+  max:bool = compare.le(cb,last)
+  prefix:bool = bool.and(min,max)
+  valid:bool = bool.and(enough,prefix)
+  branch valid third(ci,ca,cb,c2) not_trim()
+block third(hi:readbuf,ha:usize,hb:u8,h2:u8)
+  two_idx:usize = const() {"value":2}
+  index:usize = int.add.wrap(ha,two_idx)
+  raw3:u8 = buffer.load(hi,index)
+  mask3:u8 = const() {"value":192}
+  wanted:u8 = const() {"value":128}
+  flags:u8 = bit.and(raw3,mask3)
+  right:bool = compare.eq(wanted,flags)
+  branch right cp_three(hb,h2,raw3) not_trim()
+block cp_three(bb:u8,b2:u8,b3:u8)
+  nibble:u8 = const() {"value":15}
+  base3:u8 = bit.and(bb,nibble)
+  start3:u32 = int.cast(base3) {"mode":"wrap"}
+  three_cp1_mask:u8 = const() {"value":63}
+  three_cp1_six:u32 = const() {"value":6}
+  three_cp1_byte:u8 = bit.and(b2,three_cp1_mask)
+  three_cp1_low:u32 = int.cast(three_cp1_byte) {"mode":"wrap"}
+  three_cp1_high:u32 = int.shl.checked(start3,three_cp1_six)
+  partial:u32 = bit.or(three_cp1_high,three_cp1_low)
+  three_cp2_mask:u8 = const() {"value":63}
+  three_cp2_six:u32 = const() {"value":6}
+  three_cp2_byte:u8 = bit.and(b3,three_cp2_mask)
+  three_cp2_low:u32 = int.cast(three_cp2_byte) {"mode":"wrap"}
+  three_cp2_high:u32 = int.shl.checked(partial,three_cp2_six)
+  point:u32 = bit.or(three_cp2_high,three_cp2_low)
+  canonical_low:u32 = const() {"value":2048}
+  canonical:bool = compare.ge(point,canonical_low)
+  n3:usize = const() {"value":3}
+  branch canonical classify(point,n3) not_trim()
+block classify(point_cp:u32,point_width:usize)
+  trim_lo0:u32 = const() {"value":8192}
+  trim_hi0:u32 = const() {"value":8207}
+  trim_ge0:bool = compare.ge(point_cp,trim_lo0)
+  trim_le0:bool = compare.le(point_cp,trim_hi0)
+  in_trim0:bool = bool.and(trim_ge0,trim_le0)
+  trim_lo1:u32 = const() {"value":8288}
+  trim_hi1:u32 = const() {"value":8292}
+  trim_ge1:bool = compare.ge(point_cp,trim_lo1)
+  trim_le1:bool = compare.le(point_cp,trim_hi1)
+  in_trim1:bool = bool.and(trim_ge1,trim_le1)
+  found1:bool = bool.or(in_trim0,in_trim1)
+  trim_lo2:u32 = const() {"value":8294}
+  trim_hi2:u32 = const() {"value":8297}
+  trim_ge2:bool = compare.ge(point_cp,trim_lo2)
+  trim_le2:bool = compare.le(point_cp,trim_hi2)
+  in_trim2:bool = bool.and(trim_ge2,trim_le2)
+  found2:bool = bool.or(found1,in_trim2)
+  trim_lo3:u32 = const() {"value":65038}
+  trim_hi3:u32 = const() {"value":65039}
+  trim_ge3:bool = compare.ge(point_cp,trim_lo3)
+  trim_le3:bool = compare.le(point_cp,trim_hi3)
+  in_trim3:bool = bool.and(trim_ge3,trim_le3)
+  found3:bool = bool.or(found2,in_trim3)
+  trim_lo4:u32 = const() {"value":133}
+  in_trim4:bool = compare.eq(point_cp,trim_lo4)
+  found4:bool = bool.or(found3,in_trim4)
+  trim_lo5:u32 = const() {"value":160}
+  in_trim5:bool = compare.eq(point_cp,trim_lo5)
+  found5:bool = bool.or(found4,in_trim5)
+  trim_lo6:u32 = const() {"value":173}
+  in_trim6:bool = compare.eq(point_cp,trim_lo6)
+  found6:bool = bool.or(found5,in_trim6)
+  trim_lo7:u32 = const() {"value":847}
+  in_trim7:bool = compare.eq(point_cp,trim_lo7)
+  found7:bool = bool.or(found6,in_trim7)
+  trim_lo8:u32 = const() {"value":1564}
+  in_trim8:bool = compare.eq(point_cp,trim_lo8)
+  found8:bool = bool.or(found7,in_trim8)
+  trim_lo9:u32 = const() {"value":5760}
+  in_trim9:bool = compare.eq(point_cp,trim_lo9)
+  found9:bool = bool.or(found8,in_trim9)
+  trim_lo10:u32 = const() {"value":6158}
+  in_trim10:bool = compare.eq(point_cp,trim_lo10)
+  found10:bool = bool.or(found9,in_trim10)
+  trim_lo11:u32 = const() {"value":8232}
+  in_trim11:bool = compare.eq(point_cp,trim_lo11)
+  found11:bool = bool.or(found10,in_trim11)
+  trim_lo12:u32 = const() {"value":8233}
+  in_trim12:bool = compare.eq(point_cp,trim_lo12)
+  found12:bool = bool.or(found11,in_trim12)
+  trim_lo13:u32 = const() {"value":8239}
+  in_trim13:bool = compare.eq(point_cp,trim_lo13)
+  found13:bool = bool.or(found12,in_trim13)
+  trim_lo14:u32 = const() {"value":8287}
+  in_trim14:bool = compare.eq(point_cp,trim_lo14)
+  found14:bool = bool.or(found13,in_trim14)
+  trim_lo15:u32 = const() {"value":12288}
+  in_trim15:bool = compare.eq(point_cp,trim_lo15)
+  found15:bool = bool.or(found14,in_trim15)
+  trim_lo16:u32 = const() {"value":65279}
+  in_trim16:bool = compare.eq(point_cp,trim_lo16)
+  found16:bool = bool.or(found15,in_trim16)
+  branch found16 returned(point_width) not_trim()
+block returned(len:usize)
+  ret(len)
+block not_trim()
+  none:usize = const() {"value":0}
+  ret(none)
+end

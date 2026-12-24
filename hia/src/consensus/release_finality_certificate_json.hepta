@@ -1,0 +1,451 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_certificate_json
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  status:u32 = call(r,o,w) {"function":"rcj_project_phase"}
+  ret(status)
+end
+
+fn rcj_project_phase(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  cap:usize = buffer.len(w)
+  max:usize = const() {"value":2097152}
+  work:usize = const() {"value":5720}
+  bounded:bool = compare.le(n,max)
+  room:bool = compare.ge(cap,work)
+  branch bounded size(r,o,w,n,room) malformed()
+block size(r_s:readbuf,o_s:mutbuf,w_s:mutbuf,n_s:usize,room_s:bool)
+  branch room_s parse(r_s,o_s,w_s,n_s) short()
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,n_p:usize)
+  used:usize = call(r_p,w_p,n_p) {"function":"rcj_parse"}
+  z:usize = const() {"value":0}
+  good:bool = compare.ne(used,z)
+  branch good capacity(o_p,w_p,used) malformed()
+block capacity(o_c:mutbuf,w_c:mutbuf,used_c:usize)
+  out:usize = buffer.len(o_c)
+  fit:bool = compare.ge(out,used_c)
+  start:usize = const() {"value":0}
+  branch fit copy(o_c,w_c,used_c,start) short()
+block copy(o_o:mutbuf,w_o:mutbuf,len:usize,i:usize)
+  byte:u8 = buffer.load(w_o,i)
+  _ = buffer.store(o_o,i,byte)
+  one:usize = const() {"value":1}
+  id:usize = int.add.checked(i,one)
+  more:bool = compare.lt(id,len)
+  branch more copy(o_o,w_o,len,id) done()
+block done()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block malformed()
+  nope:u32 = const() {"value":1}
+  ret(nope)
+block short()
+  small:u32 = const() {"value":2}
+  ret(small)
+end
+fn rcj_parse(r:readbuf,w:mutbuf,n:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,n:usize)
+  start:usize = const() {"value":0}
+  literal_tag_48:usize = const() {"value":0}
+  ok:bool,p:usize = call(r,start,n,literal_tag_48) {"function":"rcj_literal"}
+  branch ok body(r,w,n,p) bad()
+block body(r_b:readbuf,w_b:mutbuf,n_b:usize,p_b:usize)
+  dest:usize = const() {"value":8}
+  ok_b:bool,p_end:usize = call(r_b,w_b,p_b,n_b,dest) {"function":"rcj_body"}
+  branch ok_b votes(r_b,w_b,n_b,p_end) bad()
+block votes(r_v:readbuf,w_v:mutbuf,n_v:usize,p_v:usize)
+  literal_tag_55:usize = const() {"value":1}
+  ok_v:bool,begin:usize = call(r_v,p_v,n_v,literal_tag_55) {"function":"rcj_literal"}
+  zero:u64 = const() {"value":0}
+  first:usize = const() {"value":88}
+  branch ok_v maybe_end(r_v,w_v,n_v,begin,first,zero) bad()
+block maybe_end(r_e:readbuf,w_e:mutbuf,n_e:usize,p_e:usize,d_e:usize,c_e:u64)
+  literal_tag_60:usize = const() {"value":2}
+  closed:bool,last:usize = call(r_e,p_e,n_e,literal_tag_60) {"function":"rcj_literal"}
+  full:bool = compare.eq(last,n_e)
+  exact:bool = bool.and(closed,full)
+  branch exact finish(w_e,d_e,c_e) limit(r_e,w_e,n_e,p_e,d_e,c_e)
+block limit(r_l:readbuf,w_l:mutbuf,n_l:usize,p_l:usize,d_l:usize,c_l:u64)
+  max:u64 = const() {"value":32}
+  fits:bool = compare.lt(c_l,max)
+  branch fits row(r_l,w_l,n_l,p_l,d_l,c_l) bad()
+block row(r_r:readbuf,w_r:mutbuf,n_r:usize,p_r:usize,d_r:usize,c_r:u64)
+  row_ok:bool,after:usize = call(r_r,w_r,p_r,n_r,d_r) {"function":"rcj_row"}
+  branch row_ok advance(r_r,w_r,n_r,after,d_r,c_r) bad()
+block advance(r_a:readbuf,w_a:mutbuf,n_a:usize,p_a:usize,d_a:usize,c_a:u64)
+  step:usize = const() {"value":176}
+  one:u64 = const() {"value":1}
+  d2:usize = int.add.checked(d_a,step)
+  c2:u64 = int.add.checked(c_a,one)
+  literal_tag_76:usize = const() {"value":3}
+  comma:bool,p2:usize = call(r_a,p_a,n_a,literal_tag_76) {"function":"rcj_literal"}
+  branch comma limit(r_a,w_a,n_a,p2,d2,c2) close(r_a,w_a,n_a,p_a,d2,c2)
+block close(r_c:readbuf,w_c:mutbuf,n_c:usize,p_c:usize,d_c:usize,c_c:u64)
+  literal_tag_79:usize = const() {"value":2}
+  sign:bool,after_c:usize = call(r_c,p_c,n_c,literal_tag_79) {"function":"rcj_literal"}
+  end_ok:bool = compare.eq(after_c,n_c)
+  exact_c:bool = bool.and(sign,end_ok)
+  branch exact_c finish(w_c,d_c,c_c) bad()
+block finish(w_f:mutbuf,used:usize,count:u64)
+  zero_f:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  _saved:usize = call(w_f,zero_f,count,eight) {"function":"rfv_put"}
+  ret(used)
+block bad()
+  no:usize = const() {"value":0}
+  ret(no)
+end
+fn rcj_body(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  jump op0(r,w,p,n,out)
+block op0(r0:readbuf,w0:mutbuf,p0:usize,n0:usize,d0:usize)
+  literal_tag_96:usize = const() {"value":4}
+  ok0:bool,a0:usize = call(r0,p0,n0,literal_tag_96) {"function":"rcj_literal"}
+  branch ok0 op1(r0,w0,a0,n0,d0) bad()
+block op1(r1:readbuf,w1:mutbuf,p1:usize,n1:usize,d1:usize)
+  off1:usize = const() {"value":16}
+  to1:usize = int.add.checked(d1,off1)
+  ok1:bool,a1:usize = call(r1,w1,p1,n1,to1) {"function":"rfsj_hash"}
+  branch ok1 op2(r1,w1,a1,n1,d1) bad()
+block op2(r2:readbuf,w2:mutbuf,p2:usize,n2:usize,d2:usize)
+  literal_tag_104:usize = const() {"value":5}
+  ok2:bool,a2:usize = call(r2,p2,n2,literal_tag_104) {"function":"rcj_literal"}
+  branch ok2 op3(r2,w2,a2,n2,d2) bad()
+block op3(r3:readbuf,w3:mutbuf,p3:usize,n3:usize,d3:usize)
+  off3:usize = const() {"value":0}
+  to3:usize = int.add.checked(d3,off3)
+  ok3:bool,a3:usize = call(r3,w3,p3,n3,to3) {"function":"rcj_phase"}
+  branch ok3 op4(r3,w3,a3,n3,d3) bad()
+block op4(r4:readbuf,w4:mutbuf,p4:usize,n4:usize,d4:usize)
+  literal_tag_112:usize = const() {"value":6}
+  ok4:bool,a4:usize = call(r4,p4,n4,literal_tag_112) {"function":"rcj_literal"}
+  branch ok4 op5(r4,w4,a4,n4,d4) bad()
+block op5(r5:readbuf,w5:mutbuf,p5:usize,n5:usize,d5:usize)
+  off5:usize = const() {"value":48}
+  to5:usize = int.add.checked(d5,off5)
+  ok5:bool,a5:usize = call(r5,w5,p5,n5,to5) {"function":"rfsj_hash"}
+  branch ok5 op6(r5,w5,a5,n5,d5) bad()
+block op6(r6:readbuf,w6:mutbuf,p6:usize,n6:usize,d6:usize)
+  literal_tag_120:usize = const() {"value":7}
+  ok6:bool,a6:usize = call(r6,p6,n6,literal_tag_120) {"function":"rcj_literal"}
+  branch ok6 op7(r6,w6,a6,n6,d6) bad()
+block op7(r7:readbuf,w7:mutbuf,p7:usize,n7:usize,d7:usize)
+  off7:usize = const() {"value":8}
+  to7:usize = int.add.checked(d7,off7)
+  min7:u64 = const() {"value":0}
+  ok7:bool,a7:usize = call(r7,w7,p7,n7,to7,min7) {"function":"rfsj_number"}
+  branch ok7 op8(r7,w7,a7,n7,d7) bad()
+block op8(r8:readbuf,w8:mutbuf,p8:usize,n8:usize,d8:usize)
+  literal_tag_129:usize = const() {"value":8}
+  ok8:bool,a8:usize = call(r8,p8,n8,literal_tag_129) {"function":"rcj_literal"}
+  ret(ok8,a8)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_row(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  jump op0(r,w,p,n,out)
+block op0(r0:readbuf,w0:mutbuf,p0:usize,n0:usize,d0:usize)
+  literal_tag_140:usize = const() {"value":0}
+  ok0:bool,a0:usize = call(r0,p0,n0,literal_tag_140) {"function":"rcj_literal"}
+  branch ok0 op1(r0,w0,a0,n0,d0) bad()
+block op1(r1:readbuf,w1:mutbuf,p1:usize,n1:usize,d1:usize)
+  off1:usize = const() {"value":0}
+  to1:usize = int.add.checked(d1,off1)
+  ok1:bool,a1:usize = call(r1,w1,p1,n1,to1) {"function":"rcj_body"}
+  branch ok1 op2(r1,w1,a1,n1,d1) bad()
+block op2(r2:readbuf,w2:mutbuf,p2:usize,n2:usize,d2:usize)
+  literal_tag_148:usize = const() {"value":11}
+  ok2:bool,a2:usize = call(r2,p2,n2,literal_tag_148) {"function":"rcj_literal"}
+  branch ok2 op3(r2,w2,a2,n2,d2) bad()
+block op3(r3:readbuf,w3:mutbuf,p3:usize,n3:usize,d3:usize)
+  off3:usize = const() {"value":112}
+  to3:usize = int.add.checked(d3,off3)
+  ok3:bool,a3:usize = call(r3,w3,p3,n3,to3) {"function":"rcj_signature"}
+  branch ok3 op4(r3,w3,a3,n3,d3) bad()
+block op4(r4:readbuf,w4:mutbuf,p4:usize,n4:usize,d4:usize)
+  literal_tag_156:usize = const() {"value":12}
+  ok4:bool,a4:usize = call(r4,p4,n4,literal_tag_156) {"function":"rcj_literal"}
+  branch ok4 op5(r4,w4,a4,n4,d4) bad()
+block op5(r5:readbuf,w5:mutbuf,p5:usize,n5:usize,d5:usize)
+  off5:usize = const() {"value":80}
+  to5:usize = int.add.checked(d5,off5)
+  ok5:bool,a5:usize = call(r5,w5,p5,n5,to5) {"function":"rfsj_hash"}
+  branch ok5 op6(r5,w5,a5,n5,d5) bad()
+block op6(r6:readbuf,w6:mutbuf,p6:usize,n6:usize,d6:usize)
+  literal_tag_164:usize = const() {"value":8}
+  ok6:bool,a6:usize = call(r6,p6,n6,literal_tag_164) {"function":"rcj_literal"}
+  ret(ok6,a6)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end
+fn rcj_phase(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  literal_tag_173:usize = const() {"value":9}
+  available:bool,a:usize = call(r,p,n,literal_tag_173) {"function":"rcj_literal"}
+  zero:u64 = const() {"value":0}
+  branch available update(w,out,a,zero) fallback(r,w,p,n,out)
+block fallback(r_f:readbuf,w_f:mutbuf,p_f:usize,n_f:usize,out_f:usize)
+  literal_tag_177:usize = const() {"value":10}
+  commit:bool,c:usize = call(r_f,p_f,n_f,literal_tag_177) {"function":"rcj_literal"}
+  one:u64 = const() {"value":1}
+  branch commit update(w_f,out_f,c,one) bad()
+block update(w_u:mutbuf,d:usize,after:usize,tag:u64)
+  width:usize = const() {"value":8}
+  _tag:usize = call(w_u,d,tag,width) {"function":"rfv_put"}
+  yes:bool = const() {"value":true}
+  ret(yes,after)
+block bad()
+  no:bool = const() {"value":false}
+  z:usize = const() {"value":0}
+  ret(no,z)
+end
+fn rcj_signature(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize) -> (bool,usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,p:usize,n:usize,out:usize)
+  count:usize = const() {"value":64}
+  okay:bool,after:usize = call(r,w,p,n,out,count) {"function":"rfsj_hex"}
+  ret(okay,after)
+end
+fn rcj_open(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":0}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_votes(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":1}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_end(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":2}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_comma(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":3}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_ctx(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":4}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_phase_label(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":5}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_value(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":6}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_view(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":7}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_close(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":8}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_available(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":9}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_commit(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":10}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_sigh(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":11}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+fn rcj_signer(r:readbuf,p:usize,n:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize)
+  tag:usize = const() {"value":12}
+  okay:bool,after:usize = call(r,p,n,tag) {"function":"rcj_literal"}
+  ret(okay,after)
+end
+
+fn rcj_literal(r:readbuf,p:usize,n:usize,tag:usize) -> (bool,usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,p:usize,n:usize,tag:usize)
+  jump pick0(r,p,n,tag)
+block pick0(r_0:readbuf,p_0:usize,n_0:usize,t_0:usize)
+  tag_0:usize = const() {"value":0}
+  match_0:bool = compare.eq(t_0,tag_0)
+  branch match_0 part0_0(r_0,p_0,n_0) pick1(r_0,p_0,n_0,t_0)
+block pick1(r_1:readbuf,p_1:usize,n_1:usize,t_1:usize)
+  tag_1:usize = const() {"value":1}
+  match_1:bool = compare.eq(t_1,tag_1)
+  branch match_1 part1_0(r_1,p_1,n_1) pick2(r_1,p_1,n_1,t_1)
+block pick2(r_2:readbuf,p_2:usize,n_2:usize,t_2:usize)
+  tag_2:usize = const() {"value":2}
+  match_2:bool = compare.eq(t_2,tag_2)
+  branch match_2 part2_0(r_2,p_2,n_2) pick3(r_2,p_2,n_2,t_2)
+block pick3(r_3:readbuf,p_3:usize,n_3:usize,t_3:usize)
+  tag_3:usize = const() {"value":3}
+  match_3:bool = compare.eq(t_3,tag_3)
+  branch match_3 part3_0(r_3,p_3,n_3) pick4(r_3,p_3,n_3,t_3)
+block pick4(r_4:readbuf,p_4:usize,n_4:usize,t_4:usize)
+  tag_4:usize = const() {"value":4}
+  match_4:bool = compare.eq(t_4,tag_4)
+  branch match_4 part4_0(r_4,p_4,n_4) pick5(r_4,p_4,n_4,t_4)
+block pick5(r_5:readbuf,p_5:usize,n_5:usize,t_5:usize)
+  tag_5:usize = const() {"value":5}
+  match_5:bool = compare.eq(t_5,tag_5)
+  branch match_5 part5_0(r_5,p_5,n_5) pick6(r_5,p_5,n_5,t_5)
+block pick6(r_6:readbuf,p_6:usize,n_6:usize,t_6:usize)
+  tag_6:usize = const() {"value":6}
+  match_6:bool = compare.eq(t_6,tag_6)
+  branch match_6 part6_0(r_6,p_6,n_6) pick7(r_6,p_6,n_6,t_6)
+block pick7(r_7:readbuf,p_7:usize,n_7:usize,t_7:usize)
+  tag_7:usize = const() {"value":7}
+  match_7:bool = compare.eq(t_7,tag_7)
+  branch match_7 part7_0(r_7,p_7,n_7) pick8(r_7,p_7,n_7,t_7)
+block pick8(r_8:readbuf,p_8:usize,n_8:usize,t_8:usize)
+  tag_8:usize = const() {"value":8}
+  match_8:bool = compare.eq(t_8,tag_8)
+  branch match_8 part8_0(r_8,p_8,n_8) pick9(r_8,p_8,n_8,t_8)
+block pick9(r_9:readbuf,p_9:usize,n_9:usize,t_9:usize)
+  tag_9:usize = const() {"value":9}
+  match_9:bool = compare.eq(t_9,tag_9)
+  branch match_9 part9_0(r_9,p_9,n_9) pick10(r_9,p_9,n_9,t_9)
+block pick10(r_10:readbuf,p_10:usize,n_10:usize,t_10:usize)
+  tag_10:usize = const() {"value":10}
+  match_10:bool = compare.eq(t_10,tag_10)
+  branch match_10 part10_0(r_10,p_10,n_10) pick11(r_10,p_10,n_10,t_10)
+block pick11(r_11:readbuf,p_11:usize,n_11:usize,t_11:usize)
+  tag_11:usize = const() {"value":11}
+  match_11:bool = compare.eq(t_11,tag_11)
+  branch match_11 part11_0(r_11,p_11,n_11) pick12(r_11,p_11,n_11,t_11)
+block pick12(r_12:readbuf,p_12:usize,n_12:usize,t_12:usize)
+  tag_12:usize = const() {"value":12}
+  match_12:bool = compare.eq(t_12,tag_12)
+  branch match_12 part12_0(r_12,p_12,n_12) bad()
+block part0_0(r0_0:readbuf,p0_0:usize,n0_0:usize)
+  v0_0:u64 = const() {"value":4189044075680375419}
+  len0_0:usize = const() {"value":8}
+  ok0_0:bool,a0_0:usize = call(r0_0,p0_0,n0_0,v0_0,len0_0) {"function":"rfsj_literal"}
+  ret(ok0_0,a0_0)
+block part1_0(r1_0:readbuf,p1_0:usize,n1_0:usize)
+  v1_0:u64 = const() {"value":2482439370371899948}
+  len1_0:usize = const() {"value":8}
+  ok1_0:bool,a1_0:usize = call(r1_0,p1_0,n1_0,v1_0,len1_0) {"function":"rfsj_literal"}
+  branch ok1_0 part1_1(r1_0,a1_0,n1_0) bad()
+block part1_1(r1_1:readbuf,p1_1:usize,n1_1:usize)
+  v1_1:u64 = const() {"value":23354}
+  len1_1:usize = const() {"value":2}
+  ok1_1:bool,a1_1:usize = call(r1_1,p1_1,n1_1,v1_1,len1_1) {"function":"rfsj_literal"}
+  ret(ok1_1,a1_1)
+block part2_0(r2_0:readbuf,p2_0:usize,n2_0:usize)
+  v2_0:u64 = const() {"value":32093}
+  len2_0:usize = const() {"value":2}
+  ok2_0:bool,a2_0:usize = call(r2_0,p2_0,n2_0,v2_0,len2_0) {"function":"rfsj_literal"}
+  ret(ok2_0,a2_0)
+block part3_0(r3_0:readbuf,p3_0:usize,n3_0:usize)
+  v3_0:u64 = const() {"value":44}
+  len3_0:usize = const() {"value":1}
+  ok3_0:bool,a3_0:usize = call(r3_0,p3_0,n3_0,v3_0,len3_0) {"function":"rfsj_literal"}
+  ret(ok3_0,a3_0)
+block part4_0(r4_0:readbuf,p4_0:usize,n4_0:usize)
+  v4_0:u64 = const() {"value":8675468274863121019}
+  len4_0:usize = const() {"value":8}
+  ok4_0:bool,a4_0:usize = call(r4_0,p4_0,n4_0,v4_0,len4_0) {"function":"rfsj_literal"}
+  branch ok4_0 part4_1(r4_0,a4_0,n4_0) bad()
+block part4_1(r4_1:readbuf,p4_1:usize,n4_1:usize)
+  v4_1:u64 = const() {"value":3809908}
+  len4_1:usize = const() {"value":3}
+  ok4_1:bool,a4_1:usize = call(r4_1,p4_1,n4_1,v4_1,len4_1) {"function":"rfsj_literal"}
+  ret(ok4_1,a4_1)
+block part5_0(r5_0:readbuf,p5_0:usize,n5_0:usize)
+  v5_0:u64 = const() {"value":2478514032138527276}
+  len5_0:usize = const() {"value":8}
+  ok5_0:bool,a5_0:usize = call(r5_0,p5_0,n5_0,v5_0,len5_0) {"function":"rfsj_literal"}
+  branch ok5_0 part5_1(r5_0,a5_0,n5_0) bad()
+block part5_1(r5_1:readbuf,p5_1:usize,n5_1:usize)
+  v5_1:u64 = const() {"value":58}
+  len5_1:usize = const() {"value":1}
+  ok5_1:bool,a5_1:usize = call(r5_1,p5_1,n5_1,v5_1,len5_1) {"function":"rfsj_literal"}
+  ret(ok5_1,a5_1)
+block part6_0(r6_0:readbuf,p6_0:usize,n6_0:usize)
+  v6_0:u64 = const() {"value":2478516278289375788}
+  len6_0:usize = const() {"value":8}
+  ok6_0:bool,a6_0:usize = call(r6_0,p6_0,n6_0,v6_0,len6_0) {"function":"rfsj_literal"}
+  branch ok6_0 part6_1(r6_0,a6_0,n6_0) bad()
+block part6_1(r6_1:readbuf,p6_1:usize,n6_1:usize)
+  v6_1:u64 = const() {"value":58}
+  len6_1:usize = const() {"value":1}
+  ok6_1:bool,a6_1:usize = call(r6_1,p6_1,n6_1,v6_1,len6_1) {"function":"rfsj_literal"}
+  ret(ok6_1,a6_1)
+block part7_0(r7_0:readbuf,p7_0:usize,n7_0:usize)
+  v7_0:u64 = const() {"value":4189041880852734508}
+  len7_0:usize = const() {"value":8}
+  ok7_0:bool,a7_0:usize = call(r7_0,p7_0,n7_0,v7_0,len7_0) {"function":"rfsj_literal"}
+  ret(ok7_0,a7_0)
+block part8_0(r8_0:readbuf,p8_0:usize,n8_0:usize)
+  v8_0:u64 = const() {"value":125}
+  len8_0:usize = const() {"value":1}
+  ok8_0:bool,a8_0:usize = call(r8_0,p8_0,n8_0,v8_0,len8_0) {"function":"rfsj_literal"}
+  ret(ok8_0,a8_0)
+block part9_0(r9_0:readbuf,p9_0:usize,n9_0:usize)
+  v9_0:u64 = const() {"value":7089066488320385314}
+  len9_0:usize = const() {"value":8}
+  ok9_0:bool,a9_0:usize = call(r9_0,p9_0,n9_0,v9_0,len9_0) {"function":"rfsj_literal"}
+  branch ok9_0 part9_1(r9_0,a9_0,n9_0) bad()
+block part9_1(r9_1:readbuf,p9_1:usize,n9_1:usize)
+  v9_1:u64 = const() {"value":37905039453289}
+  len9_1:usize = const() {"value":6}
+  ok9_1:bool,a9_1:usize = call(r9_1,p9_1,n9_1,v9_1,len9_1) {"function":"rfsj_literal"}
+  ret(ok9_1,a9_1)
+block part10_0(r10_0:readbuf,p10_0:usize,n10_0:usize)
+  v10_0:u64 = const() {"value":2482725213296354082}
+  len10_0:usize = const() {"value":8}
+  ok10_0:bool,a10_0:usize = call(r10_0,p10_0,n10_0,v10_0,len10_0) {"function":"rfsj_literal"}
+  ret(ok10_0,a10_0)
+block part11_0(r11_0:readbuf,p11_0:usize,n11_0:usize)
+  v11_0:u64 = const() {"value":8386105371570414124}
+  len11_0:usize = const() {"value":8}
+  ok11_0:bool,a11_0:usize = call(r11_0,p11_0,n11_0,v11_0,len11_0) {"function":"rfsj_literal"}
+  branch ok11_0 part11_1(r11_0,a11_0,n11_0) bad()
+block part11_1(r11_1:readbuf,p11_1:usize,n11_1:usize)
+  v11_1:u64 = const() {"value":249685176949}
+  len11_1:usize = const() {"value":5}
+  ok11_1:bool,a11_1:usize = call(r11_1,p11_1,n11_1,v11_1,len11_1) {"function":"rfsj_literal"}
+  ret(ok11_1,a11_1)
+block part12_0(r12_0:readbuf,p12_0:usize,n12_0:usize)
+  v12_0:u64 = const() {"value":8243116083401400876}
+  len12_0:usize = const() {"value":8}
+  ok12_0:bool,a12_0:usize = call(r12_0,p12_0,n12_0,v12_0,len12_0) {"function":"rfsj_literal"}
+  branch ok12_0 part12_1(r12_0,a12_0,n12_0) bad()
+block part12_1(r12_1:readbuf,p12_1:usize,n12_1:usize)
+  v12_1:u64 = const() {"value":14882}
+  len12_1:usize = const() {"value":2}
+  ok12_1:bool,a12_1:usize = call(r12_1,p12_1,n12_1,v12_1,len12_1) {"function":"rfsj_literal"}
+  ret(ok12_1,a12_1)
+block bad()
+  no:bool = const() {"value":false}
+  zero:usize = const() {"value":0}
+  ret(no,zero)
+end

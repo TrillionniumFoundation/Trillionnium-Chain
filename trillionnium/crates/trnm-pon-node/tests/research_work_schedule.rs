@@ -1371,3 +1371,347 @@ fn incremental_normal_complete_packets_match_retained_context_for_both_wires() {
         assert_eq!(backend.retained(&node, block).encode(), packet.encode());
     }
 }
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_hia_precheck_real_packets_preserves_work_authority_and_incremental_commit() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+    for backend in [Backend::Pnh1, Backend::Pgh2] {
+        let directory = tempfile::tempdir().unwrap();
+        let settings = backend.settings();
+        let genesis = settings.genesis();
+        let profile = Profile::for_node(&settings, Policy::FixedTarget).unwrap();
+        let node = backend.open(directory.path(), settings);
+        let packet = backend.make(&node, genesis, GENESIS_TIME + 10, 0);
+        let mut prefix = IncrementalWorkSchedule::new(&profile);
+        let context = prefix.next_context().unwrap();
+        let checked = |p: &NativePacket| match p {
+            NativePacket::Pnh1(p) => {
+                context.check_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+            }
+            NativePacket::Pgh2(p) => {
+                context.check_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+            }
+        };
+        let expected = packet.check(&context).unwrap();
+        assert_eq!(expected, checked(&packet).unwrap());
+        let appended = match &packet {
+            NativePacket::Pnh1(p) => {
+                prefix.append_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+            }
+            NativePacket::Pgh2(p) => {
+                prefix.append_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+            }
+        }
+        .unwrap();
+        assert_eq!(appended, expected);
+        assert_eq!(prefix.tip(), packet.id());
+        let mut baseline = IncrementalWorkSchedule::new(&profile);
+        packet.advance(&mut baseline, &mut || Ok(())).unwrap();
+        assert_eq!(
+            prefix.next_context().unwrap(),
+            baseline.next_context().unwrap()
+        );
+        for defect in [0, 1, 2] {
+            let mut invalid = backend.make(&node, genesis, GENESIS_TIME + 10, 0);
+            match defect {
+                0 => {
+                    let proof = invalid.proof_mut();
+                    proof[0] ^= 1;
+                }
+                1 => invalid.header_mut().timestamp = GENESIS_TIME - 1,
+                _ => invalid.header_mut().parent = [0xff; 32],
+            }
+            let original = invalid.check(&context).unwrap_err().to_string();
+            assert_eq!(checked(&invalid).unwrap_err().to_string(), original);
+            let mut untouched = IncrementalWorkSchedule::new(&profile);
+            let rejected = match &invalid {
+                NativePacket::Pnh1(p) => {
+                    untouched.append_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                }
+                NativePacket::Pgh2(p) => {
+                    untouched.append_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                }
+            };
+            assert_eq!(rejected.unwrap_err().to_string(), original);
+            assert_eq!(untouched.height(), 0);
+            assert_eq!(untouched.tip(), genesis);
+        }
+    }
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_hia_precheck_compound_errors_activation_and_saturation() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+    for policy in [
+        Policy::FixedTarget,
+        Policy::AnchoredAsert {
+            activation_height: 4,
+            half_life_seconds: 600,
+        },
+    ] {
+        let profile = fixture(policy);
+        let mut history = Vec::new();
+        for timestamp in [1000u64, 1100, 1200, 1150, 1151, 1152, 1149] {
+            let checked = context(&profile, &history);
+            for candidate_time in [0, timestamp, timestamp.saturating_add(1), u64::MAX] {
+                for mask in 0..32 {
+                    let mut header = candidate(&profile, &history, candidate_time);
+                    if mask & 1 != 0 {
+                        header.network = [0; 32];
+                    }
+                    if mask & 2 != 0 {
+                        header.parameters = [0; 32];
+                    }
+                    if mask & 4 != 0 {
+                        header.parent = [0; 32];
+                    }
+                    if mask & 8 != 0 {
+                        header.height = u64::MAX;
+                    }
+                    if mask & 16 != 0 {
+                        header.target = [0; 32];
+                    }
+                    let original = checked
+                        .check_historical_header(&header)
+                        .map_err(|err| err.to_string());
+                    let native = checked
+                        .check_historical_header_with_precheck_profile(&header, selected)
+                        .map_err(|err| err.to_string());
+                    assert_eq!(original, native, "mask={mask} timestamp={candidate_time}");
+                }
+            }
+            if checked
+                .check_historical_header(&candidate(&profile, &history, timestamp))
+                .is_ok()
+            {
+                append(&profile, &mut history, timestamp);
+            }
+        }
+    }
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_composed_context_matches_original_every_target_route_and_retained_peak() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+    for policy in [
+        Policy::FixedTarget,
+        Policy::AnchoredAsert {
+            activation_height: 1,
+            half_life_seconds: 100,
+        },
+        Policy::AnchoredAsert {
+            activation_height: 16,
+            half_life_seconds: 100,
+        },
+        Policy::AnchoredAsert {
+            activation_height: 33,
+            half_life_seconds: 100,
+        },
+    ] {
+        let profile = fixture(policy);
+        let mut history = Vec::new();
+        for height in 0..=35 {
+            let original = context(&profile, &history);
+            let parent_first: Vec<_> = history.iter().rev().cloned().collect();
+            let actual = CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+                &profile,
+                original.parent(),
+                &parent_first,
+                selected,
+            )
+            .unwrap();
+            assert_eq!(actual, original);
+            if height == 35 {
+                break;
+            }
+            let timestamp = if matches!(
+                policy,
+                Policy::AnchoredAsert {
+                    activation_height: 33,
+                    ..
+                }
+            ) && height == 15
+            {
+                100_000
+            } else {
+                1000 + (height + 1) * 10
+            };
+            append(&profile, &mut history, timestamp);
+        }
+        let original = context(&profile, &history);
+        if matches!(
+            policy,
+            Policy::AnchoredAsert {
+                activation_height: 33,
+                ..
+            }
+        ) {
+            assert_eq!(original.max_ancestor_time(), 100_000);
+        }
+        let mut broken: Vec<_> = history.iter().rev().cloned().collect();
+        broken[0].header.network = [0; 32];
+        assert_eq!(
+            CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+                &profile,
+                original.parent(),
+                &broken,
+                selected
+            )
+            .unwrap_err()
+            .to_string(),
+            CheckedBranchSchedule::from_parent_first(&profile, original.parent(), &broken)
+                .unwrap_err()
+                .to_string()
+        );
+    }
+    let profile = fixture(Policy::AnchoredAsert {
+        activation_height: 3,
+        half_life_seconds: 100,
+    });
+    let mut history = Vec::new();
+    for timestamp in [1100, 1200, 1150] {
+        append(&profile, &mut history, timestamp);
+    }
+    let original = context(&profile, &history);
+    let parent_first: Vec<_> = history.iter().rev().cloned().collect();
+    assert_eq!(original.anchor().unwrap().parent_time(), 1200);
+    assert_eq!(
+        CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+            &profile,
+            original.parent(),
+            &parent_first,
+            selected
+        )
+        .unwrap(),
+        original
+    );
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_composed_actual_incremental_both_wires_cross_window_and_keep_final_cancellation() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let selected = HistoryPrecheckProfile::HiaSelfhostChecked;
+    for backend in [Backend::Pnh1, Backend::Pgh2] {
+        let directory = tempfile::tempdir().unwrap();
+        let settings = backend.settings();
+        let profile = Profile::for_node(&settings, Policy::FixedTarget).unwrap();
+        let mut node = backend.open(directory.path(), settings);
+        let mut original = IncrementalWorkSchedule::new(&profile);
+        let mut native = IncrementalWorkSchedule::new(&profile);
+        for height in 1..=13 {
+            let context = original.next_context().unwrap();
+            assert_eq!(
+                native.next_context_with_precheck_profile(selected).unwrap(),
+                context
+            );
+            let packet = backend.make(&node, original.tip(), GENESIS_TIME + height * 10, height);
+            if height == 1 {
+                let mut direct_calls = 0;
+                packet
+                    .check_with_progress(&context, &mut || {
+                        direct_calls += 1;
+                        Ok(())
+                    })
+                    .unwrap();
+                let mut calls = 0;
+                let mut cancel = || {
+                    calls += 1;
+                    if calls == direct_calls + 1 {
+                        Err("SCHEDULE_COMPOSED_FINAL_CANCEL".into())
+                    } else {
+                        Ok(())
+                    }
+                };
+                let refused = match &packet {
+                    NativePacket::Pnh1(p) => {
+                        native.append_pnh1_packet_with_precheck_profile(p, selected, &mut cancel)
+                    }
+                    NativePacket::Pgh2(p) => {
+                        native.append_pgh2_packet_with_precheck_profile(p, selected, &mut cancel)
+                    }
+                };
+                assert_eq!(
+                    refused.unwrap_err().to_string(),
+                    "SCHEDULE_COMPOSED_FINAL_CANCEL"
+                );
+                assert_eq!(calls, direct_calls + 1);
+                assert_eq!(native.height(), 0);
+                assert_eq!(
+                    native.next_context_with_precheck_profile(selected).unwrap(),
+                    context
+                );
+            }
+            let baseline = packet.advance(&mut original, &mut || Ok(())).unwrap();
+            let actual = match &packet {
+                NativePacket::Pnh1(p) => {
+                    native.append_pnh1_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                }
+                NativePacket::Pgh2(p) => {
+                    native.append_pgh2_packet_with_precheck_profile(p, selected, &mut || Ok(()))
+                }
+            }
+            .unwrap();
+            assert_eq!(baseline, actual);
+            assert_eq!(native.tip(), original.tip());
+            assert_eq!(native.height(), height);
+            assert_eq!(native.cumulative_work(), original.cumulative_work());
+            assert_eq!(native.anchor(), original.anchor());
+            assert_eq!(native.max_ancestor_time(), original.max_ancestor_time());
+            assert_eq!(backend.admit(&mut node, &packet).unwrap(), native.tip());
+        }
+        assert_eq!(
+            native.next_context_with_precheck_profile(selected).unwrap(),
+            original.next_context().unwrap()
+        );
+        assert_eq!(
+            native.next_context_with_precheck_profile(selected).unwrap(),
+            inspect_retained_branch(&node, &profile, native.tip(), &mut || Ok(())).unwrap()
+        );
+    }
+}
+
+#[cfg(feature = "hia-research-schedule-precheck-native")]
+#[test]
+fn selected_composed_exact_checked_horizon_uses_bounded_route_transport() {
+    use trnm_pon_node::research_work_schedule::HistoryPrecheckProfile;
+    let profile = fixture(Policy::FixedTarget);
+    let inputs = profile.inputs();
+    let mut rows = Vec::new();
+    let mut parent = inputs.genesis;
+    for height in 1..MAX_RESEARCH_HEIGHT {
+        let header = Header {
+            network: inputs.network,
+            parameters: inputs.parameters,
+            parent,
+            height,
+            timestamp: inputs.genesis_time + height,
+            target: inputs.initial_target,
+            miner: [4; 32],
+            transactions: [5; 32],
+            state: [6; 32],
+            receipts: [7; 32],
+            work_task: [8; 32],
+            nonce: height,
+        };
+        let block = hash(b"research-composed-exact-horizon", &[&header.encode()]);
+        rows.push(HistoryHeader { block, header });
+        parent = block;
+    }
+    rows.reverse();
+    let original = CheckedBranchSchedule::from_parent_first(&profile, parent, &rows).unwrap();
+    let selected = CheckedBranchSchedule::from_parent_first_with_precheck_profile(
+        &profile,
+        parent,
+        &rows,
+        HistoryPrecheckProfile::HiaSelfhostChecked,
+    )
+    .unwrap();
+    assert_eq!(selected, original);
+}

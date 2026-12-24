@@ -1,0 +1,75 @@
+{
+  "actual_current_qualification_status": "PASS",
+  "contains_uncompressed_hepta_sources": false,
+  "failed_literal_constructor_status": "FAIL_PRESERVED",
+  "files": {
+    "HANDOFF.md": {
+      "bytes": 2031,
+      "sha256": "139dc6c0fa1b4b183c7a64bf2fe305d472fd118cc8de5c40feb26170415fde35"
+    },
+    "complete-evidence-summary.json": {
+      "bytes": 635,
+      "sha256": "a73e560da025f6de945fad8da75945c95851af0f522806dd2d7ede5bd373cfb1"
+    },
+    "complete-evidence/package_evidence.py": {
+      "bytes": 15293,
+      "sha256": "1a01151b4d4c251f9c1a62acc44dfe8ed466c517f482a113dbac3d02288a0ecf"
+    },
+    "complete-evidence/read-hia-composition-complete-evidence.manifest.json": {
+      "bytes": 2295,
+      "sha256": "1e24a522140a9a6593dfad0d141adbd5ce4d0d56f0854f10d093f2f04cce542b"
+    },
+    "complete-evidence/read-hia-composition-complete-evidence.members.json.xz": {
+      "bytes": 323208,
+      "sha256": "ec40ea0c3b34bf221b3cf81f3b772f5838252985687fbe04125e84cc04f2027c"
+    },
+    "complete-evidence/read-hia-composition-complete-evidence.tar.xz.part-00": {
+      "bytes": 24468428,
+      "sha256": "1bf469e3d83941bc8d236a215dd428422084b6ae547b6cc235f7f4201d0c1eb9"
+    },
+    "complete-evidence/read-hia-composition-complete-evidence.xz.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "handoff.json": {
+      "bytes": 6904,
+      "sha256": "f11a1c99ac9cc66d4c0009474293212cb606c4ac86b05eb912fe8456956ebc6f"
+    },
+    "independent-archive-readback.json": {
+      "bytes": 819,
+      "sha256": "004b3bfa3e879a43075c20278b58db1a7da9cf4cfdefb65dae49dd95c6fd0098"
+    },
+    "read-hia-composition.patch": {
+      "bytes": 272717,
+      "sha256": "874679be0130591c61a0baedacf8fdf43830e723d4aa70348fbd0ab12ba562d9"
+    },
+    "run.json": {
+      "bytes": 674,
+      "sha256": "c81bf5e2b96b146f4d6bd5ec8d0dd04df1cd64c790485a67ef5a72cc795abe27"
+    },
+    "shared-apply-check.json": {
+      "bytes": 240,
+      "sha256": "58b5a0d960ef9e9b4f284e7919095d6405cf150f2c72889f26563ca8475d86f9"
+    },
+    "shared-apply-check.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "shared-apply-check.stdout.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "source-after.json": {
+      "bytes": 13469,
+      "sha256": "213f54d47590b901415a789a7db22b71d131090830eeb0825426123953f3801f"
+    },
+    "source-before.json": {
+      "bytes": 13469,
+      "sha256": "213f54d47590b901415a789a7db22b71d131090830eeb0825426123953f3801f"
+    }
+  },
+  "schema": "trnm.worker-journal-read-hia-publication-files.v1",
+  "shared_production_source_modified": false,
+  "source_code_root": "/home/qq/trnm-chain-c70609a5/read-hia-composition-code-v1",
+  "status": "READY_FOR_REVIEWED_INTEGRATION"
+}

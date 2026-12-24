@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 export RUST_TEST_THREADS="${RUST_TEST_THREADS:-1}"
+source scripts/ci/native_all_features_profiles.sh
 case "${1:?required job}" in
   repository-truth)
     bash scripts/project-preflight.sh --audit
@@ -20,7 +21,8 @@ case "${1:?required job}" in
     # A passing HOLD check does not certify whole-chain PQ or PQ-128.
     python3 scripts/ci/test_pq_lifetime_budget.py
     python3 scripts/ci/test_pq_lifetime_current_v2.py
-    python3 scripts/ci/pq_lifetime_current_v2.py
+    python3 scripts/ci/test_pq_lifetime_current_v3.py
+    python3 scripts/ci/pq_lifetime_current_v3.py
     python3 scripts/ci/test_pq_authority_effect_register.py
     python3 scripts/ci/pq_authority_effect_register.py
     python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v
@@ -28,7 +30,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v
     python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v
     python3 scripts/ci/test_pq_root_dependency_register.py
-    python3 scripts/ci/pq_root_dependency_register.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
+    python3 scripts/ci/pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -40,6 +43,7 @@ case "${1:?required job}" in
     python3 scripts/ci/test_run_pq_root_witness_v5.py
     python3 scripts/ci/test_ci_observation_process.py
     python3 scripts/ci/test_authenticated_suite_count.py
+    python3 scripts/ci/test_native_all_features_profiles.py
     python3 scripts/ci/test_pq_chain_claim_guard.py
     # Current selected-source mapping retains the historical V1 refusal and all HOLD flags.
     python3 scripts/ci/test_w1_qrom_current_implementation_audit.py
@@ -59,7 +63,8 @@ case "${1:?required job}" in
     python3 scripts/w1_fri_query_replay.py --ideal-sampler-law
     # Current lifetime source observation is separate from historical positive replay.
     python3 scripts/ci/test_w1_lifetime_current_observation.py
-    python3 scripts/w1_lifetime_current_observation.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py
+    python3 scripts/w1_lifetime_current_observation_v3.py
     python3 scripts/ci/test_w1_qrom_closure_current_controls.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
@@ -88,8 +93,8 @@ case "${1:?required job}" in
     python3 formal/pon-nakamoto-v1/lifecycle_query_tests.py -v
     python3 formal/pon-nakamoto-v1/finite_joint_state_tests.py -v
     python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v
-    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check
-    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py
+    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v5 --check
+    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v5
     python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py
     python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py
     python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v
@@ -111,7 +116,7 @@ case "${1:?required job}" in
     python3 -m unittest discover -s formal/pon-nakamoto-v1/experiments -p 'test_architecture_compare.py' -v
     python3 scripts/ci/pq_chain_claim_guard.py
     python3 scripts/ci/check_repository.py
-    python3 scripts/refresh_distributed_source_inventory.py --check
+    bash scripts/ci/check_distributed_source_carrier_v3.sh
     python3 scripts/ci/test_repository.py
     python3 scripts/ci/test_invariants_registry.py
     python3 scripts/ci/test_responsibility_evidence.py
@@ -312,7 +317,7 @@ PY
     python3 formal/pon-nakamoto-v1/test_reward_budget_oracle.py
     python3 formal/pon-nakamoto-v1/test_demand_evidence.py -v
     python3 formal/pon-nakamoto-v1/test_upgrade_policy.py -v
-    cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test no_gain_fees --test funded_service_contract --test native_demand_evidence --test native_task_operation_v2 --test native_active_anchor --all-features -- --test-threads=1
+    trnm_ci_native_cargo cargo test --offline --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --test no_gain_fees --test funded_service_contract --test native_demand_evidence --test native_task_operation_v2 --test native_active_anchor --all-features -- --test-threads=1
     python3 formal/pon-nakamoto-v1/test_model_attribution.py
     python3 formal/pon-nakamoto-v1/test_model_evolution_oracle.py -v
     python3 formal/pon-nakamoto-v1/test_model_task_windows_oracle.py -v
@@ -430,7 +435,7 @@ PY
       test ! -L "$TRNM_WORK_SCHEDULE_RESEARCH_DIR"
       test ! -e "$trnm_model_receipt_root/workspace-tests.log"
       test ! -L "$trnm_model_receipt_root/workspace-tests.log"
-      cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features 2>&1 | tee "$trnm_model_receipt_root/workspace-tests.log"
+      trnm_ci_native_cargo cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features 2>&1 | tee "$trnm_model_receipt_root/workspace-tests.log"
       unset TRNM_ZERO_PAIRED_PREFIX_OUTPUT
       python3 scripts/pon_daa_schedule_reader.py --raw-dir "$TRNM_DAA_EVIDENCE_DIR" --expected-report-sha256 "$(sha256sum "$TRNM_DAA_EVIDENCE_DIR/daa-bounds.json" | cut -d ' ' -f 1)" > "$trnm_model_receipt_root/daa-bounds-python.json"
       python3 scripts/ci/test_pon_daa_schedule_reader.py --raw-dir "$TRNM_DAA_EVIDENCE_DIR"
@@ -496,8 +501,8 @@ PY
       TRNM_NATIVE_ACCOUNT_VERIFY_COST_DIRECTORY="$trnm_native_receipt_root/native-account-verification-cost" cargo test --offline --locked --release --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost -- --exact --ignored --nocapture --test-threads=1 2>&1 | tee "$trnm_native_receipt_root/native-account-verification-cost.log"
       python3 scripts/ci/check_required_native_test.py "$trnm_native_receipt_root/native-account-verification-cost.log" --test account_archive_prototype::native_primitive_tests::native_complete_account_verification_cost
     )
-    cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --doc --all-features
-    cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings
+    trnm_ci_native_cargo cargo test --locked --manifest-path trillionnium/Cargo.toml --workspace --doc --all-features
+    trnm_ci_native_cargo cargo clippy --locked --manifest-path trillionnium/Cargo.toml --workspace --all-targets --all-features -- -D warnings
     ;;
   external-evidence-contract)
     python3 scripts/ci/prepare_evidence_sources.py

@@ -1,0 +1,65 @@
+{
+  "base_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "earlier_failure": {
+    "error": "E_HIA_SSA: SSA value hi is defined more than once",
+    "phase": "HIA source verification",
+    "repair": "unique SSA identifier; no policy change",
+    "result": "FAIL",
+    "source_sha256": "b0bfb688e26c6104c69aa645a5b31da0daeef2749590f6cb42b116e4ad900f64",
+    "tests_run": 0
+  },
+  "elapsed_seconds": 2.108,
+  "errors": 0,
+  "failures": 0,
+  "hepta_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "native_artifacts": {
+    "direct": "a03d96d83d6445910e0fada44a15e3d33b4c6a15a4540f0833fc1fc22b6cead1",
+    "selfhost": "760e8491eef21750e68b3ffd5ae5f135320e4375bb9bdd2e0da53a118c71807b"
+  },
+  "native_calls": 4032,
+  "observations": [
+    {
+      "maximum_utf8_bytes": 10,
+      "native_calls": 2280,
+      "programs": 1140,
+      "test": "test_ascii_case_permutations"
+    },
+    {
+      "maximum_utf8_bytes": 19,
+      "native_calls": 206,
+      "programs": 103,
+      "test": "test_original_shell_basename_semantics"
+    },
+    {
+      "maximum_utf8_bytes": 65546,
+      "native_calls": 1546,
+      "programs": 773,
+      "test": "test_seeded_lexical_differential"
+    }
+  ],
+  "original_rust_functions": [
+    {
+      "path": "command_runtime_parse.rs",
+      "sha256": "1b6d47940b66a2a97f70b18868fdceed3ee53e95f3b4d7c65efc900d30af1fb0"
+    },
+    {
+      "path": "llm_runtime_exec.rs",
+      "sha256": "69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108"
+    },
+    {
+      "path": "main.rs",
+      "sha256": "69994bb66c6dea8aba679396a53f4264c8b747314a46fe93382e77fb34351108"
+    }
+  ],
+  "production_activation": false,
+  "retirement_accepted": false,
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "schema": "trnm.worker-shell-program-candidate-qualification.v1",
+  "scope": "standalone lexical HIA candidate, real native Direct and Selfhost compared to three exact original Rust decision bodies; no ordinary consumer or production qualification",
+  "source_sha256": "9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f",
+  "status": "PASS",
+  "test_sha256": "9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec",
+  "tests_run": 3,
+  "whole_chain_native": false
+}

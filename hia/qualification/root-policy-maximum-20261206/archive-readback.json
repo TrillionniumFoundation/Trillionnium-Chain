@@ -1,0 +1,153 @@
+{
+  "archive": {
+    "archive_bytes": 35687100,
+    "archive_git_blob_sha1": "5369b1d260f5ee8279cfe3632c9a2ff1946b236e",
+    "archive_headers_padding_and_compression_excluded_from_payload_totals": true,
+    "archive_sha256": "f92ae886241c234bb9126b1ef334083e03e2e6a4158d5cfadf9c006315a1fc13",
+    "data_file_count": 2104,
+    "data_file_payload_bytes": 139873619,
+    "embedded_manifest": {
+      "bytes": 424266,
+      "name": "MEMBERS.json",
+      "sha256": "cb0872aa548db5fec278884276fa592853a6041a9023658eef82e19b11fb66e6"
+    },
+    "member_manifest": "members.json",
+    "parent_full_archive_readback_status": "ARCHIVE_FULL_READBACK_PASS",
+    "part_reassembly_status": "PASS",
+    "parts": 5,
+    "parts_manifest": "archive-parts.json",
+    "reassembly_command_observation": "reassembly-check.json",
+    "total_regular_file_count": 2105,
+    "total_regular_file_payload_bytes": 140297885
+  },
+  "archive_readback_performed_by": "parent agent before this small-file restoration",
+  "full_qualification_status": "NOT_RUN",
+  "historical_receipt_note": "archive-receipt.json records raw_observations_deleted=false at initial archive creation. workspace-reclamation.json records the later verified lossless reclamation; both original records are retained unchanged.",
+  "integration_history": [
+    {
+      "attempt": 1,
+      "reason": "Integration counted 2104 declared data files as all archive members; the archive also contains the embedded MEMBERS.json, for a total of 2105 regular files.",
+      "source_evidence_changed": false,
+      "status": "FAILED_COUNT_ASSERTION"
+    },
+    {
+      "attempt": 2,
+      "maximum_report_copy_before_restoration": {
+        "bytes": 786432,
+        "exact_prefix_of_complete_report": true,
+        "mode": 420,
+        "sha256": "a2c0b655306e4bac1d01042b64f7cb0a0dd304f36c3e7a723f18fdca8d80c6d7"
+      },
+      "reason": "Parent verified all 2104 data-file hashes and modes plus exact embedded MEMBERS.json; copying reports into the repository then failed for lack of disk space.",
+      "source_evidence_changed": false,
+      "status": "ARCHIVE_VERIFIED_THEN_COPY_FAILED_ENOSPC"
+    },
+    {
+      "archive_extraction_repeated": false,
+      "attempt": 3,
+      "native_code_or_test_inputs_executed": false,
+      "reason": "Restored exact report and driver bytes from the retained mirrors and original helper files, with file hash and mode readback. Existing archive parts, manifests, reassembler and reassembly observation were not modified.",
+      "status": "EXACT_SMALL_REPORT_RESTORATION_PASS"
+    }
+  ],
+  "parent_observations": {
+    "all_five_part_hashes_checked": true,
+    "data_file_sha256_and_mode_checks": 2104,
+    "embedded_MEMBERS_json_equals_external_manifest": true,
+    "reassembled_archive_hash_checked": true,
+    "reassembly_observation": "reassembly-check.json",
+    "receipt": "archive-receipt.json"
+  },
+  "physical_control_status": "NOT_RUN",
+  "reclamation_record": "workspace-reclamation.json",
+  "schema": "trnm.hia.root-policy-maximum-archive-readback.v1",
+  "scope": "Evidence integration only; no native execution, test replay, syscall instrumentation or new qualification claim.",
+  "status": "RETAINED_PARENT_ARCHIVE_READBACK_AND_EXACT_COPY_PASS",
+  "this_restoration": {
+    "archive_extracted_again": false,
+    "candidate_executed": false,
+    "copied_files": {
+      "archive-receipt.json": {
+        "archive_member": null,
+        "bytes": 517,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "a324496fa78e9b704be9d1f466b63d660e614efd53b1384c7e2b6e8e96a150b6",
+        "source": "/tmp/root-positive-backup-1e67c7876368/archive-receipt.json"
+      },
+      "drivers/root_maximum_normal_functional.py": {
+        "archive_member": "drivers/root_maximum_normal_functional.py",
+        "bytes": 6641,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "0ffc828e152646989de3755172530398888154cb0b2f4ea423e72ed80ffb5ecc",
+        "source": "/workspace/scratch/1e67c7876368/root_maximum_normal_functional.py"
+      },
+      "drivers/run_root_focused_observations.py": {
+        "archive_member": "drivers/run_root_focused_observations.py",
+        "bytes": 5646,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "5f6d1d73c67bc7fae5a2d386413b256b55fba19dd95335913f5a0b941e1114d2",
+        "source": "/workspace/scratch/1e67c7876368/run_root_focused_observations.py"
+      },
+      "focused-run.json": {
+        "archive_member": "observations/report.json",
+        "bytes": 1837599,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "9aee04306e283fbad0e930f129d5279ca5c0cd245f6cd389a7db1233f69670f4",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/report.json"
+      },
+      "maximum-focused-report.json": {
+        "archive_member": "observations/maximum-focused-report.json",
+        "bytes": 788123,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "1f47e1613029d537eb4d737e0b1e5ba4b7542c41ac5ba4afac2477ffd55e401a",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/maximum-focused-report.json"
+      },
+      "native-build/build.json": {
+        "archive_member": "observations/native-build/build.json",
+        "bytes": 15914,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "e70ae530c5964e2f472a66c300ddf95c6aa3ebd8d41e8ae71824910d1a4a784f",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/native-build/build.json"
+      },
+      "original-build/report.json": {
+        "archive_member": "observations/original-build/report.json",
+        "bytes": 659539,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "eb4819492a3dfd367e34073d8638f0b29062634c877f1e35bf64aba9a207fa40",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/original-build/report.json"
+      },
+      "policy-focused-report.json": {
+        "archive_member": "observations/policy-focused-report.json",
+        "bytes": 234599,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "0b81c17da7a32a9a2adbaa8effd68496c538ea9d12adc8df6222d7ce0cd85114",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/policy-focused-report.json"
+      },
+      "reproducible-target-omission.json": {
+        "archive_member": "observations/reproducible-target-omission.json",
+        "bytes": 71256,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "11c2f8f1286622069c2b2d4bbc8aaed89b6c3595086dc339915125e179a0b1f0",
+        "source": "/tmp/root-positive-backup-1e67c7876368/review-records/reproducible-target-omission.json"
+      },
+      "workspace-reclamation.json": {
+        "archive_member": null,
+        "bytes": 609,
+        "exact_copy_readback": "PASS",
+        "mode": 420,
+        "sha256": "11fd2c3a48159bf6e8d6a0a85686076a82f79fcc70e3b278d37818a9511d77ec",
+        "source": "/tmp/root-positive-backup-1e67c7876368/workspace-reclamation.json"
+      }
+    },
+    "summary_source_bindings_checked": true
+  }
+}

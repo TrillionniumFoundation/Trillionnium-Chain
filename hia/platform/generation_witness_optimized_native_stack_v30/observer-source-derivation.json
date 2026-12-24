@@ -1,0 +1,52 @@
+{
+  "derived_source": {
+    "bytes": 85321,
+    "path": "hia/tests/rust_generation_witness_optimized_native_stack_v30_reference.rs",
+    "sha256": "35f2d3e509bbcf9be6f4c676dd879e69f83b045a57dc344df3c28bab38d3acc6"
+  },
+  "fixed_fourteen_error_cases_changed": false,
+  "frozen_source": {
+    "bytes": 85327,
+    "path": "hia/tests/rust_generation_witness_native_stack_v27_reference.rs",
+    "sha256": "304be12fc17d0488f7b9c75ff42b7b96b819b790e9028e20e0d4391c8591bf70"
+  },
+  "generator": {
+    "bytes": 4195,
+    "path": "hia/platform/generation_witness_optimized_native_stack_v30/authoring/derive_reference.py",
+    "sha256": "31aeb6a9c45cc7cafd5a3e042c1a56b2addc63d9515231e0c8a39b8b95ed59e7"
+  },
+  "message_seed_or_randomness_changed": false,
+  "only_metadata_labels_changed": true,
+  "ordinary_cases_changed": false,
+  "original_exchange_budget_ns": 250000000,
+  "qualification_claimed_by_derivation": false,
+  "replacements": [
+    {
+      "new": "trnm-v30-optimized-witness",
+      "occurrences": 1,
+      "old": "trnm-v24-v25-v26-normal"
+    },
+    {
+      "new": "trnm.witness-native-linux-descriptor-lifecycle.v30",
+      "occurrences": 1,
+      "old": "trnm.witness-native-linux-descriptor-lifecycle.v27.2"
+    },
+    {
+      "new": "\"cached_signing_profile\":\"v28\"",
+      "occurrences": 2,
+      "old": "\"cached_signing_profile\":\"v24\""
+    },
+    {
+      "new": "trnm.witness-owned-linux-optimized-normal.v30",
+      "occurrences": 1,
+      "old": "trnm.witness-owned-linux-cached-normal.v24-v25-v26"
+    },
+    {
+      "new": "trnm.witness-native-linux-typed-unix-errors.v30",
+      "occurrences": 1,
+      "old": "trnm.witness-native-linux-typed-unix-errors.v27.2"
+    }
+  ],
+  "schema": "trnm.optimized-witness-observer-derivation.v30",
+  "syscall_lifecycle_changed": false
+}

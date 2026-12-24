@@ -1,0 +1,191 @@
+{
+  "actual_product_inputs_pending_new_native_pass": true,
+  "actual_source_count": 3923,
+  "all_producers_execute_fresh": true,
+  "assembly_result": {
+    "identity": {
+      "bytes": 2537431,
+      "sha256": "577c157777a4bdd24be356faadb23e76e578aab2d61882cf7314c0f76b648009"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/result.json"
+  },
+  "automatic_retry": false,
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "clock_verifier": {
+    "identity": {
+      "bytes": 11537,
+      "sha256": "9b463bf590cdea52c1909b8e471ec8af45294590e4667b255aef0008945f65f7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/clock_owner_rebinding.py"
+  },
+  "clock_verifier_original_actual_validation": {
+    "identity": {
+      "bytes": 24458,
+      "sha256": "949057c5fc1d6917927969e5cfaaecf05aa58d30915c2064342988ef747ce6fe"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-clock-owner-projection-design-r1/validation-r1/result.json"
+  },
+  "configuration_schema": "trnm.remote808.journal-parent-admission-native-generation-input.v2",
+  "cumulative_change_baseline": {
+    "identity": {
+      "bytes": 2610139,
+      "sha256": "f6ba83d91a82840d07d20ccedb6df9a6e5fb516d6dc07caa0009ab125d024ee2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/materialized-sources.json"
+  },
+  "cumulative_changed_paths": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_source.json",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_binding.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_source.json"
+  ],
+  "executor_kind": "six-step-fresh-readmitted-journal-parent-native-controller",
+  "failed_native_observation": {
+    "identity": {
+      "bytes": 83626,
+      "sha256": "175278de882ed6f7e6d1df3cf05c06f7bf8bd7f4d1c465479396a92576e2d19f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/result.json"
+  },
+  "fresh_native_order": [
+    "four-producers",
+    "four-installation",
+    "decisions-emission",
+    "clock-emission",
+    "decisions-clock-installation",
+    "node-dual-publication"
+  ],
+  "historical_failures_preserved": true,
+  "journal_transition": {
+    "identity": {
+      "bytes": 1155784,
+      "sha256": "ad2857a221f0d61c25bffdd7d7806720d1da7ff4ac6097a20785959cce3c7727"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-source-transition-r1/result.json"
+  },
+  "node_adapter_unchanged": {
+    "identity": {
+      "bytes": 22441,
+      "sha256": "b27b5dab4c0759fbb78f5b350bcbeeda41ceca3686ccc98a43a87a9445ddafe6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/node_source_rebind.py"
+  },
+  "original_helper_source_admission": {
+    "identity": {
+      "bytes": 19689,
+      "sha256": "f9110b12a35f7ac929f902a5c6aefe48cb0f04b3f1de8cd53ab6d3be77298eb0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/source-admission.json"
+  },
+  "original_helper_source_manifest": {
+    "identity": {
+      "bytes": 2610139,
+      "sha256": "f6ba83d91a82840d07d20ccedb6df9a6e5fb516d6dc07caa0009ab125d024ee2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/materialized-sources.json"
+  },
+  "parent_admission_transition": {
+    "identity": {
+      "bytes": 2537431,
+      "sha256": "577c157777a4bdd24be356faadb23e76e578aab2d61882cf7314c0f76b648009"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/result.json"
+  },
+  "phase_change_baseline": {
+    "identity": {
+      "bytes": 2594081,
+      "sha256": "5cd14c7f70d1f14534241c566576c0d63bf3e64c74f4bd7efb55ccfb619e58a7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/materialized-sources.json"
+  },
+  "phase_changed_paths": [
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json"
+  ],
+  "product_scopes_unchanged": {
+    "node": {
+      "actual_cargo_artifacts": 6,
+      "actual_cli_invocations": 8,
+      "archive_members": {
+        "directory_sync": 2,
+        "initialization": 9
+      },
+      "command_count": 44,
+      "kind": "node-original-initialization",
+      "profiles": [
+        "default",
+        "selected"
+      ],
+      "research_targets": [],
+      "tests_per_profile": 5,
+      "whole_node_qualified": false
+    },
+    "worker": {
+      "complete_suite_count": 27,
+      "final_actual_elf_paths": 36,
+      "kind": "worker-nine-complete-profiles",
+      "profiles": [
+        "default",
+        "feature-unselected",
+        "task-lock",
+        "ack",
+        "log-and-ack",
+        "ingress",
+        "four-combined",
+        "decisions",
+        "all-current"
+      ],
+      "research_targets": [],
+      "suites": [
+        "trnm-worker-agent",
+        "flush_bounded_runtime",
+        "private_submit_stdio"
+      ],
+      "whole_worker_native": false
+    }
+  },
+  "publication_partition": {
+    "cumulative_changed": 12,
+    "retained": 14,
+    "this_phase_changed": 4,
+    "total": 26
+  },
+  "source_admission": {
+    "identity": {
+      "bytes": 19253,
+      "sha256": "28a874e6092ff90bce0763d02b075007974a69b793d37d066ca3bf4abc3986c7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/source-admission.json"
+  },
+  "source_manifest": {
+    "identity": {
+      "bytes": 2594081,
+      "sha256": "5cd14c7f70d1f14534241c566576c0d63bf3e64c74f4bd7efb55ccfb619e58a7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/materialized-sources.json"
+  },
+  "step2": {
+    "actual_metadata_rewrite_count": 0,
+    "complete_fresh_fourteen_byte_frame_comparison": true,
+    "schema": "trnm.worker-four-profiles-current-parent-admission-installation.v2",
+    "write_progress": []
+  },
+  "step5": {
+    "clock_fresh_metadata_equals_retained": false,
+    "fresh_clock_proof_must_be_generated_from_this_run": true,
+    "retained_clock_provenance_rewritten": false,
+    "retained_six_original_publication_frames_unchanged": true
+  },
+  "tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

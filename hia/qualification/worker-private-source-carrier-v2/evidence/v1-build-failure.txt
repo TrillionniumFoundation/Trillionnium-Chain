@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-producer-510/hia/platform/worker_private_consumer_source_pack_v1/qualify.py", line 116, in qualify
+    commands.run("selected-pack-workspace-fmt",
+  File "/tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-producer-510/hia/platform/worker_private_main_split_v2/commands.py", line 59, in run
+    c.require(code == 0 and not expired, "Actual retained command failed: " + str(folder))
+  File "/tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-producer-510/hia/platform/worker_private_consumer_source_v2/contract.py", line 81, in require
+    raise ValueError(message)
+ValueError: Actual retained command failed: /tmp/trnm-private-worker-r4-3b21bf8fc6f8/selected-source-pack-buildonly-b95-v1/commands/006-selected-pack-workspace-fmt

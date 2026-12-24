@@ -1,0 +1,217 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_proc_identity_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(input)
+  maximum:usize = const() {"value":1048576}
+  allowed:bool = compare.le(length,maximum)
+  branch allowed utf8(input,output,length) extent_error()
+block utf8(ui:readbuf,uo:mutbuf,un:usize)
+  zero64:u64 = const() {"value":0}
+  n64:u64 = int.cast(un) {"mode":"wrap"}
+  valid:u64 = call(ui,zero64,n64) {"function":"value_utf8"}
+  one64:u64 = const() {"value":1}
+  good:bool = compare.eq(valid,one64)
+  utf8_code:u32 = const() {"value":1}
+  branch good closing(ui,uo,un,un) error(utf8_code)
+block closing(ci:readbuf,co:mutbuf,cn:usize,cp:usize)
+  cz:usize = const() {"value":0}
+  exhausted:bool = compare.eq(cp,cz)
+  shape_code:u32 = const() {"value":2}
+  branch exhausted error(shape_code) closing_byte(ci,co,cn,cp)
+block closing_byte(bi:readbuf,bo:mutbuf,bn:usize,bp:usize)
+  one:usize = const() {"value":1}
+  prev:usize = int.sub.wrap(bp,one)
+  byte:u8 = buffer.load(bi,prev)
+  close:u8 = const() {"value":41}
+  found:bool = compare.eq(byte,close)
+  start:usize = const() {"value":0}
+  branch found prefix(bi,bo,bn,prev,bp,start) closing(bi,bo,bn,prev)
+block prefix(pi:readbuf,po:mutbuf,pn:usize,pe:usize,pf:usize,pp:usize)
+  at_end:bool = compare.eq(pp,pe)
+  prefix_code:u32 = const() {"value":3}
+  branch at_end error(prefix_code) prefix_byte(pi,po,pn,pe,pf,pp)
+block prefix_byte(ki:readbuf,ko:mutbuf,kn:usize,ke:usize,kf:usize,kp:usize)
+  first:u8 = buffer.load(ki,kp)
+  space:u8 = const() {"value":32}
+  split:bool = compare.eq(first,space)
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(kp,step)
+  branch split pid(ki,ko,kn,kf,kp) prefix(ki,ko,kn,ke,kf,next)
+block pid(di:readbuf,do_:mutbuf,dn:usize,df:usize,de:usize)
+  dstart:usize = const() {"value":0}
+  max32:u64 = const() {"value":4294967295}
+  code:u32,pid_value:u64 = call(di,dstart,de,max32) {"function":"wpi_unsigned"}
+  success:u32 = const() {"value":0}
+  parsed:bool = compare.eq(code,success)
+  branch parsed fields(di,do_,dn,df,pid_value) error(code)
+block fields(fi:readbuf,fo:mutbuf,fn_:usize,ff:usize,fp:u64)
+  last_index:usize = const() {"value":19}
+  last_start:usize,last_end:usize = call(fi,ff,fn_,last_index) {"function":"wpi_nth"}
+  complete:bool = compare.lt(last_start,last_end)
+  fields_code:u32 = const() {"value":7}
+  branch complete parent(fi,fo,fn_,ff,fp,last_start,last_end) error(fields_code)
+block parent(ai:readbuf,ao:mutbuf,an:usize,af:usize,ap:u64,as_:usize,ae:usize)
+  parent_index:usize = const() {"value":1}
+  amax:u64 = const() {"value":4294967295}
+  astart:usize,aend:usize = call(ai,af,an,parent_index) {"function":"wpi_nth"}
+  acode:u32,aparent:u64 = call(ai,astart,aend,amax) {"function":"wpi_unsigned"}
+  azero:u32 = const() {"value":0}
+  aok:bool = compare.eq(acode,azero)
+  branch aok group(ai,ao,an,af,ap,aparent,as_,ae) error(acode)
+block group(gi:readbuf,go:mutbuf,gn:usize,gf:usize,gp:u64,ga:u64,gs:usize,ge:usize)
+  group_index:usize = const() {"value":2}
+  gmax:u64 = const() {"value":4294967295}
+  gstart:usize,gend:usize = call(gi,gf,gn,group_index) {"function":"wpi_nth"}
+  gcode:u32,gvalue:u64 = call(gi,gstart,gend,gmax) {"function":"wpi_unsigned"}
+  gzero:u32 = const() {"value":0}
+  gok:bool = compare.eq(gcode,gzero)
+  branch gok starttime(gi,go,gp,ga,gvalue,gs,ge) error(gcode)
+block starttime(ti:readbuf,to:mutbuf,tp:u64,ta:u64,tg:u64,ts:usize,te:usize)
+  tmax:u64 = const() {"value":18446744073709551615}
+  tcode:u32,tvalue:u64 = call(ti,ts,te,tmax) {"function":"wpi_unsigned"}
+  tzero:u32 = const() {"value":0}
+  tok:bool = compare.eq(tcode,tzero)
+  branch tok capacity(to,tp,ta,tg,tvalue) error(tcode)
+block capacity(oo:mutbuf,op:u64,oa:u64,og:u64,ot:u64)
+  olen:usize = buffer.len(oo)
+  required:usize = const() {"value":20}
+  enough:bool = compare.ge(olen,required)
+  short:u32 = const() {"value":102}
+  branch enough publish(oo,op,oa,og,ot) error(short)
+block publish(wo:mutbuf,wp:u64,wa:u64,wg:u64,wt:u64)
+  p0:usize = const() {"value":0}
+  p4:usize = const() {"value":4}
+  p8:usize = const() {"value":8}
+  p12:usize = const() {"value":12}
+  width4:usize = const() {"value":4}
+  width8:usize = const() {"value":8}
+  _p:u32 = call(wo,p0,wp,width4) {"function":"wpi_write"}
+  _a:u32 = call(wo,p4,wa,width4) {"function":"wpi_write"}
+  _g:u32 = call(wo,p8,wg,width4) {"function":"wpi_write"}
+  _t:u32 = call(wo,p12,wt,width8) {"function":"wpi_write"}
+  done:u32 = const() {"value":0}
+  ret(done)
+block extent_error()
+  too_large:u32 = const() {"value":100}
+  ret(too_large)
+block error(e:u32)
+  ret(e)
+end
+
+fn wpi_nth(input:readbuf,start:usize,end:usize,index:usize) -> (usize,usize) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,end:usize,index:usize)
+  zero:usize = const() {"value":0}
+  jump loop(input,start,end,index,zero)
+block loop(li:readbuf,lp:usize,le:usize,ln:usize,lc:usize)
+  token_start:usize,token_end:usize = call(li,lp,le) {"function":"wpi_next"}
+  found:bool = compare.eq(lc,ln)
+  absent:bool = compare.eq(token_start,token_end)
+  finished:bool = bool.or(found,absent)
+  one:usize = const() {"value":1}
+  next_count:usize = int.add.wrap(lc,one)
+  branch finished done(token_start,token_end) loop(li,token_end,le,ln,next_count)
+block done(ds:usize,de:usize)
+  ret(ds,de)
+end
+
+fn wpi_next(input:readbuf,start:usize,end:usize) -> (usize,usize) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,end:usize)
+  jump skip(input,start,end)
+block skip(ki:readbuf,kp:usize,ke:usize)
+  last:bool = compare.eq(kp,ke)
+  branch last done(ke,ke) skip_byte(ki,kp,ke)
+block skip_byte(si:readbuf,sp:usize,se:usize)
+  width:usize = call(si,sp,se) {"function":"am_space"}
+  zero:usize = const() {"value":0}
+  whitespace:bool = compare.gt(width,zero)
+  next:usize = int.add.wrap(sp,width)
+  branch whitespace skip(si,next,se) token(si,sp,se,sp)
+block token(ti:readbuf,tp:usize,te:usize,ts:usize)
+  complete:bool = compare.eq(tp,te)
+  branch complete done(ts,tp) token_byte(ti,tp,te,ts)
+block token_byte(bi:readbuf,bp:usize,be:usize,bs:usize)
+  separator:usize = call(bi,bp,be) {"function":"am_space"}
+  bz:usize = const() {"value":0}
+  stop:bool = compare.gt(separator,bz)
+  one_byte:usize = const() {"value":1}
+  bn:usize = int.add.wrap(bp,one_byte)
+  branch stop done(bs,bp) token(bi,bn,be,bs)
+block done(ds:usize,de:usize)
+  ret(ds,de)
+end
+
+fn wpi_unsigned(input:readbuf,start:usize,end:usize,maximum:u64) -> (u32,u64) effects(read,trap) entry(entry)
+block entry(input:readbuf,start:usize,end:usize,maximum:u64)
+  empty:bool = compare.eq(start,end)
+  branch empty empty_error() sign(input,start,end,maximum)
+block sign(si:readbuf,ss:usize,se:usize,sm:u64)
+  first:u8 = buffer.load(si,ss)
+  plus:u8 = const() {"value":43}
+  positive:bool = compare.eq(first,plus)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ss,one)
+  actual:usize = select(positive,next,ss)
+  missing:bool = compare.eq(actual,se)
+  zero:u64 = const() {"value":0}
+  branch missing digit_error() digits(si,actual,se,sm,zero)
+block digits(di:readbuf,dp:usize,de:usize,dm:u64,dv:u64)
+  finished:bool = compare.eq(dp,de)
+  branch finished success(dv) digit(di,dp,de,dm,dv)
+block digit(bi:readbuf,bp:usize,be:usize,bm:u64,bv:u64)
+  byte:u8 = buffer.load(bi,bp)
+  ascii0:u8 = const() {"value":48}
+  ascii9:u8 = const() {"value":57}
+  low:bool = compare.ge(byte,ascii0)
+  high:bool = compare.le(byte,ascii9)
+  valid:bool = bool.and(low,high)
+  raw:u64 = int.cast(byte) {"mode":"wrap"}
+  base:u64 = const() {"value":48}
+  value:u64 = int.sub.wrap(raw,base)
+  branch valid overflow_check(bi,bp,be,bm,bv,value) digit_error()
+block overflow_check(ci:readbuf,cp:usize,ce:usize,cm:u64,cv:u64,cd:u64)
+  ten:u64 = const() {"value":10}
+  room:u64 = int.sub.wrap(cm,cd)
+  quotient:u64 = int.div.checked(room,ten)
+  fits:bool = compare.le(cv,quotient)
+  product:u64 = int.mul.wrap(cv,ten)
+  sum:u64 = int.add.wrap(product,cd)
+  step:usize = const() {"value":1}
+  next_digit:usize = int.add.wrap(cp,step)
+  branch fits digits(ci,next_digit,ce,cm,sum) overflow_error()
+block success(result:u64)
+  okay:u32 = const() {"value":0}
+  ret(okay,result)
+block empty_error()
+  no_digits:u32 = const() {"value":4}
+  nothing:u64 = const() {"value":0}
+  ret(no_digits,nothing)
+block digit_error()
+  invalid_digit:u32 = const() {"value":5}
+  zero_digit:u64 = const() {"value":0}
+  ret(invalid_digit,zero_digit)
+block overflow_error()
+  positive_overflow:u32 = const() {"value":6}
+  zero_overflow:u64 = const() {"value":0}
+  ret(positive_overflow,zero_overflow)
+end
+
+fn wpi_write(output:mutbuf,start:usize,value:u64,width:usize) -> (u32) effects(write,trap) entry(entry)
+block entry(output:mutbuf,start:usize,value:u64,width:usize)
+  zero:usize = const() {"value":0}
+  jump loop(output,start,value,width,zero)
+block loop(lo:mutbuf,ls:usize,lv:u64,lw:usize,lp:usize)
+  done:bool = compare.eq(lp,lw)
+  branch done finish() write(lo,ls,lv,lw,lp)
+block write(wo:mutbuf,ws:usize,wv:u64,ww:usize,wp:usize)
+  at:usize = int.add.wrap(ws,wp)
+  byte:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,at,byte)
+  shift:u64 = const() {"value":8}
+  remaining:u64 = int.shr.checked(wv,shift)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(wp,one)
+  jump loop(wo,ws,remaining,ww,next)
+block finish()
+  okay:u32 = const() {"value":0}
+  ret(okay)
+end

@@ -1,0 +1,101 @@
+{
+  "files": {
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_binding.rs": {
+      "bytes": 19322,
+      "sha256": "0787d4ae153a3bd6c50a1ac7b90f8bab62a14335ef33950d1007ecd780400767"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_sections.ld": {
+      "bytes": 492,
+      "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_selfhost.hex": {
+      "bytes": 594695,
+      "sha256": "f8e28d4fbd25ac3179643ff3ce16b4c182d5b632332b6ee1f21a2be0ad8ae99c"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json": {
+      "bytes": 30300,
+      "sha256": "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_binding.rs": {
+      "bytes": 2426,
+      "sha256": "9fc3b0d26989adfa49133f05e8575ff3280a36044c83298d4689895e46841c76"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex": {
+      "bytes": 238422,
+      "sha256": "b46608c21686dd24fe5ec6810d9c4d70cb23ba526be7a4505d481f658102e551"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json": {
+      "bytes": 3359,
+      "sha256": "47c7971d5e92cb75bfeae00d7693954274d78398340e95b1b3bb9bdab9c3fcef"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_binding.rs": {
+      "bytes": 23698,
+      "sha256": "b7f45372fb9140b419da97b392df68afc53e95ff9effb175b096b7b0b6e7d910"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_selfhost.hex": {
+      "bytes": 177248,
+      "sha256": "342b4fff55b339f2e65db6ecc67f7ce5c06ccb2d2ffd4a51897316806552b7c9"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_source.json": {
+      "bytes": 31666,
+      "sha256": "392935f5118437967494a3b3dab9b9709648ef9842df05dbeb13b6c59790294e"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_binding.rs": {
+      "bytes": 15232,
+      "sha256": "29808015651f80de7ff11e6cc2ff6c633c4023ca69236998f4473283924cb1fc"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_sections.ld": {
+      "bytes": 445,
+      "sha256": "f9ef7382ccca8a3e6235bc20d7ae21dff7c0da40f49b193722c5a8590cd74fd1"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_selfhost.hex": {
+      "bytes": 104086,
+      "sha256": "515437bfecc8d367982e3951c02cc09dc7c9221747afea787daf7bf60dd59fab"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json": {
+      "bytes": 19091,
+      "sha256": "ce77c4607a17e50a733c4f203206e6c38183abdd3aa335d5c706a9d7a4a21068"
+    }
+  },
+  "historical_source_domains_reinterpreted_as_current": false,
+  "profiles": {
+    "ack_append": {
+      "archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "archive_hex": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_selfhost.hex",
+      "manifest": "trillionnium/crates/trnm-worker-task-state-boundary/native/ack_append_source.json",
+      "source_count": 138
+    },
+    "ingress_flush_update": {
+      "archive": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "archive_hex": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_selfhost.hex",
+      "manifest": "trillionnium/crates/trnm-worker-task-state-boundary/native/ingress_flush_update_source.json",
+      "source_count": 15
+    },
+    "log_append": {
+      "archive": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "archive_hex": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_selfhost.hex",
+      "manifest": "trillionnium/crates/trnm-worker-task-state-boundary/native/log_append_source.json",
+      "source_count": 167
+    },
+    "task_lock": {
+      "archive": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "archive_hex": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_selfhost.hex",
+      "manifest": "trillionnium/crates/trnm-worker-task-state-boundary/native/task_lock_source.json",
+      "source_count": 109
+    }
+  },
+  "reference_commit": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+  "schema": "trnm.worker-four-profiles-retained-history.v1"
+}

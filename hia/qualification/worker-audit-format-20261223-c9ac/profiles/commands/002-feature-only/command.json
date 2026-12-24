@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/inputs/build-script-build"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/tmp/feature-only-dqxjtfs2/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "directory": "002-feature-only",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "feature-only",
+  "seconds": 0.0019680391997098923,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 3364,
+    "sha256": "23079efc64ab23c841179cf432c39f4b0a06fba5aa45f9c854358797b0a8d8c0"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "tool_after": {
+    "bytes": 1069856,
+    "sha256": "fe857d2552629edf8547f5caede9a081e1dc7a1c3617126f4bb2abaa360c32b3"
+  },
+  "tool_before": {
+    "bytes": 1069856,
+    "sha256": "fe857d2552629edf8547f5caede9a081e1dc7a1c3617126f4bb2abaa360c32b3"
+  }
+}

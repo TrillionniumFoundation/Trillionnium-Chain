@@ -1,0 +1,126 @@
+{
+  "captured_actual_result": {
+    "commands": [
+      {
+        "exit_code": 0,
+        "name": "preflight",
+        "timed_out": false,
+        "wall_seconds": 0.12532253516837955
+      },
+      {
+        "exit_code": 0,
+        "name": "actual-head",
+        "timed_out": false,
+        "wall_seconds": 0.10253363102674484
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.09969599917531013
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.11086931033059955
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.09978247620165348
+      },
+      {
+        "exit_code": 0,
+        "name": "frozen-tree",
+        "timed_out": false,
+        "wall_seconds": 0.10603660577908158
+      },
+      {
+        "exit_code": 0,
+        "name": "frozen-sources",
+        "timed_out": false,
+        "wall_seconds": 0.1073402357287705
+      },
+      {
+        "exit_code": 0,
+        "name": "actual-continuation-build",
+        "timed_out": false,
+        "wall_seconds": 11.483454859815538
+      },
+      {
+        "exit_code": 0,
+        "name": "locked-metadata",
+        "timed_out": false,
+        "wall_seconds": 0.16663968283683062
+      },
+      {
+        "exit_code": 0,
+        "name": "unselected-build",
+        "timed_out": false,
+        "wall_seconds": 0.31748464331030846
+      },
+      {
+        "exit_code": 0,
+        "name": "unselected-list",
+        "timed_out": false,
+        "wall_seconds": 0.10244156792759895
+      },
+      {
+        "exit_code": 0,
+        "name": "selected-build",
+        "timed_out": false,
+        "wall_seconds": 0.721454908605665
+      },
+      {
+        "exit_code": 0,
+        "name": "selected-list",
+        "timed_out": false,
+        "wall_seconds": 0.10555972810834646
+      },
+      {
+        "exit_code": 0,
+        "name": "live-pending-errors-run",
+        "timed_out": false,
+        "wall_seconds": 47.383023945614696
+      },
+      {
+        "exit_code": 101,
+        "name": "strict-selected-clippy",
+        "timed_out": false,
+        "wall_seconds": 2.3171530002728105
+      }
+    ],
+    "live-pending-errors-run stderr.raw": "",
+    "live-pending-errors-run stdout.raw": "\nrunning 21 tests\ntest adapter::genuine::tests::all_reachable_syntax_and_eof_codes_match_original_derive ... ok\ntest adapter::genuine::tests::malformed_or_unreachable_native_diagnostics_are_rejected ... ok\ntest adapter::genuine::tests::missing_duplicate_and_sequence_errors_match_original_derive ... ok\ntest adapter::genuine::tests::synthetic_position_preserves_original_byte_columns_without_original_input ... ok\ntest adapter::genuine::tests::typed_numbers_null_boolean_and_container_diagnostics_match_original ... ok\ntest adapter::genuine::tests::unexpected_strings_keep_unicode_controls_and_original_debug_escaping ... ok\ntest adapter::tests::actual_payloads_and_owned_errors_survive_absent_paths_and_drop ... ok\ntest adapter::tests::automatic_io_types_match_while_its_actual_guard_remains_live ... ok\ntest adapter::tests::automatic_literal_errors_keep_original_static_payloads_in_custody ... ok\ntest adapter::tests::copied_diagnostic_controls_do_not_forge_or_mutate_a_pending ... ok\ntest adapter::tests::genuine_utf8_uses_actual_held_history_for_all_error_widths ... ok\ntest adapter::tests::live_borrowed_json_matches_the_complete_original_corpus ... ok\ntest adapter::tests::standard_constructor_and_copied_status_refusals_remain_explicit_controls ... ok\ntest private_owner::tests::invalid_owned_metadata_is_rejected_without_dereference_or_release ... ok\ntest private_owner::tests::native_admission_failures_do_not_create_paths ... ok\ntest private_owner::tests::native_automatic_retains_original_salt_across_all_three_apis ... ok\ntest private_owner::tests::native_diagnostic_drop_releases_during_rust_unwind ... ok\ntest private_owner::tests::native_owned_diagnostic_survives_replacement_and_move ... ok\ntest private_owner::tests::native_raw_and_typed_reuse_one_private_journal ... ok\ntest private_owner::tests::native_shared_owner_serializes_mixed_threads ... ok\ntest private_owner::tests::request_preserves_full_width_and_arbitrary_utf8 ... ok\n\ntest result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 47.23s\n\n",
+    "result": {
+      "actual_git_head_and_tree": [
+        "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+        "3ed596ff9c6b4af2920a55120d0557348ab3fb40"
+      ],
+      "allocator_failure_and_allocation_timing_equivalence": false,
+      "clock_poisoning_qualified_by_this_gate": false,
+      "command_count": 15,
+      "complete_backtrace_positions_equal": false,
+      "failure": "ValueError('Command failed; retained streams: /home/qq/chain-90ce-work/pending-error-v3/gate-r2/commands/014-strict-selected-clippy\\n    Checking typenum v1.20.1\\n    Checking serde_core v1.0.229\\n    Checking generic-array v0.14.7\\n    Checking crypto-common v0.1.7\\n    Checking block-buffer v0.10.4\\n    Checking digest v0.10.7\\n    Checking sha2-asm v0.6.4\\n    Checking zmij v1.0.21\\n    Checking linux-raw-sys v0.12.1\\n    Checking bitflags v2.11.0\\n    Checking memchr v2.8.0\\n   Compiling trnm-worker-private-pending-error-qualification v0.0.0 (/home/qq/chain-90ce-work/pending-error-v3/gate-r2/project)\\n    Checking cpufeatures v0.2.17\\n    Checking itoa v1.0.18\\n    Checking cfg-if v1.0.4\\n    Checking serde_json v1.0.149\\n    Checking sha2 v0.10.9\\n    Checking rustix v1.1.6\\n    Checking serde v1.0.229\\n    Checking anyhow v1.0.103\\n    Checking hex v0.4.3\\nerror: this OR pattern can be rewritten using a range\\n   --> /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_automatic_continuation_v3/rust_boundary.rs:233:32\\n    |\\n233 |             || (matches!(w[2], 3 | 4 | 5) && self.guard.is_none())\\n    |                                ^^^^^^^^^ help: try: `3..=5`\\n    |\\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#manual_range_patterns\\n    = note: `-D clippy::manual-range-patterns` implied by `-D warnings`\\n    = help: to override `-D warnings` add `#[allow(clippy::manual_range_patterns)]`\\n\\nerror: could not compile `trnm-worker-private-pending-error-qualification` (lib) due to 1 previous error\\nwarning: build failed, waiting for other jobs to finish...\\nerror: could not compile `trnm-worker-private-pending-error-qualification` (lib test) due to 1 previous error\\n')",
+      "production_activation": false,
+      "ptrace_invoked": false,
+      "raw_typed_continuation_implemented_here": false,
+      "schema": "trnm.worker-private-live-pending-error-bridge.v1",
+      "serde_position_factory_has_original_time_cost": false,
+      "source_unchanged": true,
+      "static_worker_dispatch_changed": false,
+      "status": "FAIL",
+      "worker_consumer_selected": false
+    },
+    "strict-selected-clippy stderr.raw": "    Checking typenum v1.20.1\n    Checking serde_core v1.0.229\n    Checking generic-array v0.14.7\n    Checking crypto-common v0.1.7\n    Checking block-buffer v0.10.4\n    Checking digest v0.10.7\n    Checking sha2-asm v0.6.4\n    Checking zmij v1.0.21\n    Checking linux-raw-sys v0.12.1\n    Checking bitflags v2.11.0\n    Checking memchr v2.8.0\n   Compiling trnm-worker-private-pending-error-qualification v0.0.0 (/home/qq/chain-90ce-work/pending-error-v3/gate-r2/project)\n    Checking cpufeatures v0.2.17\n    Checking itoa v1.0.18\n    Checking cfg-if v1.0.4\n    Checking serde_json v1.0.149\n    Checking sha2 v0.10.9\n    Checking rustix v1.1.6\n    Checking serde v1.0.229\n    Checking anyhow v1.0.103\n    Checking hex v0.4.3\nerror: this OR pattern can be rewritten using a range\n   --> /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_automatic_continuation_v3/rust_boundary.rs:233:32\n    |\n233 |             || (matches!(w[2], 3 | 4 | 5) && self.guard.is_none())\n    |                                ^^^^^^^^^ help: try: `3..=5`\n    |\n    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#manual_range_patterns\n    = note: `-D clippy::manual-range-patterns` implied by `-D warnings`\n    = help: to override `-D warnings` add `#[allow(clippy::manual_range_patterns)]`\n\nerror: could not compile `trnm-worker-private-pending-error-qualification` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...\nerror: could not compile `trnm-worker-private-pending-error-qualification` (lib test) due to 1 previous error\n",
+    "strict-selected-clippy stdout.raw": ""
+  },
+  "directory": "/home/qq/chain-90ce-work/pending-error-v3/gate-r2",
+  "host": "ai395",
+  "job": "1a26f161c52-10ced-1331c",
+  "schema": "trnm.pending-error-second-actual-observation.v1",
+  "scope": "Full 21-test execution passed; full gate retained FAIL for the producer's Clippy manual_range_patterns diagnostic",
+  "status": "FAIL"
+}

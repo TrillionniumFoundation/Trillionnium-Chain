@@ -1,0 +1,308 @@
+{
+  "actual_source_projection": {
+    "identity": {
+      "bytes": 39700,
+      "sha256": "54f072c1baa6e20d9d28e66b3f8bea55692d7c1ef3f10f7f54bf184c198594cc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/actual-source-projection.json"
+  },
+  "additional_changes": [
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "config/pon/pq-cross-branch-corpus-v1.json"
+  ],
+  "administration_after": {
+    "files": {
+      "HEAD": {
+        "identity": {
+          "bytes": 66,
+          "sha256": "db57ed50da6e8b618c0b84a5df24dd837bf78fbe907a7371fd59a1a06f1b0f07"
+        },
+        "physical_mode": 384
+      },
+      "config": {
+        "identity": {
+          "bytes": 362,
+          "sha256": "ae8195cf574ef6b7cf7d4b3c7858acd3126f499e00ead971aff5988037ffd3eb"
+        },
+        "physical_mode": 384
+      },
+      "index": {
+        "identity": {
+          "bytes": 8920222,
+          "sha256": "aedb23f9ad870adc0fcd362271e219631ac0a9d0f7cc2ff1e77e8d743a2456c1"
+        },
+        "physical_mode": 420
+      },
+      "info/sparse-checkout": {
+        "identity": {
+          "bytes": 261411,
+          "sha256": "7672f318320c021b687b35d2ce60d7b75d49e4ab9a4e88c736ae176a4d8a886c"
+        },
+        "physical_mode": 384
+      }
+    },
+    "head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+    "index_entries": {
+      "bytes": 7737798,
+      "sha256": "44d44c6de8170c968ec6121d5078df598463fa3579d575c3c4bf090979f3cd76"
+    },
+    "refs": "8089632b9307882fdade69e20d951bcdcf6d3d15 refs/heads/feature/chain-hia-incoming-ordinary-20261222-913b\n",
+    "tree": "60a252910fc22841509b3d8796042ee73ea687c4"
+  },
+  "administration_before": {
+    "files": {
+      "HEAD": {
+        "identity": {
+          "bytes": 66,
+          "sha256": "db57ed50da6e8b618c0b84a5df24dd837bf78fbe907a7371fd59a1a06f1b0f07"
+        },
+        "physical_mode": 384
+      },
+      "config": {
+        "identity": {
+          "bytes": 362,
+          "sha256": "ae8195cf574ef6b7cf7d4b3c7858acd3126f499e00ead971aff5988037ffd3eb"
+        },
+        "physical_mode": 384
+      },
+      "index": {
+        "identity": {
+          "bytes": 8920222,
+          "sha256": "aedb23f9ad870adc0fcd362271e219631ac0a9d0f7cc2ff1e77e8d743a2456c1"
+        },
+        "physical_mode": 420
+      },
+      "info/sparse-checkout": {
+        "identity": {
+          "bytes": 261411,
+          "sha256": "7672f318320c021b687b35d2ce60d7b75d49e4ab9a4e88c736ae176a4d8a886c"
+        },
+        "physical_mode": 384
+      }
+    },
+    "head": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+    "index_entries": {
+      "bytes": 7737798,
+      "sha256": "44d44c6de8170c968ec6121d5078df598463fa3579d575c3c4bf090979f3cd76"
+    },
+    "refs": "8089632b9307882fdade69e20d951bcdcf6d3d15 refs/heads/feature/chain-hia-incoming-ordinary-20261222-913b\n",
+    "tree": "60a252910fc22841509b3d8796042ee73ea687c4"
+  },
+  "all_non_whitelisted_actual_files_unchanged": true,
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "cargo_executed": false,
+  "code_and_support_files": 125,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+      "exit_code": 0,
+      "label": "preflight-before-source-edits",
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/commands/preflight-before-source-edits.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 180,
+          "sha256": "55e771738c734d3b716639c42c2696cfd547e64f1687ddf414a3d76b5d45e7cd"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/commands/preflight-before-source-edits.stdout.raw"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+      "exit_code": 0,
+      "label": "preflight-after-source-edits",
+      "stderr": {
+        "identity": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/commands/preflight-after-source-edits.stderr.raw"
+      },
+      "stdout": {
+        "identity": {
+          "bytes": 180,
+          "sha256": "55e771738c734d3b716639c42c2696cfd547e64f1687ddf414a3d76b5d45e7cd"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/commands/preflight-after-source-edits.stdout.raw"
+      }
+    }
+  ],
+  "compiler_executed": false,
+  "development_plan_append_only": true,
+  "incoming_six_node_publications_retained": true,
+  "index_modified": false,
+  "inputs": {
+    "identity": {
+      "bytes": 40602,
+      "sha256": "3e8a360410463af20c9dd649a5b5a065c69ce36a140ca2a7079d13def8527726"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/input-bindings.json"
+  },
+  "installed_files": [
+    "config/hia-migration-additions-v2.json",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "hia/components.json",
+    "hia/platform/node_init_guard_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_guard_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_guard_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_guard_validation_v1/install_publication.py",
+    "hia/platform/node_init_guard_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_common.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_guard_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_guard_validation_v1/qualify.py",
+    "hia/platform/node_init_guard_validation_v1/source_census.py",
+    "hia/platform/node_init_guard_validation_v1/static_build.py",
+    "hia/platform/node_init_guard_validation_v1/store_chain.py",
+    "hia/platform/node_init_guard_validation_v1/store_inverse.json",
+    "hia/platform/node_init_guard_validation_v1/store_original.py",
+    "hia/platform/node_init_guard_validation_v1/validate.hepta",
+    "hia/platform/node_init_marker_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_marker_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_marker_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_marker_validation_v1/install_publication.py",
+    "hia/platform/node_init_marker_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_common.py",
+    "hia/platform/node_init_marker_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_marker_validation_v1/qualify.py",
+    "hia/platform/node_init_marker_validation_v1/static_build.py",
+    "hia/platform/node_init_marker_validation_v1/store_chain.py",
+    "hia/platform/node_init_marker_validation_v1/store_inverse.json",
+    "hia/platform/node_init_marker_validation_v1/store_original.py",
+    "hia/platform/node_init_marker_validation_v1/validate.hepta",
+    "hia/platform/node_init_path_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_path_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_path_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_path_validation_v1/install_publication.py",
+    "hia/platform/node_init_path_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_path_validation_v1/qualification_common.py",
+    "hia/platform/node_init_path_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_path_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_path_validation_v1/qualify.py",
+    "hia/platform/node_init_path_validation_v1/source_census.py",
+    "hia/platform/node_init_path_validation_v1/static_build.py",
+    "hia/platform/node_init_path_validation_v1/store_chain.py",
+    "hia/platform/node_init_path_validation_v1/store_inverse.json",
+    "hia/platform/node_init_path_validation_v1/store_original.py",
+    "hia/platform/node_init_path_validation_v1/validate.hepta",
+    "hia/platform/node_init_schema_validation_v1/CONTRACT.md",
+    "hia/platform/node_init_schema_validation_v1/PUBLICATION.md",
+    "hia/platform/node_init_schema_validation_v1/QUALIFICATION.md",
+    "hia/platform/node_init_schema_validation_v1/install_publication.py",
+    "hia/platform/node_init_schema_validation_v1/node_init_elf.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_common.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_controller.py",
+    "hia/platform/node_init_schema_validation_v1/qualification_test_fixtures.py",
+    "hia/platform/node_init_schema_validation_v1/qualify.py",
+    "hia/platform/node_init_schema_validation_v1/source_census.py",
+    "hia/platform/node_init_schema_validation_v1/static_build.py",
+    "hia/platform/node_init_schema_validation_v1/store_chain.py",
+    "hia/platform/node_init_schema_validation_v1/store_inverse.json",
+    "hia/platform/node_init_schema_validation_v1/store_original.py",
+    "hia/platform/node_init_schema_validation_v1/validate.hepta",
+    "hia/platform/node_initialization_current_v1/PUBLICATION.md",
+    "hia/platform/node_initialization_current_v1/QUALIFICATION.md",
+    "hia/platform/node_initialization_current_v1/directory_archive.py",
+    "hia/platform/node_initialization_current_v1/install_publication.py",
+    "hia/platform/node_initialization_current_v1/merged_projection.py",
+    "hia/platform/node_initialization_current_v1/node_init_elf.py",
+    "hia/platform/node_initialization_current_v1/projection_contract.json",
+    "hia/platform/node_initialization_current_v1/qualification_common.py",
+    "hia/platform/node_initialization_current_v1/qualification_controller.py",
+    "hia/platform/node_initialization_current_v1/qualification_test_fixtures.py",
+    "hia/platform/node_initialization_current_v1/qualify.py",
+    "hia/platform/node_initialization_current_v1/source_census.py",
+    "hia/platform/worker_journal_ack_append/build.py",
+    "hia/platform/worker_journal_append/build.py",
+    "hia/platform/worker_journal_lock/build.py",
+    "hia/platform/worker_journal_log_append/build.py",
+    "hia/platform/worker_journal_read/build.py",
+    "hia/platform/worker_profiles_current_v1/QUALIFICATION.md",
+    "hia/platform/worker_profiles_current_v1/README.md",
+    "hia/platform/worker_profiles_current_v1/__init__.py",
+    "hia/platform/worker_profiles_current_v1/ack_append.py",
+    "hia/platform/worker_profiles_current_v1/build.py",
+    "hia/platform/worker_profiles_current_v1/check_profiles.py",
+    "hia/platform/worker_profiles_current_v1/common.py",
+    "hia/platform/worker_profiles_current_v1/historical-publication.json",
+    "hia/platform/worker_profiles_current_v1/ingress_flush_update.py",
+    "hia/platform/worker_profiles_current_v1/install_publication.py",
+    "hia/platform/worker_profiles_current_v1/log_append.py",
+    "hia/platform/worker_profiles_current_v1/parent_remote_v16.py",
+    "hia/platform/worker_profiles_current_v1/qualification_common.py",
+    "hia/platform/worker_profiles_current_v1/qualify.py",
+    "hia/platform/worker_profiles_current_v1/qualify_remote_v16.py",
+    "hia/platform/worker_profiles_current_v1/task_lock.py",
+    "hia/platform/worker_task_lock/build.py",
+    "hia/tests/node_init_cleanup_original_v15.py",
+    "hia/tests/node_init_cleanup_qualify_original_v15.py",
+    "hia/tests/node_init_guard_source.rs",
+    "hia/tests/node_init_path_plain_source.rs",
+    "hia/tests/node_init_schema_source.rs",
+    "hia/tests/rust_node_init_guard_validation_boundary.rs",
+    "hia/tests/rust_node_init_marker_validation_boundary.rs",
+    "hia/tests/rust_node_init_path_validation_boundary.rs",
+    "hia/tests/rust_node_init_schema_validation_boundary.rs",
+    "hia/tests/test_node_init_guard_validation_publication.py",
+    "hia/tests/test_node_init_guard_validation_qualification.py",
+    "hia/tests/test_node_init_marker_validation_original.py",
+    "hia/tests/test_node_init_marker_validation_publication.py",
+    "hia/tests/test_node_init_marker_validation_qualification.py",
+    "hia/tests/test_node_init_path_validation_publication.py",
+    "hia/tests/test_node_init_path_validation_qualification.py",
+    "hia/tests/test_node_init_schema_validation_publication.py",
+    "hia/tests/test_node_init_schema_validation_qualification.py",
+    "hia/tests/test_node_initialization_current_qualification.py",
+    "hia/tests/test_worker_current_profiles.py",
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_guard_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_marker_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_path_validation.rs",
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/node_init_schema_validation.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/log_append_current_build.rs",
+    "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_current_build.rs"
+  ],
+  "materialized_sources": {
+    "identity": {
+      "bytes": 1046387,
+      "sha256": "600994953f5408eab6f20d08d317157fa371c1f3047d30d16ed9123e478fa39c"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-source-assembly-r1/materialized-sources.json"
+  },
+  "native_publications_refreshed": false,
+  "new_files": 114,
+  "node_complete_closure_established": false,
+  "node_executed": false,
+  "opaque_mapping_values_changed": 4,
+  "opaque_non_mapping_bytes_preserved": true,
+  "original_frozen_cleanup_and_fixtures_retained": true,
+  "production_activation": false,
+  "qualification_claim": false,
+  "replaced_code_and_support_files": 11,
+  "schema": "trnm.remote808.actual-source-assembly.v1",
+  "source_count": 3905,
+  "status": "SOURCE_ASSEMBLED_NOT_QUALIFIED",
+  "tree": "60a252910fc22841509b3d8796042ee73ea687c4",
+  "worker_executed": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

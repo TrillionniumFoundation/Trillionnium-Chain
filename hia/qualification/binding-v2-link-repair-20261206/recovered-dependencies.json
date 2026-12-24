@@ -1,0 +1,799 @@
+{
+  "original_target": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge",
+  "retained_root": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies",
+  "events_file": "/workspace/scratch/4b8f869f271b/validation-baseline/recovered-cargo.stdout",
+  "files": [
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/borsh-9ca1a88d0b2efb16/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/borsh-9ca1a88d0b2efb16/build-script-build",
+      "bytes": 4396720,
+      "sha256": "0de1b075136ec7530e13f9199fdbdb620550794f56dac55155b5176cf11e596e"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/curve25519-dalek-f44766e9288ee67f/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/curve25519-dalek-f44766e9288ee67f/build-script-build",
+      "bytes": 4607088,
+      "sha256": "84d49305142a668488fc663a405deb12aedad38ff6132cf1dae69e13b6b0f8ff"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/generic-array-c61903c61fac97ae/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/generic-array-c61903c61fac97ae/build-script-build",
+      "bytes": 4506472,
+      "sha256": "709a2703d16b70de04894f83c321d4d7726e195894914345f85a95bb38016c61"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/libsqlite3-sys-5257727007528ba7/out/libsqlite3.a",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/libsqlite3-sys-5257727007528ba7/out/libsqlite3.a",
+      "bytes": 5875410,
+      "sha256": "88db9fe8f09221ae5062f87e069a74cce22b52e9f48f16aac3e9b0ec378f82d5"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/libsqlite3-sys-b19e9ebe1d1ffd84/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/libsqlite3-sys-b19e9ebe1d1ffd84/build-script-build",
+      "bytes": 5990024,
+      "sha256": "fd71bd9330f830cfa3227cb592af588e793e8918c1f892385a44f94a83e3af88"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/proc-macro2-86585082b6f41d92/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/proc-macro2-86585082b6f41d92/build-script-build",
+      "bytes": 4497168,
+      "sha256": "cddcc220e92a662d6fefc094f5ae625be497b8c43066818dab60dde47753afd7"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/quote-df94c1d0f5801bb9/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/quote-df94c1d0f5801bb9/build-script-build",
+      "bytes": 4442832,
+      "sha256": "d5c4b260df66a8ea154438a13b5cd36b5c27ff60b432d9e6818d489c052c0100"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/serde_core-a5e70564a03773d7/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/serde_core-a5e70564a03773d7/build-script-build",
+      "bytes": 4475512,
+      "sha256": "fa645671699900e5b6ad263ee6af4836c528fc6f5ba88bea864098ee6a73e6aa"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/serde_json-5a6c079082828684/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/serde_json-5a6c079082828684/build-script-build",
+      "bytes": 4341304,
+      "sha256": "97a8ddb78d0e275c2206f3922ef8774c37ef4819a2fb554836d5657b9a38087a"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/build/zmij-a392cf5ca611cf30/build-script-build",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/build/zmij-a392cf5ca611cf30/build-script-build",
+      "bytes": 4447408,
+      "sha256": "17624b889f63936f236fb072061beecddcca37d9807df1c3d40fc96ecec1ada1"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libbitflags-7103a049596a7514.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libbitflags-7103a049596a7514.rlib",
+      "bytes": 435482,
+      "sha256": "01c9caa3ecc6bf6c7aab6ed2a741a1b0ce1dd9f61d69f414f2f00317bdd8ec74"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libbitflags-7103a049596a7514.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libbitflags-7103a049596a7514.rmeta",
+      "bytes": 202173,
+      "sha256": "aa9d1fe695b05ae732146c01bea6b6f4f403df5695418b7602e101a10a5ff49a"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libblock_buffer-a51d65522827928e.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libblock_buffer-a51d65522827928e.rlib",
+      "bytes": 57548,
+      "sha256": "3605b0e6c0ebc209cd1d376ac6621dbd0b907d3b3c6924ce93f9cbb389e02dca"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libblock_buffer-a51d65522827928e.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libblock_buffer-a51d65522827928e.rmeta",
+      "bytes": 50465,
+      "sha256": "988a180ebf9e8a0a658bb2b51652a820dffcbfc7f668bd9a0da11203e447f004"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libblock_buffer-ffd11bd71e72b405.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libblock_buffer-ffd11bd71e72b405.rlib",
+      "bytes": 92492,
+      "sha256": "0227d3d469d4c68a78ba80b7113ce9b244da7214a6ca9b7e2400ff39abf4ce9c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libblock_buffer-ffd11bd71e72b405.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libblock_buffer-ffd11bd71e72b405.rmeta",
+      "bytes": 85413,
+      "sha256": "c3f3cfecc609e37f3809b194fbc2e8a6d241a314fea9d5b20bd7c94fed04c5f3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libborsh-befc9a2da209c367.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libborsh-befc9a2da209c367.rlib",
+      "bytes": 755410,
+      "sha256": "a3fabb5151e7db5385d19eb5bc0e96c80aea30cab057d10000f53104103205e2"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libborsh-befc9a2da209c367.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libborsh-befc9a2da209c367.rmeta",
+      "bytes": 668540,
+      "sha256": "20a9645031d34870f63a30ecc18f94ffd540122a263e842e6bf642739c571afb"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libborsh_derive-1e023843a4a366d8.so",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libborsh_derive-1e023843a4a366d8.so",
+      "bytes": 10029056,
+      "sha256": "e209e93cc955c9532cd3e6131550e2c0da820bba167f949fae6dae4844ce0513"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcc-d2081db1f9729a6b.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcc-d2081db1f9729a6b.rlib",
+      "bytes": 2782394,
+      "sha256": "0541015aaa54c199ac605d70824a56978ba6c77721501cf985f7e13d8c209ca6"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcc-d2081db1f9729a6b.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcc-d2081db1f9729a6b.rmeta",
+      "bytes": 420553,
+      "sha256": "791972bfbaa9dd65113f13ab8ef4f3454a6f14ce90d489f7267876ac60d7fa7f"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcfg_aliases-59d73828b2776613.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcfg_aliases-59d73828b2776613.rlib",
+      "bytes": 19584,
+      "sha256": "4d22fcd6a2b59cb33d2350880ccc9f1ff88440b94cd5550b7be1fa13f581d005"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcfg_aliases-59d73828b2776613.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcfg_aliases-59d73828b2776613.rmeta",
+      "bytes": 18058,
+      "sha256": "f8125be47a4ea4aecab9357760e5f43b813ffc40a9f805ef3d5045522004f60b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcfg_if-595cd1fd9b5b1165.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcfg_if-595cd1fd9b5b1165.rlib",
+      "bytes": 7062,
+      "sha256": "d7d0e23f5bcdf8f4a8aa7ad6c5facde2a6afca43770624a7d5fd1ffb048b7599"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcfg_if-595cd1fd9b5b1165.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcfg_if-595cd1fd9b5b1165.rmeta",
+      "bytes": 5555,
+      "sha256": "73125d0dd8d574f51652dc56d8c92f5b9b7eefd09919822d5a3d30154f66fa7c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcpufeatures-1e28e54e372a8fe1.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcpufeatures-1e28e54e372a8fe1.rlib",
+      "bytes": 45512,
+      "sha256": "f6ba01c96321035d3dd4ab9059655a38333ac29fc04bc89c7b1e71fbe7f4f3c3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcpufeatures-1e28e54e372a8fe1.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcpufeatures-1e28e54e372a8fe1.rmeta",
+      "bytes": 43988,
+      "sha256": "1d4dd264d1b01c7590167017b9ab5879924e86502f73387052e8a2ece630f6eb"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcpufeatures-e124fef1b1d91f00.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcpufeatures-e124fef1b1d91f00.rlib",
+      "bytes": 40952,
+      "sha256": "322cd990a63bc9775950ad6e17643922f3c2f9f023377449ff9126d0f28b5d08"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcpufeatures-e124fef1b1d91f00.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcpufeatures-e124fef1b1d91f00.rmeta",
+      "bytes": 39432,
+      "sha256": "a4ab225dedc37ca29f6a8c55b2e3b05f5fe58571b8c5ac60939996d1d79634da"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcrypto_common-5cd905b592823014.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcrypto_common-5cd905b592823014.rlib",
+      "bytes": 3820182,
+      "sha256": "bc127e7ec307c7211405e1cb0297a8c4f67591a59d1720564d25fba871312c70"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcrypto_common-5cd905b592823014.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcrypto_common-5cd905b592823014.rmeta",
+      "bytes": 359533,
+      "sha256": "7babfabacf3572fc429a7e4ea5d92ce6fe423cc23be316b3b2cff42f34010d89"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcrypto_common-9d3784a8a7aec02f.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcrypto_common-9d3784a8a7aec02f.rlib",
+      "bytes": 34944,
+      "sha256": "1fef7112f4aad7453391243df17de02dc84cc8fbd9cba1aa12af0d8a1cf23db8"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcrypto_common-9d3784a8a7aec02f.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcrypto_common-9d3784a8a7aec02f.rmeta",
+      "bytes": 27772,
+      "sha256": "d350605f79b821ab13f1fae6c4268e4ce6a8718d7a664a73ae8709e8d596371c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcurve25519_dalek-284b7b697e17226e.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcurve25519_dalek-284b7b697e17226e.rlib",
+      "bytes": 3619114,
+      "sha256": "d39e410ab182191b19361997b4be16e7215dcaee095b21b626935ac7be6f70b1"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcurve25519_dalek-284b7b697e17226e.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcurve25519_dalek-284b7b697e17226e.rmeta",
+      "bytes": 1098909,
+      "sha256": "526d13061678ccf150b73f808a626ee11000d8c336f293ef8439dfafda30bc50"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libcurve25519_dalek_derive-4493b637d20edfba.so",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libcurve25519_dalek_derive-4493b637d20edfba.so",
+      "bytes": 8015248,
+      "sha256": "e2b866528591f1646cb305c682e9b820c7956891552e10599111ddba420e3bc6"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libdigest-692de640041eed09.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libdigest-692de640041eed09.rlib",
+      "bytes": 182430,
+      "sha256": "0df10a5841b259bb8eb19d70a673d814d85248557c028bad785907361ea0ad3c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libdigest-692de640041eed09.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libdigest-692de640041eed09.rmeta",
+      "bytes": 171432,
+      "sha256": "7e33ff4b82acb41c17a338f838a7d4324e29d67c5c76f77b1a79e026b34d7183"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libdigest-d0a5030f054472d8.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libdigest-d0a5030f054472d8.rlib",
+      "bytes": 219054,
+      "sha256": "053c0e73b3d87c8a834adff040b4a5b0d10f0513277518a6c6659b4eabc53603"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libdigest-d0a5030f054472d8.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libdigest-d0a5030f054472d8.rmeta",
+      "bytes": 210620,
+      "sha256": "bf8907297315fbb8444c9093df05efd3f404be79d8dab0db8e249350edd33a40"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libed25519-99acee4599c9abe8.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libed25519-99acee4599c9abe8.rlib",
+      "bytes": 245980,
+      "sha256": "451d0367af9fdc1d636565b60bc2974a82c0c5dfa6c4de5b266f7ce0a9bc3617"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libed25519-99acee4599c9abe8.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libed25519-99acee4599c9abe8.rmeta",
+      "bytes": 37731,
+      "sha256": "8740f6d6d501751b7abd22bf326f29b34a1c9000d4356eea6b83a80208ef7b23"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libed25519_dalek-a280b60fa3f138a8.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libed25519_dalek-a280b60fa3f138a8.rlib",
+      "bytes": 490604,
+      "sha256": "5067931b04fe1b68d0064f04ba940db4b5cc6edc1bbfec865c52b513a5093188"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libed25519_dalek-a280b60fa3f138a8.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libed25519_dalek-a280b60fa3f138a8.rmeta",
+      "bytes": 115303,
+      "sha256": "0d41e6e752f2d82e85ae25831037a428dded540ef4c8d5d336956fcc1dd03881"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libequivalent-0938b6321dd527a6.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libequivalent-0938b6321dd527a6.rlib",
+      "bytes": 9766,
+      "sha256": "69ce50368214c539f64bb3455c91db2cce895275bc02bba37c0e8ab2754e94af"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libequivalent-0938b6321dd527a6.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libequivalent-0938b6321dd527a6.rmeta",
+      "bytes": 8246,
+      "sha256": "12e8778c9b8f0ec395725ddccbb60457cef76bdd5ac2dea0b22855ffdb2a892b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfallible_iterator-537e5f73b7ac961f.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfallible_iterator-537e5f73b7ac961f.rlib",
+      "bytes": 448324,
+      "sha256": "2659301b7bef9b1838f07aec1d03218d59879ffcf7d95bbf914b4979f63fae6c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfallible_iterator-537e5f73b7ac961f.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfallible_iterator-537e5f73b7ac961f.rmeta",
+      "bytes": 446779,
+      "sha256": "d8f8632fc0688e1103702695906e4672d52ac97011082a429af3b7aa8724af76"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfallible_streaming_iterator-b9350970096c8cda.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfallible_streaming_iterator-b9350970096c8cda.rlib",
+      "bytes": 85848,
+      "sha256": "74f6653fc8f53f220894bbb947bcce53ae40fa5b24bcae4791f686204b0b1c81"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfallible_streaming_iterator-b9350970096c8cda.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfallible_streaming_iterator-b9350970096c8cda.rmeta",
+      "bytes": 84280,
+      "sha256": "9a206912c5f2f3f98d867a87c6c87b629ab540559e2680b9871a6f6c0e251a6f"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfind_msvc_tools-c67de4483d55f240.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfind_msvc_tools-c67de4483d55f240.rlib",
+      "bytes": 312246,
+      "sha256": "79b62c14676f32445cbfdfa77ed021767311599dd228d9facfc8151e76778f57"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfind_msvc_tools-c67de4483d55f240.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfind_msvc_tools-c67de4483d55f240.rmeta",
+      "bytes": 51393,
+      "sha256": "3ca1618ad171f439675564756ab7a8c17c1b59290fc83a68f5753863e7f02295"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfoldhash-3764f06662d6ff75.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfoldhash-3764f06662d6ff75.rlib",
+      "bytes": 174788,
+      "sha256": "8ffd03caed0408ade2164230dc98cce8266b44fb2ef9891bb30461448da3ad66"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libfoldhash-3764f06662d6ff75.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libfoldhash-3764f06662d6ff75.rmeta",
+      "bytes": 86793,
+      "sha256": "00bd7ca2c3f33a2e8df6bc242fac7e3e31fded3b8e61c6f2ffaf91e8a150aa60"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libgeneric_array-069a0a1c486e4652.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libgeneric_array-069a0a1c486e4652.rlib",
+      "bytes": 821652,
+      "sha256": "14d7da475461efd3ebbce8094b96dfea4aefa1c112acb13c718ed3ed226ffb26"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libgeneric_array-069a0a1c486e4652.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libgeneric_array-069a0a1c486e4652.rmeta",
+      "bytes": 809633,
+      "sha256": "2ba2676fede082e40f608ce40a13c2f047005ca4f9847c6c800bb0d972d99840"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashbrown-5d63eabf10d9579f.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashbrown-5d63eabf10d9579f.rlib",
+      "bytes": 1227480,
+      "sha256": "a740123e96261c3fb91d2d6ab5c97c2f92962a2980146bcac18344fff2e882b3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashbrown-5d63eabf10d9579f.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashbrown-5d63eabf10d9579f.rmeta",
+      "bytes": 1183035,
+      "sha256": "0bb328075f5948cdeedd4aa436118b49c7f4c4fded592b03c5cbfddcff820242"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashbrown-e8655fca2b3bf9cd.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashbrown-e8655fca2b3bf9cd.rlib",
+      "bytes": 1347332,
+      "sha256": "604b9e024d27d8141454cf66e199b75286780bd2cbc4b3780633ed74c49f613e"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashbrown-e8655fca2b3bf9cd.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashbrown-e8655fca2b3bf9cd.rmeta",
+      "bytes": 1236656,
+      "sha256": "bff3d1cd0c2d2708ea55ef5134aded4223a526913f3d35bca5b93a7c5dcaa3e9"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashlink-989b1181e6f77a27.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashlink-989b1181e6f77a27.rlib",
+      "bytes": 463490,
+      "sha256": "1d553572fda06f3a1f70b2475ecdd642a69b0b542c644f01d5846a2706e2dba0"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhashlink-989b1181e6f77a27.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhashlink-989b1181e6f77a27.rmeta",
+      "bytes": 461984,
+      "sha256": "9b2876c6997792e12bc29cd2d665d72a5356c36609a3bf3deebd6fea084a9b76"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhybrid_array-dc5ed97332897092.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhybrid_array-dc5ed97332897092.rlib",
+      "bytes": 1216296,
+      "sha256": "d7d1c8ee6f41ae594f4bd5e18af7f3751157f5603d009097dba729f332aecfa5"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libhybrid_array-dc5ed97332897092.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libhybrid_array-dc5ed97332897092.rmeta",
+      "bytes": 1210133,
+      "sha256": "21b5edde63ba7f78c1ae3496552e395b3fcfc889ffbb78dc3ed586d85e596f63"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libindexmap-bfaf3099e558b609.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libindexmap-bfaf3099e558b609.rlib",
+      "bytes": 1271694,
+      "sha256": "ab247d833aff9ca74975c02ef20acdc4e71be8c1c8e4e0abcd2ebbc2f6831e0a"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libindexmap-bfaf3099e558b609.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libindexmap-bfaf3099e558b609.rmeta",
+      "bytes": 1263883,
+      "sha256": "4ab7ee0b8b652bec6295f5c5afcf6220c9ec4eba583b605ef5edadff174d0c13"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libitoa-d62e748016f8bd79.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libitoa-d62e748016f8bd79.rlib",
+      "bytes": 200888,
+      "sha256": "e26a285b57237cbe13e1ebcae92549b46c0f00514535bb43c7e43a1372cd2eb8"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libitoa-d62e748016f8bd79.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libitoa-d62e748016f8bd79.rmeta",
+      "bytes": 60578,
+      "sha256": "4e17c0aa1392328320078e22a21f522eab8d2c00a8c004440ca8763232cec60e"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rlib",
+      "bytes": 6418546,
+      "sha256": "1bfdf78391b6169e5f15a446fa306c763ec1e536c4d51998ecce3f3e044c5399"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/liblibsqlite3_sys-ec880f923a3aae4a.rmeta",
+      "bytes": 459213,
+      "sha256": "fe9156f2a623825bddceec6667d29773f1a270f5fbbd65c77d2cd88a8e4fd5ff"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libmemchr-2d539f98a62b1a86.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libmemchr-2d539f98a62b1a86.rlib",
+      "bytes": 2575852,
+      "sha256": "9e7440dbbf78614369b061eef0e6daed02f3f03b5362e87b08ce69295a74eb1f"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libmemchr-2d539f98a62b1a86.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libmemchr-2d539f98a62b1a86.rmeta",
+      "bytes": 1292351,
+      "sha256": "d3bff46d1ec2c9e7df9d06841fb550a748b0eab4ba4291ede045ec7584a8489c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libonce_cell-3aa86285b77f7766.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libonce_cell-3aa86285b77f7766.rlib",
+      "bytes": 230548,
+      "sha256": "d3a25bd1d34c875dd7905ac26b2da14ba21bf18d3430eb83e4934f8a73249a89"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libonce_cell-3aa86285b77f7766.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libonce_cell-3aa86285b77f7766.rmeta",
+      "bytes": 194172,
+      "sha256": "68eed1fb66d32a4ddb73141c4499a46bdb691b3fe7f2e4f238febe76c9a2570a"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libpkg_config-0a776c850d8d59e4.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libpkg_config-0a776c850d8d59e4.rlib",
+      "bytes": 927284,
+      "sha256": "de5b68dbd488f5d1965191e198e75d6b1e7a70893288297a9f28ead0cbc85f0f"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libpkg_config-0a776c850d8d59e4.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libpkg_config-0a776c850d8d59e4.rmeta",
+      "bytes": 70160,
+      "sha256": "1fab137747fc0aa2bdf8a22f6206ee3074b657055ad3928241353153aaa0e7c7"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libproc_macro2-2d78e42288489a3b.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libproc_macro2-2d78e42288489a3b.rlib",
+      "bytes": 1208392,
+      "sha256": "93edc8471e1dd2b937b95c19fc6275e0a3f21a8db26a142c6b8c87db90598304"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libproc_macro2-2d78e42288489a3b.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libproc_macro2-2d78e42288489a3b.rmeta",
+      "bytes": 343365,
+      "sha256": "080d90f15272ab1ddcdeedf5aafa9e89d58dfa5cb1c40e618279ff680bc19ec6"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libproc_macro_crate-f60b6a8890f28495.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libproc_macro_crate-f60b6a8890f28495.rlib",
+      "bytes": 1033946,
+      "sha256": "5be3c3da669f29170aa4db8008d7123dc86c36e2169f2f363aa458fa0a66963d"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libproc_macro_crate-f60b6a8890f28495.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libproc_macro_crate-f60b6a8890f28495.rmeta",
+      "bytes": 55355,
+      "sha256": "e99a63190189a33b7d149c5c804f35437e0627a58949f9fabc9aa44eba85dce7"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libquote-18ed579c8635b8c4.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libquote-18ed579c8635b8c4.rlib",
+      "bytes": 491084,
+      "sha256": "a58de159e5bcef357683015c6c7996cf5969e223ba4e79e897833e5d568e1732"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libquote-18ed579c8635b8c4.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libquote-18ed579c8635b8c4.rmeta",
+      "bytes": 272231,
+      "sha256": "55c762faf4196a7e1c549e944c50464c101a6fb0141d0beadf576e3d50c8e76f"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/librusqlite-0338c8a281508042.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/librusqlite-0338c8a281508042.rlib",
+      "bytes": 5298436,
+      "sha256": "bd4c3e58da05417d7965db2ca3aadcc43f87195e41ca9322f95d740cd57e70bc"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/librusqlite-0338c8a281508042.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/librusqlite-0338c8a281508042.rmeta",
+      "bytes": 1691182,
+      "sha256": "aae7f6fee827a527f57bd75afbfac47f25d62fa2825b7ff7fc12348ea2c10856"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/librustc_version-357a8feac8491790.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/librustc_version-357a8feac8491790.rlib",
+      "bytes": 423394,
+      "sha256": "6917ee330ba8a1cba0c7a3e6182126e709bf148f83eb5c40a01063abd7b8110b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/librustc_version-357a8feac8491790.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/librustc_version-357a8feac8491790.rmeta",
+      "bytes": 66097,
+      "sha256": "85d4f5bc69913ea2ae73e1ac8f6a4620cdb99c2a9e10e07eb2cf08ed43b5d667"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsemver-123d4da949f89bf5.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsemver-123d4da949f89bf5.rlib",
+      "bytes": 402214,
+      "sha256": "ef185180f2d9908f94b0063204159c8596be023f7605e7edc3a5c56594906dc3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsemver-123d4da949f89bf5.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsemver-123d4da949f89bf5.rmeta",
+      "bytes": 130877,
+      "sha256": "48a2568f5b843e9b5c2381fee5f3645c5e82b26074daaf50ba13e1b9f83053c3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libserde_core-cffd6e8a042d6198.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libserde_core-cffd6e8a042d6198.rlib",
+      "bytes": 5260070,
+      "sha256": "24b0c6fd5fcb88ed817a1b640cc994452a494b0990fe07a16094967e053d1e59"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libserde_core-cffd6e8a042d6198.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libserde_core-cffd6e8a042d6198.rmeta",
+      "bytes": 4741880,
+      "sha256": "20cdd8dcbd1e103f3a80f85212f11073dfd57bb94df38573a7c67400575ac945"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libserde_json-f761028051cda371.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libserde_json-f761028051cda371.rlib",
+      "bytes": 4444386,
+      "sha256": "8f8b1a02a79870ab814abefb8c6c56fcbb901ef3641f6ce4a117b373345ccbbb"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libserde_json-f761028051cda371.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libserde_json-f761028051cda371.rmeta",
+      "bytes": 1430959,
+      "sha256": "0a7711054e3b8fc24185a10a30ac8bc5fbb329955d95701af7f828259d925406"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsha2-d6b8eb0d9b29adb8.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsha2-d6b8eb0d9b29adb8.rlib",
+      "bytes": 1904862,
+      "sha256": "275dc35ec6f03381e5b7ce1bfee3cc1a7a03fd94e17a28bc26cd189e739f6dd6"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsha2-d6b8eb0d9b29adb8.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsha2-d6b8eb0d9b29adb8.rmeta",
+      "bytes": 671364,
+      "sha256": "79b3a2b655bbf007e872e8b690d7836f0afe1216e3bed04aa47e92a572408cfa"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsha2-feefdbcb732ed78a.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsha2-feefdbcb732ed78a.rlib",
+      "bytes": 1179428,
+      "sha256": "ea5bf48c6bf20a5f7c595ca3ca6fe13aa822fb8ab8e5b29637c98e2a96ad2090"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsha2-feefdbcb732ed78a.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsha2-feefdbcb732ed78a.rmeta",
+      "bytes": 653639,
+      "sha256": "15bf088d374031f092d3babb74bbdaded9a33cde04412f93e59b59d65a436324"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libshlex-a7a282e15b9edeec.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libshlex-a7a282e15b9edeec.rlib",
+      "bytes": 139624,
+      "sha256": "fc3f7028e92c79f3a9bd72e52f1aa7e5fb433894cfe8d4e33ac9839bce04a138"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libshlex-a7a282e15b9edeec.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libshlex-a7a282e15b9edeec.rmeta",
+      "bytes": 53345,
+      "sha256": "f9363ae6f43d77b7ee018dca051d5d8a1e2fba362b363f42e8ae51581ff09871"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsignature-039affb874b2637e.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsignature-039affb874b2637e.rlib",
+      "bytes": 67416,
+      "sha256": "db071ff0c5eaed8a855420146dc31649f19a283702972f765f88c9bed64af2e0"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsignature-039affb874b2637e.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsignature-039affb874b2637e.rmeta",
+      "bytes": 57124,
+      "sha256": "7059242066649495bd2755641a7cc2bb0a4fc05fa9beef1305085ebe476a5aa7"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsmallvec-c85e941a8f6330c7.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsmallvec-c85e941a8f6330c7.rlib",
+      "bytes": 286228,
+      "sha256": "8538cfc745eef5969943542b65b417cecb244f01794a90b00c110f4c670ac156"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsmallvec-c85e941a8f6330c7.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsmallvec-c85e941a8f6330c7.rmeta",
+      "bytes": 246719,
+      "sha256": "ed80b9130a396262a48e23b04f0636a5cad95e13afc996294bc6c7e9b29f0f40"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsubtle-3cdfed3f23d84bf7.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsubtle-3cdfed3f23d84bf7.rlib",
+      "bytes": 129660,
+      "sha256": "36dc9b2a0229aad97f84442c1a2802a623e5af1ea3360e815f38e09bc63239f9"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsubtle-3cdfed3f23d84bf7.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsubtle-3cdfed3f23d84bf7.rmeta",
+      "bytes": 119824,
+      "sha256": "336bf16e6642035437c27f70df8cec7bc16f399c7ec4f5e2afc5f4ea5d563bf2"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsyn-74cb40fb20a54944.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsyn-74cb40fb20a54944.rlib",
+      "bytes": 9333424,
+      "sha256": "69ccdb0655742e119a15456f038603b79eed6c1469bbfa02b3fa52d5457969f5"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsyn-74cb40fb20a54944.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsyn-74cb40fb20a54944.rmeta",
+      "bytes": 3256490,
+      "sha256": "8a6dc7266931e721384f943edc695002d85cc825d0623c04048e9ffec0283601"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsyn-ace3f7f942fc296e.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsyn-ace3f7f942fc296e.rlib",
+      "bytes": 8767612,
+      "sha256": "3de5b741de2653c0e4232b31267b7f0551dc17d3a27652c86b705c3647348514"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libsyn-ace3f7f942fc296e.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libsyn-ace3f7f942fc296e.rmeta",
+      "bytes": 2718343,
+      "sha256": "57f84fa55a0dac7e6163053ef58e9d301f4c1e3e2f7f82595d30858e15688e51"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_datetime-31f3e921a98cc057.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_datetime-31f3e921a98cc057.rlib",
+      "bytes": 266178,
+      "sha256": "d98ea89cd7a0e1d99a2e0c72d634c93b7dbf255337b5193b0b4b9bc3c57211e4"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_datetime-31f3e921a98cc057.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_datetime-31f3e921a98cc057.rmeta",
+      "bytes": 66301,
+      "sha256": "8a15c51a90f37fc45ffc2aee162a43da110a8bf55168a0103af426990397e5ea"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_edit-57e28a65b0af21cc.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_edit-57e28a65b0af21cc.rlib",
+      "bytes": 2429408,
+      "sha256": "1c816cbed7c585b5624af7c7da9d230d47fcc4db271df21a6a5689ecd4469fe9"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_edit-57e28a65b0af21cc.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_edit-57e28a65b0af21cc.rmeta",
+      "bytes": 622421,
+      "sha256": "62d6a31eb11b795aeb844678f45a7a3f5a7839130f621627e825902f25fc009c"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_parser-dea1a2b60c582fb6.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_parser-dea1a2b60c582fb6.rlib",
+      "bytes": 1080868,
+      "sha256": "6b67711e93afbfe2f6e847084e18eaecbc0c77197147cdefe960aeef647e2235"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtoml_parser-dea1a2b60c582fb6.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtoml_parser-dea1a2b60c582fb6.rmeta",
+      "bytes": 306814,
+      "sha256": "9031aed7a5c1fb3bedf67aa46e773c5d223b026f9e0b0bcb780db1123b4f3cd3"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtrnm_service_settlement-08164aba901d9d5d.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtrnm_service_settlement-08164aba901d9d5d.rmeta",
+      "bytes": 1882026,
+      "sha256": "8146b8ed9ccf6f8aa962d7d29d3580ae1dc718bf91e7fd2b02f14612079354ad"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtrnm_task_kernel-cc122326c5604088.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtrnm_task_kernel-cc122326c5604088.rlib",
+      "bytes": 18325430,
+      "sha256": "d62a99282dba304c24b7b1eb110bf7560166697fec1243619188b6483fa92ca4"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtrnm_task_kernel-cc122326c5604088.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtrnm_task_kernel-cc122326c5604088.rmeta",
+      "bytes": 1560251,
+      "sha256": "e5be0edb3bf31fd7b88b81183fdcd8d8ae3f216dffbbcce120dd63b9703bff69"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtypenum-9ff2fe8ae8246374.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtypenum-9ff2fe8ae8246374.rlib",
+      "bytes": 3662252,
+      "sha256": "b18c276bdd6577d8b666ab2c7ce0b26c8ef802b91e0efc46b51cc9332dc7b0f2"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libtypenum-9ff2fe8ae8246374.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libtypenum-9ff2fe8ae8246374.rmeta",
+      "bytes": 3626650,
+      "sha256": "50ac43cefba9b4a00499b041b78cab3c97b34b7b0f54cf488a4d02fffbd02c02"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libunicode_ident-af7f0a76d4392b05.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libunicode_ident-af7f0a76d4392b05.rlib",
+      "bytes": 54316,
+      "sha256": "aa9920533c95c311daf694b2b8b6d4eed1c02a529dfbc3d0762abd2daa02591b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libunicode_ident-af7f0a76d4392b05.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libunicode_ident-af7f0a76d4392b05.rmeta",
+      "bytes": 33103,
+      "sha256": "b62c77216321a1b264c8656ed2a1a9e400d5e76c13dc32c234775b7fbdd2c1b1"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libvcpkg-7bfcbd001e9a3e56.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libvcpkg-7bfcbd001e9a3e56.rlib",
+      "bytes": 1345046,
+      "sha256": "f2bbe82c342602fba15ff17e794311d48c199450d28be24d979239c77865de01"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libvcpkg-7bfcbd001e9a3e56.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libvcpkg-7bfcbd001e9a3e56.rmeta",
+      "bytes": 92620,
+      "sha256": "f4164f9a18d145651d990cf26eceb4d9f7fcc3777f67e05b82352e483a69a2ac"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libversion_check-840764120b23b4cc.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libversion_check-840764120b23b4cc.rlib",
+      "bytes": 473776,
+      "sha256": "0a73507002b648784e7b7666871c9841dd64238aacd9dd601e5a895fc86dea8b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libversion_check-840764120b23b4cc.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libversion_check-840764120b23b4cc.rmeta",
+      "bytes": 75237,
+      "sha256": "8b7620956a3a0fdd83c2a9f443bf0aa9183e7d6edd2558eaae3b692675ff09f5"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libwinnow-8dfd71f6a14b89a3.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libwinnow-8dfd71f6a14b89a3.rlib",
+      "bytes": 2419252,
+      "sha256": "d8c3f9debbb764a76a682baafb5b2be13e3c9c79a15957c632da17da3f7aaabd"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libwinnow-8dfd71f6a14b89a3.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libwinnow-8dfd71f6a14b89a3.rmeta",
+      "bytes": 2160890,
+      "sha256": "9b6139f853a84eb3e4bcc8eb39b8aabee4b7932ad505456cb3344fa76a6f2d7b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libzeroize-0667e87c2ec55381.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libzeroize-0667e87c2ec55381.rlib",
+      "bytes": 470734,
+      "sha256": "719b25354b04367cb9add1591191ec521926166ad72ea47207534f4f4cc5a0db"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libzeroize-0667e87c2ec55381.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libzeroize-0667e87c2ec55381.rmeta",
+      "bytes": 412427,
+      "sha256": "f98268acd3ad0f2f56f801bb8f5d401dbac96a50cbf6413713a16e6ffd0be46b"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libzmij-0e702112b516ef8a.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libzmij-0e702112b516ef8a.rlib",
+      "bytes": 651806,
+      "sha256": "8dad9f254ecbab80d50f26f7178befc330f0f029d09ce1651ab53f7fe3e8bb4e"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/deps/libzmij-0e702112b516ef8a.rmeta",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/deps/libzmij-0e702112b516ef8a.rmeta",
+      "bytes": 373350,
+      "sha256": "d258a6412e1b748719952170b1a5db90493c2961c69cf3fa91c57ccb0597a05d"
+    },
+    {
+      "original": "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge/debug/libtrnm_service_settlement.rlib",
+      "retained": "/tmp/trnm-validation-recovered-4b8f869f271b/retained-dependencies/debug/libtrnm_service_settlement.rlib",
+      "bytes": 23853220,
+      "sha256": "49d65717ca528b8da27622b2f457bc8393657616e75e89fe62db37507c67c12d"
+    }
+  ]
+}

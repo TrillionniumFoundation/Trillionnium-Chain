@@ -1,0 +1,43 @@
+{
+  "schema": "trnm.remote808.r3-node-projection-observation-runtime.v1",
+  "request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/observe-r3-node-projection-r1.py"
+    ],
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env": {
+      "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+      "GIT_NO_LAZY_FETCH": "1",
+      "GIT_NO_REPLACE_OBJECTS": "1",
+      "GIT_OPTIONAL_LOCKS": "0",
+      "GIT_TERMINAL_PROMPT": "0",
+      "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+      "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+      "HOME": "/home/qian-qi",
+      "LANG": "C",
+      "LANGUAGE": "C",
+      "LC_ALL": "C",
+      "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+      "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r3/tmp",
+      "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+    },
+    "timeout_seconds": 1200,
+    "idempotency_key": "chain-913b-r3-node-projection-readonly-observation-r1"
+  },
+  "launch_api_raw": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/observe-r3-node-projection-r1.py\"\n    ],\n    \"created_unix_ms\": 1798055164132,\n    \"cwd\": \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222\",\n    \"env_keys\": [\n      \"CARGO_HOME\",\n      \"GIT_NO_LAZY_FETCH\",\n      \"GIT_NO_REPLACE_OBJECTS\",\n      \"GIT_OPTIONAL_LOCKS\",\n      \"GIT_TERMINAL_PROMPT\",\n      \"HIA_NATIVE_COMPILER\",\n      \"HIA_NATIVE_COMPILER_SHA256\",\n      \"HIA_TOOLCHAIN_ROOT\",\n      \"HOME\",\n      \"LANG\",\n      \"LANGUAGE\",\n      \"LC_ALL\",\n      \"PATH\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"RUSTC\",\n      \"TMPDIR\",\n      \"TRNM_HIA_RUSTC\"\n    ],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a47078e4-d253-15540\",\n    \"idempotency_key\": \"chain-913b-r3-node-projection-readonly-observation-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a47078e4-d253-15540\",\n    \"request_digest\": \"001f274f21d321039a4f8d13d92f999fe6915af4bf7d648b77559d649b09225f\",\n    \"request_fingerprint\": 8768945101414659,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a47078e4-d253-15540\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a47078e4-d253-15540\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "terminal_api_raw": "{\n  \"at_unix_ms\": 1798055219118,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a47078e4-d253-15540\",\n  \"launch_nonce\": \"f588b6cbeb2a0fe0024848cd932e0384\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1235,\n      \"stored\": 1235\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+  "logs_api_raw": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a47078e4-d253-15540\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226164646564223a205b5d2c20226368616e676564223a205b5d2c20226578636c756465645f6d65746164617461223a205b227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f61636b5f617070656e645f62696e64696e672e7273222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f61636b5f617070656e645f736f757263652e6a736f6e222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f696e67726573735f666c7573685f7570646174655f62696e64696e672e7273222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f696e67726573735f666c7573685f7570646174655f736f757263652e6a736f6e222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f6c6f675f617070656e645f62696e64696e672e7273222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f6c6f675f617070656e645f736f757263652e6a736f6e222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f7461736b5f6c6f636b5f62696e64696e672e7273222c20227472696c6c696f6e6e69756d2f6372617465732f74726e6d2d776f726b65722d7461736b2d73746174652d626f756e646172792f6e61746976652f63757272656e745f70726f66696c65735f76312f7461736b5f6c6f636b5f736f757263652e6a736f6e225d2c202272656d6f766564223a205b5d2c2022726573756c74223a207b226964656e74697479223a207b226279746573223a2034353631382c2022736861323536223a202239663932383032393363333736353033623832313235613835396535393461633839613363666365376539333662396662343138663833646562653866376639227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f6661696c7572652d6f62736572766174696f6e2d72332f726573756c742e6a736f6e227d2c2022737461747573223a20224f425345525645445f45584143545f534f555243455f50524f4a454354494f4e5f41465445525f4e41544956455f4641494c555245227d0a\",\n    \"eof\": true,\n    \"next_offset\": 1235,\n    \"offset\": 0,\n    \"size\": 1235,\n    \"text\": \"{\\\"added\\\": [], \\\"changed\\\": [], \\\"excluded_metadata\\\": [\\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_binding.rs\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_source.json\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_binding.rs\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_source.json\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_binding.rs\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_source.json\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_binding.rs\\\", \\\"trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_source.json\\\"], \\\"removed\\\": [], \\\"result\\\": {\\\"identity\\\": {\\\"bytes\\\": 45618, \\\"sha256\\\": \\\"9f9280293c376503b82125a859e594ac89a3cfce7e936b9fb418f83debe8f7f9\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r3/result.json\\\"}, \\\"status\\\": \\\"OBSERVED_EXACT_SOURCE_PROJECTION_AFTER_NATIVE_FAILURE\\\"}\\n\"\n  }\n}",
+  "result": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r3/result.json",
+    "identity": {
+      "bytes": 45618,
+      "sha256": "9f9280293c376503b82125a859e594ac89a3cfce7e936b9fb418f83debe8f7f9"
+    }
+  }
+}

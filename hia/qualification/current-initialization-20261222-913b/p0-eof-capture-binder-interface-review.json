@@ -1,0 +1,77 @@
+{
+  "schema": "trnm.remote808.eof-binder-independent-interface-review.v1",
+  "status": "INTERFACES_COMPATIBLE_NO_NEW_BLOCKER_FOUND",
+  "binder": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/bind-eof-completed-capture-inputs-r2.py",
+    "identity": {
+      "bytes": 14037,
+      "sha256": "c3824b35baa25df3b693030f0a222a4f5b9a2284838fed6687ba4e591f1faf26"
+    }
+  },
+  "capture": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-eof-r7.py",
+    "identity": {
+      "bytes": 103762,
+      "sha256": "958e18d6144f72c486301cb68813ed20562597417419eaaab6e4aed4851b986a"
+    }
+  },
+  "reviewed_interfaces": [
+    "actual serial Node/Worker actual_product_result references and PASS/interval fields",
+    "original 64 automatic plus 20 history names and four R7 automatic names",
+    "six internal-dot renames plus existing alias retarget without original-byte changes",
+    "one current live control identity plus one archived historical source copy",
+    "complete capture control roles and explicit remaining request controls"
+  ],
+  "required_request_control_inputs": {
+    "CURRENT_CAPTURE": {
+      "identity": {
+        "bytes": 103762,
+        "sha256": "958e18d6144f72c486301cb68813ed20562597417419eaaab6e4aed4851b986a"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-eof-r7.py"
+    },
+    "NATIVE_WRITER": {
+      "identity": {
+        "bytes": 88600,
+        "sha256": "09de35ae05236ab5610fefccdc10da1587876d17ef0e46699650958f7f93af94"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/native_sequence.py"
+    }
+  },
+  "helper_added_by_binder": {
+    "identity": {
+      "bytes": 8774,
+      "sha256": "7625d696b0934bb914eb940d245a4926bfdec653e4a8a773561cf979df52d131"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-p0-history-archive-repair-r1/candidate-r2/history_archive.py"
+  },
+  "already_bound_control_roles": [
+    "NATIVE_PHASE_CONTROL",
+    "PHASE_CONTROL",
+    "SERIAL_WRITER"
+  ],
+  "source_generation_result_unchanged": true,
+  "old_control_references_preserved_in_receipt": true,
+  "final_capture_enforces_complete_runtime_and_qualification_gates": true,
+  "launch_request": {
+    "host": "desktop",
+    "executable": "/usr/bin/python3.12",
+    "args": [
+      "-B",
+      "-c",
+      "import ast,hashlib,json,pathlib\np=pathlib.Path(\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/bind-eof-completed-capture-inputs-r2.py\");b=p.read_bytes();assert len(b)==14037 and hashlib.sha256(b).hexdigest()==\"c3824b35baa25df3b693030f0a222a4f5b9a2284838fed6687ba4e591f1faf26\";compile(b,str(p),\"exec\",dont_inherit=True)\nc=pathlib.Path(\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-eof-r7.py\");raw=c.read_bytes();assert len(raw)==103762 and hashlib.sha256(raw).hexdigest()==\"958e18d6144f72c486301cb68813ed20562597417419eaaab6e4aed4851b986a\";t=ast.parse(raw)\nconstants={n.targets[0].id:ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in {\"PHASE_CONTROL\",\"NATIVE_PHASE_CONTROL\",\"NATIVE_WRITER\",\"SERIAL_WRITER\",\"HISTORY_ARCHIVE_HELPER\"}}\no=pathlib.Path(\"/home/qian-qi/chain-hia-913b-current-convergence-parent-admission-publication-design-r1/report-name-normalization-r1/capture-inputs.json\");oldraw=o.read_bytes();assert len(oldraw)==402557 and hashlib.sha256(oldraw).hexdigest()==\"2179598a22589930cbcc9031605b34f79204eb469988c550c46bb620a605af2a\";old=json.loads(oldraw);oldcontrols={r[\"path\"]:r for r in old[\"control_inputs\"]}\nrequired={**constants,\"CURRENT_CAPTURE\":{\"path\":str(c),\"identity\":{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}}}\nremaining={k:v for k,v in required.items() if v[\"path\"] not in oldcontrols and k!=\"HISTORY_ARCHIVE_HELPER\"}\nprint(json.dumps({\"status\":\"COMPILED_NO_BINDER_EXECUTION\",\"binder\":{\"path\":str(p),\"identity\":{\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}},\"already_bound_control_roles\":[k for k,v in constants.items() if v[\"path\"] in oldcontrols],\"required_request_control_inputs\":remaining,\"helper_added_by_binder\":constants[\"HISTORY_ARCHIVE_HELPER\"],\"binder_main_executed\":False,\"source_or_index_written\":False},sort_keys=True))"
+    ],
+    "cwd": "/home/qian-qi",
+    "idempotency_key": "chain-913b-p0-root-binder-r2-independent-compile-r1",
+    "timeout_seconds": 60
+  },
+  "launch_response_json": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"-c\",\n      \"import ast,hashlib,json,pathlib\\np=pathlib.Path(\\\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/bind-eof-completed-capture-inputs-r2.py\\\");b=p.read_bytes();assert len(b)==14037 and hashlib.sha256(b).hexdigest()==\\\"c3824b35baa25df3b693030f0a222a4f5b9a2284838fed6687ba4e591f1faf26\\\";compile(b,str(p),\\\"exec\\\",dont_inherit=True)\\nc=pathlib.Path(\\\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-eof-r7.py\\\");raw=c.read_bytes();assert len(raw)==103762 and hashlib.sha256(raw).hexdigest()==\\\"958e18d6144f72c486301cb68813ed20562597417419eaaab6e4aed4851b986a\\\";t=ast.parse(raw)\\nconstants={n.targets[0].id:ast.literal_eval(n.value) for n in t.body if isinstance(n,ast.Assign) and len(n.targets)==1 and isinstance(n.targets[0],ast.Name) and n.targets[0].id in {\\\"PHASE_CONTROL\\\",\\\"NATIVE_PHASE_CONTROL\\\",\\\"NATIVE_WRITER\\\",\\\"SERIAL_WRITER\\\",\\\"HISTORY_ARCHIVE_HELPER\\\"}}\\no=pathlib.Path(\\\"/home/qian-qi/chain-hia-913b-current-convergence-parent-admission-publication-design-r1/report-name-normalization-r1/capture-inputs.json\\\");oldraw=o.read_bytes();assert len(oldraw)==402557 and hashlib.sha256(oldraw).hexdigest()==\\\"2179598a22589930cbcc9031605b34f79204eb469988c550c46bb620a605af2a\\\";old=json.loads(oldraw);oldcontrols={r[\\\"path\\\"]:r for r in old[\\\"control_inputs\\\"]}\\nrequired={**constants,\\\"CURRENT_CAPTURE\\\":{\\\"path\\\":str(c),\\\"identity\\\":{\\\"bytes\\\":len(raw),\\\"sha256\\\":hashlib.sha256(raw).hexdigest()}}}\\nremaining={k:v for k,v in required.items() if v[\\\"path\\\"] not in oldcontrols and k!=\\\"HISTORY_ARCHIVE_HELPER\\\"}\\nprint(json.dumps({\\\"status\\\":\\\"COMPILED_NO_BINDER_EXECUTION\\\",\\\"binder\\\":{\\\"path\\\":str(p),\\\"identity\\\":{\\\"bytes\\\":len(b),\\\"sha256\\\":hashlib.sha256(b).hexdigest()}},\\\"already_bound_control_roles\\\":[k for k,v in constants.items() if v[\\\"path\\\"] in oldcontrols],\\\"required_request_control_inputs\\\":remaining,\\\"helper_added_by_binder\\\":constants[\\\"HISTORY_ARCHIVE_HELPER\\\"],\\\"binder_main_executed\\\":False,\\\"source_or_index_written\\\":False},sort_keys=True))\"\n    ],\n    \"created_unix_ms\": 1798072870175,\n    \"cwd\": \"/home/qian-qi\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3.12\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a2a57ea51f-d253-16f7d\",\n    \"idempotency_key\": \"chain-913b-p0-root-binder-r2-independent-compile-r1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a57ea51f-d253-16f7d\",\n    \"request_digest\": \"53d557a6ac90cf5554ef7e6fd521876d80cad64491c387290e81fed0c0befc71\",\n    \"request_fingerprint\": 6040830848558747477,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a2a57ea51f-d253-16f7d\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a2a57ea51f-d253-16f7d\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}",
+  "terminal_response_json": "{\n  \"at_unix_ms\": 1798072874111,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a57ea51f-d253-16f7d\",\n  \"launch_nonce\": \"b0327153d7e78ed323e20cc6a5707067\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 1224,\n      \"stored\": 1224\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}",
+  "read_response_json": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a57ea51f-d253-16f7d\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b22616c72656164795f626f756e645f636f6e74726f6c5f726f6c6573223a205b224e41544956455f50484153455f434f4e54524f4c222c202250484153455f434f4e54524f4c222c202253455249414c5f575249544552225d2c202262696e646572223a207b226964656e74697479223a207b226279746573223a2031343033372c2022736861323536223a202263333832346233356261613235646633623639333033306630613232326134663562396132323834383338666564363638376261346535393166316661663236227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d7075626c69636174696f6e2d636f6e74726f6c732d72312f62696e642d656f662d636f6d706c657465642d636170747572652d696e707574732d72322e7079227d2c202262696e6465725f6d61696e5f6578656375746564223a2066616c73652c202268656c7065725f61646465645f62795f62696e646572223a207b226964656e74697479223a207b226279746573223a20383737342c2022736861323536223a202237363235643639366230393334626239313465623934306432343561343932366266646563363533653461386137373335363163663937396466353264313331227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d70302d686973746f72792d617263686976652d7265706169722d72312f63616e6469646174652d72322f686973746f72795f617263686976652e7079227d2c202272657175697265645f726571756573745f636f6e74726f6c5f696e70757473223a207b2243555252454e545f43415054555245223a207b226964656e74697479223a207b226279746573223a203130333736322c2022736861323536223a202239353865313864363134346637326334383633303163623638383133656432303536323539373431373431396561616162366534616564343835316239383661227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d7075626c69636174696f6e2d636f6e74726f6c732d72312f636170747572652d6a6f75726e616c2d706172656e742d61646d697373696f6e2d656f662d72372e7079227d2c20224e41544956455f575249544552223a207b226964656e74697479223a207b226279746573223a2038383630302c2022736861323536223a202230396465333561653035323336616235363130666566636364633130646131353837383736643137656630653436363939363530393538663766393361663934227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d656f662d736f757263652d67656e65726174696f6e2d64657369676e2d72312f63616e6469646174652d72312f6e61746976655f73657175656e63652e7079227d7d2c2022736f757263655f6f725f696e6465785f7772697474656e223a2066616c73652c2022737461747573223a2022434f4d50494c45445f4e4f5f42494e4445525f455845435554494f4e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 1224,\n    \"offset\": 0,\n    \"size\": 1224,\n    \"text\": \"{\\\"already_bound_control_roles\\\": [\\\"NATIVE_PHASE_CONTROL\\\", \\\"PHASE_CONTROL\\\", \\\"SERIAL_WRITER\\\"], \\\"binder\\\": {\\\"identity\\\": {\\\"bytes\\\": 14037, \\\"sha256\\\": \\\"c3824b35baa25df3b693030f0a222a4f5b9a2284838fed6687ba4e591f1faf26\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/bind-eof-completed-capture-inputs-r2.py\\\"}, \\\"binder_main_executed\\\": false, \\\"helper_added_by_binder\\\": {\\\"identity\\\": {\\\"bytes\\\": 8774, \\\"sha256\\\": \\\"7625d696b0934bb914eb940d245a4926bfdec653e4a8a773561cf979df52d131\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-p0-history-archive-repair-r1/candidate-r2/history_archive.py\\\"}, \\\"required_request_control_inputs\\\": {\\\"CURRENT_CAPTURE\\\": {\\\"identity\\\": {\\\"bytes\\\": 103762, \\\"sha256\\\": \\\"958e18d6144f72c486301cb68813ed20562597417419eaaab6e4aed4851b986a\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/capture-journal-parent-admission-eof-r7.py\\\"}, \\\"NATIVE_WRITER\\\": {\\\"identity\\\": {\\\"bytes\\\": 88600, \\\"sha256\\\": \\\"09de35ae05236ab5610fefccdc10da1587876d17ef0e46699650958f7f93af94\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1/native_sequence.py\\\"}}, \\\"source_or_index_written\\\": false, \\\"status\\\": \\\"COMPILED_NO_BINDER_EXECUTION\\\"}\\n\"\n  }\n}",
+  "binder_main_executed": false,
+  "ready_capture_inputs_created": false,
+  "source_or_index_written": false,
+  "native_or_product_executed": false,
+  "publication_executed": false,
+  "research_targets": []
+}

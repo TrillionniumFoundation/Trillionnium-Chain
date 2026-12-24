@@ -1,0 +1,121 @@
+{
+  "full_constructor_retired": false,
+  "layout_changes": [
+    "Use actual repository HIA tooling, original Rust source and structured-SSA helper instead of copied dependencies.",
+    "Bind the complete repository component manifest and explicit additive include entry.",
+    "Move unchanged original Rust oracle into hia/tests and unchanged native observer into the platform profile.",
+    "Build both native images afresh for every integrated qualification; previous results are provenance only."
+  ],
+  "original_sources": {
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/src/crypto/keccak_stream.hepta": {
+      "bytes": 58424,
+      "sha256": "c385ce2f0625fcf5be69150c8bea2c67639720fae259b4a29b563287c8a904ea"
+    },
+    "hia/src/crypto/ml_dsa.hepta": {
+      "bytes": 61970,
+      "sha256": "783dbcdd70bbf64c7a1f9f3ed14df78762d21b212be0671b12bc76abc8522358"
+    },
+    "hia/src/crypto/ml_dsa_keygen.hepta": {
+      "bytes": 31245,
+      "sha256": "372d4e425d6387057e1ac2a5fc4e3613a1d2167dcee5f03753e074e35b6230ea"
+    },
+    "hia/src/crypto/ml_dsa_poly.hepta": {
+      "bytes": 23302,
+      "sha256": "95997b9573cd8b23c78358796531bb2fd7512d0e6e8f4c7123c9966573c5b3e2"
+    },
+    "hia/src/crypto/pq_frame.hepta": {
+      "bytes": 52081,
+      "sha256": "8f2d27766e7cfec3db30d01ee20bf681b3ccc8cb80a741c9f86a61b9ad0b746e"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/crypto/sha512_arena.hepta": {
+      "bytes": 33204,
+      "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+    },
+    "hia/src/crypto/sha512_stream.hepta": {
+      "bytes": 19160,
+      "sha256": "a8317ed7222d89153c87ddafabf8232c7e68dbe87d2431691f9af0cd3bd564a0"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/crates/trnm-crypto-primitives/src/pq_auth.rs": {
+      "bytes": 12902,
+      "sha256": "536270dab4fd54a243a10c90eff2a4269911ad1537196dc937b6e3a33082929b"
+    },
+    "trillionnium/crates/trnm-pon-node/src/pq_rollback_witness.rs": {
+      "bytes": 40278,
+      "sha256": "18684092d5a701e4a11587361b0181d2ce80e8ec194e3092b7e6276b9a81a561"
+    },
+    "trillionnium/crates/trnm-protocol/src/pq_frame.rs": {
+      "bytes": 13891,
+      "sha256": "9fd553c520759f05e0f81b5d740a25a045a8c0424349aa94ff786f74b881a429"
+    }
+  },
+  "production_activation": false,
+  "qualified_draft_adapters": {
+    "build.py": {
+      "bytes": 3790,
+      "sha256": "18d2cde4f345b3a4b95234e37eec3efb7b430ac3d7cef8d15625194c6dd36c54"
+    },
+    "hia/platform/generation_witness_binding_v15/authoring/generate_owner.py": {
+      "bytes": 4802,
+      "sha256": "768908a79df92148565fca7996669d343baf74bd0ce49e9c3dafafe2dbbbfc2c"
+    },
+    "qualify.py": {
+      "bytes": 26018,
+      "sha256": "76df1fa95a5782bbb7fbcbf58e9b3a53fd2d1154fa4c348adba56381c01754dd"
+    }
+  },
+  "qualified_draft_composed_source_sha256": "ab7e6e78c1837eb78c4cb2508f2ae2778bd3feffd8346f58f5eb816bba69640b",
+  "qualified_draft_core_sha256": "699351ac21e5c4e1276b75aebc11b27a248ba8ee3ccd4336326c2a0eb0213ece",
+  "qualified_draft_images": {
+    "direct": "f3e464ea7c4ae1b959127f4e908400c35b5c09355682250c51c6904c789348ad",
+    "selfhost": "bc08dd822e502e25f3d5c1b63bab34fa911d5367d31e0703bdec88e837ca354e"
+  },
+  "qualified_draft_manifest_sha256": "c4593d122c1269d88cfe55a46180793cd3743e603f25dfba4ff00a0598d0fbe7",
+  "qualified_draft_result": {
+    "bytes": 1377897,
+    "sha256": "d46a50f00222d428db7ead09ef91c7394fc416de78d7ec3230c411e0eac02062"
+  },
+  "qualified_draft_sources": {
+    "hia/platform/generation_witness_binding_v15/authoring/binding.dsl.py": {
+      "bytes": 3706,
+      "sha256": "93d17f99908102437db53020e219ebb02c0de9befc7bf466685e2ecfd939872f"
+    },
+    "hia/platform/generation_witness_binding_v15/component-fragment.json": {
+      "bytes": 1225,
+      "sha256": "c98ca172c655f8501bbb854cd7eac137a755f848b4298c1140d42eb9082db263"
+    },
+    "hia/platform/generation_witness_binding_v15/contract.json": {
+      "bytes": 1393,
+      "sha256": "b3df948519e8f95f046bbe76a5cce4201f7d738fa45a1da190f36de98895ba68"
+    },
+    "hia/platform/generation_witness_binding_v15/native_host.py": {
+      "bytes": 3896,
+      "sha256": "ef0e5d929b52ed36dee406f0daf14d6490c1540c021026f6d29a7d99be466248"
+    },
+    "hia/platform/generation_witness_binding_v15/owner.hepta": {
+      "bytes": 40321,
+      "sha256": "c0a0f42035b789884407d5c35633e9b2af6e1ae450e47402a7453d913d958257"
+    },
+    "hia/tests/rust_generation_witness_binding_v15_reference.rs": {
+      "bytes": 12372,
+      "sha256": "31c39df415059de0dd605f094a408562fe45adbd88b5a8f8f27ffdf844e6b985"
+    }
+  },
+  "schema": "trnm.generation-witness-binding-frozen-inputs.v15",
+  "whole_chain_native": false
+}

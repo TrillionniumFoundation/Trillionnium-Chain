@@ -1,0 +1,88 @@
+{
+  "status": "PREPARED_NOT_APPLIED",
+  "before_workflow": {
+    "bytes": 489375,
+    "sha256": "9a7ef85c3d39aa7d271d936b04a9298a2526bc53219388d8fe573d1aff6ddfba"
+  },
+  "candidate_workflow": {
+    "bytes": 480444,
+    "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+  },
+  "bytes_saved": 8931,
+  "exact_helpers": [
+    {
+      "path": "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
+      "bytes": 749,
+      "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb",
+      "sites": [
+        [
+          "native-node-pool-smoke",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-node-pool-boundaries",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-node-pool-capacity",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-node-pool-node",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-node-pool-cross",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-node-commitment",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ],
+        [
+          "native-peer-lease-store",
+          3,
+          "Bootstrap and self-reproduce the native HIA compiler"
+        ]
+      ]
+    },
+    {
+      "path": "scripts/ci/install_original_linux_rust_1_95.sh",
+      "bytes": 636,
+      "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2",
+      "sites": [
+        [
+          "native-node-pool-original-m05",
+          8,
+          "Install the explicitly selected original Rust compiler"
+        ],
+        [
+          "native-node-pool-original-node",
+          4,
+          "Install the explicitly selected original Rust compiler"
+        ],
+        [
+          "native-node-commitment",
+          6,
+          "Install the explicitly selected original Rust compiler"
+        ],
+        [
+          "native-peer-lease-store",
+          4,
+          "Install the explicitly selected original Rust compiler"
+        ]
+      ]
+    }
+  ],
+  "all_yaml_semantics_equal_after_exact_inline_expansion": true,
+  "before_test_sha256": "e10bba8f683e003b3e93441a87054e6228ba5ed8acdb0956746e5614d15494f4",
+  "candidate_test_sha256": "25f19887a0fb5e67ea09710c29c41d0a374a8efbbfd6660c6c8a7924c440d505",
+  "full_controls": "NOT_RUN",
+  "source_globals_remain_unchanged": true
+}

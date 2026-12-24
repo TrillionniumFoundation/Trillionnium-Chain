@@ -1,0 +1,138 @@
+"""Prepare a source-bound Node initialization plan, or execute that exact scope."""
+from __future__ import annotations
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+from node_init_elf import identity, require, validate_archive
+from qualification_common import (HEX, INTEGRATION, MANIFEST, PLATFORM, RUSTFMT_PATHS,
+                                  UNIT_ACTIVE, UNIT_CHILD, UNIT_PREFIX, Commands,
+                                  cargo_argv, environment, regular, save, snapshot,
+                                  source_census, source_path, validate_source_contract)
+from qualify import CLI_BACKENDS, cargo_environment, cli_argv, git_snapshot, qualify, tool_snapshot
+
+DESKTOP_SETTINGS = {
+    "home": "/home/qian-qi",
+    "rust_bin": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin",
+    "cargo_home": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "hia_toolchain_root": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "hia_compiler": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+}
+
+def execution_plan(root, output, settings):
+    result = {"schema": "trnm.node-init-io.execution-plan.v1", "checkout": str(root),
+              "output": str(output), "whole_node_qualified": False,
+              "scope": "original initialization/cold-recovery only", "profiles": {}, "cli": []}
+    for mode in ("default", "selected"):
+        unit = output / mode / "unit.elf"
+        integration = output / mode / "integration.elf"
+        result["profiles"][mode] = {
+            "env": environment(settings, output, mode),
+            "cargo_env": {action: cargo_environment(settings, output, mode, action)
+                          for action in ("metadata", "ordinary-build", "unit-build", "integration-build", "clippy")},
+            "cargo": {action: cargo_argv(root, settings["rust_bin"], mode, action)
+                      for action in ("metadata", "ordinary-build", "unit-build", "integration-build", "clippy")},
+            "rosters": [
+                [str(unit), UNIT_PREFIX, "--list"],
+                [str(unit), "--ignored", "--exact", UNIT_CHILD, "--list"],
+                [str(integration), "--exact", INTEGRATION, "--list"]],
+            "original_tests": [[str(unit), "--exact", name, "--nocapture", "--test-threads=1"] for name in UNIT_ACTIVE]
+                              + [[str(integration), "--exact", INTEGRATION, "--nocapture", "--test-threads=1"]],
+            "unit_list": [*UNIT_ACTIVE, UNIT_CHILD],
+            "directly_executed_unit_list": list(UNIT_ACTIVE),
+            "ignored_child": {"name": UNIT_CHILD, "execution": "only through unchanged original parent test"},
+            "integration_list": [INTEGRATION],
+        }
+    for backend in CLI_BACKENDS:
+        for creator in ("default", "selected"):
+            other = "selected" if creator == "default" else "default"
+            store = output / "cli" / (backend + "-" + creator + "-created") / "store"
+            for mode, command in ((creator, "status"), (other, "recover")):
+                result["cli"].append({"backend": backend, "mode": mode, "operation": command,
+                                      "argv": cli_argv(output / mode / "ordinary.elf", command, store, backend)})
+    result["rustfmt"] = [str(Path(settings["rust_bin"]) / "rustfmt"), "--edition", "2021",
+                         "--config", "skip_children=true", "--check", *[str(root / name) for name in RUSTFMT_PATHS]]
+    result["additional_readonly_commands"] = {
+        "git_before_and_after": [["/usr/bin/git", "--no-optional-locks", *args] for args in
+                                (["rev-parse", "--verify", "HEAD"], ["ls-files", "--stage", "-z"],
+                                 ["status", "--porcelain=v1", "--untracked-files=no"])],
+        "preflight": ["/usr/bin/bash", "scripts/project-preflight.sh", "--dev"],
+        "rustc_version": [str(Path(settings["rust_bin"]) / "rustc"), "-vV"],
+    }
+    require(len(result["cli"]) == 8, "execution-plan CLI roster differs")
+    return result
+
+def prepare(root, plan_dir, run_output, settings):
+    root, plan_dir, run_output = Path(root), Path(plan_dir), Path(run_output)
+    require(root.is_absolute() and root.resolve() == root, "checkout path is not canonical")
+    for path in (plan_dir, run_output):
+        require(path.is_absolute() and path.parent.resolve() == path.parent
+                and not path.exists() and not path.is_relative_to(root),
+                "plan/output must be new canonical external directories")
+    require(plan_dir != run_output, "plan and execution directories must differ")
+    require(Path(__file__).resolve() == root / PLATFORM / "qualification_controller.py",
+            "controller must be the bound checkout source")
+    plan_dir.mkdir(mode=0o700)
+    commands = Commands(root, plan_dir)
+    report = {"schema": "trnm.node-init-io.prepared-plan.v1", "status": "FAIL",
+              "cargo_builds": 0, "node_processes": 0, "commands": commands.records}
+    try:
+        native_manifest = json.loads(source_path(root, MANIFEST).read_bytes())
+        validate_archive(source_path(root, HEX).read_bytes(), native_manifest)
+        files = snapshot(root, source_census(root))
+        contract = {"schema": "trnm.node-init-io.qualification-source.v1",
+                    "files": files, "environment": settings, "tools": tool_snapshot(settings)}
+        validate_source_contract(root, contract, native_manifest)
+        env = environment(settings, plan_dir, "default")
+        Path(env["TMPDIR"]).mkdir(parents=True, mode=0o700)
+        contract["git"] = git_snapshot(root, commands, env, "prepare-before")
+        require(snapshot(root, files) == files, "sources changed during plan preparation")
+        require(tool_snapshot(settings) == contract["tools"], "tools changed during plan preparation")
+        require(git_snapshot(root, commands, env, "prepare-after") == contract["git"],
+                "Git state changed during plan preparation")
+        contract_path = plan_dir / "source-contract.json"
+        save(contract_path, contract)
+        contract_identity = identity(contract_path.read_bytes())
+        plan = execution_plan(root, run_output, settings)
+        plan["source_contract"] = {"path": str(contract_path), **contract_identity}
+        plan["run_command"] = [str(Path(sys.executable).resolve()), str(root / PLATFORM / "qualify.py"),
+                               "--root", str(root), "--output", str(run_output),
+                               "--source-contract", str(contract_path),
+                               "--source-contract-sha256", contract_identity["sha256"]]
+        save(plan_dir / "plan.json", plan)
+        commands.reread()
+        report.update(status="PREPARED_NOT_EXECUTED", source_count=len(files),
+                      source_contract=plan["source_contract"], plan=identity((plan_dir / "plan.json").read_bytes()),
+                      whole_node_qualified=False)
+    except BaseException as error:
+        report["error"] = {"type": type(error).__name__, "message": str(error)}
+        save(plan_dir / "result.json", report)
+        raise
+    save(plan_dir / "result.json", report)
+    return report
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="operation", required=True)
+    prep = sub.add_parser("prepare")
+    prep.add_argument("--root", required=True, type=Path)
+    prep.add_argument("--plan-dir", required=True, type=Path)
+    prep.add_argument("--run-output", required=True, type=Path)
+    prep.add_argument("--environment-json", type=Path)
+    run = sub.add_parser("run")
+    run.add_argument("--root", required=True, type=Path)
+    run.add_argument("--output", required=True, type=Path)
+    run.add_argument("--source-contract", required=True, type=Path)
+    run.add_argument("--source-contract-sha256", required=True)
+    args = parser.parse_args()
+    if args.operation == "prepare":
+        settings = json.loads(regular(args.environment_json).read_bytes()) if args.environment_json else DESKTOP_SETTINGS
+        result = prepare(args.root, args.plan_dir, args.run_output, settings)
+    else:
+        require(re.fullmatch(r"[0-9a-f]{64}", args.source_contract_sha256) is not None, "invalid source contract digest")
+        result = qualify(args.root, args.output, args.source_contract, args.source_contract_sha256)
+    print(json.dumps({"status": result["status"], "cargo_or_node_executed": args.operation == "run"}, sort_keys=True))
+
+if __name__ == "__main__":
+    main()

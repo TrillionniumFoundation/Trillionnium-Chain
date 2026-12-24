@@ -7,9 +7,11 @@ use crate::{
 };
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+#[cfg(any(test, not(feature = "hia-tcp-frame-native")))]
+use std::io::Write;
 use std::{
     collections::BTreeSet,
-    io::{Read, Write},
+    io::Read,
     net::{SocketAddr, TcpListener, TcpStream},
     sync::{
         atomic::{AtomicBool, Ordering},
@@ -238,7 +240,17 @@ impl DevelopmentIdentity {
 #[derive(Clone)]
 pub struct AuthenticatedServer {
     identity: DevelopmentIdentity,
+    #[cfg(any(
+        test,
+        not(feature = "hia-classical-auth-native"),
+        all(target_os = "linux", target_arch = "x86_64")
+    ))]
     peers: BTreeSet<String>,
+    #[cfg(any(
+        test,
+        not(feature = "hia-classical-auth-native"),
+        all(target_os = "linux", target_arch = "x86_64")
+    ))]
     generation: u64,
 }
 impl AuthenticatedServer {
@@ -247,6 +259,8 @@ impl AuthenticatedServer {
         peers: impl IntoIterator<Item = String>,
         generation: u64,
     ) -> Result<Self> {
+        #[cfg(feature = "hia-classical-auth-native")]
+        require_native_classical_auth_target()?;
         ensure(
             (1..=i64::MAX as u64).contains(&generation),
             "AUTH_GENERATION",
@@ -263,7 +277,17 @@ impl AuthenticatedServer {
         }
         Ok(Self {
             identity,
+            #[cfg(any(
+                test,
+                not(feature = "hia-classical-auth-native"),
+                all(target_os = "linux", target_arch = "x86_64")
+            ))]
             peers,
+            #[cfg(any(
+                test,
+                not(feature = "hia-classical-auth-native"),
+                all(target_os = "linux", target_arch = "x86_64")
+            ))]
             generation,
         })
     }
@@ -508,6 +532,51 @@ pub fn authenticated_request_bytes(
     Ok(serde_json::to_vec(&envelope)?)
 }
 
+#[cfg(feature = "hia-classical-auth-native")]
+fn require_native_classical_auth_target() -> Result<()> {
+    ensure(
+        cfg!(all(target_os = "linux", target_arch = "x86_64")),
+        "AUTH_NATIVE_UNSUPPORTED_TARGET",
+    )
+}
+
+#[cfg(all(
+    feature = "hia-classical-auth-native",
+    target_os = "linux",
+    target_arch = "x86_64"
+))]
+#[path = "ingress/hia_classical_auth.rs"]
+mod hia_classical_auth;
+
+#[cfg(feature = "hia-classical-auth-native")]
+fn authenticate_request_native(
+    bytes: &[u8],
+    settings: &Settings,
+    server: &AuthenticatedServer,
+    progress: &mut impl FnMut(u64) -> Result<()>,
+) -> Result<VerifiedAuthenticatedRequest> {
+    require_native_classical_auth_target()?;
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    {
+        hia_classical_auth::authenticate(bytes, settings, server, progress)
+    }
+    #[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+    {
+        let _ = (bytes, settings, server, progress);
+        Err("AUTH_NATIVE_UNSUPPORTED_TARGET".into())
+    }
+}
+
+#[cfg(all(test, feature = "hia-classical-auth-native"))]
+fn authenticate_request(
+    bytes: &[u8],
+    settings: &Settings,
+    server: &AuthenticatedServer,
+) -> Result<VerifiedAuthenticatedRequest> {
+    authenticate_request_native(bytes, settings, server, &mut |_| Ok(()))
+}
+
+#[cfg(not(feature = "hia-classical-auth-native"))]
 fn authenticate_request(
     bytes: &[u8],
     settings: &Settings,
@@ -864,6 +933,7 @@ pub fn now() -> Result<u64> {
         .map_err(|_| Error::from("CLOCK"))?
         .as_secs())
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn read_exact_deadline(
     stream: &mut TcpStream,
     mut bytes: &mut [u8],
@@ -887,6 +957,7 @@ fn read_exact_deadline(
 fn read_frame_budget(stream: &mut TcpStream, budget: Duration) -> Result<Vec<u8>> {
     read_frame_deadline(stream, Instant::now() + budget)
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
     let mut prefix = [0; 4];
     read_exact_deadline(stream, &mut prefix, deadline)?;
@@ -902,6 +973,7 @@ fn read_frame(stream: &mut TcpStream) -> Result<Vec<u8>> {
 fn write_frame(stream: &mut TcpStream, bytes: &[u8]) -> Result<()> {
     write_frame_deadline(stream, bytes, Instant::now() + Duration::from_secs(5))
 }
+#[cfg(not(feature = "hia-tcp-frame-native"))]
 fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
     ensure((1..=MAX_FRAME).contains(&bytes.len()), "FRAME_LIMIT")?;
     let prefix = (bytes.len() as u32).to_be_bytes();
@@ -921,6 +993,84 @@ fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant)
         }
     }
     ensure(Instant::now() < deadline, "FRAME_DEADLINE")
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn map_native_frame_error(error: trnm_transport::tcp_frame::FrameError) -> Error {
+    use trnm_transport::tcp_frame::FrameError;
+    match error {
+        FrameError::Deadline => "FRAME_DEADLINE".into(),
+        FrameError::Eof => "FRAME_EOF".into(),
+        FrameError::Limit => "FRAME_LIMIT".into(),
+        FrameError::Io(source) => source.into(),
+        FrameError::Contract => {
+            std::io::Error::new(std::io::ErrorKind::InvalidData, "FRAME_NATIVE_CONTRACT").into()
+        }
+    }
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn read_exact_deadline(stream: &mut TcpStream, bytes: &mut [u8], deadline: Instant) -> Result<()> {
+    trnm_transport::tcp_frame::read_exact_deadline(stream, bytes, deadline)
+        .map_err(map_native_frame_error)
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn read_frame_deadline(stream: &mut TcpStream, deadline: Instant) -> Result<Vec<u8>> {
+    trnm_transport::tcp_frame::read_frame_deadline(stream, deadline).map_err(map_native_frame_error)
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn write_frame_deadline(stream: &mut TcpStream, bytes: &[u8], deadline: Instant) -> Result<()> {
+    trnm_transport::tcp_frame::write_frame_deadline(stream, bytes, deadline)
+        .map_err(map_native_frame_error)
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn map_public_client_write_error(error: trnm_transport::tcp_frame::FrameError) -> Error {
+    use trnm_transport::tcp_frame::FrameError;
+    match error {
+        FrameError::Deadline => "PUBLIC_CLIENT_DEADLINE".into(),
+        FrameError::Eof => "PUBLIC_EOF".into(),
+        FrameError::Io(source) => source.into(),
+        FrameError::Limit | FrameError::Contract => std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "PUBLIC_CLIENT_NATIVE_CONTRACT",
+        )
+        .into(),
+    }
+}
+#[cfg(feature = "hia-tcp-frame-native")]
+fn public_client_write_native(
+    stream: &mut TcpStream,
+    bytes: &[u8],
+    deadline: Instant,
+) -> Result<()> {
+    trnm_transport::tcp_frame::write_exact_deadline(stream, bytes, deadline)
+        .map_err(map_public_client_write_error)
+}
+#[cfg(test)]
+fn test_public_client_write_route(write: fn(&mut TcpStream, &[u8], Instant) -> Result<()>) {
+    let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+    let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+    let (mut socket, _) = listener.accept().unwrap();
+    let length = MAX_FRAME + 4096;
+    let reader = thread::spawn(move || {
+        let mut bytes = vec![0; length];
+        peer.read_exact(&mut bytes).unwrap();
+        bytes
+    });
+    let bytes = vec![0x6A; length];
+    write(&mut socket, &bytes, Instant::now() + Duration::from_secs(5)).unwrap();
+    assert_eq!(reader.join().unwrap(), bytes);
+    assert!(write(&mut socket, &[], Instant::now() + Duration::from_secs(1)).is_ok());
+    assert_eq!(
+        write(&mut socket, &[], Instant::now())
+            .unwrap_err()
+            .to_string(),
+        "PUBLIC_CLIENT_DEADLINE"
+    );
+    assert_eq!(
+        write(&mut socket, b"x", Instant::now())
+            .unwrap_err()
+            .to_string(),
+        "PUBLIC_CLIENT_DEADLINE"
+    );
 }
 fn write_untrusted_error(
     stream: &mut TcpStream,
@@ -1721,6 +1871,28 @@ pub fn serve_authenticated_protected(
     )
 }
 
+fn ordinary_listener_nonblocking(listener: &TcpListener) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-nonblocking-native"))]
+    {
+        listener.set_nonblocking(true)
+    }
+    #[cfg(feature = "hia-socket-nonblocking-native")]
+    {
+        trnm_transport::socket_nonblocking::set_listener_nonblocking(listener, true)
+    }
+}
+
+fn ordinary_accepted_stream_blocking(socket: &TcpStream) -> std::io::Result<()> {
+    #[cfg(not(feature = "hia-socket-nonblocking-native"))]
+    {
+        socket.set_nonblocking(false)
+    }
+    #[cfg(feature = "hia-socket-nonblocking-native")]
+    {
+        trnm_transport::socket_nonblocking::set_stream_nonblocking(socket, false)
+    }
+}
+
 fn serve_inner(
     listener: TcpListener,
     node: Node,
@@ -1729,6 +1901,10 @@ fn serve_inner(
     authentication: Option<Arc<AuthenticatedServer>>,
     admission: Option<AdmissionPolicy>,
 ) -> Result<Metrics> {
+    #[cfg(feature = "hia-classical-auth-native")]
+    if authentication.is_some() {
+        require_native_classical_auth_target()?;
+    }
     node.require_classical_network_profile()?;
     let listener_address = listener.local_addr()?;
     if authentication.is_none() {
@@ -1752,7 +1928,7 @@ fn serve_inner(
         lifetime > Duration::ZERO && lifetime <= Duration::from_secs(3600),
         "SERVER_BUDGET",
     )?;
-    listener.set_nonblocking(true)?;
+    ordinary_listener_nonblocking(&listener)?;
     let listeners = (0..3)
         .map(|_| listener.try_clone())
         .collect::<std::io::Result<Vec<_>>>()?;
@@ -1823,7 +1999,7 @@ fn serve_inner(
                             .lock()
                             .map_err(|_| "METRICS_POISONED")?
                             .socket_connections += 1;
-                        socket.set_nonblocking(false)?;
+                        ordinary_accepted_stream_blocking(&socket)?;
                         if admission.is_some() {
                             socket.set_nodelay(true)?;
                         }
@@ -1925,8 +2101,16 @@ fn serve_inner(
                         Ok(())
                     };
                     if let Some(authentication) = authentication.as_ref() {
-                        let request = match authenticate_request(&bytes, &settings, authentication)
-                        {
+                        #[cfg(not(feature = "hia-classical-auth-native"))]
+                        let authenticated = authenticate_request(&bytes, &settings, authentication);
+                        #[cfg(feature = "hia-classical-auth-native")]
+                        let authenticated = authenticate_request_native(
+                            &bytes,
+                            &settings,
+                            authentication,
+                            &mut progress,
+                        );
+                        let request = match authenticated {
                             Ok(request) => request,
                             Err(error) => {
                                 metrics
@@ -2973,6 +3157,38 @@ mod account_scope_tests;
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+    #[test]
+    fn ordinary_socket_setup_selected_and_default_preserve_borrowed_stream() {
+        for address in ["127.0.0.1:0", "[::1]:0"] {
+            let listener = TcpListener::bind(address).unwrap();
+            let local = listener.local_addr().unwrap();
+            ordinary_listener_nonblocking(&listener).unwrap();
+            assert_eq!(listener.accept().unwrap_err().raw_os_error(), Some(11));
+            let mut peer = TcpStream::connect(local).unwrap();
+            let (mut socket, remote) = listener.accept().unwrap();
+            assert_eq!(remote, peer.local_addr().unwrap());
+            socket.set_nonblocking(true).unwrap();
+            socket
+                .set_read_timeout(Some(Duration::from_millis(500)))
+                .unwrap();
+            ordinary_accepted_stream_blocking(&socket).unwrap();
+            assert_eq!(socket.peer_addr().unwrap(), remote);
+            assert_eq!(
+                socket.read_timeout().unwrap(),
+                Some(Duration::from_millis(500))
+            );
+            let sender = thread::spawn(move || {
+                thread::sleep(Duration::from_millis(25));
+                peer.write_all(b"K").unwrap();
+            });
+            let mut data = [0];
+            socket.read_exact(&mut data).unwrap();
+            assert_eq!(&data, b"K");
+            sender.join().unwrap();
+        }
+    }
 
     #[test]
     fn packet_hex_decoder_matches_retained_canonical_domain() {
@@ -4145,6 +4361,65 @@ mod tests {
     }
 
     #[test]
+    fn tcp_frame_selected_and_default_preserve_wire_and_borrowed_socket() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let mut peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let (mut socket, _) = listener.accept().unwrap();
+        peer.write_all(&[0, 0, 0, 3, b'a', b'b', b'c']).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2)).unwrap(),
+            b"abc"
+        );
+        write_frame_deadline(&mut socket, b"xyz", Instant::now() + Duration::from_secs(2)).unwrap();
+        let mut reply = [0; 7];
+        peer.read_exact(&mut reply).unwrap();
+        assert_eq!(reply, [0, 0, 0, 3, b'x', b'y', b'z']);
+        peer.write_all(&[0, 0, 0, 0]).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2))
+                .unwrap_err()
+                .to_string(),
+            "FRAME_LIMIT"
+        );
+        assert_eq!(
+            write_frame_deadline(&mut socket, b"", Instant::now())
+                .unwrap_err()
+                .to_string(),
+            "FRAME_LIMIT"
+        );
+        assert_eq!(
+            read_exact_deadline(&mut socket, &mut [0; 1], Instant::now())
+                .unwrap_err()
+                .to_string(),
+            "FRAME_DEADLINE"
+        );
+        peer.shutdown(std::net::Shutdown::Write).unwrap();
+        assert_eq!(
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2))
+                .unwrap_err()
+                .to_string(),
+            "FRAME_EOF"
+        );
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn tcp_frame_selected_and_default_preserve_os_error_source() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let _peer = TcpStream::connect(listener.local_addr().unwrap()).unwrap();
+        let (mut socket, _) = listener.accept().unwrap();
+        socket.set_nonblocking(true).unwrap();
+        let err =
+            read_frame_deadline(&mut socket, Instant::now() + Duration::from_secs(2)).unwrap_err();
+        let source = std::error::Error::source(&err)
+            .unwrap()
+            .downcast_ref::<std::io::Error>()
+            .unwrap();
+        assert_eq!(source.raw_os_error(), Some(11));
+        assert_eq!(err.to_string(), format!("IO: {source}"));
+    }
+
+    #[test]
     fn test_slow_partial_frame_cannot_extend_the_absolute_deadline() {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
         let address = listener.local_addr().unwrap();
@@ -5056,6 +5331,100 @@ mod tests {
             &[&[label]],
         )))
         .unwrap()
+    }
+
+    #[cfg(all(
+        feature = "hia-classical-auth-native",
+        not(all(target_os = "linux", target_arch = "x86_64"))
+    ))]
+    mod unsupported_native_target {
+        use super::*;
+
+        fn configured_owners() -> (Settings, AuthenticatedServer, AuthenticatedClient) {
+            let settings = Settings::development(Some(1)).unwrap();
+            let server_identity = test_identity(71);
+            let peer_identity = test_identity(72);
+            // The production constructor refuses this target. Construct the private
+            // value here only to prove the later serving and verifier boundaries.
+            let server = AuthenticatedServer {
+                identity: server_identity.clone(),
+                peers: BTreeSet::from([peer_identity.public_key().to_owned()]),
+                generation: 7,
+            };
+            let client =
+                AuthenticatedClient::new(peer_identity, server_identity.public_key().into(), 7)
+                    .unwrap();
+            (settings, server, client)
+        }
+
+        #[test]
+        fn constructor_refuses_before_configuring_an_authenticated_listener() {
+            let identity = test_identity(71);
+            let peer = test_identity(72);
+            let mut peer_iterations = 0;
+            let peers = std::iter::once(peer.public_key().to_owned()).inspect(|_| {
+                peer_iterations += 1;
+            });
+            let error = AuthenticatedServer::new(identity, peers, 7).err().unwrap();
+            assert_eq!(error.to_string(), "AUTH_NATIVE_UNSUPPORTED_TARGET");
+            assert_eq!(peer_iterations, 0);
+        }
+
+        #[test]
+        fn genuine_signed_request_cannot_obtain_a_verified_capability() {
+            let (settings, server, client) = configured_owners();
+            let wire = authenticated_request_bytes(&settings, &client, 1, Request::Head).unwrap();
+            let envelope: AuthenticatedRequest = serde_json::from_slice(&wire).unwrap();
+            assert!(server.peers.contains(&envelope.session.peer));
+            assert_eq!(envelope.session.generation, server.generation);
+            verify_hex_strict(
+                &envelope.session.peer,
+                &request_authority_digest(&envelope.session, 1, &envelope.request).unwrap(),
+                &envelope.signature,
+            )
+            .unwrap();
+            let mut progress_calls = 0;
+            let error = authenticate_request_native(&wire, &settings, &server, &mut |_| {
+                progress_calls += 1;
+                Ok(())
+            })
+            .unwrap_err();
+            assert_eq!(error.to_string(), "AUTH_NATIVE_UNSUPPORTED_TARGET");
+            assert_eq!(progress_calls, 0);
+            assert_eq!(
+                authenticate_request(&wire, &settings, &server)
+                    .unwrap_err()
+                    .to_string(),
+                "AUTH_NATIVE_UNSUPPORTED_TARGET"
+            );
+        }
+
+        #[test]
+        fn both_authenticated_serve_entries_refuse_before_accepting_requests() {
+            for protected in [false, true] {
+                let (settings, server, _) = configured_owners();
+                let directory = tempfile::tempdir().unwrap();
+                let node = Node::open(directory.path(), settings, 1).unwrap();
+                let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+                let stop = Arc::new(AtomicBool::new(true));
+                let result = if protected {
+                    serve_authenticated_protected(
+                        listener,
+                        node,
+                        Duration::from_secs(1),
+                        stop,
+                        server,
+                        AdmissionPolicy::development(),
+                    )
+                } else {
+                    serve_authenticated(listener, node, Duration::from_secs(1), stop, server)
+                };
+                assert_eq!(
+                    result.err().unwrap().to_string(),
+                    "AUTH_NATIVE_UNSUPPORTED_TARGET"
+                );
+            }
+        }
     }
 
     fn authentication_fixture(settings: &Settings) -> (AuthenticatedServer, AuthenticatedClient) {

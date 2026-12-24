@@ -1,0 +1,31 @@
+/workspace/scratch/f735ee76b68c/native-validation/payment-v41-runtime/target/debug/deps/trnm_service_settlement-3d90198ead23ed75.d: crates/trnm-service-settlement/src/lib.rs crates/trnm-service-settlement/src/codec.rs crates/trnm-service-settlement/src/engine.rs crates/trnm-service-settlement/src/error.rs crates/trnm-service-settlement/src/native_budget.rs crates/trnm-service-settlement/src/native_budget/evidence.rs crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs crates/trnm-service-settlement/src/native_budget/tests.rs crates/trnm-service-settlement/src/native_generation_budget_v2.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_error_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_local_v33.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_prepare_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_local_v33.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_prepare_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_payment_v41.rs crates/trnm-service-settlement/src/store.rs crates/trnm-service-settlement/src/types.rs crates/trnm-service-settlement/src/tests.rs /workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/../../../hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl /workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/fixtures/rejection-cases.json crates/trnm-service-settlement/src/../test-vectors/protocol_fee_u128.json
+
+/workspace/scratch/f735ee76b68c/native-validation/payment-v41-runtime/target/debug/deps/trnm_service_settlement-3d90198ead23ed75: crates/trnm-service-settlement/src/lib.rs crates/trnm-service-settlement/src/codec.rs crates/trnm-service-settlement/src/engine.rs crates/trnm-service-settlement/src/error.rs crates/trnm-service-settlement/src/native_budget.rs crates/trnm-service-settlement/src/native_budget/evidence.rs crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs crates/trnm-service-settlement/src/native_budget/tests.rs crates/trnm-service-settlement/src/native_generation_budget_v2.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_error_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_local_v33.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs crates/trnm-service-settlement/src/native_generation_budget_v2/native_prepare_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_local_v33.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_prepare_v32.rs crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_payment_v41.rs crates/trnm-service-settlement/src/store.rs crates/trnm-service-settlement/src/types.rs crates/trnm-service-settlement/src/tests.rs /workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/../../../hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl /workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/fixtures/rejection-cases.json crates/trnm-service-settlement/src/../test-vectors/protocol_fee_u128.json
+
+crates/trnm-service-settlement/src/lib.rs:
+crates/trnm-service-settlement/src/codec.rs:
+crates/trnm-service-settlement/src/engine.rs:
+crates/trnm-service-settlement/src/error.rs:
+crates/trnm-service-settlement/src/native_budget.rs:
+crates/trnm-service-settlement/src/native_budget/evidence.rs:
+crates/trnm-service-settlement/src/native_budget/task_operation_v2.rs:
+crates/trnm-service-settlement/src/native_budget/task_operation_v2/tests.rs:
+crates/trnm-service-settlement/src/native_budget/tests.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/native_error_v32.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/native_local_v33.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/native_payment_v41.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/native_prepare_v32.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/tests.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_local_v33.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_prepare_v32.rs:
+crates/trnm-service-settlement/src/native_generation_budget_v2/tests/native_payment_v41.rs:
+crates/trnm-service-settlement/src/store.rs:
+crates/trnm-service-settlement/src/types.rs:
+crates/trnm-service-settlement/src/tests.rs:
+/workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/../../../hia/platform/generation_streaming_local_mutation_v33/local-fixtures.jsonl:
+/workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement/fixtures/rejection-cases.json:
+crates/trnm-service-settlement/src/../test-vectors/protocol_fee_u128.json:
+
+# env-dep:CARGO_MANIFEST_DIR=/workspace/scratch/f735ee76b68c/chain-payment-v41-native/trillionnium/crates/trnm-service-settlement

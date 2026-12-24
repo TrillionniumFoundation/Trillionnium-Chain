@@ -1,0 +1,150 @@
+{
+  "actual_observation_files": [
+    "constructor-controls.json",
+    "json-case-0000.json",
+    "json-case-0001.json",
+    "json-case-0002.json",
+    "json-case-0003.json",
+    "json-case-0004.json",
+    "json-case-0005.json",
+    "json-case-0006.json",
+    "json-case-0007.json",
+    "json-case-0008.json",
+    "json-case-0009.json",
+    "json-case-0010.json",
+    "json-case-0011.json",
+    "json-case-0012.json",
+    "json-case-0013.json",
+    "json-case-0014.json"
+  ],
+  "base": "fe3c47f0979d2b1a0f0c1c643464d387ca905438",
+  "captured_gate": {
+    "commands": [
+      {
+        "exit_code": 0,
+        "name": "preflight",
+        "timed_out": false,
+        "wall_seconds": 0.12795896921306849
+      },
+      {
+        "exit_code": 0,
+        "name": "actual-head",
+        "timed_out": false,
+        "wall_seconds": 0.10810886323451996
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.20795879093930125
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.15746948402374983
+      },
+      {
+        "exit_code": 0,
+        "name": "rust-toolchain",
+        "timed_out": false,
+        "wall_seconds": 0.1616932973265648
+      },
+      {
+        "exit_code": 0,
+        "name": "frozen-tree",
+        "timed_out": false,
+        "wall_seconds": 0.10266567766666412
+      },
+      {
+        "exit_code": 0,
+        "name": "frozen-sources",
+        "timed_out": false,
+        "wall_seconds": 0.09606690891087055
+      },
+      {
+        "exit_code": 0,
+        "name": "actual-continuation-build",
+        "timed_out": false,
+        "wall_seconds": 11.32949838694185
+      },
+      {
+        "exit_code": 0,
+        "name": "locked-metadata",
+        "timed_out": false,
+        "wall_seconds": 0.3643582509830594
+      },
+      {
+        "exit_code": 0,
+        "name": "unselected-build",
+        "timed_out": false,
+        "wall_seconds": 4.6686340547166765
+      },
+      {
+        "exit_code": 0,
+        "name": "unselected-list",
+        "timed_out": false,
+        "wall_seconds": 0.09644594183191657
+      },
+      {
+        "exit_code": 0,
+        "name": "selected-build",
+        "timed_out": false,
+        "wall_seconds": 0.7108861939050257
+      },
+      {
+        "exit_code": 0,
+        "name": "selected-list",
+        "timed_out": false,
+        "wall_seconds": 0.09886440681293607
+      },
+      {
+        "exit_code": 101,
+        "name": "live-pending-errors-run",
+        "timed_out": false,
+        "wall_seconds": 0.21027281880378723
+      }
+    ],
+    "gate-r1.stderr": "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/qualify.py\", line 403, in <module>\n    main()\n    ~~~~^^\n  File \"/home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/qualify.py\", line 397, in main\n    result = qualify(args.output, args.target_dir)\n  File \"/home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/qualify.py\", line 352, in qualify\n    require(execution[\"status\"] == \"PASS\", \"Real Pending error tests failed; original streams retained\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_automatic_submission/contract.py\", line 23, in require\n    raise ValueError(message)\nValueError: Real Pending error tests failed; original streams retained\n",
+    "gate-r1.stdout": "",
+    "gate-r1/result.json": "{\n  \"actual_git_head_and_tree\": [\n    \"fe3c47f0979d2b1a0f0c1c643464d387ca905438\",\n    \"3ed596ff9c6b4af2920a55120d0557348ab3fb40\"\n  ],\n  \"allocator_failure_and_allocation_timing_equivalence\": false,\n  \"clock_poisoning_qualified_by_this_gate\": false,\n  \"command_count\": 14,\n  \"complete_backtrace_positions_equal\": false,\n  \"failure\": \"ValueError('Real Pending error tests failed; original streams retained')\",\n  \"production_activation\": false,\n  \"ptrace_invoked\": false,\n  \"raw_typed_continuation_implemented_here\": false,\n  \"schema\": \"trnm.worker-private-live-pending-error-bridge.v1\",\n  \"serde_position_factory_has_original_time_cost\": false,\n  \"source_unchanged\": true,\n  \"static_worker_dispatch_changed\": false,\n  \"status\": \"FAIL\",\n  \"worker_consumer_selected\": false\n}\n",
+    "live-pending-errors-run stderr": "",
+    "selected-list stderr": ""
+  },
+  "complete_run_stdout": "\nrunning 21 tests\ntest adapter::genuine::tests::all_reachable_syntax_and_eof_codes_match_original_derive ... ok\ntest adapter::genuine::tests::malformed_or_unreachable_native_diagnostics_are_rejected ... ok\ntest adapter::genuine::tests::missing_duplicate_and_sequence_errors_match_original_derive ... ok\ntest adapter::genuine::tests::synthetic_position_preserves_original_byte_columns_without_original_input ... ok\ntest adapter::genuine::tests::typed_numbers_null_boolean_and_container_diagnostics_match_original ... ok\ntest adapter::genuine::tests::unexpected_strings_keep_unicode_controls_and_original_debug_escaping ... ok\ntest adapter::tests::actual_payloads_and_owned_errors_survive_absent_paths_and_drop ... FAILED\ntest adapter::tests::automatic_io_types_match_while_its_actual_guard_remains_live ... FAILED\ntest adapter::tests::automatic_literal_errors_keep_original_static_payloads_in_custody ... FAILED\ntest adapter::tests::copied_diagnostic_controls_do_not_forge_or_mutate_a_pending ... FAILED\ntest adapter::tests::genuine_utf8_uses_actual_held_history_for_all_error_widths ... FAILED\ntest adapter::tests::live_borrowed_json_matches_the_complete_original_corpus ... FAILED\ntest adapter::tests::standard_constructor_and_copied_status_refusals_remain_explicit_controls ... ok\ntest private_owner::tests::invalid_owned_metadata_is_rejected_without_dereference_or_release ... ok\ntest private_owner::tests::native_admission_failures_do_not_create_paths ... ok\ntest private_owner::tests::native_automatic_retains_original_salt_across_all_three_apis ... ok\ntest private_owner::tests::native_diagnostic_drop_releases_during_rust_unwind ... ok\ntest private_owner::tests::native_owned_diagnostic_survives_replacement_and_move ... ok\ntest private_owner::tests::native_raw_and_typed_reuse_one_private_journal ... ok\ntest private_owner::tests::native_shared_owner_serializes_mixed_threads ... ok\ntest private_owner::tests::request_preserves_full_width_and_arbitrary_utf8 ... ok\n\nfailures:\n\n---- adapter::tests::actual_payloads_and_owned_errors_survive_absent_paths_and_drop stdout ----\n\nthread 'adapter::tests::actual_payloads_and_owned_errors_survive_absent_paths_and_drop' (2187446) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:1005:9:\nassertion `left == right` failed\n  left: Object {\"String_downcast\": Null, \"alternate_debug\": String(\"Error {\\n    context: \\\"invalid submission log row\\\",\\n    source: Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25),\\n}\"), \"alternate_display\": String(\"invalid submission log row: invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"backtrace_status\": String(\"Disabled\"), \"chain\": Array [Object {\"debug\": String(\"Error { context: \\\"invalid submission log row\\\", source: invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25 }\"), \"display\": String(\"invalid submission log row\"), \"rustix\": Null, \"serde\": Null, \"source\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"std\": Null, \"utf8\": Null}, Object {\"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"rustix\": Null, \"serde\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"source\": Null, \"std\": Null, \"utf8\": Null}], \"debug\": String(\"invalid submission log row\\n\\nCaused by:\\n    invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"display\": String(\"invalid submission log row\"), \"root_debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"root_display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"root_rustix_downcast\": Null, \"root_serde_downcast\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"root_std_downcast\": Null, \"root_utf8_downcast\": Null, \"rustix_downcast\": Null, \"serde_downcast\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"static_str_downcast\": String(\"invalid submission log row\"), \"std_downcast\": Null, \"utf8_downcast\": Null}\n right: Object {\"String_downcast\": Null, \"alternate_debug\": String(\"Error {\\n    context: \\\"invalid submission log row\\\",\\n    source: Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25),\\n}\"), \"alternate_display\": String(\"invalid submission log row: invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"backtrace_status\": String(\"Disabled\"), \"chain\": Array [Object {\"debug\": String(\"Error { context: \\\"invalid submission log row\\\", source: Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25) }\"), \"display\": String(\"invalid submission log row\"), \"rustix\": Null, \"serde\": Null, \"source\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"std\": Null, \"utf8\": Null}, Object {\"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"rustix\": Null, \"serde\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"source\": Null, \"std\": Null, \"utf8\": Null}], \"debug\": String(\"invalid submission log row\\n\\nCaused by:\\n    invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"display\": String(\"invalid submission log row\"), \"root_debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"root_display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"root_rustix_downcast\": Null, \"root_serde_downcast\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"root_std_downcast\": Null, \"root_utf8_downcast\": Null, \"rustix_downcast\": Null, \"serde_downcast\": Object {\"category\": String(\"Data\"), \"column\": Number(25), \"debug\": String(\"Error(\\\"invalid type: string \\\\\\\"abc\\\\\\\\0界\\\\\\\", expected u64\\\", line: 1, column: 25)\"), \"display\": String(\"invalid type: string \\\"abc\\\\0界\\\", expected u64 at line 1 column 25\"), \"io_error_kind\": Null, \"is_data\": Bool(true), \"is_eof\": Bool(false), \"is_io\": Bool(false), \"is_syntax\": Bool(false), \"line\": Number(1), \"source\": Null}, \"static_str_downcast\": String(\"invalid submission log row\"), \"std_downcast\": Null, \"utf8_downcast\": Null}\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n---- adapter::tests::automatic_io_types_match_while_its_actual_guard_remains_live stdout ----\n\nthread 'adapter::tests::automatic_io_types_match_while_its_actual_guard_remains_live' (2187447) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:642:9:\nassertion failed: matches!(owner.lock_observation(), LockObservation::Uninitialized |\n    LockObservation::Available)\n\n---- adapter::tests::automatic_literal_errors_keep_original_static_payloads_in_custody stdout ----\n\nthread 'adapter::tests::automatic_literal_errors_keep_original_static_payloads_in_custody' (2187448) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:642:9:\nassertion failed: matches!(owner.lock_observation(), LockObservation::Uninitialized |\n    LockObservation::Available)\n\n---- adapter::tests::copied_diagnostic_controls_do_not_forge_or_mutate_a_pending stdout ----\n\nthread 'adapter::tests::copied_diagnostic_controls_do_not_forge_or_mutate_a_pending' (2187449) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:620:50:\ncalled `Result::unwrap()` on an `Err` value: Poisoned\n\n---- adapter::tests::genuine_utf8_uses_actual_held_history_for_all_error_widths stdout ----\n\nthread 'adapter::tests::genuine_utf8_uses_actual_held_history_for_all_error_widths' (2187450) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:620:50:\ncalled `Result::unwrap()` on an `Err` value: Poisoned\n\n---- adapter::tests::live_borrowed_json_matches_the_complete_original_corpus stdout ----\n\nthread 'adapter::tests::live_borrowed_json_matches_the_complete_original_corpus' (2187451) panicked at /home/qq/chain-90ce-pending-error-v3/hia/platform/worker_private_pending_error_bridge/adapter_tests.rs:620:50:\ncalled `Result::unwrap()` on an `Err` value: Poisoned\n\n\nfailures:\n    adapter::tests::actual_payloads_and_owned_errors_survive_absent_paths_and_drop\n    adapter::tests::automatic_io_types_match_while_its_actual_guard_remains_live\n    adapter::tests::automatic_literal_errors_keep_original_static_payloads_in_custody\n    adapter::tests::copied_diagnostic_controls_do_not_forge_or_mutate_a_pending\n    adapter::tests::genuine_utf8_uses_actual_held_history_for_all_error_widths\n    adapter::tests::live_borrowed_json_matches_the_complete_original_corpus\n\ntest result: FAILED. 15 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s\n\n",
+  "directory": "/home/qq/chain-90ce-work/pending-error-v3/gate-r1",
+  "host": "ai395",
+  "job": "1a26f11fc22-10ced-132d9",
+  "schema": "trnm.pending-error-first-actual-observation.v1",
+  "source_versions": {
+    "hia/platform/worker_private_pending_error_bridge/README.md": {
+      "bytes": 6097,
+      "sha256": "c5225a1b023693fcc2cc3514d983fdaf97359759ee430f2b8356a607578b5846"
+    },
+    "hia/platform/worker_private_pending_error_bridge/adapter.rs": {
+      "bytes": 12539,
+      "sha256": "450b2459968fa0dc6b5f91efd36f15cb7badcab124ab2c498e3f16da55efa308"
+    },
+    "hia/platform/worker_private_pending_error_bridge/adapter_tests.rs": {
+      "bytes": 43220,
+      "sha256": "1f1c050431b3fbc189156080a4fcce2283b4d56956b2e82f745d315fda33d259"
+    },
+    "hia/platform/worker_private_pending_error_bridge/qualify.py": {
+      "bytes": 25298,
+      "sha256": "43d4b158aeb4bc2269a93d80236fce01ff70a9db64e820a0632dbe527a16497e"
+    },
+    "hia/tests/test_worker_private_pending_error_bridge.py": {
+      "bytes": 1255,
+      "sha256": "5f4aea0a4d716f4c6fa833ae66c8965df8d91fcfa1cc79f106812d1ef6460e3b"
+    }
+  },
+  "status": "FAIL",
+  "summary": {
+    "failed": 6,
+    "first_failure": "Anyhow chain[0] Debug differs after erasing concrete serde_json::Error before context",
+    "full_roster": 21,
+    "passed": 15,
+    "ptrace_invoked": false,
+    "subsequent_failures": "five tests observe the actual Rust custodian poisoned by the first held assertion unwind"
+  }
+}

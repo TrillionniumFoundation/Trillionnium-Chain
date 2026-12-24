@@ -1,0 +1,842 @@
+{
+  "cases": {
+    "native-commit-authorization-denied": {
+      "completed_row_finalizers": [
+        {
+          "database": 907253016,
+          "finalize_after_sequence": 557,
+          "finalize_before_sequence": 556,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 555
+          },
+          "sql": "WITH RECURSIVE chunk(i) AS (VALUES(0) UNION ALL SELECT i+1 FROM chunk WHERE i<256) SELECT CASE WHEN i=0 THEN CASE WHEN typeof(namespace)='blob' AND length(namespace) BETWEEN 1 AND 128 AND typeof(key)='blob' AND length(key) BETWEEN 1 AND 65536 AND typeof(value)='blob' AND length(value)<=16777216 THEN hex(namespace)||':'||hex(key)||':'||printf('%016X',length(value))||char(10) ELSE NULL END ELSE substr(value,1+(i-1)*65536,65536) END FROM migration_delta_rows_v0 CROSS JOIN chunk WHERE i=0 OR (typeof(value)='blob' AND length(value)<=16777216 AND (i-1)*65536<length(value)) ORDER BY namespace,key,i",
+          "statement": 907591720
+        }
+      ],
+      "native_cleanup_count": 1,
+      "native_failure_frame": "534e5052303030310000000000000000640000000000000008000000000000000100000000000000",
+      "native_post_seal_sql": [
+        {
+          "actual_code": 0,
+          "provider_op": 9,
+          "sql_phase": 14,
+          "sqlite_after_sequence": 557,
+          "sqlite_before_sequence": 556,
+          "trace_bytes_before": 399460
+        },
+        {
+          "actual_code": 23,
+          "provider_op": 5,
+          "sql_phase": 15,
+          "sqlite_after_sequence": 562,
+          "sqlite_before_sequence": 558,
+          "trace_bytes_before": 400896
+        }
+      ],
+      "native_provider_resets": [
+        {
+          "at_ns": 3939354591586126,
+          "released_resources": 1
+        }
+      ],
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 564,
+            "api": "sqlite3_close_v2",
+            "autocommit_before": 0,
+            "before_sequence": 563,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            23
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": false
+      },
+      "raw_sqlite": {
+        "bytes": 401886,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/native-commit-authorization-denied/worker/sqlite.raw",
+        "sha256": "7ac7245ff25bc1da71dd53ba3ca1c97accc6b3165c6963a5e54de8396b64afe0"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    },
+    "native-commit-interrupt": {
+      "completed_row_finalizers": [
+        {
+          "database": 652551112,
+          "finalize_after_sequence": 557,
+          "finalize_before_sequence": 556,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 555
+          },
+          "sql": "WITH RECURSIVE chunk(i) AS (VALUES(0) UNION ALL SELECT i+1 FROM chunk WHERE i<256) SELECT CASE WHEN i=0 THEN CASE WHEN typeof(namespace)='blob' AND length(namespace) BETWEEN 1 AND 128 AND typeof(key)='blob' AND length(key) BETWEEN 1 AND 65536 AND typeof(value)='blob' AND length(value)<=16777216 THEN hex(namespace)||':'||hex(key)||':'||printf('%016X',length(value))||char(10) ELSE NULL END ELSE substr(value,1+(i-1)*65536,65536) END FROM migration_delta_rows_v0 CROSS JOIN chunk WHERE i=0 OR (typeof(value)='blob' AND length(value)<=16777216 AND (i-1)*65536<length(value)) ORDER BY namespace,key,i",
+          "statement": 652280216
+        }
+      ],
+      "native_cleanup_count": 2,
+      "native_failure_frame": "534e5052303030310000000000000000640000000000000008000000000000000200000000000000",
+      "native_post_seal_sql": [
+        {
+          "actual_code": 0,
+          "provider_op": 9,
+          "sql_phase": 14,
+          "sqlite_after_sequence": 557,
+          "sqlite_before_sequence": 556,
+          "trace_bytes_before": 399460
+        },
+        {
+          "actual_code": 0,
+          "provider_op": 5,
+          "sql_phase": 15,
+          "sqlite_after_sequence": 559,
+          "sqlite_before_sequence": 558,
+          "trace_bytes_before": 400896
+        },
+        {
+          "actual_code": 9,
+          "provider_op": 7,
+          "sql_phase": 16,
+          "sqlite_after_sequence": 564,
+          "sqlite_before_sequence": 560,
+          "trace_bytes_before": 401148
+        }
+      ],
+      "native_provider_resets": [
+        {
+          "at_ns": 3939347174413092,
+          "released_resources": 2
+        }
+      ],
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 568,
+            "api": "sqlite3_close_v2",
+            "autocommit_before": 0,
+            "before_sequence": 567,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": false
+      },
+      "raw_sqlite": {
+        "bytes": 402384,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/native-commit-interrupt/worker/sqlite.raw",
+        "sha256": "0b1f80051a2a3929ddac227eea54c375da157cd9e31f107120546fc143ecb42c"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    },
+    "native-passive": {
+      "completed_row_finalizers": [
+        {
+          "database": 493269496,
+          "finalize_after_sequence": 557,
+          "finalize_before_sequence": 556,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 555
+          },
+          "sql": "WITH RECURSIVE chunk(i) AS (VALUES(0) UNION ALL SELECT i+1 FROM chunk WHERE i<256) SELECT CASE WHEN i=0 THEN CASE WHEN typeof(namespace)='blob' AND length(namespace) BETWEEN 1 AND 128 AND typeof(key)='blob' AND length(key) BETWEEN 1 AND 65536 AND typeof(value)='blob' AND length(value)<=16777216 THEN hex(namespace)||':'||hex(key)||':'||printf('%016X',length(value))||char(10) ELSE NULL END ELSE substr(value,1+(i-1)*65536,65536) END FROM migration_delta_rows_v0 CROSS JOIN chunk WHERE i=0 OR (typeof(value)='blob' AND length(value)<=16777216 AND (i-1)*65536<length(value)) ORDER BY namespace,key,i",
+          "statement": 493771528
+        }
+      ],
+      "native_cleanup_count": null,
+      "native_failure_frame": null,
+      "native_post_seal_sql": [
+        {
+          "actual_code": 0,
+          "provider_op": 9,
+          "sql_phase": 14,
+          "sqlite_after_sequence": 557,
+          "sqlite_before_sequence": 556,
+          "trace_bytes_before": 399460
+        },
+        {
+          "actual_code": 0,
+          "provider_op": 5,
+          "sql_phase": 15,
+          "sqlite_after_sequence": 559,
+          "sqlite_before_sequence": 558,
+          "trace_bytes_before": 400896
+        },
+        {
+          "actual_code": 101,
+          "provider_op": 7,
+          "sql_phase": 16,
+          "sqlite_after_sequence": 561,
+          "sqlite_before_sequence": 560,
+          "trace_bytes_before": 401148
+        },
+        {
+          "actual_code": 0,
+          "provider_op": 9,
+          "sql_phase": 17,
+          "sqlite_after_sequence": 563,
+          "sqlite_before_sequence": 562,
+          "trace_bytes_before": 401400
+        },
+        {
+          "actual_code": 0,
+          "provider_op": 3,
+          "sql_phase": 18,
+          "sqlite_after_sequence": 565,
+          "sqlite_before_sequence": 564,
+          "trace_bytes_before": 401652
+        }
+      ],
+      "native_provider_resets": [
+        {
+          "at_ns": 3939339778104378,
+          "released_resources": 0
+        }
+      ],
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 565,
+            "api": "sqlite3_close",
+            "autocommit_before": 1,
+            "before_sequence": 564,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            101
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": false
+      },
+      "raw_sqlite": {
+        "bytes": 402012,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/native-passive/worker/sqlite.raw",
+        "sha256": "4fde925f5050a6512a318073fc1d5123d66061a79f03dd8fa25e1c47093ed5bf"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    },
+    "original-commit-authorization-denied": {
+      "completed_row_finalizers": [
+        {
+          "database": 103916611954344,
+          "finalize_after_sequence": 111,
+          "finalize_before_sequence": 110,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 109
+          },
+          "sql": "SELECT namespace,key,value FROM migration_delta_rows_v0 ORDER BY namespace,key",
+          "statement": 103916612003160
+        }
+      ],
+      "native_cleanup_count": null,
+      "native_failure_frame": null,
+      "native_post_seal_sql": null,
+      "native_provider_resets": null,
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 132,
+            "api": "sqlite3_close",
+            "autocommit_before": 1,
+            "before_sequence": 131,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            23
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": true
+      },
+      "raw_sqlite": {
+        "bytes": 20338,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/original-commit-authorization-denied/worker/sqlite.raw",
+        "sha256": "b2d8273d351a2b7eff06ae66f546375e40f956ac14109853f71bb1bea8e5b621"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    },
+    "original-commit-interrupt": {
+      "completed_row_finalizers": [
+        {
+          "database": 101774283953832,
+          "finalize_after_sequence": 111,
+          "finalize_before_sequence": 110,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 109
+          },
+          "sql": "SELECT namespace,key,value FROM migration_delta_rows_v0 ORDER BY namespace,key",
+          "statement": 101774284002648
+        }
+      ],
+      "native_cleanup_count": null,
+      "native_failure_frame": null,
+      "native_post_seal_sql": null,
+      "native_provider_resets": null,
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 140,
+            "api": "sqlite3_close",
+            "autocommit_before": 1,
+            "before_sequence": 139,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            9
+          ],
+          [
+            4,
+            9
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": true
+      },
+      "raw_sqlite": {
+        "bytes": 21316,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/original-commit-interrupt/worker/sqlite.raw",
+        "sha256": "22c9c1951bdd2377ba6931635fbfd5a41dab953343bea813557fb256146b5421"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    },
+    "original-passive": {
+      "completed_row_finalizers": [
+        {
+          "database": 94775198217896,
+          "finalize_after_sequence": 111,
+          "finalize_before_sequence": 110,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 109
+          },
+          "sql": "SELECT namespace,key,value FROM migration_delta_rows_v0 ORDER BY namespace,key",
+          "statement": 94775198266712
+        },
+        {
+          "database": 94775198217896,
+          "finalize_after_sequence": 237,
+          "finalize_before_sequence": 236,
+          "finalize_code": 0,
+          "last_step": {
+            "code": 101,
+            "sequence": 235
+          },
+          "sql": "SELECT namespace,key,value FROM migration_delta_rows_v0 ORDER BY namespace,key",
+          "statement": 94775198266648
+        }
+      ],
+      "native_cleanup_count": null,
+      "native_failure_frame": null,
+      "native_post_seal_sql": null,
+      "native_provider_resets": null,
+      "observed_chains": {
+        "close_results": [
+          {
+            "after_sequence": 127,
+            "api": "sqlite3_close",
+            "autocommit_before": 1,
+            "before_sequence": 126,
+            "live_statements_before": 0,
+            "return_code": 0
+          },
+          {
+            "after_sequence": 253,
+            "api": "sqlite3_close",
+            "autocommit_before": 1,
+            "before_sequence": 252,
+            "live_statements_before": 0,
+            "return_code": 0
+          }
+        ],
+        "commit_results": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            101
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            101
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "complete_internal_sqlite_call_graph_claimed": false,
+        "independent_close_failure_observed": false,
+        "live_external_handles_after": 0,
+        "original_explicit_rollback": false
+      },
+      "raw_sqlite": {
+        "bytes": 39068,
+        "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/original-passive/worker/sqlite.raw",
+        "sha256": "49d82c77a32e797eeb63499db334ec444358198d30e83735db7d88dd36360b06"
+      },
+      "status": "ACTUAL_CASE_PASS"
+    }
+  },
+  "evidence_documents": {
+    "actual_close_source": {
+      "bytes": 34358,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/late-sqlite/close-source-proof.json",
+      "sha256": "6c6fa866e0e8d64e63610b44361e4a612b9b1fbe48c7c9c2edfd9d5242015bef"
+    },
+    "actual_hia_provider": {
+      "bytes": 54905,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-provider-static-review/report.json",
+      "sha256": "bdc86f1ffd84ce720af254b042d2543e73327a10550a7e19ae98827acf92672d"
+    },
+    "core_finalize": {
+      "bytes": 31982,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v2/source-sections.json",
+      "sha256": "3f2d4cdd5f75e0834ae7fea53febe21bfac6896c429a7038066e2f982bd42693"
+    },
+    "done_and_actual_profile": {
+      "bytes": 28231,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v5/source-sections.json",
+      "sha256": "fa77ba4487c68c98acc99320e94b5f7991b702b409a1682d8f43691107934062"
+    },
+    "done_routes": {
+      "bytes": 17931,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v5/done-routing-supplement.json",
+      "sha256": "e96ec25c3ab02f19f30000c4ba7f231afafb978697743b2bb14110ca50c25c7a"
+    },
+    "finalize_callees": {
+      "bytes": 72459,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v4/source-sections.json",
+      "sha256": "3334c98b55eed9d80d9408241d87a95cdf228662e4eaad7a6de568d45e18ac90"
+    },
+    "original_row_reset": {
+      "bytes": 36296,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v6/source-sections.json",
+      "sha256": "f6ac2432b77abd2aca69113caa50441225d2194c1d4968ac261181ac2893d3fe"
+    }
+  },
+  "full_pass_rule_equal_parent": true,
+  "full_report": {
+    "bytes": 87480,
+    "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-coverage-review/report.json",
+    "sha256": "db7c2db7335d7900f541a456def50c3b59f2a1670ec0efdc2916bcdd44c33dfa"
+  },
+  "full_snapshot_qualification": false,
+  "head": "8bd9d146e536c571defbb7252f342af9ac5322fd",
+  "missing_controls": [
+    "late-sqlite-failure",
+    "guarded-carrier-lifetimes",
+    "negative-source-integrity"
+  ],
+  "notes": {
+    "coverage_limits": [
+      {
+        "detail": "The completed actual close-source proof and current zero-statement ownership premise lead to OK for the selected close_v2 cleanup; ordinary sqlite3_close additionally has BUSY for outstanding statements, absent at the selected close entries. No invalid handle or synthetic close return is introduced.",
+        "id": "independent-close-error",
+        "status": "NOT_OBSERVED"
+      },
+      {
+        "detail": "Current source reasoning explains successful finalization after terminal DONE under the explicit premises. It does not manufacture an error or treat the propagated COMMIT finalizer error as a new SELECT-finalizer fault.",
+        "id": "independent-select-finalize-error",
+        "status": "NOT_OBSERVED"
+      },
+      {
+        "detail": "This increment actually observes COMMIT authorization denial and progress interruption. It has no new claim that every allocator, I/O, extension, or concurrent-connection error family was independently executed.",
+        "id": "other-post-seal-error-families",
+        "status": "NOT_EXHAUSTIVELY_EXECUTED"
+      },
+      {
+        "detail": "The unchanged Rust Rows reset route is reviewed, but sqlite3_reset is not among the seven wrapped SQLite calls in this increment. The additional row.rs hash was inspected after the full eleven-test run; the existing close-proof producer did not add it to its before/after source roster.",
+        "id": "original-reset-observation",
+        "status": "SOURCE_DERIVED_ONLY"
+      },
+      {
+        "detail": "The two resource-retention refusal cleanup sites are in the actual HIA object, but neither is independently exercised by the six current late SQLite cases.",
+        "id": "all-provider-allocation-refusals",
+        "status": "SOURCE_INVENTORY_ONLY_FOR_UNEXECUTED_BRANCHES"
+      },
+      {
+        "detail": "late-sqlite-failure remains INCOMPLETE; guarded-carrier-lifetimes and negative-source-integrity remain unexecuted. The full Snapshot/Node/retirement flags stay false.",
+        "id": "full-strict-admission",
+        "status": "INCOMPLETE"
+      }
+    ],
+    "done_state_reasoning": [
+      "The three assignments that return SQLITE_DONE from the VDBE engine are OP_Halt, terminal OP_Savepoint, and OP_AutoCommit. Each applicable DONE path has halted the VM and has no remaining statement error. Other SQLITE_DONE mentions concern B-tree traversal or vacuum and convert that internal result back to SQLITE_OK instead of directly returning it as a completed API step.",
+      "The common vdbe_return progress callback can still replace a would-be DONE result with SQLITE_INTERRUPT. Such an execution does not satisfy the premise that the actual API returned DONE.",
+      "prepare_v2 and prepare_v3 set SQLITE_PREPARE_SAVESQL. sqlite3Step converts a database allocation failure into SQLITE_NOMEM before returning through these modern APIs, and propagates a nonzero WAL callback result as an error.",
+      "The actual native provider imports sqlite3_step/finalize but does not import sqlite3_reset. Its ordinary finalize branch performs only the retained-capability lookup and the direct finalizer call before releasing the resource node.",
+      "The pinned original read_rows_from_connection_v0 consumes a MappedRows iterator to completion. Statement::step maps DONE to false; Rows::advance calls reset and propagates that Result; RawStatement::reset invokes sqlite3_reset, whose rewind sets READY and rc=OK. Statement Drop subsequently calls finalize. The reset call is source-derived here because this observer does not wrap sqlite3_reset.",
+      "In the selected completed state sqlite3VdbeReset does not call sqlite3VdbeHalt again. Error-message clearing, object deletion, and deallocation have no separate SQLite I/O return channel to replace the successful stored rc. Optional SQL-log allocation is compiled out; the selected query does not install extension destructors.",
+      "The actual observer's sql/db_handle/next_stmt/get_autocommit reads are separately captured. On valid handles they do not execute SQL or allocate into the connection's database error state."
+    ],
+    "finalize_return_paths": [
+      {
+        "basis": [
+          "sqlite3_finalize"
+        ],
+        "condition": "pStmt is null",
+        "result": "SQLITE_OK",
+        "selected_post_scan_case": false
+      },
+      {
+        "basis": [
+          "sqlite3_finalize",
+          "vdbeSafety"
+        ],
+        "condition": "Non-null Vdbe fails vdbeSafety",
+        "limit": "Invalid or finalized handles were not manufactured or dereferenced for a probe.",
+        "result": "SQLITE_MISUSE",
+        "selected_post_scan_case": false
+      },
+      {
+        "basis": [
+          "sqlite3VdbeReset",
+          "sqlite3VdbeHalt"
+        ],
+        "condition": "Valid statement is still VDBE_RUN_STATE",
+        "limit": "A successfully completed DONE statement is already HALT, or READY after the original iterator reset.",
+        "result": "sqlite3VdbeHalt may perform transaction/statement cleanup and change p->rc; finalize returns that code through sqlite3ApiExit",
+        "selected_post_scan_case": false
+      },
+      {
+        "basis": [
+          "sqlite3VdbeReset",
+          "sqlite3VdbeDelete",
+          "sqlite3ApiExit",
+          "apiHandleError"
+        ],
+        "condition": "Valid HALT/READY statement",
+        "result": "sqlite3VdbeReset returns p->rc & db->errMask; sqlite3VdbeDelete destroys it; sqlite3ApiExit applies the database OOM/error mapping"
+      },
+      {
+        "basis": [
+          "sqlite3ApiExit",
+          "apiHandleError",
+          "sqlite3OomClear"
+        ],
+        "condition": "db->mallocFailed is set, or the prior return is SQLITE_IOERR_NOMEM",
+        "limit": "Latest DONE alone is not a universal guarantee after arbitrary intervening connection work. The bounded no-intervening-allocation premise is required.",
+        "result": "SQLITE_NOMEM",
+        "selected_post_scan_case": false
+      },
+      {
+        "basis": [
+          "sqlite3_prepare_v2",
+          "sqlite3_prepare_v3",
+          "sqlite3_step",
+          "sqlite3Step",
+          "OP_Halt",
+          "OP_Savepoint",
+          "OP_AutoCommit",
+          "vdbe_return_and_following_error_labels",
+          "sqlite3_reset",
+          "sqlite3VdbeRewind",
+          "sqlite3_finalize"
+        ],
+        "condition": "Selected prepare_v2/v3 statement last returned DONE, with no intervening database error-producing work",
+        "limit": "This is source reasoning under the stated current-profile premises, corroborated by actual selected traces; it is not an observed independent finalizer failure.",
+        "result": "Stored rc is SQLITE_OK and state is HALT; the original Rows reset rewinds it to READY with rc SQLITE_OK. The applicable finalizer therefore returns SQLITE_OK.",
+        "selected_post_scan_case": true
+      },
+      {
+        "basis": [
+          "sqlite3VdbeReset",
+          "sqlite3_finalize"
+        ],
+        "condition": "Selected COMMIT step actually returned SQLITE_INTERRUPT",
+        "limit": "This propagated COMMIT error is different from a newly generated SELECT-finalization error after DONE.",
+        "result": "The captured ordinary finalizer returns the retained SQLITE_INTERRUPT code (9).",
+        "runtime_observed": true,
+        "selected_post_scan_case": true
+      }
+    ],
+    "interpretation": {
+      "decision": "No strict interpretation is adopted by this read-only review. The current contract, its full-pass rule, and late-sqlite-failure=INCOMPLETE remain unchanged.",
+      "exact_requirement": "Actual permitted failure after hidden row seal, including FINALIZE/COMMIT/CLOSE boundaries, never publishes the candidate and preserves real cleanup evidence",
+      "explicit_independent_error_quantifier": false,
+      "minimum_review_obligation": "Identify the admitted post-seal failure domain, the reachable returns and cleanup paths at every named boundary, and evidence that a permitted failure cannot publish the checked hidden candidate.",
+      "peer_review": {
+        "agent": "/root/scope_audit",
+        "conclusion": "No explicit per-boundary independent-error quantifier; no automatic completeness from one COMMIT failure; source-bounded unreachable CLOSE error must be distinguished from actual successful CLOSE.",
+        "kind": "read-only wording review, no execution"
+      },
+      "reading": "The sentence names three boundaries but does not explicitly say each must independently return an injected error. It also does not say one COMMIT failure automatically discharges every reachable finalization, commit, and close obligation."
+    },
+    "premises": [
+      "Exact SQLite 3.54.1 source, actual compiled provider options, exact production HIA provider object, and the original rusqlite 0.41.1 package are bound below.",
+      "The selected connection and statement handles are live, exclusively owned, and serialized under the provider contract. No stale or fabricated handle is created.",
+      "The selected full-row SELECT uses prepare_v3 (prepare_v2 has the same SAVESQL flag). Its last actual step completed with SQLITE_DONE. The original Rust Rows iterator may then invoke sqlite3_reset before Statement destruction.",
+      "Between the selected terminal row step/reset and ordinary row FINALIZE, the observed native provider boundary does not execute another SQL statement or an allocating SQLite database API. The observer only reads existing SQL/handle metadata and emits the record.",
+      "The selected closed-schema SQL uses no application virtual table, extension, backup, incremental blob, custom destructor, or custom profile callback. Generic library behaviors outside these premises are not ruled out.",
+      "SQLITE_ENABLE_SQLLOG is absent from both the actual compile flags and the actual runtime option roster. Trace profiling has no remaining startTime after completed step.",
+      "Actual CLOSE entry has zero SQLite statements and zero externally owned statements. Provider reset visits every retained statement before closing retained databases."
+    ],
+    "provider_cleanup_paths": [
+      {
+        "behavior": "Finalize, remove and free the resource node, increment actual resource count, and continue regardless of the finalizer return.",
+        "callee": "sqlite3_finalize",
+        "condition": "Every retained kind=1 node",
+        "id": "reset-statement-pass",
+        "object_call_offset": "0x220",
+        "observed_in_current_late_cases": "Native COMMIT interruption; the retained COMMIT finalizer actually returns 9.",
+        "scope": "The source loop covers all retained statements; runtime evidence covers the selected actual graph."
+      },
+      {
+        "behavior": "Remove the node, call close_v2, free its node and increment the actual count; the reset API returns resource count rather than SQLite return codes.",
+        "callee": "sqlite3_close_v2",
+        "condition": "Remaining non-descriptor database nodes after all statements have been removed",
+        "id": "reset-database-pass",
+        "object_call_offset": "0x2cd",
+        "observed_in_current_late_cases": "Native interruption and authorization denial both actually close with code 0; reset counts are 2 and 1 respectively."
+      },
+      {
+        "behavior": "Reset resources, destroy the mutex, and free the owner.",
+        "callee": "trnm_task_provider_reset",
+        "condition": "Non-null owner; null owner is a no-op",
+        "id": "owner-destructor",
+        "object_call_offset": "0x31d",
+        "observed_in_current_late_cases": "Ordinary owner teardown after every native case; no separate new destructor-failure claim."
+      },
+      {
+        "behavior": "Close the handle, then return the provider's allocation-refusal sentinel.",
+        "callee": "sqlite3_close",
+        "condition": "SQLite returned a handle but the provider cannot allocate the retained resource node",
+        "id": "open-retain-refusal",
+        "object_call_offset": "0xa4e",
+        "observed_in_current_late_cases": "NOT_EXECUTED; this is a source-bound branch inventory, not successful-open late-case evidence.",
+        "scope": "Failed-open non-null handles are also outside the observer's successful-open ledger scope."
+      },
+      {
+        "behavior": "Return the real SQLite code; remove/free the retained node only on SQLITE_OK. A nonzero result leaves ownership for later reset.",
+        "callee": "sqlite3_close",
+        "condition": "Live retained database and exact request extent",
+        "id": "ordinary-close-op3",
+        "object_call_offset": "0xabd",
+        "observed_in_current_late_cases": "Native passive close is 0; original Rust ordinary close is also observed as 0. An independent BUSY/error is not observed."
+      },
+      {
+        "behavior": "Finalize that statement and return the provider's allocation-refusal sentinel.",
+        "callee": "sqlite3_finalize",
+        "condition": "SQLite prepare yielded a statement but its provider resource node cannot be allocated",
+        "id": "prepare-retain-refusal",
+        "object_call_offset": "0xc80",
+        "observed_in_current_late_cases": "NOT_EXECUTED; no post-seal resource-node malloc-refusal case is claimed by V10."
+      },
+      {
+        "behavior": "Save the actual return, always release/free the statement node because finalize destroys the statement, then return the saved code.",
+        "callee": "sqlite3_finalize",
+        "condition": "Live retained statement and exact request extent",
+        "id": "ordinary-finalize-op9",
+        "object_call_offset": "0x127b",
+        "observed_in_current_late_cases": "Post-seal completed row SELECT returns 0 in all three native modes; passive COMMIT finalizer returns 0. Interruption cleanup uses reset-statement-pass instead."
+      }
+    ]
+  },
+  "original_row_reset_source": {
+    "bytes": 21556,
+    "captured": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-finalize-readonly-source-v6/row.rs",
+    "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rusqlite-0.41.1/src/row.rs",
+    "sha256": "8ecaf7550df88a2786c427170ac0e28232f112b64a3880945351fccf27a976e7"
+  },
+  "production_node_qualified": false,
+  "provider_cleanup_relocation_counts": {
+    "sqlite3_close": 2,
+    "sqlite3_close_v2": 1,
+    "sqlite3_finalize": 3,
+    "trnm_task_provider_reset": 1
+  },
+  "required_controls_equal_parent": true,
+  "review_input_count": 66,
+  "row_reset_explanation": "Source-derived from pinned package bytes reviewed after the completed run; no added runtime trace or before/after producer capture for row.rs is claimed.",
+  "row_reset_runtime_wrapped": false,
+  "row_rs_in_existing_runtime_close_source_fence": false,
+  "runtime_evidence": {
+    "actual_build_validation": {
+      "actual_builds": 10,
+      "actual_log_checked_by_production_reader": true,
+      "all_actual_build_provenance_valid": true,
+      "all_five_original_oracles_fenced": true,
+      "backends": {
+        "direct": 2,
+        "selfhost": 8
+      },
+      "linked_builds": 0,
+      "native_calls_through_shared_runner": [
+        {
+          "backend": "direct",
+          "count": 4,
+          "outcome": "returned"
+        },
+        {
+          "backend": "selfhost",
+          "count": 4,
+          "outcome": "returned"
+        }
+      ],
+      "pinned_cold_compiler": true,
+      "scope": "Build and raw-log acceptance conditions on actual local output. Full hosted lineage and the other 36 actual jobs remain NOT_EXECUTED.",
+      "selfhost_builds": 8,
+      "status": "PASS"
+    },
+    "actual_shard_seconds": 628.5758176567033,
+    "boundary_log": {
+      "bytes": 4966,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/project-boundaries.stderr.raw",
+      "sha256": "ceeb965cea0c60deec6593cf1ddcd5f8ec0a320596daf4bdf49ffa12f7f75b49"
+    },
+    "boundary_tests": 28,
+    "cold_bootstrap_executed": false,
+    "elapsed_seconds": 664.4794237562455,
+    "final_sealing_source_not_yet_admitted": true,
+    "local_execution_not_hosted": true,
+    "parent_ci_sources_integrated_uncommitted": true,
+    "report": {
+      "bytes": 249006,
+      "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/report.json",
+      "sha256": "ef2443e736adaaea55f7a5828ddb175f4226bfce60027c3ddf7898c9eb22d980"
+    },
+    "source_count": 4470,
+    "source_equal": true,
+    "tests": {
+      "errors": [],
+      "failures": [],
+      "run": 11,
+      "skipped": []
+    }
+  },
+  "rust_retirement_authorized": false,
+  "schema": "trnm.hia.snapshot-late-sqlite-readonly-coverage-review.v1",
+  "source_equal": true,
+  "sqlite_compile_stages": [
+    {
+      "argv": [
+        "/usr/bin/x86_64-linux-gnu-gcc-15",
+        "-std=c11",
+        "-O0",
+        "-fPIC",
+        "-fno-common",
+        "-fno-strict-aliasing",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-I",
+        "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3",
+        "-DSQLITE_CORE",
+        "-DSQLITE_DEFAULT_FOREIGN_KEYS=1",
+        "-DSQLITE_ENABLE_API_ARMOR",
+        "-DSQLITE_ENABLE_COLUMN_METADATA",
+        "-DSQLITE_ENABLE_DBSTAT_VTAB",
+        "-DSQLITE_ENABLE_FTS3",
+        "-DSQLITE_ENABLE_FTS3_PARENTHESIS",
+        "-DSQLITE_ENABLE_FTS5",
+        "-DSQLITE_ENABLE_JSON1",
+        "-DSQLITE_ENABLE_LOAD_EXTENSION=1",
+        "-DSQLITE_ENABLE_RTREE",
+        "-DSQLITE_ENABLE_STAT4",
+        "-DSQLITE_SOUNDEX",
+        "-DSQLITE_THREADSAFE=1",
+        "-DSQLITE_USE_URI",
+        "-DHAVE_USLEEP=1",
+        "-DHAVE_ISNAN",
+        "-D_POSIX_THREAD_SAFE_FUNCTIONS",
+        "-DHAVE_LOCALTIME_R",
+        "-c",
+        "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+        "-o",
+        "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/provider/sqlite.o"
+      ],
+      "completed": true,
+      "elapsed_seconds": 4.040262761991471,
+      "exit": 0,
+      "name": "compile-sqlite",
+      "started": true,
+      "timeout_seconds": 600
+    }
+  ],
+  "sqlite_source": {
+    "bytes": 9582521,
+    "path": "/home/qq/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libsqlite3-sys-0.39.1/sqlite3/sqlite3.c",
+    "sha256": "0c657666d819f261cc4007526ad57e1669de9949df7a8ea847aa284a2bf0ee52"
+  },
+  "status": "SOURCE_BOUND_COVERAGE_REVIEW_NOT_STRICT_ADMISSION",
+  "strict_contract": {
+    "bytes": 3149,
+    "path": "/home/qq/trnm-hia-continuation-81b89/snapshot-late-sql-v10-source/hia/platform/state_import_snapshot/strict_qualification.json",
+    "sha256": "8e9e2a7a50a541e592bbe4833d52b0109a1a3576916b73f04f6172aae6099adc"
+  },
+  "strict_control_admitted": false,
+  "strict_status": "FAIL"
+}

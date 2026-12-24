@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "head": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "quality_sha256": "4b28c84cc4cb7cceef6a010040fceab6e7cb6000279a6958940fcd6ccd3cb18d",
+  "whole_worker_gate": "retained full Worker timeout; exact13 and integrated manual7/new-record7 only",
+  "force": false,
+  "commands": [
+    {
+      "label": "origin",
+      "exit_code": 0,
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate",
+      "exit_code": 0,
+      "stdout": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a\n",
+      "stderr": ""
+    },
+    {
+      "label": "before",
+      "exit_code": 0,
+      "stdout": "5d0d6c8cb2e8d28830589b4c065ee043abd93e64\trefs/heads/feature/chain-hia-native\n",
+      "stderr": ""
+    },
+    {
+      "label": "ancestor",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "push",
+      "exit_code": 0,
+      "stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \trefs/heads/private-candidate:refs/heads/feature/chain-hia-native\t5d0d6c8..8a42849\nDone\n",
+      "stderr": "remote: \nremote: GitHub found 48 vulnerabilities on TrillionniumFoundation/Trillionnium-Chain's default branch (4 high, 11 moderate, 33 low). To find out more, visit:        \nremote:      https://github.com/TrillionniumFoundation/Trillionnium-Chain/security/dependabot        \nremote: \n"
+    },
+    {
+      "label": "after",
+      "exit_code": 0,
+      "stdout": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a\trefs/heads/feature/chain-hia-native\n",
+      "stderr": ""
+    }
+  ],
+  "component_rebase_sha256": "e5304291bf3df861c8582cb3d05ae1289bb413d0c98c6554ff3ab5fb3c8943a1",
+  "administrator": "ProfHepta",
+  "remote_before": "5d0d6c8cb2e8d28830589b4c065ee043abd93e64",
+  "remote_after": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "published_at_utc": "2026-12-12T10:42:26.328341+00:00"
+}

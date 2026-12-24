@@ -1,0 +1,49 @@
+{
+  "additional_bound_documents": {
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "f1ffef052393ea37bea38fd98e7525403c00d550b1141047769a6723ab84bbd3"
+  },
+  "all_4462_canonical_inputs_identical": true,
+  "changes": {
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "after_blob": "37af0b4746c8d70c3cac36c35dba534b50147f61",
+      "after_sha256": "c2cca86f676eff39c36d98a9cfb416852c387c58d5b55e33e58fdb27252e3e3b",
+      "before_blob": "f265ca4d887b3a6417a0f0942f712e96da6d7d54",
+      "before_sha256": "25f66acb1bca8e12585d2730f5c289d73a4ce12a5b89aa00dd29441fe0c9e0e5"
+    },
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+      "after_blob": "ee27484e80849d0c02df48dbbb76a47d395fb529",
+      "after_sha256": "f1ffef052393ea37bea38fd98e7525403c00d550b1141047769a6723ab84bbd3",
+      "before_blob": "32a8851949705e97d6c0fad643fcbcb81939b20a",
+      "before_sha256": "1db4631edc83c29d1dc6810939aa92dcfa074c8189e57f1c44eb195d96be535c"
+    },
+    "hia/src/bench/README.md": {
+      "after_blob": "a4ebd265d0b635b6a92706c5d7166db7fc7703fd",
+      "after_sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a",
+      "before_blob": "f1b20b9f0252559109f7c3209646013a2b1cd381",
+      "before_sha256": "d2a0bf96487867baaff9d79d5c838ae249282fea164d42bab6728a6cb08d2b14"
+    },
+    "hia/tests/test_bench_main.py": {
+      "after_blob": "01dcea870679886f11766dcdc5bb01c820a48053",
+      "after_sha256": "fbcc8632b8e8796a8ef9a7f1fda8f24ed54c82cbaf6cb7e7a7391b51ae734fe2",
+      "before_blob": "a1a9949b22d94e845c5f6323ff08e7e25c6e9b1a",
+      "before_sha256": "9572a2fbd3301154ffb45ebf0437cb6596aa56b28550f8b42aec295946678b6c"
+    }
+  },
+  "hook": {
+    "actual_original_hook_executed": true,
+    "blob": "2148e91174f7b80ee88b60a193be8dd2648ec519",
+    "bytes": 86,
+    "mode": "100755",
+    "parent": "8e5577b830a40fa334619549c177e389194f2342",
+    "sha256": "9816f087be13ba192fcc90bb426cf7500c4099e6a8e4fd8a96c618e22af9086f",
+    "shared_git_config_changed": false,
+    "source": "exact byte content retrieved read-only by sibling from Mac publisher Git blob; independently checked against HEAD entry and native Git object readback",
+    "status": "PASS"
+  },
+  "no_product_rerun_claimed_for_copy": true,
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "parent": "8e5577b830a40fa334619549c177e389194f2342",
+  "publication_directory": "/home/qq/trnm-hia-continuation-81b89/bench-unicode-publish-source",
+  "status": "PASS",
+  "tested_directory": "/home/qq/trnm-hia-continuation-81b89/bench-unicode-final-source"
+}

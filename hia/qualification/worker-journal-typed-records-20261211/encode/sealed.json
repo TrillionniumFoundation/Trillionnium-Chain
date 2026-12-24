@@ -1,0 +1,30 @@
+{
+  "archive": {
+    "bytes": 7908296,
+    "sha256": "15117105ce42227a7cfe2aaea3f240ba77f6dd956f3f9482bc5a8a7e26fcb341"
+  },
+  "excluded": [],
+  "handoff": {
+    "bytes": 6432,
+    "path": "/home/qq/trnm-chain-c70609a5/ingress-serializer-handoff-v1/handoff.json",
+    "sha256": "a620f8b045418a0b483de8c6a6a43eef65b9cce1f0ef3be146851db27f92e0fe"
+  },
+  "manifest": {
+    "bytes": 2366,
+    "path": "/home/qq/trnm-chain-c70609a5/ingress-serializer-evidence-package-v1/ingress-serializer-complete-evidence.manifest.json",
+    "sha256": "40f2590fbae3108aa4d59fc706c238edff9876089f4cc3e6b95c56da93995cc1"
+  },
+  "members": 670,
+  "production_activation": false,
+  "readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 255,
+    "members": 670,
+    "unique_regular_payloads": 269,
+    "xz_integrity_test_passed": true
+  },
+  "rust_retired": false,
+  "status": "ALL_EVIDENCE_ARCHIVED_AND_INDEPENDENTLY_READ_BACK",
+  "whole_worker_native": false
+}

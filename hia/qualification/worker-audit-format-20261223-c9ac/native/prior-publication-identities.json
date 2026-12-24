@@ -1,0 +1,26 @@
+{
+  "clock": {
+    "archive": {
+      "bytes": 8992,
+      "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+    },
+    "objects": 2,
+    "publications": [
+      "worker_clock_source.json",
+      "worker_clock_binding.rs",
+      "worker_clock_selfhost.hex"
+    ]
+  },
+  "decisions": {
+    "archive": {
+      "bytes": 1073070,
+      "sha256": "6c2a736f95031aabeb1c8a94fadf99017ecd03df938960657868d0facf6c7139"
+    },
+    "objects": 29,
+    "publications": [
+      "worker_decisions_source.json",
+      "worker_decisions_binding.rs",
+      "worker_decisions_selfhost.hex"
+    ]
+  }
+}

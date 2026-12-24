@@ -1,0 +1,156 @@
+{
+  "all_commands_passed": true,
+  "boundary_mock_test": 1,
+  "command_count": 147,
+  "full_suites": {
+    "default": {
+      "flush_bounded_runtime": {
+        "filtered": false,
+        "passed": 5,
+        "status": "PASS",
+        "tests": 5
+      },
+      "private_submit_stdio": {
+        "filtered": false,
+        "passed": 5,
+        "status": "PASS",
+        "tests": 5
+      },
+      "trnm-worker-agent": {
+        "filtered": false,
+        "passed": 407,
+        "status": "PASS",
+        "tests": 407
+      }
+    },
+    "selfhost": {
+      "flush_bounded_runtime": {
+        "filtered": false,
+        "passed": 5,
+        "status": "PASS",
+        "tests": 5
+      },
+      "private_submit_stdio": {
+        "filtered": false,
+        "passed": 5,
+        "status": "PASS",
+        "tests": 5
+      },
+      "trnm-worker-agent": {
+        "filtered": false,
+        "passed": 459,
+        "status": "PASS",
+        "tests": 459
+      }
+    }
+  },
+  "full_test_count": 886,
+  "identities": {
+    "hia/platform/worker_decisions/qualify.py": {
+      "bytes": 51986,
+      "sha256": "22c59cee7b7a9c1c84bad46a95a284b6f73b74aae94e0a3f4e71c9ac1d0a807d"
+    },
+    "hia/platform/worker_decisions/static_build.py": {
+      "bytes": 26535,
+      "sha256": "b7c84f4d6a0df74f40583324eea5cbeb3850de9c3b7ec5ea6d28f6676902607d"
+    },
+    "hia/src/worker_agent/audit_path_format.hepta": {
+      "bytes": 3880,
+      "sha256": "c43d3c6b327d5b33113f561720faef6a5919f0e0098b5e1cb797eb5237c34919"
+    },
+    "hia/src/worker_agent/audit_path_format.md": {
+      "bytes": 2586,
+      "sha256": "7bc1738a9a256a2b653438eb10b590260abf7ea40b62ce0130a39cd1cc9fb697"
+    },
+    "hia/tests/rust_worker_audit_path_format_boundary.rs": {
+      "bytes": 2447,
+      "sha256": "b48c8b6c2b82f9dcff604e7ea8083392275fb170460da4a76069ec367abeefa9"
+    },
+    "hia/tests/test_worker_audit_path_format_boundary.py": {
+      "bytes": 2727,
+      "sha256": "1053179287b87d41553d6afd17f714b22888a0e0269e115d92284ebfa5529dcf"
+    },
+    "hia/tests/test_worker_audit_path_format_original.py": {
+      "bytes": 9482,
+      "sha256": "0af71382f0e1fd6ec569790c1a360d18a117091ae8f845d6c251f579087635a0"
+    },
+    "hia/tests/worker_audit_original.py": {
+      "bytes": 92921,
+      "sha256": "7aaba3da73d8fc428c37d83ffb97b05dacf15eaddbea08c736cb03618ceb1659"
+    },
+    "hia/tests/worker_audit_thirteenth_parent_original.py": {
+      "bytes": 85574,
+      "sha256": "d197766a90fac8cff6eac2f4508b6951510aafb5ad5ca214b27bbf16182f98f4"
+    },
+    "hia/tests/worker_audit_verified_thirteenth_parent.py": {
+      "bytes": 24221,
+      "sha256": "23ec79ebf3b1861edb67e82eed867081fb17bb8c560ba6d5adecf961aa6f5dca"
+    },
+    "trillionnium/crates/trnm-worker-agent/src/audit.rs": {
+      "bytes": 158708,
+      "sha256": "271d82088fa1fd2f48fe6adb6258699311ea1d8f8d4b7a47007d252bdd5d5051"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs": {
+      "bytes": 12799,
+      "sha256": "4bde4b4b1c327ed6b75977437d3edb895ba09050c97376916c5e3d158810130e"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex": {
+      "bytes": 18172,
+      "sha256": "442bbe25473e7316615a67fb362e8af30e8dabc28c6d0eb9d3bc3edeb582a085"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json": {
+      "bytes": 17658,
+      "sha256": "e66b053900134facf25a44db67a2e7c43bf7d6ced984136420e68b9c2a3494cd"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs": {
+      "bytes": 23946,
+      "sha256": "f90ce8ff6aab87bd2eb539ab78549b4965ca62493c00d378f4f2256c659068f6"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex": {
+      "bytes": 2179207,
+      "sha256": "ac4fd4a0625341ef5b73c53133bca121415db4784d3532616768f4dfc0565e1c"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json": {
+      "bytes": 49973,
+      "sha256": "5ab8b2c00a7b8cbe9638d129c16fbd4c9289456ee0a8b1877ee1c052f8d48503"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs": {
+      "bytes": 1848,
+      "sha256": "47126c507fcdf54aced7891169eb8fc0453f0ffbb13f52e20a9588e44b60fdab"
+    },
+    "trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs": {
+      "bytes": 5567,
+      "sha256": "c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1"
+    }
+  },
+  "mock_native_cases": 30,
+  "new_source_controls": 8,
+  "original_guard_bodies_preserved": 91,
+  "paired_native_calls": 1098,
+  "paired_native_test_methods": 2,
+  "profiles": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/result.json",
+  "profiles_build_script_still_identical": true,
+  "profiles_current_source_revalidated_after_r3": true,
+  "publication_preservation": "/home/qq/chain-hia-c9ac-worker-publication-preservation-r1/r2.json",
+  "qualification": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r3/result.json",
+  "qualified_state": {
+    "all_six_full_suites_executed": true,
+    "clock_inputs_unchanged": true,
+    "native_artifacts_unchanged": true,
+    "package_retirement_accepted": false,
+    "production_activation": false,
+    "source_unchanged": true,
+    "whole_worker_native": false
+  },
+  "retained_failures": {
+    "r1": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r1/aborted.json",
+    "r2": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/result.json",
+    "r2_sparse_repair": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/sparse-input-repair.json"
+  },
+  "schema": "trnm.worker-audit-path-format-handoff.v1",
+  "source_guards": 100,
+  "source_guards_log": "/home/qq/chain-hia-c9ac-audit-format-all-source-guards-r2.log",
+  "source_root": "/home/qq/chain-hia-c9ac-20261223",
+  "standalone_native_log": "/home/qq/chain-hia-c9ac-audit-format-native.log",
+  "status": "PASS"
+}

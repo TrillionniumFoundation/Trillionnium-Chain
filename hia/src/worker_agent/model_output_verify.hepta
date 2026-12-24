@@ -1,0 +1,136 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_model_output_verify_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  config_size:usize = buffer.len(scratch)
+  required_config:usize = const() {"value":8}
+  have_config:bool = compare.ge(config_size,required_config)
+  branch have_config validate(input,output,scratch) malformed()
+block validate(vi:readbuf,vo:mutbuf,vs:mutbuf)
+  maximum:u64 = call(vs) {"function":"mo_limit"}
+  input_size:usize = buffer.len(vi)
+  extent:u64 = int.cast(input_size) {"mode":"wrap"}
+  begin:u64 = const() {"value":0}
+  valid:u64 = call(vi,begin,extent) {"function":"value_utf8"}
+  yes:u64 = const() {"value":1}
+  utf8_ok:bool = compare.eq(valid,yes)
+  initial:bool = compare.eq(begin,yes)
+  branch utf8_ok scan(vi,vo,maximum,begin,extent,begin,begin,initial,initial) malformed()
+block scan(si:readbuf,so:mutbuf,sm:u64,sp:u64,se:u64,st:u64,sc:u64,ss:bool,sv:bool)
+  at_end:bool = compare.eq(sp,se)
+  branch at_end classify(so,sm,sc,sv) scalar(si,so,sm,sp,se,st,sc,ss,sv)
+block scalar(ci:readbuf,co:mutbuf,cm:u64,cp:u64,ce:u64,ct:u64,cc:u64,cs:bool,cv:bool)
+  point:u64 = call(ci,cp) {"function":"or_character"}
+  width:u64 = call(ci,cp) {"function":"or_char_size"}
+  white:u64 = call(point) {"function":"or_space"}
+  zero:u64 = const() {"value":0}
+  nonwhite:bool = compare.eq(white,zero)
+  started:bool = bool.or(cs,nonwhite)
+  ignored:u64 = call(point) {"function":"mo_ignored"}
+  retained:bool = compare.eq(ignored,zero)
+  countable:bool = bool.and(started,retained)
+  one:u64 = const() {"value":1}
+  increment:u64 = select(countable,one,zero)
+  total:u64 = int.add.checked(ct,increment)
+  committed:u64 = select(nonwhite,total,cc)
+  visible_point:bool = bool.and(nonwhite,retained)
+  visible:bool = bool.or(cv,visible_point)
+  next:u64 = int.add.checked(cp,width)
+  jump scan(ci,co,cm,next,ce,total,committed,started,visible)
+block classify(ro:mutbuf,rm:u64,rc:u64,rv:bool)
+  too_long:bool = compare.gt(rc,rm)
+  accepted:u8 = const() {"value":0}
+  empty:u8 = const() {"value":1}
+  over:u8 = const() {"value":2}
+  nonempty_verdict:u8 = select(too_long,over,accepted)
+  verdict:u8 = select(rv,nonempty_verdict,empty)
+  capacity:usize = buffer.len(ro)
+  required:usize = const() {"value":1}
+  have_output:bool = compare.ge(capacity,required)
+  branch have_output publish(ro,verdict) insufficient()
+block publish(po:mutbuf,pv:u8)
+  at:usize = const() {"value":0}
+  _ = buffer.store(po,at,pv)
+  success:u32 = const() {"value":0}
+  ret(success)
+block malformed()
+  invalid:u32 = const() {"value":1}
+  ret(invalid)
+block insufficient()
+  short:u32 = const() {"value":2}
+  ret(short)
+end
+
+fn mo_limit(config:mutbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(config:mutbuf)
+  start:usize = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  jump read(config,start,zero)
+block read(ri:mutbuf,rp:usize,rv:u64)
+  one:usize = const() {"value":1}
+  prior:usize = int.sub.checked(rp,one)
+  raw:u8 = buffer.load(ri,prior)
+  byte:u64 = int.cast(raw) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  shifted:u64 = int.shl.checked(rv,eight)
+  value:u64 = bit.or(shifted,byte)
+  first:usize = const() {"value":0}
+  complete:bool = compare.eq(prior,first)
+  branch complete result(value) read(ri,prior,value)
+block result(word:u64)
+  ret(word)
+end
+
+fn mo_ignored(point:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(point:u64)
+  c0_end:u64 = const() {"value":31}
+  c0:bool = compare.le(point,c0_end)
+  c1_start:u64 = const() {"value":127}
+  c1_end:u64 = const() {"value":159}
+  c1_low:bool = compare.ge(point,c1_start)
+  c1_high:bool = compare.le(point,c1_end)
+  c1:bool = bool.and(c1_low,c1_high)
+  controls:bool = bool.or(c0,c1)
+  zw_first:u64 = const() {"value":8203}
+  zw_last:u64 = const() {"value":8207}
+  zw_low:bool = compare.ge(point,zw_first)
+  zw_high:bool = compare.le(point,zw_last)
+  zw:bool = bool.and(zw_low,zw_high)
+  a:bool = bool.or(controls,zw)
+  op_first:u64 = const() {"value":8288}
+  op_last:u64 = const() {"value":8292}
+  op_low:bool = compare.ge(point,op_first)
+  op_high:bool = compare.le(point,op_last)
+  op:bool = bool.and(op_low,op_high)
+  b:bool = bool.or(a,op)
+  isolate_first:u64 = const() {"value":8294}
+  isolate_last:u64 = const() {"value":8297}
+  isolate_low:bool = compare.ge(point,isolate_first)
+  isolate_high:bool = compare.le(point,isolate_last)
+  isolate:bool = bool.and(isolate_low,isolate_high)
+  c:bool = bool.or(b,isolate)
+  selector_first:u64 = const() {"value":65038}
+  selector_last:u64 = const() {"value":65039}
+  selector_low:bool = compare.ge(point,selector_first)
+  selector_high:bool = compare.le(point,selector_last)
+  selector:bool = bool.and(selector_low,selector_high)
+  d:bool = bool.or(c,selector)
+  bom_value:u64 = const() {"value":65279}
+  bom:bool = compare.eq(point,bom_value)
+  e:bool = bool.or(d,bom)
+  arabic_value:u64 = const() {"value":1564}
+  arabic:bool = compare.eq(point,arabic_value)
+  f:bool = bool.or(e,arabic)
+  hyphen_value:u64 = const() {"value":173}
+  hyphen:bool = compare.eq(point,hyphen_value)
+  g:bool = bool.or(f,hyphen)
+  joiner_value:u64 = const() {"value":847}
+  joiner:bool = compare.eq(point,joiner_value)
+  h:bool = bool.or(g,joiner)
+  mongolian_value:u64 = const() {"value":6158}
+  mongolian:bool = compare.eq(point,mongolian_value)
+  ignored:bool = bool.or(h,mongolian)
+  yes:u64 = const() {"value":1}
+  no:u64 = const() {"value":0}
+  answer:u64 = select(ignored,yes,no)
+  ret(answer)
+end

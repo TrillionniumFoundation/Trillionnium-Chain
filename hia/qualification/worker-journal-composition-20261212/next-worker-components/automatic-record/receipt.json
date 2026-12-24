@@ -1,0 +1,43 @@
+{
+  "actual_original_prefix_and_new_record_branch_only": true,
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_automatic_submission_record"
+  ],
+  "complete_private_filesystem_owner_qualified": false,
+  "completed_methods": 7,
+  "exit_code": 0,
+  "fixed_case_timeout_seconds": 60,
+  "frozen_files": {
+    "hia/src/worker_agent/automatic_submission_record.hepta": {
+      "bytes": 41597,
+      "sha256": "99cd3ed8876b09366f21cd78db4142e3be750c7fd47f16aeb40643abcd447356"
+    },
+    "hia/src/worker_agent/automatic_submission_record.md": {
+      "bytes": 9494,
+      "sha256": "d84f164b942eb76b3d0485058ae6e012bd2149450714dd5a739babf9c74210c6"
+    },
+    "hia/tests/test_worker_automatic_submission_record.py": {
+      "bytes": 24388,
+      "sha256": "54c86d3fbc1dab24214f55fa3ab1d072b68a04b77fa32c23668955693813948e"
+    },
+    "hia/tests/worker_automatic_submission_record_original.py": {
+      "bytes": 13249,
+      "sha256": "4afe07d1d2dbf10da53c81742734e57c1afc509a169eb43466ed473af69af797"
+    },
+    "hia/tools/generate_worker_automatic_submission_record.py": {
+      "bytes": 17138,
+      "sha256": "9f1569ce9ca02427f43c31c99869c4a1304d8f09a001e2d79ddedd1e142fc542"
+    }
+  },
+  "seconds": 20.395350663922727,
+  "selected_methods": 7,
+  "source_count": 841,
+  "source_unchanged": true,
+  "timed_out": false,
+  "unittest_seconds": 20.259
+}

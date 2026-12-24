@@ -1,0 +1,86 @@
+{
+  "crates": {
+    "serde": "1.0.229",
+    "serde_core": "1.0.229",
+    "serde_derive": "1.0.229",
+    "serde_json": "1.0.149"
+  },
+  "original_WorkerState": {
+    "bytes": 87,
+    "sha256": "9c465d99f799ccb44fe159e620d4ce7eefbcfa90afd4cd59ddc58e34dd0de776"
+  },
+  "original_journal_sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08",
+  "original_next_task_id": {
+    "bytes": 1915,
+    "sha256": "aaa8facde5145e79d09473f73d2cc76776346395742de7be46333c9cec7e0dab"
+  },
+  "primary_inputs": {
+    "serde/Cargo.toml": {
+      "bytes": 1969,
+      "sha256": "6883caefd46e86eb15d22d3a6d274ad304c5e7934ab70eb58d81b7c4a29ef9db"
+    },
+    "serde_core/Cargo.toml": {
+      "bytes": 1950,
+      "sha256": "c6049e170e4f7c2b48749fefab59db583bfac4e466cde6d0c53e4f49bc5044f7"
+    },
+    "serde_core/src/de/impls.rs": {
+      "bytes": 97134,
+      "sha256": "2f8e2ef9d343875bb996319e69feae0dee2287e2548cedd8d3c752b64812331c"
+    },
+    "serde_core/src/de/mod.rs": {
+      "bytes": 83879,
+      "sha256": "5ec8602d593915e0cf480b0ce67b02f6ab066dac34725237d2c7b4a6ef12a845"
+    },
+    "serde_derive/Cargo.toml": {
+      "bytes": 2094,
+      "sha256": "d2581160ffa61baa386f882e08b0db20051dc3c782a82268d6473998b61c926e"
+    },
+    "serde_derive/src/de.rs": {
+      "bytes": 34045,
+      "sha256": "a04fdb321ce47b479b42b2dd0ca1cfd57db88e06451d7dc95303c582fedc135c"
+    },
+    "serde_derive/src/de/struct_.rs": {
+      "bytes": 24472,
+      "sha256": "7b26982ce59504a9bb5a18c3ab56eee2d75e70fd465774ff035d15c50452c118"
+    },
+    "serde_json/Cargo.toml": {
+      "bytes": 3118,
+      "sha256": "65dabeea0112c066ff16c6d93142c4a08c01396f4e99a27d9255d19974eaeb73"
+    },
+    "serde_json/src/de.rs": {
+      "bytes": 86371,
+      "sha256": "2364aaa767bb40eeedd4aa24e3bf917be5e007a00bd3d911b61f9de74aa5f074"
+    },
+    "serde_json/src/error.rs": {
+      "bytes": 17221,
+      "sha256": "a13add05a63adf53d89e37effa03221d897a60486cfe360a5a958c0dd2a7e90d"
+    },
+    "serde_json/src/number.rs": {
+      "bytes": 25294,
+      "sha256": "327e30a5542e169df2bbea59e4a7a4861c5a6994876f74cadab49f8133cbae34"
+    },
+    "serde_json/src/read.rs": {
+      "bytes": 33041,
+      "sha256": "17a2efe49e5a6937c8d7d4a5c0b9eac84453de0f86bf8e7ee421387e82341bb3"
+    }
+  },
+  "retained_original_observation": {
+    "cases": 1164,
+    "corpus_results_sha256": "cbe99ea62beda2186195d791f0d0a8ecb8370a9c7047fbf85ccbf83338eb8128",
+    "native_qualification_claimed": false,
+    "schema": "development-source-observation-only"
+  },
+  "schema": "trnm.worker-journal-state-parser-primary-inputs.v1",
+  "scope_exclusions": [
+    "human error formatting bytes",
+    "Rust allocator/unwind identity"
+  ],
+  "semantics": [
+    "derived struct accepts map and one-element sequence",
+    "unknown fields use IgnoredAny iterative grammar without UTF8 or surrogate pairing validation in values",
+    "top-level keys and typed strings use strict decoded UTF8 validation after closing quote",
+    "typed numeric parser uses default-feature signed/unsigned/f64 conversion and exact original power table",
+    "unknown numbers validate syntax without conversion to finite f64",
+    "byte-based current/peek error line and column preserve original precedence"
+  ]
+}

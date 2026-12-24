@@ -1,0 +1,42 @@
+{
+  "argv": [
+    "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v5/candidate-checkout/trillionnium/Cargo.toml",
+    "-p",
+    "trnm-worker-agent",
+    "--target-dir",
+    "/tmp/trnm-chain-hia-b95d52bd/composed-target-v5",
+    "--message-format=json",
+    "--bin",
+    "trnm-worker-agent",
+    "--features",
+    "worker-composed-native-v5-candidate"
+  ],
+  "cwd": "/tmp/trnm-chain-hia-b95d52bd/composed-qualification-v5/candidate-checkout/trillionnium",
+  "directory": "004-ordinary-worker-build",
+  "exit_code": 101,
+  "name": "ordinary-worker-build",
+  "seconds": 3.780159880872816,
+  "stderr": {
+    "bytes": 113537,
+    "sha256": "9244c09fb32cda2e5037eb2ae40a9408a84f37b95f6e050c57bbc43633278111"
+  },
+  "stdout": {
+    "bytes": 73017,
+    "sha256": "68a32c371e31ae62be9c6a4389c71874265b0be678981c78686e64363c81f1e2"
+  },
+  "timed_out": false,
+  "timeout_seconds": 240,
+  "tool_after": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  },
+  "tool_before": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "integration_metadata_added_after_gate": true,
+  "new_hia_functions": 33,
+  "new_hia_sources": 2,
+  "normal": {
+    "actual_node_owner_calls": 28,
+    "backend_case_executions": 16,
+    "backends": {
+      "direct": {
+        "all_nine_fields_equal": true,
+        "case_names": [
+          "prepare_reserved",
+          "replay_prepared",
+          "prepare_receipt",
+          "prepare_wide_fields",
+          "replay_after_other_records",
+          "replay_cancelled_record",
+          "replay_closed_native_source",
+          "replay_receipt_cold_owner"
+        ],
+        "history_calls": 16,
+        "history_image": {
+          "bytes": 279312,
+          "sha256": "7a56c89c5ef5cd8d401eee3f088565cae18c69a3c2ce88c8a1dfa6bfaf1489ac"
+        },
+        "image": {
+          "bytes": 354424,
+          "sha256": "7e453676f28803e41728a1b23a6ddf38e52e88eaa98a9a641e6bd4f4921ffd81"
+        },
+        "make_calls": 22,
+        "modes": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "owner_calls": 14,
+        "proof_callbacks_executed": 0,
+        "public_prepare_calls": 8,
+        "raw_result": {
+          "bytes": 7803,
+          "sha256": "9feb4b860c7bc5c8cf21f19412bf585bc87206c0d79428a24ff8611ed9c8fa82"
+        },
+        "reference_owner_calls": 14,
+        "result": "NORMAL_CORE_PASS"
+      },
+      "selfhost": {
+        "all_nine_fields_equal": true,
+        "case_names": [
+          "prepare_reserved",
+          "replay_prepared",
+          "prepare_receipt",
+          "prepare_wide_fields",
+          "replay_after_other_records",
+          "replay_cancelled_record",
+          "replay_closed_native_source",
+          "replay_receipt_cold_owner"
+        ],
+        "history_calls": 16,
+        "history_image": {
+          "bytes": 263504,
+          "sha256": "b19c7d969c2b8a6e393e8968a50153b728f9a46ced364ac8aeee88dc1f226e7a"
+        },
+        "image": {
+          "bytes": 337232,
+          "sha256": "c5d5bd69eada90c959995eee720040b47ef683f39b01da413e1493daaa5c20fe"
+        },
+        "make_calls": 22,
+        "modes": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "owner_calls": 14,
+        "proof_callbacks_executed": 0,
+        "public_prepare_calls": 8,
+        "raw_result": {
+          "bytes": 7803,
+          "sha256": "b5c34395aa4da395f1ba22ae939986ca644153477a26989ccada1fbafb9e87b1"
+        },
+        "reference_owner_calls": 14,
+        "result": "NORMAL_CORE_PASS"
+      }
+    },
+    "commands": [
+      {
+        "returncode": 0,
+        "seconds": 0.0031005805358290672,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.022119137458503246,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.006674150004982948,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.039471106603741646,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.001290697604417801,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.012892063707113266,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.004883104935288429,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 57.02732937596738,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.5399335930123925,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 1.8885688306763768,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 1.9241370987147093,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.006537279114127159,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.021067198365926743,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.007662979885935783,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.03751624934375286,
+        "timed_out": false
+      },
+      {
+        "returncode": 0,
+        "seconds": 0.001177649013698101,
+        "timed_out": false
+      }
+    ],
+    "complete_original_fields": 9,
+    "gate_result": {
+      "bytes": 755831,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/prepare-v10-normal02/ci/hia-observations/generation-sqlite-prepare-v10/result.json",
+      "sha256": "2d114113406d7b639a187dc525f1b00da5aefd1cdeb2b92a00609561490d5495"
+    },
+    "git_after": [
+      "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+      "e31a648c2927c4e340f62f37680ba40d2c104de5"
+    ],
+    "git_before": [
+      "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+      "e31a648c2927c4e340f62f37680ba40d2c104de5"
+    ],
+    "native_calls": 76,
+    "native_make_calls": 44,
+    "native_validation_calls": 32,
+    "normal_cases_per_backend": 8,
+    "original_public_prepare_calls": 16,
+    "original_reference": {
+      "bytes": 26097784,
+      "sha256": "f4c4f441d72916dbfe8fc9d03ec97e744bacd0993a7af9758a7020b4b224f36e"
+    },
+    "original_rust_diff_exitcode": 0,
+    "retained_node_owner": true,
+    "retained_sqlite_carrier": true,
+    "schema": "trnm.prepare-v10-normal-summary.v1",
+    "seconds": 68.48826197721064,
+    "source_count": 1847,
+    "source_current_rechecked": true,
+    "source_unchanged": true,
+    "status": "NORMAL_CORE_PASS"
+  },
+  "source": {
+    "archive": {
+      "bytes": 54914,
+      "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/v10-source-draft04.zip",
+      "sha256": "7943285881c88c2477c20d0a3df8a133ef9879398aa3b655ed7f465c4ca6213b"
+    },
+    "files": {
+      "hia/platform/generation_sqlite_prepare_v10/README.md": {
+        "bytes": 10448,
+        "sha256": "837e4bb504484c00ec29a65935a9c360d18020cb01f4c54bbb943d3db66b4abc"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/authoring/core-definitions.json": {
+        "bytes": 60701,
+        "sha256": "046756d9c5bbe07cfd849978483d9ee102e05a065663124ff683c0b93404bf28"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/authoring/generate_core.py": {
+        "bytes": 1630,
+        "sha256": "1471eb5b910ca12a1f16bd6ca20b4915fac92dd4e90298dd5a1237ebd8af4807"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/component-fragment.json": {
+        "bytes": 4346,
+        "sha256": "7e7f7b5c0bd378faefae38e0357b56d32313045953cf9adc8c5ba9e6535822a2"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/core.hepta": {
+        "bytes": 86283,
+        "sha256": "d2cbd42213cc1552fcf8714b2d4f7c24951c56c1a9e05e7dd9a9366d8c8bc551"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/event_root_binding.hepta": {
+        "bytes": 4246,
+        "sha256": "35b80c60c1085ce4ee38ff9279ddc8fcd1b3ff4dd6b88bd9c443f0eca90b28b0"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/frozen-inputs.json": {
+        "bytes": 5740,
+        "sha256": "56ec132c762f8dd87f678c1d66c103504a9a8abc22f00f91a5c3bc42a9a14a29"
+      },
+      "hia/platform/generation_sqlite_prepare_v10/qualify.py": {
+        "bytes": 22039,
+        "sha256": "e4d246fe730b168e1f95003326399e3aafcb23a872ecfacc56c134be9e489d38"
+      },
+      "hia/tests/rust_generation_sqlite_prepare_v10_reference.rs": {
+        "bytes": 40166,
+        "sha256": "f318badd2551b5a6c9d0377f01487be62e5d1b7c30828a69ac5360cb1726a6da"
+      },
+      "hia/tests/test_settlement_generation_sqlite_prepare_v10.py": {
+        "bytes": 2198,
+        "sha256": "592bdd8a7cc77b84a1b069d8509c160bf30d0b3913e6e2301f9a636c29fbd125"
+      }
+    },
+    "normal_roster_changed": false,
+    "original_builder_changed": false,
+    "preflight_returncode": 0,
+    "reason": "original Selfhost supports one f0 byte export per image; use separate frozen v8 history image",
+    "schema": "trnm.prepare-v10-interface-repair.v1",
+    "status": "SOURCE_ONLY"
+  },
+  "tested_source_changed": false
+}

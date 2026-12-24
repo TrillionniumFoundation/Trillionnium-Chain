@@ -1,0 +1,62 @@
+{
+  "actual_producer_overlay": "V21 source and exact V21 include/foundation registration",
+  "actual_tested_base": "85bc7c84ff688a777914300505b36be9b3e63163",
+  "added_include_entries": [
+    "platform/generation_sqlite_readback_recoverable_owner_v20/carrier_emitter.hepta",
+    "platform/generation_sqlite_readback_recoverable_owner_v20/cleanup.hepta"
+  ],
+  "all_tested_include_entries_preserved": true,
+  "exact_publication_head_executed": false,
+  "metadata_differences": {
+    "hia/components.json": {
+      "actual_tested": {
+        "bytes": 1056944,
+        "sha256": "06ba4e3c94048fb60f6a22066e863a1c9d6ce844d739844cbb69c91e0423c722"
+      },
+      "publication": {
+        "bytes": 1057118,
+        "sha256": "ede7ebe74a5e86e997a3eb619a704a3ee36c004b3cb0ca01fba354a780df76cd"
+      }
+    }
+  },
+  "receipts": {
+    "direct-observed-normal/result.json": {
+      "bytes": 15382,
+      "sha256": "64982bd1d913dc837e5c88833525ff8249bc176a7321f960f0aa07b6c2ab4cec"
+    },
+    "direct-observed/build.json": {
+      "bytes": 134295,
+      "sha256": "edf2973068a78ecb84472d2098cb699aaf54f7237386c2707c729fc95c374028"
+    },
+    "direct-plain-normal/result.json": {
+      "bytes": 15383,
+      "sha256": "521c8ea5272a1d9abcb81458fcc499ad9aa6bd3662771041a214843fdcaed938"
+    },
+    "direct-plain/build.json": {
+      "bytes": 131018,
+      "sha256": "ef22d6cac199f81ffd486d324d6a5fec44f4cd36b520acbde3e1e14b6436bc45"
+    },
+    "result.json": {
+      "bytes": 864533,
+      "sha256": "b8e98f1d5212881d9922511d987838af7657f1cd13a0556639213b3bf32bc50d"
+    },
+    "selfhost-observed-normal/result.json": {
+      "bytes": 15382,
+      "sha256": "c1c738a433b55d468b0da73cb083f19ac993dc357b13eb348ca8c780bd34a720"
+    },
+    "selfhost-observed/build.json": {
+      "bytes": 89487,
+      "sha256": "7812a9d2f6445868c3a3904c74ae179e0ad3e5c340138947bc6a17bb6f0d5b6c"
+    },
+    "selfhost-plain-normal/result.json": {
+      "bytes": 15383,
+      "sha256": "e69c9de599e36d28fe50f9d69f8cb8f0ac754b8d4302c32959c28417146d516f"
+    },
+    "selfhost-plain/build.json": {
+      "bytes": 86206,
+      "sha256": "9338fdb9c8e1ab8f956d48e044dbb2b7be9d9097e3511edf8d84c15c4baba231"
+    }
+  },
+  "runtime_reference_sources_equal": 1952,
+  "schema": "trnm.generation-fenced-prepare-publication.v21"
+}

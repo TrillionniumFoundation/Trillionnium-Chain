@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_node_directory_sync_step",
+    "hia.tests.test_node_directory_sync_original"
+  ],
+  "returncode": 0,
+  "seconds": 1.8336781468242407,
+  "stderr": {
+    "bytes": 822,
+    "sha256": "b15da96bf7595e779232bf6cb35596347679a509638c2ea2d5f801d6cee7e7ef"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

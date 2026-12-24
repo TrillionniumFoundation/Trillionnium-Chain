@@ -1,0 +1,116 @@
+{
+  "backend": "direct",
+  "executable": {
+    "bytes": 50379000,
+    "path": "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/deps/trnm_service_settlement-dd578e3d24d74fc6",
+    "sha256": "3c1dc43645b874d96973ae5d84e71a1c3498377ac515369fd5a73df541118ca2"
+  },
+  "explicit_reuse_of_ended_failed_build_target": true,
+  "full_contexts_qualified": false,
+  "node_qualified": false,
+  "prior_native_objects_unchanged": true,
+  "production_activation": false,
+  "profile": {
+    "debug_assertions": true,
+    "debuginfo": 2,
+    "opt_level": "0",
+    "overflow_checks": true,
+    "test": true
+  },
+  "profile_overrides": {},
+  "protected_prior_native_objects": {
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/libsqlite3-sys-5257727007528ba7/out/c877a2978823c39d-sqlite3.o": {
+      "bytes": 5868016,
+      "sha256": "c698bd2b8dc59fd7385a769f19dda883bb9619953f7fdf318171ae82471a2362"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/libsqlite3-sys-5257727007528ba7/out/libsqlite3.a": {
+      "bytes": 5875418,
+      "sha256": "cb13f94998fb69c50f6701718a824eefbee5b0f5f1a659cbf698f9dc0de39f1e"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/local-mutation-v33/libtrnm_generation_local_mutation_v33.a": {
+      "bytes": 483710,
+      "sha256": "c4dd7a322bb3f15203e83ebd4c0480fe6d7015e618d72938014f83aa99ff2756"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/local-mutation-v33/mutation-raw.o": {
+      "bytes": 483536,
+      "sha256": "0ea65e9451db099d3f4636b0f1b201db39430987a45a8407fe557d9aa60bca71"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/local-mutation-v33/mutation.o": {
+      "bytes": 483552,
+      "sha256": "f2d2cec05b4ccd0de38a8367bce691b7a8e4dc20df20e4e96f5640f5002f70cb"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/readback-v44/libtrnm_generation_readback_v44.a": {
+      "bytes": 304600,
+      "sha256": "c0609b48dc72aa15e03545d847c68b41648829766673a730650f6102f40c2243"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/readback-v44/readback-raw.o": {
+      "bytes": 304424,
+      "sha256": "5267a5f861ac64c4638e7429c93cb0b78926e1f54cca8b46e5bf9def0e6f07c4"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/readback-v44/readback.o": {
+      "bytes": 304440,
+      "sha256": "b9390682546289d2ca92fcd6381ea0b74c064b26a295016f0d4912ef6aa0682d"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/v37-bulk-prepare/g32-prepare-raw.o": {
+      "bytes": 529112,
+      "sha256": "8fdaa8da5989bf52e269e153b9bc68c72f0fedcbd67e757a35312713964898dc"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/v37-bulk-prepare/g32-prepare.o": {
+      "bytes": 529128,
+      "sha256": "abe3e2f0864a851aaaa32b04e8d13b5f4cc7f71b94eb1a9d5e4690a8d899cf4a"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/v37-bulk-prepare/g34-fold-raw.o": {
+      "bytes": 419456,
+      "sha256": "2d5c0827fd80373c86f903bba5f563a764a16fa718167f8625374c89c04c7698"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/v37-bulk-prepare/g34-fold.o": {
+      "bytes": 419464,
+      "sha256": "306e213da969b021894dfc7a262d4e8de860f6b486275458de28c416ccb41ccd"
+    },
+    "/tmp/trnm-chain-f735-v44-carrier-direct-01/debug/build/trnm-generation-prepare-boundary-3aedf4b437bd7ae6/out/v37-bulk-prepare/libtrnm_generation_bulk_prepare_v37.a": {
+      "bytes": 948834,
+      "sha256": "37785719e9bfc058a9553d33fc3d6ce4c3884c5321c4bff5d1960252f782cac5"
+    }
+  },
+  "schema": "trnm.generation-readback-scoped-development.v44",
+  "scope": "nine selected M12 native_v44_ regressions and whole-package strict Clippy; no full-library or Node qualification",
+  "selected_native_tests_passed": true,
+  "selected_tests": [
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_absent_zero_and_overrun_measurements_keep_original_charge_and_cancellation: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_all_six_history_prefixes_keep_all_nine_original_public_fields: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_complete_public_read_crosses_the_first_record_bank: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_effective_recovery_fence_precedes_unknown_record_and_never_advances: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_nested_read_failure_preserves_the_callers_live_transaction: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_physical_read_refusals_keep_original_errors_before_record_lookup: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_real_write_fence_has_priority_without_a_read_checkpoint_update: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_shared_read_has_one_commit_and_no_write_or_rollback_attempt: test",
+    "native_generation_budget_v2::tests::native_readback_v44::native_v44_utf8_jobs_and_maximum_binary_settlement_retain_exact_public_bytes: test"
+  ],
+  "source_files": 143,
+  "source_head": "28442634669dc58ce5885ac5e74c2084b33e85d1",
+  "source_interval_unchanged": true,
+  "source_is_working_candidate": true,
+  "status": "SELECTED_NATIVE_TESTS_AND_STRICT_CLIPPY_PASS",
+  "strict_clippy_passed": true,
+  "target": "/tmp/trnm-chain-f735-v44-carrier-direct-01",
+  "tools": {
+    "cargo": {
+      "bytes": 42185192,
+      "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+    },
+    "cargo-clippy": {
+      "bytes": 1263912,
+      "sha256": "b71b1263063707608daa1e9b231ad9d87507c11d6aa178ede2b01d8372d5effb"
+    },
+    "clippy-driver": {
+      "bytes": 20339280,
+      "sha256": "81bd985ee50d78e9d8c5810f6ca836614d1bf95e0e8142f1ec5f42eb250ed729"
+    },
+    "rustc": {
+      "bytes": 644784,
+      "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_library_qualified": false
+}

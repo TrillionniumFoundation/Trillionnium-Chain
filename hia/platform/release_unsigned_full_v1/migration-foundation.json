@@ -1,0 +1,17 @@
+{
+  "id": "release-bundle/unsigned-full-v1",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "M15 trnm-release-bundle V0 unsigned validation with original 4096-artifact/100000-SBOM/100000-build-input accepted cardinalities, u64 local counts, actual-size merge indexes/transcripts and no independent required-key count cap. Self-contained HIA reuses exact original field/order/hash helpers. A zero unsigned result denotes reaching the original signature boundary only. Complete original public Rust comparison and full accepted-cardinality execution are separately recorded prerequisites; actual same-call PQ callback/accept continuation, whole invalid-value-domain parity, panic/allocation equivalence, durable authority, Node integration, service budget, cross-target support and retirement remain open.",
+  "sources": [
+    "hia/src/release_bundle/release_unsigned_full_v1.hepta"
+  ],
+  "tests": [
+    "hia/platform/release_unsigned_full_v1/build.py",
+    "hia/platform/release_unsigned_full_v1/fixtures.py",
+    "hia/platform/release_unsigned_full_v1/reference.rs",
+    "hia/platform/release_unsigned_full_v1/run_reference.py",
+    "hia/platform/release_unsigned_full_v1/observe.py",
+    "hia/tools/generate_release_unsigned_full_v1.py"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/inputs/build-script-build"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/tmp/selfhost-5uau5n6x/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "directory": "001-selfhost",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "selfhost",
+  "seconds": 0.41454088874161243,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 115222,
+    "sha256": "0423b4459f5b6a49f74b93a53b55c64aabfaa531508e262e6b3223a1804422fc"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "tool_after": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  },
+  "tool_before": {
+    "bytes": 1069856,
+    "sha256": "3eb8ae773760d4fffbd9c0a7bd2d38039d88323e8446a10da817579d62cd8f36"
+  }
+}

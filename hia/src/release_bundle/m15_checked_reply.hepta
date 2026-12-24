@@ -1,0 +1,274 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_m15_checked_reply_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  smallest:usize = const() {"value":406}
+  largest:usize = const() {"value":15187}
+  lower:bool = compare.ge(n,smallest)
+  upper:bool = compare.le(n,largest)
+  length:bool = bool.and(lower,upper)
+  branch length shape(i,w,n) malformed()
+block shape(si:readbuf,sw:mutbuf,sn:usize)
+  p0:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  magic:u64 = call(si,p0,four) {"function":"rac_read_le"}
+  expected:u64 = const() {"value":826430029}
+  match_magic:bool = compare.eq(magic,expected)
+  branch match_magic fields(si,sw,sn) malformed()
+block fields(fi:readbuf,fw:mutbuf,fn_:usize)
+  e_at:u64 = const() {"value":4}
+  a_at:u64 = const() {"value":5}
+  accept_at:u64 = const() {"value":6}
+  cur_at:u64 = const() {"value":7}
+  old_at:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  each:u64 = const() {"value":2}
+  e:u64 = call(fi,e_at,one) {"function":"rac_read_le"}
+  a:u64 = call(fi,a_at,one) {"function":"rac_read_le"}
+  accepted:u64 = call(fi,accept_at,one) {"function":"rac_read_le"}
+  cur:u64 = call(fi,cur_at,one) {"function":"rac_read_le"}
+  old:u64 = call(fi,old_at,one) {"function":"rac_read_le"}
+  eok:bool = compare.le(e,each)
+  aok:bool = compare.le(a,each)
+  bok:bool = compare.le(accepted,one)
+  cok:bool = compare.le(cur,one)
+  ook:bool = compare.le(old,one)
+  ops:bool = bool.and(eok,aok)
+  opts:bool = bool.and(cok,ook)
+  op_accept:bool = bool.and(ops,bok)
+  valid:bool = bool.and(op_accept,opts)
+  branch valid capacity(fi,fw,fn_,e,a,accepted,cur,old) malformed()
+block capacity(ci:readbuf,cw:mutbuf,cn:usize,ce:u64,ca:u64,cb:u64,cc:u64,co:u64)
+  worklen:usize = buffer.len(cw)
+  need:usize = const() {"value":1280}
+  room:bool = compare.ge(worklen,need)
+  branch room schema(ci,cw,cn,ce,ca,cb,cc,co) short()
+block schema(vi:readbuf,vw:mutbuf,vn:usize,ve:u64,va:u64,vb:u64,vc:u64,vo:u64)
+  at:u64 = const() {"value":25}
+  width:u64 = const() {"value":4}
+  original:u64 = call(vi,at,width) {"function":"rac_read_le"}
+  one_v:u64 = const() {"value":1}
+  supported:bool = compare.eq(original,one_v)
+  branch supported hash(vi,vw,vn,ve,va,vb,vc,vo) binding()
+block hash(hi:readbuf,hw:mutbuf,hn:usize,he:u64,ha:u64,hb:u64,hc:u64,ho:u64)
+  raw_at:u64 = const() {"value":405}
+  extent:u64 = int.cast(hn) {"mode":"wrap"}
+  raw_len:u64 = int.sub.wrap(extent,raw_at)
+  hs:u64 = call(hi,hw,raw_at,raw_len) {"function":"mr_request"}
+  hz:u64 = const() {"value":0}
+  hd:bool = compare.eq(hs,hz)
+  branch hd compare(hi,hw,he,ha,hb,hc,ho) internal()
+block compare(pi:readbuf,pw:mutbuf,pe:u64,pa:u64,pb:u64,pc:u64,po:u64)
+  proof:bool = call(pi,pw) {"function":"mr_digest_eq"}
+  branch proof policy(pi,pe,pa,pb,pc,po) binding()
+block policy(yi:readbuf,ye:u64,ya:u64,yb:u64,yc:u64,yo:u64)
+  root_at:u64 = const() {"value":29}
+  reply_root:u64 = const() {"value":61}
+  challenge_at:u64 = const() {"value":93}
+  reply_challenge:u64 = const() {"value":125}
+  digest_n:u64 = const() {"value":32}
+  nseq:bool = call(yi,root_at,reply_root,digest_n) {"function":"mr_eq"}
+  cheq:bool = call(yi,challenge_at,reply_challenge,digest_n) {"function":"mr_eq"}
+  sameop:bool = compare.eq(ye,ya)
+  one_y:u64 = const() {"value":1}
+  isok:bool = compare.eq(yb,one_y)
+  floor_at:u64 = const() {"value":9}
+  now_at:u64 = const() {"value":17}
+  time_n:u64 = const() {"value":8}
+  floor:u64 = call(yi,floor_at,time_n) {"function":"rac_read_le"}
+  now:u64 = call(yi,now_at,time_n) {"function":"rac_read_le"}
+  uptime:bool = compare.ge(now,floor)
+  match_id:bool = bool.and(nseq,cheq)
+  match_result:bool = bool.and(isok,uptime)
+  envelope:bool = bool.and(match_id,sameop)
+  allowed:bool = bool.and(envelope,match_result)
+  branch allowed mode(yi,ye,yc,yo) binding()
+block mode(mi:readbuf,me:u64,mc:u64,mo:u64)
+  z:u64 = const() {"value":0}
+  clock_only:bool = compare.eq(me,z)
+  current:bool = compare.ne(mc,z)
+  has_old:bool = compare.ne(mo,z)
+  branch clock_only clock(current) frontier(mi,current,has_old)
+block clock(clock_extra:bool)
+  branch clock_extra forbidden() good()
+block frontier(fi2:readbuf,curr:bool,oldp:bool)
+  branch curr validate(fi2,oldp) none(oldp)
+block none(previous:bool)
+  branch previous lost() good()
+block validate(vi2:readbuf,oldv:bool)
+  valid_frontier:bool = call(vi2) {"function":"mr_frontier"}
+  branch valid_frontier transition(vi2,oldv) invalid_frontier()
+block transition(ti:readbuf,to:bool)
+  branch to history(ti) good()
+block history(hi2:readbuf)
+  current_gen_at:u64 = const() {"value":225}
+  old_gen_at:u64 = const() {"value":333}
+  eight_h:u64 = const() {"value":8}
+  current_gen:u64 = call(hi2,current_gen_at,eight_h) {"function":"rac_read_le"}
+  old_gen:u64 = call(hi2,old_gen_at,eight_h) {"function":"rac_read_le"}
+  greater:bool = compare.gt(current_gen,old_gen)
+  equal:bool = compare.eq(current_gen,old_gen)
+  branch greater good() check_equal(hi2,equal)
+block check_equal(qi:readbuf,qe:bool)
+  cc_at:u64 = const() {"value":189}
+  oo_at:u64 = const() {"value":297}
+  front_n:u64 = const() {"value":108}
+  same:bool = call(qi,cc_at,oo_at,front_n) {"function":"mr_eq"}
+  keep:bool = bool.and(qe,same)
+  branch keep good() regressed()
+block good()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block binding()
+  no_binding:u32 = const() {"value":1}
+  ret(no_binding)
+block forbidden()
+  no_clock_frontier:u32 = const() {"value":2}
+  ret(no_clock_frontier)
+block invalid_frontier()
+  bad_frontier:u32 = const() {"value":3}
+  ret(bad_frontier)
+block lost()
+  missing:u32 = const() {"value":4}
+  ret(missing)
+block regressed()
+  rollback:u32 = const() {"value":5}
+  ret(rollback)
+block malformed()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block short()
+  capacity_code:u32 = const() {"value":102}
+  ret(capacity_code)
+block internal()
+  hash_error:u32 = const() {"value":103}
+  ret(hash_error)
+end
+
+fn mr_eq(i:readbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:u64,b:u64,n:u64)
+  z:u64 = const() {"value":0}
+  jump loop(i,a,b,n,z,z)
+block loop(li:readbuf,la:u64,lb:u64,ln:u64,j:u64,d:u64)
+  done:bool = compare.eq(ln,j)
+  branch done finish(d) step(li,la,lb,ln,j,d)
+block step(si:readbuf,sa:u64,sb:u64,sn:u64,sj:u64,sd:u64)
+  aa:u64 = int.add.wrap(sa,sj)
+  bb:u64 = int.add.wrap(sb,sj)
+  aidx:usize = int.cast(aa) {"mode":"wrap"}
+  bidx:usize = int.cast(bb) {"mode":"wrap"}
+  av:u8 = buffer.load(si,aidx)
+  bv:u8 = buffer.load(si,bidx)
+  delta:u8 = bit.xor(av,bv)
+  full:u64 = int.cast(delta) {"mode":"wrap"}
+  acc:u64 = bit.or(sd,full)
+  one:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(sj,one)
+  jump loop(si,sa,sb,sn,next,acc)
+block finish(result:u64)
+  zero:u64 = const() {"value":0}
+  same:bool = compare.eq(result,zero)
+  ret(same)
+end
+
+fn mr_digest_eq(i:readbuf,w:mutbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,w:mutbuf)
+  z:usize = const() {"value":0}
+  jump loop(i,w,z,z)
+block loop(li:readbuf,lw:mutbuf,n:usize,d:usize)
+  width:usize = const() {"value":32}
+  done:bool = compare.eq(n,width)
+  branch done finish(d) step(li,lw,n,d)
+block step(si:readbuf,sw:mutbuf,sn:usize,sd:usize)
+  ia:usize = const() {"value":157}
+  wa:usize = const() {"value":1168}
+  ii:usize = int.add.wrap(ia,sn)
+  wi:usize = int.add.wrap(wa,sn)
+  a:u8 = buffer.load(si,ii)
+  b:u8 = buffer.load(sw,wi)
+  delta:u8 = bit.xor(a,b)
+  wide:usize = int.cast(delta) {"mode":"wrap"}
+  acc:usize = bit.or(sd,wide)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(sn,one)
+  jump loop(si,sw,next,acc)
+block finish(result:usize)
+  zero:usize = const() {"value":0}
+  same:bool = compare.eq(result,zero)
+  ret(same)
+end
+
+fn mr_frontier(i:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  schema_off:u64 = const() {"value":189}
+  four:u64 = const() {"value":4}
+  schema:u64 = call(i,schema_off,four) {"function":"rac_read_le"}
+  one:u64 = const() {"value":1}
+  shape:bool = compare.eq(schema,one)
+  node_ns:u64 = const() {"value":29}
+  frontier_ns:u64 = const() {"value":193}
+  digest_n:u64 = const() {"value":32}
+  same:bool = call(i,node_ns,frontier_ns,digest_n) {"function":"mr_eq"}
+  namespace_set:bool = call(i,node_ns) {"function":"rac_nonzero_digest"}
+  generation_off:u64 = const() {"value":225}
+  eight:u64 = const() {"value":8}
+  generation:u64 = call(i,generation_off,eight) {"function":"rac_read_le"}
+  zero:u64 = const() {"value":0}
+  has_generation:bool = compare.ne(generation,zero)
+  first:bool = compare.eq(generation,one)
+  previous_off:u64 = const() {"value":233}
+  forward:bool = call(i,previous_off) {"function":"rac_nonzero_digest"}
+  genesis:bool = bool.not(forward)
+  linked:bool = compare.eq(first,genesis)
+  index_off:u64 = const() {"value":265}
+  indexed:bool = call(i,index_off) {"function":"rac_nonzero_digest"}
+  shape_ns:bool = bool.and(shape,namespace_set)
+  shape_ns_equal:bool = bool.and(shape_ns,same)
+  gen_link:bool = bool.and(has_generation,linked)
+  gen_ok:bool = bool.and(gen_link,indexed)
+  result:bool = bool.and(shape_ns_equal,gen_ok)
+  ret(result)
+end
+
+fn mr_request(i:readbuf,w:mutbuf,start:u64,size:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,w:mutbuf,start:u64,size:u64)
+  began:u64 = call(w) {"function":"tr_sha_init"}
+  z:u64 = const() {"value":0}
+  ok:bool = compare.eq(began,z)
+  branch ok domain(i,w,start,size) no()
+block domain(di:readbuf,dw:mutbuf,ds:u64,dn:u64)
+  pos0:u64 = const() {"value":1208}
+  word0:u64 = const() {"value":3832929623424782932}
+  _word0:u64 = call(dw,pos0,word0) {"function":"tr_put"}
+  pos1:u64 = const() {"value":1216}
+  word1:u64 = const() {"value":8386658481854369839}
+  _word1:u64 = call(dw,pos1,word1) {"function":"tr_put"}
+  pos2:u64 = const() {"value":1224}
+  word2:u64 = const() {"value":3418906592250127461}
+  _word2:u64 = call(dw,pos2,word2) {"function":"tr_put"}
+  pos3:u64 = const() {"value":1232}
+  word3:u64 = const() {"value":8171027758770649157}
+  _word3:u64 = call(dw,pos3,word3) {"function":"tr_put"}
+  pos4:u64 = const() {"value":1240}
+  word4:u64 = const() {"value":13922220048082293}
+  _word4:u64 = call(dw,pos4,word4) {"function":"tr_put"}
+  la:u64 = const() {"value":1248}
+  z_d:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  _big:u64 = call(dw,la,dn,eight) {"function":"rac_write_be"}
+  prefix:u64 = const() {"value":48}
+  got:u64 = call(dw,pos0,prefix) {"function":"tr_sha_update_work"}
+  ready:bool = compare.eq(got,z_d)
+  branch ready raw(di,dw,ds,dn) no()
+block raw(ri:readbuf,rw:mutbuf,rs:u64,rn:u64)
+  each:u64 = call(ri,rs,rn,rw) {"function":"tr_sha_update"}
+  zero_r:u64 = const() {"value":0}
+  read_ok:bool = compare.eq(each,zero_r)
+  branch read_ok final(rw) no()
+block final(fw:mutbuf)
+  done:u64 = call(fw) {"function":"tr_sha_final"}
+  ret(done)
+block no()
+  error:u64 = const() {"value":103}
+  ret(error)
+end

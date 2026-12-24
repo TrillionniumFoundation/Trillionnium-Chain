@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_generation_witness_optimized_native_stack_current_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 10.826,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 16422,
+    "sha256": "d0c27a5843107681a06c5bda7619c68f1bbd634b91a7df61ab716431d000aa7e"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 622,
+    "sha256": "73c3f2be0fc8361e4987a180bacaf1d89380fcfdd12537f665f79264bfe245d3"
+  },
+  "native_execution_performed": false
+}

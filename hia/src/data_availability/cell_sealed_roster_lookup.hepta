@@ -1,0 +1,90 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_roster_lookup_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  n:u64 = int.cast(size) {"mode":"wrap"}
+  min:u64 = const() {"value":516}
+  max:u64 = const() {"value":66051}
+  low:bool = compare.le(min,n)
+  high:bool = compare.le(n,max)
+  fit:bool = bool.and(low,high)
+  branch fit header(i,n) unsupported()
+block header(hi:readbuf,hn:u64)
+  z:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  four:u64 = const() {"value":4}
+  row:u64 = const() {"value":257}
+  first:u64 = const() {"value":259}
+  lo:u64 = call(hi,z) {"function":"srl_byte"}
+  ha:u64 = call(hi,one) {"function":"srl_byte"}
+  base:u64 = const() {"value":256}
+  scaled:u64 = int.mul.wrap(ha,base)
+  count:u64 = int.add.wrap(lo,scaled)
+  nonempty:bool = compare.le(one,count)
+  bounded:bool = compare.le(count,base)
+  rows:u64 = int.mul.wrap(count,row)
+  extent:u64 = int.add.wrap(rows,first)
+  exact:bool = compare.eq(hn,extent)
+  count_ok:bool = bool.and(nonempty,bounded)
+  frame_ok:bool = bool.and(count_ok,exact)
+  qrole:u64 = call(hi,two) {"function":"srl_byte"}
+  qlen:u64 = call(hi,three) {"function":"srl_byte"}
+  role_ok:bool = call(qrole) {"function":"srl_role"}
+  good:bool = bool.and(frame_ok,role_ok)
+  branch good scan(hi,count,z,first,four,qlen,qrole,z,z,base) unsupported()
+block scan(si:readbuf,sc:u64,sidx:u64,sp:u64,sq:u64,sl:u64,sr:u64,pp:u64,pl:u64,result:u64)
+  one_s:u64 = const() {"value":1}
+  two_s:u64 = const() {"value":2}
+  role_at:u64 = int.add.wrap(sp,one_s)
+  path_at:u64 = int.add.wrap(sp,two_s)
+  path_len:u64 = call(si,sp) {"function":"srl_byte"}
+  path_role:u64 = call(si,role_at) {"function":"srl_byte"}
+  path_nonempty:bool = compare.le(one_s,path_len)
+  path_role_ok:bool = call(path_role) {"function":"srl_role"}
+  valid:bool = bool.and(path_nonempty,path_role_ok)
+  branch valid ordered(si,sc,sidx,sp,sq,sl,sr,pp,pl,result,path_at,path_len,path_role) unsupported()
+block ordered(oi:readbuf,oc:u64,oidx:u64,op:u64,oq:u64,ol:u64,orr:u64,opp:u64,opl:u64,ors:u64,opa:u64,opn:u64,opr:u64)
+  zero_o:u64 = const() {"value":0}
+  is_first:bool = compare.eq(oidx,zero_o)
+  order:u64 = call(oi,opp,opa,opl,opn) {"function":"sb_compare"}
+  increasing:bool = compare.eq(order,zero_o)
+  good_order:bool = bool.or(is_first,increasing)
+  branch good_order match_query(oi,oc,oidx,op,oq,ol,orr,ors,opa,opn,opr) unsupported()
+block match_query(mi:readbuf,mc:u64,midx:u64,mp:u64,mq:u64,ml:u64,mr:u64,mrs:u64,mpa:u64,mpn:u64,mpr:u64)
+  one_m:u64 = const() {"value":1}
+  wrong:u64 = const() {"value":257}
+  cmp:u64 = call(mi,mq,mpa,ml,mpn) {"function":"sb_compare"}
+  name_ok:bool = compare.eq(cmp,one_m)
+  role_match:bool = compare.eq(mr,mpr)
+  outcome:u64 = select(role_match,midx,wrong)
+  kept:u64 = select(name_ok,outcome,mrs)
+  stride:u64 = const() {"value":257}
+  next:u64 = int.add.wrap(mp,stride)
+  index:u64 = int.add.wrap(midx,one_m)
+  done:bool = compare.eq(index,mc)
+  branch done finish(kept) scan(mi,mc,index,next,mq,ml,mr,mpa,mpn,kept)
+block finish(code:u64)
+  status:u32 = int.cast(code) {"mode":"wrap"}
+  ret(status)
+block unsupported()
+  refused:u32 = const() {"value":258}
+  ret(refused)
+end
+fn srl_byte(i:readbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:u64)
+  p:usize = int.cast(at) {"mode":"wrap"}
+  t:u8 = buffer.load(i,p)
+  b:u64 = int.cast(t) {"mode":"wrap"}
+  ret(b)
+end
+fn srl_role(r:u64) -> (bool) effects() entry(entry)
+block entry(r:u64)
+  first:u64 = const() {"value":1}
+  last:u64 = const() {"value":6}
+  lo:bool = compare.le(first,r)
+  hi:bool = compare.le(r,last)
+  valid:bool = bool.and(lo,hi)
+  ret(valid)
+end

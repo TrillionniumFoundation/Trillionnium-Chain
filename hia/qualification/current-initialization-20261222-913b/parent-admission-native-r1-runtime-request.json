@@ -1,0 +1,23 @@
+{
+  "host": "desktop",
+  "executable": "/usr/bin/python3.12",
+  "args": [
+    "-B",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/native_sequence.py",
+    "--config",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/inputs-ready-r1.json",
+    "--config-sha256",
+    "d7db75b58fb5f2836c7a2decc0eb6bca417aff3ad070bb2602cfca2b525bcfde"
+  ],
+  "cwd": "/home/qian-qi",
+  "env": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "LC_ALL": "C",
+    "LANG": "C",
+    "LANGUAGE": "C"
+  },
+  "timeout_seconds": 43200,
+  "idempotency_key": "chain-913b-current-convergence-journal-parent-native-r1"
+}

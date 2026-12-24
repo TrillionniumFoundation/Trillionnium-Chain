@@ -1,0 +1,32 @@
+{
+  "native_sources_changed": false,
+  "new_corpus": {
+    "bytes": 525351,
+    "sha256": "8a71f88ae033b00bfcf0ad4d23ba05c471f7051390980e7954a960fbfa52e542"
+  },
+  "new_plan": {
+    "bytes": 1654260,
+    "sha256": "a445d5b4ab8cfb83507a88a85ff744fbee32b914eecd87b0ad328bcf02859339"
+  },
+  "new_plan_git_blob": "474f0dad0e877f42035eca16d7e2064def380233",
+  "only_corpus_field_changed": "pinned_blobs.docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+  "prefix": {
+    "bytes": 2122,
+    "sha256": "5e272d3e08ac391aab13127f5a098aef1f558cc0a8f669618a6f9de476af15c6"
+  },
+  "previous_corpus": {
+    "bytes": 525351,
+    "sha256": "1a460361cf04f3f1f04014c16a4d96f8630b7de3514b4ec504302e96d2db7d65"
+  },
+  "previous_plan": {
+    "bytes": 1652138,
+    "sha256": "de57ccb8c738206e1af0815cf9f36c77d3c7942e91864e9f437cf91ac8a7258f"
+  },
+  "previous_plan_bytes_preserved_as_suffix": true,
+  "previous_plan_git_blob": "5bf289612f9cf5faba6e6257fa3cba9563e3564f",
+  "qualified_runtime_result": {
+    "bytes": 6521525,
+    "sha256": "f12cb48942bb335ced6cd89d731e6cd5cf5cb569ad247a855e112179461274e9"
+  },
+  "schema": "trnm.v18.post-gate-plan-update.v1"
+}

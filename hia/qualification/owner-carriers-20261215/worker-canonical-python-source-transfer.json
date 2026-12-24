@@ -1,0 +1,30 @@
+{
+  "base_commit": "417660b3e8cba897b5dcf23a3bd0a2463404c6c3",
+  "fix": "Resolve the actual Python executable before launching and recording each original donor source getter; retain the full metadata equality comparison.",
+  "fresh_exact_commit_complete_worker_gate_required": true,
+  "full_worker_accepted": false,
+  "previous_worker_result": "FAIL_before_complete_worker_suites",
+  "retirement_accepted": false,
+  "schema": "trnm.worker-canonical-python-source-transfer.v1",
+  "source_files": {
+    "hia/platform/worker_ingress_graph_v10/contract.py": {
+      "after": {
+        "bytes": 21966,
+        "sha256": "74c4d5945b34ba3087e5a43ea3d2590122206029328a0744195702c1f1dcfbc2"
+      },
+      "before": {
+        "bytes": 21934,
+        "sha256": "1d814f3dc5c600883762ee31aafc64f95db324eebe11d3aa3a86e7e05d277bd4"
+      }
+    }
+  },
+  "source_package": {
+    "identity": {
+      "bytes": 6363,
+      "sha256": "60ee8f71091190f946290c6264bf9b63f827c4701b1b301be4a74824ca057bd1"
+    },
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/staging/worker-graph-v10-launcher-fix-source.zip"
+  },
+  "whole_chain_native": false,
+  "workflows_changed": false
+}

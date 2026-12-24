@@ -1,0 +1,26 @@
+{
+  "schema": "trnm.full-ci-receipts.v1",
+  "files": {
+    "native-current-independent.json": {
+      "bytes": 6750,
+      "sha256": "86a87a0031664160ab1f79e3f5d98894e7ef6cdcb20c57fdcdc37b4fd41d0e8f"
+    },
+    "public-ci-core-receipts.tar.xz": {
+      "bytes": 1137104,
+      "sha256": "1fcd24b6c24eefd012b55add305768048d98562db1e2f0da58ec391b8c87dfa6"
+    },
+    "release-independent.json": {
+      "bytes": 54014,
+      "sha256": "dae0e6b4edb73b8eaf681bab309959907d8c156fd770eda3c86124bb0cdcf887"
+    },
+    "worker-independent.json": {
+      "bytes": 23029,
+      "sha256": "149929bd19dfe276f5f0d9cc31c6b0897e4c7e91d185e18a7c90dab8d3409ab2"
+    }
+  },
+  "worker_and_release_head": "7cc6ca99a3a15c457722d7d09e6ad77621267e02",
+  "native_head": "39952e27fe0e78d58ce1016eff0feb172a2d35c5",
+  "all_original_failed_runs_preserved": true,
+  "whole_chain_native": false,
+  "production_activation": false
+}

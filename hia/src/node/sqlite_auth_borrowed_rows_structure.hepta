@@ -1,0 +1,133 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_auth_borrowed_rows_abr1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(i)
+  low:usize = const() {"value":20}
+  high:usize = const() {"value":8372}
+  enough:bool = compare.ge(n,low)
+  bounded:bool = compare.le(n,high)
+  extent:bool = bool.and(enough,bounded)
+  branch extent header(i,o,n) malformed()
+block header(hi:readbuf,ho:mutbuf,hn:usize)
+  p0:usize = const() {"value":0}
+  p4:usize = const() {"value":4}
+  hd:u64 = call(hi,p0,p4) {"function":"abr_read_le"}
+  hmode:u64 = call(hi,p4,p4) {"function":"abr_read_le"}
+  mh:u64 = const() {"value":827474497}
+  hm:bool = compare.eq(hd,mh)
+  branch hm dispatch(hi,ho,hn,hmode) malformed()
+block dispatch(di:readbuf,doo:mutbuf,dn:usize,mode:u64)
+  drow:u64 = const() {"value":1}
+  isrow:bool = compare.eq(mode,drow)
+  branch isrow row(di,doo,dn,mode) done(di,doo,dn,mode)
+block row(ri:readbuf,ro:mutbuf,rn:usize,rt:u64)
+  p8:usize = const() {"value":8}
+  p12:usize = const() {"value":12}
+  p16:usize = const() {"value":16}
+  pcount:usize = const() {"value":4}
+  rk:u64 = call(ri,p8,pcount) {"function":"abr_read_le"}
+  rb:u64 = call(ri,p12,pcount) {"function":"abr_read_le"}
+  ra:u64 = call(ri,p16,pcount) {"function":"abr_read_le"}
+  key_cap:u64 = const() {"value":160}
+  value_cap:u64 = const() {"value":4096}
+  none:u64 = const() {"value":4294967295}
+  zr:u64 = const() {"value":0}
+  rk_ok:bool = compare.le(rk,key_cap)
+  rb_none:bool = compare.eq(rb,none)
+  ra_none:bool = compare.eq(ra,none)
+  rb_actual:u64 = select(rb_none,zr,rb)
+  ra_actual:u64 = select(ra_none,zr,ra)
+  rb_ok:bool = compare.le(rb_actual,value_cap)
+  ra_ok:bool = compare.le(ra_actual,value_cap)
+  both_ok:bool = bool.and(rb_ok,ra_ok)
+  row_ok:bool = bool.and(rk_ok,both_ok)
+  prefix:u64 = const() {"value":20}
+  mk:u64 = int.add.wrap(prefix,rk)
+  mb:u64 = int.add.wrap(mk,rb_actual)
+  ma:u64 = int.add.wrap(mb,ra_actual)
+  total:usize = int.cast(ma) {"mode":"wrap"}
+  exact:bool = compare.eq(total,rn)
+  valid_row:bool = bool.and(row_ok,exact)
+  branch valid_row capacity(ro,rt,rk,rb,ra) malformed()
+block done(xi:readbuf,xo:mutbuf,xn:usize,xt:u64)
+  two:u64 = const() {"value":2}
+  dn0:usize = const() {"value":20}
+  shape:bool = compare.eq(xn,dn0)
+  tag:bool = compare.eq(xt,two)
+  dvalid:bool = bool.and(shape,tag)
+  branch dvalid done_fields(xi,xo,xt) malformed()
+block done_fields(fi:readbuf,fo:mutbuf,ft:u64)
+  at8:usize = const() {"value":8}
+  at16:usize = const() {"value":16}
+  four:usize = const() {"value":4}
+  count:u64 = call(fi,at8,at8) {"function":"abr_read_le"}
+  reserved:u64 = call(fi,at16,four) {"function":"abr_read_le"}
+  dz:u64 = const() {"value":0}
+  good:bool = compare.eq(reserved,dz)
+  branch good capacity(fo,ft,count,dz,dz) malformed()
+block capacity(co:mutbuf,ct:u64,c1:u64,c2:u64,c3:u64)
+  room:usize = buffer.len(co)
+  size:usize = const() {"value":32}
+  fits:bool = compare.ge(room,size)
+  branch fits emit(co,ct,c1,c2,c3) short()
+block emit(eo:mutbuf,et:u64,e1:u64,e2:u64,e3:u64)
+  b0:usize = const() {"value":0}
+  b8:usize = const() {"value":8}
+  b16:usize = const() {"value":16}
+  b24:usize = const() {"value":24}
+  _ = call(eo,b0,et) {"function":"abr_write64"}
+  _ = call(eo,b8,e1) {"function":"abr_write64"}
+  _ = call(eo,b16,e2) {"function":"abr_write64"}
+  _ = call(eo,b24,e3) {"function":"abr_write64"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block malformed()
+  fail:u32 = const() {"value":1}
+  ret(fail)
+block short()
+  small:u32 = const() {"value":2}
+  ret(small)
+end
+fn abr_read_le(i:readbuf,p:usize,n:usize) -> (u64) effects(read,trap) entry(start)
+block start(i:readbuf,p:usize,n:usize)
+  acc:u64 = const() {"value":0}
+  shift:u64 = const() {"value":0}
+  jump loop(i,p,n,acc,shift)
+block loop(li:readbuf,lp:usize,ln:usize,la:u64,ls:u64)
+  z:usize = const() {"value":0}
+  ldone:bool = compare.eq(ln,z)
+  branch ldone lend(la) read(li,lp,ln,la,ls)
+block read(ri:readbuf,rp:usize,rn:usize,ra:u64,rs:u64)
+  byte:u8 = buffer.load(ri,rp)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  moved:u64 = int.shl.checked(wide,rs)
+  val:u64 = bit.or(ra,moved)
+  one:usize = const() {"value":1}
+  eight:u64 = const() {"value":8}
+  np:usize = int.add.wrap(rp,one)
+  nn:usize = int.sub.wrap(rn,one)
+  ns:u64 = int.add.wrap(rs,eight)
+  jump loop(ri,np,nn,val,ns)
+block lend(a:u64)
+  ret(a)
+end
+fn abr_write64(o:mutbuf,p:usize,v:u64) -> () effects(write,trap) entry(start)
+block start(o:mutbuf,p:usize,v:u64)
+  eight:usize = const() {"value":8}
+  jump loop(o,p,v,eight)
+block loop(lo:mutbuf,lp:usize,lv:u64,ln:usize)
+  z:usize = const() {"value":0}
+  done:bool = compare.eq(ln,z)
+  branch done endwrite() write(lo,lp,lv,ln)
+block write(wo:mutbuf,wp:usize,wv:u64,wn:usize)
+  low:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,wp,low)
+  shift:u64 = const() {"value":8}
+  next:u64 = int.shr.checked(wv,shift)
+  one:usize = const() {"value":1}
+  np:usize = int.add.wrap(wp,one)
+  nn:usize = int.sub.wrap(wn,one)
+  jump loop(wo,np,next,nn)
+block endwrite()
+  ret()
+end

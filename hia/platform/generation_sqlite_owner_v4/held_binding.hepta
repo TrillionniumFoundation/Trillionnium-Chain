@@ -1,0 +1,48 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_owner_configured_binding_v4
+fn gcf_held_step(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  size:usize = buffer.len(s)
+  workspace:usize = buffer.len(w)
+  exact:usize = const() {"value":1048576}
+  minimum:usize = const() {"value":1328}
+  sized:bool = compare.eq(size,exact)
+  enough:bool = compare.ge(workspace,minimum)
+  capacity:bool = bool.and(sized,enough)
+  branch capacity route(r,s,w) bad()
+block route(rr:readbuf,rs:mutbuf,rw:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(rs,zero) {"function":"cp_get"}
+  finalize:u64 = const() {"value":19}
+  boundary:bool = compare.eq(phase,finalize)
+  branch boundary finish(rr,rs,rw) held(rr,rs,rw,phase)
+block finish(fr:readbuf,fs:mutbuf,fw:mutbuf)
+  result:u32 = call(fr,fs,fw) {"function":"gsh_boundary"}
+  ret(result)
+block held(hr:readbuf,hs:mutbuf,hw:mutbuf,hp:u64)
+  stopped:u64 = const() {"value":24}
+  terminal:bool = compare.eq(hp,stopped)
+  branch terminal command(hr,hs) allowed(hr,hs,hw,hp)
+block command(cr:readbuf,cs:mutbuf)
+  resumed:u32 = call(cr,cs) {"function":"gsh_command"}
+  ret(resumed)
+block allowed(ar:readbuf,as0:mutbuf,aw:mutbuf,ap:u64)
+  commit_first:u64 = const() {"value":20}
+  commit_last:u64 = const() {"value":23}
+  lower:bool = compare.ge(ap,commit_first)
+  upper:bool = compare.le(ap,commit_last)
+  closing:bool = bool.and(lower,upper)
+  branch closing read_mode(ar,as0,aw) delegate(ar,as0,aw)
+block read_mode(mr:readbuf,ms:mutbuf,mw:mutbuf)
+  mode_at:u64 = const() {"value":224}
+  mode:u64 = call(ms,mode_at) {"function":"cp_get"}
+  one:u64 = const() {"value":1}
+  reader:bool = compare.eq(mode,one)
+  branch reader delegate(mr,ms,mw) bad()
+block delegate(dr:readbuf,ds:mutbuf,dw:mutbuf)
+  result_d:u32 = call(dr,ds,dw) {"function":"gsh_fenced_step"}
+  tuned:u32 = call(ds,result_d) {"function":"gsh_tune"}
+  ret(tuned)
+block bad()
+  invalid:u32 = const() {"value":100}
+  ret(invalid)
+end

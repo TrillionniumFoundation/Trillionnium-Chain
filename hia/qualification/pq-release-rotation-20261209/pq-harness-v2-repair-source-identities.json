@@ -1,0 +1,62 @@
+{
+  "hia/platform/pq_release_owner/contract.py": {
+    "bytes": 12747,
+    "sha256": "9c4988c95e060320ec168c76e65e23d8547e4b41a4961b62c93139498ab14cad"
+  },
+  "hia/platform/pq_release_owner/qualification/api.py": {
+    "bytes": 1703,
+    "sha256": "fd3b719bbff7f31ee77ceda415acd9c5f006a67ef83dca38b9825aa49c715743"
+  },
+  "hia/platform/pq_release_owner/qualification/controls.py": {
+    "bytes": 13437,
+    "sha256": "66dabe0eb9aed3c8997c1fceda98bd5b3700bd87b86718edafa42a0b7be77069"
+  },
+  "hia/platform/pq_release_owner/qualification/emitter_controls.py": {
+    "bytes": 2450,
+    "sha256": "75a91f602d1dea162b6b960aca5110b0f2e1f12a0d1b9d684fe9e67198a81fb3"
+  },
+  "hia/platform/pq_release_transition/contract.py": {
+    "bytes": 11704,
+    "sha256": "5738cb2764d7c8c54fc416c4bc83256c5be129467d4fd3f5c97285dfdc24520d"
+  },
+  "hia/platform/pq_release_transition/qualification/api.py": {
+    "bytes": 7943,
+    "sha256": "0e6a97eabce6a44e34b2202703bd28a4d06ad41e4582d2bc5524b6664a2e6ca9"
+  },
+  "hia/platform/pq_tuf_owner/contract.py": {
+    "bytes": 8686,
+    "sha256": "2c6b033c96b7e22fca11e1ee10bc455f97cc30ff557d550333d95e2156f3bc46"
+  },
+  "hia/platform/pq_tuf_owner/qualification/api.py": {
+    "bytes": 1260,
+    "sha256": "40f4e1044da8d78dbf3c36fa7080741bdf81698d13252d3aeb9d03cf1888ae94"
+  },
+  "hia/platform/pq_tuf_owner/qualification/controls.py": {
+    "bytes": 9475,
+    "sha256": "1e6c3648552558a84e206a6833857eff1f549627f053ef3b34a1047c4e72dde6"
+  },
+  "hia/platform/pq_tuf_owner/qualification/emitter_controls.py": {
+    "bytes": 2090,
+    "sha256": "29878c9a9e98574cd9b05c1cf1cd991d7f8a745b0c1479933d918e5b6b9c49bc"
+  },
+  "hia/platform/pq_tuf_owner/qualification/original.py": {
+    "bytes": 12683,
+    "sha256": "99519ad651bb65adf9dcbe1790e074c4a678735b8280bb56f17b3f1f0abfa413"
+  },
+  "hia/platform/pq_tuf_owner/qualify.py": {
+    "bytes": 12193,
+    "sha256": "7ef1ae5980949bbe3505f3815a24a24a71993c241c4ef782443b1aa33805f425"
+  },
+  "hia/platform/qualification_images.py": {
+    "bytes": 1475,
+    "sha256": "aaee7f8f284e967850b0014596ff7109e86c6d0109a63361eeba75e26b5a11dc"
+  },
+  "hia/platform/qualification_preflight.py": {
+    "bytes": 1904,
+    "sha256": "5e870ef20c2feb0eeb2408398172e6089b2143a9b5d1163326fea76e70d21c2a"
+  },
+  "hia/tests/test_qualification_images.py": {
+    "bytes": 18681,
+    "sha256": "2fbbf6498076dd359e14c7fc0da1d214b0a8e3eafbf4e65ef6d3f09fc1f39589"
+  }
+}

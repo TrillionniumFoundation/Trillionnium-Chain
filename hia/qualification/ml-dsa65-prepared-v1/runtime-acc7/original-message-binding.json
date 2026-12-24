@@ -1,0 +1,703 @@
+{
+  "backends": [
+    {
+      "actual_cached_calls_matched": 24,
+      "actual_old_native_calls_matched": 24,
+      "backend": "selfhost",
+      "captured_original_release_messages": 7,
+      "checks": [
+        {
+          "id": "existing-protocol-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "1c96648cfb72c40656fb83347de975c6e9ae6d1fd0941ce447863d44af2d1cd4"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-03"
+        },
+        {
+          "id": "existing-protocol-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "1c96648cfb72c40656fb83347de975c6e9ae6d1fd0941ce447863d44af2d1cd4"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-03"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "bdd2d7a3fa6f35e2d6db0a12d823e4b1ecf20b75ffcdcb64d65f902a5700cee4"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "f169012d8200dbd82006ccb645fc90cb1e996d8085a7aa0f5ace5fdcf0caa519"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "bdd2d7a3fa6f35e2d6db0a12d823e4b1ecf20b75ffcdcb64d65f902a5700cee4"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "f169012d8200dbd82006ccb645fc90cb1e996d8085a7aa0f5ace5fdcf0caa519"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "existing-manifest-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "06b6db8ab7aa494718072e32634293a6615c9b68fadf51f7c6c5ba9dd531cdda"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-04"
+        },
+        {
+          "id": "existing-manifest-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "06b6db8ab7aa494718072e32634293a6615c9b68fadf51f7c6c5ba9dd531cdda"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-04"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "7ca1424cfa16679ea5b881ca605404d8fa1dae21ebed612ab470885d70ba0a7d"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "df0b8d15ae120a3f9a1d7d7e8d72c58ea940503eaa60fb6e94cfbbb9b7b74eef"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "7ca1424cfa16679ea5b881ca605404d8fa1dae21ebed612ab470885d70ba0a7d"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "df0b8d15ae120a3f9a1d7d7e8d72c58ea940503eaa60fb6e94cfbbb9b7b74eef"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "fadaadd3dd19315e5b6f2a0a66d05fba442337d9cafcc1674b3459ebf583674d"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "892040f592a2e70d61fd9192a956f5028bc8fff714d738098d97c65872e2957c"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "fadaadd3dd19315e5b6f2a0a66d05fba442337d9cafcc1674b3459ebf583674d"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "892040f592a2e70d61fd9192a956f5028bc8fff714d738098d97c65872e2957c"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "593ee47c322e2ab7e10d8b5d64e51034af2936223b4cf59e0a5406984bd9de4a"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "d4b5ad77d2cd72a4f0dae4fa5342492c45fa48ac82b007f1296857284a849212"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "593ee47c322e2ab7e10d8b5d64e51034af2936223b4cf59e0a5406984bd9de4a"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "d4b5ad77d2cd72a4f0dae4fa5342492c45fa48ac82b007f1296857284a849212"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "42925d353f4cf4283ad9e9c174bcc872407c148f85da56b9c1a46e8692000060"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-01-key-07"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "6e4bccc9695db3d68457bc301d7f7520d4b70a0ce58ad7d537177153ff0164a7"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-01-key-08"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "42925d353f4cf4283ad9e9c174bcc872407c148f85da56b9c1a46e8692000060"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-01-key-07"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "6e4bccc9695db3d68457bc301d7f7520d4b70a0ce58ad7d537177153ff0164a7"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-01-key-08"
+        }
+      ],
+      "normal_report": {
+        "bytes": 150918,
+        "sha256": "9136d11643bb55fe3991ef7f2220e9e7e14cd344ee38c7169a312e985179eaa1"
+      }
+    },
+    {
+      "actual_cached_calls_matched": 24,
+      "actual_old_native_calls_matched": 24,
+      "backend": "direct",
+      "captured_original_release_messages": 7,
+      "checks": [
+        {
+          "id": "existing-protocol-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "1c96648cfb72c40656fb83347de975c6e9ae6d1fd0941ce447863d44af2d1cd4"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-03"
+        },
+        {
+          "id": "existing-protocol-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "1c96648cfb72c40656fb83347de975c6e9ae6d1fd0941ce447863d44af2d1cd4"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-03"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "bdd2d7a3fa6f35e2d6db0a12d823e4b1ecf20b75ffcdcb64d65f902a5700cee4"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "f169012d8200dbd82006ccb645fc90cb1e996d8085a7aa0f5ace5fdcf0caa519"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "bdd2d7a3fa6f35e2d6db0a12d823e4b1ecf20b75ffcdcb64d65f902a5700cee4"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-a-first",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "f169012d8200dbd82006ccb645fc90cb1e996d8085a7aa0f5ace5fdcf0caa519"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "existing-manifest-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "06b6db8ab7aa494718072e32634293a6615c9b68fadf51f7c6c5ba9dd531cdda"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-04"
+        },
+        {
+          "id": "existing-manifest-history",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "06b6db8ab7aa494718072e32634293a6615c9b68fadf51f7c6c5ba9dd531cdda"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-04"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "7ca1424cfa16679ea5b881ca605404d8fa1dae21ebed612ab470885d70ba0a7d"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "df0b8d15ae120a3f9a1d7d7e8d72c58ea940503eaa60fb6e94cfbbb9b7b74eef"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "7ca1424cfa16679ea5b881ca605404d8fa1dae21ebed612ab470885d70ba0a7d"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "bundle-b",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "df0b8d15ae120a3f9a1d7d7e8d72c58ea940503eaa60fb6e94cfbbb9b7b74eef"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "fadaadd3dd19315e5b6f2a0a66d05fba442337d9cafcc1674b3459ebf583674d"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "892040f592a2e70d61fd9192a956f5028bc8fff714d738098d97c65872e2957c"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "fadaadd3dd19315e5b6f2a0a66d05fba442337d9cafcc1674b3459ebf583674d"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "approved-return-to-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "892040f592a2e70d61fd9192a956f5028bc8fff714d738098d97c65872e2957c"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "593ee47c322e2ab7e10d8b5d64e51034af2936223b4cf59e0a5406984bd9de4a"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "d4b5ad77d2cd72a4f0dae4fa5342492c45fa48ac82b007f1296857284a849212"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "593ee47c322e2ab7e10d8b5d64e51034af2936223b4cf59e0a5406984bd9de4a"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-00-key-01"
+        },
+        {
+          "id": "renew-current-a",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "d4b5ad77d2cd72a4f0dae4fa5342492c45fa48ac82b007f1296857284a849212"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-00-key-02"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "42925d353f4cf4283ad9e9c174bcc872407c148f85da56b9c1a46e8692000060"
+          },
+          "pass": 1,
+          "signature_index": 0,
+          "slot": "root-01-key-07"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "6e4bccc9695db3d68457bc301d7f7520d4b70a0ce58ad7d537177153ff0164a7"
+          },
+          "pass": 1,
+          "signature_index": 1,
+          "slot": "root-01-key-08"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "42925d353f4cf4283ad9e9c174bcc872407c148f85da56b9c1a46e8692000060"
+          },
+          "pass": 2,
+          "signature_index": 0,
+          "slot": "root-01-key-07"
+        },
+        {
+          "id": "bundle-c-after-rotation",
+          "packet": {
+            "bytes": 3549,
+            "sha256": "6e4bccc9695db3d68457bc301d7f7520d4b70a0ce58ad7d537177153ff0164a7"
+          },
+          "pass": 2,
+          "signature_index": 1,
+          "slot": "root-01-key-08"
+        }
+      ],
+      "normal_report": {
+        "bytes": 150872,
+        "sha256": "511c5cd06b102348d55a0f18a373e94b309c25aa1d5d7a6d6e5e40a54a1c53a2"
+      }
+    }
+  ],
+  "comparison_script": {
+    "bytes": 8615,
+    "sha256": "f38d1cb7e619a30a17f71f515e76c7d17a55b374dd845b41d3b8a99ccbddce5c"
+  },
+  "native_code_executed_by_this_comparison": false,
+  "normal_inputs_only": true,
+  "original_api_rerun_by_this_comparison": false,
+  "original_full_public_api_observation_used": true,
+  "owner_sidecar_integrated": false,
+  "release_inputs": [
+    {
+      "id": "existing-protocol-history",
+      "message": {
+        "bytes": 184,
+        "sha256": "309502a20af61526f7ab40f65dfa775e9d1920058b9e9106927177e9f81b9231"
+      },
+      "signatures": [
+        {
+          "key_id": "5fe3e4d8069618bf6d9585b689ce6cdfcc842b618bf275b25ea76ed987f5d6b5",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "9f83cc75450b11076d91d62b56a745fb49047d97006051520bdba1282ea05178"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundle-a-first",
+      "message": {
+        "bytes": 184,
+        "sha256": "e1aaf3ab34669a0f814dfdd35ecdcbbdf3138a9dbe62905f9cf893b27d95bc56"
+      },
+      "signatures": [
+        {
+          "key_id": "8520945c6e3997fa4e923a4e0902ba1ee2a3e30d4514f4e36571771a336044d2",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "4b7e071bdb26eace67dd9fe8fcccda49c06b9aef9e17833306a2363d3455f66f"
+          }
+        },
+        {
+          "key_id": "e3d616e1039c171dd961130bcb0b7a03188668a349ebdf961101e7f071aee7ce",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "0ab5ac16a88d6c9895f7260406cad048a28473dcd1023cf0e9177b9d09ffc985"
+          }
+        }
+      ]
+    },
+    {
+      "id": "existing-manifest-history",
+      "message": {
+        "bytes": 184,
+        "sha256": "0881fb2021367203c415d4072dc889b6b69aa165b89035d30d0b7d64599c727d"
+      },
+      "signatures": [
+        {
+          "key_id": "49a3c39488518c7f49a0d42d58ba8c3f9658231bb4246bac3612bce19166ba91",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "b8a8fef05993828e3180477de3ebb7f5556eed77d94bc93af8f362c7cbebf194"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundle-b",
+      "message": {
+        "bytes": 184,
+        "sha256": "aa28b0d29f883c3c5dce99c8b29bb08d218a498c0f81fbcef36f649e16d239e3"
+      },
+      "signatures": [
+        {
+          "key_id": "8520945c6e3997fa4e923a4e0902ba1ee2a3e30d4514f4e36571771a336044d2",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "57e6ef07b2de65429e0050309020dbc9b3444a9f7d7ff30847d294db15cca327"
+          }
+        },
+        {
+          "key_id": "e3d616e1039c171dd961130bcb0b7a03188668a349ebdf961101e7f071aee7ce",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "2f57bf9f574f4026e073eb1b057c64f7bf25c0fed7420e2d6bfdc24444f12ec8"
+          }
+        }
+      ]
+    },
+    {
+      "id": "approved-return-to-a",
+      "message": {
+        "bytes": 184,
+        "sha256": "c0aca7724bd90504bcfae5a988fe4da9e0b793d7a04b602c7da8c1ccf58d49bd"
+      },
+      "signatures": [
+        {
+          "key_id": "8520945c6e3997fa4e923a4e0902ba1ee2a3e30d4514f4e36571771a336044d2",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "8cf20ebeb3f2e1d0511385f64ab699d5369a30f4a9825639fa956a760962f6ed"
+          }
+        },
+        {
+          "key_id": "e3d616e1039c171dd961130bcb0b7a03188668a349ebdf961101e7f071aee7ce",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "8cacfd92ce48303a812cb84bc811e76a9cff737ee895f1fb5fb92e13095d0c8d"
+          }
+        }
+      ]
+    },
+    {
+      "id": "renew-current-a",
+      "message": {
+        "bytes": 184,
+        "sha256": "93bcda0cf0c2589c28fee33b01b5219c6e8fef586f04dea3ba7f8a082536f609"
+      },
+      "signatures": [
+        {
+          "key_id": "8520945c6e3997fa4e923a4e0902ba1ee2a3e30d4514f4e36571771a336044d2",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "4e9ceb223cadafcbe0d2b13816561e2106e3fc840aba5d6570a0c9e1d3730df8"
+          }
+        },
+        {
+          "key_id": "e3d616e1039c171dd961130bcb0b7a03188668a349ebdf961101e7f071aee7ce",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "37ada086fdc59d93dff8c58140cd5930b7c5b91aad1ea724b80f77ede39dba45"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bundle-c-after-rotation",
+      "message": {
+        "bytes": 184,
+        "sha256": "02cc944dc645a6e557158d6eb1ad492b752d96472bf643944a2eb7c04b6c2a0c"
+      },
+      "signatures": [
+        {
+          "key_id": "ae95b15e30b99098ffd03de9cb815d5c71ebb4b4bc3b27d0b6fd67601673aed2",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "31ac19371b0128cf8d07e1014cc8adc90e9c5076a53ab0220865e4cff0502ce6"
+          }
+        },
+        {
+          "key_id": "d4186ab4762211b8ac5b90179a8413bb6dcd4cd1d21d9bf1238383568dfd540e",
+          "signature": {
+            "bytes": 3309,
+            "sha256": "3240c3944429f8bea9c7ab00ec47b40086566ec20439d969be983c42be2e627c"
+          }
+        }
+      ]
+    }
+  ],
+  "release_signature_inputs": 12,
+  "retained_original_files": {
+    "release_bundle_recovered/same_call_normal02/observations/corpus.json": {
+      "bytes": 2037453,
+      "sha256": "f263391e60acb90719218f478fb072927274bf1d7a3a80e2e80ac83ce61a71b3"
+    },
+    "release_bundle_reference_observations/original-api-run01/observe-checkpoint/input-binding.json": {
+      "bytes": 3453,
+      "sha256": "396c4a0dda18ab4d0baa9852177af893bf8bb4012cd31d7f3614786263de003e"
+    },
+    "release_bundle_reference_observations/original-api-run01/observe-checkpoint/observations.json": {
+      "bytes": 13699,
+      "sha256": "448b3bf8fa8f47b6f7917cfa3277eac605b6753286d7d0f002bcd7b84e548c82"
+    },
+    "release_bundle_reference_observations/original-api-run01/observe-checkpoint/requests.jsonl": {
+      "bytes": 2060352,
+      "sha256": "a1ead86d2346f9e3d2a20a775007984d35e91a1485b91ff43e576ce3fee3fc44"
+    },
+    "release_bundle_reference_observations/original-api-run01/observe-checkpoint/result.json": {
+      "bytes": 6732,
+      "sha256": "f01c94e015a2fd570def2e19561ec4afcf14dab5562b055f6de372b0aff8e158"
+    }
+  },
+  "retirement_accepted": false,
+  "rotation": {
+    "cached_calls_per_backend": 4,
+    "original_api_accepted": true,
+    "original_signing_message_compared": false,
+    "original_signing_message_independently_captured": false,
+    "same_actual_root_and_two_signature_inputs": true
+  },
+  "schema": "trnm.prepared-cache-original-message-binding.v1",
+  "service_budget_qualified": false,
+  "source_unchanged": true,
+  "status": "RETAINED_REAL_INPUT_AND_MESSAGE_COMPARISON_PASS",
+  "whole_crate_test_suite_executed": false,
+  "whole_owner_gate": false
+}

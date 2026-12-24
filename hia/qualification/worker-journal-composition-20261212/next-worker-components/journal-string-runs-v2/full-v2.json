@@ -1,0 +1,63 @@
+{
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_journal_ack_encode",
+    "hia.tests.test_worker_journal_log_encode",
+    "hia.tests.test_worker_journal_log_append",
+    "hia.tests.test_worker_journal_string_runs"
+  ],
+  "completed_methods": 21,
+  "exit_code": 0,
+  "frozen_files": {
+    "hia/platform/worker_journal_ack_encode/README.md": {
+      "bytes": 7606,
+      "sha256": "d28edb442eabe96a64ca7774beb3775b577e2531a4419d8a5b0aec29e2e7d09c"
+    },
+    "hia/platform/worker_journal_ack_encode/authoring/generate_encoder.py": {
+      "bytes": 16538,
+      "sha256": "0223c9ef73f5c849aaf34ed2937212cecf6cb17c08b2c256940e9e33984afbce"
+    },
+    "hia/platform/worker_journal_ack_encode/build.py": {
+      "bytes": 15045,
+      "sha256": "2c6e3ea4f81b59f4984df1ce4f182e83bfbbdd0c6bf48faf02860b1e7e086bf5"
+    },
+    "hia/platform/worker_journal_ack_encode/qualification/legacy_string.hepta.txt": {
+      "bytes": 4984,
+      "sha256": "d8dd9485f64fadc900b97b212a2edc1385c3a4b595b8f4d18b2261e2c2efb337"
+    },
+    "hia/platform/worker_journal_log_append/README.md": {
+      "bytes": 8694,
+      "sha256": "3d8879d9b84fb2c51b821296ad76647f7f4f2248f97aaa8cd3ed951399bba683"
+    },
+    "hia/platform/worker_journal_log_encode/README.md": {
+      "bytes": 6561,
+      "sha256": "a354b956e76354abac7dc8319ce70b092e599d5d3a46ae0218aad2874cae07b5"
+    },
+    "hia/platform/worker_journal_log_encode/build.py": {
+      "bytes": 15958,
+      "sha256": "4616a5709d586c2e12804c1c7cbd72d01d2e5df327c9441d7aff40d1c1cc8fa2"
+    },
+    "hia/src/worker_agent/journal_ack_record_encode.hepta": {
+      "bytes": 38880,
+      "sha256": "27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1"
+    },
+    "hia/tests/test_worker_journal_string_runs.py": {
+      "bytes": 17749,
+      "sha256": "03610f632531aac41b0520b01d668ee1b9a2dfb5e768e510c38ead28cb1d6597"
+    }
+  },
+  "new_control_call_timeout_seconds": 60,
+  "original_append_case_timeout_seconds": 60,
+  "original_encoder_observer_timeout_seconds": 240,
+  "outer_timeout_seconds": 1200,
+  "seconds": 159.46199971763417,
+  "selected_methods": 21,
+  "source_count": 7198,
+  "source_unchanged": true,
+  "timed_out": false,
+  "unittest_seconds": 159.273
+}

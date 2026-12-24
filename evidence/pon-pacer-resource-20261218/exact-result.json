@@ -1,0 +1,1546 @@
+{
+  "continuous_calibration": {
+    "cases": [
+      {
+        "buffer_seconds": "33.3687578625036753074969877829061583631800850810452623105009",
+        "deficit": 6,
+        "honest_tail": "0.367488690160928897257688287282227847837019096447503211440827",
+        "resource_tail": "0.198815291579232345014261802861408091554159015362276920995687",
+        "sum": "0.566303981740161242271950090143635939391178111809780132436514"
+      },
+      {
+        "buffer_seconds": "244.269313312071448152364764173904190498346308071060176122255",
+        "deficit": 32,
+        "honest_tail": "0.000656833892059112995294240938049479536884691322315982004202585",
+        "resource_tail": "0.000355354124535554624949335551745355859566326712588698359776128",
+        "sum": "0.00101218801659466762024357648979483539645101803490468036397871"
+      },
+      {
+        "buffer_seconds": "503.839227711539476269125104347440230049320120981847762352105",
+        "deficit": 64,
+        "honest_tail": "2.72622759325715973814873831417224558283632085476970205238821E-7",
+        "resource_tail": "1.47491813592253438847078065984643627231994375400630131458104E-7",
+        "sum": "4.20114572917969412661951897401868185515626460877600336696925E-7"
+      },
+      {
+        "buffer_seconds": "763.409142111007504385885444520976269600293933892635348581957",
+        "deficit": 96,
+        "honest_tail": "1.13153675230385954715985242706035136925128602812698502832194E-10",
+        "resource_tail": "6.12173422924643065659445226459817740201925637605543095500057E-11",
+        "sum": "1.74371017522850261281929765352016910945321166573252812382200E-10"
+      }
+    ],
+    "exp_9_over_25_cubic_lower_bound": {
+      "denominator": 15625,
+      "numerator": 22384
+    },
+    "required_exp_lower_bound": {
+      "denominator": 7,
+      "numerator": 10
+    },
+    "scope": "hypothetical parameters; decimal evaluation, not outward-rounded certification"
+  },
+  "declared_credited_probability": {
+    "denominator": 16,
+    "numerator": 1
+  },
+  "declared_honest_probability": {
+    "denominator": 4,
+    "numerator": 1
+  },
+  "elapsed_seconds": 2.916738997999346,
+  "independent_complete_policy_enumeration": [
+    {
+      "dead_slots": 0,
+      "deficit": 1,
+      "enumerated_policies": 64,
+      "horizon": 3,
+      "probability": {
+        "denominator": 4096,
+        "numerator": 595
+      }
+    },
+    {
+      "dead_slots": 0,
+      "deficit": 2,
+      "enumerated_policies": 256,
+      "horizon": 3,
+      "probability": {
+        "denominator": 4096,
+        "numerator": 39
+      }
+    },
+    {
+      "dead_slots": 0,
+      "deficit": 3,
+      "enumerated_policies": 512,
+      "horizon": 3,
+      "probability": {
+        "denominator": 4096,
+        "numerator": 1
+      }
+    },
+    {
+      "dead_slots": 2,
+      "deficit": 2,
+      "enumerated_policies": 64,
+      "horizon": 5,
+      "probability": {
+        "denominator": 1048576,
+        "numerator": 30721
+      }
+    },
+    {
+      "dead_slots": 4,
+      "deficit": 2,
+      "enumerated_policies": 16,
+      "horizon": 6,
+      "probability": {
+        "denominator": 16777216,
+        "numerator": 789841
+      }
+    }
+  ],
+  "independent_renewal_marginals": [
+    {
+      "cases": 1224,
+      "dead_slots": 0
+    },
+    {
+      "cases": 424,
+      "dead_slots": 2
+    },
+    {
+      "cases": 264,
+      "dead_slots": 4
+    }
+  ],
+  "joint_case_count": 36,
+  "joint_cases": [
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 0,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 144304999
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 8,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 161832697
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2125764,
+        "numerator": 1580017
+      },
+      "buffer_slots": 6,
+      "dead_slots": 0,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 1555747
+      },
+      "honest_tail": {
+        "denominator": 531441,
+        "numerator": 262144
+      },
+      "horizon": 8,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 2147483648,
+        "numerator": 825657
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2401514164751985936,
+        "numerator": 438325011448710865
+      },
+      "buffer_slots": 18,
+      "dead_slots": 0,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      },
+      "honest_tail": {
+        "denominator": 150094635296999121,
+        "numerator": 18014398509481984
+      },
+      "horizon": 8,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2713034129613837024914843724864,
+        "numerator": 121619320789480541107838383537
+      },
+      "buffer_slots": 30,
+      "dead_slots": 0,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 8,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 1,
+        "numerator": 0
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 0,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 4581201570193728117993732919
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 24,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 5562195534477148269013189375
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2125764,
+        "numerator": 1580017
+      },
+      "buffer_slots": 6,
+      "dead_slots": 0,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 215814746739685063406899691
+      },
+      "honest_tail": {
+        "denominator": 531441,
+        "numerator": 262144
+      },
+      "horizon": 24,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 256050232114635437979384199
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2401514164751985936,
+        "numerator": 438325011448710865
+      },
+      "buffer_slots": 18,
+      "dead_slots": 0,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 158552965733648380498341
+      },
+      "honest_tail": {
+        "denominator": 150094635296999121,
+        "numerator": 18014398509481984
+      },
+      "horizon": 24,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 177984942988283795876631
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2713034129613837024914843724864,
+        "numerator": 121619320789480541107838383537
+      },
+      "buffer_slots": 30,
+      "dead_slots": 0,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 8771862111754647623
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 24,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 18833052627162840921
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 0,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 389260520420588726504452935576857104840724934651291421039
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 48,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 478501325942948644060625761384733747720328150653483099647
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2125764,
+        "numerator": 1580017
+      },
+      "buffer_slots": 6,
+      "dead_slots": 0,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 23479361856154195218169166586362093883581982439763657047
+      },
+      "honest_tail": {
+        "denominator": 531441,
+        "numerator": 262144
+      },
+      "horizon": 48,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 28755240604519449031873442586302488672361734749880466191
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2401514164751985936,
+        "numerator": 438325011448710865
+      },
+      "buffer_slots": 18,
+      "dead_slots": 0,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 66508884653061644193447643226888443244875646546960875
+      },
+      "honest_tail": {
+        "denominator": 150094635296999121,
+        "numerator": 18014398509481984
+      },
+      "horizon": 48,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 79915627642191785420720205692760677986738769608252591
+      }
+    },
+    {
+      "bound": {
+        "denominator": 2713034129613837024914843724864,
+        "numerator": 121619320789480541107838383537
+      },
+      "buffer_slots": 30,
+      "dead_slots": 0,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 98500923731881185845449368885188239233617885296945
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 48,
+      "pace_slots": 6,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 114920846869971186730404540815578854583468019325403
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 2,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1073741824,
+        "numerator": 33678739
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 209235151
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 8,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 230004931
+      }
+    },
+    {
+      "bound": {
+        "denominator": 172186884,
+        "numerator": 110155585
+      },
+      "buffer_slots": 8,
+      "dead_slots": 2,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 80455
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 2072699
+      },
+      "honest_tail": {
+        "denominator": 43046721,
+        "numerator": 16777216
+      },
+      "horizon": 8,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 2147483648,
+        "numerator": 1095793
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1276263089229960157813776,
+        "numerator": 155324306802786833282497
+      },
+      "buffer_slots": 24,
+      "dead_slots": 2,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      },
+      "honest_tail": {
+        "denominator": 79766443076872509863361,
+        "numerator": 4722366482869645213696
+      },
+      "horizon": 8,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      }
+    },
+    {
+      "bound": {
+        "denominator": 9459765082518139092229325453208531046464,
+        "numerator": 232879421144580539181926862064325350465
+      },
+      "buffer_slots": 40,
+      "dead_slots": 2,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 8,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 1,
+        "numerator": 0
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 2,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 3873164887054121178836585521
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 7444093964100343861314250591
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 24,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4951760157141521099596496896,
+        "numerator": 551902844258920355148753331
+      }
+    },
+    {
+      "bound": {
+        "denominator": 172186884,
+        "numerator": 110155585
+      },
+      "buffer_slots": 8,
+      "dead_slots": 2,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 13767321503557657226848627
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 375344321335927896459906019
+      },
+      "honest_tail": {
+        "denominator": 43046721,
+        "numerator": 16777216
+      },
+      "horizon": 24,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 438303235640036515619061761
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1276263089229960157813776,
+        "numerator": 155324306802786833282497
+      },
+      "buffer_slots": 24,
+      "dead_slots": 2,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 20595973405273932835
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 256110034987328485576309
+      },
+      "honest_tail": {
+        "denominator": 79766443076872509863361,
+        "numerator": 4722366482869645213696
+      },
+      "horizon": 24,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 284888168606006968288101
+      }
+    },
+    {
+      "bound": {
+        "denominator": 9459765082518139092229325453208531046464,
+        "numerator": 232879421144580539181926862064325350465
+      },
+      "buffer_slots": 40,
+      "dead_slots": 2,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 1254185715421
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 12369099296465538367
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 24,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 13229159023774395423
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 2,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 323925545203261403991848035731508542046660067436545449681
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 673902094009138962450731623148436339866802704128707021751
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 48,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 3138550867693340381917894711603833208051177722232017256448,
+        "numerator": 405300320552307987400878282216896043513339576817153710203
+      }
+    },
+    {
+      "bound": {
+        "denominator": 172186884,
+        "numerator": 110155585
+      },
+      "buffer_slots": 8,
+      "dead_slots": 2,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 1670913427948081412496871169286743057399796387049593685
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 49772007026278971286385694831659203673001305216953183999
+      },
+      "honest_tail": {
+        "denominator": 43046721,
+        "numerator": 16777216
+      },
+      "horizon": 48,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 3138550867693340381917894711603833208051177722232017256448,
+        "numerator": 29948097302969623757047367519424145829519531600577485443
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1276263089229960157813776,
+        "numerator": 155324306802786833282497
+      },
+      "buffer_slots": 24,
+      "dead_slots": 2,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 20843739884187852649618810225458827153908231687081
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 167368400480463067528000805118011149884391625172126819
+      },
+      "honest_tail": {
+        "denominator": 79766443076872509863361,
+        "numerator": 4722366482869645213696
+      },
+      "horizon": 48,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 197152772674004748885630226096494883683382466651082391
+      }
+    },
+    {
+      "bound": {
+        "denominator": 9459765082518139092229325453208531046464,
+        "numerator": 232879421144580539181926862064325350465
+      },
+      "buffer_slots": 40,
+      "dead_slots": 2,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1569275433846670190958947355801916604025588861116008628224,
+        "numerator": 16198352442294277812519853731239864559358315
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 234672949653007419499690822487712164144427365104649
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 48,
+      "pace_slots": 8,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 64,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 269299508630426466846698340495518792385224431278401
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 4,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 249108421
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 282527671
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 8,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 1073741824,
+        "numerator": 74515699
+      }
+    },
+    {
+      "bound": {
+        "denominator": 13947137604,
+        "numerator": 7781751697
+      },
+      "buffer_slots": 10,
+      "dead_slots": 4,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 2147483648,
+        "numerator": 421913
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 2723731
+      },
+      "honest_tail": {
+        "denominator": 3486784401,
+        "numerator": 1073741824
+      },
+      "horizon": 8,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 2861401
+      }
+    },
+    {
+      "bound": {
+        "denominator": 678258532403459256228710931216,
+        "numerator": 62198198903782287912680420785
+      },
+      "buffer_slots": 30,
+      "dead_slots": 4,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 8,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 4294967296,
+        "numerator": 1
+      }
+    },
+    {
+      "bound": {
+        "denominator": 18919530165036278184458650906417062092928,
+        "numerator": 317950012874815155047770513922267403329
+      },
+      "buffer_slots": 40,
+      "dead_slots": 4,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 1,
+        "numerator": 0
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 8,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 1,
+        "numerator": 0
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 4,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 4413916182052296052939219793
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 11108493678593653734236680711
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 24,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 6327680345312223450526879793
+      }
+    },
+    {
+      "bound": {
+        "denominator": 13947137604,
+        "numerator": 7781751697
+      },
+      "buffer_slots": 10,
+      "dead_slots": 4,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 76898705852870672348485283
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 621471869966628242126402971
+      },
+      "honest_tail": {
+        "denominator": 3486784401,
+        "numerator": 1073741824
+      },
+      "horizon": 24,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 710665581823421484472944391
+      }
+    },
+    {
+      "bound": {
+        "denominator": 678258532403459256228710931216,
+        "numerator": 62198198903782287912680420785
+      },
+      "buffer_slots": 30,
+      "dead_slots": 4,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 5081523672594311173729
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 403993216651717875163461
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 24,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 444732281833681608401557
+      }
+    },
+    {
+      "bound": {
+        "denominator": 18919530165036278184458650906417062092928,
+        "numerator": 317950012874815155047770513922267403329
+      },
+      "buffer_slots": 40,
+      "dead_slots": 4,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 79228162514264337593543950336,
+        "numerator": 12128031165177685
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 39614081257132168796771975168,
+        "numerator": 17223412996898804855
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 24,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 2475880078570760549798248448,
+        "numerator": 1146917499437085751
+      }
+    },
+    {
+      "bound": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "buffer_slots": 0,
+      "dead_slots": 4,
+      "deficit": 2,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 3138550867693340381917894711603833208051177722232017256448,
+        "numerator": 408446360803242159938111293467142914267237241141695578573
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 1082260398567215959405501387972134848976449130511864998271
+      },
+      "honest_tail": {
+        "denominator": 1,
+        "numerator": 1
+      },
+      "horizon": 48,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 2,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 3138550867693340381917894711603833208051177722232017256448,
+        "numerator": 625108998539052854284583335588486173541537801095707344823
+      }
+    },
+    {
+      "bound": {
+        "denominator": 13947137604,
+        "numerator": 7781751697
+      },
+      "buffer_slots": 10,
+      "dead_slots": 4,
+      "deficit": 4,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 24941685261060025290169649370041807465905822899521053051
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 101581603404639778957312833912443133866947921853757049831
+      },
+      "honest_tail": {
+        "denominator": 3486784401,
+        "numerator": 1073741824
+      },
+      "horizon": 48,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 118824678912217006572191288345357275768565414578035232501
+      }
+    },
+    {
+      "bound": {
+        "denominator": 678258532403459256228710931216,
+        "numerator": 62198198903782287912680420785
+      },
+      "buffer_slots": 30,
+      "dead_slots": 4,
+      "deficit": 8,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 7230644814399160600796230585914359727444464062108387
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 407475637531300693899276244277371352761436847998439899
+      },
+      "honest_tail": {
+        "denominator": 42391158275216203514294433201,
+        "numerator": 1237940039285380274899124224
+      },
+      "horizon": 48,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 16,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 3138550867693340381917894711603833208051177722232017256448,
+        "numerator": 234048300148659585166362483560652506334681342389192453
+      }
+    },
+    {
+      "bound": {
+        "denominator": 18919530165036278184458650906417062092928,
+        "numerator": 317950012874815155047770513922267403329
+      },
+      "buffer_slots": 40,
+      "dead_slots": 4,
+      "deficit": 12,
+      "fixed_maximum_overlap_probability": {
+        "denominator": 1569275433846670190958947355801916604025588861116008628224,
+        "numerator": 117535371750415579382532831372541183761209418859
+      },
+      "fixed_minimum_overlap_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 547774858111916330833349059691395188103399432982561
+      },
+      "honest_tail": {
+        "denominator": 147808829414345923316083210206383297601,
+        "numerator": 1329227995784915872903807060280344576
+      },
+      "horizon": 48,
+      "pace_slots": 10,
+      "renewal_exponential_factor": {
+        "denominator": 295245,
+        "numerator": 262144
+      },
+      "resource_exponential_factor_per_tick": {
+        "denominator": 16,
+        "numerator": 17
+      },
+      "resource_tail": {
+        "denominator": 128,
+        "numerator": 1
+      },
+      "worst_adaptive_coupling_probability": {
+        "denominator": 6277101735386680763835789423207666416102355444464034512896,
+        "numerator": 616759133969455456071713822985610804343545829103941
+      }
+    }
+  ],
+  "native_common_prefix_proved": false,
+  "native_execution": false,
+  "pathwise_checks": {
+    "accepted_finite_schedules": 2566,
+    "checked_before_after_cuts": 161112,
+    "outside_envelope_schedules": 701,
+    "scope": "through the last supplied completion only"
+  },
+  "physical_parameters_measured": false,
+  "premise_refusals": [
+    "renewal progress premise fails",
+    "resource/progress rate premise fails",
+    "geometric moment diverges"
+  ],
+  "production_activation": false,
+  "qualification": "HOLD_NO_GO",
+  "quantum_cost_model_calibrated": false,
+  "schema": "trnm-conditional-pacer-resource-bridge-experiment-v1",
+  "scope": "All adaptive couplings of stated Bernoulli marginals, finite horizons; theorem bound is conditional infinite-horizon mathematics only",
+  "source_sha256": "096debf0e1e4bf669d1c53168193246058c3fc17fda19a193ce085bf80dd53cb",
+  "status": "EXACT_FINITE_ABSTRACT_CHECKS_PASS"
+}

@@ -1,0 +1,247 @@
+{
+  "actual_journal_source_definition": {
+    "identity": {
+      "bytes": 42158,
+      "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+  },
+  "added_paths": [
+    "hia/tests/worker_journal_original_v3.py",
+    "hia/platform/worker_profiles_current_v1/install_current_journal_v3.py"
+  ],
+  "all_input_bytes_modes_frames_unchanged": true,
+  "candidate_bytes_modes_unchanged": true,
+  "candidate_manifest": {
+    "identity": {
+      "bytes": 1094,
+      "sha256": "1944e8fd5b41148d6797684293ed96a124b9e59bb66ea7e9fac49300b4ea19ab"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/preparation-r1/candidate-files.json"
+  },
+  "candidate_root": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/candidate-r1",
+  "cargo_executed": false,
+  "combined_with_B_journal_source_change_count": 7,
+  "current_source_or_index_written": false,
+  "exact_new_to_previous_to_original_source_inverse": {
+    "complete_inverse_verified": true,
+    "current": {
+      "bytes": 42158,
+      "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+    },
+    "functional_equivalence_claim": false,
+    "original": {
+      "bytes": 11258,
+      "sha256": "7a9cb50d12fdfbffcf990cb8cbd896e4c1888d60226a64f9c0681bca47193d08"
+    },
+    "previous": {
+      "bytes": 17316,
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    "retained_generic_prefix": {
+      "bytes": 9343,
+      "sha256": "dbd0beae2f3b4bd910a48a6c2cf140432bca0b41e4d5840cbb53bc9b730abee0"
+    },
+    "retained_three_directory_sync_tests": {
+      "bytes": 3798,
+      "sha256": "7a2b0b344003773e60cdb80d960b42f1eff62fdd78b15af13dbaca9d2b899284"
+    }
+  },
+  "expected_added_test_roster": [
+    "worker_journal::task_identity_optimistic_commit_tests::blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "worker_journal::task_identity_optimistic_commit_tests::failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "worker_journal::task_identity_optimistic_commit_tests::directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "worker_journal::task_identity_optimistic_commit_tests::replaced_snapshot_lock_inode_is_refused_before_publication",
+    "worker_journal::task_identity_optimistic_commit_tests::state_recheck_requires_exact_bytes_and_the_original_inode",
+    "worker_journal::task_identity_optimistic_commit_tests::prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "worker_journal::task_identity_optimistic_commit_tests::one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry"
+  ],
+  "extracted_pure_inverse_definitions_evaluated": true,
+  "git_executed": false,
+  "interface": {
+    "identity": {
+      "bytes": 4294,
+      "sha256": "671c05f0b1827dd7532ea46be3a39ff7ba9def2e77c7cf3ec73bf1f1bbcbff09"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/preparation-r1/interface.json"
+  },
+  "journal_original_v2_module_imported": false,
+  "native_entry_executed": false,
+  "preserved_definitions": [
+    {
+      "changed_functions": [
+        "source_union"
+      ],
+      "path": "hia/platform/worker_profiles_current_v1/common.py",
+      "preserved_functions_and_classes": [
+        "require",
+        "identity",
+        "read",
+        "write",
+        "save",
+        "history",
+        "native_domain",
+        "unchanged_archive",
+        "verify_generated"
+      ],
+      "whole_file_inverse_exact": true
+    },
+    {
+      "changed_functions": [
+        "expected_roster",
+        "source_preservation"
+      ],
+      "path": "hia/platform/worker_profiles_current_v1/qualification_common.py",
+      "preserved_functions_and_classes": [
+        "identity",
+        "read",
+        "file_identity",
+        "save",
+        "sources",
+        "Commands",
+        "features",
+        "selected_environment",
+        "fixed_toolchain",
+        "baseline_report",
+        "restore_adapter",
+        "archive_members",
+        "object_archive_binding",
+        "production_contract",
+        "native_snapshot",
+        "ordinary_mapping",
+        "native_regions",
+        "decision_selection_inspection",
+        "inspect"
+      ],
+      "whole_file_inverse_exact": true
+    },
+    {
+      "changed_functions": [
+        "source_map"
+      ],
+      "path": "hia/platform/worker_decisions/static_build.py",
+      "preserved_functions_and_classes": [
+        "require",
+        "identity",
+        "save",
+        "command",
+        "build",
+        "required_symbols",
+        "inspect_linked_text",
+        "install"
+      ],
+      "whole_file_inverse_exact": true
+    },
+    {
+      "changed_functions": [
+        "source_map"
+      ],
+      "path": "hia/platform/worker_clock/static_build.py",
+      "preserved_functions_and_classes": [
+        "identity",
+        "command",
+        "object_record",
+        "build",
+        "_at",
+        "_libc_target",
+        "inspect_linked_text",
+        "install"
+      ],
+      "whole_file_inverse_exact": true
+    }
+  ],
+  "products_executed": false,
+  "retained_inputs": {
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/original-sources/hia/platform/worker_clock/static_build.py": {
+      "identity": {
+        "bytes": 17800,
+        "sha256": "8b7472d51708b9ae5e1a4c543d2ccf23ca22cf80158c6dd78804bac2adadc6b0"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/original-sources/hia/platform/worker_decisions/static_build.py": {
+      "identity": {
+        "bytes": 26535,
+        "sha256": "b7c84f4d6a0df74f40583324eea5cbeb3850de9c3b7ec5ea6d28f6676902607d"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/original-sources/hia/platform/worker_profiles_current_v1/qualification_common.py": {
+      "identity": {
+        "bytes": 24316,
+        "sha256": "b3fb6ee7e3b860168091837926cd2fce09610ff54173497f4b7eeb8531092c70"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/original-sources/hia/tests/worker_journal_original_v2.py": {
+      "identity": {
+        "bytes": 5548,
+        "sha256": "ad1c489432e54c57377ec08892dc1952bda929bc211122512e3d01c3af84d24f"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/original-sources/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "identity": {
+        "bytes": 17316,
+        "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/result.json": {
+      "identity": {
+        "bytes": 57550,
+        "sha256": "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d"
+      },
+      "mode": 384
+    },
+    "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/common.py": {
+      "identity": {
+        "bytes": 5484,
+        "sha256": "2c1f2f22be589c2e1b6cacb62b3948da131eacca16ed23719261dffb55fd2491"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+      "identity": {
+        "bytes": 42158,
+        "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/result.json": {
+      "identity": {
+        "bytes": 11823,
+        "sha256": "17d1d1de154f53f86e4c7f38a85309904aa86513e4fc785e62a54c44106cabde"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/source-inverse.json": {
+      "identity": {
+        "bytes": 35997,
+        "sha256": "52f3bce260a3b761fd02e272f034d630cd85e0e6fb90255bde573b45c3296f61"
+      },
+      "mode": 420
+    },
+    "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/test-roster.json": {
+      "identity": {
+        "bytes": 992,
+        "sha256": "0e6e72344ec8606ce995bf11e5d7dda3745b21efe78b0019908e804e81646750"
+      },
+      "mode": 420
+    }
+  },
+  "rust_tests_executed": 0,
+  "schema": "trnm.worker-journal-transition.source-definition.v1",
+  "six_source_asts_valid": true,
+  "source_candidate_count": 6,
+  "source_diff": {
+    "identity": {
+      "bytes": 47250,
+      "sha256": "1744285595f14384dd27b858a964ae8f993ef50c5255c8b4bb68e66866cb866d"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/preparation-r1/source.diff"
+  },
+  "source_modules_imported": false,
+  "source_reader_root_api_pending_actual_installed_root": true,
+  "status": "SOURCE_DEFINITIONS_PREPARED_NOT_INSTALLED_OR_QUALIFIED"
+}

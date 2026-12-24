@@ -1,0 +1,64 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 24468428,
+    "sha256": "1bf469e3d83941bc8d236a215dd428422084b6ae547b6cc235f7f4201d0c1eb9"
+  },
+  "bytes": 24468428,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/read-hia-composition-handoff-v1/complete-evidence/read-hia-composition-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 24.655910918023437,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 50519,
+  "maximum_part_bytes": 67108864,
+  "members": 64532,
+  "members_manifest": {
+    "bytes": 323208,
+    "path": "read-hia-composition-complete-evidence.members.json.xz",
+    "sha256": "ec40ea0c3b34bf221b3cf81f3b772f5838252985687fbe04125e84cc04f2027c"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 34744030768,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "1bf469e3d83941bc8d236a215dd428422084b6ae547b6cc235f7f4201d0c1eb9",
+  "source_roots": [
+    "changed-source",
+    "isolated-lane-origin",
+    "previous-read-source",
+    "read-hia-composer-bootstrap-v2",
+    "read-hia-composition-author-v1",
+    "read-hia-emitter-bootstrap-v1-failed",
+    "read-hia-qualification-v1",
+    "read-hia-validator-bootstrap-v1",
+    "runtime-receipts"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 24468428,
+      "path": "read-hia-composition-complete-evidence.tar.xz.part-00",
+      "sha256": "1bf469e3d83941bc8d236a215dd428422084b6ae547b6cc235f7f4201d0c1eb9"
+    }
+  ],
+  "unique_regular_payloads": 753,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

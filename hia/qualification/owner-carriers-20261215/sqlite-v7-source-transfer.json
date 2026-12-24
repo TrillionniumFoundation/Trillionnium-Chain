@@ -1,0 +1,1536 @@
+{
+  "all_members_checked": 779,
+  "base_commit": "721950c904be822655c597293fcdc355a6e0c75c",
+  "builds": [
+    {
+      "artifact_sha256": "4f0c1fa0a9175aaad325770a14297739dfa4529c147c11cb21c40e420ee78818",
+      "mapped_sources": {
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/components.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/components.json",
+          "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_append_v2/append.hepta",
+          "sha256": "ddeee2151c4d03f5043d76a058fb253bd30395813bee2c8fe1308abc1aa7f996"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_checked_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_checked_append_v2/append.hepta",
+          "sha256": "d805cd9e609d0fd680b35abfc9e5aabfaf63b0d5606ed60993ef1391dbddf2df"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+          "sha256": "9a33b3fb7325157f45d8e10ac116ba77ffb5e1d88c3b53ec6ce3e7a72a7c8cfc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+          "sha256": "67ad6873e3e7625506d793fba7f393dd94a9a5eff5307d3300701c2fe7666160"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+          "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+          "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_observation_v2/observation.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_observation_v2/observation.hepta",
+          "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/append_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+          "sha256": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/bindings.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/bindings.json",
+          "sha256": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/build.py",
+          "sha256": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+          "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/link_readback.py",
+          "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/owner.hepta",
+          "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/append.hepta",
+          "sha256": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/build.py",
+          "sha256": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/carrier.c",
+          "sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/observer.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/observer.c",
+          "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/owner.hepta",
+          "sha256": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.json",
+          "sha256": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.py",
+          "sha256": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/build.py",
+          "sha256": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/carrier.c",
+          "sha256": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/fixture_host.py",
+          "sha256": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/held_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+          "sha256": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+          "sha256": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/README.md": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/README.md",
+          "sha256": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/api.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/api.h",
+          "sha256": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py",
+          "sha256": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.json",
+          "sha256": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.py",
+          "sha256": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/build.py",
+          "sha256": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta",
+          "sha256": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S",
+          "sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta",
+          "sha256": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/component-fragment.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/component-fragment.json",
+          "sha256": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emission.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emission.py",
+          "sha256": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emit_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emit_host.py",
+          "sha256": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/exports.map": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/exports.map",
+          "sha256": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/fixture_host.py",
+          "sha256": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/link_readback.py",
+          "sha256": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/observer_readback.py",
+          "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/qualify.py",
+          "sha256": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+          "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+          "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+          "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+          "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+          "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/codec/json_primitives.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/codec/json_primitives.hepta",
+          "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/control_plane/core.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/control_plane/core.hepta",
+          "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_event_codec_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_event_codec_v2.hepta",
+          "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_journal_append_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_journal_append_v2.hepta",
+          "sha256": "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+          "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_intent_v2.hepta",
+          "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_local_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_local_v2.hepta",
+          "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_payment_v2.hepta",
+          "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+          "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+          "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_verified_v2.hepta",
+          "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/export_row_validate.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/export_row_validate.hepta",
+          "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/reserved_namespace.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/reserved_namespace.hepta",
+          "sha256": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/verification/closed_round.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/verification/closed_round.hepta",
+          "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/locked_cargo_target.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/locked_cargo_target.py",
+          "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_event_root_v2_reference.rs",
+          "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_replay_dispatch_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+          "sha256": "609acb11d2ee596b872127301653899f3b79700338cd639d7e44682f9ef03aa1"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+          "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v4_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+          "sha256": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_event_root_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_event_root_v2.py",
+          "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_dispatch_v2.py",
+          "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_local_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_local_v2.py",
+          "sha256": "fd84a29fb732dbd4b072323077e278049a07f50231c833d2e2ac59d35b35bfcc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v2.py",
+          "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v4.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v4.py",
+          "sha256": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+          "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o",
+          "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o",
+          "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o",
+          "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+        }
+      },
+      "new_runtime_execution_performed_by_transfer": false,
+      "profile": "direct-plain",
+      "receipt": {
+        "bytes": 61690,
+        "sha256": "db62b2a9fa1c3489bf7b9b2e793fab4ecae674cbdf4ff5176559bd67a4ba84ce"
+      }
+    },
+    {
+      "artifact_sha256": "b31353923ee2cff7603fda8dce97c6288a6bfce4228209e4939a4de3e2869343",
+      "mapped_sources": {
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/components.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/components.json",
+          "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_append_v2/append.hepta",
+          "sha256": "ddeee2151c4d03f5043d76a058fb253bd30395813bee2c8fe1308abc1aa7f996"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_checked_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_checked_append_v2/append.hepta",
+          "sha256": "d805cd9e609d0fd680b35abfc9e5aabfaf63b0d5606ed60993ef1391dbddf2df"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+          "sha256": "9a33b3fb7325157f45d8e10ac116ba77ffb5e1d88c3b53ec6ce3e7a72a7c8cfc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+          "sha256": "67ad6873e3e7625506d793fba7f393dd94a9a5eff5307d3300701c2fe7666160"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+          "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+          "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_observation_v2/observation.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_observation_v2/observation.hepta",
+          "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/append_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+          "sha256": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/bindings.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/bindings.json",
+          "sha256": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/build.py",
+          "sha256": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+          "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/link_readback.py",
+          "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/owner.hepta",
+          "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/append.hepta",
+          "sha256": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/build.py",
+          "sha256": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/carrier.c",
+          "sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/observer.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/observer.c",
+          "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/owner.hepta",
+          "sha256": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.json",
+          "sha256": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.py",
+          "sha256": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/build.py",
+          "sha256": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/carrier.c",
+          "sha256": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/fixture_host.py",
+          "sha256": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/held_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+          "sha256": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+          "sha256": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/README.md": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/README.md",
+          "sha256": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/api.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/api.h",
+          "sha256": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py",
+          "sha256": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.json",
+          "sha256": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.py",
+          "sha256": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/build.py",
+          "sha256": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta",
+          "sha256": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S",
+          "sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta",
+          "sha256": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/component-fragment.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/component-fragment.json",
+          "sha256": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emission.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emission.py",
+          "sha256": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emit_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emit_host.py",
+          "sha256": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/exports.map": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/exports.map",
+          "sha256": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/fixture_host.py",
+          "sha256": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/link_readback.py",
+          "sha256": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/observer_readback.py",
+          "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/qualify.py",
+          "sha256": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+          "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+          "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+          "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+          "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+          "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/codec/json_primitives.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/codec/json_primitives.hepta",
+          "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/control_plane/core.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/control_plane/core.hepta",
+          "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_event_codec_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_event_codec_v2.hepta",
+          "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_journal_append_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_journal_append_v2.hepta",
+          "sha256": "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+          "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_intent_v2.hepta",
+          "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_local_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_local_v2.hepta",
+          "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_payment_v2.hepta",
+          "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+          "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+          "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_verified_v2.hepta",
+          "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/export_row_validate.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/export_row_validate.hepta",
+          "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/reserved_namespace.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/reserved_namespace.hepta",
+          "sha256": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/verification/closed_round.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/verification/closed_round.hepta",
+          "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/locked_cargo_target.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/locked_cargo_target.py",
+          "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_event_root_v2_reference.rs",
+          "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_replay_dispatch_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+          "sha256": "609acb11d2ee596b872127301653899f3b79700338cd639d7e44682f9ef03aa1"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+          "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v4_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+          "sha256": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_event_root_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_event_root_v2.py",
+          "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_dispatch_v2.py",
+          "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_local_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_local_v2.py",
+          "sha256": "fd84a29fb732dbd4b072323077e278049a07f50231c833d2e2ac59d35b35bfcc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v2.py",
+          "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v4.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v4.py",
+          "sha256": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+          "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o",
+          "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o",
+          "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o",
+          "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+        }
+      },
+      "new_runtime_execution_performed_by_transfer": false,
+      "profile": "direct-observed",
+      "receipt": {
+        "bytes": 65119,
+        "sha256": "11490bafc99a657b28ee3a4fa9d81bc9dbf9761736b4c895b15edb12540e5cc6"
+      }
+    },
+    {
+      "artifact_sha256": "5e7b9fa29a45f733467b30f9c0469cca37e28f497f72de3a5d7369432c168b4f",
+      "mapped_sources": {
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/components.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/components.json",
+          "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_append_v2/append.hepta",
+          "sha256": "ddeee2151c4d03f5043d76a058fb253bd30395813bee2c8fe1308abc1aa7f996"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_checked_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_checked_append_v2/append.hepta",
+          "sha256": "d805cd9e609d0fd680b35abfc9e5aabfaf63b0d5606ed60993ef1391dbddf2df"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+          "sha256": "9a33b3fb7325157f45d8e10ac116ba77ffb5e1d88c3b53ec6ce3e7a72a7c8cfc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+          "sha256": "67ad6873e3e7625506d793fba7f393dd94a9a5eff5307d3300701c2fe7666160"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+          "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+          "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_observation_v2/observation.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_observation_v2/observation.hepta",
+          "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/append_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+          "sha256": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/bindings.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/bindings.json",
+          "sha256": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/build.py",
+          "sha256": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+          "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/link_readback.py",
+          "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/owner.hepta",
+          "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/append.hepta",
+          "sha256": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/build.py",
+          "sha256": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/carrier.c",
+          "sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/observer.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/observer.c",
+          "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/owner.hepta",
+          "sha256": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.json",
+          "sha256": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.py",
+          "sha256": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/build.py",
+          "sha256": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/carrier.c",
+          "sha256": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/fixture_host.py",
+          "sha256": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/held_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+          "sha256": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+          "sha256": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/README.md": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/README.md",
+          "sha256": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/api.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/api.h",
+          "sha256": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py",
+          "sha256": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.json",
+          "sha256": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.py",
+          "sha256": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/build.py",
+          "sha256": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta",
+          "sha256": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S",
+          "sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta",
+          "sha256": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/component-fragment.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/component-fragment.json",
+          "sha256": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emission.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emission.py",
+          "sha256": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emit_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emit_host.py",
+          "sha256": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/exports.map": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/exports.map",
+          "sha256": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/fixture_host.py",
+          "sha256": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/link_readback.py",
+          "sha256": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/observer_readback.py",
+          "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/qualify.py",
+          "sha256": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+          "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+          "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+          "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+          "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+          "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/codec/json_primitives.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/codec/json_primitives.hepta",
+          "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/control_plane/core.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/control_plane/core.hepta",
+          "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_event_codec_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_event_codec_v2.hepta",
+          "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_journal_append_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_journal_append_v2.hepta",
+          "sha256": "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+          "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_intent_v2.hepta",
+          "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_local_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_local_v2.hepta",
+          "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_payment_v2.hepta",
+          "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+          "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+          "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_verified_v2.hepta",
+          "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/export_row_validate.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/export_row_validate.hepta",
+          "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/reserved_namespace.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/reserved_namespace.hepta",
+          "sha256": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/verification/closed_round.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/verification/closed_round.hepta",
+          "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/locked_cargo_target.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/locked_cargo_target.py",
+          "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_event_root_v2_reference.rs",
+          "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_replay_dispatch_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+          "sha256": "609acb11d2ee596b872127301653899f3b79700338cd639d7e44682f9ef03aa1"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+          "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v4_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+          "sha256": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_event_root_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_event_root_v2.py",
+          "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_dispatch_v2.py",
+          "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_local_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_local_v2.py",
+          "sha256": "fd84a29fb732dbd4b072323077e278049a07f50231c833d2e2ac59d35b35bfcc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v2.py",
+          "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v4.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v4.py",
+          "sha256": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+          "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o",
+          "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o",
+          "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o",
+          "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+        }
+      },
+      "new_runtime_execution_performed_by_transfer": false,
+      "profile": "selfhost-plain",
+      "receipt": {
+        "bytes": 38185,
+        "sha256": "1e048fda37fb40c4963ddb6f0f0286086c9687c492a442dfccfcee7a4981f5b3"
+      }
+    },
+    {
+      "artifact_sha256": "6ce0635d57d7e387f9a87d9f95cb97344bd0603be3b47871ac81251131568299",
+      "mapped_sources": {
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/components.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/components.json",
+          "sha256": "a55cb804210dcfbf75120497cdc57960148f6e7223ffdabdfadfd95eb5c040c9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_append_v2/append.hepta",
+          "sha256": "ddeee2151c4d03f5043d76a058fb253bd30395813bee2c8fe1308abc1aa7f996"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_checked_append_v2/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_checked_append_v2/append.hepta",
+          "sha256": "d805cd9e609d0fd680b35abfc9e5aabfaf63b0d5606ed60993ef1391dbddf2df"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+          "sha256": "9a33b3fb7325157f45d8e10ac116ba77ffb5e1d88c3b53ec6ce3e7a72a7c8cfc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+          "sha256": "67ad6873e3e7625506d793fba7f393dd94a9a5eff5307d3300701c2fe7666160"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+          "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+          "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_observation_v2/observation.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_observation_v2/observation.hepta",
+          "sha256": "85adb9ec600f58824ad9ba5659ea3694a4c7c9b1dfe44c8bbcd4486d5cb836d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/append_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+          "sha256": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/bindings.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/bindings.json",
+          "sha256": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/build.py",
+          "sha256": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+          "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/link_readback.py",
+          "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/owner.hepta",
+          "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/append.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/append.hepta",
+          "sha256": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/build.py",
+          "sha256": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/carrier.c",
+          "sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/observer.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/observer.c",
+          "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/owner.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/owner.hepta",
+          "sha256": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.json",
+          "sha256": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.py",
+          "sha256": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/build.py",
+          "sha256": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/carrier.c": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/carrier.c",
+          "sha256": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/fixture_host.py",
+          "sha256": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/held_binding.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+          "sha256": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+          "sha256": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/README.md": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/README.md",
+          "sha256": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/api.h": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/api.h",
+          "sha256": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py",
+          "sha256": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.json",
+          "sha256": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.py",
+          "sha256": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/build.py",
+          "sha256": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta",
+          "sha256": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S",
+          "sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta",
+          "sha256": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/component-fragment.json": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/component-fragment.json",
+          "sha256": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emission.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emission.py",
+          "sha256": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emit_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emit_host.py",
+          "sha256": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/exports.map": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/exports.map",
+          "sha256": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/fixture_host.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/fixture_host.py",
+          "sha256": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/link_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/link_readback.py",
+          "sha256": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/observer_readback.py",
+          "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/qualify.py",
+          "sha256": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_path_preflight_v2/preflight.hepta",
+          "sha256": "0c526a804cb00631c717799fff10441862013c6e28876a5e20aec6c0938619f0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_admitted_v2/snapshot.hepta",
+          "sha256": "ada6b4981d0cec45f6f6dd0f618011952662eea7952ec82c67196b44a3a71690"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_checked_v2/snapshot.hepta",
+          "sha256": "63d377f8a17ea498a81459ab03eaff8b691f6be19a4a25bcf22104fd18372d43"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+          "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_v2/snapshot.hepta",
+          "sha256": "6ca6ea5a1972cc9e4427d6710ad2b9ef3c6f661dde1b147940420a97663f6f49"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+          "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/codec/json_primitives.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/codec/json_primitives.hepta",
+          "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/control_plane/core.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/control_plane/core.hepta",
+          "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/crypto/sha256_stream.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/crypto/sha256_stream.hepta",
+          "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_event_codec_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_event_codec_v2.hepta",
+          "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_journal_append_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_journal_append_v2.hepta",
+          "sha256": "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+          "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_intent_v2.hepta",
+          "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_local_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_local_v2.hepta",
+          "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_payment_v2.hepta",
+          "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_prepare_v2.hepta",
+          "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_settlement_v2.hepta",
+          "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_verified_v2.hepta",
+          "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/export_row_validate.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/export_row_validate.hepta",
+          "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/state_import/reserved_namespace.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/state_import/reserved_namespace.hepta",
+          "sha256": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/verification/closed_round.hepta": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/verification/closed_round.hepta",
+          "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/locked_cargo_target.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/locked_cargo_target.py",
+          "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_event_root_v2_reference.rs",
+          "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_replay_dispatch_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+          "sha256": "609acb11d2ee596b872127301653899f3b79700338cd639d7e44682f9ef03aa1"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v2_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+          "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v4_reference.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+          "sha256": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_event_root_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_event_root_v2.py",
+          "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_dispatch_v2.py",
+          "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_local_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_local_v2.py",
+          "sha256": "fd84a29fb732dbd4b072323077e278049a07f50231c833d2e2ac59d35b35bfcc"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v2.py",
+          "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v4.py": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v4.py",
+          "sha256": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+          "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/provider.o",
+          "sha256": "07022f3e9db25cec3667f4349b41200d476fbf7ebc5aca320e8ee6d9559516b6"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/sqlite.o",
+          "sha256": "5e0219330050b233bccb25c33700a2f5806097109917bbbc3a4f857e7ef15b5f"
+        },
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o": {
+          "current": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v7/normal-fresh02/provider/witness.o",
+          "sha256": "aefd87df014bb55af5df02e884e70d223d377dbdc9c7c9e5123a9e506121add1"
+        }
+      },
+      "new_runtime_execution_performed_by_transfer": false,
+      "profile": "selfhost-observed",
+      "receipt": {
+        "bytes": 41587,
+        "sha256": "0b84daa25feeecf2d58dfdd291f76d31eb790fd6649bce5eaf263e1b6ce0c5c9"
+      }
+    }
+  ],
+  "frozen_dependency_pins_checked": 21,
+  "native_invocations_retained": 52,
+  "new_runtime_execution_performed_by_transfer": false,
+  "normal_receipt": {
+    "bytes": 526620,
+    "sha256": "7b0def21b135c4430d4955f6c98468833410fd965b38e527ae1b6e14c29a0d9f"
+  },
+  "normal_sources": {
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.json": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.json",
+      "sha256": "9a33b3fb7325157f45d8e10ac116ba77ffb5e1d88c3b53ec6ce3e7a72a7c8cfc"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/binding.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/binding.py",
+      "sha256": "67ad6873e3e7625506d793fba7f393dd94a9a5eff5307d3300701c2fe7666160"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/fenced_binding.hepta",
+      "sha256": "9ff9595236302502ec6d4415f3813895b426938e0ceeea10addb7f372bdbcbfb"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_held_snapshot_v3/snapshot.hepta",
+      "sha256": "5470f9a3d8044dac31207453bcfc708e6fa5d453c4e654625f23bba5b48f6fac"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/append_binding.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/append_binding.hepta",
+      "sha256": "3cac7a9a6c365ace9c023984780256b3ea782678aca5d6ff99b831e6c219cd0f"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/bindings.json": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/bindings.json",
+      "sha256": "52a73cceebc7f5853b230e76744fc98cf24600c532e791d0dc990fe2f2ee1a33"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/build.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/build.py",
+      "sha256": "2f2946f699250131c46fe5d7246a8b9ba32d24d360853a1abca3386248c1a8d3"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta",
+      "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v2/link_readback.py",
+      "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/append.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/append.hepta",
+      "sha256": "f24144567db4ae5691369519de4ee60d3e3d99c790340ef3c357100364552b6c"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/build.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/build.py",
+      "sha256": "86c6f52d7e194e4bcbac304bfeac2a58db7c99e4c22d20de056ed91962cbdc0b"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/carrier.c": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/carrier.c",
+      "sha256": "a090fca859aa2b7970dd3016a2ed9f422a1ebe57bc7adf3586117d13d2f4e203"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/observer.c": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/observer.c",
+      "sha256": "7998e44f1f8944a6fdcbf7ef9f003e35bc0295540e0ee536cfaa4ee26cccb944"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v3/owner.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v3/owner.hepta",
+      "sha256": "54a4fddb5911b86603ab145dc7be15bd2c60295f1a11e9570e598c751aee49aa"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.json": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.json",
+      "sha256": "24990dc1fbdebf751735499c2f2166f81ea4f6b0bda9ef093e06a6494291d890"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/binding.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/binding.py",
+      "sha256": "8b6b53423a4bbbaa7a6f358c734920ba868d500a24761b710e75fd8ea2a9348f"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/build.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/build.py",
+      "sha256": "691f0b3d61f5c16ceb8ee97a0d47ddfb861c75463d8fa16aaa0d80800a018976"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/carrier.c": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/carrier.c",
+      "sha256": "7d22bf687608677dc2d6e2b7a393c3ccffbe8ade1d574587a749b138b65fb844"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/fixture_host.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/fixture_host.py",
+      "sha256": "56d905a3d6ce763430d3222a4b3e50aee8275abef4444b06560c97a870732c25"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/held_binding.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/held_binding.hepta",
+      "sha256": "c5832be5802d2e7be3017a93c249938439969eee3ee7e8d53579f27e13390b90"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v4/snapshot.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v4/snapshot.hepta",
+      "sha256": "ad222bd33ae120b1521f7dae6c43ed9547b1aec396772c9460fc3b0cfdccf89b"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/README.md": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/README.md",
+      "sha256": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/api.h": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/api.h",
+      "sha256": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py",
+      "sha256": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.json": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.json",
+      "sha256": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/binding.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/binding.py",
+      "sha256": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/build.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/build.py",
+      "sha256": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta",
+      "sha256": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S",
+      "sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta",
+      "sha256": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/component-fragment.json": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/component-fragment.json",
+      "sha256": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emission.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emission.py",
+      "sha256": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/emit_host.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/emit_host.py",
+      "sha256": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/exports.map": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/exports.map",
+      "sha256": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/fixture_host.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/fixture_host.py",
+      "sha256": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/link_readback.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/link_readback.py",
+      "sha256": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/observer_readback.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/observer_readback.py",
+      "sha256": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_owner_v7/qualify.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_owner_v7/qualify.py",
+      "sha256": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/generation_sqlite_snapshot_fenced_v2/snapshot.hepta",
+      "sha256": "3575ceea8811b3a8234fa6bb5f5bcdf22218cc12339dcc0c688bdb98cc45199a"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/platform/model_state_owner/authoring/structured_ssa.py",
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_journal_append_v2.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_journal_append_v2.hepta",
+      "sha256": "fa10a7b17cf5f778dc27858b654f2a0c8f652a672c492ce97aff3c4c470d94c5"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/src/service_settlement/generation_replay_dispatch_v2.hepta",
+      "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/locked_cargo_target.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/locked_cargo_target.py",
+      "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_event_root_v2_reference.rs",
+      "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_replay_dispatch_v2_reference.rs": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_replay_dispatch_v2_reference.rs",
+      "sha256": "609acb11d2ee596b872127301653899f3b79700338cd639d7e44682f9ef03aa1"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v2_reference.rs": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v2_reference.rs",
+      "sha256": "ee7d4305761a2023c3aeebfdef7a88ba006b00dd94f93efb38a7f3af3bb92916"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_owner_v4_reference.rs": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/rust_generation_sqlite_owner_v4_reference.rs",
+      "sha256": "06134e7b7d4169eb63c2f5127a1001af25d3fee89d66ba417e9bbfad9efbcfe2"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_event_root_v2.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_event_root_v2.py",
+      "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_dispatch_v2.py",
+      "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_replay_local_v2.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_replay_local_v2.py",
+      "sha256": "fd84a29fb732dbd4b072323077e278049a07f50231c833d2e2ac59d35b35bfcc"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v2.py",
+      "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/test_settlement_generation_sqlite_owner_v4.py": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/hia/tests/test_settlement_generation_sqlite_owner_v4.py",
+      "sha256": "137b7c46df1b14ed9f6e13eb163559c1aed5887fe3678ee0a77e03c9ad0a1152"
+    },
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "current": "/var/tmp/trnm-hia-8163ac.7orqat23/integration-source/trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+      "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+    }
+  },
+  "original_raw_record_repack": {
+    "index": "hia/platform/generation_sqlite_owner_v7/qualification/raw-repack.json",
+    "original_bytes_preserved": true,
+    "records": 12,
+    "runtime_source_modified": false
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.generation-owner-v7-source-transfer.v1",
+  "source_archive": {
+    "bytes": 870462,
+    "sha256": "bf3375920fa77b4cd5f8551e4cfaa58c831d326d7b89e512e73585f8aac36f69"
+  },
+  "source_roster": {
+    "bytes": 192866,
+    "sha256": "e9867f7dd3f207d90c90c0bdf31973df39dec78679233288ed9efea56e0aadf1"
+  },
+  "whole_chain_native": false
+}

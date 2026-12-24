@@ -1,0 +1,204 @@
+{
+  "all_inputs_unchanged": true,
+  "archive": {
+    "bytes": 6713628,
+    "sha256": "0236796e806c33af986be4638691cc806f197643e9af44736c20d135c011ba6f"
+  },
+  "archive_readback_verified": true,
+  "cargo_elf_aliases": 11,
+  "deterministic_format": "Sorted PAX tar; uid/gid/mtime 0; empty owner names; 0644 or ELF 0755; xz preset 6",
+  "final_consumer": {
+    "commands": 25,
+    "native_entries": 3,
+    "retained_retry_function_sha256": {
+      "backoff_delay_ms": "ed611f7d990784c9e61613fb2d2de7561e6bd757935115b565893b0a8d797ae9",
+      "exp_backoff_delay_ms": "854825ac33b32aac4e39a9efd6db189c6c417f8c483b06efcae76348b46ed5e0",
+      "run_adapter_with_retry_inner": "a9f9be72f1a05a715a20845b18dcba9ac4d336d4f3a793868b9eec29e741ecbf",
+      "run_llm_adapter_with_retry_inner": "278a982430279ac180dca6c0d104a73b347053b4a710c92701711ef4b483162c"
+    },
+    "selected_only_tests": [
+      "assigned::tests::native_assigned_decision_matches_original_precedence_and_exact_workers",
+      "proof_adapter::native_worker_decision_tests::native_model_output_borrows_more_than_one_mebibyte",
+      "proof_adapter::native_worker_decision_tests::native_model_output_matches_unchanged_original_and_receipt_adapters"
+    ],
+    "shared_retry_tests": [
+      "tests_adapter_retry::selected_backoff_matches_original_full_width_policy",
+      "tests_adapter_retry::selected_llm_retry_matches_original_result_and_sleep_order",
+      "tests_adapter_retry::selected_transaction_retry_matches_original_result_and_sleep_order"
+    ],
+    "tests": {
+      "default": {
+        "flush_bounded_runtime": 5,
+        "private_submit_stdio": 5,
+        "trnm-worker-agent": 393
+      },
+      "selfhost": {
+        "flush_bounded_runtime": 5,
+        "private_submit_stdio": 5,
+        "trnm-worker-agent": 396
+      }
+    }
+  },
+  "final_profile_cases": [
+    {
+      "exit_code": 0,
+      "expected_refusal": false,
+      "name": "selfhost"
+    },
+    {
+      "exit_code": 0,
+      "expected_refusal": false,
+      "name": "feature-only"
+    },
+    {
+      "exit_code": 101,
+      "expected_refusal": true,
+      "name": "missing-feature"
+    },
+    {
+      "exit_code": 101,
+      "expected_refusal": true,
+      "name": "unknown-profile"
+    },
+    {
+      "exit_code": 101,
+      "expected_refusal": true,
+      "name": "unsupported-target"
+    },
+    {
+      "exit_code": 101,
+      "expected_refusal": true,
+      "name": "source-drift"
+    },
+    {
+      "exit_code": 101,
+      "expected_refusal": true,
+      "name": "archive-drift"
+    }
+  ],
+  "historical_observations": [
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-retry-qualify-v1",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-retry-qualify-v1",
+      "recorded_status": "FAIL"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-retry-fixture-permissions-v2.json",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-retry-fixture-permissions-v2.json"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-retry-final-run-v1.json",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-retry-final-run-v1.json"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-retry-migration-v2.log",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-retry-migration-v2.log"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-retry-compat-current-pin-v1.json",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-retry-compat-current-pin-v1.json"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-main-compat-install-v1",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-main-compat-install-v1",
+      "recorded_status": "PASS"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-root-main-compat-v1.zip",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-root-main-compat-v1.zip"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-retry-private-selfhost-v2.log",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-retry-private-selfhost-v2.log"
+    },
+    {
+      "classification": "historical observation only",
+      "complete_historical_checkout_claimed": false,
+      "final_pass_claimed": false,
+      "member_prefix": "observations/trnm-hia-3b9a74-retry-private-direct-v2.log",
+      "path": "/home/qian-qi/trnm-hia-3b9a74-retry-private-direct-v2.log"
+    }
+  ],
+  "history_scope": "Earlier observation bytes only; no reconstructed historical checkout or historical ELF payloads",
+  "inputs": {
+    "native": "/home/qian-qi/trnm-hia-3b9a74-root-retry-native-v1",
+    "profiles": "/home/qian-qi/trnm-hia-3b9a74-root-retry-profiles-v1",
+    "qualify": "/home/qian-qi/trnm-hia-3b9a74-root-retry-qualify-v2",
+    "repo": "/home/qian-qi/trnm-hia-3b9a74-validation"
+  },
+  "limits": {
+    "files": 20000,
+    "per_file_bytes": 268435456,
+    "total_captured_bytes": 1073741824
+  },
+  "member_count": 887,
+  "member_manifest": {
+    "bytes": 202004,
+    "sha256": "0817e566b510b1633d4f0baa9fad86fcccb2eb6cb98be91f51a7940fa91b4724"
+  },
+  "native_archive": {
+    "bytes": 57668,
+    "sha256": "591193c3338bc8dd1e358d5a7465c116adb0b2071678ebda22074abee421f447"
+  },
+  "native_emission_status": "EMITTED_NOT_EXECUTED",
+  "native_publication_correction_retained": true,
+  "package_retirement_accepted": false,
+  "packager": {
+    "bytes": 31975,
+    "sha256": "5a00b3ea3bbba4479b903d83b84c114992831d556719dfc675ee6188721f33b3"
+  },
+  "production_activation": false,
+  "required_native_entries": [
+    {
+      "role": "model_output",
+      "source": "hia/src/worker_agent/model_output_verify.hepta",
+      "symbol": "trnm_worker_model_output_hia_v1"
+    },
+    {
+      "role": "assigned_eligibility",
+      "source": "hia/src/worker_agent/assigned_eligibility.hepta",
+      "symbol": "trnm_worker_assigned_eligibility_hia_v1"
+    },
+    {
+      "role": "adapter_retry_policy",
+      "source": "hia/src/worker_agent/adapter_retry_policy.hepta",
+      "symbol": "trnm_worker_adapter_retry_policy_hia_v1"
+    }
+  ],
+  "schema": "trnm.worker-decisions-retry-evidence-package.v1",
+  "source_files": 510,
+  "source_map": {
+    "bytes": 91629,
+    "sha256": "a3c4d2343c70c82fbc93e33294e47403dd83352c6ee15ac1071a569b8c6391d8"
+  },
+  "source_scope": "Exact union of final qualifier/profile/native bound maps; not a complete Git checkout",
+  "status": "PASS",
+  "uncompressed_member_bytes": 63286717,
+  "unique_cargo_elf_payloads": 11,
+  "validation_scope": "Evidence identity and consistency; no repository code executed or tests rerun by packager",
+  "whole_worker_native": false
+}

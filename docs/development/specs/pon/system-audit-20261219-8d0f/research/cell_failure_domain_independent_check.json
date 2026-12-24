@@ -1,0 +1,117 @@
+{
+  "schema": "trnm-rs-domain-independent-arithmetic-v1",
+  "analysis_only": true,
+  "native_or_network_test": false,
+  "input_sha256": {
+    "cell_failure_domain_derivation.md": "cea19257b75ed258c7a0f02cb44c13698139581700e252aa28d590620cc9b85f",
+    "cell_failure_domain_derivation.json": "535508ae75e722b9826d87d4462d879566d5a637f1dc1462f53c29a5b9455514"
+  },
+  "enumeration": "all domain failure subsets, exact Fraction arithmetic",
+  "probability_rows": [
+    {
+      "p": "1/1000",
+      "placement": [
+        6
+      ],
+      "exact_failure_probability": "1/1000",
+      "decimal_failure_probability": "0.001",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/1000",
+      "placement": [
+        2,
+        2,
+        2
+      ],
+      "exact_failure_probability": "1499/500000000",
+      "decimal_failure_probability": "0.000002998",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/1000",
+      "placement": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_failure_probability": "1995503599/100000000000000000",
+      "decimal_failure_probability": "1.995503599E-8",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/100",
+      "placement": [
+        6
+      ],
+      "exact_failure_probability": "1/100",
+      "decimal_failure_probability": "0.01",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/100",
+      "placement": [
+        2,
+        2,
+        2
+      ],
+      "exact_failure_probability": "149/500000",
+      "decimal_failure_probability": "0.000298",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/100",
+      "placement": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_failure_probability": "1955359/100000000000",
+      "decimal_failure_probability": "0.00001955359",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/20",
+      "placement": [
+        6
+      ],
+      "exact_failure_probability": "1/20",
+      "decimal_failure_probability": "0.05",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/20",
+      "placement": [
+        2,
+        2,
+        2
+      ],
+      "exact_failure_probability": "29/4000",
+      "decimal_failure_probability": "0.00725",
+      "json_float_agrees_with_rounding": true
+    },
+    {
+      "p": "1/20",
+      "placement": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "exact_failure_probability": "14271/6400000",
+      "decimal_failure_probability": "0.00222984375",
+      "json_float_agrees_with_rounding": true
+    }
+  ],
+  "raw_weight_bytes": 35000000000,
+  "ideal_rs_payload_bytes": 52500000000,
+  "all_checks_passed": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "service-settlement/generation-sqlite-prepare-make-v10",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "M12 real HIA semantic make core for original NativeGenerationStoreV2::prepare. HIA encodes the complete original 569-byte statement from typed fields, computes the original record identity, verifies every raw history row through the frozen complete v8 fold, distinguishes identical-record Replay from Prepare, checks actual clock and funding values, invokes frozen local admission before the real durable task claim, and computes the original Prepare Event and next root. Actual Node funding and derived durable claim sidecars plus a same-write-lock Rust SQLite carrier remain retained dependencies; they are not counted as migrated. Fresh original public prepare and all nine original readback fields are compared independently after candidate calls complete. Normal qualification on the actual Legacy/classical development Node covers eight ordinary cases per backend: reserved, receipt, wide fields and five normal Replay situations including generation cancellation and a genuinely closed native task source. Selfhost and Direct perform 76 actual HIA calls in total, with 16 original public prepares and 28 actual Node-owner callbacks; proof callbacks remain unused. Live v3 recovery authority, full public physical open/commit/cleanup ownership, all-error precedence/equivalence, alternate Node profiles, cross-target operation, production activation and retirement remain open.",
+  "sources": [
+    "hia/platform/generation_sqlite_prepare_v10/core.hepta",
+    "hia/platform/generation_sqlite_prepare_v10/event_root_binding.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_prepare_v10/qualify.py",
+    "hia/platform/generation_sqlite_prepare_v10/frozen-inputs.json",
+    "hia/platform/generation_sqlite_prepare_v10/component-fragment.json",
+    "hia/platform/generation_sqlite_prepare_v10/authoring/core-definitions.json",
+    "hia/platform/generation_sqlite_prepare_v10/authoring/generate_core.py",
+    "hia/tests/rust_generation_sqlite_prepare_v10_reference.rs",
+    "hia/tests/test_settlement_generation_sqlite_prepare_v10.py"
+  ]
+}

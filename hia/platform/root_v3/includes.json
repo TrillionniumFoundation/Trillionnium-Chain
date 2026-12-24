@@ -1,0 +1,191 @@
+{
+  "includes": {
+    "platform/root_v3/ml_verify.hepta": [
+      {
+        "functions": [
+          "keccak_clear",
+          "keccak_finalize",
+          "keccak_init",
+          "keccak_update",
+          "kf_digest_size",
+          "kf_load64",
+          "kf_permute",
+          "kf_rate",
+          "kf_rc",
+          "kf_round",
+          "kf_store64",
+          "kf_valid"
+        ],
+        "source": "src/crypto/keccak_stream.hepta"
+      },
+      {
+        "functions": [
+          "md_absorb_work",
+          "md_bits",
+          "md_challenge",
+          "md_copy",
+          "md_div",
+          "md_high_bits",
+          "md_hint_decode",
+          "md_hint_high",
+          "md_matrix_row",
+          "md_mu",
+          "md_reconstruct_row",
+          "md_sample_a",
+          "md_squeeze_work",
+          "md_t1_row",
+          "md_verify",
+          "md_xof_byte",
+          "md_z_decode"
+        ],
+        "source": "src/crypto/ml_dsa.hepta"
+      },
+      {
+        "functions": [
+          "mp_add",
+          "mp_forward",
+          "mp_inverse",
+          "mp_load_mut",
+          "mp_mul",
+          "mp_store",
+          "mp_sub",
+          "mp_twiddle"
+        ],
+        "source": "src/crypto/ml_dsa_poly.hepta"
+      },
+      {
+        "functions": [
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      }
+    ],
+    "platform/root_v3/owner.hepta": [
+      {
+        "functions": [
+          "eh_alloc",
+          "eh_free",
+          "eh_link",
+          "eh_unlink"
+        ],
+        "source": "platform/execution_state/map.hepta"
+      },
+      {
+        "functions": [
+          "eo_find",
+          "eo_id",
+          "eo_reply",
+          "eo_unlink"
+        ],
+        "source": "platform/execution_state/owner.hepta"
+      },
+      {
+        "functions": [
+          "ev_g",
+          "ev_p",
+          "ev_r"
+        ],
+        "source": "platform/execution_state/value.hepta"
+      },
+      {
+        "functions": [
+          "tr_get",
+          "tr_put",
+          "tr_read"
+        ],
+        "source": "src/crypto/sha256_stream.hepta"
+      },
+      {
+        "functions": [
+          "sha512_compress",
+          "sha512_load64",
+          "sha512_rotr64",
+          "sha512_state_init",
+          "sha512_store64"
+        ],
+        "source": "src/crypto/sha512_arena.hepta"
+      },
+      {
+        "functions": [
+          "s512_block",
+          "s512_feed",
+          "s512_final",
+          "s512_init",
+          "s512_prepare",
+          "s512_update",
+          "s512_update_work",
+          "s512_valid"
+        ],
+        "source": "src/crypto/sha512_stream.hepta"
+      },
+      {
+        "functions": [
+          "root_be32",
+          "root_compare_ids",
+          "root_compare_literal",
+          "root_copy64",
+          "root_id_slot",
+          "root_key_digest",
+          "root_key_header",
+          "root_key_slot",
+          "root_ordered",
+          "root_read_roster",
+          "root_roster_header",
+          "root_roster_integrity",
+          "root_simple_hash",
+          "root_unique",
+          "root_be64"
+        ],
+        "source": "src/release_bundle/root_recovery_checkpoint_v3.hepta"
+      },
+      {
+        "functions": [
+          "write_big"
+        ],
+        "source": "src/release_bundle/root_release_intent_v3.hepta"
+      },
+      {
+        "functions": [
+          "rs_dispatch",
+          "rs_nonzero",
+          "rs_hash",
+          "rs_bootstrap",
+          "rs_snapshot",
+          "rs_clone",
+          "rs_drop",
+          "rs_be",
+          "rs_compare",
+          "rs_compare_heap",
+          "rs_policy_hash",
+          "rs_find_intent",
+          "rs_query_revoked",
+          "rs_check_current",
+          "rs_decode_normal",
+          "rs_rows",
+          "rs_shapes",
+          "rs_normal_begin",
+          "rs_fixed_position",
+          "rs_normal_ready",
+          "rs_operation",
+          "rs_sort_approvers",
+          "rs_normal_candidate",
+          "rs_normal_commit",
+          "rs_reply_status",
+          "rs_decode_apply",
+          "rs_decode_revoke",
+          "rs_prepare_action",
+          "rs_revoke_merge",
+          "rs_revoke_candidate",
+          "rs_decode_policy",
+          "rs_group_shapes",
+          "rs_hold_policy",
+          "rs_policy_rules",
+          "rs_policy_continue",
+          "rs_policy_candidate"
+        ],
+        "source": "platform/root_v3/state.hepta"
+      }
+    ]
+  },
+  "schema": "trnm.hia.root-v3-includes.v1"
+}

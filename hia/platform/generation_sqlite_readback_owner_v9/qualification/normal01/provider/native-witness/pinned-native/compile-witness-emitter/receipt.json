@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/proc/self/fd/4"
+  ],
+  "cleanup": null,
+  "cleanup_limit_seconds": 3,
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v9-normal01/provider/native-witness/pinned-native/compile-witness-emitter",
+  "end_monotonic_ns": 4357568619605275,
+  "environment": {
+    "PATH": ""
+  },
+  "executable_bytes": 673903,
+  "executable_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "exit_code": 0,
+  "input_bytes": 30965,
+  "input_sha256": "7c5a2467f3666e3fbd3ea83c2e607083fa7aff7d614bf767cc0ed42a00b58820",
+  "output_bytes": 32432,
+  "output_sha256": "65bedef9c1577e42ddfac080a92abdf1a9bba5eaf6e60884383ce94c968a444c",
+  "stage": "compile-witness-emitter",
+  "start_monotonic_ns": 4357568595734103,
+  "stderr_hex": "",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "wall_limit_seconds": 30
+}

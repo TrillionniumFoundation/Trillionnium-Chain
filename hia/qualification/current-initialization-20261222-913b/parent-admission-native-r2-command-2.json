@@ -1,0 +1,25 @@
+{
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "executing_control": {
+    "identity": {
+      "bytes": 71288,
+      "sha256": "8a1b753886422ce4f638148035efe8686289e3a4d77b0f1166ef19efa378d776"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r1/native_sequence.py"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3403675630624878,
+  "kind": "executed-controller-operation",
+  "operation": "four-installation",
+  "result": {
+    "identity": {
+      "bytes": 16853,
+      "sha256": "a1a11404cec041a9233c3fa943b36d445e3744d268b4783c8d679fd4530253c5"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r2/four-installation.json"
+  },
+  "started_monotonic_ns": 3403668125569236,
+  "timed_out": false,
+  "timeout_seconds": 180,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

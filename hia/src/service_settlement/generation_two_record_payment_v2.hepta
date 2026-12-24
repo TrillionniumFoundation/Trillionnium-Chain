@@ -1,0 +1,206 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_two_record_payment_v2
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  low:usize = const() {"value":4988}
+  high:usize = const() {"value":69888}
+  lo:bool = compare.ge(n,low)
+  hi:bool = compare.le(n,high)
+  frame:bool = bool.and(lo,hi)
+  branch frame capacity(r,o,w,n) bad()
+block capacity(cr:readbuf,co:mutbuf,cw:mutbuf,cn:usize)
+  on:usize = buffer.len(co)
+  wn:usize = buffer.len(cw)
+  out_min:usize = const() {"value":306}
+  work_min:usize = const() {"value":1264}
+  o_ok:bool = compare.ge(on,out_min)
+  w_ok:bool = compare.ge(wn,work_min)
+  fits:bool = bool.and(o_ok,w_ok)
+  branch fits prefix_alloc(cr,co,cw,cn) short()
+block prefix_alloc(ar:readbuf,ao:mutbuf,aw:mutbuf,an:usize)
+  pay_extent:usize = const() {"value":708}
+  prefix_n:usize = int.sub.wrap(an,pay_extent)
+  inp:buffer,got:bool = buffer.try_new(prefix_n)
+  branch got state_alloc(ar,ao,aw,prefix_n,inp) oom1(inp)
+block state_alloc(sr:readbuf,so:mutbuf,sw:mutbuf,sn:usize,si:buffer)
+  extent:usize = const() {"value":306}
+  state:buffer,available:bool = buffer.try_new(extent)
+  branch available prefix(sr,so,sw,sn,si,state) oom2(si,state)
+block prefix(pr:readbuf,po:mutbuf,pw:mutbuf,pn:usize,pi:buffer,ps:buffer)
+  inw:mutbuf = borrow.mut(pi)
+  zero_at:usize = const() {"value":0}
+  _ = buffer.copy_range(inw,pr,zero_at,zero_at,pn)
+  _ = loan.end(inw)
+  inr:readbuf = borrow.read(pi)
+  outw:mutbuf = borrow.mut(ps)
+  rc:u32 = call(inr,outw,pw) {"function":"gtx_verified_settlement"}
+  _ = loan.end(outw)
+  _ = loan.end(inr)
+  _ = owner.drop(pi)
+  zero:u32 = const() {"value":0}
+  accepted:bool = compare.eq(rc,zero)
+  branch accepted tail(pr,po,pw,pn,ps) prefix_refused(ps,rc)
+block tail(tr:readbuf,to:mutbuf,tw:mutbuf,tn:usize,ts:buffer)
+  intermediate:mutbuf = borrow.mut(ts)
+  result:u32 = call(tr,to,tw,intermediate,tn) {"function":"gtk_tail"}
+  _ = loan.end(intermediate)
+  _ = owner.drop(ts)
+  ret(result)
+block prefix_refused(failed:buffer,fcode:u32)
+  _ = owner.drop(failed)
+  ret(fcode)
+block bad()
+  er1:u32 = const() {"value":101}
+  ret(er1)
+block short()
+  er2:u32 = const() {"value":102}
+  ret(er2)
+block oom1(a1:buffer)
+  _ = owner.drop(a1)
+  er3:u32 = const() {"value":103}
+  ret(er3)
+block oom2(a2:buffer,a3:buffer)
+  _ = owner.drop(a2)
+  _ = owner.drop(a3)
+  er4:u32 = const() {"value":103}
+  ret(er4)
+end
+
+fn gtk_tail(r:readbuf,o:mutbuf,w:mutbuf,s:mutbuf,start:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf,s:mutbuf,start:usize)
+  rc:u32 = call(r,w,s,start) {"function":"gtk_pay"}
+  zero:u32 = const() {"value":0}
+  okay:bool = compare.eq(rc,zero)
+  branch okay second(r,o,w,s,start) failed(rc)
+block second(sr:readbuf,so:mutbuf,sw:mutbuf,ss:mutbuf,st:usize)
+  step:usize = const() {"value":354}
+  at:usize = int.add.wrap(st,step)
+  rc2:u32 = call(sr,sw,ss,at) {"function":"gtk_pay"}
+  zero2:u32 = const() {"value":0}
+  okay2:bool = compare.eq(rc2,zero2)
+  branch okay2 publish(so,ss) failed(rc2)
+block publish(po:mutbuf,ps:mutbuf)
+  z:u64 = const() {"value":0}
+  size:u64 = const() {"value":306}
+  _copy:u64 = call(ps,z,po,z,size) {"function":"cp_wout"}
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block failed(error:u32)
+  ret(error)
+end
+
+fn gtk_pay(r:readbuf,w:mutbuf,s:mutbuf,at:usize) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,s:mutbuf,at:usize)
+  frame_n:usize = const() {"value":764}
+  frame:buffer,have:bool = buffer.try_new(frame_n)
+  branch have out_allocate(r,w,s,at,frame) alloc1(frame)
+block out_allocate(ar:readbuf,aw:mutbuf,as0:mutbuf,aa:usize,ai:buffer)
+  out_n:usize = const() {"value":217}
+  out:buffer,have_out:bool = buffer.try_new(out_n)
+  branch have_out shape(ar,aw,as0,aa,ai,out) alloc2(ai,out)
+block shape(fr:readbuf,fw:mutbuf,fs:mutbuf,fa:usize,fi:buffer,fo:buffer)
+  one:usize = const() {"value":1}
+  key_at:usize = int.add.wrap(fa,one)
+  key:u64 = int.cast(key_at) {"mode":"wrap"}
+  aid:u64 = const() {"value":1}
+  bid:u64 = const() {"value":34}
+  a:bool = call(fr,fs,key,aid) {"function":"gix_eq"}
+  b:bool = call(fr,fs,key,bid) {"function":"gix_eq"}
+  known:bool = bool.or(a,b)
+  fill:mutbuf = borrow.mut(fi)
+  record_flag_at:usize = call(fr,fs,fill,fa,b,known) {"function":"gtk_shape"}
+  _ = loan.end(fill)
+  input_r:readbuf = borrow.read(fi)
+  output_w:mutbuf = borrow.mut(fo)
+  rc:u32 = call(input_r,output_w,fw) {"function":"grpay_payment"}
+  _ = loan.end(output_w)
+  _ = loan.end(input_r)
+  _ = owner.drop(fi)
+  zero_rc:u32 = const() {"value":0}
+  good:bool = compare.eq(rc,zero_rc)
+  branch good carry(fs,fo,record_flag_at) refuse(fo,rc)
+block carry(cs:mutbuf,co:buffer,cf:usize)
+  result:readbuf = borrow.read(co)
+  flag_in:usize = const() {"value":0}
+  flag:u8 = buffer.load(result,flag_in)
+  _ = buffer.store(cs,cf,flag)
+  anchor_in:u64 = const() {"value":1}
+  anchor_out:u64 = const() {"value":66}
+  anchor_n:u64 = const() {"value":176}
+  _anchor:u64 = call(result,anchor_in,cs,anchor_out,anchor_n) {"function":"cp_copy"}
+  _ = loan.end(result)
+  _ = owner.drop(co)
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block refuse(failed:buffer,error:u32)
+  _ = owner.drop(failed)
+  base:u32 = const() {"value":5000}
+  code:u32 = int.add.wrap(base,error)
+  ret(code)
+block alloc1(b1:buffer)
+  _ = owner.drop(b1)
+  er1:u32 = const() {"value":103}
+  ret(er1)
+block alloc2(b2:buffer,b3:buffer)
+  _ = owner.drop(b2)
+  _ = owner.drop(b3)
+  er2:u32 = const() {"value":103}
+  ret(er2)
+end
+
+fn gtk_shape(r:readbuf,s:mutbuf,o:mutbuf,at:usize,second:bool,known:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,o:mutbuf,at:usize,second:bool,known:bool)
+  z1:usize = const() {"value":0}
+  event_n:usize = const() {"value":354}
+  _ = buffer.copy_range(o,r,z1,at,event_n)
+  prior_at:usize = const() {"value":450}
+  yes:u8 = const() {"value":1}
+  _ = buffer.store(o,prior_at,yes)
+  af:usize = const() {"value":0}
+  bf:usize = const() {"value":33}
+  flag_source:usize = select(second,bf,af)
+  held:u8 = buffer.load(s,flag_source)
+  empty:u8 = const() {"value":0}
+  flag:u8 = select(known,held,empty)
+  flag_out:usize = const() {"value":627}
+  _ = buffer.store(o,flag_out,flag)
+  src0:u64 = const() {"value":16}
+  at0:u64 = const() {"value":354}
+  wd0:u64 = const() {"value":96}
+  _part0:u64 = call(r,src0,o,at0,wd0) {"function":"cp_copy"}
+  src1:u64 = const() {"value":66}
+  at1:u64 = const() {"value":451}
+  wd1:u64 = const() {"value":176}
+  _part1:u64 = call(s,src1,o,at1,wd1) {"function":"cp_wout"}
+  sa2:u64 = const() {"value":1}
+  sb2:u64 = const() {"value":34}
+  src2:u64 = select(second,sb2,sa2)
+  at2:u64 = const() {"value":628}
+  wd2:u64 = const() {"value":32}
+  _part2:u64 = call(s,src2,o,at2,wd2) {"function":"cp_wout"}
+  sa3:u64 = const() {"value":342}
+  sb3:u64 = const() {"value":1208}
+  src3:u64 = select(second,sb3,sa3)
+  at3:u64 = const() {"value":660}
+  wd3:u64 = const() {"value":32}
+  _part3:u64 = call(r,src3,o,at3,wd3) {"function":"cp_copy"}
+  sa4:u64 = const() {"value":406}
+  sb4:u64 = const() {"value":1272}
+  src4:u64 = select(second,sb4,sa4)
+  at4:u64 = const() {"value":692}
+  wd4:u64 = const() {"value":32}
+  _part4:u64 = call(r,src4,o,at4,wd4) {"function":"cp_copy"}
+  sa5:u64 = const() {"value":242}
+  sb5:u64 = const() {"value":274}
+  src5:u64 = select(second,sb5,sa5)
+  at5:u64 = const() {"value":724}
+  wd5:u64 = const() {"value":32}
+  _part5:u64 = call(s,src5,o,at5,wd5) {"function":"cp_wout"}
+  sa6:u64 = const() {"value":974}
+  sb6:u64 = const() {"value":1840}
+  src6:u64 = select(second,sb6,sa6)
+  at6:u64 = const() {"value":756}
+  wd6:u64 = const() {"value":8}
+  _part6:u64 = call(r,src6,o,at6,wd6) {"function":"cp_copy"}
+  ret(flag_source)
+end

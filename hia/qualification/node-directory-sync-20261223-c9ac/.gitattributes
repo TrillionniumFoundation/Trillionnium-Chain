@@ -1,0 +1,4 @@
+# Keep original captured output bytes; source and documentation retain their checks.
+*.raw -text -whitespace
+*.stdout -text -whitespace
+*.stderr -text -whitespace

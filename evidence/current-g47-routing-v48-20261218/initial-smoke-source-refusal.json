@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke.py"
+  ],
+  "complete_profile_qualified": false,
+  "cwd": "/workspace/scratch/f59f538fc358/Trillionnium-Chain",
+  "failure": "ValueError('Qualified component differs from triggering source')",
+  "rust_executed_by_this_smoke": false,
+  "rust_rebuilt": false,
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/f59f538fc358/validation/v48-helper-native-smoke.py\", line 39, in <module>\n    components = helper.fresh_components(OUTPUT, env, source)\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/hia_current_profile_common_v48.py\", line 96, in fresh_components\n    runner.check_component(role, observed, source)\n  File \"/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/run_generation_current_consumers_v48.py\", line 434, in check_component\n    inputs.require(name in source[\"sources\"] and all(source[\"sources\"][name][key] == identity[key]\n  File \"/workspace/scratch/f59f538fc358/Trillionnium-Chain/scripts/ci/hia_exact_ci_inputs_v42.py\", line 131, in require\n    raise ValueError(message)\nValueError: Qualified component differs from triggering source\n"
+}

@@ -1,0 +1,41 @@
+{
+  "all_actual_source_domains_unchanged": true,
+  "force_used": false,
+  "full_worker_accepted": true,
+  "full_worker_result": {
+    "bytes": 942610,
+    "sha256": "ca6c8f9ce679ed64e0d4b97cb0891e818a23ce99ec4e1b4eb0a2d24f6063d5f6"
+  },
+  "main_modified": false,
+  "operator": "ProfHepta",
+  "production_activation": false,
+  "references": {
+    "candidate": {
+      "after": "f32d47f808f633f4986e593a943273accab45bbf",
+      "before": null,
+      "branch": "feature/chain-private-ingress-replace-flush-lock-v4-qualified"
+    },
+    "source": {
+      "after": "a4050df0354ad5465d10a43be632be5b7803ea9d",
+      "before": "08b341421cbec84a97d08fef63ff46f592149793",
+      "branch": "feature/chain-hia-native"
+    }
+  },
+  "repository_markdown_gate": "BLOCKED: exact tracked historical target materialization continues with the unchanged repository checker.",
+  "rust_packages_retired": 0,
+  "status": "PASS",
+  "suites": {
+    "candidate": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 423
+    },
+    "reference": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 390
+    }
+  },
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

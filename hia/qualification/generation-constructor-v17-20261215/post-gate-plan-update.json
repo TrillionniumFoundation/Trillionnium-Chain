@@ -1,0 +1,25 @@
+{
+  "status": "ADDITIVE_PLAN_AND_ONLY_CURRENT_PIN_UPDATED",
+  "parent": "44741f8fbd3315f1a2abdc567d715149cbdac898",
+  "old_plan_blob": "0dc3454c407272195392cc570ebd19a4fc8f08fb",
+  "new_plan_blob": "715a7aaebbc1c24107ddbdc8d2818d80d9c8d5f4",
+  "plan_before": {
+    "bytes": 1646284,
+    "sha256": "9192d1d4e8ef2c94118be1594980dd70b9409ce2ddff8307f0bccc399e3ab9f0"
+  },
+  "plan_after": {
+    "bytes": 1649313,
+    "sha256": "925fe46a8ee6ddcf82792e38ff449dcffd71107bea35597be94e9b2af1efdb68"
+  },
+  "corpus_before": {
+    "bytes": 525351,
+    "sha256": "9d0f09cf2032608e09e71608ff7daf5efaefc83c2c55c4dd4d402c4b41d7bc7c"
+  },
+  "corpus_after": {
+    "bytes": 525351,
+    "sha256": "4ce43119d4e20637c4c011361d34db5f201a00dc9f32119d0f56fe7eca64337b"
+  },
+  "only_current_plan_pin_changed": true,
+  "prior_plan_bytes_preserved": true,
+  "native_semantic_sources_modified": false
+}

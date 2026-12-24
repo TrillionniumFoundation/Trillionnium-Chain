@@ -1,0 +1,48 @@
+{
+  "all_error_equivalence_qualified": false,
+  "complete_original_crate_gate": false,
+  "constant_time_qualified": false,
+  "fresh_original_rust_execution": false,
+  "new_hia_functions": 93,
+  "new_hia_sources": 4,
+  "production_activation": false,
+  "public_states_per_backend": 10,
+  "receipts": {
+    "build-direct.json": {
+      "bytes": 253685,
+      "sha256": "c69f80af9e0bb1eb0822f3972bb04053866deec6cbc25440728220356b70d13c"
+    },
+    "build-selfhost.json": {
+      "bytes": 150414,
+      "sha256": "387f7303600a97b191b17df726c11c674229ba6f707ae49293327808ffe2063c"
+    },
+    "first-build-failure.json": {
+      "bytes": 94332,
+      "sha256": "39dc7a071837bb0e63931331f1ce4b2f2b0a5293f8892fb6dd59331a0cf6f15e"
+    },
+    "first-build-failure.stderr.raw": {
+      "bytes": 647,
+      "sha256": "2719c3011e5ba70f10baa5dd4772fb711194720373d2052e4b6344af8cc3243c"
+    },
+    "normal-direct.json": {
+      "bytes": 34146,
+      "sha256": "7e98603bcdb28cc62ba015d2740bc0282bad8d3f5deb142019e5dedb2fe9bb36"
+    },
+    "normal-selfhost.json": {
+      "bytes": 34150,
+      "sha256": "9e2a27630772b8f8b5d575d424d9e0b5d342da1495e2c8377b3dd79b44c0a8d4"
+    },
+    "retained-inputs.json": {
+      "bytes": 1197,
+      "sha256": "6f6547b69ec3e21128cd36c49cf21c822b3d12672e658987afc24568c91324d2"
+    }
+  },
+  "release_returns_per_backend": 7,
+  "retirement_accepted": false,
+  "root_returns_per_backend": 1,
+  "schema": "trnm.pq-prepared-owner-normal-summary.v1",
+  "selfhost_direct_full_cache_snapshots_equal": true,
+  "selfhost_direct_public_rows_equal": true,
+  "source_before_after_equal": true,
+  "status": "NORMAL_DOMAIN_PASS"
+}

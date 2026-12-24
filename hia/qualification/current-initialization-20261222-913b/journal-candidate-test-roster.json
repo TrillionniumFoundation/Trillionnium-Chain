@@ -1,0 +1,22 @@
+{
+  "external_test": {
+    "bytes": 8041,
+    "path": "trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs",
+    "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+  },
+  "new": [
+    "blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "replaced_snapshot_lock_inode_is_refused_before_publication",
+    "state_recheck_requires_exact_bytes_and_the_original_inode",
+    "prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry"
+  ],
+  "retained_directory_sync": [
+    "later_identity_finishes_while_prior_directory_sync_is_pending",
+    "prior_directory_sync_error_propagates_after_later_success",
+    "rename_error_keeps_the_original_target_and_releases_the_guard"
+  ],
+  "tests_executed": 0
+}

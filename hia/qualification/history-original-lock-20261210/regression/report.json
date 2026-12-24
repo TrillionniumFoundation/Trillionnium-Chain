@@ -1,0 +1,51 @@
+{
+  "base": "7ec76b45e214432e257071fdf86f6c3c1904b776",
+  "command": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_integer_training_backward",
+    "hia.tests.test_integer_training_batch_update",
+    "hia.tests.test_integer_training_fused",
+    "hia.tests.test_cell_held_rows",
+    "hia.tests.test_cell_held_train",
+    "hia.tests.test_cell_source_prepare",
+    "hia.tests.test_cell_source_train",
+    "hia.tests.test_cell_held_train_held_link",
+    "hia.tests.test_cell_source_train_held_link",
+    "hia.tests.test_cell_source_products_held_fixture",
+    "-v"
+  ],
+  "elapsed_seconds": 77.80342188896611,
+  "native_compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "original_workspace_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "production_activation": false,
+  "proofs": {
+    "cell-held-train-link.json": "3aaac4f6f47a6e8bd5d6870cedffe2298cb39da203b3b7264d5c3c85a89ea9f1",
+    "cell-source-original.json": "a8819c77cae6e2bc1af0f77511a57ee198970ef76af6ca09c8b46486d158dded",
+    "cell-source-products.json": "a78e7dbfa3bc245dcd4ee00e5fd779714176f99ae047a6a898ea7525a9abd271",
+    "cell-source-train-link.json": "43f9f3ba3c583e58df5b5e5cfe7d5603cbe06964609943a1cdc86ecb3195eca1",
+    "cell-source-train-original.json": "33d77b76bff38ebd321f9a15683f95a8967cf42a7feef0c233f17080129e4c66",
+    "integer-backward.json": "d6f0661b91c75bdd58f58c0635cb7d43adf6e381fb03a31c0c2ffbf73852884a",
+    "integer-batch.json": "8c0a6c52899320974cf71d0bffd5632d6587529770aece9cba46269aa1b37d5d"
+  },
+  "returncode": 0,
+  "schema": "trnm.history-lock-repair-regression.v1",
+  "source_count": 6618,
+  "source_patches": {
+    "hia/tests/cell_held_rows_original.py": "ee5d03e42e3adfee8c2ccac7e1a35cacf0d86f01239bd74f580b44ec858c31e7",
+    "hia/tests/history_page_fold_original.py": "3b495d1b05fe59f9e122be6624e7b0bc6b4caedaea1a542d2a9773d1c59b5916",
+    "hia/tests/original_locked_graph.py": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e",
+    "hia/tests/test_cell_held_rows.py": "31b4ac41b04f59c653406d82f3222615842d666447cf0b5389a47348bf9bec72",
+    "hia/tests/test_integer_training_backward.py": "2c31d2099fb2bc075c2ea3e24c6781251602a8e733d54888828e29f6ca4f6d8e",
+    "hia/tests/test_integer_training_batch_update.py": "5f2dbbb349c9a2d691eed2ae66ca4ffd01ec51c2a63648a2306d9575ab0217f2",
+    "hia/tests/test_node_history_page_fold.py": "32d62c9465a5dad17af6588d96c39927c9cfdce6cbdaa331f2e385f033afc8f9"
+  },
+  "sources_unchanged": true,
+  "stderr_sha256": "e7e27731e5279d54336ff8aa7c42ac796dc9a71f675db8cd36e2fd0f497fa036",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "tests_run": 21,
+  "timed_out": false,
+  "whole_chain_native": false
+}

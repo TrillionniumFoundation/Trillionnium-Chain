@@ -1,0 +1,47 @@
+{
+  "argv": [
+    "/bin/bash",
+    "scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C",
+    "LANGUAGE": "C",
+    "LC_ALL": "C",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/tmp",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3394197810888021,
+  "started_monotonic_ns": 3394197679581258,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/commands/original-dev-preflight-after/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 180,
+      "sha256": "55e771738c734d3b716639c42c2696cfd547e64f1687ddf414a3d76b5d45e7cd"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/commands/original-dev-preflight-after/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

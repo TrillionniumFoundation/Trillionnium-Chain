@@ -1,0 +1,17 @@
+{
+ "schema":"trnm-public-heldout-action-score-preregistration-v1",
+ "previous_profile":"0a9970333edb4e539a93318b3989d751dd1e9479d4457bc24742b36215865554",
+ "previous_greedy_evidence_sha256":"7861ce8e0dc2071dc741e9f80aac4c0cee1f953891463864543eab03df0dc94f",
+ "prompts_sha256":"f79d78004eb445bd2ddf9a385fa1c82012b8c257e8ed76efa52d628dcd2a2d3c",
+ "answers_sha256":"63fbd977e4840d9b542d8d5c447d14089cb24a8b4b2f061b9932cc979df09d36",
+ "arms":["initialized","confounded","balanced"],
+ "artifact_ids":{"initialized":"9c0a398b30163bd48c4e8fb1e02f7b77c6bd3239e5084453ce292ea4fd85f7e1","confounded":"a746fd8dca7ff0e8550563a49367239d2be79186c834d917784927a7f43b908a","balanced":"66c51167b137de14cbde2060bd30057dd00a0e0658326d6b7243d6e7f914d556"},
+ "original_worker_source_sha256":"bd332677a78cf63d217f06b7f8acf38d69e7ba753dbcc3585006cbbb376f8f72",
+ "original_math_block_sha256":"41570993383f573f4c013260344e49e76e521a5fd39178ffcc8c123f4984f84b",
+ "primary":"fixed exact bare no and yes completions must encode one distinct token each; choose larger Q32 score; ties count incorrect; all 32 rows no exclusion or replacement",
+ "secondary":"per-family scores, paired wins/losses/ties, exact binomial McNemar, raw float32 bytes and exact Q32 values, full last logits SHA and global first token argmax matched to prior greedy first token ID for all 96",
+ "tokenization_scope":"record leading-space and case variants token IDs only, NOT alternative score choices",
+ "quality_scope":"same fixed roster after prior known greedy results; separate descriptive analysis, no new prospective holdout or external independence claim",
+ "no_retraining":true,
+ "authority":"none; model never sees answer manifest; no owner selection, installation, or reward"
+}

@@ -1,0 +1,138 @@
+diff --git a/.github/workflows/hia-native-migration.yml b/.github/workflows/hia-native-migration.yml
+index 349f7b1b0..60688c137 100644
+--- a/.github/workflows/hia-native-migration.yml
++++ b/.github/workflows/hia-native-migration.yml
+@@ -811,6 +811,7 @@ jobs:
+           TRNM_HIA_MODEL_CONTRIBUTION_LITERALS_ARTIFACTS: ${{ runner.temp }}/hia-model-contribution-literals
+         run: |
+           set -euo pipefail
++          mkdir -p "$(dirname "$TRNM_HIA_MODEL_EVIDENCE_ADMISSION_ARTIFACT_DIR")"
+           python3 -B hia/tools/qualify.py --require-rust-oracle --shard general-model-node-values --output "$RUNNER_TEMP/hia-observations/qualification.json" 2>&1 | tee "$RUNNER_TEMP/hia-observations/qualification.log"
+       - name: Verify candidate sources remained unchanged
+         if: always()
+diff --git a/config/pon/pq-cross-branch-corpus-v1.json b/config/pon/pq-cross-branch-corpus-v1.json
+index 37af0b474..7f29eaafe 100644
+--- a/config/pon/pq-cross-branch-corpus-v1.json
++++ b/config/pon/pq-cross-branch-corpus-v1.json
+@@ -214,7 +214,7 @@
+     "config/systemd/trnmponpublic.slice": "8981b6aeed4c08c21679664940366b36a991444a",
+     "docs/development/INCENTIVE_LIABILITY_BOUNDARIES_20261112.md": "f35458d00efc7e373a395a0daadcd43fbee5394d",
+     "docs/development/SOURCE_INCENTIVE_RESEARCH_CONTRACT_20261112.md": "402c845c07991a5111fc714c4491da9211279e50",
+-    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "ee27484e80849d0c02df48dbbb76a47d395fb529",
++    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "2bf33b1259c8005997b35af925bedc802aa927c5",
+     "docs/development/TRNM_PUBLIC_CALLER_GRANTS_R20_20261114.md": "eed255c9a0160788699087c4ddb92c67dd1d55f4",
+     "docs/development/specs/pon/CELL_BEP52_PEER_V1.md": "b83e92b8b31b217337ff3685668290a9e03d3a3b",
+     "docs/development/specs/pon/CELL_BRANCH_COMPOSITION_20261113.md": "7713e91ebd6613059fe5c768c3511fdf15611447",
+diff --git a/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md b/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+index ee27484e8..2bf33b125 100644
+--- a/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
++++ b/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md
+@@ -18041,3 +18041,29 @@ own final gate and archive readbacks.
+ See [the exact continuation evidence](../../evidence/branch-consolidation-20261114/continuation-20261115-cache/README.md)
+ for native receipts, per-call costs, independent review, failed/corrected binding
+ observations, complete branch maps and source identities.
++
++### 2026-12-10 original-reference toolchain and model qualification repair (81b89)
++
++The continuation fixes five authoring inputs without changing the original Rust
++implementation or the native product kernels. The isolated State and Settings
++references now carry the repository's exact Rust 1.95.0 toolchain file; the
++standalone model State composer initializes the validated HIA import root before
++importing its compiler module. The Settings pin now names the unchanged current
++Node manifest, and the model evidence-admission workflow creates the required
++parent directory before starting its fresh qualification.
++
++The first recorded runs on parent 180da966 passed all 30 actual Settings cases,
++all eight standalone model State integrity tests, and the complete model
++Candidate, Evaluation Freeze, Contribution and Evidence Admission comparisons.
++The broad local groups still failed because of recorded environment and input
++preparation gaps, including long Unix-socket paths, a missing Python crypto
++package, read-only default Cargo output, omitted M06/M09 preparation and absent
++historical Git inputs. Those failures remain evidence, not successful gates.
++
++The five repaired code files are carried byte-for-byte onto the Bench successor
++8bd9d146. Exact candidate preparation, final executions, their limitations and
++all prior failures are recorded in
++[the reference-repair evidence](../../hia/qualification/ci-reference-repairs-20261210/README.md).
++The exact original Rust subtree and Cargo.lock remain unchanged. This increment
++does not retire any Rust package, admit the full native node, activate consensus,
++or assert that the hosted workflow or all project gates have passed.
+diff --git a/hia/platform/execution_state/rust_oracle.py b/hia/platform/execution_state/rust_oracle.py
+index 07d90fa65..2bff5131d 100644
+--- a/hia/platform/execution_state/rust_oracle.py
++++ b/hia/platform/execution_state/rust_oracle.py
+@@ -484,7 +484,9 @@ def original_include_dependencies(repository):
+ 
+ 
+ def original_manifest(repository):
+-    repository=canonical_root(repository);rows={}
++    repository=canonical_root(repository)
++    # Keep rustup selection bound when the complete source is copied outside the checkout.
++    rows={"rust-toolchain.toml":file_identity(canonical_path(repository,"rust-toolchain.toml"))}
+     for dirname in ('trillionnium','config','formal'):
+         directory=canonical_path(repository,dirname,directory=True)
+         for path in sorted(directory.rglob('*')):
+diff --git a/hia/platform/model_state_owner/build.py b/hia/platform/model_state_owner/build.py
+index a6ba4482b..6922b48ba 100644
+--- a/hia/platform/model_state_owner/build.py
++++ b/hia/platform/model_state_owner/build.py
+@@ -29,9 +29,10 @@ def owned_paths(repository:Path=REPOSITORY)->list[str]:
+ 
+ 
+ def compose(repository:Path=REPOSITORY)->tuple[dict[str,bytes],dict[str,dict],dict[str,dict]]:
+-    from hepta.hia_agent_assembly import assemble_program,render_assembly
+-    from hia.tools.toolchain import compose_source
+     if repository.absolute()!=REPOSITORY or repository.resolve()!=repository:raise ValueError('Import the exact real repository')
++    from hia.tools.toolchain import compose_source,pinned_toolchain
++    pinned_toolchain()
++    from hepta.hia_agent_assembly import assemble_program,render_assembly
+     original,captured=old_compose(repository)
+     def capture(name):
+         raw=regular(repository,name).read_bytes();row=identity(raw)
+diff --git a/hia/tests/oracles/settings_original_sources.json b/hia/tests/oracles/settings_original_sources.json
+index bd2cdd762..033e2a44b 100644
+--- a/hia/tests/oracles/settings_original_sources.json
++++ b/hia/tests/oracles/settings_original_sources.json
+@@ -53,8 +53,8 @@
+     },
+     {
+       "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+-      "bytes": 2357,
+-      "sha256": "9477254f6848188433666c4475abde000bc3654539243a94d3fe7d8cdf1c3012"
++      "bytes": 2458,
++      "sha256": "784fc652e4cd1de047e0838872f5af55ade8e2f8feaeab7e27251dabd783d2be"
+     },
+     {
+       "path": "trillionnium/crates/trnm-mvcc-fee/Cargo.toml",
+@@ -75,6 +75,11 @@
+       "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor/pq_accounts_v2.rs",
+       "bytes": 42956,
+       "sha256": "782e4b4d3d442d192d7ae960cd64ba0727d49502464877f65f09f4a355ee2413"
++    },
++    {
++      "path": "rust-toolchain.toml",
++      "bytes": 86,
++      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+     }
+   ]
+ }
+diff --git a/hia/tools/qualify_settings_original.py b/hia/tools/qualify_settings_original.py
+index 9b974c73f..8b9b1d752 100644
+--- a/hia/tools/qualify_settings_original.py
++++ b/hia/tools/qualify_settings_original.py
+@@ -138,6 +138,15 @@ class RustOracle:
+                 destination.write_bytes(raw)
+                 self.sources[relative.as_posix()] = {'bytes': len(raw), 'sha256': digest(raw)}
+         copy_original_embedded_inputs(self.repository, self.isolated, self.sources)
++        # The isolated directory must retain the repository's rustup selection.
++        toolchain_name = "rust-toolchain.toml"
++        toolchain_source = self.repository / toolchain_name
++        if toolchain_source.is_symlink():
++            raise ValueError("Symlinked original Rust toolchain input")
++        toolchain_bytes = toolchain_source.read_bytes()
++        with (self.isolated / toolchain_name).open("xb") as target:
++            target.write(toolchain_bytes)
++        self.sources[toolchain_name] = {"bytes": len(toolchain_bytes), "sha256": digest(toolchain_bytes)}
+         original_lib = self.isolated / LIB
+         self.original_lib = original_lib.read_bytes()
+         if b'mod hia_settings_reference' in self.original_lib:

@@ -1,0 +1,356 @@
+{
+  "schema": "trnm.release-unsigned-full-normal-capacity-evidence.v1",
+  "status": "PASS_WITH_EXPLICIT_SCOPE",
+  "source": {
+    "bytes": 205890,
+    "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+  },
+  "selfhost_cases": 12,
+  "direct_cases": 5,
+  "direct_large_cases_not_run": 7,
+  "maximum_wire_bytes": 196495935,
+  "maximum_workspace_bytes": 4803232,
+  "complete_original_rust_crate_differential_passed": false,
+  "same_call_signature_authority_qualified": false,
+  "whole_chain_complete": false,
+  "service_budget_qualified": false,
+  "production_activation": false,
+  "archive": {
+    "bytes": 99504,
+    "sha256": "3bf6826cab651ee40542a79f58b2e73f0a792fb41fd6c0bc2c80d54003038491",
+    "verified_original_member_count": 72
+  },
+  "scope": {
+    "normal_legal_inputs_only": true,
+    "original_rust_differential": false,
+    "production_ready": false,
+    "signature_verified": false,
+    "whole_crate_qualified": false,
+    "whole_worker_qualified": false
+  },
+  "observations": [
+    {
+      "case": "one",
+      "backend": "selfhost",
+      "seconds": 0.0006706690001010429,
+      "status_word": 0,
+      "wire": {
+        "bytes": 5005,
+        "sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e"
+      },
+      "workspace_bytes": 3280,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "one",
+      "backend": "direct",
+      "seconds": 0.0008847790013533086,
+      "status_word": 0,
+      "wire": {
+        "bytes": 5005,
+        "sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e"
+      },
+      "workspace_bytes": 3280,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "two",
+      "backend": "selfhost",
+      "seconds": 0.0010616819999995641,
+      "status_word": 0,
+      "wire": {
+        "bytes": 8583,
+        "sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0"
+      },
+      "workspace_bytes": 3328,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "two",
+      "backend": "direct",
+      "seconds": 0.0016207099997700425,
+      "status_word": 0,
+      "wire": {
+        "bytes": 8583,
+        "sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0"
+      },
+      "workspace_bytes": 3328,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "seventeen-long",
+      "backend": "selfhost",
+      "seconds": 0.029546333998951013,
+      "status_word": 0,
+      "wire": {
+        "bytes": 62253,
+        "sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27"
+      },
+      "workspace_bytes": 4048,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "seventeen-long",
+      "backend": "direct",
+      "seconds": 0.027614206999714952,
+      "status_word": 0,
+      "wire": {
+        "bytes": 62253,
+        "sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27"
+      },
+      "workspace_bytes": 4048,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "two-fifty-seven",
+      "backend": "selfhost",
+      "seconds": 0.10596035100024892,
+      "status_word": 0,
+      "wire": {
+        "bytes": 920973,
+        "sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc"
+      },
+      "workspace_bytes": 15568,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "two-fifty-seven",
+      "backend": "direct",
+      "seconds": 0.09877568599949882,
+      "status_word": 0,
+      "wire": {
+        "bytes": 920973,
+        "sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc"
+      },
+      "workspace_bytes": 15568,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "no-required",
+      "backend": "selfhost",
+      "seconds": 0.00045106600009603426,
+      "status_word": 0,
+      "wire": {
+        "bytes": 4233,
+        "sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4"
+      },
+      "workspace_bytes": 3280,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "no-required",
+      "backend": "direct",
+      "seconds": 0.00042213899905618746,
+      "status_word": 0,
+      "wire": {
+        "bytes": 4233,
+        "sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4"
+      },
+      "workspace_bytes": 3280,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "artifacts-4096",
+      "backend": "selfhost",
+      "seconds": 0.6292173960009677,
+      "status_word": 0,
+      "wire": {
+        "bytes": 3596320,
+        "sha256": "2f4b49e900bd0b03b16efce6b493b9ad2e1d8f7d1fbaa96fa15883c6009ca907"
+      },
+      "workspace_bytes": 199840,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "packages-65536",
+      "backend": "selfhost",
+      "seconds": 9.053317617001085,
+      "status_word": 0,
+      "wire": {
+        "bytes": 88544334,
+        "sha256": "a94395728d413ac76d834eeefd39cc00e8ee9291ef17de5fad2ae05c78824f31"
+      },
+      "workspace_bytes": 3148960,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "packages-100000",
+      "backend": "selfhost",
+      "seconds": 16.424533834000613,
+      "status_word": 0,
+      "wire": {
+        "bytes": 135105198,
+        "sha256": "589cf51c0f30bfe3a8beef53d4eaea3f60ccece0ca4d93d5c1d740b457a54027"
+      },
+      "workspace_bytes": 4803232,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "inputs-65536",
+      "backend": "selfhost",
+      "seconds": 8.370824685000116,
+      "status_word": 0,
+      "wire": {
+        "bytes": 37884235,
+        "sha256": "bc1bf983a4e40deea302a808ef472565fea866e8a3c32a5d9a84fc09d252526d"
+      },
+      "workspace_bytes": 3148960,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "inputs-100000",
+      "backend": "selfhost",
+      "seconds": 20.35887948799973,
+      "status_word": 0,
+      "wire": {
+        "bytes": 57804427,
+        "sha256": "9fe83b9b88d7a1e5b06159e64f966f098d12751abf0515c5431d72c640ba7516"
+      },
+      "workspace_bytes": 4803232,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "required-100001",
+      "backend": "selfhost",
+      "seconds": 0.19928181499926723,
+      "status_word": 0,
+      "wire": {
+        "bytes": 77205005,
+        "sha256": "2d75d3823d5703e5ccc08430c1b5cde5792e3d72c8bc5c1547c1f0ee31cbf878"
+      },
+      "workspace_bytes": 3280,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    },
+    {
+      "case": "combined-max",
+      "backend": "selfhost",
+      "seconds": 30.65116479199969,
+      "status_word": 0,
+      "wire": {
+        "bytes": 196495935,
+        "sha256": "f578d4b65fec0a4b53e928573347a2d6932c0b0bed5bb401b666b0793d269216"
+      },
+      "workspace_bytes": 4803232,
+      "matches_independent_python_expectation": true,
+      "input_unchanged": true,
+      "allocation_guards_unchanged": [
+        true,
+        true,
+        true
+      ],
+      "native_binding_unchanged": true
+    }
+  ]
+}

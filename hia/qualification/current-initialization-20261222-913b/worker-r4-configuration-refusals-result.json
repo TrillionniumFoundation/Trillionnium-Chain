@@ -1,0 +1,488 @@
+{
+  "actual_source_and_build_script_unchanged": true,
+  "all_four_profile_configuration_paths_checked": true,
+  "cases": [
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/097-task_lock-missing-feature",
+      "exit_code": 101,
+      "kind": "missing-feature",
+      "profile": "task_lock",
+      "required_diagnostic": "requires --features worker-task-lock-candidate",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/098-task_lock-unknown-profile",
+      "exit_code": 101,
+      "kind": "unknown-profile",
+      "profile": "task_lock",
+      "required_diagnostic": "unsupported Worker task-lock",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/099-ack_append-missing-feature",
+      "exit_code": 101,
+      "kind": "missing-feature",
+      "profile": "ack_append",
+      "required_diagnostic": "requires --features worker-task-state-candidate",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/100-ack_append-unknown-profile",
+      "exit_code": 101,
+      "kind": "unknown-profile",
+      "profile": "ack_append",
+      "required_diagnostic": "unsupported Worker Ack append",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/101-log_append-missing-feature",
+      "exit_code": 101,
+      "kind": "missing-feature",
+      "profile": "log_append",
+      "required_diagnostic": "requires --features worker-task-state-candidate",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/102-log_append-unknown-profile",
+      "exit_code": 101,
+      "kind": "unknown-profile",
+      "profile": "log_append",
+      "required_diagnostic": "unsupported Worker Log append profile",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/103-ingress_flush_update-missing-feature",
+      "exit_code": 101,
+      "kind": "missing-feature",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "requires --features worker-task-state-candidate",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/104-ingress_flush_update-unknown-profile",
+      "exit_code": 101,
+      "kind": "unknown-profile",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "unsupported Worker ingress update profile",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/105-log-missing-shared-owner",
+      "kind": "missing-shared-owner",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append requires the shared Ack selfhost owner",
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/106-task_lock-stale-hia",
+      "kind": "stale-hia",
+      "mutation": {
+        "bytes": 27965,
+        "sha256": "7ede57fb6ffa01d45e9bfe8e4a1f17dd9b99861375d73c234010a9055e438de1"
+      },
+      "original": {
+        "bytes": 27965,
+        "sha256": "c0d62ef31b52830dd8a8921a2e285e0f962a11e70a4689ab499e0294b927ce60"
+      },
+      "path": "hia/src/worker_agent/task_lock_path.hepta",
+      "profile": "task_lock",
+      "required_diagnostic": "native Worker task-lock source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/107-task_lock-stale-archive",
+      "kind": "stale-archive",
+      "mutation": {
+        "bytes": 104086,
+        "sha256": "182c3baee46bcbec7215352aa77d2d63f422b7825646a6faf4ac8f86ad7f0402"
+      },
+      "original": {
+        "bytes": 104086,
+        "sha256": "515437bfecc8d367982e3951c02cc09dc7c9221747afea787daf7bf60dd59fab"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_selfhost.hex",
+      "profile": "task_lock",
+      "required_diagnostic": "native Worker task-lock source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/108-task_lock-stale-current-producer",
+      "kind": "stale-current-producer",
+      "mutation": {
+        "bytes": 13047,
+        "sha256": "aa42411f48b15597e03c053888e9d0d7e8cad41df8bda3a2b444f23f99efc57a"
+      },
+      "original": {
+        "bytes": 13047,
+        "sha256": "2ced7df55a1567e02419796d09ad80029355543319436478b3d77677736fcbc5"
+      },
+      "path": "hia/platform/worker_profiles_current_v1/task_lock.py",
+      "profile": "task_lock",
+      "required_diagnostic": "native Worker task-lock source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/109-task_lock-stale-current-adapter",
+      "kind": "stale-current-adapter",
+      "mutation": {
+        "bytes": 10358,
+        "sha256": "87eec64bb88252799b6c21d65e8f84131d93654898f2d66f8ec2aa2ffdf9b778"
+      },
+      "original": {
+        "bytes": 10358,
+        "sha256": "532f80cdeddb067b803785e29a756e1718ff3323f5a33a0a351c692bbe093c2e"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/task_lock_current_build.rs",
+      "profile": "task_lock",
+      "required_diagnostic": "native Worker task-lock source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/110-task_lock-stale-linker-layout",
+      "kind": "stale-linker-layout",
+      "mutation": {
+        "bytes": 445,
+        "sha256": "45cd507b9d3a33132175e0b55599d2fe518fac594d0da25a3ad85c25f839fb5c"
+      },
+      "original": {
+        "bytes": 445,
+        "sha256": "f9ef7382ccca8a3e6235bc20d7ae21dff7c0da40f49b193722c5a8590cd74fd1"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_sections.ld",
+      "profile": "task_lock",
+      "required_diagnostic": "native Worker task-lock source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/111-task_lock-unsupported-target",
+      "kind": "unsupported-target",
+      "profile": "task_lock",
+      "required_diagnostic": "requires x86_64-unknown-linux-gnu host and target",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/112-ack_append-stale-hia",
+      "kind": "stale-hia",
+      "mutation": {
+        "bytes": 38880,
+        "sha256": "8f61db6f47bfec30791c8ba286a77a9b155670947892c955c8d59e9fcf1f96f6"
+      },
+      "original": {
+        "bytes": 38880,
+        "sha256": "27a68948b567a3c5f1bc76f9950d9bc53d9c63ff35c9fb588e503a3496207eb1"
+      },
+      "path": "hia/src/worker_agent/journal_ack_record_encode.hepta",
+      "profile": "ack_append",
+      "required_diagnostic": "native Worker Ack append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/113-ack_append-stale-archive",
+      "kind": "stale-archive",
+      "mutation": {
+        "bytes": 594695,
+        "sha256": "fe2ee2e6d57448a08ae4afcb643ce956f78ed6ca85c346daecea06c5529a036a"
+      },
+      "original": {
+        "bytes": 594695,
+        "sha256": "f8e28d4fbd25ac3179643ff3ce16b4c182d5b632332b6ee1f21a2be0ad8ae99c"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_selfhost.hex",
+      "profile": "ack_append",
+      "required_diagnostic": "native Worker Ack append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/114-ack_append-stale-current-producer",
+      "kind": "stale-current-producer",
+      "mutation": {
+        "bytes": 21247,
+        "sha256": "e486827107e637e2740af9d55608ef40d3f8906e2c7e7fb6ad0f32b9cc8dd732"
+      },
+      "original": {
+        "bytes": 21247,
+        "sha256": "910f846baf9aeb7286bcf179f71ffc68556ce11fb798961c744dca9d63f61dbd"
+      },
+      "path": "hia/platform/worker_profiles_current_v1/ack_append.py",
+      "profile": "ack_append",
+      "required_diagnostic": "native Worker Ack append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/115-ack_append-stale-current-adapter",
+      "kind": "stale-current-adapter",
+      "mutation": {
+        "bytes": 10341,
+        "sha256": "92caeab67df086bf81d8dfc1582362724dc2a002926f96be4df229ffd53691eb"
+      },
+      "original": {
+        "bytes": 10341,
+        "sha256": "6817340f9afef14b7653c6705c25f9b445c1e6727125882cba5632427de58dc1"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/ack_append_current_build.rs",
+      "profile": "ack_append",
+      "required_diagnostic": "native Worker Ack append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/116-ack_append-stale-linker-layout",
+      "kind": "stale-linker-layout",
+      "mutation": {
+        "bytes": 492,
+        "sha256": "628228613a5e7ad808db4b48f59c6162535ee6e8f3ac8ae994548d15bbd00dcf"
+      },
+      "original": {
+        "bytes": 492,
+        "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_sections.ld",
+      "profile": "ack_append",
+      "required_diagnostic": "native Worker Ack append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/117-ack_append-unsupported-target",
+      "kind": "unsupported-target",
+      "profile": "ack_append",
+      "required_diagnostic": "requires x86_64-unknown-linux-gnu host and target",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/118-log_append-stale-hia",
+      "kind": "stale-hia",
+      "mutation": {
+        "bytes": 37989,
+        "sha256": "55b11f98b6c2e1ef643bb8148915a4a53f6e6694bf6bd05d9a806e6d3651517d"
+      },
+      "original": {
+        "bytes": 37989,
+        "sha256": "1009c472273fd8390e4105f9ea3177c857d5969e73eb0f3ad1deca3dba253aa7"
+      },
+      "path": "hia/src/worker_agent/journal_log_record_encode.hepta",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/119-log_append-stale-archive",
+      "kind": "stale-archive",
+      "mutation": {
+        "bytes": 177248,
+        "sha256": "86bfe0fea1b404075c54b5097c921214b41251c70b9d3790f108c7b1879ac3bb"
+      },
+      "original": {
+        "bytes": 177248,
+        "sha256": "342b4fff55b339f2e65db6ecc67f7ce5c06ccb2d2ffd4a51897316806552b7c9"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_selfhost.hex",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/120-log_append-stale-current-producer",
+      "kind": "stale-current-producer",
+      "mutation": {
+        "bytes": 23769,
+        "sha256": "fb5042e9ee1b7e31df03dc4073d46a1be90f377f1549cd61d4fda2029d2af475"
+      },
+      "original": {
+        "bytes": 23769,
+        "sha256": "c6d898b306a891e5f420df7dbb0160f085ea27f83ecd4a651810467bd248dc8d"
+      },
+      "path": "hia/platform/worker_profiles_current_v1/log_append.py",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/121-log_append-stale-current-adapter",
+      "kind": "stale-current-adapter",
+      "mutation": {
+        "bytes": 12030,
+        "sha256": "fa4422f8fa79b85aeb6cdfc94479bea1477b3bc9540b0003148c3bc18237c2d2"
+      },
+      "original": {
+        "bytes": 12030,
+        "sha256": "1473a2cff24d286f05943562c42a32f1d96b66d46927a01bab50d10586d1de62"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/log_append_current_build.rs",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/122-log_append-stale-shared-ack-archive",
+      "kind": "stale-shared-ack-archive",
+      "mutation": {
+        "bytes": 594695,
+        "sha256": "fe2ee2e6d57448a08ae4afcb643ce956f78ed6ca85c346daecea06c5529a036a"
+      },
+      "original": {
+        "bytes": 594695,
+        "sha256": "f8e28d4fbd25ac3179643ff3ce16b4c182d5b632332b6ee1f21a2be0ad8ae99c"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_selfhost.hex",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/123-log_append-stale-shared-ack-layout",
+      "kind": "stale-shared-ack-layout",
+      "mutation": {
+        "bytes": 492,
+        "sha256": "628228613a5e7ad808db4b48f59c6162535ee6e8f3ac8ae994548d15bbd00dcf"
+      },
+      "original": {
+        "bytes": 492,
+        "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_sections.ld",
+      "profile": "log_append",
+      "required_diagnostic": "native Worker Log append source/artifact identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/124-log_append-stale-shared-ack-manifest",
+      "kind": "stale-shared-ack-manifest",
+      "mutation": {
+        "bytes": 46297,
+        "sha256": "756407f78541b4379184e2bad2d136c521d91e906d9e312abc4058688eefbc49"
+      },
+      "original": {
+        "bytes": 46297,
+        "sha256": "d863b698d0a5a519118b7e65fab8f1b225567d65b53a724bff5b8b1419b3329a"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_source.json",
+      "profile": "log_append",
+      "required_diagnostic": "Log append shared Ack manifest identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/125-log_append-unsupported-target",
+      "kind": "unsupported-target",
+      "profile": "log_append",
+      "required_diagnostic": "requires x86_64-unknown-linux-gnu host and target",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/126-ingress_flush_update-stale-hia",
+      "kind": "stale-hia",
+      "mutation": {
+        "bytes": 103957,
+        "sha256": "864042205142ea55cf44b17ce7de4a7098034b3498e887de2d6c023b1330798d"
+      },
+      "original": {
+        "bytes": 103957,
+        "sha256": "e6b385b91082cb977935fc379ec5ab245137e19c6cd0b98f4676b80fc841348b"
+      },
+      "path": "hia/platform/worker_ingress_flush_update/update.hepta",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "native ingress input identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/127-ingress_flush_update-stale-archive",
+      "kind": "stale-archive",
+      "mutation": {
+        "bytes": 238422,
+        "sha256": "db4d2fd22d7a1a5ac6f18b8ab52c668621cfba2152799d977d30ba25849fafbd"
+      },
+      "original": {
+        "bytes": 238422,
+        "sha256": "b46608c21686dd24fe5ec6810d9c4d70cb23ba526be7a4505d481f658102e551"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_selfhost.hex",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "native ingress input identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/128-ingress_flush_update-stale-current-producer",
+      "kind": "stale-current-producer",
+      "mutation": {
+        "bytes": 15472,
+        "sha256": "fb2c1d7ca50cf9fffed9a900a56bb91cd60119be3a7b1cfba055cec840628ed1"
+      },
+      "original": {
+        "bytes": 15472,
+        "sha256": "bb0c117ea9a16f59a5f66f3ad1ae8368a99e673d360362ff6ef91995d2c548de"
+      },
+      "path": "hia/platform/worker_profiles_current_v1/ingress_flush_update.py",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "native ingress input identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/129-ingress_flush_update-stale-current-adapter",
+      "kind": "stale-current-adapter",
+      "mutation": {
+        "bytes": 7711,
+        "sha256": "08b3672cb99b1d8efa6a41d066d650b7403fae0e2add641673a95899daa9d0a0"
+      },
+      "original": {
+        "bytes": 7711,
+        "sha256": "e0c99ecdf297e1ffdbc7e3c7b3ea4ed7f165356d97b0d08065ab85294220a8b1"
+      },
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary/ingress_flush_update_current_build.rs",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "native ingress input identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/130-ingress_flush_update-stale-generator",
+      "kind": "stale-generator",
+      "mutation": {
+        "bytes": 26768,
+        "sha256": "17a188e607d87805c6e67c40ccffe268d2f3324cba53a96a82d99b672adc898e"
+      },
+      "original": {
+        "bytes": 26768,
+        "sha256": "bea7ab694804d80644c2bb7d880fe0ec318b0d186a9534b4253285193d3094a7"
+      },
+      "path": "hia/platform/worker_ingress_flush_update/authoring/generate_update.py",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "native ingress input identity differs",
+      "staged_outputs": [],
+      "status": "PASS"
+    },
+    {
+      "actual_command": "/home/qian-qi/chain-hia-913b-current-convergence-worker-qualification-r4/commands/131-ingress_flush_update-unsupported-target",
+      "kind": "unsupported-target",
+      "profile": "ingress_flush_update",
+      "required_diagnostic": "requires x86_64-unknown-linux-gnu host and target",
+      "staged_outputs": [],
+      "status": "PASS"
+    }
+  ],
+  "copied_source_restored": true,
+  "mutated_products_executed": false,
+  "ordinary_worker_executed_by_refusals": false,
+  "schema": "trnm.worker-current-four-profiles-refusals.v1",
+  "status": "PASS"
+}

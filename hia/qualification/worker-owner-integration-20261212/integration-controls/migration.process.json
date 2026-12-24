@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "hia/tools/check_migration.py"
+  ],
+  "cwd": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+  "exit_code": 0,
+  "seconds": 1.0714520170004107,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 685,
+    "sha256": "9081e88714a23fb1d951e0c37cab03b9ba2c3626686a6e4bb711bd04d091608c"
+  },
+  "timed_out": false,
+  "timeout_seconds": 1200
+}

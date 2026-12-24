@@ -1,0 +1,261 @@
+{
+  "actual_phase_or_qualification_claim": false,
+  "actual_source_domains": {
+    "candidate_source_changes": [
+      "hia/platform/worker_clock/static_build.py",
+      "hia/platform/worker_decisions/static_build.py",
+      "hia/platform/worker_profiles_current_v1/common.py",
+      "hia/platform/worker_profiles_current_v1/install_current_journal_v3.py",
+      "hia/platform/worker_profiles_current_v1/qualification_common.py",
+      "hia/tests/worker_journal_original_v3.py",
+      "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+    ],
+    "direct_node_source_change": "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "fresh_worker_publication_input_names": [
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_sections.ld",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ack_append_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/ingress_flush_update_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/log_append_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_sections.ld",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v1/task_lock_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_clock_source.json",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_binding.rs",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_selfhost.hex",
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/worker_decisions_source.json"
+    ],
+    "new_source_paths": [
+      "hia/platform/worker_profiles_current_v1/install_current_journal_v3.py",
+      "hia/tests/worker_journal_original_v3.py"
+    ],
+    "node_generated": [
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.hex",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json"
+    ],
+    "prior_union": 3919,
+    "retained_node_sources": 2466,
+    "retained_publications": 26
+  },
+  "all_fixed_input_bytes_and_frames_unchanged": true,
+  "current_source_written": false,
+  "fixed_inputs": {
+    "adapter": {
+      "identity": {
+        "bytes": 19215,
+        "sha256": "58eecede6f2b8ff004a2dddfdb098c22961ddd063132309a573346456838f52f"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-node-design-r1/candidate-r1/node_source_rebind.py"
+    },
+    "candidate_manifest": {
+      "identity": {
+        "bytes": 1094,
+        "sha256": "1944e8fd5b41148d6797684293ed96a124b9e59bb66ea7e9fac49300b4ea19ab"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-worker-journal-transition-design-r1/preparation-r1/candidate-files.json"
+    },
+    "checkpoint": {
+      "identity": {
+        "bytes": 57550,
+        "sha256": "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/result.json"
+    },
+    "clock_preflight": {
+      "identity": {
+        "bytes": 13548,
+        "sha256": "92156cfe1ed70f683c946933a04c29e0fbd3a4c3aeda7446a98bef44c32e0b79"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_clock/preflight.py"
+    },
+    "node_publication": {
+      "identity": {
+        "bytes": 2187336,
+        "sha256": "088d01b38c79e4a32a08a906f4f68b6bf843f960683ff861d7bca04c5dc1883b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-format-rebind-r1/node-publication/result.json"
+    },
+    "prior": {
+      "identity": {
+        "bytes": 3215034,
+        "sha256": "f15f781a359c4e3113e382f86a93abb668a9b6bad74b242077be41519df6d997"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-format-rebind-r1/source-manifest.json"
+    },
+    "retained_adapter": {
+      "identity": {
+        "bytes": 46539,
+        "sha256": "53d8c86e020314509fa0392403b9d48f9defb202d455cdf427a92c19df310a0b"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-format-rebind-design-r1/r1/format_source_rebind.py"
+    },
+    "task_lock_build": {
+      "identity": {
+        "bytes": 12763,
+        "sha256": "341c9ee0dbdb623ec4690de12750aa576f2201cc13416329a6fafc0d0dfb62e5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_task_lock/build.py"
+    }
+  },
+  "git_or_product_or_native_executed": false,
+  "narrow_source_chain_review": {
+    "all_possible_legacy_helper_entry_points_claimed": false,
+    "capture_roster_function": {
+      "bytes": 3996,
+      "sha256": "cd97f4c19a7bfced4bdd7ae9fcb2364a794589329bf9bd29d6df8481dd03d19a"
+    },
+    "conclusion": "No direct old v2 recovery occurs in the specified sources/capture_roster chain. Legacy helper paths in the maps are hashed as data. The two active old-v2 source-map calls are the decisions/clock static source maps, explicitly changed to v3 by the six-source candidate.",
+    "previous_source_read_references": [
+      {
+        "identity": {
+          "bytes": 5484,
+          "sha256": "2c1f2f22be589c2e1b6cacb62b3948da131eacca16ed23719261dffb55fd2491"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/common.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 13047,
+          "sha256": "2ced7df55a1567e02419796d09ad80029355543319436478b3d77677736fcbc5"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/task_lock.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 21247,
+          "sha256": "910f846baf9aeb7286bcf179f71ffc68556ce11fb798961c744dca9d63f61dbd"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/ack_append.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 23769,
+          "sha256": "c6d898b306a891e5f420df7dbb0160f085ea27f83ecd4a651810467bd248dc8d"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/log_append.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 15472,
+          "sha256": "bb0c117ea9a16f59a5f66f3ad1ae8368a99e673d360362ff6ef91995d2c548de"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_profiles_current_v1/ingress_flush_update.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 12867,
+          "sha256": "7f3ae6d020840230d34fd58397647b83ae9c251d04fcbd3083b28d90bbebeabb"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_journal_append/build.py",
+        "source": "previously completed exact source read"
+      },
+      {
+        "identity": {
+          "bytes": 8110,
+          "sha256": "a76dbc2903980c55cc34efef8354456885e1f9b93465a958e86455db103aae91"
+        },
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/hia/platform/worker_clock/build.py",
+        "source": "previously completed exact source read"
+      }
+    ],
+    "product_module_import_or_preflight_execution": false,
+    "read_in_this_interval": [
+      "clock_preflight",
+      "task_lock_build"
+    ],
+    "scope": "four current profiles module.sources -> common.source_union -> named_audit.capture_roster; directly referenced native source maps"
+  },
+  "old_qualification_and_failures_unchanged": true,
+  "pure_source_contract_controls": {
+    "actual_native_phase_pass": false,
+    "actual_transition_ref": null,
+    "cases": [
+      {
+        "case": "exact_seven_source_changes_join_the_retained_complete_union",
+        "outcome": "ACCEPTED"
+      },
+      {
+        "case": "removed_retained_source",
+        "error": {
+          "message": "A prior source was removed from the transition",
+          "type": "ValueError"
+        },
+        "outcome": "REFUSED"
+      },
+      {
+        "case": "undeclared_retained_source_identity_change",
+        "error": {
+          "message": "An unreviewed source changed: .gitattributes",
+          "type": "ValueError"
+        },
+        "outcome": "REFUSED"
+      },
+      {
+        "case": "wrong_journal_preimage",
+        "error": {
+          "message": "The reviewed journal source transition differs",
+          "type": "ValueError"
+        },
+        "outcome": "REFUSED"
+      },
+      {
+        "case": "added_source_without_transition_record",
+        "error": {
+          "message": "Added source roster differs",
+          "type": "ValueError"
+        },
+        "outcome": "REFUSED"
+      },
+      {
+        "case": "source_mode_map_missing_a_retained_path",
+        "error": {
+          "message": "A prior source was removed from the transition",
+          "type": "ValueError"
+        },
+        "outcome": "REFUSED"
+      }
+    ],
+    "count": 6,
+    "scope": "only extracted source-union admission prefix; source transition is synthetic and not installed"
+  },
+  "schema": "trnm.node-journal-adapter.source-peer-review.v1",
+  "source_modules_imported": false,
+  "static_adapter_review": {
+    "actual_fresh_first_five_native_steps_required_from_outer_sequence": true,
+    "all_four_node_metadata_files_must_change": true,
+    "builder_order": [
+      "initialization",
+      "directory"
+    ],
+    "builder_timeout_seconds_each": 900,
+    "current_worker_inputs_required": 20,
+    "full_nine_plus_two_members_and_archive_and_hex_comparison": true,
+    "node_generated_group": 6,
+    "retained_identical_functions": [
+      "ref",
+      "module"
+    ],
+    "retained_prepare_called": false,
+    "synthetic_controls_do_not_establish_upstream_fresh_native_provenance": true,
+    "whole_module_ast": "PASS"
+  },
+  "status": "SOURCE_REVIEW_ACCEPTED_PENDING_ACTUAL_SOURCE_TRANSITION_AND_FRESH_NATIVE",
+  "synthetic_source_contract_controls_are_actual_phase_evidence": false
+}

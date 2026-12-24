@@ -1,0 +1,667 @@
+{
+  "actual_new_hepta_sources": [
+    "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta",
+    "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta"
+  ],
+  "archive": {
+    "bytes": 787070,
+    "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-static-qualification-v1/qualification/native/owner.a",
+    "sha256": "f2812c4ae0ac3ea2e12704155499ddb98bd788857ec6433854f7fec489b9b9a8"
+  },
+  "base_head": "8a8ec149e279a1012152f0e4eeaf6794dc1aa8dc",
+  "composition": {
+    "all_namespaces_disjoint": true,
+    "artifact": {
+      "bytes": 3784920,
+      "sha256": "6e3d14778f94f30fa9e16d18e0256d0387c0b537eb1c01d8e1e51c29df8f353b"
+    },
+    "defined_globals": [
+      "trnm_private_owner_now_ms_v2",
+      "trnm_worker_ingress_flush_update_hia_v1",
+      "trnm_worker_journal_ack_lookup_contains_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_context_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_release_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_view_v2",
+      "trnm_worker_journal_ack_lookup_is_task_acked_v2",
+      "trnm_worker_journal_ack_lookup_load_v2",
+      "trnm_worker_journal_ack_lookup_release_v2",
+      "trnm_worker_journal_ack_lookup_view_v2",
+      "trnm_worker_journal_append_ack_borrowed_v2",
+      "trnm_worker_journal_append_ack_v2",
+      "trnm_worker_journal_append_diagnostic_context_v2",
+      "trnm_worker_journal_append_diagnostic_release_v2",
+      "trnm_worker_journal_append_diagnostic_view_v2",
+      "trnm_worker_journal_append_log_borrowed_v2",
+      "trnm_worker_journal_append_v2",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_context_v3",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_release_v3",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_view_v3",
+      "trnm_worker_journal_ingress_snapshot_digest_v3",
+      "trnm_worker_journal_ingress_snapshot_metadata_v3",
+      "trnm_worker_journal_ingress_snapshot_read_v3",
+      "trnm_worker_journal_ingress_snapshot_record_v3",
+      "trnm_worker_journal_ingress_snapshot_release_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_context_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_release_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_view_v3",
+      "trnm_worker_journal_ingress_snapshot_view_v3",
+      "trnm_worker_journal_log_append_event_v2",
+      "trnm_worker_journal_log_append_progress_v2",
+      "trnm_worker_journal_replace_utf8_context_v2",
+      "trnm_worker_journal_replace_utf8_release_v2",
+      "trnm_worker_journal_replace_utf8_view_v2",
+      "trnm_worker_journal_replace_v2",
+      "trnm_worker_private_automatic_acquire_v3",
+      "trnm_worker_private_automatic_diagnostic_release_v2",
+      "trnm_worker_private_automatic_prepare_v3",
+      "trnm_worker_private_automatic_release_v3",
+      "trnm_worker_private_automatic_resume_v3",
+      "trnm_worker_private_automatic_submission_v1",
+      "trnm_worker_private_automatic_submission_v2",
+      "trnm_worker_private_automatic_view_v3",
+      "trnm_worker_private_manual_acquire_v4",
+      "trnm_worker_private_manual_append_v1",
+      "trnm_worker_private_manual_destroy_v4",
+      "trnm_worker_private_manual_release_resources_v4",
+      "trnm_worker_private_manual_submission_v1",
+      "trnm_worker_private_manual_view_v4",
+      "trnm_worker_private_owner_context_v1",
+      "trnm_worker_private_raw_prepare_v4",
+      "trnm_worker_private_resource_acquire_v3",
+      "trnm_worker_private_resource_context_state_v3",
+      "trnm_worker_private_resource_fd_v3",
+      "trnm_worker_private_resource_metadata_v3",
+      "trnm_worker_private_resource_release_v3",
+      "trnm_worker_private_typed_prepare_v4",
+      "trnm_worker_private_typed_resume_v4",
+      "trnm_worker_task_lock_acquire_v1",
+      "trnm_worker_task_lock_release_v1",
+      "trnm_worker_task_lock_snapshot_v1",
+      "wis3_ack",
+      "wis3_capture",
+      "wis3_digest",
+      "wis3_ingress",
+      "wis3_plan",
+      "wja2_policy_hia",
+      "wja2_reader_image",
+      "wja2_reader_state",
+      "wjaa2_encode_hia",
+      "wjaa2_millis_hia",
+      "wjaa2_now_ms",
+      "wjals2_contains_hia",
+      "wjals2_set_hia",
+      "wjla2_encode_hia",
+      "wjlk2_ack",
+      "wjlk2_ingress",
+      "wjlk2_plan",
+      "wjlk2_typed_read_ack_v2",
+      "wjlk2_typed_read_ingress_v2",
+      "wjlk2_typed_read_record_v2",
+      "wjlk2_typed_read_release_v2",
+      "wjlk2_typed_read_snapshot_v2",
+      "wjlk2_typed_read_view_v2",
+      "wjr2_atomic_write",
+      "wjr2_digest",
+      "wjr2_encode",
+      "wjr2_file_image",
+      "wjr2_file_state",
+      "wjr2_lock_image",
+      "wjr2_reader_image",
+      "wjr2_reader_state",
+      "wjr2_unused_start",
+      "wjr2_writer_unused_start",
+      "wms_encode_hia",
+      "wms_prepare_hia",
+      "wms_record_hia",
+      "wms_template_hia",
+      "wpa_commitment_hia",
+      "wpa_policy_hia",
+      "wpa_record_hia",
+      "wpa_replay_hia",
+      "wpav2_replay_hia",
+      "wpm_context",
+      "wpm_context_acquire",
+      "wpm_context_release",
+      "wpm_create_dirs",
+      "wpm_file_close",
+      "wpm_file_metadata",
+      "wpm_path_parent",
+      "wpm_policy_hia",
+      "wpm_statx_state",
+      "wpov2_millis_hia",
+      "wtl_path_hia"
+    ],
+    "native_object_count": 47,
+    "resolved_native_dependencies": [
+      "trnm_worker_journal_append_v2"
+    ],
+    "roles": [
+      "ack_lookup",
+      "private",
+      "ingress",
+      "replace",
+      "flush",
+      "task_lock",
+      "ack",
+      "log"
+    ],
+    "runtime_imports": [
+      "__errno_location",
+      "__libc_start_main",
+      "abort",
+      "calloc",
+      "clock_gettime",
+      "close",
+      "dlsym",
+      "free",
+      "open",
+      "poll",
+      "read",
+      "syscall"
+    ]
+  },
+  "defined_globals": [
+    "trnm_worker_journal_ack_lookup_contains_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_context_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_release_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_view_v2",
+    "trnm_worker_journal_ack_lookup_is_task_acked_v2",
+    "trnm_worker_journal_ack_lookup_load_v2",
+    "trnm_worker_journal_ack_lookup_release_v2",
+    "trnm_worker_journal_ack_lookup_view_v2",
+    "wjals2_contains_hia",
+    "wjals2_set_hia",
+    "wjlk2_ack",
+    "wjlk2_ingress",
+    "wjlk2_plan",
+    "wjlk2_typed_read_ack_v2",
+    "wjlk2_typed_read_ingress_v2",
+    "wjlk2_typed_read_record_v2",
+    "wjlk2_typed_read_release_v2",
+    "wjlk2_typed_read_snapshot_v2",
+    "wjlk2_typed_read_view_v2"
+  ],
+  "frozen_ack_composition": {
+    "all_namespaces_disjoint": true,
+    "artifact": {
+      "bytes": 4071888,
+      "sha256": "1411cd1245186a48fdaf9da56b05fee60107728374388ce5b39bca29b54ca934"
+    },
+    "defined_globals": [
+      "f0",
+      "trnm_private_owner_now_ms_v2",
+      "trnm_worker_ingress_flush_update_hia_v1",
+      "trnm_worker_journal_ack_lookup_contains_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_context_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_release_v2",
+      "trnm_worker_journal_ack_lookup_diagnostic_view_v2",
+      "trnm_worker_journal_ack_lookup_is_task_acked_v2",
+      "trnm_worker_journal_ack_lookup_load_v2",
+      "trnm_worker_journal_ack_lookup_release_v2",
+      "trnm_worker_journal_ack_lookup_view_v2",
+      "trnm_worker_journal_append_ack_borrowed_v1",
+      "trnm_worker_journal_append_ack_borrowed_v2",
+      "trnm_worker_journal_append_ack_v1",
+      "trnm_worker_journal_append_ack_v2",
+      "trnm_worker_journal_append_diagnostic_context_v2",
+      "trnm_worker_journal_append_diagnostic_release_v2",
+      "trnm_worker_journal_append_diagnostic_view_v2",
+      "trnm_worker_journal_append_log_borrowed_v2",
+      "trnm_worker_journal_append_v1",
+      "trnm_worker_journal_append_v2",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_context_v3",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_release_v3",
+      "trnm_worker_journal_ingress_snapshot_diagnostic_view_v3",
+      "trnm_worker_journal_ingress_snapshot_digest_v3",
+      "trnm_worker_journal_ingress_snapshot_metadata_v3",
+      "trnm_worker_journal_ingress_snapshot_read_v3",
+      "trnm_worker_journal_ingress_snapshot_record_v3",
+      "trnm_worker_journal_ingress_snapshot_release_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_context_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_release_v3",
+      "trnm_worker_journal_ingress_snapshot_utf8_view_v3",
+      "trnm_worker_journal_ingress_snapshot_view_v3",
+      "trnm_worker_journal_log_append_event_v2",
+      "trnm_worker_journal_log_append_progress_v2",
+      "trnm_worker_journal_replace_utf8_context_v2",
+      "trnm_worker_journal_replace_utf8_release_v2",
+      "trnm_worker_journal_replace_utf8_view_v2",
+      "trnm_worker_journal_replace_v2",
+      "trnm_worker_now_ms_v1",
+      "trnm_worker_private_automatic_acquire_v3",
+      "trnm_worker_private_automatic_diagnostic_release_v2",
+      "trnm_worker_private_automatic_prepare_v3",
+      "trnm_worker_private_automatic_release_v3",
+      "trnm_worker_private_automatic_resume_v3",
+      "trnm_worker_private_automatic_submission_v1",
+      "trnm_worker_private_automatic_submission_v2",
+      "trnm_worker_private_automatic_view_v3",
+      "trnm_worker_private_manual_acquire_v4",
+      "trnm_worker_private_manual_append_v1",
+      "trnm_worker_private_manual_destroy_v4",
+      "trnm_worker_private_manual_release_resources_v4",
+      "trnm_worker_private_manual_submission_v1",
+      "trnm_worker_private_manual_view_v4",
+      "trnm_worker_private_owner_context_v1",
+      "trnm_worker_private_raw_prepare_v4",
+      "trnm_worker_private_resource_acquire_v3",
+      "trnm_worker_private_resource_context_state_v3",
+      "trnm_worker_private_resource_fd_v3",
+      "trnm_worker_private_resource_metadata_v3",
+      "trnm_worker_private_resource_release_v3",
+      "trnm_worker_private_typed_prepare_v4",
+      "trnm_worker_private_typed_resume_v4",
+      "trnm_worker_task_lock_acquire_v1",
+      "trnm_worker_task_lock_release_v1",
+      "trnm_worker_task_lock_snapshot_v1",
+      "wis3_ack",
+      "wis3_capture",
+      "wis3_digest",
+      "wis3_ingress",
+      "wis3_plan",
+      "wja2_policy_hia",
+      "wja2_reader_image",
+      "wja2_reader_state",
+      "wja_reader_image",
+      "wja_reader_state",
+      "wjaa2_encode_hia",
+      "wjaa2_millis_hia",
+      "wjaa2_now_ms",
+      "wjaa_encode_hia",
+      "wjals2_contains_hia",
+      "wjals2_set_hia",
+      "wjla2_encode_hia",
+      "wjlk2_ack",
+      "wjlk2_ingress",
+      "wjlk2_plan",
+      "wjlk2_typed_read_ack_v2",
+      "wjlk2_typed_read_ingress_v2",
+      "wjlk2_typed_read_record_v2",
+      "wjlk2_typed_read_release_v2",
+      "wjlk2_typed_read_snapshot_v2",
+      "wjlk2_typed_read_view_v2",
+      "wjr2_atomic_write",
+      "wjr2_digest",
+      "wjr2_encode",
+      "wjr2_file_image",
+      "wjr2_file_state",
+      "wjr2_lock_image",
+      "wjr2_reader_image",
+      "wjr2_reader_state",
+      "wjr2_unused_start",
+      "wjr2_writer_unused_start",
+      "wms_encode_hia",
+      "wms_prepare_hia",
+      "wms_record_hia",
+      "wms_template_hia",
+      "wnow_millis_hia",
+      "wpa_commitment_hia",
+      "wpa_policy_hia",
+      "wpa_record_hia",
+      "wpa_replay_hia",
+      "wpav2_replay_hia",
+      "wpm_context",
+      "wpm_context_acquire",
+      "wpm_context_release",
+      "wpm_create_dirs",
+      "wpm_file_close",
+      "wpm_file_metadata",
+      "wpm_path_parent",
+      "wpm_policy_hia",
+      "wpm_statx_state",
+      "wpov2_millis_hia",
+      "wtl_path_hia"
+    ],
+    "native_object_count": 53,
+    "resolved_native_dependencies": [
+      "trnm_worker_journal_append_v2"
+    ],
+    "roles": [
+      "ack_lookup",
+      "private",
+      "ingress",
+      "replace",
+      "flush",
+      "task_lock",
+      "ack",
+      "log",
+      "frozen_ack"
+    ],
+    "runtime_imports": [
+      "__errno_location",
+      "__libc_start_main",
+      "abort",
+      "calloc",
+      "clock_gettime",
+      "close",
+      "dlsym",
+      "free",
+      "open",
+      "poll",
+      "read",
+      "syscall"
+    ]
+  },
+  "linker_script": {
+    "bytes": 389,
+    "sha256": "51816ec5244431b0a5a0923b7a7e1f17e17c66ebb7eeb84741705bb7578c7ba2"
+  },
+  "member_order": [
+    "lookup.o",
+    "typed.o",
+    "plan.o",
+    "ack.o",
+    "ingress.o",
+    "set.o",
+    "contains.o"
+  ],
+  "members": {
+    "ack.o": {
+      "bytes": 259440,
+      "sha256": "1da7e4678f81b149dab03ba92504f21dd2e2ac876b0eb6ca4c6bebe7ae91399e"
+    },
+    "contains.o": {
+      "bytes": 9032,
+      "sha256": "1d6f544f975bed13f69f8bad7c7c28279bf79d7ecbb54d3e1f6038711d64b7da"
+    },
+    "ingress.o": {
+      "bytes": 406472,
+      "sha256": "4c0326e48a90898514dacc7348a8d76b116de8e8f16ecaf75582971302afedf2"
+    },
+    "lookup.o": {
+      "bytes": 3536,
+      "sha256": "d1d0361c57fa4b3b446c446ec0cdfb3860b696d57f17cce028fd59c9a345d7ec"
+    },
+    "plan.o": {
+      "bytes": 18776,
+      "sha256": "e3ea935ca8c7eba28710f11eb737311e1cdc109a769c79b729ef584f4a5d7cde"
+    },
+    "set.o": {
+      "bytes": 27664,
+      "sha256": "661f76d4c53b96de828f899865833e4f04617e9191327d5c2596468557b4ed16"
+    },
+    "typed.o": {
+      "bytes": 60984,
+      "sha256": "18eb8ba2301f461002135ae116a48bb57433da09bc8bf61dad2220c85064cd48"
+    }
+  },
+  "native_qualification": {
+    "authentic_failure_owners": 5918,
+    "cases": 3241,
+    "consumer_calls": 252,
+    "consumer_executions": 4,
+    "decoder_categories": [
+      1,
+      2,
+      3
+    ],
+    "decoder_reasons": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "original_calls": 6546,
+    "original_native_pairs": 6540,
+    "source_interval_count": 237
+  },
+  "new_business_hepta_sources": [],
+  "new_file_caches": 1,
+  "new_mutable_native_storage_bytes": 4096,
+  "no_intrusive_or_interposition_tests": true,
+  "ordinary_worker_selected": false,
+  "production_activation": false,
+  "public": [
+    "trnm_worker_journal_ack_lookup_contains_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_context_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_release_v2",
+    "trnm_worker_journal_ack_lookup_diagnostic_view_v2",
+    "trnm_worker_journal_ack_lookup_is_task_acked_v2",
+    "trnm_worker_journal_ack_lookup_load_v2",
+    "trnm_worker_journal_ack_lookup_release_v2",
+    "trnm_worker_journal_ack_lookup_view_v2"
+  ],
+  "reports": {
+    "final-native-build": {
+      "bytes": 146232,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-static-qualification-v1/qualification/native/native/build.json",
+      "retained_compressed": {
+        "bytes": 16800,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/final-native-build.json.xz",
+        "sha256": "0d2c57904cac743d6bf74bce44a74c42f630b9ff7eff251bc63dfd90f1288ff5"
+      },
+      "sha256": "3ab442a49ea4105159767d4df8f5e2a2cd76d20cad427efc5ba133c68228f4d8"
+    },
+    "native-build": {
+      "bytes": 145369,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-qualification-v1/qualification/native/build.json",
+      "retained_compressed": {
+        "bytes": 16700,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/native-build.json.xz",
+        "sha256": "fcfc5aa2cb3a8c2a43fcac0cfc0781c25413aef7069963d28fca2b8b8f58c456"
+      },
+      "sha256": "75ac26fd1344431d52fa4ca107b0d919d4871ba6824b8413b150a8ccd6e08730"
+    },
+    "original-build": {
+      "bytes": 50336,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-qualification-v1/qualification/original/original-build.json",
+      "retained_compressed": {
+        "bytes": 11636,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/original-build.json.xz",
+        "sha256": "26bb02c6b7d004e8ec65be3d9713b413c4cc5c35b8b3f610153cb5da6fc812db"
+      },
+      "sha256": "46849e26208f4610bc8a5349eb6af0619db682fdb7475e9443d969eb1baab9c3"
+    },
+    "original-comparison": {
+      "bytes": 10866301,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-qualification-v1/qualification/qualification.json",
+      "retained_compressed": {
+        "bytes": 562768,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/original-comparison.json.xz",
+        "sha256": "a8f696e4b2baa002da19699bf35f7270d04a76abda4c1723161539dfca3dda11"
+      },
+      "sha256": "2539fc7d2531d3f295d58d17e61517c7f1faff8eab180fc5086aa88a798a869f"
+    },
+    "static-owner": {
+      "bytes": 52646,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-static-qualification-v1/qualification/native/static-owner.json",
+      "retained_compressed": {
+        "bytes": 13680,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/static-owner.json.xz",
+        "sha256": "7113998b2c6821949298cb00852d6cc7a4317584da8989e1722aebad588d10b3"
+      },
+      "sha256": "0f880b86913a13cf0df3697c4606c68da8004931aa181376d2c0fed0e811a139"
+    },
+    "static-qualification": {
+      "bytes": 432837,
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-static-qualification-v1/qualification/result.json",
+      "retained_compressed": {
+        "bytes": 17840,
+        "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/ack-lookup-v2-source-package-v1/static-qualification.json.xz",
+        "sha256": "d86a304e6c3228516963d1f9435db6d2997dd303851fdcf82b46ac4bdc08c43c"
+      },
+      "sha256": "d3a986ca8775be88169b071d8db89af4a1c6cc77e8cd63a0e56ac040880979ff"
+    }
+  },
+  "retirement_accepted": false,
+  "runtime_imports": [
+    "abort"
+  ],
+  "rust_runtime_qualified_by_component_gate": false,
+  "schema": "trnm.worker-journal-ack-lookup-complete-capsule.v2",
+  "source_count": 33,
+  "source_inputs": {
+    "hia/platform/worker_journal_ack_lookup_static_v2/README.md": {
+      "bytes": 3063,
+      "sha256": "80cd62122d29b9cb2ee91b6eb76ac9a2efa420fdb2784a24baa55ce900880edf"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/__init__.py": {
+      "bytes": 53,
+      "sha256": "10c63a065d354dfb89220eb1f8ad66693ddc191fa3ea72b42d83bd76ea5a93d8"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/build.py": {
+      "bytes": 16050,
+      "sha256": "a01d8ee83375d979f565bad2e20a02178ee256890b5635e28f97cb79f6cbdc1a"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/peers.py": {
+      "bytes": 4339,
+      "sha256": "896a1ff66c01ce3415a48d46fa8057890c2834e27a1fc4d29605716c5dd83a81"
+    },
+    "hia/platform/worker_journal_ack_lookup_static_v2/qualify.py": {
+      "bytes": 10396,
+      "sha256": "bc7ecebd84c1feda7263292965cc2597aa697ddb23ebddd3f1ab6a47dc1bfb35"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/README.md": {
+      "bytes": 3829,
+      "sha256": "3437a02a15160ff7d65746a663f4db58261cae6f2e068ef6a646ae9c22afe978"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/__init__.py": {
+      "bytes": 70,
+      "sha256": "6b7c10f0b2bd7e4f89a4af5c086c0500c31578d5f4288b59127704b36bcca639"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/adapter_linux_x64.S": {
+      "bytes": 6516,
+      "sha256": "06e039e7db4fca4c86b0499bcb44e4b942429a24e9199ed1d7a3cbd07e980e7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/__init__.py": {
+      "bytes": 80,
+      "sha256": "1d31e1230442f2cc77bcfa38e16ca11ef39b0ffd8a20703774a7b13aa25e84b9"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/derive_caller.py": {
+      "bytes": 1391,
+      "sha256": "92535ff4a0872b7ab33ea4b658e3815575d40aad78b5260f41adfac45d24cc7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_emitter.py": {
+      "bytes": 4225,
+      "sha256": "fc8f1a52045ba4f6e5d4c3aefb564069e8d5de65b2a54ec31be9a103ad77ca28"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/authoring/generate_typed.py": {
+      "bytes": 6622,
+      "sha256": "cec9ebae4050dabacd9bbfbd945e02cbd2c85cce5fff418926ab91442d12dd65"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/build.py": {
+      "bytes": 14675,
+      "sha256": "67c186ed568a708c580971211bfa0fdca2ce4428ccd4c70f2d32d96c8b09e761"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/compose_adapter.py": {
+      "bytes": 1905,
+      "sha256": "8a04362277a79ace2f51c1449e7bf6337d5218b432bdff78f36f96fb4d6a612c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/compose_typed.py": {
+      "bytes": 7813,
+      "sha256": "8a0a9987e58cf7fd66fa5db25658c2ca80eb0cb04135f94f5e551c82a132ae57"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/contract.py": {
+      "bytes": 3638,
+      "sha256": "500c06655bab0ec1dc35134ea799d12215f32128490dad926b4df28af916d5a9"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/emitter.hepta": {
+      "bytes": 86085,
+      "sha256": "74f185df7e3bea757487a68c062af7a098e46d59214ca24c34718379bbc390f4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/frozen_v1.json": {
+      "bytes": 27396,
+      "sha256": "0653e697f95deb9c82be663e0489061204a58eb220c7bd863b07c12ba7776057"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/inspection.py": {
+      "bytes": 7616,
+      "sha256": "049f7c1e977caf06c73e1e1444b7479ad2a502a6274e16d355115f1567305d25"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/observe.py": {
+      "bytes": 11068,
+      "sha256": "9844650a6ff7c8c17f0cf2c9443784ac439ed9c2e535eccd2b2f640e65d43c7c"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/original.py": {
+      "bytes": 4814,
+      "sha256": "b9b523698aaa21108e3d730fad0d97475e6ded63fcc51c3a63ec5bdace165aa4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/original_caller.c": {
+      "bytes": 1300,
+      "sha256": "4e75d982c0a4b74eaeca5460b9e1a1792862417804afc3b38c7a419dd8bb3b90"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/owned.map": {
+      "bytes": 398,
+      "sha256": "bcd89664c668dc5a0e47acb1678efc5bb2386fe88992cbb6f42b1838c5d597d0"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/owner_sections.ld": {
+      "bytes": 389,
+      "sha256": "51816ec5244431b0a5a0923b7a7e1f17e17c66ebb7eeb84741705bb7578c7ba2"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/ownership_consumer.c": {
+      "bytes": 9312,
+      "sha256": "7f2511201f3324d34b80748616716bef4aae196ac4b7b6675d93a63f178b92eb"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/qualify.py": {
+      "bytes": 16041,
+      "sha256": "120cfdb5b603992155cd0a73007e0e79e67dd5d7a0aeb405a9837014503a925a"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/rust_boundary.rs": {
+      "bytes": 20866,
+      "sha256": "6ffe6c8fd8dfff37d516f5528147c37a3cb6287e0ab385dc8904ca2e05a330a4"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/typed_adapter_linux_x64.S": {
+      "bytes": 16659,
+      "sha256": "a12e1545d3bdcf975fbceac8023d0b000491ed45f9a37deb2eec72df5393b75d"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/typed_emitter.hepta": {
+      "bytes": 153920,
+      "sha256": "1493afe730d4eab8b7363940929d1dec190093c13d9dd849beed791ab827f82e"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/worker_adapter.rs": {
+      "bytes": 20328,
+      "sha256": "4f1599748d96807a7ceec6dd6056b53d611887dd59409e2c5a7cbaffe31ba8e8"
+    },
+    "hia/platform/worker_journal_ack_lookup_v2/worker_journal_ack_lookup_v2.h": {
+      "bytes": 3889,
+      "sha256": "e35cfd9090d5b3142bcc93bfb60641a76c1c45768f377720cdbc10309b392c76"
+    },
+    "hia/tests/test_worker_journal_ack_lookup_static_v2.py": {
+      "bytes": 964,
+      "sha256": "7592d5b9613dedfb3f19e21474d3bf08443ef0dcbcc6cdc8dbf28613fc4e20b8"
+    },
+    "hia/tests/test_worker_journal_ack_lookup_v2.py": {
+      "bytes": 758,
+      "sha256": "e19bda40592598da1208ffdef0dc673eac4da5492b4153db81bb9590ee233360"
+    }
+  },
+  "source_interval_count": 245,
+  "source_package": {
+    "bytes": 72196,
+    "sha256": "71bd4368ca3599b0a0e19cf00cf66de4bcbe682c58e35ae77c239fdb6a758e8b"
+  },
+  "source_roster": {
+    "bytes": 5652,
+    "sha256": "62d2161032ff628a1e97606483b0249cbec6d3d2d18dc6a2e7e5da9bd0b45363"
+  },
+  "static_qualification": {
+    "consumer_calls": 252,
+    "consumer_executions": 4,
+    "peer_artifacts": 116,
+    "peer_artifacts_unchanged": true,
+    "peer_source_interval_count": 685,
+    "peer_source_unchanged": true,
+    "source_unchanged": true
+  },
+  "status": "PASS",
+  "whole_worker_native": false
+}

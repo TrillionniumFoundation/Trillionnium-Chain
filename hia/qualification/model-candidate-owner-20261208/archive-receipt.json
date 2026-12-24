@@ -1,0 +1,79 @@
+{
+  "all_member_hashes_verified": true,
+  "archive": "/home/qian-qi/trnm-b2c7075d37bf/model-candidate-owner-f255c967-evidence.tar.xz",
+  "bytes": 38167532,
+  "commit": "f255c967ee45c92ec7cae4eca90a7a811b5313ec",
+  "exact_git_files_rechecked": 7861,
+  "inputs_after": "PASS",
+  "manifest": {
+    "bytes": 673110,
+    "sha256": "72f9507652f7d8a1af24b45c85001051c6ca2d010a574d356285ef243eef5875"
+  },
+  "members": 3824,
+  "sha256": "9fad5e4dcc611bd82ac703d0dced558d91ffd7c042daa6da6a0e7c0d6d944e49",
+  "status": "PASS",
+  "summary": {
+    "candidate_stages": 382,
+    "commands": 10530,
+    "commit": "f255c967ee45c92ec7cae4eca90a7a811b5313ec",
+    "elapsed_ns": 327056479681,
+    "histories": 280,
+    "model_admissions": 171,
+    "model_queries": 327,
+    "native_executable": {
+      "bytes": 1048335,
+      "sha256": "1cd5c6124e1db7228534787e01b3c14cfd3b6bfb6acbb14b491fe6844263a9c7"
+    },
+    "original_source_set_sha256": "da35f6edfd1375ebe5f6533c706b4c476272855b46df38f7acbc3cbdb6a88905",
+    "original_test_binary": {
+      "bytes": 94126120,
+      "path": "/home/qian-qi/trnm-b2c7075d37bf/model-candidate-qualification-2/original/original-test-binary",
+      "sha256": "6f3d129ae44c14b4431c3a1c299c3552ec01de7778bda8c448e0a8ce171503e0"
+    },
+    "producer_cases": 21,
+    "report": {
+      "bytes": 2123101,
+      "sha256": "f2347f61d279518bd5a57cce3aa19f522185a00fded2211bc802478c40f92355"
+    },
+    "scope": {
+      "actual_complete_model_and_four_hashes": true,
+      "actual_model_admit_state_and_view": true,
+      "actual_original_admission_result_and_stored_state": true,
+      "actual_parent_metadata_chunks_load": true,
+      "actual_same_process_state_value_owner": true,
+      "actual_view_point_reads_and_complete_prefix_snapshots": true,
+      "admission_refusal_preserves_state_and_view_writes": true,
+      "candidate_prefix_and_model_admit_same_heap": true,
+      "complete_candidate_prefix_before_limit": true,
+      "default_candidate_limits": [
+        16,
+        16,
+        64
+      ],
+      "exact_original_tag24_prefix_slice": true,
+      "full_tag24_accepted": false,
+      "installed_config_authority": false,
+      "model_evidence_admit_executed": false,
+      "node_tag24_admission": false,
+      "ordinary_caller_context": true,
+      "original_candidate_round_blocks": 128,
+      "outer_transactional_atomicity": false,
+      "pq_evaluator_pinning_executed": false,
+      "public_freeze_executed": false,
+      "runtime_host_proxy": false,
+      "state_mutation_by_model_query": false,
+      "successful_candidate_stage_inserts_contribution": false,
+      "successful_candidate_stage_mutates_models": true,
+      "test_only_original_private_derive_observer": true,
+      "typed_diagnostic_limit_values": true,
+      "view_model_query": true,
+      "view_observations_retained_on_refusal": true
+    },
+    "source_after": {
+      "errors": [],
+      "status": "PASS"
+    },
+    "source_set_sha256": "499245ebd61182193319d96b628408a4a9321428216bd784de97036e5e8ba1a2",
+    "status": "PASS"
+  }
+}

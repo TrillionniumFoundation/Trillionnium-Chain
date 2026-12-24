@@ -25,6 +25,8 @@ MANIFEST = composition.DEFAULT_MANIFEST
 LEGACY = composition.legacy.DEFAULT_MANIFEST
 SOURCE_LOCK = composition.legacy.DEFAULT_SOURCE_LOCK
 CURRENT_MAP = composition.current_lifetime.DEFAULT_MAP
+PREVIOUS_MAP = composition.current_lifetime.predecessor.DEFAULT_MAP
+PREVIOUS_COMPOSITION = composition.PREVIOUS_CURRENT_COMPOSITION["path"]
 FROZEN_COMPOSITION = "config/pon/pq128-lifetime-composition-v2.json"
 ROOT_REGISTER = composition.root_register.DEFAULT_MANIFEST
 TARGET = Fraction(1, 1 << 128)
@@ -284,11 +286,24 @@ class ArithmeticContractTests(ContractCase):
 
 
 class InventoryContractTests(ContractCase):
+    def test_pre_dispatch_root_identity_cannot_be_relabelled_as_current(self):
+        for field, previous in (
+            ("declared_revision", "f4a34f1522368faf2e1f06c2eeb7c351ed0433ac"),
+            ("sha256", "ca944200f29042e2cd6749da0b1ec9532c34963228a2257bfd75eb9919630b89"),
+            ("declared_revision", "5c04c60e463462d9df8884786e0d5bb32af08a64"),
+            ("sha256", "fd1d88b059af2c04680fdb469ada4ca451a05a2e0e8059efdb43562d87ab672b"),
+        ):
+            with self.subTest(field=field, previous=previous):
+                data = load(MANIFEST)
+                data["input_manifests"]["root"][field] = previous
+                with self.assertRaises(composition.CompositionError):
+                    composition.validate_manifest(data)
+
     def test_checked_in_manifest_matches_the_frozen_contract(self):
         data = load(MANIFEST)
         self.assertEqual(data, composition.default_manifest())
         self.remains_unqualified(composition.validate_manifest(data))
-        self.assertEqual(data["schema"], "trnm-pq128-lifetime-composition-current-v3")
+        self.assertEqual(data["schema"], "trnm-pq128-lifetime-composition-current-v4")
         self.assertEqual(data["frozen_composition"]["sha256"],
                          hashlib.sha256((ROOT / FROZEN_COMPOSITION).read_bytes()).hexdigest())
         with self.assertRaises(composition.CompositionError):
@@ -436,10 +451,11 @@ class SourceInspectionTests(ContractCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         self.legacy_files = load(CURRENT_MAP)["current_source_files_sha256"]
-        self.root_files = load(ROOT_REGISTER)["source_files_sha256"]
+        self.root_files = load(composition.current_root.DEFAULT_MAP)["current_source_files_sha256"]
         paths = set(self.legacy_files) | set(self.root_files)
         paths.update((MANIFEST, LEGACY, SOURCE_LOCK, ROOT_REGISTER, CURRENT_MAP,
-                      FROZEN_COMPOSITION))
+                      FROZEN_COMPOSITION, PREVIOUS_COMPOSITION, PREVIOUS_MAP,
+                      composition.current_root.DEFAULT_MAP))
         for path in paths:
             destination = self.root / path
             destination.parent.mkdir(parents=True, exist_ok=True)
@@ -467,6 +483,8 @@ class SourceInspectionTests(ContractCase):
         self.assertEqual(current["source_files_sha256"], self.legacy_files)
         self.assertEqual(report["legacy_frozen_model_identity"]["source_revision"],
                          "0f9b30549328e5be20f4d3e6e27bd132b42d90de")
+        self.assertEqual(report["root_current_source_correspondence"]["source_snapshot_sha256"],
+                         composition.current_root.EXPECTED_CURRENT_FILES_SHA256)
         self.assertEqual(report["source_binding_scope"], "declared-path-union-only")
         self.assertIs(report["source_revision_bound"], False)
         self.assertIs(report["deployment_identity_proved"], False)
@@ -494,7 +512,8 @@ class SourceInspectionTests(ContractCase):
             composition.inspect(self.root)
 
     def test_missing_each_child_manifest_or_legacy_lock_is_refused(self):
-        for path in (LEGACY, ROOT_REGISTER, SOURCE_LOCK, FROZEN_COMPOSITION):
+        for path in (LEGACY, ROOT_REGISTER, SOURCE_LOCK, FROZEN_COMPOSITION,
+                     PREVIOUS_COMPOSITION, PREVIOUS_MAP):
             with self.subTest(path=path):
                 data = (self.root / path).read_bytes()
                 (self.root / path).unlink()
@@ -505,7 +524,7 @@ class SourceInspectionTests(ContractCase):
                     (self.root / path).write_bytes(data)
 
     def test_changed_child_manifest_bytes_are_refused_even_when_json_semantics_match(self):
-        for path in (LEGACY, ROOT_REGISTER, FROZEN_COMPOSITION):
+        for path in (LEGACY, ROOT_REGISTER, FROZEN_COMPOSITION, PREVIOUS_COMPOSITION):
             with self.subTest(path=path):
                 data = (self.root / path).read_bytes()
                 (self.root / path).write_bytes(data + b"\n")
@@ -514,6 +533,37 @@ class SourceInspectionTests(ContractCase):
                         composition.inspect(self.root)
                 finally:
                     (self.root / path).write_bytes(data)
+
+    def test_previous_composition_cannot_replace_current_declaration(self):
+        (self.root / MANIFEST).write_bytes((self.root / PREVIOUS_COMPOSITION).read_bytes())
+        with self.assertRaises(composition.CompositionError):
+            composition.inspect(self.root)
+
+    def test_previous_correspondence_bytes_are_not_optional(self):
+        path = self.root / PREVIOUS_MAP
+        path.write_bytes(path.read_bytes() + b"\n")
+        with self.assertRaises(composition.CompositionError):
+            composition.inspect(self.root)
+
+    def test_previous_composition_symlink_is_refused(self):
+        path = self.root / PREVIOUS_COMPOSITION
+        alternate = path.with_suffix(".copy")
+        path.rename(alternate)
+        path.symlink_to(alternate)
+        with self.assertRaises(composition.CompositionError):
+            composition.inspect(self.root)
+
+    def test_actual_current_transition_paths_cannot_use_historical_sources(self):
+        for path in composition.current_lifetime.EXPECTED_TRANSITION_PATHS:
+            with self.subTest(path=path):
+                source = self.root / path
+                raw = source.read_bytes()
+                source.write_bytes(raw + b"\n")
+                try:
+                    with self.assertRaises(composition.CompositionError):
+                        composition.inspect(self.root)
+                finally:
+                    source.write_bytes(raw)
 
     def test_changed_shared_source_is_refused(self):
         shared = set(self.legacy_files) & set(self.root_files)

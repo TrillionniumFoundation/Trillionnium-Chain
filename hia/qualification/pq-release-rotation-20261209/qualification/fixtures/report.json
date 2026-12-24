@@ -1,0 +1,26 @@
+{
+  "counts": {
+    "accepted_releases": 8145,
+    "accepted_rotations": 56,
+    "accepts": 8146,
+    "actual_signatures": 8278,
+    "checks": 9,
+    "natural_limit_events": 8192,
+    "natural_retired_keys": 4096,
+    "recoveries": 13,
+    "refused_operations": 54,
+    "resets": 3,
+    "rotations": 95,
+    "rows": 8266,
+    "successful_recoveries": 4
+  },
+  "development_only_until_independent_original_comparison": true,
+  "full_history": true,
+  "independent_native_signing_threads": 8,
+  "native_image_sha256": "4d2deeda04d7c3e552911cbd368d78fb4bac406750016b9794ad652a5e749549",
+  "owned_handles_remaining": 0,
+  "private_state_injected": false,
+  "public_keys": 4201,
+  "seconds": 195.00177580100717,
+  "status": "PASS"
+}

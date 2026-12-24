@@ -1,0 +1,325 @@
+{
+  "abi": {
+    "bytes": 1697,
+    "sha256": "9d0ad6613fc9318788a6f3c039e9b125e114d6357a1cb0b88f3b331101148b4a"
+  },
+  "added_files": 13,
+  "all_business_semantics_genuine_hia": true,
+  "baseline_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "baseline_root": "/home/qq/trnm-chain-c70609a5/state-parser-hia-source",
+  "capacity_calls": 24,
+  "change_count": 14,
+  "changes": [
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 5098,
+        "sha256": "f71e93d153593e8b9dd34c99b4f07dfd0a4da9758c8d871c62830a458337ea18"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/README.md",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 1697,
+        "sha256": "9d0ad6613fc9318788a6f3c039e9b125e114d6357a1cb0b88f3b331101148b4a"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/abi.json",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 14880,
+        "sha256": "6d44268501b574fc4a29eaab5848461f775ee36604d73988f3b3a699c33587e4"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/authoring/generate_parser.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 15173,
+        "sha256": "cd64565c4f3e7f1f6d6ad8cbb16d952d2c8688e768511b73870cd74ceaeb1506"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/build.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 11012,
+        "sha256": "f9706c57e13878f5291ad8c0ab3073900be74e47fc785f564681a53a5dc90d7a"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/original.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 31,
+        "sha256": "9454191fa24c877e48304eba68d81040f59882ad75a0fa9a124d86f659be3188"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/owned.map",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 8079,
+        "sha256": "76a55913b2783048321d5f63a5b2c1b3aaa244fe5cbc21e6ca05e6afb7a3870a"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/qualification/cases.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 9115,
+        "sha256": "e06997fef5df75f2bd178b44d4c87f23ea722873f227e118d11f66e6aa146a15"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/qualification/observe.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 1532,
+        "sha256": "cd0fc069024919cf21548240162fc8eb47d2430d33088603c78923cd73105e37"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/qualification/oracle.rs",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 21984,
+        "sha256": "dcc064a9cfdec37a3e60bd37eed8a93d223fed977e03d1d8855f8d175d074073"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/qualify.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 697,
+        "sha256": "54406a9df8b6033c16f9fa04ebe99cf23e138b2492140b2c908c90930215591f"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ack_decode/worker_journal_ack_decode.h",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 71098,
+        "sha256": "b41135f5f0b7f95e807df2a6492d82f5191d21c5dc7af771e7a886761922bde1"
+      },
+      "old": null,
+      "path": "hia/src/worker_agent/journal_ack_record_decode.hepta",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 2729,
+        "sha256": "a7290f31affc83f0702da6999bf17af7e0d9f63b8b11a4a5090871d5bed77d74"
+      },
+      "old": null,
+      "path": "hia/tests/test_worker_journal_ack_decode.py",
+      "posix_mode": 384
+    },
+    {
+      "action": "merge_component_declaration",
+      "container": "includes",
+      "key": "src/worker_agent/journal_ack_record_decode.hepta",
+      "merge_only_this_key": true,
+      "new": {
+        "bytes": 1002441,
+        "sha256": "46f846dcb1083d739ffb46f103e2b34b3bdc49de59cc545f4829c7e1e36f64a6"
+      },
+      "old": {
+        "bytes": 1001201,
+        "sha256": "83ad50db04bd2952149a63d2bab94fc3eec213a458323485fdfb91696b12b067"
+      },
+      "path": "hia/components.json"
+    }
+  ],
+  "comparisons": {
+    "direct": {
+      "cases": 16824,
+      "differences": 0,
+      "errors": 9350,
+      "success": 7474,
+      "unexpected_token_checks": 1496
+    },
+    "selfhost": {
+      "cases": 16832,
+      "differences": 0,
+      "errors": 9351,
+      "success": 7481,
+      "unexpected_token_checks": 1496
+    }
+  },
+  "component_key_merge_only": true,
+  "corpus": {
+    "cases": 16832,
+    "groups": {
+      "depth": 6,
+      "full-domain": 2,
+      "large": 2,
+      "ordinary": 16816,
+      "wide": 6
+    },
+    "identity": {
+      "bytes": 1912131,
+      "sha256": "ad3d658014d093f6d6ee527d2a1dc035e8edfea6d035eba65598f81e28d97c2b"
+    },
+    "largest_input": 67108865
+  },
+  "deleted_files": [],
+  "dependencies": {
+    "bytes": 9002,
+    "sha256": "d2fd466c00244ceab7e540c2460aaf630107e1247ff145cb94b4a4ed7f3e3a0c"
+  },
+  "direct_span_limit": 1048576,
+  "exact_original_type_sha256": "8b7e04f980a8b952b64f17918e2a9c90184ceb09cabac4837e53b8da45b67f67",
+  "existing_files_overwritten": [],
+  "fresh_evidence_environment": "HIA_WORKER_JOURNAL_ACK_DECODE_EVIDENCE",
+  "fresh_original_locked_graph": true,
+  "fresh_primary_source_archive_admission": true,
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "integration": "Copy only 13 new files after absence checks, merge the one includes key without replacing full manifest, preserve exact genuine WorkerState parser dependencies. Parent owns inventory/CI/global docs.",
+  "native_libraries": {
+    "direct": {
+      "bytes": 277944,
+      "sha256": "aaf8c0ba2cef342508c5c9f4798b16e96939a25b70bc1393490df6f260a780df"
+    },
+    "original": {
+      "bytes": 6368144,
+      "sha256": "52bd71b6347d201140bdc5fddbbf6bb6193ba4b3cc5e7d36e12554a7992cf580"
+    },
+    "selfhost": {
+      "bytes": 267112,
+      "sha256": "36957dbdbcf14d5895414019e995a247e824ccec019cfa8961af0d9273015f0c"
+    }
+  },
+  "offline_controls": 8,
+  "patch": {
+    "bytes": 171394,
+    "sha256": "bdcff926658cd7b0fb0af94383ccb59e0ed70a20750a47b5792a8455e3501677"
+  },
+  "patch_apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/qq/trnm-chain-c70609a5/journal-ack-handoff-v2/changes.patch"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/state-parser-hia-source",
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "production_activation": false,
+  "qualification": "/home/qq/trnm-chain-c70609a5/journal-ack-full-tests-v3/qualification",
+  "qualification_identity": {
+    "bytes": 140992,
+    "sha256": "4bfb6ddef8707b3063f80de6b58874156c1be50a6418ba9e12b62f0cfa096c29"
+  },
+  "qualified_source_files": 72,
+  "qualified_sources": {
+    "bytes": 11311,
+    "sha256": "a459c672c1624e3b3225008de4aa41873be7847ea762032b58920189b73b50ae"
+  },
+  "report": {
+    "bytes": 1251,
+    "sha256": "3d53cf1e780664366c65c69851ef8bd4768ac0818dd909214fdf44b1d957fca3"
+  },
+  "requires_genuine_worker_state_parser": true,
+  "retained_failures_deleted": false,
+  "retained_history": [
+    {
+      "cause": "Packaging guard assumed POSIX 0644 instead of preserving the actual ordinary non-executable source mode.",
+      "fix": "Preserve exact permissions; retain this incomplete attempt; require ordinary non-executable source, record its Git and POSIX mode.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-handoff-v1",
+      "status": "INCOMPLETE_METADATA_FAILURE"
+    },
+    {
+      "cause": "Unrestricted Direct linked exports were rejected by strict f0-only ABI check.",
+      "fix": "Retained linker map hides non-f0 symbols; Selfhost business-object pin unchanged.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-full-tests-v1",
+      "status": "FAIL"
+    },
+    {
+      "cause": "Original source admission expected absent registry .cargo-checksum.json files.",
+      "fix": "Entire .crate archive SHA checked against original Cargo.lock; every cached source file compared; archives retained.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-full-tests-v2",
+      "status": "FAIL"
+    },
+    {
+      "cause": "Source-verifier edit launch lacked authoritative execution outcome.",
+      "fix": "Exact identity fenced; old source proved unchanged; conditional single replacement. Original command never replayed.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-launch-reconciliation-v1",
+      "status": "FUTURE_FENCED_HISTORICALLY_UNKNOWN"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ack-full-tests-v3",
+      "status": "PASS"
+    }
+  ],
+  "runtime_host_business_proxy": false,
+  "runtime_records": "/home/qq/trnm-chain-c70609a5/journal-ack-runtime-records-v1",
+  "rust_retired": false,
+  "schema": "trnm.complete-ack-record-handoff.v1",
+  "selfhost_object": {
+    "bytes": 255872,
+    "sha256": "70df8b1da372e00495117e8648c37cdf8159069081cfe25d14bbc3763c96ef00"
+  },
+  "selfhost_semantic_byte_limit": null,
+  "source_root": "/home/qq/trnm-chain-c70609a5/journal-ack-decode-source",
+  "source_unchanged_after_handoff_capture": true,
+  "state_parser_handoff": "/home/qq/trnm-chain-c70609a5/state-parser-handoff-v2/handoff.json",
+  "state_parser_handoff_identity": {
+    "bytes": 11582,
+    "sha256": "03c9fb982b1c3c1de2ddaad89fced3e1eafb9d983e54234870aea164215784f4"
+  },
+  "status": "QUALIFIED_FROZEN_SOURCE",
+  "test_seconds": 56.886,
+  "tests": 4,
+  "unknown_container_depth_limit": null,
+  "whole_journal_read_composition": false,
+  "whole_worker_native": false,
+  "wrapper_seconds": 57.01966479886323
+}

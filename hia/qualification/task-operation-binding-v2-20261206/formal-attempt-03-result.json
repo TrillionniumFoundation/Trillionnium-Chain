@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_task_operation_binding_v2",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/1e67c7876368/Trillionnium-Chain",
+  "returncode": 5,
+  "elapsed_ns": 13441985930,
+  "children_max_rss_kib": 200628,
+  "compiler_environment": {
+    "CFLAGS": "--param=ggc-min-expand=10 --param=ggc-min-heapsize=16384",
+    "gcc": "14.2.0",
+    "code_generation_options_changed": false,
+    "documentation": "https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Optimize-Options.html",
+    "cargo_timeout_seconds": 160,
+    "cargo_build_jobs": 2,
+    "sources_changed": false,
+    "test_assertions_changed": false
+  }
+}

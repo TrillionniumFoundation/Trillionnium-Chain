@@ -1,0 +1,811 @@
+{
+  "schema_version": 1,
+  "kind": "source-review",
+  "review_date_client": "2026-12-18",
+  "timezone": "America/New_York",
+  "scope": "Supporting source subset for the appended earliest-executable-blocker section; read-only source review followed by one authorized append-only report edit. No host execution, model training, deployment, grant issuance, or live-owner probe.",
+  "source_pins": {
+    "chain_runtime_commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+    "chain_checkout_head_at_review": "427c6f17805d72400f48baff87752f987c125086",
+    "hepta_main_commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+    "historical_host_commit": "b93b7c3fc58d088baad281389547264894e864ef",
+    "explicit_branch": "fix/hepta-pn-cell-closure-20261031",
+    "explicit_branch_observed_head": "4c93a641945044f904a656cbf1d23e358a074d52"
+  },
+  "preflight": {
+    "argv": [
+      "bash",
+      "scripts/project-preflight.sh",
+      "--dev"
+    ],
+    "exit_code": 0,
+    "observed_stdout": {
+      "result": "PASS",
+      "mode": "--dev",
+      "project": "trillionnium-chain",
+      "packages": 29,
+      "branch": "feature/chain-hia-native",
+      "remote_policy_mutated": false
+    }
+  },
+  "report": {
+    "path": "/workspace/scratch/16de6ded2c95/Chain-recovered/docs/development/specs/pon/HEPTA_CELL_CURRENT_REVIEW_20261218.md",
+    "byte_count": 50247,
+    "sha256": "7834af6ce7c0db6731fe51dab45339b4e22eca9ff08f2b73e9851688a7ad1abc",
+    "preserved_prefix_bytes": 35212,
+    "preserved_prefix_sha256": "41e5b771b2a09e332997ccd039340c16b23516233f00eb7d50b0fe05cf92a140",
+    "appended_bytes": 15035
+  },
+  "digest_method": "Git blob SHA-1 is supplied by exact-ref GitHub fetch_file or git rev-parse. SHA-256 is over fetched UTF-8 source bytes/local file bytes. The connector-source SHA-256 implementation passed empty/abc controls and the Agentd main digest was independently checked with Python hashlib. No private source body is copied into this artifact.",
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/main.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/main.rs",
+      "git_blob_sha1": "60595420f4bf42089b5745830ac611df1c7ec2c2",
+      "sha256_utf8": "00f3134561b2f5773c1f114fba897e369db9f2c4f28192086596a37bf93ba319",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/config.rs",
+      "git_blob_sha1": "0d1a54ed4e91bc44516d88575d116c12a193cfcf",
+      "sha256_utf8": "1b077f5a1876d1e1fab9874347ac19a6796c829becfe5b316c0801d5e079007a",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob_sha1": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "sha256_utf8": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git_blob_sha1": "6a265ec0890e4b8abc2e9facfd485a4b05428c58",
+      "sha256_utf8": "269458ee7bf70ce8232f177a72dab8dc28a177e3d3ef5b525ba3e684920f2f8e",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "git_blob_sha1": "e0c0e264320d166ecc1d90fba2ab394e95baa24c",
+      "sha256_utf8": "a4c1d5835f0800fcfb7e1112a656002be0193b5849487370f3bfa013c1c1abeb",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "git_blob_sha1": "4874812018a376e582a6644accd0a3924ccd7c43",
+      "sha256_utf8": "aeafc6a7f6a2d1444d09fb99c0896f9b53cab1d8e8f39e53b93a23bc0882f4e4",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+      "git_blob_sha1": "d967ac3386be50a0f2126a430f323d307d87d211",
+      "sha256_utf8": "60cc3509369718b199f1b459a71a0db27417e81a350375bb586d6bed1ff57348",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+      "git_blob_sha1": "e1722f4f219ef60c0672159508239531c106be58",
+      "sha256_utf8": "e0ed77fa3be06615ab8ebe4a104084c3b2cd123324084e841b6e420da88373d8",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+      "git_blob_sha1": "c8d43e5469dacbe094a7ef40f7d0c2132dfe4586",
+      "sha256_utf8": "43339915fa3c41930cb112a0f7019be8daa1383d15660761013d86abc51e417f",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "git_blob_sha1": "01f5f2095c414e8f56b011d017ba0af92b96394b",
+      "sha256_utf8": "1a742055dbbc56e3818c1a2cf68cfe4a0e897b6b837e08dfc75959e28181a89a",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+      "git_blob_sha1": "1a59a211111a8cc62743ee505384f942116c5fcc",
+      "sha256_utf8": "10f58a0d05aea618fc54f14300053b94dd8a3ac7f8cf070a02aa53a9fcea3857",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "git_blob_sha1": "09a2c265cc427e41f7957ed1fe193b65c3de6842",
+      "sha256_utf8": "c6d624bbd9de3de9ddc2c43fb2c05fd73092b8459d1fe1bb5fe8f23421cbf428",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "git_blob_sha1": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+      "sha256_utf8": "e413a96119b8006ee6ee2adc9b8ec95e08fd89e4d19da09e939375ba376ece0c",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+      "git_blob_sha1": "bcd18a4618af0702b7e1ea456fa0b849b8f9ee01",
+      "sha256_utf8": "cf664e9a28b7cb538fa7b45de696d4c132dfad5c49da10ec51491c1a2290ea44",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-intelligence/src/plasticity_product.rs",
+      "git_blob_sha1": "80a21bf5b5c235eaa3fd9230550b1ec4f36188b9",
+      "sha256_utf8": "c104e196ad70daf70577a8bf93551c7341539e68c752b94aff4e37ee32f5934f",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-intelligence-eval/src/self_evolution_selection.rs",
+      "git_blob_sha1": "e2c1e434b0a68973056d1fc34f20af23354c0aa0",
+      "sha256_utf8": "32a262cc8578f2cd1e0c1535e666386437d28aa22844d2124e383c86a34f0410",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "git_blob_sha1": "ccc56d73b7b6be7f788dab81aca225693f13f908",
+      "sha256_utf8": "73a1570e9f96a8f78b6b0f0c4c399fb2cc27e6d8618f57c1c552418d5ca36fdf",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+      "git_blob_sha1": "a3101b5730e9062a4af334179a0a755730e51100",
+      "sha256_utf8": "2c1f03a2948595fcf15f94f4c9500b575ea27ae316b29b7726685ebc09116163",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "git_blob_sha1": "075e1fccc8f57b58cc6e1279f2f0fbe752cb5e4e",
+      "sha256_utf8": "f120b6dc4f1fc6e1784ee442559579c7564f63a7a6be9995770103f70dd76d62",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/CELL_SPLIT_OWNER.md",
+      "git_blob_sha1": "1c4f3c7c663ef8a68660d4f6618d72d956a91be2",
+      "sha256_utf8": "3807c75490ef7fdda85ab112e8584f5f0b7cd43f27f0d387be343b1581d87d47",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cell_split_owner.rs",
+      "git_blob_sha1": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+      "sha256_utf8": "d1b70532c6bd14ca50e3518583dd1c220fc60e80c80efeadff3b39a2360e848d",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "justfile",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/justfile",
+      "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+      "sha256_utf8": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "acquisition": "GitHub connector fetch_file at exact commit; matched the content read in the caller review"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "git_blob_sha1": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "sha256_utf8": "cbe97ed31ecf6a3d9da72f8c0903b9bb4793f3683cae7e6dccfa114cad1c57c7",
+      "acquisition": "GitHub connector fetch_file at exact commit"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "git_blob_sha1": "0b4d7e3177fc72492ad4cf7a33d197fa41de94ae",
+      "sha256_utf8": "3f8332ab679f7135d4676a25ba8f069f1759d3a6bbb199f62780e44d00eaa79f",
+      "acquisition": "GitHub connector fetch_file at exact commit"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "path": "codex-rs/Cargo.toml",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/Cargo.toml",
+      "git_blob_sha1": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+      "sha256_utf8": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+      "acquisition": "GitHub connector fetch_file at exact commit"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "scripts/llm_cell_host_handoff.py",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/llm_cell_host_handoff.py",
+      "git_blob_sha1": "ba245691983091df938d538d4095c9dcfc8c6989",
+      "sha256_utf8": "c025aa16593f67e6949cbfaf61d4bfb999e8e9460bf011445a37ea1e82ca942e",
+      "byte_count": 22349,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "scripts/run_llm_cell_native_handoff.py",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/run_llm_cell_native_handoff.py",
+      "git_blob_sha1": "a498861a8709cfa8bb300b59380c3cff0705b216",
+      "sha256_utf8": "d27d71f9910ac7b913a2e3aa95c64c42660edc6b4b438f0e293b7746039d55cf",
+      "byte_count": 28107,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "scripts/llm_inherited_runtime.py",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/llm_inherited_runtime.py",
+      "git_blob_sha1": "c3e577ef34f7406d4083b08bc72bba4c86d3c03d",
+      "sha256_utf8": "069ad93e4adde21761a3e5343a181128b36fe7697e881d2d41c5a6fbc06f155b",
+      "byte_count": 16320,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "scripts/test_cell_learning_training_no_update_join.py",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/test_cell_learning_training_no_update_join.py",
+      "git_blob_sha1": "2adc814bb286dcc5b1bcd2a42b84f249cbe71c51",
+      "sha256_utf8": "9cf6ec2f1e707e9eafe8ccb603d6590678d8ea420eab62c19b9541fb76d1db1a",
+      "byte_count": 29941,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "scripts/ci/test_llm_cell_host_handoff.py",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/scripts/ci/test_llm_cell_host_handoff.py",
+      "git_blob_sha1": "c11c27571496843887f31f500aae69d90ac18da1",
+      "sha256_utf8": "0de5e94bf8a4ec38b85638568d7c1a466040cd6f47ee36d094d5af988f8526d6",
+      "byte_count": 31395,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "permalink": "https://github.com/TrillionniumFoundation/Trillionnium-Chain/blob/523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b/docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "git_blob_sha1": "568a68d48ece8aa856928fe87a14f7db07e47996",
+      "sha256_utf8": "c7065e1dd8664c43783f2c64ea7843a24fb6275d588a35e1e2f61d52f36755e8",
+      "byte_count": 17078,
+      "byte_equal_to_worktree": true,
+      "acquisition": "local read and exact git object comparison"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b93b7c3fc58d088baad281389547264894e864ef",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+      "git_blob_sha1": "b7d93351cf035bc45f6b8c300edd19f8a42953c2",
+      "sha256_utf8": "98194ff8f9879d859639c6cd2df007f0a63699fc2cd7fde4020338e5dcdb2923",
+      "acquisition": "followed the exact existing Chain document pointer; fixed historical commit fetch"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b93b7c3fc58d088baad281389547264894e864ef",
+      "path": "codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md",
+      "git_blob_sha1": "fc77ec58e451d89ee7e2af0f490fafbd76c251dd",
+      "sha256_utf8": "3d1ebeb959a3025bba3adfb6a6dcd8bc65d58ec13ef7904da00c8d3a62c22610",
+      "acquisition": "followed the exact existing Chain document pointer; fixed historical commit fetch"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b93b7c3fc58d088baad281389547264894e864ef",
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "git_blob_sha1": "d37995628ad046f87b80452421a26e1faee78e49",
+      "sha256_utf8": "26e3ba75bf2d2557ada4bd4cca6cf46cdb750ec520834fab33fe20a07216df3e",
+      "acquisition": "followed the exact existing Chain document pointer; fixed historical commit fetch"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b93b7c3fc58d088baad281389547264894e864ef",
+      "path": ".github/workflows/hepta-pon-native-pair.yml",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/.github/workflows/hepta-pon-native-pair.yml",
+      "git_blob_sha1": "bbafce899ad4e946771f9f2f8fb53c49389d5f5c",
+      "sha256_utf8": "76d4644be98f2a3745a6c06554c1eff3bc4bf52889736ec9cb78777300ea9018",
+      "acquisition": "followed the exact existing Chain document pointer; fixed historical commit fetch"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "b93b7c3fc58d088baad281389547264894e864ef",
+      "path": "codex-rs/hepta-infer-worker-host/tests/cell_host_cli.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/b93b7c3fc58d088baad281389547264894e864ef/codex-rs/hepta-infer-worker-host/tests/cell_host_cli.rs",
+      "git_blob_sha1": "f83d11f94c9d39d91e6448f0e714d36b0ab45d4f",
+      "sha256_utf8": "15d385905ca9050c1331f552eba45f03815fd2f338a21f419fa46d9b1dfeaa8d",
+      "acquisition": "followed the exact existing Chain document pointer; fixed historical commit fetch"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4c93a641945044f904a656cbf1d23e358a074d52",
+      "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c93a641945044f904a656cbf1d23e358a074d52/codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+      "git_blob_sha1": "b7d93351cf035bc45f6b8c300edd19f8a42953c2",
+      "sha256_utf8": "98194ff8f9879d859639c6cd2df007f0a63699fc2cd7fde4020338e5dcdb2923",
+      "acquisition": "followed the named branch in the historical workflow and commit-associated PR base; resolved branch ref then fetched exact head"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4c93a641945044f904a656cbf1d23e358a074d52",
+      "path": "codex-rs/hepta-infer-worker-host/src/smollm_cognitive_process.rs",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c93a641945044f904a656cbf1d23e358a074d52/codex-rs/hepta-infer-worker-host/src/smollm_cognitive_process.rs",
+      "git_blob_sha1": "dc805d672dca0da97eee8927d832792f00cacbdb",
+      "sha256_utf8": "86dc419d78406625a0e22b6f4bad23fa9d8347bac1453b76443a8d8d5507feac",
+      "acquisition": "followed the named branch in the historical workflow and commit-associated PR base; resolved branch ref then fetched exact head"
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "commit": "4c93a641945044f904a656cbf1d23e358a074d52",
+      "path": "codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md",
+      "permalink": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/4c93a641945044f904a656cbf1d23e358a074d52/codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md",
+      "git_blob_sha1": "fc77ec58e451d89ee7e2af0f490fafbd76c251dd",
+      "sha256_utf8": "3d1ebeb959a3025bba3adfb6a6dcd8bc65d58ec13ef7904da00c8d3a62c22610",
+      "acquisition": "followed the named branch in the historical workflow and commit-associated PR base; resolved branch ref then fetched exact head"
+    }
+  ],
+  "direct_observations": [
+    {
+      "finding": "Current Chain handoff execs the pinned original host with --host-format cell-v2, --host-config and --host-config-sha256.",
+      "source": "scripts/llm_cell_host_handoff.py",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "lines": [
+        240,
+        251
+      ]
+    },
+    {
+      "finding": "Current main Agentd parser and native worker parser do not accept the Cell host arguments; unknown flags fail. This is a standard-entry mismatch, not proof that no other deployed or historical owner exists.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/main.rs",
+          "lines": [
+            31,
+            112
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_cli.rs",
+          "lines": [
+            55,
+            83
+          ]
+        }
+      ],
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731"
+    },
+    {
+      "finding": "SharedTerminal bootstrap is available as a typed original-owner composition and requires the same configured intuition writer. Standard Agentd main does not install it. Native worker main calls run/run_intelligence rather than the learning variant.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-agentd/src/config.rs",
+          "lines": [
+            474,
+            499
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/main.rs",
+          "lines": [
+            165,
+            183
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-infer-worker.rs",
+          "lines": [
+            63,
+            86
+          ]
+        }
+      ],
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731"
+    },
+    {
+      "finding": "Cross-owner reuse is a real explicit host-composition API returning read-only admission. The checked ordinary startup and limited exact caller searches do not establish a product caller.",
+      "source": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "lines": [
+        59,
+        138
+      ]
+    },
+    {
+      "finding": "LearningIterationCoordinator consumes owner observations; it does not authenticate arbitrary digest DTOs as completed effects. No product caller was found in the specified Agentd search scope.",
+      "source": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+      "lines": [
+        285,
+        333
+      ]
+    },
+    {
+      "finding": "NoUpdate retains the existing bundle; it needs real selection/currentness and RetainedModelNextUse with committed_step_receipt and task_owner_publication. It does not require a fabricated successor.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration_types.rs",
+          "lines": [
+            106,
+            159
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs",
+          "lines": [
+            217,
+            267
+          ]
+        }
+      ],
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731"
+    },
+    {
+      "finding": "Publication and FinalUse APIs require existing original authority inputs. Live issuer/process/configuration existence was not inspected; no deployment-absence claim is made.",
+      "sources": [
+        {
+          "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+          "lines": [
+            39,
+            56
+          ]
+        },
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+          "lines": [
+            77,
+            107
+          ]
+        }
+      ],
+      "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731"
+    },
+    {
+      "finding": "The explicit historical host source exists at b93b7c3 and at the observed named-branch head; it parses cell-v2 and invokes original prepare/run functions. These source reads do not qualify a real-model installation.",
+      "source": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+      "commits": [
+        "b93b7c3fc58d088baad281389547264894e864ef",
+        "4c93a641945044f904a656cbf1d23e358a074d52"
+      ],
+      "lines": [
+        44,
+        90
+      ]
+    },
+    {
+      "finding": "The observed host branch still requires nested hepta-smollm-cognitive-host-v1; current Chain requires host-v2 and runtime snapshot inputs. Merely substituting the old binary does not close current compatibility.",
+      "sources": [
+        {
+          "repository": "TrillionniumFoundation/hepta-private-ci",
+          "commit": "4c93a641945044f904a656cbf1d23e358a074d52",
+          "path": "codex-rs/hepta-infer-worker-host/src/smollm_cognitive_process.rs",
+          "lines": [
+            145,
+            154
+          ]
+        },
+        {
+          "repository": "TrillionniumFoundation/Trillionnium-Chain",
+          "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+          "path": "scripts/llm_cell_host_handoff.py",
+          "lines": [
+            283,
+            310
+          ]
+        }
+      ]
+    }
+  ],
+  "search_scope": {
+    "method": "Exact symbols via GitHub connector default-branch code index plus direct reads of fixed source files. No all-branch or device scan.",
+    "queries": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query": "\"with_shared_terminal_runtime\" path:codex-rs",
+        "branch_scope": "connector default-branch code index; ref cannot be supplied to search",
+        "topn": 20,
+        "is_error": false,
+        "returned_results": [
+          {
+            "path": "codex-rs/hepta-agentd/src/config.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/config.rs"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs"
+          }
+        ],
+        "limits": "An empty index result is not an exhaustive absence proof. The direct source conclusions use files fetched at the fixed commit."
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query": "\"prepare_cross_owner_terminal_reuse\" path:codex-rs",
+        "branch_scope": "connector default-branch code index; ref cannot be supplied to search",
+        "topn": 20,
+        "is_error": false,
+        "returned_results": [
+          {
+            "path": "codex-rs/hepta-agentd/src/cross_owner_terminal.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cross_owner_terminal.rs"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cross_owner_terminal_tests.rs"
+          },
+          {
+            "path": "codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs",
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/cross_owner_terminal_test_fixture.rs"
+          }
+        ],
+        "limits": "An empty index result is not an exhaustive absence proof. The direct source conclusions use files fetched at the fixed commit."
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query": "\"LearningIterationCoordinatorV1\" path:codex-rs/hepta-agentd",
+        "branch_scope": "connector default-branch code index; ref cannot be supplied to search",
+        "topn": 20,
+        "is_error": false,
+        "returned_results": [],
+        "limits": "An empty index result is not an exhaustive absence proof. The direct source conclusions use files fetched at the fixed commit."
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "query": "\"hepta-neural-agentd\"",
+        "branch_scope": "connector default-branch code index; ref cannot be supplied to search",
+        "topn": 20,
+        "is_error": false,
+        "returned_results": [],
+        "limits": "An empty index result is not an exhaustive absence proof. The direct source conclusions use files fetched at the fixed commit."
+      }
+    ],
+    "limits": [
+      "The index search API has no explicit ref parameter; positive returned URLs were at the fixed main commit.",
+      "Empty index results are not exhaustive absence proofs.",
+      "Historical branch exploration followed only the Chain document pointer, the historical workflow, and commit-associated PR metadata."
+    ]
+  },
+  "history_followup": {
+    "starting_pointer": {
+      "repository": "TrillionniumFoundation/Trillionnium-Chain",
+      "commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+      "path": "docs/development/specs/pon/CELL_ORDINARY_HOST_HANDOFF_V2.md",
+      "lines": [
+        195,
+        205
+      ],
+      "hepta_commit": "b93b7c3fc58d088baad281389547264894e864ef"
+    },
+    "comparisons": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "base": "b93b7c3fc58d088baad281389547264894e864ef",
+        "head": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+        "status": "diverged",
+        "ahead_by": 24845,
+        "behind_by": 646,
+        "returned_total_commits_field": 10000,
+        "merge_base_commit": "2cd71bb9bd44b41313a483e9193c9fd0529b6b05",
+        "returned_file_entries": 300,
+        "limits": "Only compare relationship metadata is relied on. The returned commit/file listing can be truncated and is not a complete source diff."
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "base": "b93b7c3fc58d088baad281389547264894e864ef",
+        "head": "4c93a641945044f904a656cbf1d23e358a074d52",
+        "status": "ahead",
+        "ahead_by": 28,
+        "behind_by": 0,
+        "returned_total_commits_field": 28,
+        "merge_base_commit": "b93b7c3fc58d088baad281389547264894e864ef",
+        "returned_file_entries": 300,
+        "limits": "Only compare relationship metadata is relied on. The returned commit/file listing can be truncated and is not a complete source diff."
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "base": "b93b7c3fc58d088baad281389547264894e864ef",
+        "head": "b08031495246345f8bd8281566196a52cef93e45",
+        "status": "ahead",
+        "ahead_by": 19742,
+        "behind_by": 0,
+        "returned_total_commits_field": 10000,
+        "merge_base_commit": "b93b7c3fc58d088baad281389547264894e864ef",
+        "returned_file_entries": 300,
+        "limits": "Only compare relationship metadata is relied on. The returned commit/file listing can be truncated and is not a complete source diff."
+      }
+    ],
+    "branch_ref_observation": {
+      "ref": "refs/heads/fix/hepta-pn-cell-closure-20261031",
+      "node_id": "REF_kwDOTrgxoNoALXJlZnMvaGVhZHMvZml4L2hlcHRhLXBuLWNlbGwtY2xvc3VyZS0yMDI2MTAzMQ",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/refs/heads/fix/hepta-pn-cell-closure-20261031",
+      "object": {
+        "sha": "4c93a641945044f904a656cbf1d23e358a074d52",
+        "type": "commit",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4c93a641945044f904a656cbf1d23e358a074d52"
+      }
+    },
+    "associated_prs_used_for_followup": [
+      {
+        "number": 4689,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/4689",
+        "state": "open",
+        "draft": true,
+        "merged_at": null,
+        "head_ref": "codex/p0-provider-recovery-20261103",
+        "head_sha": "4c6b1f0cc9ec50689d86a83bed0433ea0bd4c168",
+        "base_ref": "fix/hepta-pn-cell-closure-20261031",
+        "base_sha": "b446a3f0745e0f7fa9ace98749aeb3e2f845807f",
+        "qualification": "PR metadata is not source or execution acceptance; mutable refs were resolved separately before source reads."
+      },
+      {
+        "number": 8419,
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8419",
+        "state": "open",
+        "draft": true,
+        "merged_at": null,
+        "head_ref": "integration/rust-consolidation-historical-owner-recovery-20261211-5760",
+        "head_sha": "b08031495246345f8bd8281566196a52cef93e45",
+        "base_ref": "main",
+        "base_sha": "c1e598d269a11f377e88c745a734f22c20e5a0b6",
+        "qualification": "PR metadata is not source or execution acceptance; mutable refs were resolved separately before source reads."
+      }
+    ],
+    "missing_exact_paths": [
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "commit": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+        "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+        "is_error": true,
+        "error_code": "NOT_FOUND",
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "commit": "b08031495246345f8bd8281566196a52cef93e45",
+        "path": "codex-rs/hepta-infer-worker-host/src/bin/hepta-neural-agentd.rs",
+        "error_code": "NOT_FOUND",
+        "http_status": 404
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "commit": "b08031495246345f8bd8281566196a52cef93e45",
+        "path": "codex-rs/hepta-infer-worker-host/src/smollm_cognitive_process.rs",
+        "error_code": "NOT_FOUND",
+        "http_status": 404
+      },
+      {
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "commit": "b08031495246345f8bd8281566196a52cef93e45",
+        "path": "codex-rs/hepta-infer-worker-host/CELL_HOST_V2.md",
+        "error_code": "NOT_FOUND",
+        "http_status": 404
+      }
+    ],
+    "conclusion": "Historical Cell-v2 source exists on an explicitly identified branch. It is not incorporated by ancestry into fixed main, and its inspected nested-owner schema differs from the current Chain caller. Do not equate historical ancestry, source existence, CLI help, or parser qualification with a current same-task product loop."
+  },
+  "harness_entries": [
+    {
+      "name": "intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--lib",
+        "-E",
+        "test(=intuition_policy::shared_terminal_runtime_tests::training::native_original_sink_to_bound_training_publication_load_and_current_use)"
+      ],
+      "status": "source_entry_only_not_executed_this_review",
+      "boundary": "Real typed original writer/training/publication/load with fixture identities and DENY_ALL prediction; no Chain full install, adoption, FinalUse or ordinary next task."
+    },
+    {
+      "name": "runtime_codex_product_caller_commits_one_authorized_terminal_turn",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/runtime_codex_product_e2e.rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "runtime_codex_product_e2e",
+        "-E",
+        "test(=runtime_codex_product_caller_commits_one_authorized_terminal_turn)"
+      ],
+      "status": "source_entry_only_not_executed_this_review",
+      "boundary": "Real Agentd/App Server with fixture issuer and mock Responses provider; does not load this trained P2P Cell."
+    },
+    {
+      "name": "actual_driver_captures_censored_evidence_and_recovers_cancelled_reply",
+      "source": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/1c9bba2f4add855f5f47bde99d340bad3b7ab731/codex-rs/hepta-agentd/tests/native_terminal_capture_driver.rs",
+      "argv": [
+        "just",
+        "test",
+        "-p",
+        "codex-hepta-agentd",
+        "--test",
+        "native_terminal_capture_driver",
+        "-E",
+        "test(=actual_driver_captures_censored_evidence_and_recovers_cancelled_reply)"
+      ],
+      "status": "source_entry_only_not_executed_this_review",
+      "boundary": "Original driver-to-learning capture with fixture provider and Observer; not model quality/adoption or a Chain pair."
+    }
+  ],
+  "harness_composition_limit": "Separate passing tests cannot be summed into a same-task E2E pass without the same operation, candidate, signed CURRENT, installed bundle and next-use owner.",
+  "privacy": {
+    "private_source_bodies_copied": false,
+    "credentials_or_tokens_recorded": false
+  },
+  "not_established": [
+    "Deployed owner absence",
+    "Current live issuer or Fleet state",
+    "Latest-pair native execution",
+    "Real-model installation or usefulness",
+    "Authorization to change services or keys"
+  ]
+}

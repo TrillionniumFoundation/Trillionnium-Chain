@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/v9-source/hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py", line 68, in <module>
+    main()
+    ~~~~^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/v9-source/hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py", line 54, in main
+    text, inputs = derive(root)
+                   ~~~~~~^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/v9-source/hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py", line 40, in derive
+    text = module.compile_source(SEMANTICS, api, program="trnm_generation_sqlite_readback_owner_v9")
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py", line 248, in compile_source
+    return "hia-asm.v1 hepta.hia.program.v8 " + program + "\n" + "".join(Function(n, api).compile() for n in nodes)
+                                                                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py", line 248, in <genexpr>
+    return "hia-asm.v1 hepta.hia.program.v8 " + program + "\n" + "".join(Function(n, api).compile() for n in nodes)
+                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py", line 230, in compile
+    self.statements(self.node.body)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py", line 190, in statements
+    self.expression(node.value)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/platform/model_state_owner/authoring/structured_ssa.py", line 170, in expression
+    raise ValueError("Call type mismatch: " + name + " " + repr(([x[1] for x in args], expected, returns)))
+ValueError: Call type mismatch: gpo_put32 (['mutbuf', 'u64', 'u64'], ['mutbuf', 'u64', 'u64'], [])

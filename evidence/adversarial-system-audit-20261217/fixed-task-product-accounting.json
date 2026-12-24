@@ -1,0 +1,101 @@
+{
+  "schema": "trnm.fixed-task-deduplicated-product-accounting.v1",
+  "source_commit": "587d00b7a926e843288eb5c8b966b72f3d06a3bc",
+  "source_path": "trillionnium/crates/trnm-crypto-primitives/src/pon_work.rs",
+  "source_git_blob": "5826a6e9a62154af9746b67ccc1a9dd6de041066",
+  "source_bytes": 109952,
+  "source_sha256": "4b81f82d9ca53c4e163d6f38409b15782950b946d4f1fb521485134b2874c24d",
+  "N": 64,
+  "R": 8,
+  "one_time_product_count": 262144,
+  "per_completed_cached_challenge_count": 327680,
+  "per_uncached_reference_challenge_count": 458752,
+  "fixed_task_repeated_challenge_metric": "N^3 / (N^3 + M*(N^3 + 2*N^2*R)) = 1/(1+1.25*M)",
+  "cached_count_becomes_strictly_less_than_uncached_for_integer_M": "M>=3; equal at M=2; cached greater at M=1",
+  "cases": [
+    {
+      "completed_challenges_same_fixed_task": 1,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 589824,
+      "uncached_reference_total_matrix_operand_multiplications": 458752,
+      "fixed_product_reference_fraction": {
+        "numerator": 4,
+        "denominator": 9
+      },
+      "percent_approx": 44.44444444444444,
+      "cached_vs_uncached_count_difference": 131072
+    },
+    {
+      "completed_challenges_same_fixed_task": 2,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 917504,
+      "uncached_reference_total_matrix_operand_multiplications": 917504,
+      "fixed_product_reference_fraction": {
+        "numerator": 2,
+        "denominator": 7
+      },
+      "percent_approx": 28.571428571428573,
+      "cached_vs_uncached_count_difference": 0
+    },
+    {
+      "completed_challenges_same_fixed_task": 3,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 1245184,
+      "uncached_reference_total_matrix_operand_multiplications": 1376256,
+      "fixed_product_reference_fraction": {
+        "numerator": 4,
+        "denominator": 19
+      },
+      "percent_approx": 21.05263157894737,
+      "cached_vs_uncached_count_difference": -131072
+    },
+    {
+      "completed_challenges_same_fixed_task": 10,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 3538944,
+      "uncached_reference_total_matrix_operand_multiplications": 4587520,
+      "fixed_product_reference_fraction": {
+        "numerator": 2,
+        "denominator": 27
+      },
+      "percent_approx": 7.407407407407407,
+      "cached_vs_uncached_count_difference": -1048576
+    },
+    {
+      "completed_challenges_same_fixed_task": 100,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 33030144,
+      "uncached_reference_total_matrix_operand_multiplications": 45875200,
+      "fixed_product_reference_fraction": {
+        "numerator": 1,
+        "denominator": 126
+      },
+      "percent_approx": 0.7936507936507936,
+      "cached_vs_uncached_count_difference": -12845056
+    },
+    {
+      "completed_challenges_same_fixed_task": 1000,
+      "distinct_fixed_task_products": 1,
+      "cached_total_matrix_operand_multiplications": 327942144,
+      "uncached_reference_total_matrix_operand_multiplications": 458752000,
+      "fixed_product_reference_fraction": {
+        "numerator": 1,
+        "denominator": 1251
+      },
+      "percent_approx": 0.07993605115907274,
+      "cached_vs_uncached_count_difference": -130809856
+    }
+  ],
+  "assumptions": [
+    "Exactly the same fixed A,B and task identity for all M completed challenge evaluations.",
+    "Successful noise expansion; no cancellation, early refusal or omitted setup.",
+    "Each distinct fixed-task matrix output is counted once for this deduplicated reference-operation metric."
+  ],
+  "not_claimed": [
+    "Not a fraction of measured energy, time, revenue, model utility or NDU.",
+    "Not an optimal-adversary lower bound or proof-of-work qualification.",
+    "Different tasks, useful reuse by multiple consumers and failed/partial challenge paths need their own accounting.",
+    "No target difficulty or geometric stopping distribution is assigned."
+  ],
+  "native_or_network_executed": false
+}

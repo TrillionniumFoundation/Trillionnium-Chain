@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_exact_ci_graph_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 4.54,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 27444,
+    "sha256": "c0aaed6aa8a3549c88089e55be3f4b8ef075ab0119e1f92a2abd887d9f5265b0"
+  },
+  "stdout": {
+    "bytes": 671,
+    "sha256": "92dd14574d8dd513d6c92452349b3876783417251a95b18982000248ca287641"
+  },
+  "stderr": {
+    "bytes": 10416,
+    "sha256": "6be59b78e34f67edc584dc0dadae237351e7f18e6d54234e4718fd8eedeb4063"
+  },
+  "native_execution_performed": false
+}

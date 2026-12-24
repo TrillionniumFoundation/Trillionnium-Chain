@@ -1,0 +1,15 @@
+/* Merge these local names into the final typed public export map.
+ * The assembly also marks them STV_HIDDEN, so an accidental broad public map
+ * cannot expose the raw continuation or private owner API.
+ */
+{
+  local:
+    trnm_snapshot_driver_new;
+    trnm_snapshot_driver_invoke;
+    trnm_snapshot_driver_result_free;
+    trnm_snapshot_driver_free;
+    trnm_snapshot_coordinator_step;
+    trnm_snapshot_rows_step;
+    f0;
+};
+

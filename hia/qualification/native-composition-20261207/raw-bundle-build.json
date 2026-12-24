@@ -1,0 +1,117 @@
+{
+  "artifact_bytes": 374096,
+  "artifact_sha256": "f45ef0e91a8310cea85f571d5409167c984faf41cce0f34425d51492375d89f6",
+  "borrowed_entry_profile": "legacy-f0-private-buffers",
+  "chain_migration": {
+    "backend": "selfhost",
+    "composed_source_sha256": "e1eed81314ba8cb496e3fad9545d3a3502a35682947bb1d71bdeb958ae385f86",
+    "core_sha256": "9b7d1b8611d7c7768dc094ce2d9fc0d0f459739ea0ea85032f40f6e0371ddad6",
+    "hosted_build_driver": true,
+    "inputs": [
+      {
+        "path": "src/consensus/release_finality_bundle_wire.hepta",
+        "sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d"
+      },
+      {
+        "path": "components.json",
+        "sha256": "590a215d4fae0aa974f5e238ef7e678b162e24f9e35aeb4985a0bc529d1e5745"
+      },
+      {
+        "path": "src/consensus/release_finality_bundle.hepta",
+        "sha256": "3252a0a381864231c9f3f4f27d6ef34f1b3203cd1846cd47748e2ca1b3516d31"
+      },
+      {
+        "path": "src/consensus/release_finality_bindings.hepta",
+        "sha256": "687cdd99fe84dad387b0f27765a60a08ec9a79dc16989ed035c69728f8acf9f4"
+      },
+      {
+        "path": "src/consensus/release_finality_vote_transcript.hepta",
+        "sha256": "cac217b2d51b79bb75707c62e4e8b2cda7c4d2b303931547bf15fd523ed31ace"
+      },
+      {
+        "path": "src/peer_lease/values.hepta",
+        "sha256": "dd3ea62eaf43abd541f4592fa3d769912befa99e6a66b17e8c6c09b65ffa4766"
+      },
+      {
+        "path": "src/crypto/sha256_stream.hepta",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      {
+        "path": "src/codec/json_primitives.hepta",
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      {
+        "path": "src/consensus/release_finality_certificate.hepta",
+        "sha256": "b545c585748ccedf57fb30b009b7f6a245d2af69171a97df118ca7d6b4ca6520"
+      },
+      {
+        "path": "src/crypto/ed25519_group.hepta",
+        "sha256": "a7f58ca30c70c0099e2f7db45a05f250bfbf80b5f2742ed6a64c75f04468dcd3"
+      },
+      {
+        "path": "src/crypto/sha512_arena.hepta",
+        "sha256": "ca215a8059b0c3d459f852e8c9e5e86924a7a051b2d27595580097be51677e02"
+      },
+      {
+        "path": "src/crypto/ed25519_verify_joint.hepta",
+        "sha256": "89c46086d971eaa7578e3b29f00012d4e8ceb5c569dddb8cb83550db4fe8db41"
+      },
+      {
+        "path": "src/consensus/release_finality_quorum.hepta",
+        "sha256": "e76cdd9006826dd174fc0ff3cfd011c2294363e0d74481cf9925320cd5d19176"
+      },
+      {
+        "path": "src/consensus/release_finality_vote_verify.hepta",
+        "sha256": "14a06ace5adc60823cf813c60109851c8dae285f32e87fffaaa82a26d4a25c42"
+      },
+      {
+        "path": "src/consensus/release_finality_committee.hepta",
+        "sha256": "24ea5001262056e30f70cc8e71aad95ba41442e499783efbdc4e630b4061dc33"
+      },
+      {
+        "path": "src/consensus/release_finality_committee_wire.hepta",
+        "sha256": "8f317233f730bc20760832e85fc39feae97b3c944a9b769e3b8018a4eb20189a"
+      },
+      {
+        "path": "src/consensus/release_finality_committee_json.hepta",
+        "sha256": "4a9827c8bde9660f5507dac6182dbec8405261f6dbfa73d040d1fa019cb81ee1"
+      },
+      {
+        "path": "src/consensus/release_finality_subject_json.hepta",
+        "sha256": "cef551bc3521da32b93649d5fb2b4ed153e8217812a5da085b8f75389132ffcc"
+      },
+      {
+        "path": "src/consensus/release_finality_certificate_json.hepta",
+        "sha256": "026fee0a24d94ad93e556af0cfc7b50249c32dba2608bbd5fba5e31c01b1576b"
+      },
+      {
+        "path": "src/consensus/release_finality_bundle_spans.hepta",
+        "sha256": "866581cbbacc05cf60ba662300d60d5742949a876095971722e5fe204576259f"
+      }
+    ],
+    "source_sha256": "ea9d39b00366fc020b3832bbe168960268cbfbaa623d2e670ba1d168fffc127d",
+    "toolchain_repository": "TrillionniumFoundation/Hepta",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "whole_chain_native": false
+  },
+  "claims": {
+    "direct_machine_code": true,
+    "external_linker_used": true,
+    "fallback_used": false,
+    "python_emitter_used": false,
+    "self_hosted": true,
+    "whole_native_delivery_qualified": false
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_wire_sha256": "bf343be66210023499283e5287ace7d34e91230e505957da1100378a2d3ce2ae",
+  "exports": [
+    "f0"
+  ],
+  "kind": "shared",
+  "object_sha256": "5f3ec65af7835fcd080853fb3a62371f6c2ea9119c0499ab4f6b45c312a293d6",
+  "ok": true,
+  "output": "/tmp/release-finality-bundle-wire-reuse.so",
+  "output_profile_selection": "selfhost_elf",
+  "schema": "trnm.hia.selfhost-build.v1",
+  "status": "native_emitted_not_executed"
+}

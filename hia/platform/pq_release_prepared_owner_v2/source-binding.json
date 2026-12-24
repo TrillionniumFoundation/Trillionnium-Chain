@@ -1,0 +1,117 @@
+{
+  "anchor": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+  "authored_isa": {
+    "bundle_bridge_linux_x64.S": {
+      "bytes": 15937,
+      "sha256": "50515f082b9e6fa7a10d6fd7cea249647baf022eb5c9fa74d1bf238eb1d4bc9e"
+    },
+    "lifetime_linux_x64.S": {
+      "bytes": 14339,
+      "sha256": "8e9700d86b2d4b4189303ad40b3d65da93e5a1a739663b04db2c2404a336b8f3"
+    }
+  },
+  "behavioral_references": {
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/bundle_bridge.c": {
+      "bytes": 15350,
+      "sha256": "c5429c523fa02f5b9d037da0282f8e89eecb129f190e2ff7ce1efab89b420d2a"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/derive.py": {
+      "bytes": 14083,
+      "sha256": "abd177f6d3959fe47eee89e889c8ca6990d440a656aa1bb972ad25fb5fac1f07"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/lifetime.c": {
+      "bytes": 10537,
+      "sha256": "4f96d74aa4a886a725f499eb0a70d0080e7bdb9ddbcbc587c0e626c7aab4cd27"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/prepared_owner.h": {
+      "bytes": 1269,
+      "sha256": "e559deeea7cf1489efbd4060f86cef1020eb9f6f5d73f4df83d5d9947512e576"
+    },
+    "hia/platform/pq_release_prepared_owner_v1/source-binding.json": {
+      "bytes": 15538,
+      "sha256": "4c46e6e001f4d0b3ced561c664fab0f4b8ca08efbdeeb3cf6a3395acd021d3b4"
+    }
+  },
+  "bundle_transient_header_bytes": 1322,
+  "cache_allocation_bytes": 37032,
+  "cache_payload_bytes": 36992,
+  "generator": {
+    "bytes": 5567,
+    "sha256": "4d596843724dd789f34472ffccb10f185524ab667d0d8a2c67c9d87ea1020e1d"
+  },
+  "independent_as_byte_check_required": true,
+  "map_bytes": 3968,
+  "native_lifetime_bridge_language": "HIA-emitted-Linux-x86-64-SysV-ISA",
+  "objects": {
+    "bundle_bridge": {
+      "bytes": 6744,
+      "core_sha256": "1c8eedf0754c2d7c6c7b50b1d0a5ad5950aa84f2728c6ff68fb41d72525abbca",
+      "defined": [
+        "trnm_pq_bundle_accept_v1"
+      ],
+      "functions": 11,
+      "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad",
+      "tag": "P65BND02",
+      "undefined": [
+        "calloc",
+        "free",
+        "trnm_bundle_v1_guard",
+        "trnm_bundle_v1_identity",
+        "trnm_bundle_v1_locator",
+        "trnm_bundle_v1_message",
+        "trnm_bundle_v1_state",
+        "trnm_bundle_v1_unsigned",
+        "trnm_pq_rotation_kind",
+        "trnm_pq_transition_kind",
+        "trnm_prepared_callback_verify"
+      ]
+    },
+    "lifetime": {
+      "bytes": 5480,
+      "core_sha256": "af18530ed909d95b0ae818e155adfd99162a4c1763f4b8883803fff36bbd7e8a",
+      "defined": [
+        "trnm_pq_prepared_map_snapshot_v1",
+        "trnm_pq_prepared_material_references_v2",
+        "trnm_prepared_cache_drop",
+        "trnm_prepared_cache_new",
+        "trnm_prepared_callback_verify",
+        "trnm_prepared_map_verify"
+      ],
+      "functions": 10,
+      "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e",
+      "tag": "P65LIF02",
+      "undefined": [
+        "calloc",
+        "free",
+        "memcmp",
+        "memcpy",
+        "trnm_bundle_v1_cache_prepare",
+        "trnm_bundle_v1_cached_verify",
+        "trnm_bundle_v1_selection",
+        "trnm_pq_key_public_key_id",
+        "trnm_pq_key_public_spki",
+        "trnm_pq_kind",
+        "trnm_pq_release_kind",
+        "trnm_pq_rotation_kind"
+      ]
+    }
+  },
+  "outputs": {
+    "bundle_bridge_emitter.hepta": {
+      "bytes": 107887,
+      "sha256": "e20f3f9ddf5643655f65da5d3d6a71436aeb4bc0c66755ee38c95552e4570421"
+    },
+    "lifetime_emitter.hepta": {
+      "bytes": 86226,
+      "sha256": "913fc709d06fd8157a798cc600311d18997786a257cc1f9ca04f2baa6d879cbe"
+    }
+  },
+  "pure_portable_hia_owner_claimed": false,
+  "reference_c_compiled": false,
+  "runtime_objects_emitted_by_hia": true,
+  "schema": "trnm.pq-prepared-owner-source-binding.v2"
+}

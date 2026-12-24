@@ -1,0 +1,276 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_vote_transcript_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  width:usize = const() {"value":152}
+  exact:bool = compare.eq(n,width)
+  branch exact header(input,output) frame()
+block header(r_h:readbuf,o_h:mutbuf)
+  magic_at:usize = const() {"value":0}
+  flags_at:usize = const() {"value":8}
+  want:u64 = const() {"value":3544385890904591442}
+  mask:u64 = const() {"value":257}
+  magic:u64 = call(r_h,magic_at) {"function":"rfv_read64"}
+  flags:u64 = call(r_h,flags_at) {"function":"rfv_read64"}
+  actual_active:u64 = bit.and(flags,mask)
+  magic_ok:bool = compare.eq(magic,want)
+  flags_ok:bool = compare.eq(actual_active,flags)
+  okay:bool = bool.and(magic_ok,flags_ok)
+  branch okay integers(r_h,o_h,flags) frame()
+block integers(r_i:readbuf,o_i:mutbuf,flags_i:u64)
+  at_view:usize = const() {"value":16}
+  high:u64 = const() {"value":9223372036854775807}
+  one:u64 = const() {"value":1}
+  high_flag:u64 = const() {"value":256}
+  have:u64 = bit.and(flags_i,one)
+  expect_raw:u64 = bit.and(flags_i,high_flag)
+  commit:bool = compare.eq(expect_raw,high_flag)
+  zero:u64 = const() {"value":0}
+  min:u64 = select(commit,one,zero)
+  view:u64 = call(r_i,at_view) {"function":"rfv_read64"}
+  le_max:bool = compare.le(view,high)
+  ge_min:bool = compare.ge(view,min)
+  number_ok:bool = bool.and(le_max,ge_min)
+  branch number_ok phase(r_i,o_i,commit,have,min,view) integer()
+block phase(r_p:readbuf,o_p:mutbuf,commit_p:bool,have_p:u64,min_p:u64,view_p:u64)
+  compatible:bool = compare.eq(have_p,min_p)
+  nil:u64 = const() {"value":0}
+  zero_view:bool = compare.eq(view_p,nil)
+  good_view:bool = bool.or(commit_p,zero_view)
+  allowed:bool = bool.and(good_view,compatible)
+  branch allowed identities(r_p,o_p,commit_p,view_p) certificate()
+block identities(r_id:readbuf,o_id:mutbuf,commit_id:bool,view_id:u64)
+  context_at:usize = const() {"value":24}
+  value_at:usize = const() {"value":56}
+  pin_context_at:usize = const() {"value":88}
+  pin_value_at:usize = const() {"value":120}
+  same_context:bool = call(r_id,context_at,pin_context_at) {"function":"rfv_eq32"}
+  same_value:bool = call(r_id,value_at,pin_value_at) {"function":"rfv_eq32"}
+  both:bool = bool.and(same_context,same_value)
+  branch both capacity(r_id,o_id,commit_id,view_id) certificate()
+block capacity(r_c:readbuf,o_c:mutbuf,commit_c:bool,view_c:u64)
+  digits:usize = call(view_c) {"function":"rfv_digits"}
+  fixed_commit:usize = const() {"value":203}
+  fixed_available:usize = const() {"value":209}
+  fixed:usize = select(commit_c,fixed_commit,fixed_available)
+  message_size:usize = int.add.checked(fixed,digits)
+  envelope:usize = const() {"value":2}
+  full_size:usize = int.add.checked(message_size,envelope)
+  room:usize = buffer.len(o_c)
+  fits:bool = compare.ge(room,full_size)
+  branch fits publish(r_c,o_c,commit_c,view_c,digits,message_size) short()
+block publish(r_out:readbuf,o_out:mutbuf,commit_out:bool,view_out:u64,n_out:usize,size_out:usize)
+  start:usize = const() {"value":0}
+  two:usize = const() {"value":2}
+  size_word:u64 = int.cast(size_out) {"mode":"wrap"}
+  message:usize = call(o_out,start,size_word,two) {"function":"rfv_put"}
+  before_context:usize = call(o_out,message) {"function":"rfv_prefix"}
+  context_offset:usize = const() {"value":24}
+  before_phase:usize = call(r_out,o_out,context_offset,before_context) {"function":"rfv_hex32"}
+  before_value:usize = call(o_out,before_phase,commit_out) {"function":"rfv_phase"}
+  value_offset:usize = const() {"value":56}
+  before_view:usize = call(r_out,o_out,value_offset,before_value) {"function":"rfv_hex32"}
+  view_intro:u64 = const() {"value":2483565223146040354}
+  width_intro:usize = const() {"value":8}
+  before_colon:usize = call(o_out,before_view,view_intro,width_intro) {"function":"rfv_put"}
+  colon:u64 = const() {"value":58}
+  byte_width:usize = const() {"value":1}
+  before_dec:usize = call(o_out,before_colon,colon,byte_width) {"function":"rfv_put"}
+  close_at:usize = call(o_out,before_dec,view_out,n_out) {"function":"rfv_decimal"}
+  close:u8 = const() {"value":125}
+  _ = buffer.store(o_out,close_at,close)
+  code:u32 = const() {"value":0}
+  ret(code)
+block frame()
+  bad_frame:u32 = const() {"value":1}
+  ret(bad_frame)
+block short()
+  bad_output:u32 = const() {"value":2}
+  ret(bad_output)
+block integer()
+  bad_integer:u32 = const() {"value":16}
+  ret(bad_integer)
+block certificate()
+  bad_certificate:u32 = const() {"value":17}
+  ret(bad_certificate)
+end
+fn rfv_prefix(o:mutbuf,at:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,at:usize)
+  eight:usize = const() {"value":8}
+  five:usize = const() {"value":5}
+  p0:u64 = const() {"value":5495889274799542868}
+  t1:usize = call(o,at,p0,eight) {"function":"rfv_put"}
+  p1:u64 = const() {"value":5641117168508813637}
+  t2:usize = call(o,t1,p1,eight) {"function":"rfv_put"}
+  p2:u64 = const() {"value":3627136411582942273}
+  t3:usize = call(o,t2,p2,eight) {"function":"rfv_put"}
+  p3:u64 = const() {"value":7310589519812786944}
+  t4:usize = call(o,t3,p3,eight) {"function":"rfv_put"}
+  p4:u64 = const() {"value":147004224632}
+  t5:usize = call(o,t4,p4,five) {"function":"rfv_put"}
+  ret(t5)
+end
+fn rfv_phase(o:mutbuf,at:usize,commit:bool) -> (usize) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,commit:bool)
+  eight:usize = const() {"value":8}
+  start:u64 = const() {"value":7310293721338227746}
+  next:usize = call(o,at,start,eight) {"function":"rfv_put"}
+  branch commit commit_body(o,next) avail_body(o,next)
+block commit_body(o_c:mutbuf,at_c:usize)
+  eight_c:usize = const() {"value":8}
+  four_c:usize = const() {"value":4}
+  c0:u64 = const() {"value":7596848471615879714}
+  c1:u64 = const() {"value":8461244959929672308}
+  c2:u64 = const() {"value":574235237}
+  next1_c:usize = call(o_c,at_c,c0,eight_c) {"function":"rfv_put"}
+  next2_c:usize = call(o_c,next1_c,c1,eight_c) {"function":"rfv_put"}
+  next3_c:usize = call(o_c,next2_c,c2,four_c) {"function":"rfv_put"}
+  ret(next3_c)
+block avail_body(o_a:mutbuf,at_a:usize)
+  eight_a:usize = const() {"value":8}
+  two_a:usize = const() {"value":2}
+  a0:u64 = const() {"value":7811882189714504226}
+  a1:u64 = const() {"value":2484144665610773089}
+  a2:u64 = const() {"value":2478516278289375788}
+  a3:u64 = const() {"value":8762}
+  next1_a:usize = call(o_a,at_a,a0,eight_a) {"function":"rfv_put"}
+  next2_a:usize = call(o_a,next1_a,a1,eight_a) {"function":"rfv_put"}
+  next3_a:usize = call(o_a,next2_a,a2,eight_a) {"function":"rfv_put"}
+  next4_a:usize = call(o_a,next3_a,a3,two_a) {"function":"rfv_put"}
+  ret(next4_a)
+end
+fn rfv_digits(value:u64) -> (usize) effects(trap) entry(entry)
+block entry(value:u64)
+  first:usize = const() {"value":1}
+  jump walk(value,first)
+block walk(rest:u64,count:usize)
+  ten:u64 = const() {"value":10}
+  zero:u64 = const() {"value":0}
+  q:u64 = int.div.checked(rest,ten)
+  more:bool = compare.ne(q,zero)
+  branch more next(q,count) done(count)
+block next(q_n:u64,count_n:usize)
+  one:usize = const() {"value":1}
+  count_next:usize = int.add.checked(count_n,one)
+  jump walk(q_n,count_next)
+block done(result:usize)
+  ret(result)
+end
+fn rfv_decimal(o:mutbuf,at:usize,value:u64,digits:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64,digits:usize)
+  end:usize = int.add.checked(at,digits)
+  jump walk(o,end,value,digits,end)
+block walk(dst:mutbuf,tail:usize,rem:u64,digits_left:usize,final:usize)
+  ten:u64 = const() {"value":10}
+  ascii_zero:u8 = const() {"value":48}
+  one:usize = const() {"value":1}
+  number:u64 = int.rem.checked(rem,ten)
+  rest:u64 = int.div.checked(rem,ten)
+  as_byte:u8 = int.cast(number) {"mode":"wrap"}
+  digit:u8 = int.add.checked(as_byte,ascii_zero)
+  point:usize = int.sub.checked(tail,one)
+  _ = buffer.store(dst,point,digit)
+  next_count:usize = int.sub.checked(digits_left,one)
+  more:bool = compare.gt(digits_left,one)
+  branch more walk(dst,point,rest,next_count,final) done(final)
+block done(result_end:usize)
+  ret(result_end)
+end
+fn rfv_hex32(r:readbuf,o:mutbuf,src:usize,dst:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,src:usize,dst:usize)
+  zero:usize = const() {"value":0}
+  jump loop(r,o,src,dst,zero)
+block loop(r_l:readbuf,o_l:mutbuf,src_l:usize,dst_l:usize,index:usize)
+  at:usize = int.add.checked(src_l,index)
+  byte:u8 = buffer.load(r_l,at)
+  four:u8 = const() {"value":4}
+  mask:u8 = const() {"value":15}
+  first:u8 = int.shr.checked(byte,four)
+  second:u8 = bit.and(byte,mask)
+  hi:u8 = call(first) {"function":"rfv_digit"}
+  lo:u8 = call(second) {"function":"rfv_digit"}
+  one:usize = const() {"value":1}
+  two:usize = const() {"value":2}
+  width:usize = const() {"value":32}
+  after_hi:usize = int.add.checked(dst_l,one)
+  _ = buffer.store(o_l,dst_l,hi)
+  _ = buffer.store(o_l,after_hi,lo)
+  after_lo:usize = int.add.checked(dst_l,two)
+  next:usize = int.add.checked(index,one)
+  more:bool = compare.lt(next,width)
+  branch more loop(r_l,o_l,src_l,after_lo,next) done(after_lo)
+block done(end:usize)
+  ret(end)
+end
+fn rfv_digit(d:u8) -> (u8) effects(trap) entry(entry)
+block entry(d:u8)
+  ten:u8 = const() {"value":10}
+  dec_base:u8 = const() {"value":48}
+  hex_base:u8 = const() {"value":87}
+  dec:bool = compare.lt(d,ten)
+  base:u8 = select(dec,dec_base,hex_base)
+  digit:u8 = int.add.checked(d,base)
+  ret(digit)
+end
+fn rfv_put(o:mutbuf,dst:usize,data:u64,width:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(o:mutbuf,dst:usize,data:u64,width:usize)
+  jump loop(o,dst,data,width)
+block loop(o_l:mutbuf,at:usize,word:u64,remain:usize)
+  byte:u8 = int.cast(word) {"mode":"wrap"}
+  _ = buffer.store(o_l,at,byte)
+  eight:u64 = const() {"value":8}
+  one:usize = const() {"value":1}
+  shifted:u64 = int.shr.checked(word,eight)
+  next:usize = int.add.checked(at,one)
+  left:usize = int.sub.checked(remain,one)
+  more:bool = compare.gt(remain,one)
+  branch more loop(o_l,next,shifted,left) done(next)
+block done(end:usize)
+  ret(end)
+end
+fn rfv_eq32(r:readbuf,a:usize,b:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:usize,b:usize)
+  zero:usize = const() {"value":0}
+  jump loop(r,a,b,zero)
+block loop(r_l:readbuf,a_l:usize,b_l:usize,i:usize)
+  ai:usize = int.add.checked(a_l,i)
+  bi:usize = int.add.checked(b_l,i)
+  aw:u64 = call(r_l,ai) {"function":"rfv_read64"}
+  bw:u64 = call(r_l,bi) {"function":"rfv_read64"}
+  same:bool = compare.eq(aw,bw)
+  branch same advance(r_l,a_l,b_l,i) fail()
+block advance(r_n:readbuf,a_n:usize,b_n:usize,i_n:usize)
+  eight:usize = const() {"value":8}
+  total:usize = const() {"value":32}
+  next:usize = int.add.checked(i_n,eight)
+  more:bool = compare.lt(next,total)
+  branch more loop(r_n,a_n,b_n,next) pass()
+block pass()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block fail()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+fn rfv_read64(r:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,offset:usize)
+  initial:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump load(r,offset,initial,zero)
+block load(r_load:readbuf,base:usize,i:usize,word:u64)
+  address:usize = int.add.checked(base,i)
+  byte:u8 = buffer.load(r_load,address)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  byte_index:u64 = int.cast(i) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  bit:u64 = int.mul.checked(byte_index,eight)
+  shifted:u64 = int.shl.checked(wide,bit)
+  packed:u64 = bit.or(word,shifted)
+  one:usize = const() {"value":1}
+  count:usize = const() {"value":8}
+  next:usize = int.add.checked(i,one)
+  more:bool = compare.lt(next,count)
+  branch more load(r_load,base,next,packed) done(packed)
+block done(result:u64)
+  ret(result)
+end

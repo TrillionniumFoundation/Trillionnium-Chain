@@ -1,0 +1,236 @@
+{
+  "actual_checks": {
+    "actual_30_2_and_node9_2_scope": true,
+    "actual_source_apply_before_reference_shape": true,
+    "admission_actual_fields_bound": true,
+    "all_reviewed_python_sources_ast_and_compile": true,
+    "all_six_steps_fresh_and_ordered": true,
+    "fixed_source_bytes_modes_frames_unchanged": true,
+    "nine_original_function_or_class_definitions_byte_equal": [
+      "ref",
+      "write",
+      "environment",
+      "members",
+      "Commands",
+      "observed",
+      "guard_current",
+      "replace",
+      "update_current"
+    ],
+    "no_future_execution_or_qualification_identities": true,
+    "original_native_deadlines_kept": true,
+    "original_qR4_final_contracts_kept": true,
+    "original_source_observer_byte_equal": true,
+    "product_module_or_helper_functions_executed": 0,
+    "product_or_native_or_git_commands_executed": 0,
+    "seven_exact_source_pins_bound": true,
+    "source_and_native_byte_mode_partitions": true,
+    "source_only": true
+  },
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "cargo_executed": false,
+  "controller": {
+    "identity": {
+      "bytes": 74289,
+      "sha256": "cfcf61f824f6edf6f3c363e63f6610df54dc437c86a1dd122ef2163409c8a13b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-prepare-r1.py"
+  },
+  "executed_tests": 0,
+  "finished_unix_ns": 1798043389606149260,
+  "from_joint_fresh_diff": {
+    "identity": {
+      "bytes": 69247,
+      "sha256": "d4d2fb565a0ee59531888ecebe3f6fe0eb21e0e4b6b798e0076da6c8379671eb"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/source-definition-r1/from-joint-fresh.diff"
+  },
+  "interface": {
+    "identity": {
+      "bytes": 5021,
+      "sha256": "d97d6e577fd808172fbd31b643cba7bf86dacadd6f91aa554e3f9ce81aa35598"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/source-definition-r1/interface.json"
+  },
+  "manifest": {
+    "identity": {
+      "bytes": 301,
+      "sha256": "567c5164b29d33f742dc3e8c4dcd76d92410e7ec60caaf678cecc5ed33b860f6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/source-definition-r1/candidate-files.json"
+  },
+  "native_executed": false,
+  "node_executed": false,
+  "original_reference_states": {
+    "apply": {
+      "frame": [
+        2050,
+        52741652,
+        33152,
+        1,
+        24703,
+        1798043039309549841,
+        1798043039309549841
+      ],
+      "identity": {
+        "bytes": 24703,
+        "sha256": "1b8cdc28be91341ff616b32be27c594f1071d9d297c7b5d9ff10136f545b2ac2"
+      },
+      "physical_mode": 384
+    },
+    "checkpoint": {
+      "frame": [
+        2050,
+        50638913,
+        33152,
+        1,
+        57550,
+        1798041936855510321,
+        1798041936855510321
+      ],
+      "identity": {
+        "bytes": 57550,
+        "sha256": "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d"
+      },
+      "physical_mode": 384
+    },
+    "history": {
+      "frame": [
+        2050,
+        59388736,
+        33152,
+        1,
+        10209,
+        1798016052331154454,
+        1798016052331154454
+      ],
+      "identity": {
+        "bytes": 10209,
+        "sha256": "d7e339a226552f229fc3196024fa7381a65501bd2ea1efb098d7d9330998de49"
+      },
+      "physical_mode": 384
+    },
+    "joint": {
+      "frame": [
+        2050,
+        56286386,
+        33200,
+        1,
+        39009,
+        1798038601312304667,
+        1798038601317173101
+      ],
+      "identity": {
+        "bytes": 39009,
+        "sha256": "19389eb3e6e955bc2ff290edf7b797152c6ec9e9dc04ec76617f57cb2d540283"
+      },
+      "physical_mode": 432
+    },
+    "node": {
+      "frame": [
+        2050,
+        51308828,
+        33200,
+        1,
+        19215,
+        1798042626728817286,
+        1798042626797365255
+      ],
+      "identity": {
+        "bytes": 19215,
+        "sha256": "58eecede6f2b8ff004a2dddfdb098c22961ddd063132309a573346456838f52f"
+      },
+      "physical_mode": 432
+    },
+    "publisher": {
+      "frame": [
+        2050,
+        1847638,
+        33188,
+        1,
+        33986,
+        1798016511365482998,
+        1798016511369875801
+      ],
+      "identity": {
+        "bytes": 33986,
+        "sha256": "10c95dff0d4424b16aeb6a296f92783777118a198c895460b40c7d1eabb7124b"
+      },
+      "physical_mode": 420
+    },
+    "q": {
+      "frame": [
+        2050,
+        1720036,
+        33152,
+        1,
+        22430,
+        1798017036825022247,
+        1798017036825022247
+      ],
+      "identity": {
+        "bytes": 22430,
+        "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+      },
+      "physical_mode": 384
+    },
+    "sources": {
+      "frame": [
+        2050,
+        50099495,
+        33152,
+        1,
+        1094,
+        1798042515238898624,
+        1798042515247918882
+      ],
+      "identity": {
+        "bytes": 1094,
+        "sha256": "1944e8fd5b41148d6797684293ed96a124b9e59bb66ea7e9fac49300b4ea19ab"
+      },
+      "physical_mode": 384
+    },
+    "support": {
+      "frame": [
+        2050,
+        52090838,
+        33152,
+        1,
+        33591,
+        1798018029884753058,
+        1798018029884753058
+      ],
+      "identity": {
+        "bytes": 33591,
+        "sha256": "71a30c1dd18097c97036ad5eba0991dc6ed3a713072d8dfba21fcfc99390743a"
+      },
+      "physical_mode": 384
+    }
+  },
+  "pending_configuration": {
+    "identity": {
+      "bytes": 4563,
+      "sha256": "396350bcedbad737fc4373d3fc4d0f2abf0bfcd492e63fb648c7c5e0a60a8bba"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/candidate-r1/inputs-pending.json"
+  },
+  "schema": "trnm.remote808.journal-fresh-six-source-preparation.v1",
+  "source": {
+    "identity": {
+      "bytes": 53461,
+      "sha256": "f99e6c9a66b6bb9e0268002c009eb1b41505ae06a4b46d4f8c1623f94915a16f"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/candidate-r1/native_sequence.py"
+  },
+  "source_diff": {
+    "identity": {
+      "bytes": 64741,
+      "sha256": "0daccfb4bf4215fde143581cb3a46d9b2641d1e0aedde4b0005809c29599f758"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-design-r1/source-definition-r1/source.diff"
+  },
+  "started_unix_ns": 1798043389350509432,
+  "status": "SOURCE_PREPARED_PENDING_ACTUAL_SOURCE_BINDING",
+  "worker_executed": false,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

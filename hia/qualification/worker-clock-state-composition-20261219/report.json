@@ -1,0 +1,723 @@
+{
+  "actual_execution_wrapper": {
+    "bytes": 211263,
+    "sha256": "e4679ce182259c67220f52db4aadbc9f6396d93c110c721b7d97f655f7ddba8b"
+  },
+  "actual_qualifier": {
+    "bytes": 210349,
+    "sha256": "ac5b659b4540e40b01cdcd9326ffdddedd3cb244a7dcc383c68fbf8c4bfb4711"
+  },
+  "archive": {
+    "bytes": 15741708,
+    "sha256": "d4075d96457101a502ed71ec9927105ffbb782fafa1ae1e896df8510058b6c43"
+  },
+  "archive_members": 2297,
+  "clock_cases": 52,
+  "complete_native_objects": 10,
+  "features": [
+    "worker-decisions-candidate",
+    "worker-task-state-candidate"
+  ],
+  "formal_reference_report_sha256": "05c74f9d79f57121a7a0254c0f4d68c32dde7bf1d3056a443d8d012fe68a7197",
+  "full_test_count": 419,
+  "historical_elf_omissions": [
+    {
+      "identity": {
+        "bytes": 16160,
+        "sha256": "c9fddb0d9c22e16ca2ac4ccaf1eb501ec62d8d8d8949d2cba40d7294a881fc25"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/clock-fixture/ordinary-clock-fixture.so",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "clock-fixture/ordinary-clock-fixture.so"
+    },
+    {
+      "identity": {
+        "bytes": 1316328,
+        "sha256": "afbdc45b69c4770a187a8ef4de919fdd0d59efb94ea576d04143b0989074db04"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/default/artifacts/flush_bounded_runtime",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "default/artifacts/flush_bounded_runtime"
+    },
+    {
+      "identity": {
+        "bytes": 1633688,
+        "sha256": "3fb02263ba054376e95720f01d1fd7956d8e431f44943ed5181725091307da08"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/default/artifacts/private_submit_stdio",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "default/artifacts/private_submit_stdio"
+    },
+    {
+      "identity": {
+        "bytes": 6016320,
+        "sha256": "d2fdc8a9bb039da8a17085abaa80c2a442e1fc40b160a224a2aba714087bc62c"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/default/artifacts/trnm-worker-agent",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "default/artifacts/trnm-worker-agent"
+    },
+    {
+      "identity": {
+        "bytes": 5315896,
+        "sha256": "9669c1b2f345a2b277ffc8153f0724528f4475fc132ac11d306d7ab668f1cdef"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/default/artifacts/worker-dev",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "default/artifacts/worker-dev"
+    },
+    {
+      "identity": {
+        "bytes": 5269752,
+        "sha256": "d598904bd89b27fb3b9245131a71dfc7379b0be7d121a5cee7474475b750e78a"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/default/artifacts/worker-test-profile",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "default/artifacts/worker-test-profile"
+    },
+    {
+      "identity": {
+        "bytes": 1316328,
+        "sha256": "f76a710ace9e3509efeac9dd05971d124b0a999e49c1866a9c620bd5936305d7"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/selfhost/artifacts/flush_bounded_runtime",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "selfhost/artifacts/flush_bounded_runtime"
+    },
+    {
+      "identity": {
+        "bytes": 1633576,
+        "sha256": "09f91d121c55cae228228896e81e345e4cc751cc83d2b40eee051aa49f6fafda"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/selfhost/artifacts/private_submit_stdio",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "selfhost/artifacts/private_submit_stdio"
+    },
+    {
+      "identity": {
+        "bytes": 6424768,
+        "sha256": "4b4fbc2d72f7685a33c745c6ef6bd456c8c4632186dd7eaa22a5da93439deb2a"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/selfhost/artifacts/trnm-worker-agent",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "selfhost/artifacts/trnm-worker-agent"
+    },
+    {
+      "identity": {
+        "bytes": 5529216,
+        "sha256": "51cad2da0f9f439c5ea2b699499d4b473b152aac4cf3c3501f688b2c5edd9c4f"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/selfhost/artifacts/worker-dev",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "selfhost/artifacts/worker-dev"
+    },
+    {
+      "identity": {
+        "bytes": 5482920,
+        "sha256": "24f48674d7580273e323d35ff650bc844a5b60527c6b74383e38fe893666f0f7"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-clock8-final-v1/formal-interval-v1/qualify/selfhost/artifacts/worker-test-profile",
+      "portable_scope": "reference-qualification",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "selfhost/artifacts/worker-test-profile"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/004-archive-0-object-0/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/004-archive-0-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/005-archive-0-object-1/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/005-archive-0-object-1/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/006-archive-0-object-2/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/006-archive-0-object-2/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/007-archive-0-object-3/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/007-archive-0-object-3/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/008-archive-0-object-4/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/008-archive-0-object-4/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/commands/010-archive-1-object-0/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/commands/010-archive-1-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/adapter_error_truncate_v2.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/adapter_error_truncate_v2.o"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/adapter_retry_policy.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/adapter_retry_policy.o"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/assigned_eligibility.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/assigned_eligibility.o"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/model_output.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/model_output.o"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/task_state.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/task_state.o"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v2/native/workflow_templates.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v2/native/workflow_templates.o"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/004-archive-0-object-0/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/004-archive-0-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/005-archive-0-object-1/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/005-archive-0-object-1/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/006-archive-0-object-2/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/006-archive-0-object-2/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/007-archive-0-object-3/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/007-archive-0-object-3/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/008-archive-0-object-4/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/008-archive-0-object-4/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/commands/010-archive-1-object-0/stdout.raw",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/commands/010-archive-1-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/adapter_error_truncate_v2.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/adapter_error_truncate_v2.o"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/adapter_retry_policy.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/adapter_retry_policy.o"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/assigned_eligibility.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/assigned_eligibility.o"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/model_output.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/model_output.o"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/task_state.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/task_state.o"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1/desktop/trnm-hia-3b9a74-composition-static-v3/native/workflow_templates.o",
+      "portable_scope": "observations/000",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "desktop/trnm-hia-3b9a74-composition-static-v3/native/workflow_templates.o"
+    },
+    {
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/clock-native/adapter.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "clock-native/adapter.o"
+    },
+    {
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/clock-native/conversion-renamed.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "clock-native/conversion-renamed.o"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/008-archive-0-object-0/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/008-archive-0-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/009-archive-0-object-1/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/009-archive-0-object-1/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/010-archive-0-object-2/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/010-archive-0-object-2/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/011-archive-0-object-3/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/011-archive-0-object-3/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/012-archive-0-object-4/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/012-archive-0-object-4/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 2752,
+        "sha256": "189ae19f9a17d30fc7e8fb1aec82f7a364d26e737782e44cc65e6f5fe3cc1ce6"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/013-archive-0-object-5/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/013-archive-0-object-5/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 20664,
+        "sha256": "00e869b7dba9c41758c0f6b1095099c6336bf6ba56362a71c6cba9234fe20e2c"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/014-archive-0-object-6/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/014-archive-0-object-6/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/016-archive-1-object-0/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/016-archive-1-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 1368,
+        "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/018-clock-archive-object-0/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/018-clock-archive-object-0/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 7304,
+        "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/commands/019-clock-archive-object-1/stdout.raw",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "commands/019-clock-archive-object-1/stdout.raw"
+    },
+    {
+      "identity": {
+        "bytes": 2752,
+        "sha256": "189ae19f9a17d30fc7e8fb1aec82f7a364d26e737782e44cc65e6f5fe3cc1ce6"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/ack_flush_verdict.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/ack_flush_verdict.o"
+    },
+    {
+      "identity": {
+        "bytes": 19248,
+        "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/adapter_error_truncate_v2.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/adapter_error_truncate_v2.o"
+    },
+    {
+      "identity": {
+        "bytes": 4672,
+        "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/adapter_retry_policy.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/adapter_retry_policy.o"
+    },
+    {
+      "identity": {
+        "bytes": 20664,
+        "sha256": "00e869b7dba9c41758c0f6b1095099c6336bf6ba56362a71c6cba9234fe20e2c"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/adapter_terminal_strip.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/adapter_terminal_strip.o"
+    },
+    {
+      "identity": {
+        "bytes": 36224,
+        "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/assigned_eligibility.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/assigned_eligibility.o"
+    },
+    {
+      "identity": {
+        "bytes": 16288,
+        "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/model_output.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/model_output.o"
+    },
+    {
+      "identity": {
+        "bytes": 4840,
+        "sha256": "e9f711abf2585175039f4f90fed593e591adbb8ffcc4889e725899d3317211da"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/task_state.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/task_state.o"
+    },
+    {
+      "identity": {
+        "bytes": 28896,
+        "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+      },
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1/native/workflow_templates.o",
+      "portable_scope": "observations/002",
+      "reason": "Historical ELF identity retained; all actual composed ELFs are included",
+      "relative_path": "native/workflow_templates.o"
+    }
+  ],
+  "historical_observations": [
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-history-v1",
+      "portable_prefix": "observations/000"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/execution-v1",
+      "portable_prefix": "observations/001"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/qualify-v1",
+      "portable_prefix": "observations/002"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v1/targets/composed-v1/debug/trnm-worker-agent",
+      "portable_prefix": "observations/003"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-diagnostic-v1",
+      "portable_prefix": "observations/004"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-source-publication-history-v1",
+      "portable_prefix": "observations/005"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-v2/legacy-nine-controls-v1",
+      "portable_prefix": "observations/006"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-formal-source-membership-v1.json",
+      "portable_prefix": "observations/007"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/actual-cargo-readback.json",
+      "portable_prefix": "observations/008"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/commands.json",
+      "portable_prefix": "observations/009"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/composition-source-controls.stderr.raw",
+      "portable_prefix": "observations/010"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/composition-source-controls.stdout.raw",
+      "portable_prefix": "observations/011"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/existing-source-after.json",
+      "portable_prefix": "observations/012"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/existing-source-before.json",
+      "portable_prefix": "observations/013"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/fixture-source-after.json",
+      "portable_prefix": "observations/014"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/fixture-source-before.json",
+      "portable_prefix": "observations/015"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/result.json",
+      "portable_prefix": "observations/016"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/source-preflight.stderr.raw",
+      "portable_prefix": "observations/017"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-controls-v1/source-preflight.stdout.raw",
+      "portable_prefix": "observations/018"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-readback-v2/actual-cargo-readback.json",
+      "portable_prefix": "observations/019"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-ai395-composition8-link-fix-readback-v2/hydrated-formal-context.json",
+      "portable_prefix": "observations/020"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-execute-v1.py",
+      "portable_prefix": "observations/021"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-config-v1.json",
+      "portable_prefix": "observations/022"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-link-fix-controls-v1.py",
+      "portable_prefix": "observations/023"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-link-fix-source-v1.zip",
+      "portable_prefix": "observations/024"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-link-fix-readback-v1.py",
+      "portable_prefix": "observations/025"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-link-fix-readback-v2.py",
+      "portable_prefix": "observations/026"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-frozen-nine-controls-v1.py",
+      "portable_prefix": "observations/027"
+    },
+    {
+      "path": "/home/qq/trnm-hia-3b9a74-composition8-packaging-plan-v1.json",
+      "portable_prefix": "observations/028"
+    }
+  ],
+  "integrity_controls": 11,
+  "member_mode_contract": {
+    "elf_payload": "0755",
+    "regular_evidence": "0644",
+    "source": "published Git regular mode"
+  },
+  "members": {
+    "bytes": 465122,
+    "sha256": "897f4773dab7155bc3de57011ae415029578a36a37afa4a8948db583462df772"
+  },
+  "normal_cli_processes": 25,
+  "packager": {
+    "bytes": 24614,
+    "sha256": "dee9791b96a482d003c538643cd8555f8dffca35fc70e9a1fb85aba2bfc3acc4"
+  },
+  "production_activation": false,
+  "published_commit": "674ad3bda9a25a7331a5ba5ad1074cbcfcb9c1a1",
+  "published_source_blob_count": 577,
+  "qualification_source_changed_by_packager": false,
+  "schema": "trnm.worker-clock-state-composition-evidence.v1",
+  "selected_profiles": {
+    "TRNM_WORKER_DECISIONS_PROFILE": "selfhost",
+    "TRNM_WORKER_TASK_STATE_PROFILE": "selfhost"
+  },
+  "source_unchanged": true,
+  "status": "PASS",
+  "strict_clippy": "PASS",
+  "tests_rerun_by_packager": false,
+  "whole_worker_native": false,
+  "workspace_format": "PASS"
+}

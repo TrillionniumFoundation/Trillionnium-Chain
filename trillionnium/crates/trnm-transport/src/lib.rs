@@ -5,6 +5,17 @@
 //! exact session, replay and response-loss boundary that a real transport and
 //! durable replay owner must satisfy.
 
+// The pure admission API above remains independent of the separately selected
+// borrowed TCP frame adapter below; no default socket ownership is added.
+#[cfg(feature = "hia-tcp-frame-native")]
+pub mod tcp_frame;
+#[cfg(all(feature = "hia-tcp-frame-native", not(tcp_frame_hia)))]
+compile_error!("TCP frame HIA requires the source-qualified selfhost profile");
+#[cfg(feature = "hia-socket-nonblocking-native")]
+pub mod socket_nonblocking;
+#[cfg(all(feature = "hia-socket-nonblocking-native", not(socket_nonblocking_hia)))]
+compile_error!("Socket nonblocking HIA requires the source-qualified selfhost profile");
+
 use std::{error::Error, fmt};
 
 // M04 frame admission and the native network-client contract share 2 MiB.

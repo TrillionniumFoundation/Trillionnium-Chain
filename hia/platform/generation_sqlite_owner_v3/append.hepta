@@ -1,0 +1,136 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_owner_held_append_v3
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  actual:usize = buffer.len(s)
+  required:usize = const() {"value":65536}
+  sized:bool = compare.eq(actual,required)
+  branch sized phase(r,s,w) bad()
+block phase(pr:readbuf,ps:mutbuf,pw:mutbuf)
+  zero:u64 = const() {"value":0}
+  phase:u64 = call(ps,zero) {"function":"cp_get"}
+  first:bool = compare.eq(phase,zero)
+  branch first proof(pr,ps,pw) commit_phase(pr,ps,phase)
+block proof(hr:readbuf,hs:mutbuf,hw:mutbuf)
+  proved:bool = call(hr,hw) {"function":"gca_proof"}
+  branch proved extent(hr,hs) bad()
+block extent(er:readbuf,es:mutbuf)
+  actual_size:usize = buffer.len(er)
+  extent_value:u64 = int.cast(actual_size) {"mode":"wrap"}
+  length_at:u64 = const() {"value":212}
+  payload:u64 = call(er,length_at) {"function":"tr_read"}
+  header:u64 = const() {"value":220}
+  handle_at:u64 = int.add.wrap(header,payload)
+  width:u64 = const() {"value":8}
+  expected:u64 = int.add.wrap(handle_at,width)
+  exact:bool = compare.eq(extent_value,expected)
+  branch exact sequences(er,es,handle_at) bad()
+block sequences(qr:readbuf,qs:mutbuf,qa:u64)
+  old_at:u64 = const() {"value":132}
+  new_at:u64 = const() {"value":172}
+  prior:u64 = call(qr,old_at) {"function":"tr_read"}
+  fresh:u64 = call(qr,new_at) {"function":"tr_read"}
+  handle:u64 = call(qr,qa) {"function":"tr_read"}
+  max:u64 = const() {"value":9223372036854775807}
+  one:u64 = const() {"value":1}
+  zero_q:u64 = const() {"value":0}
+  old_ok:bool = compare.lt(prior,max)
+  next:u64 = int.add.wrap(prior,one)
+  equals:bool = compare.eq(next,fresh)
+  has_handle:bool = compare.ne(handle,zero_q)
+  pair:bool = bool.and(old_ok,equals)
+  valid:bool = bool.and(pair,has_handle)
+  branch valid capture(qr,qs,qa,handle) bad()
+block capture(cr:readbuf,cs:mutbuf,cn:u64,ch:u64)
+  zero_c:u64 = const() {"value":0}
+  destination:u64 = const() {"value":20480}
+  _capture:u64 = call(cr,zero_c,cs,destination,cn) {"function":"cp_copy"}
+  db_slot:u64 = const() {"value":32}
+  _db:u64 = call(cs,db_slot,ch) {"function":"cp_put"}
+  issued:u32 = call(cs) {"function":"gsa_req16"}
+  ret(issued)
+block commit_phase(mr:readbuf,ms:mutbuf,mp:u64)
+  held:u64 = const() {"value":35}
+  commit:bool = compare.eq(mp,held)
+  branch commit command(mr,ms) change_phase(mr,ms,mp)
+block command(kr:readbuf,ks:mutbuf)
+  actual_k:usize = buffer.len(kr)
+  wanted_k:usize = const() {"value":16}
+  exact_k:bool = compare.eq(actual_k,wanted_k)
+  branch exact_k command_fields(kr,ks) bad()
+block command_fields(fr:readbuf,fs:mutbuf)
+  zero_f:u64 = const() {"value":0}
+  eight_f:u64 = const() {"value":8}
+  db_at_f:u64 = const() {"value":32}
+  magic:u64 = call(fr,zero_f) {"function":"tr_read"}
+  db:u64 = call(fr,eight_f) {"function":"tr_read"}
+  retained:u64 = call(fs,db_at_f) {"function":"cp_get"}
+  expected_magic:u64 = const() {"value":2399661326499792967}
+  correct:bool = compare.eq(magic,expected_magic)
+  owned:bool = compare.eq(db,retained)
+  allowed:bool = bool.and(correct,owned)
+  branch allowed commit(fs) bad()
+block commit(ts:mutbuf)
+  pub_at:u64 = const() {"value":24}
+  zero_t:u64 = const() {"value":0}
+  _clear:u64 = call(ts,pub_at,zero_t) {"function":"cp_put"}
+  pending:u32 = call(ts) {"function":"gsa_req31"}
+  ret(pending)
+block change_phase(xr:readbuf,xs:mutbuf,xp:u64)
+  changes_phase:u64 = const() {"value":30}
+  changes:bool = compare.eq(xp,changes_phase)
+  branch changes checked_changes(xr,xs) finalize_phase(xr,xs,xp)
+block checked_changes(ar:readbuf,as0:mutbuf)
+  an:usize = buffer.len(ar)
+  success:u64 = const() {"value":0}
+  good:bool = call(ar,an,success) {"function":"gso_status"}
+  branch good changes_count(ar,as0) bad()
+block changes_count(vr:readbuf,vs:mutbuf)
+  at:u64 = const() {"value":8}
+  changed:u64 = call(vr,at) {"function":"tr_read"}
+  one_v:u64 = const() {"value":1}
+  exact_v:bool = compare.eq(changed,one_v)
+  held_v:u64 = const() {"value":35}
+  branch exact_v terminal(vs,held_v) bad()
+block finalize_phase(yr:readbuf,ys:mutbuf,yp:u64)
+  last:u64 = const() {"value":33}
+  finalized:bool = compare.eq(yp,last)
+  branch finalized checked_finalize(yr,ys) ordinary(yr,ys,yp)
+block checked_finalize(zr:readbuf,zs:mutbuf)
+  zn:usize = buffer.len(zr)
+  expected_z:u64 = const() {"value":0}
+  good_z:bool = call(zr,zn,expected_z) {"function":"gso_status"}
+  committed:u64 = const() {"value":36}
+  branch good_z terminal(zs,committed) bad()
+block ordinary(or0:readbuf,os:mutbuf,op:u64)
+  minimum:u64 = const() {"value":16}
+  maximum:u64 = const() {"value":32}
+  low:bool = compare.ge(op,minimum)
+  high:bool = compare.le(op,maximum)
+  valid_o:bool = bool.and(low,high)
+  actual_o:usize = buffer.len(or0)
+  expected_o:usize = const() {"value":24}
+  exact_o:bool = compare.eq(actual_o,expected_o)
+  bounded:bool = bool.and(valid_o,exact_o)
+  branch bounded dispatch(or0,os,op,actual_o) bad()
+block dispatch(dr:readbuf,ds:mutbuf,dp:u64,dn:usize)
+  result:u32 = call(dr,ds,dp,dn) {"function":"gsa_responses"}
+  ret(result)
+block terminal(us:mutbuf,up:u64)
+  phase_at:u64 = const() {"value":0}
+  action_at:u64 = const() {"value":8}
+  request_at:u64 = const() {"value":16}
+  publication_at:u64 = const() {"value":24}
+  stmt_at:u64 = const() {"value":40}
+  zero_u:u64 = const() {"value":0}
+  head:u64 = const() {"value":40}
+  _phase:u64 = call(us,phase_at,up) {"function":"cp_put"}
+  _action:u64 = call(us,action_at,zero_u) {"function":"cp_put"}
+  _request:u64 = call(us,request_at,zero_u) {"function":"cp_put"}
+  _publication:u64 = call(us,publication_at,head) {"function":"cp_put"}
+  _statement:u64 = call(us,stmt_at,zero_u) {"function":"cp_put"}
+  okay:u32 = const() {"value":0}
+  ret(okay)
+block bad()
+  refused:u32 = const() {"value":100}
+  ret(refused)
+end

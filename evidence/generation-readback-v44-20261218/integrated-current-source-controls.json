@@ -1,0 +1,86 @@
+{
+  "head": "21b09953ad6eb2cb68564afc72e57b79ad86e3fa",
+  "tree": "4e28e81df0423c8c35d49497749706390118da39",
+  "scope": "Current routing and V44 execution scope source controls only",
+  "native_execution": false,
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.13085412979125977,
+      "stdout_sha256": "9fc02da5052564f0152dfe1cb2f4ee9b669c9be83d610d57fab76a7bc50233f1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "routing",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_workflow_source_scope_v42.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 2.646745443344116,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c89b5b5674a18a1217d3d3324f77f914a4215039d0d473d8673d24a91d3f8c34"
+    },
+    {
+      "name": "witness",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.047403335571289,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "09d10bb7e7250a1e6e94aa536f78449b9a77feccb26ef75ca8410e40172e36ae"
+    },
+    {
+      "name": "relations",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_profiles_v42.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 1.1270394325256348,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "260db42d8d6cdee4c3e58c953509aa303df64fc09140a6f988c2cef3fc53a611"
+    },
+    {
+      "name": "v44-execution-scope",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_hia_current_execution_scope_v44.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.4656805992126465,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "9167c890a2c50aa2f50eae9cd1636c1468a058637614475bd405f47183d2cce0"
+    },
+    {
+      "name": "ci-contract",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/check_ci_contract.py"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.3570220470428467,
+      "stdout_sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "all_commands_passed": true,
+  "working_tree_unchanged": true
+}

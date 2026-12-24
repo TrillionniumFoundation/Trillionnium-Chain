@@ -4,13 +4,15 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 #[cfg(test)]
 use std::collections::BTreeMap;
+#[cfg(any(not(worker_decisions_hia), test))]
+use std::time::{SystemTime, UNIX_EPOCH};
 use std::{
     collections::HashSet,
     env, fs,
     path::{Path, PathBuf},
     process::Output,
     thread,
-    time::{Duration, SystemTime, UNIX_EPOCH},
+    time::Duration,
 };
 mod assigned;
 mod audit;
@@ -82,7 +84,9 @@ pub(crate) const WORKER_PROGRESS_LOG_ENV: &str = "TRNM_WORKER_PROGRESS_LOG";
 
 const RC_OK: i32 = 0;
 const RC_DUPLICATE: i32 = 9;
+#[cfg(any(not(worker_decisions_hia), test))]
 const RC_NONCE_REJECTED: i32 = 10;
+#[cfg(any(not(worker_decisions_hia), test))]
 const RC_SLO_VIOLATION: i32 = 11;
 pub(crate) const RC_SKIPPED: i32 = -1;
 
@@ -234,6 +238,10 @@ pub(crate) fn execute_payload(payload: &str, _task_id: u64) -> Result<(String, S
     let mut h = Sha256::new();
     h.update(payload.as_bytes());
     let result_hash = hex::encode(h.finalize());
+    result_with_fresh_salt(result_hash)
+}
+
+pub(crate) fn result_with_fresh_salt(result_hash: String) -> Result<(String, String)> {
     // The old salt was the public task ID. Use OS CSPRNG; never fall back to
     // timestamps, public identities or predictable process counters on failure.
     let mut salt = [0_u8; 32];
@@ -243,6 +251,18 @@ pub(crate) fn execute_payload(payload: &str, _task_id: u64) -> Result<(String, S
 }
 
 pub(crate) fn now_ms() -> u128 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::clock::now_ms()
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        now_ms_original()
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+pub(crate) fn now_ms_original() -> u128 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_millis())
@@ -765,6 +785,7 @@ fn parse_tx_hash(text: &str) -> Option<String> {
     })
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn is_deterministic_rejection(rc: i32) -> bool {
     matches!(rc, RC_DUPLICATE | RC_NONCE_REJECTED | RC_SLO_VIOLATION)
 }
@@ -848,7 +869,22 @@ pub(crate) fn persisted_ack_hashes_for_task(
     Ok(hashes)
 }
 
+#[cfg(test)]
 fn backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::adapter_retry::policy(base_ms, attempt, 0, false)
+            .expect("selected native Worker retry policy refused its typed request")
+            .delay_ms
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        backoff_delay_ms_original(base_ms, attempt)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
     if base_ms == 0 {
         return 0;
     }
@@ -857,6 +893,7 @@ fn backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
     base_ms.saturating_mul(multiplier)
 }
 
+#[cfg(any(not(worker_shell_program_hia), test))]
 fn is_forbidden_shell_program(program: &str) -> bool {
     let leaf = Path::new(program)
         .file_name()
@@ -884,14 +921,99 @@ fn parse_command_spec(spec: &str) -> Result<(String, Vec<String>)> {
         anyhow::bail!("empty command spec");
     }
     let program = tokens[0].clone();
-    if is_forbidden_shell_program(&program) {
+    #[cfg(not(worker_shell_program_hia))]
+    let forbidden = is_forbidden_shell_program(&program);
+    #[cfg(worker_shell_program_hia)]
+    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;
+    if forbidden {
         anyhow::bail!("shell interpreter is forbidden in adapter command spec");
     }
     let args = tokens[1..].to_vec();
     Ok((program, args))
 }
 
+#[cfg(not(worker_decisions_hia))]
 fn run_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    exec_attempt: F,
+    sleeper: S,
+) -> Result<AdapterExecResult>
+where
+    F: FnMut() -> Result<Output>,
+    S: FnMut(Duration),
+{
+    run_adapter_with_retry_inner_original(max_retries, backoff_ms, exec_attempt, sleeper)
+}
+
+#[cfg(worker_decisions_hia)]
+fn run_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    mut exec_attempt: F,
+    mut sleeper: S,
+) -> Result<AdapterExecResult>
+where
+    F: FnMut() -> Result<Output>,
+    S: FnMut(Duration),
+{
+    use trnm_worker_task_state_boundary::adapter_retry::{ReceiptSource, TransactionAction};
+
+    let mut last_tx_hash: Option<String> = None;
+
+    for attempt in 0..=max_retries {
+        let out = exec_attempt()?;
+        let rc = out.status.code().unwrap_or(1);
+        let stdout = String::from_utf8_lossy(&out.stdout);
+        let stderr = String::from_utf8_lossy(&out.stderr);
+        let tx_hash = parse_tx_hash(&stdout).or_else(|| parse_tx_hash(&stderr));
+        let transition = trnm_worker_task_state_boundary::adapter_retry::transaction_transition(
+            out.status.success(),
+            tx_hash.is_some(),
+            last_tx_hash.is_some(),
+            rc,
+            attempt,
+            max_retries,
+            backoff_ms,
+        )
+        .map_err(|_| anyhow!("HIA worker transaction transition contract failed"))?;
+        last_tx_hash = match transition.receipt_source {
+            ReceiptSource::None => None,
+            ReceiptSource::Prior => last_tx_hash,
+            ReceiptSource::Current => tx_hash,
+        };
+        match transition.action {
+            TransactionAction::Success => {
+                return Ok(AdapterExecResult {
+                    ok: true,
+                    rc: RC_OK,
+                    tx_hash: last_tx_hash,
+                    terminal: true,
+                });
+            }
+            TransactionAction::TerminalRejection | TransactionAction::Exhausted => {
+                return Ok(AdapterExecResult {
+                    ok: false,
+                    rc,
+                    tx_hash: last_tx_hash,
+                    terminal: transition.action == TransactionAction::TerminalRejection,
+                });
+            }
+            TransactionAction::Continue => {
+                if transition.sleep_ms > 0 {
+                    sleeper(Duration::from_millis(transition.sleep_ms));
+                }
+            }
+        }
+    }
+
+    Err(anyhow!(
+        "HIA worker transaction transition did not terminate"
+    ))
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn run_adapter_with_retry_inner_original<F, S>(
     max_retries: u32,
     backoff_ms: u64,
     mut exec_attempt: F,
@@ -937,7 +1059,7 @@ where
         }
 
         if attempt < max_retries {
-            let delay_ms = backoff_delay_ms(backoff_ms, attempt);
+            let delay_ms = backoff_delay_ms_original(backoff_ms, attempt);
             if delay_ms > 0 {
                 sleeper(Duration::from_millis(delay_ms));
             }
@@ -1002,6 +1124,19 @@ pub(crate) struct LlmAdapterResponse {
 }
 
 fn truncate_for_error(raw: &str, max_chars: usize) -> String {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::error_truncate::truncate_for_error(raw, max_chars)
+            .expect("selected native Worker diagnostic formatter refused its typed request")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        truncate_for_error_original(raw, max_chars)
+    }
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn truncate_for_error_original(raw: &str, max_chars: usize) -> String {
     let total = raw.chars().count();
     if total <= max_chars {
         return raw.to_string();
@@ -1010,12 +1145,15 @@ fn truncate_for_error(raw: &str, max_chars: usize) -> String {
     format!("{}…(truncated, {} chars total)", prefix, total)
 }
 
+// BEGIN retained numeric configuration and selected dispatch v2
+#[cfg(any(not(worker_decisions_hia), test))]
 fn trim_config_numeric_value(raw: &str) -> &str {
     raw.trim_matches(|c: char| {
         c.is_whitespace() || c.is_control() || is_invisible_filler(c) || is_receipt_quote_wrapper(c)
     })
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn normalize_config_numeric_value(raw: &str) -> String {
     trim_config_numeric_value(raw)
         .chars()
@@ -1029,27 +1167,56 @@ fn normalize_config_numeric_value(raw: &str) -> String {
         .collect()
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn parse_u32_with_min(raw: Option<&str>, default: u32, min: u32) -> u32 {
     raw.and_then(|s| normalize_config_numeric_value(s).parse::<u32>().ok())
         .filter(|v| *v >= min)
         .unwrap_or(default)
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 fn parse_u64_with_min(raw: Option<&str>, default: u64, min: u64) -> u64 {
     raw.and_then(|s| normalize_config_numeric_value(s).parse::<u64>().ok())
         .filter(|v| *v >= min)
         .unwrap_or(default)
 }
 
-fn resolve_u32(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
+#[cfg(any(not(worker_decisions_hia), test))]
+fn resolve_u32_original(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
     cli.filter(|v| *v >= min)
         .unwrap_or_else(|| parse_u32_with_min(env_raw, default, min))
 }
 
-fn resolve_u64(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
+#[cfg(any(not(worker_decisions_hia), test))]
+fn resolve_u64_original(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
     cli.filter(|v| *v >= min)
         .unwrap_or_else(|| parse_u64_with_min(env_raw, default, min))
 }
+
+fn resolve_u32(cli: Option<u32>, env_raw: Option<&str>, default: u32, min: u32) -> u32 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::numeric_config::resolve_u32(cli, env_raw, default, min)
+            .expect("selected Worker numeric configuration contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        resolve_u32_original(cli, env_raw, default, min)
+    }
+}
+
+fn resolve_u64(cli: Option<u64>, env_raw: Option<&str>, default: u64, min: u64) -> u64 {
+    #[cfg(worker_decisions_hia)]
+    {
+        trnm_worker_task_state_boundary::numeric_config::resolve_u64(cli, env_raw, default, min)
+            .expect("selected Worker numeric configuration contract failed")
+    }
+    #[cfg(not(worker_decisions_hia))]
+    {
+        resolve_u64_original(cli, env_raw, default, min)
+    }
+}
+// END retained numeric configuration and selected dispatch v2
 
 pub(crate) fn resolve_tx_retry_policy_from_sources(
     max_retries_cli: Option<u32>,
@@ -1135,8 +1302,14 @@ pub(crate) struct AdapterError {
     pub(crate) context: String,
 }
 
+#[cfg(test)]
 fn exp_backoff_delay_ms(base_ms: u64, attempt: u32) -> u64 {
     backoff_delay_ms(base_ms, attempt)
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn exp_backoff_delay_ms_original(base_ms: u64, attempt: u32) -> u64 {
+    backoff_delay_ms_original(base_ms, attempt)
 }
 
 fn run_llm_adapter_once(
@@ -1181,7 +1354,75 @@ fn run_llm_adapter_once(
         })
 }
 
+#[cfg(not(worker_decisions_hia))]
 fn run_llm_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    op: F,
+    sleeper: S,
+) -> std::result::Result<LlmAdapterResponse, AdapterError>
+where
+    F: FnMut() -> std::result::Result<LlmAdapterResponse, AdapterError>,
+    S: FnMut(Duration),
+{
+    run_llm_adapter_with_retry_inner_original(max_retries, backoff_ms, op, sleeper)
+}
+
+#[cfg(worker_decisions_hia)]
+fn run_llm_adapter_with_retry_inner<F, S>(
+    max_retries: u32,
+    backoff_ms: u64,
+    mut op: F,
+    mut sleeper: S,
+) -> std::result::Result<LlmAdapterResponse, AdapterError>
+where
+    F: FnMut() -> std::result::Result<LlmAdapterResponse, AdapterError>,
+    S: FnMut(Duration),
+{
+    use trnm_worker_task_state_boundary::adapter_retry::{LlmAction, LlmAttemptOutcome};
+
+    let mut last_error: Option<AdapterError> = None;
+    for attempt in 0..=max_retries {
+        let result = op();
+        let outcome = match &result {
+            Ok(_) => LlmAttemptOutcome::Success,
+            Err(error) if error.kind == AdapterErrorKind::Retriable => {
+                LlmAttemptOutcome::RetriableError
+            }
+            Err(_) => LlmAttemptOutcome::NonRetriableError,
+        };
+        let transition = trnm_worker_task_state_boundary::adapter_retry::llm_transition(
+            backoff_ms,
+            attempt,
+            max_retries,
+            outcome,
+        )
+        .expect("selected native Worker LLM transition refused its typed request");
+        match (transition.action, result) {
+            (LlmAction::Success, Ok(resp)) => return Ok(resp),
+            (LlmAction::Continue, Err(err)) => {
+                last_error = Some(err);
+                if transition.sleep_ms > 0 {
+                    sleeper(Duration::from_millis(transition.sleep_ms));
+                }
+                continue;
+            }
+            (LlmAction::NonRetriable | LlmAction::Exhausted, Err(err)) => {
+                last_error = Some(err);
+                break;
+            }
+            _ => panic!("selected native Worker LLM action differs from its attempt result"),
+        }
+    }
+
+    Err(last_error.unwrap_or(AdapterError {
+        kind: AdapterErrorKind::Retriable,
+        context: "llm adapter failed: unknown error".to_string(),
+    }))
+}
+
+#[cfg(any(not(worker_decisions_hia), test))]
+fn run_llm_adapter_with_retry_inner_original<F, S>(
     max_retries: u32,
     backoff_ms: u64,
     mut op: F,
@@ -1199,7 +1440,7 @@ where
                 let should_retry = err.kind == AdapterErrorKind::Retriable && attempt < max_retries;
                 last_error = Some(err);
                 if should_retry {
-                    let delay_ms = exp_backoff_delay_ms(backoff_ms, attempt);
+                    let delay_ms = exp_backoff_delay_ms_original(backoff_ms, attempt);
                     if delay_ms > 0 {
                         sleeper(Duration::from_millis(delay_ms));
                     }
@@ -2003,6 +2244,7 @@ pub(crate) fn reputation_impact_from_score_impact(
     reputation_signal_from_score_impact(label, delta).map(reputation_impact)
 }
 
+#[cfg(any(not(worker_decisions_hia), test))]
 pub(crate) fn reputation_signal_from_delta(delta: i32) -> Option<ReputationSignal> {
     CANONICAL_REPUTATION_IMPACTS
         .iter()
@@ -2243,6 +2485,18 @@ pub(crate) fn adapter_error_signal(kind: AdapterErrorKind) -> ReputationSignal {
         AdapterErrorKind::NonRetriable => ReputationSignal::AdapterNonRetriable,
     }
 }
+
+#[cfg(all(test, unix))]
+mod tests_adapter_retry;
+
+#[cfg(test)]
+mod tests_error_truncate;
+
+#[cfg(test)]
+mod tests_clock;
+
+#[cfg(test)]
+mod tests_numeric_config;
 
 #[cfg(test)]
 mod tests;

@@ -1,0 +1,24 @@
+{
+  "schema": "trnm.hia.validation.executor-reset-observation.v1",
+  "source_patch_recovered_from": "visible git diff tool output before executor key changed",
+  "historical_unmodified_formal_test": {
+    "observed_exit_code": 5,
+    "observed_seconds": 20.614874226997927,
+    "actual_tests_executed": 0,
+    "failure": "E0463 reference adapter link after fresh Cargo succeeded; missing debug/deps search directory"
+  },
+  "historical_patched_formal_test": {
+    "observed_exit_code": 0,
+    "observed_tests_executed": 3,
+    "observed_errors": 0,
+    "observed_failures": 0,
+    "observed_skips": 0,
+    "observed_seconds": 32.69701270200312
+  },
+  "retained_original_logs_or_artifacts": false,
+  "reason": "Executor key changed during session recovery; /tmp/trnm-hia-4b8f869f271b and /tmp/trnm-validation-4b8f869f271b confirmed absent afterward",
+  "source_fence_hashes_reconstructable": false,
+  "current_recovered_code_qualified": false,
+  "separate_second_dependency_build": "completion unobserved; no success asserted",
+  "next_action": "Restore exact patch into isolated checkout and execute fresh formal unittest with output saved directly to workspace"
+}

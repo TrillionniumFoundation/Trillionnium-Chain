@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+    "fmt",
+    "--manifest-path",
+    "/home/qq/chain-hia-c9ac-20261223/trillionnium/Cargo.toml",
+    "--all",
+    "--",
+    "--check"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223/trillionnium",
+  "directory": "146-workspace-rustfmt",
+  "exit_code": 1,
+  "launch_error": null,
+  "name": "workspace-rustfmt",
+  "seconds": 7.82507836446166,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 547,
+    "sha256": "b3a4ba48c3b7c5f43582a1f44274bed1538314d88851b042a693f284583048cf"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 60,
+  "tool_after": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  },
+  "tool_before": {
+    "bytes": 42185192,
+    "sha256": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66"
+  }
+}

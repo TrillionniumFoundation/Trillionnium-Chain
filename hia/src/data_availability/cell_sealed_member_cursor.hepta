@@ -1,0 +1,117 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_member_cursor_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  m:usize = buffer.len(output)
+  exact:usize = const() {"value":33}
+  eight:usize = const() {"value":8}
+  framed:bool = compare.eq(n,exact)
+  room:bool = compare.ge(m,eight)
+  branch framed capacity(input,output,room) malformed()
+block capacity(ci:readbuf,co:mutbuf,enough:bool)
+  branch enough decode(ci,co) short()
+block decode(di:readbuf,do_:mutbuf)
+  zero:usize = const() {"value":0}
+  one:usize = const() {"value":1}
+  nine:usize = const() {"value":9}
+  seventeen:usize = const() {"value":17}
+  twentyfive:usize = const() {"value":25}
+  op:u8 = buffer.load(di,zero)
+  pos:u64 = call(di,one) {"function":"cursor_load"}
+  extent:u64 = call(di,nine) {"function":"cursor_load"}
+  arg:u64 = call(di,seventeen) {"function":"cursor_load"}
+  got:u64 = call(di,twentyfive) {"function":"cursor_load"}
+  start:u8 = const() {"value":0}
+  is_start:bool = compare.eq(op,start)
+  branch is_start emit(do_,arg) current(do_,op,pos,extent,arg,got)
+block current(co_:mutbuf,cop:u8,cp:u64,ce:u64,ca:u64,cg:u64)
+  current_tag:u8 = const() {"value":1}
+  is_current:bool = compare.eq(cop,current_tag)
+  branch is_current rel(co_,cp,ca) end_seek(co_,cop,cp,ce,ca,cg)
+block end_seek(eo:mutbuf,eop:u8,ep:u64,ee:u64,ea:u64,eg:u64)
+  end_tag:u8 = const() {"value":2}
+  is_end:bool = compare.eq(eop,end_tag)
+  branch is_end rel(eo,ee,ea) bounded(eo,eop,ep,ee,ea,eg)
+block rel(ro:mutbuf,base:u64,bits:u64)
+  sign:u64 = const() {"value":9223372036854775808}
+  negative:bool = compare.ge(bits,sign)
+  branch negative sub(ro,base,bits) add(ro,base,bits)
+block sub(so:mutbuf,sbase:u64,sbits:u64)
+  sz:u64 = const() {"value":0}
+  magnitude:u64 = int.sub.wrap(sz,sbits)
+  svalid:bool = compare.ge(sbase,magnitude)
+  sresult:u64 = int.sub.wrap(sbase,magnitude)
+  branch svalid emit(so,sresult) invalid_seek()
+block add(ao:mutbuf,abase:u64,abits:u64)
+  aresult:u64 = int.add.wrap(abase,abits)
+  avalid:bool = compare.ge(aresult,abase)
+  branch avalid emit(ao,aresult) invalid_seek()
+block bounded(bo:mutbuf,bop:u8,bp:u64,be:u64,ba:u64,bg:u64)
+  inside:bool = compare.lt(bp,be)
+  bz:u64 = const() {"value":0}
+  branch inside available(bo,bop,bp,be,ba,bg) limit(bo,bop,bp,bz,bg)
+block available(vo:mutbuf,vop:u8,vp:u64,ve:u64,va:u64,vg:u64)
+  remain:u64 = int.sub.wrap(ve,vp)
+  fits:bool = compare.le(va,remain)
+  branch fits limit(vo,vop,vp,va,vg) limit(vo,vop,vp,remain,vg)
+block limit(lo:mutbuf,lop:u8,lp:u64,request:u64,lg:u64)
+  plan:u8 = const() {"value":3}
+  is_plan:bool = compare.eq(lop,plan)
+  branch is_plan emit(lo,request) finish(lo,lop,lp,request,lg)
+block finish(fo:mutbuf,fop:u8,fp:u64,frequest:u64,fg:u64)
+  finish_tag:u8 = const() {"value":4}
+  is_finish:bool = compare.eq(fop,finish_tag)
+  branch is_finish observed(fo,fp,frequest,fg) malformed()
+block observed(oo:mutbuf,opos:u64,orequest:u64,ogot:u64)
+  valid_count:bool = compare.le(ogot,orequest)
+  next:u64 = int.add.wrap(opos,ogot)
+  branch valid_count emit(oo,next) invalid_count()
+block emit(dst:mutbuf,value:u64)
+  oz:usize = const() {"value":0}
+  jump store(dst,value,oz)
+block store(wo:mutbuf,wv:u64,at:usize)
+  item:u8 = int.cast(wv) {"mode":"wrap"}
+  _ = buffer.store(wo,at,item)
+  shift:u64 = const() {"value":8}
+  tail:u64 = int.shr.checked(wv,shift)
+  step:usize = const() {"value":1}
+  end:usize = const() {"value":8}
+  nat:usize = int.add.wrap(at,step)
+  done:bool = compare.eq(nat,end)
+  branch done success() store(wo,tail,nat)
+block success()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+block malformed()
+  bad:u32 = const() {"value":256}
+  ret(bad)
+block short()
+  no_room:u32 = const() {"value":102}
+  ret(no_room)
+block invalid_seek()
+  bad_seek:u32 = const() {"value":1}
+  ret(bad_seek)
+block invalid_count()
+  bad_count:u32 = const() {"value":2}
+  ret(bad_count)
+end
+
+fn cursor_load(i:readbuf,p:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,p:usize)
+  z:u64 = const() {"value":0}
+  jump load(i,p,z,z)
+block load(li:readbuf,lp:usize,shift:u64,acc:u64)
+  item:u8 = buffer.load(li,lp)
+  wide:u64 = int.cast(item) {"mode":"wrap"}
+  shifted:u64 = int.shl.checked(wide,shift)
+  result:u64 = bit.or(acc,shifted)
+  eight:u64 = const() {"value":8}
+  limit:u64 = const() {"value":64}
+  step:usize = const() {"value":1}
+  next_s:u64 = int.add.wrap(shift,eight)
+  next_p:usize = int.add.wrap(lp,step)
+  done:bool = compare.eq(next_s,limit)
+  branch done complete(result) load(li,next_p,next_s,result)
+block complete(result_:u64)
+  ret(result_)
+end

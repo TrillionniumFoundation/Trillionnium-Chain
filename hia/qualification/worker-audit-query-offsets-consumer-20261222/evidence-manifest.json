@@ -1,0 +1,81 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4286,
+      "sha256": "76210019277dc1bcce00bdc5f62bafaf30adf97a8ee80cd186f1ad739d8d4958"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 17565,
+      "sha256": "96e346d62876582954f60469a95c9a2af9b626bcf8d5f58c3c2f7449892cf7ba"
+    },
+    "cli.json": {
+      "bytes": 2745038,
+      "sha256": "b975e0fb6b6a7d3070ea2a8eed58b706d42e4340a23f504ec5b7afb62a6bf5e6"
+    },
+    "desktop-installation.json": {
+      "bytes": 140305,
+      "sha256": "62ed69b4f16e8d209dd8f6d0de564ecd6a9067c936bb6a828c79a7aee48fd3e6"
+    },
+    "desktop-mirror-receipt.json": {
+      "bytes": 1856,
+      "sha256": "f9bd7b7149fbf27883cd8f5e3e08ba66ff7b58c1bd84c4da6ac9fe4387076693"
+    },
+    "desktop-parent-isolation.json": {
+      "bytes": 13966,
+      "sha256": "d51e489848ed0e98fff9d9d40f6edbb493d4d64df52d68b70653415c963d566b"
+    },
+    "integrity-controls.json": {
+      "bytes": 110328,
+      "sha256": "3acdea6ecd6d76516b99da429907c570f550be2fc69a13055952a3711c64826a"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "7cad964be75ea8d3e46fc1d972345e441d5d89cb6abef5b121f776175e81db41"
+    },
+    "native-installation.json": {
+      "bytes": 147418,
+      "sha256": "db1a1f678e1c0e42a5c2257415bca802992ceb887cef7ba4f374a405a6a578c6"
+    },
+    "parent-mirror-recovery.json": {
+      "bytes": 1423734,
+      "sha256": "f6ad355dd54083fa222a186a19f79183e0f15aab48945b7048daee21bb8fe790"
+    },
+    "parent-preparation-failed-status.json": {
+      "bytes": 727,
+      "sha256": "7c70b98a9ceb2acdf25d13eb3bc0b3b8024e404f200a77ba13b16210552f89b9"
+    },
+    "parent-preparation-recovery.json": {
+      "bytes": 132460,
+      "sha256": "17d6bb94f34e2bcddb145974f3811c677b970a12022753133b329a51e9e1bf1c"
+    },
+    "prevalidation.json": {
+      "bytes": 304949,
+      "sha256": "ecf07cf9d73a4380ffba081c2b0c76d86318166146c3773b6464218ed3251efe"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 625,
+      "sha256": "1360f8e64f43218dc261bd604cbdcf936ffde5b44cb8d7382d68118c13995f2b"
+    },
+    "profiles.json": {
+      "bytes": 494265,
+      "sha256": "d165779f75833c60bf1fa84ec44482623b5e979eb0cbab63b84afdacf4b00e0a"
+    },
+    "qualification.json": {
+      "bytes": 568119,
+      "sha256": "c719aa03da54ccd1696b4e0ca22c0baacb4ebebc97f2851bec1fd53d84fc9949"
+    },
+    "report.json": {
+      "bytes": 8513,
+      "sha256": "cce7c2c40322ee8dd9566043bcc5c413ff25d0e9f99c91a1368f6cfcf8594dbf"
+    },
+    "source-index-binding.json": {
+      "bytes": 137683,
+      "sha256": "e6cc401041abf74fc560b3aa468702035ba9b9f962272eb1f0823de23d085ddc"
+    }
+  },
+  "manifest_covers_itself": false,
+  "raw_archive_committed": false,
+  "raw_streams_committed": false,
+  "schema": "trnm.worker-audit-query-offsets-fixed-reports.v2",
+  "status": "PASS"
+}

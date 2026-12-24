@@ -1,0 +1,44 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_jsonl_line_measure_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  native_input_size:usize = buffer.len(input)
+  input_size:u64 = int.cast(native_input_size) {"mode":"wrap"}
+  header_size:u64 = const() {"value":108}
+  header_present:bool = compare.ge(input_size,header_size)
+  branch header_present frame(input,output,input_size) invalid()
+block frame(frame_input:readbuf,frame_output:mutbuf,frame_size:u64)
+  magic_at:u64 = const() {"value":0}
+  word_width:u64 = const() {"value":4}
+  magic:u64 = call(frame_input,magic_at,word_width) {"function":"wa_read"}
+  expected_magic:u64 = const() {"value":827083351}
+  magic_valid:bool = compare.eq(magic,expected_magic)
+  mask:u64 = call(frame_input,word_width,word_width) {"function":"wa_read"}
+  max_mask:u64 = const() {"value":32767}
+  mask_valid:bool = compare.le(mask,max_mask)
+  frame_valid:bool = bool.and(magic_valid,mask_valid)
+  branch frame_valid bounded(frame_input,frame_output,frame_size,mask) invalid()
+block bounded(bound_input:readbuf,bound_output:mutbuf,bound_size:u64,bound_mask:u64)
+  max_request:u64 = const() {"value":4294967293}
+  request_fits:bool = compare.le(bound_size,max_request)
+  branch request_fits measure(bound_input,bound_output,bound_size,bound_mask) capacity()
+block measure(measure_input:readbuf,measure_output:mutbuf,measure_size:u64,measure_mask:u64)
+  no_emit:bool = const() {"value":false}
+  measure_at:u64 = const() {"value":0}
+  needed:u64 = call(measure_input,measure_output,measure_size,measure_mask,no_emit,measure_at) {"function":"wj_json_row"}
+  zero:u64 = const() {"value":0}
+  admissible:bool = compare.ne(needed,zero)
+  branch admissible measure_capacity(measure_input,measure_output,measure_size,measure_mask,needed) invalid()
+block measure_capacity(cap_input:readbuf,cap_output:mutbuf,cap_size:u64,cap_mask:u64,cap_needed:u64)
+  max_return:u64 = const() {"value":4294967293}
+  representable:bool = compare.le(cap_needed,max_return)
+  branch representable measured(cap_needed) capacity()
+block measured(measured_needed:u64)
+  result:u32 = int.cast(measured_needed) {"mode":"wrap"}
+  ret(result)
+block invalid()
+  malformed:u32 = const() {"value":4294967295}
+  ret(malformed)
+block capacity()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end

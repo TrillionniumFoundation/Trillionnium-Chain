@@ -1,0 +1,177 @@
+{
+  "artifacts": {
+    "bin": {
+      "bytes": 6300320,
+      "filename": "shared-reference",
+      "sha256": "c092b2c9bbcc254f9d8539d40630dc4659375caadfbde7ac30f625f601652403"
+    },
+    "cdylib": {
+      "bytes": 6249240,
+      "filename": "shared-reference.so",
+      "sha256": "46d3d7e0703bbf1ef9428854c87a7710e2b4326917d742e8b207c61170c09a9a"
+    }
+  },
+  "cargo_path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+  "compiler_commands": [
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-Dwarnings",
+        "--crate-type=bin",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/shared-reference.rs",
+        "-L",
+        "dependency=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps",
+        "--extern",
+        "anyhow=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+        "--extern",
+        "rustix=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/shared-reference"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "seconds": 0.11542738089337945,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--edition=2021",
+        "-Dwarnings",
+        "--crate-type=cdylib",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/shared-reference.rs",
+        "-L",
+        "dependency=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps",
+        "--extern",
+        "anyhow=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+        "--extern",
+        "rustix=/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib",
+        "-o",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/shared-reference.so"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "exit_code": 0,
+      "seconds": 0.10144077287986875,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 30
+    }
+  ],
+  "declarations_sha256": {
+    "identity": "765916c481508d1ddcd84ada3981c71c1be5309d474782bfefff27be35ce0ef4",
+    "identity_type": "e3a52b89f09955dde29ea1c9d3b04228a3a65c5a0a9e16af6ce62a906c5a79fc",
+    "install": "5f18c9adfe0d0e69cb29b74eab1ae7c2d916d038d751214ff2773eae0487198f",
+    "installed": "f797b0cb6e8bb4289532061bd8f8d24f4fe5828e560318e3a90d04d661f360e2",
+    "maximum": "e43c42b75e03615e5543e02969da2d44aad625f46cdeb9c786829d9aa03b4d2e",
+    "parse_identity": "71935352ac8789632bee71d01838d09770094165e2d9acb08e2c62ea44784073",
+    "read_bounded": "e7a1fa66e6ec7f47a377ed9394d77c5c0ab2d677f12fc8d1870185debe5a9723"
+  },
+  "dependency_commands": [
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1",
+        "--filter-platform",
+        "x86_64-unknown-linux-gnu",
+        "--manifest-path",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependencies/Cargo.toml"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "exit_code": 0,
+      "seconds": 0.07323529338464141,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d03184c8200ad9bb8e10d2b314870db51c61b81795531112b71310e4e3ecd2f0",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "build",
+        "--offline",
+        "--locked",
+        "--lib",
+        "--manifest-path",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependencies/Cargo.toml",
+        "--target-dir",
+        "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target",
+        "--message-format=json"
+      ],
+      "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+      "environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/home/qq/trnm-hia-77729e81c62e-recovery-20261208/cargo-home",
+        "CARGO_INCREMENTAL": "0",
+        "CARGO_NET_OFFLINE": "true",
+        "PATH": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+        "RUSTC": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+      },
+      "exit_code": 0,
+      "seconds": 1.6315990048460662,
+      "stderr_sha256": "32b91bdbcc6b9eaf8e285bac66488642c95badab301220219dae4093bc9f0e96",
+      "stdout_sha256": "f0e535e070c9a2763559d16ede2d7274d39469e344b2a83355f36bd64d583991",
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "dependency_construction": {
+    "dependency_lock_sha256": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+    "mode": "exact-offline-build",
+    "original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+  },
+  "dependency_inputs": {
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependencies/Cargo.lock": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependencies/Cargo.toml": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib": "998efba44453cc2a2025732b8a4b18d2968e173a9b7c15124550379a8e93ea4e",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/libbitflags-53ed63b37ca42593.rlib": "cee7f88993f742632e258fd2e6afb084fcfa299820e802aa22e54d5d4726c73f",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/liblinux_raw_sys-673a2defe50a9e9d.rlib": "de872dd09dceead26c9d919c8e60af48786b1dc76fb39e9b5ad3b0428eecc8ab",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib": "4d710c8fa3195983455fd2a3172fc273f58ce9765ebf144b8a1b7ba25bba4eb1",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original/dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-bc7cbeac58d81baf.rlib": "9709894bfd77956c31ff5956753d3280a64b2806915e49d1992f151b628f0fd7"
+  },
+  "driver_sha256": "48689865245f36c7806b83b9c6953cad02d87b444fd18d8f1610d7a44d482262",
+  "environment_guard": {
+    "cargo_configuration": [],
+    "overrides": [],
+    "policy": "reject-unbound-rust-cargo-loader-v1"
+  },
+  "executed_directory": "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/original",
+  "observations_are_thread_local": true,
+  "original_once_lock_unchanged": true,
+  "original_operation_bodies_unchanged": true,
+  "original_source_sha256": "c22179eee51a6d0bc5fd980c45eba7c02d554d2a8ff41ee51868c7bf69629040",
+  "retained_dependency_inputs": {
+    "dependencies/Cargo.lock": "51c5793f7f59dcb958b13034eef839bbbf319e5f37240826db582dff237bf251",
+    "dependencies/Cargo.toml": "0c2803be68b053e8ea934e04c9b5241b3a7f768dd5d3f7d4dd308f133b322155",
+    "dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib": "998efba44453cc2a2025732b8a4b18d2968e173a9b7c15124550379a8e93ea4e",
+    "dependency-target/debug/deps/libbitflags-53ed63b37ca42593.rlib": "cee7f88993f742632e258fd2e6afb084fcfa299820e802aa22e54d5d4726c73f",
+    "dependency-target/debug/deps/liblinux_raw_sys-673a2defe50a9e9d.rlib": "de872dd09dceead26c9d919c8e60af48786b1dc76fb39e9b5ad3b0428eecc8ab",
+    "dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib": "4d710c8fa3195983455fd2a3172fc273f58ce9765ebf144b8a1b7ba25bba4eb1",
+    "dependency-target/debug/deps/libtrnm_worker_install_oracle_deps-bc7cbeac58d81baf.rlib": "9709894bfd77956c31ff5956753d3280a64b2806915e49d1992f151b628f0fd7"
+  },
+  "rustc_path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "source_root": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "status": "PASS",
+  "tool_hashes": {
+    "cargo": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+    "rustc": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+  }
+}

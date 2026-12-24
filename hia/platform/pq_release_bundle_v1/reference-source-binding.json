@@ -1,0 +1,40 @@
+{
+  "actual_original_method": "PqReleaseAuthorityV1::accept_bundle",
+  "formatter": {
+    "config": "edition = \"2021\"\n",
+    "edition": "2021",
+    "second_format_identical": true,
+    "stdin_transport": true,
+    "tool": {
+      "bytes": 5295560,
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    },
+    "version": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)"
+  },
+  "fresh_original_compilation_observed": false,
+  "full_original_differential_passed": false,
+  "old_observers_modified": false,
+  "original_crate_feature": "pq-root-v3",
+  "original_crate_function_extraction_used": false,
+  "public_verified_flag_accepted": false,
+  "schema": "trnm.pq-release-bundle-original-observer-composition.v1",
+  "signature_acceptance_stub_used": false,
+  "source": {
+    "bytes": 19559,
+    "sha256": "1c904b4d1aee48ac82902ec557bbabc5862fd8462fdb851024ebf17f4191a5e2"
+  },
+  "transport_inputs": {
+    "hia/platform/pq_release_rotation/rust_reference.rs": {
+      "bytes": 10711,
+      "sha256": "a3d1fadb3a9a98dc7bd61dbfa88f57c0898a96a1bbb2f9ceb373f30340090aef"
+    },
+    "hia/platform/release_unsigned_full_v1/reference.rs": {
+      "bytes": 7825,
+      "sha256": "fb559a59371126fe286542bc8b006659978910e63fbbf27a31fc8e46056e49b1"
+    }
+  },
+  "unformatted_source": {
+    "bytes": 19497,
+    "sha256": "dc002ec026fed31265e6e0eb769ce9ebb45b60fbd4f3740fa8bce6d7b779ddfc"
+  }
+}

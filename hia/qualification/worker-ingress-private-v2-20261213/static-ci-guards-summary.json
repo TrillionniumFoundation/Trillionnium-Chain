@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "head": "cd269c1a2bec55c784a05e18c4673f8712e52206",
+  "commands": [
+    {
+      "name": "preflight",
+      "exit_code": 0,
+      "seconds": 0.10074269300093874,
+      "stdout_sha256": "73decd916b9dac332c870743850689c7977ac01a298ef70b39bbe758a0583a82",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"result\": \"PASS\", \"mode\": \"--audit\", \"project\": \"trillionnium-chain\", \"packages\": 28, \"branch\": \"feature/chain-hia-native\", \"remote_policy_mutated\": false}\n",
+      "stderr": ""
+    },
+    {
+      "name": "ci-and-inventory",
+      "exit_code": 0,
+      "seconds": 12.655691381005454,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "72b46b9dcf0f0484c6d2eb3bf55babb606e0b583188aa638f7705ed98a70ce1e",
+      "stdout": "",
+      "stderr": "test_worker_journal_transactions_keep_ci_ownership_and_evidence (hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence) ... ok\ntest_workflow_wires_every_exact_job_with_unchanged_deadlines (hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines) ... ok\ntest_all_37_artifacts_require_the_complete_snapshot_execution (hia.tests.test_component_partition.ComponentReadback.test_all_37_artifacts_require_the_complete_snapshot_execution) ... ok\ntest_distinct_owners_may_share_a_real_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_distinct_owners_may_share_a_real_test_caller) ... ok\ntest_duplicate_source_or_identity_cannot_hide_ownership (hia.tests.test_migration_inventory.CompleteSourceInventory.test_duplicate_source_or_identity_cannot_hide_ownership) ... ok\ntest_each_owner_requires_a_nonempty_distinct_test_roster (hia.tests.test_migration_inventory.CompleteSourceInventory.test_each_owner_requires_a_nonempty_distinct_test_roster) ... ok\ntest_finite_foundation_cannot_claim_node_integration_or_retirement (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_foundation_cannot_claim_node_integration_or_retirement) ... ok\ntest_finite_kernel_cannot_claim_node_integration (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_kernel_cannot_claim_node_integration) ... ok\ntest_hia_source_cannot_substitute_for_a_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_hia_source_cannot_substitute_for_a_test_caller) ... ok\ntest_kernels_runtime_and_native_callers_are_all_accounted_for (hia.tests.test_migration_inventory.CompleteSourceInventory.test_kernels_runtime_and_native_callers_are_all_accounted_for) ... ok\ntest_missing_aliased_or_escaping_inputs_are_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_missing_aliased_or_escaping_inputs_are_refused) ... ok\ntest_unlisted_source_in_any_hia_subdirectory_is_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_unlisted_source_in_any_hia_subdirectory_is_refused) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 12.341s\n\nOK\n"
+    },
+    {
+      "name": "source-integrity",
+      "exit_code": 0,
+      "seconds": 3.680010070995195,
+      "stdout_sha256": "688a16d0b6a4483700cec0d8900abbddf943d8a295e030a2457742e847fa1545",
+      "stderr_sha256": "4131f8ee8175f995b32c4648ff26605ad8b804895a18552fa1b08c6ec11234bb",
+      "stdout": "{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-6dqw7vm_/.git/receipt\", \"result\": \"FAIL\"}\n{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-co917w0x/.git/receipt\", \"result\": \"FAIL\"}\n{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-isg23awe/.git/receipt\", \"result\": \"FAIL\"}\n{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-qjdqgywm/.git/receipt\", \"result\": \"FAIL\"}\n{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-tkgg6o14/.git/receipt-PASS\", \"result\": \"PASS\"}\n{\"receipt\": \"/home/agent/chain-90ce-work/static-ci-cd269c-guards-v1/tmp/trnm-ci-raw-source-tkgg6o14/.git/receipt-FAIL\", \"result\": \"FAIL\"}\n",
+      "stderr": "ource_fence_dirty_before_command_cannot_start_child (__main__.TrackedSourceTests.test_source_fence_dirty_before_command_cannot_start_child) ... ok\ntest_source_fence_dirty_source_preserves_primary_failure (__main__.TrackedSourceTests.test_source_fence_dirty_source_preserves_primary_failure) ... ok\ntest_source_fence_existing_fuzz_and_supply_callers_pin_every_command (__main__.TrackedSourceTests.test_source_fence_existing_fuzz_and_supply_callers_pin_every_command) ... ok\ntest_source_fence_finish_clean_other_commit_cannot_borrow_pass (__main__.TrackedSourceTests.test_source_fence_finish_clean_other_commit_cannot_borrow_pass) ... ok\ntest_source_fence_finish_dirty_source_cannot_write_pass (__main__.TrackedSourceTests.test_source_fence_finish_dirty_source_cannot_write_pass) ... ok\ntest_source_fence_finish_requires_initial_pin (__main__.TrackedSourceTests.test_source_fence_finish_requires_initial_pin) ... ok\ntest_source_fence_finish_valid_source_never_upgrades_existing_failure (__main__.TrackedSourceTests.test_source_fence_finish_valid_source_never_upgrades_existing_failure) ... ok\ntest_source_fence_index_hidden_child_mutation_still_refuses (__main__.TrackedSourceTests.test_source_fence_index_hidden_child_mutation_still_refuses) ... ok\ntest_source_fence_keeps_nonzero_primary_error_and_drift (__main__.TrackedSourceTests.test_source_fence_keeps_nonzero_primary_error_and_drift) ... ok\ntest_source_fence_pin_is_clean_and_does_not_follow_later_changes (__main__.TrackedSourceTests.test_source_fence_pin_is_clean_and_does_not_follow_later_changes) ... ok\ntest_source_fence_timeout_and_source_failure_preserve_both (__main__.TrackedSourceTests.test_source_fence_timeout_and_source_failure_preserve_both) ... ok\ntest_source_fence_zero_exit_with_real_dirty_source_is_not_success (__main__.TrackedSourceTests.test_source_fence_zero_exit_with_real_dirty_source_is_not_success) ... ok\ntest_staged_change_is_rejected (__main__.TrackedSourceTests.test_staged_change_is_rejected) ... ok\ntest_subdirectory_is_not_a_complete_source_root (__main__.TrackedSourceTests.test_subdirectory_is_not_a_complete_source_root) ... ok\ntest_tracked_symlink_target_change_rejected (__main__.TrackedSourceTests.test_tracked_symlink_target_change_rejected) ... ok\ntest_untracked_configuration_cannot_hide_new_source (__main__.TrackedSourceTests.test_untracked_configuration_cannot_hide_new_source) ... ok\ntest_valid_raw_files_modes_and_symlink (__main__.TrackedSourceTests.test_valid_raw_files_modes_and_symlink) ... ok\n\n----------------------------------------------------------------------\nRan 43 tests in 3.556s\n\nOK\n"
+    },
+    {
+      "name": "migration",
+      "exit_code": 0,
+      "seconds": 0.7169363960056216,
+      "stdout_sha256": "ed4f144be8365aafe5ae1ee11cd0e51847500006626b52dcb24d13203ea2072c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"all_hia_source_files\": 991, \"archive_index_sha256\": \"c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b\", \"legacy_packages_accounted_for\": 26, \"native_foundations\": 188, \"native_source_units\": 558, \"old_stack_can_be_removed\": false, \"open_gates\": [\"system-io\", \"persistent-node\", \"cryptography\", \"node-integration\", \"service-budget\", \"cross-target\", \"model-loop\", \"consensus-research\", \"retirement\"], \"result\": \"PASS\", \"retained_compiler_qualification\": {\"compiler_sha256\": \"87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54\", \"nested_checks\": 5049, \"outer_checks\": 11, \"wall_seconds\": 154.807339324}, \"retired_packages\": 0, \"whole_chain_native\": false}\n",
+      "stderr": ""
+    }
+  ]
+}

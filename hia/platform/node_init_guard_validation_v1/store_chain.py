@@ -1,0 +1,175 @@
+"""Exact guards -> pathname -> marker -> cleanup -> initialization source chain."""
+from __future__ import annotations
+import hashlib
+import json
+from pathlib import Path
+import stat
+import types
+
+ROOT = Path(__file__).absolute().parents[3]
+PREFIX = "hia/platform/node_init_guard_validation_v1/"
+PRIOR_CHAIN = "hia/platform/node_init_path_validation_v1/store_chain.py"
+OUTER_HELPER = PREFIX + "store_original.py"
+OUTER_INVERSE = PREFIX + "store_inverse.json"
+SOURCE_PINS = {
+    PRIOR_CHAIN: {"bytes": 7970, "sha256": "0e96ba201c481e8293f9672d5a79030dcddcfb74b8c76be2a0186d2a7d1adddd"},
+    OUTER_HELPER: {"bytes": 1616, "sha256": "f9a77efe6af07dd04d849ed828ec17d0ebfbbbb2fc875fa02c4fdb0d6e199828"},
+    OUTER_INVERSE: {"bytes": 25931, "sha256": "036e5580baf26036d4ebc994f67e79edd30f356e46cf66507a07eabb6feeed9e"},
+    PREFIX + "CONTRACT.md": {"bytes": 4424, "sha256": "be8c14824e41aa19a70faedc3d327e5d676a28e3126213056ce8a4b79ca8b8de"},
+}
+STORE = "trillionnium/crates/trnm-pon-node/src/store.rs"
+LIBRARY = "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs"
+ORIGINAL_TESTS = {"bytes": 17519, "sha256": "bd964d320f797adab4cc1cf8adbbdf2be13d98053c9bc7013ce57f799c94eb2b"}
+
+def identity(raw):
+    return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def _read(root, name, expected=None):
+    path = root / name
+    require(not Path(name).is_absolute() and Path(name).as_posix() == name
+            and ".." not in Path(name).parts and path.resolve() == path,
+            "guard chain input is not canonical")
+    before = path.lstat()
+    require(stat.S_ISREG(before.st_mode) and before.st_nlink == 1,
+            "guard chain input is not one regular file")
+    def frame(st):
+        return (st.st_dev, st.st_ino, st.st_mode, st.st_nlink, st.st_size,
+                st.st_mtime_ns, st.st_ctime_ns)
+    raw = path.read_bytes()
+    require(frame(before) == frame(path.lstat()), "guard chain input changed while reading")
+    if expected is not None:
+        require(identity(raw) == expected, "guard chain fixed input differs: " + name)
+    return raw, frame(before)
+
+def _capture(root, pins):
+    raw, frames = {}, {}
+    for name, expected in sorted(pins.items()):
+        raw[name], frames[name] = _read(root, name, expected)
+    return raw, frames
+
+def _module(root, name, source, raw):
+    module = types.ModuleType(name)
+    module.__file__ = str(root / source)
+    exec(compile(raw, module.__file__, "exec"), module.__dict__)
+    return module
+
+def _context(root=ROOT):
+    root = Path(root)
+    require(root.is_absolute() and root.resolve() == root and root.is_dir(),
+            "guard chain root is not one canonical directory")
+    raw, frames = _capture(root, SOURCE_PINS)
+    prior = _module(root, "_node_guard_prior_chain", PRIOR_CHAIN, raw[PRIOR_CHAIN])
+    prior_context = prior._context(root)
+    outer = _module(root, "_node_guard_outer_inverse", OUTER_HELPER, raw[OUTER_HELPER])
+    info = json.loads(raw[OUTER_INVERSE])
+    require(info.get("schema") == "trnm.node-init-guards.store-inverse.v1"
+            and outer.contract() == info, "guard outer inverse contract differs")
+    require(info["original"] == prior_context["info"]["current_store"]
+            and info["library"]["original"] == prior_context["info"]["current_library"],
+            "guard and pathname inverse chains do not join")
+    require(info["original_initialization_test_module"] == ORIGINAL_TESTS
+            and prior_context["prior"].ORIGINAL_TESTS == ORIGINAL_TESTS,
+            "guard and retained original test identities differ")
+    return {"root": root, "raw": raw, "frames": frames, "prior": prior,
+            "prior_context": prior_context, "outer": outer, "info": info}
+
+def _close(context):
+    context["prior"]._close(context["prior_context"])
+    raw, frames = _capture(context["root"], SOURCE_PINS)
+    require(raw == context["raw"] and frames == context["frames"],
+            "guard chain source interval changed")
+
+def _store_chain(context, raw):
+    prior_raw = context["outer"].recover_store(raw)
+    stages = {"initialization_guards": raw,
+              **context["prior"]._store_chain(context["prior_context"], prior_raw)}
+    require(identity(raw) == context["info"]["current"], "whole guard store differs")
+    context["prior_context"]["prior"]._tests(raw)
+    return stages
+
+def _library_chain(context, raw):
+    prior_raw = context["outer"].recover_library(raw)
+    stages = {"initialization_guards": raw,
+              **context["prior"]._library_chain(context["prior_context"], prior_raw)}
+    require(identity(raw) == context["info"]["library"]["current"], "whole guard library differs")
+    return stages
+
+def contract():
+    context = _context()
+    result = context["info"]
+    _close(context)
+    return result
+
+def recover_original_store(raw, inverse):
+    context = _context()
+    require(inverse == context["info"], "guard inverse contract content differs")
+    result = _store_chain(context, raw)["original"]
+    _close(context)
+    return result
+
+def read_original_store(root):
+    context = _context(root)
+    raw, frame = _read(context["root"], STORE, context["info"]["current"])
+    result = _store_chain(context, raw)["original"]
+    require(_read(context["root"], STORE)[1] == frame, "guard store interval changed")
+    _close(context)
+    return result
+
+def recover_initialization_library(raw):
+    context = _context()
+    result = _library_chain(context, raw)["initialization"]
+    _close(context)
+    return result
+
+def validate_library(root):
+    context = _context(root)
+    raw, frame = _read(context["root"], LIBRARY, context["info"]["library"]["current"])
+    result = {name: identity(value) for name, value in _library_chain(context, raw).items()}
+    require(_read(context["root"], LIBRARY)[1] == frame, "guard library interval changed")
+    _close(context)
+    return result
+
+def current_binding(root):
+    context = _context(root)
+    path_context = context["prior_context"]
+    marker_context = path_context["prior_context"]
+    current_pins = {STORE: context["info"]["current"],
+                    LIBRARY: context["info"]["library"]["current"],
+                    **context["info"]["source_bindings"]}
+    current, current_frames = _capture(context["root"], current_pins)
+    retained_pins = {
+        name: pin for name, pin in {
+            **marker_context["marker_info"]["required_sources"],
+            **path_context["info"]["required_sources"],
+        }.items() if name not in (STORE, LIBRARY)
+    }
+    retained, retained_frames = _capture(context["root"], retained_pins)
+    stores = _store_chain(context, current[STORE])
+    libraries = _library_chain(context, current[LIBRARY])
+    require(_capture(context["root"], current_pins) == (current, current_frames),
+            "guard consumer interval changed")
+    require(_capture(context["root"], retained_pins) == (retained, retained_frames),
+            "retained ordinary consumer interval changed")
+    _close(context)
+    sources = {name: identity(raw) for name, raw in {
+        **marker_context["raw"], **path_context["raw"], **context["raw"],
+        **retained, **current,
+    }.items()}
+    marker = path_context["prior"]
+    return {
+        "schema": "trnm.node-init-guards.strict-source-chain.v1",
+        "store_chain": {name: identity(raw) for name, raw in stores.items()},
+        "library_chain": {name: identity(raw) for name, raw in libraries.items()},
+        "original_tests": ORIGINAL_TESTS, "sources": sources,
+        "original_function": {"path": marker.INITIALIZATION_COMMON,
+                              "name": "recover_original_store", **marker_context["original_function"]},
+        "guard_projection_applied": True, "path_validation_projection_applied": True,
+        "marker_projection_applied": True, "cleanup_projection_applied": True,
+        "initialization_store_projection_applied": True,
+        "source_interval_unchanged": True,
+        "actual_accepted_node18_parent": context["info"]["actual_accepted_node18_parent"],
+    }

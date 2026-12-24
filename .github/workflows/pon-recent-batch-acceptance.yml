@@ -78,7 +78,19 @@ jobs:
           # The whole-file pin covers the opt-in owner census, integrated
           # admission/readback refinements, retained legacy replay-prefix cache,
           # CMH2 module export, current-parent clock guard and Q4 renewal advice.
-          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 7942a89b4395834183741df95a43872fa4db002c
+          # CURRENT_STORE_SOURCE_TRANSITION_20261224_V1
+          # The earlier reviewed source remains historical (not current evidence):
+          # 7942a89b4395834183741df95a43872fa4db002c, 394623 bytes, SHA256 9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820.
+          # Current exact Node initialization marker/guard/schema/I-O migration;
+          # retain original business/recent-batch controls and all other 19 pins.
+          # The source-before/after receipts bind the actual fresh run, not prior results.
+          test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store.rs)" = 77726fa5bcb0b260cbe67bce42c47a8459d191a8
+          test "$(sha256sum trillionnium/crates/trnm-pon-node/src/store.rs | cut -d ' ' -f 1)" = 57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb
+          printf '%s\n' 'schema=trnm.recent-batch-current-store-source-transition.v1' \
+            'prior_git_blob=7942a89b4395834183741df95a43872fa4db002c' \
+            'current_git_blob=77726fa5bcb0b260cbe67bce42c47a8459d191a8' \
+            'current_sha256=57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb' \
+            'scope=source_admission_only_prior_results_not_requalified' > "$out/store-source-transition.txt"
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/history_page.rs)" = abb5f3193ee4d7f02633be4e3f6fdd3e1365a5e9
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs)" = c98c5333ab3609b30b11fd0a700917ce7f2a8999
           test "$(git hash-object trillionnium/crates/trnm-pon-node/src/store/native_authenticated.rs)" = babaade9c1b7d7e8fceac68655f99efc8bd78cc4
@@ -385,10 +397,29 @@ jobs:
           assert report['wan_tps'] is None
           print('PASS: paid TCP pressure and full native consumer confirmations; no external qualification')
           PYNETWORK
+      - name: Recover the pinned HIA compiler for all-features checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          hia_source="$RUNNER_TEMP/recent-native-lint-hia-toolchain-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test ! -e "$hia_source"
+          {
+            git init --quiet "$hia_source"
+            git -C "$hia_source" remote add origin https://github.com/TrillionniumFoundation/Hepta.git
+            git -C "$hia_source" sparse-checkout set --cone hepta tools examples/hia_bootstrap docs
+            git -C "$hia_source" fetch --no-tags --depth=1 --filter=blob:none origin f33d8da316de8fdf27b504371f1a5310997ff548
+            git -C "$hia_source" checkout --detach FETCH_HEAD
+          } > "$OUT/hia-fetch.stdout" 2> "$OUT/hia-fetch.stderr"
+          python3 -B scripts/ci/prepare_hia_component_environment.py \
+            --toolchain "$hia_source" --output "$OUT/hia-compiler" \
+            --github-env "$GITHUB_ENV"
       - name: Check complete native target lint
         shell: bash
         run: |
           set -euo pipefail
+          source scripts/ci/native_all_features_profiles.sh
+          trnm_ci_select_native_profiles cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings
+          trnm_ci_native_profile_receipt "$OUT/node-init-profile.txt"
           cargo +1.95.0 clippy --locked --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --all-targets --all-features -- -D warnings 2>&1 | tee "$OUT/clippy.log"
       - name: Retain reproducible source and native replay executable
         if: matrix.runner == 'ubuntu-24.04' && matrix.source == 'head'

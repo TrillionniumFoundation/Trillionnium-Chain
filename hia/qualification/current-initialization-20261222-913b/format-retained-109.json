@@ -1,0 +1,82 @@
+{
+  "schema": "trnm.remote808.failed-node-runtime-originals.v1",
+  "job_id": "1a2a2aa407c-d253-1297f",
+  "launch_nonce": "34f68cf4f1f905321bc39f8dfc92d882",
+  "state": "failed",
+  "exit_code": 1,
+  "metadata": {
+    "request.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/request.json",
+        "identity": {
+          "bytes": 1149,
+          "sha256": "395c41a7af84a49ade9c5cd2b1c1e78c7199a29f0e0684f85c390e5bb7635ef4"
+        }
+      },
+      "raw_utf8": "{\"allow_detached_fallback\": true, \"allow_job_network\": true, \"args\": [\"-B\", \"/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/serial_phase.py\", \"--request\", \"/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r3/request.json\", \"--request-sha256\", \"002dbc23dfd5cfeaef0ef737275d425f65e241665c1bc4a4be8e205edf19bbce\"], \"cpu_quota_percent\": null, \"cwd\": \"/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222\", \"default_cwd\": \"/home/qian-qi\", \"env\": {\"PATH\": \"/usr/bin:/bin\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}, \"executable\": \"/usr/bin/python3.12\", \"execution_mode\": \"operator\", \"job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f\", \"job_id\": \"1a2a2aa407c-d253-1297f\", \"launch_nonce\": \"34f68cf4f1f905321bc39f8dfc92d882\", \"memory_max_bytes\": null, \"nice\": 0, \"platform\": \"linux\", \"request_digest\": \"94c6e2e22963a8cfe676bbdac4aa3317ab99d585b2c3ab3c9536e083bfce0520\", \"request_fingerprint\": \"94c6e2e22963a8cfe676bbdac4aa3317ab99d585b2c3ab3c9536e083bfce0520\", \"terminal_publication_protocol\": 1, \"timeout_seconds\": 43200, \"unit\": \"hepta-runtime-job-1a2a2aa407c-d253-1297f\"}"
+    },
+    "launch.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/launch.json",
+        "identity": {
+          "bytes": 97,
+          "sha256": "f8494500823cfb753ca6fc87d954bf8df3cad14cc9ee78267f721d27e72d0d75"
+        }
+      },
+      "raw_utf8": "{\"backend\": \"systemd\", \"launcher_pid\": null, \"unit\": \"hepta-runtime-job-1a2a2aa407c-d253-1297f\"}\n"
+    },
+    "started.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/started.json",
+        "identity": {
+          "bytes": 333,
+          "sha256": "89a522f90a021c2719daaf2d737737a59aa4dc620cb45670d0cb9a59a2b45b0b"
+        }
+      },
+      "raw_utf8": "{\"at_unix_ms\": 1798025396961, \"invocation_id\": \"5ab8ae4786d04bd0bd1a20464e6c87c8\", \"job_id\": \"1a2a2aa407c-d253-1297f\", \"launch_nonce\": \"34f68cf4f1f905321bc39f8dfc92d882\", \"supervisor_identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"8c55b477-233a-4771-995a-6f666f6299b3:337549161\"}, \"supervisor_pid\": 3579136, \"supervisor_uid\": 1000}"
+    },
+    "owner-intent.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/owner-intent.json",
+        "identity": {
+          "bytes": 333,
+          "sha256": "89a522f90a021c2719daaf2d737737a59aa4dc620cb45670d0cb9a59a2b45b0b"
+        }
+      },
+      "raw_utf8": "{\"at_unix_ms\": 1798025396961, \"invocation_id\": \"5ab8ae4786d04bd0bd1a20464e6c87c8\", \"job_id\": \"1a2a2aa407c-d253-1297f\", \"launch_nonce\": \"34f68cf4f1f905321bc39f8dfc92d882\", \"supervisor_identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"8c55b477-233a-4771-995a-6f666f6299b3:337549161\"}, \"supervisor_pid\": 3579136, \"supervisor_uid\": 1000}"
+    },
+    "child.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/child.json",
+        "identity": {
+          "bytes": 118,
+          "sha256": "918780378796c7e870bdbc918e52c367c24ef8c985f4a17084d801a3d7dc2107"
+        }
+      },
+      "raw_utf8": "{\"identity\": {\"kind\": \"proc_start_ticks\", \"value\": \"8c55b477-233a-4771-995a-6f666f6299b3:337549171\"}, \"pid\": 3579137}\n"
+    },
+    "exit.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/exit.json",
+        "identity": {
+          "bytes": 499,
+          "sha256": "ba68883214c73241b97acf85254f5e88e1a102030a87c42ba493d2fea88426e8"
+        }
+      },
+      "raw_utf8": "{\"at_unix_ms\": 1798027848497, \"cancelled\": false, \"exit_code\": 1, \"job_id\": \"1a2a2aa407c-d253-1297f\", \"launch_nonce\": \"34f68cf4f1f905321bc39f8dfc92d882\", \"log_bytes\": {\"stderr\": {\"seen\": 838, \"stored\": 838}, \"stdout\": {\"seen\": 0, \"stored\": 0}}, \"log_errors\": {\"stderr\": null, \"stdout\": null}, \"log_synced\": {\"stderr\": true, \"stdout\": true}, \"log_truncated\": {\"stderr\": false, \"stdout\": false}, \"output_complete\": true, \"output_durable\": true, \"terminal_publication_protocol\": 1, \"timed_out\": false}\n"
+    },
+    "exit.witness.json": {
+      "original": {
+        "path": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a2aa407c-d253-1297f/exit.witness.json",
+        "identity": {
+          "bytes": 208,
+          "sha256": "07bf7862f91957705dcf10029f50c7b9ea664e07b7468f66b7577eca719e3770"
+        }
+      },
+      "raw_utf8": "{\"exit_sha256\": \"ba68883214c73241b97acf85254f5e88e1a102030a87c42ba493d2fea88426e8\", \"job_id\": \"1a2a2aa407c-d253-1297f\", \"launch_nonce\": \"34f68cf4f1f905321bc39f8dfc92d882\", \"terminal_publication_protocol\": 1}\n"
+    }
+  },
+  "original_process_read_api_json": "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a2aa407c-d253-1297f\",\n  \"stderr\": {\n    \"bytes_hex\": \"54726163656261636b20286d6f737420726563656e742063616c6c206c617374293a0a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d72656d6f74653830382d636f686f72742d70686173652d64657369676e2d72312f72342f73657269616c5f70686173652e7079222c206c696e65203131392c20696e203c6d6f64756c653e0a202020206966205f5f6e616d655f5f3d3d225f5f6d61696e5f5f223a6d61696e28290a202020202020202020202020202020202020202020202020202020205e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d72656d6f74653830382d636f686f72742d70686173652d64657369676e2d72312f72342f73657269616c5f70686173652e7079222c206c696e65203131372c20696e206d61696e0a20202020723d6578656375746528612e726571756573742c612e726571756573745f736861323536290a2020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d72656d6f74653830382d636f686f72742d70686173652d64657369676e2d72312f72342f73657269616c5f70686173652e7079222c206c696e652035392c20696e20657865637574650a20202020712e7265717569726528726573756c745b22657869745f636f6465225d3d3d302c2241637475616c2070686173652065786974656420756e7375636365737366756c6c7922290a202046696c6520222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d72656d6f74653830382d636f686f72742d70686173652d64657369676e2d72312f72342f70686173655f636f6e7472616374732e7079222c206c696e652032332c20696e20726571756972650a202020206966206e6f74206f6b3a72616973652056616c75654572726f72286d657373616765290a20202020202020202020202020205e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e0a56616c75654572726f723a2041637475616c2070686173652065786974656420756e7375636365737366756c6c790a\",\n    \"eof\": true,\n    \"next_offset\": 838,\n    \"offset\": 0,\n    \"size\": 838,\n    \"text\": \"Traceback (most recent call last):\\n  File \\\"/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/serial_phase.py\\\", line 119, in <module>\\n    if __name__==\\\"__main__\\\":main()\\n                            ^^^^^^\\n  File \\\"/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/serial_phase.py\\\", line 117, in main\\n    r=execute(a.request,a.request_sha256)\\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/serial_phase.py\\\", line 59, in execute\\n    q.require(result[\\\"exit_code\\\"]==0,\\\"Actual phase exited unsuccessfully\\\")\\n  File \\\"/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/phase_contracts.py\\\", line 23, in require\\n    if not ok:raise ValueError(message)\\n              ^^^^^^^^^^^^^^^^^^^^^^^^^\\nValueError: Actual phase exited unsuccessfully\\n\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  }\n}",
+  "metadata_rewritten": false,
+  "product_executed": false
+}

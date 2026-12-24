@@ -1,0 +1,363 @@
+{
+  "abi": {
+    "bytes": 6967,
+    "sha256": "c515c2d23736151e415ef4993dda8f8f486e215c92f34b05513df13a3e481d8f"
+  },
+  "ack_decoder_entry_included": false,
+  "ack_decoder_handoff": "/home/qq/trnm-chain-c70609a5/journal-ack-handoff-v2/handoff.json",
+  "ack_decoder_handoff_identity": {
+    "bytes": 10570,
+    "sha256": "1392dd71c8e6e807e36fe2453d84147b221dbc931a04d76681932a277e937df6"
+  },
+  "added_files": 13,
+  "all_business_semantics_genuine_hia": true,
+  "automatic_submission_callsite_sha256": "8b9bdcb4224c67035af45dea7e8473a18e42d4386515c779a1704b2d902871b0",
+  "baseline_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "baseline_root": "/home/qq/trnm-chain-c70609a5/journal-log-encode-source",
+  "capacity_calls": 30,
+  "change_count": 14,
+  "changes": [
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 5756,
+        "sha256": "bb530616e8750710368df2192ca3f93c649697e29e3a61766e638ffbed807627"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/README.md",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 6967,
+        "sha256": "c515c2d23736151e415ef4993dda8f8f486e215c92f34b05513df13a3e481d8f"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/abi.md",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 12851,
+        "sha256": "a4354c8637a4ccac970673dcce55810e8c559f6398005634bbd16e33cd432ad2"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/authoring/generate_parser.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 16181,
+        "sha256": "13a6c1639982db27307876978a737171ac185373ddbac9aef509530e23f4151d"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/build.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 12940,
+        "sha256": "35a9bb827bd69c79f6827561e308bb94e19cc2411214c30382319345a7422886"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/original.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 31,
+        "sha256": "9454191fa24c877e48304eba68d81040f59882ad75a0fa9a124d86f659be3188"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/owned.map",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 9125,
+        "sha256": "3afc266779e47118e8be3e7ff521421f2d339a22204a4c93895f5d2f08d2a178"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/qualification/cases.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 10894,
+        "sha256": "a0f85c0896f3876592b70e78468b21796d7aa69fab690f1b11c28057c93e9db6"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/qualification/observe.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 1896,
+        "sha256": "09a1b342944d740152b0bf6b5848efbd4c7530d51d5d8e86259dda379bb24a5f"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/qualification/oracle.rs",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 32339,
+        "sha256": "807f257a8510a77b2ef31139fa71c17bb588532bb623e01fb101d28f7cdd7774"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/qualify.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 1065,
+        "sha256": "c2b558dbebdef55e8e401c884e6ca5858055b0c129421793d6042fe40e96f639"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_submission_decode/worker_journal_submission_decode.h",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 73367,
+        "sha256": "b1c64e7dd21eb16626680384843ee697d03d58c99e15d517c94a69f83fc97cad"
+      },
+      "old": null,
+      "path": "hia/src/worker_agent/journal_submission_record_decode.hepta",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 4160,
+        "sha256": "0b65e22efd5afefe8c8a0be57ffa4e2f800cb98612a78fe733dc265c84af578c"
+      },
+      "old": null,
+      "path": "hia/tests/test_worker_journal_submission_decode.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "merge_component_declaration",
+      "container": "includes",
+      "key": "src/worker_agent/journal_submission_record_decode.hepta",
+      "merge_only_this_key": true,
+      "new": {
+        "bytes": 1004919,
+        "sha256": "ef1548cda23ad5be7c3a866d940c32bd03b7a867237d604a2799bf23ae43f0f6"
+      },
+      "old": {
+        "bytes": 1003406,
+        "sha256": "8f873ce499853afaf9effef90141f58db66401609e397ab9f55aa82fcaeaba7f"
+      },
+      "path": "hia/components.json"
+    }
+  ],
+  "clock_acquisition_replaced": false,
+  "comparisons": {
+    "direct": {
+      "cases": 24369,
+      "differences": 0,
+      "errors": 18973,
+      "private_utf8_refusals": 1765,
+      "success": 5396,
+      "unexpected_token_checks": 2140
+    },
+    "pipeline": {
+      "cases": 137,
+      "differences": 0,
+      "errors": 0,
+      "private_utf8_refusals": 0,
+      "success": 137,
+      "unexpected_token_checks": 0
+    },
+    "selfhost": {
+      "cases": 24377,
+      "differences": 0,
+      "errors": 18975,
+      "private_utf8_refusals": 1766,
+      "success": 5402,
+      "unexpected_token_checks": 2140
+    }
+  },
+  "component_key_merge_only": true,
+  "corpus": {
+    "cases": 24377,
+    "groups": {
+      "depth": 6,
+      "full-domain": 2,
+      "large": 2,
+      "ordinary": 24224,
+      "pipeline": 137,
+      "wide": 6
+    },
+    "identity": {
+      "bytes": 2396623,
+      "sha256": "35198a22beca42b357eb7e69e7b9caa8f9721193c6f451f42b96a444e61740e1"
+    },
+    "largest_input": 67108865,
+    "pipeline_cases": 137
+  },
+  "decoding_operation": "serde_json::from_str::<SubmissionRecord>",
+  "deleted_files": [],
+  "dependencies": {
+    "bytes": 11143,
+    "sha256": "f804d95586a3bb821bb8303d162f7a61977cc97862b06d0363ee3d2dce90af32"
+  },
+  "direct_span_limit": 1048576,
+  "error_wire_magic": "WJSUBD01",
+  "existing_files_overwritten": [],
+  "fresh_evidence_environment": "HIA_WORKER_JOURNAL_SUBMISSION_DECODE_EVIDENCE",
+  "fresh_native_serializer_composition": true,
+  "fresh_original_locked_graph": true,
+  "fresh_primary_source_archive_admission": true,
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "integration": "Copy only 13 new files after absence checks, merge the one includes key without replacing the full manifest. Preserve exact genuine WorkerState helpers, ak_u128 and value_utf8. The original commit_salt.rs hydration is an existing tracked unchanged dependency, never an added or modified Rust file. Parent owns inventory/CI/global docs.",
+  "log_encoder_handoff": "/home/qq/trnm-chain-c70609a5/journal-log-encode-handoff-v1/handoff.json",
+  "log_encoder_handoff_identity": {
+    "bytes": 12743,
+    "sha256": "66f73ac8668929e3df31afba542f4df1f9a37f5ca437dfc8c613a00f2ba95f43"
+  },
+  "native_libraries": {
+    "direct": {
+      "bytes": 294456,
+      "sha256": "7003901d9c31fffe9bc35c4bf5b3938f259a0c0eaf2cd5e17bd332f9d47891b5"
+    },
+    "original": {
+      "bytes": 6403024,
+      "sha256": "70d09615f44fcb17c4521dab9a7d5454fc065df92f242a2b35266365367f013c"
+    },
+    "selfhost": {
+      "bytes": 283496,
+      "sha256": "94dd34c7c5dac4e25b3274722f542485248ca4f5a7bcf72b88214410f7ed6b73"
+    },
+    "serializer": {
+      "bytes": 90984,
+      "sha256": "36c13015ff873baf7decd700aa0bf86909aa4aacb0b7451d8d9eb9d73526ccf8"
+    }
+  },
+  "offline_controls": 10,
+  "original_type_sha256": "9172b80d63fe8edb9c2b0e856f31aa4f653138e843f736eabf501b34fc614f5a",
+  "outer_error_context_composed": false,
+  "patch": {
+    "bytes": 196700,
+    "sha256": "c51e564675f0bd472191be1f1dbb8e83607a48e2255002ce5524359d79d0cee2"
+  },
+  "patch_apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/qq/trnm-chain-c70609a5/journal-submission-decode-handoff-v1/changes.patch"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/journal-log-encode-source",
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "private_journal_io_replaced": false,
+  "private_journal_source_sha256": "843b1139818ba54085c8fb8b775f05ba3a74722344f36d93b877a1f342b75b08",
+  "production_activation": false,
+  "qualification": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-full-tests-v2/qualification",
+  "qualification_identity": {
+    "bytes": 155565,
+    "sha256": "da360ecaf71666e0c13c68a558dcfd328f4d7487a326d78e1aa864965ba33c18"
+  },
+  "qualified_source_files": 85,
+  "qualified_source_is_uncommitted_candidate": true,
+  "qualified_sources": {
+    "bytes": 13550,
+    "sha256": "753c3e8452f4e49cac040d7f70dc38422577925484426e525abf82f715a234f8"
+  },
+  "report": {
+    "bytes": 1287,
+    "sha256": "2c65e09e7a1826ae39d5723bc5ab3c8ce8c8bcf5f3413cf3f58c1cfac7b7de49"
+  },
+  "requires_frozen_ack_u128_helper": true,
+  "requires_frozen_log_serializer_for_qualification": true,
+  "requires_genuine_worker_state_helpers": true,
+  "retained_failures_deleted": false,
+  "retained_history": [
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-bootstrap-v1",
+      "scope": "Actual pinned Core and fixed Selfhost compiler; no native imports/relocations.",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-submission-differential-development-v1",
+      "scope": "24375 actual original/Selfhost development pairs and 137 same-live-buffer native serializer compositions; earlier qualified original dependencies and serializer were reused only here.",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-full-tests-v1",
+      "scope": "Fresh original/native comparisons and compositions completed, but the independent observer request readback failed because JSON key order was not canonical. A pre-readback qualification.json was written; this wrapper and failure.json remain authoritative FAIL.",
+      "status": "FAIL"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-submission-readback-repair-v1",
+      "scope": "Exact diagnosis proves all sent request values equal retained values. Only qualifier JSON encoding and readback phase labels changed; exact byte/hash checks remain. Genuine HIA and other 84 inputs unchanged.",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-full-tests-v2",
+      "scope": "Fresh locked original graph, actual Direct/Selfhost decoders and fresh Selfhost serializer; actual full-domain records and complete independent readback after canonical request encoding repair.",
+      "status": "PASS"
+    }
+  ],
+  "runtime_host_business_proxy": false,
+  "runtime_records": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-runtime-records-v1",
+  "rust_retired": false,
+  "same_live_decoder_output_passed_directly": true,
+  "schema": "trnm.complete-submission-record-decode-handoff.v1",
+  "selfhost_object": {
+    "bytes": 274344,
+    "sha256": "d1c1a4366bc6dda0ea76c8832d11eca98c56854903af36453f5323a95e67b7ab"
+  },
+  "selfhost_semantic_input_limit": null,
+  "serialization_operation": "serde_json::to_vec",
+  "source_root": "/home/qq/trnm-chain-c70609a5/journal-submission-decode-source",
+  "source_unchanged_after_handoff_capture": true,
+  "status": "QUALIFIED_FROZEN_SOURCE",
+  "success_record_kind": 3,
+  "success_wire_magic": "WJLOGR01",
+  "template_construction_replaced": false,
+  "test_seconds": 59.896,
+  "tests": 6,
+  "unchanged_original_hydration": {
+    "bytes": 337,
+    "sha256": "cd72bc61da26e8dc0237a4cbcb767365157ee4675d830533bb70dd1d203b52f8"
+  },
+  "utf8_str_precondition_checked": true,
+  "whole_worker_native": false,
+  "wrapper_seconds": 60.064237364102155
+}

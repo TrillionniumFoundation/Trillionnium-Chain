@@ -1,0 +1,149 @@
+{
+  "CVE_2026_4538_upstream_fix_verified": false,
+  "commands": [
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/run_original_42_adapter_r1.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/original-42",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+        "--installation",
+        "/audit/trnm-system-audit/transformers5-successor-r2/installation-r1/result.json",
+        "--installation-sha256",
+        "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35"
+      ],
+      "exit_code": 1,
+      "expected_state": "PASS_ALL_42_ORIGINAL_RUNTIME_CONTROLS_ONLY",
+      "harnesses_after": {
+        "fixed_smollm_adapter_r1.py": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+        "run_original_42_adapter_r1.py": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+        "validate_default_rope_equivalence.py": "3cb00e6ae4fe5403924355e7c7e5646a07f1cdbdafab6dad9a02df92e43c3d19"
+      },
+      "label": "original-42",
+      "passed": false,
+      "result": {
+        "bytes": 16648,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/original-42/result.json",
+        "sha256": "19ca4463960bfe17d04766bca2514d974f874f57d591f4c92788bdaecf754a01",
+        "state": "FAILED_ORIGINAL_RUNTIME_CONTROLS"
+      },
+      "seconds": 51.39452006202191,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 673,
+        "sha256": "cd355132efcb41744b2e104414e2527d5bdab57c19524befa5dea1b198541fc8"
+      },
+      "timeout_seconds": 1260
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/validate_default_rope_equivalence.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/rope-boundary",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334"
+      ],
+      "exit_code": 0,
+      "expected_state": "PASS_DEFAULT_ROPE_BOUNDARY_CONTROLS_ONLY",
+      "harnesses_after": {
+        "fixed_smollm_adapter_r1.py": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+        "run_original_42_adapter_r1.py": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+        "validate_default_rope_equivalence.py": "3cb00e6ae4fe5403924355e7c7e5646a07f1cdbdafab6dad9a02df92e43c3d19"
+      },
+      "label": "rope-boundary",
+      "passed": true,
+      "result": {
+        "bytes": 23400,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/rope-boundary/result.json",
+        "sha256": "1819da4639e3b75c68c266ad10ad67a22c487fc675bf7e2f1703042ae217e141",
+        "state": "PASS_DEFAULT_ROPE_BOUNDARY_CONTROLS_ONLY"
+      },
+      "seconds": 14.001100814901292,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 319,
+        "sha256": "5189f7d9eda4621162be0f52857fe2187aead9dcad77df9a7d6a06f9176abb99"
+      },
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/audit/trnm-system-audit/transformers5-successor-r2/venv/bin/python",
+        "-I",
+        "-B",
+        "/audit/trnm-system-audit/transformers5-successor-r2/fixed_smollm_adapter_r1.py",
+        "--output",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/fixed-smollm",
+        "--lock",
+        "/audit/trnm-system-audit/transformers5-successor-r2/resolver-r3-offline/successor-cpu-x86_64-requirements.txt",
+        "--lock-sha256",
+        "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+        "--sources",
+        "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/projection",
+        "--materials",
+        "/audit/trnm-system-audit/transformers5-successor-r1/smollm-materials-r2"
+      ],
+      "exit_code": 0,
+      "expected_state": "PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY",
+      "harnesses_after": {
+        "fixed_smollm_adapter_r1.py": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+        "run_original_42_adapter_r1.py": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+        "validate_default_rope_equivalence.py": "3cb00e6ae4fe5403924355e7c7e5646a07f1cdbdafab6dad9a02df92e43c3d19"
+      },
+      "label": "fixed-smollm",
+      "passed": true,
+      "result": {
+        "bytes": 6940,
+        "path": "/audit/trnm-system-audit/transformers5-successor-r2/source-adapter-r1/execution-r1/fixed-smollm/result.json",
+        "sha256": "2e9abc032e1dd52c552b63ff3f3e2967543ead9a4f8152a625633c76ac217f26",
+        "state": "PASS_FIXED_SMOLLM_COMPONENT_COMPATIBILITY_ONLY"
+      },
+      "seconds": 29.745505674742162,
+      "stderr": {
+        "bytes": 606,
+        "sha256": "4b051b42fb78b133ae37e9afd1f3ad9fa9fa2f82de42314ed34f0b568d1170cf"
+      },
+      "stdout": {
+        "bytes": 283,
+        "sha256": "3c615946a0dfa0382d01d2a28ab50187cd64c5022f1bf44debd4b5e265ac9fd4"
+      },
+      "timeout_seconds": 300
+    }
+  ],
+  "finished_utc": "2026-12-19T10:06:41.497239+00:00",
+  "full_original_pilot_executed": false,
+  "global_advisory_api_complete": false,
+  "harnesses_before": {
+    "fixed_smollm_adapter_r1.py": "78f366511362d48de56b3582770c2b2ee3cc1d6d1207bc81e7b67ada3f9b4285",
+    "run_original_42_adapter_r1.py": "9763efee96407d504b728fccdfe9b595be2010cf3e86e5d0c8cd99c8d0616174",
+    "validate_default_rope_equivalence.py": "3cb00e6ae4fe5403924355e7c7e5646a07f1cdbdafab6dad9a02df92e43c3d19"
+  },
+  "installation_sha256": "e0de405ca3643c3cbba4cbf9cfff421cf08dd35c8ed867a4db9ca569c3510d35",
+  "lock_sha256": "3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334",
+  "production_qualified": false,
+  "python_optimize": 0,
+  "repository_modified": false,
+  "runner_sha256": "27419c5d20c2b49e48eed7af72aa0d83c7f463f9650cb0543296e31bf0588c13",
+  "schema": "trnm-torch213-default-rope-adapter-execution-v1",
+  "source_revision": "default-rope-adapter-r1",
+  "source_uncommitted": true,
+  "started_utc": "2026-12-19T10:05:06.346555+00:00",
+  "state": "FAILED_COMPONENT_VALIDATION"
+}

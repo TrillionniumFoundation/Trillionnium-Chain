@@ -15,8 +15,17 @@ consensus_authority = false
 
 [features]
 default = []
+hia-generation-prepare-native = ["dep:trnm-generation-prepare-boundary"]
+hia-generation-local-mutation-native = ["dep:trnm-generation-prepare-boundary", "trnm-generation-prepare-boundary/local-mutation"]
+hia-generation-checked-bulk-fold-native = ["hia-generation-prepare-native", "hia-generation-local-mutation-native", "trnm-generation-prepare-boundary/checked-bulk-fold"]
+
+hia-generation-verify-native = ["hia-generation-checked-bulk-fold-native", "trnm-generation-prepare-boundary/verify"]
+hia-generation-dispatch-native = ["hia-generation-checked-bulk-fold-native", "trnm-generation-prepare-boundary/dispatch"]
+hia-generation-payment-native = ["hia-generation-checked-bulk-fold-native", "trnm-generation-prepare-boundary/payment"]
+hia-generation-settlement-native = ["hia-generation-checked-bulk-fold-native", "trnm-generation-prepare-boundary/settlement"]
 
 [dependencies]
+trnm-generation-prepare-boundary = { path = "../trnm-generation-prepare-boundary", version = "=0.1.0", features = ["native"], optional = true }
 borsh = { version = "1", features = ["derive"] }
 ed25519-dalek = "3"
 rusqlite = { version = "=0.41.1", features = ["bundled", "fallible_uint"] }
@@ -26,3 +35,4 @@ trnm-task-kernel = { path = "../trnm-task-kernel", version = "=0.1.0" }
 
 [dev-dependencies]
 tempfile = "3"
+rusqlite = { version = "=0.41.1", features = ["hooks"] }

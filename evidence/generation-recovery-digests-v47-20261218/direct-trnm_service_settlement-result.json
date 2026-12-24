@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/tmp/trnm-hia-f59f538fc358-validation/direct/artifacts/trnm_service_settlement"
+  ],
+  "cwd": "/tmp/trnm-hia-f59f538fc358-validation/direct/run-trnm_service_settlement",
+  "executable_sha256_after": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3",
+  "executable_sha256_before": "b1232c997a4a0b81cff88259248c8264621ac4a683501fc4130bb9d9464648d3",
+  "executable_unchanged": true,
+  "exit_code": 0,
+  "finished_utc": "2026-12-19T01:16:55Z",
+  "seconds": 174.82435781881213,
+  "started_utc": "2026-12-19T01:14:00Z",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_bytes": 28279,
+  "stdout_sha256": "fb83afe7cf6e5a3ea46dcd33afee94929fdaa2fbafbe10588ae048a65fdd2008",
+  "test_result_lines": [
+    "test result: ok. 225 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 174.76s"
+  ],
+  "timed_out": false,
+  "unfiltered_original_harness": true
+}

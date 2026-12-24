@@ -1,0 +1,126 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_pair_semantic_gate_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  capacity:usize = buffer.len(w)
+  needed:usize = const() {"value":1328}
+  work:bool = compare.ge(capacity,needed)
+  branch work width(r,w) short()
+block width(ir:readbuf,iw:mutbuf)
+  extent:usize = buffer.len(ir)
+  minimum:usize = const() {"value":118}
+  maximum:usize = const() {"value":1048576}
+  enough:bool = compare.ge(extent,minimum)
+  fits:bool = compare.le(extent,maximum)
+  bounds:bool = bool.and(enough,fits)
+  branch bounds shape(ir,iw,extent) bad()
+block shape(hr:readbuf,hw:mutbuf,hn:usize)
+  at:usize = const() {"value":0}
+  magic:u64 = call(hr,at) {"function":"gev2_read_u32"}
+  expect:u64 = const() {"value":843534407}
+  tag:bool = compare.eq(magic,expect)
+  limit_at:usize = const() {"value":100}
+  limit:u64 = call(hr,limit_at) {"function":"gev2_read_u32"}
+  one:u64 = const() {"value":1}
+  max:u64 = const() {"value":4096}
+  low:bool = compare.ge(limit,one)
+  high:bool = compare.le(limit,max)
+  range:bool = bool.and(low,high)
+  count_at:usize = const() {"value":104}
+  prefix:u64 = call(hr,count_at) {"function":"gev2_read_u32"}
+  two:u64 = const() {"value":2}
+  count:u64 = int.add.wrap(prefix,two)
+  twelve:u64 = const() {"value":12}
+  cap:u64 = int.mul.wrap(limit,twelve)
+  count_ok:bool = compare.le(count,cap)
+  a:bool = bool.and(tag,range)
+  valid:bool = bool.and(a,count_ok)
+  end:u64 = int.cast(hn) {"mode":"wrap"}
+  branch valid allocate(hr,hw,end,limit,count) bad()
+block allocate(ar:readbuf,aw:mutbuf,ae:u64,al:u64,ac:u64)
+  size:usize = const() {"value":644}
+  scratch:buffer,ok:bool = buffer.try_new(size)
+  branch ok allocate_map(ar,aw,ae,al,ac,scratch) failed_scratch(scratch)
+block allocate_map(mr:readbuf,mw:mutbuf,me:u64,ml:u64,mc:u64,ms:buffer)
+  header:u64 = const() {"value":256}
+  stride:u64 = const() {"value":648}
+  rows:u64 = int.mul.wrap(ml,stride)
+  operations:u64 = int.add.wrap(header,rows)
+  reserve:u64 = const() {"value":131072}
+  total:u64 = int.add.wrap(operations,reserve)
+  size_m:usize = int.cast(total) {"mode":"wrap"}
+  map:buffer,ready:bool = buffer.try_new(size_m)
+  branch ready replay(mr,mw,me,ml,mc,operations,ms,map) failed_map(ms,map)
+block replay(rr:readbuf,rw:mutbuf,re:u64,rl:u64,rc:u64,ro:u64,rs:buffer,rm:buffer)
+  state:mutbuf = borrow.mut(rs)
+  maps:mutbuf = borrow.mut(rm)
+  conf:u64 = const() {"value":4}
+  slot:u64 = const() {"value":548}
+  bytes:u64 = const() {"value":96}
+  limit_slot:u64 = const() {"value":48}
+  _config:u64 = call(rr,conf,state,slot,bytes) {"function":"cp_copy"}
+  _limit:u64 = call(state,limit_slot,rl) {"function":"cp_put"}
+  start:u64 = const() {"value":108}
+  result:u32 = call(rr,state,maps,rw,ro,start,re,rc) {"function":"gpg_replay"}
+  _ = loan.end(maps)
+  _ = loan.end(state)
+  _ = owner.drop(rm)
+  _ = owner.drop(rs)
+  ret(result)
+block failed_map(fs:buffer,fm:buffer)
+  _ = owner.drop(fm)
+  jump failed_scratch(fs)
+block failed_scratch(us:buffer)
+  _ = owner.drop(us)
+  oom:u32 = const() {"value":104}
+  ret(oom)
+block short()
+  short_code:u32 = const() {"value":102}
+  ret(short_code)
+block bad()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+end
+
+fn gpg_replay(r:readbuf,s:mutbuf,m:mutbuf,w:mutbuf,ops:u64,p:u64,end:u64,count:u64) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,m:mutbuf,w:mutbuf,ops:u64,p:u64,end:u64,count:u64)
+  jump loop(r,s,m,w,ops,p,end,count)
+block loop(lr:readbuf,ls:mutbuf,lm:mutbuf,lw:mutbuf,lo:u64,lp:u64,le:u64,lc:u64)
+  z:u64 = const() {"value":0}
+  done:bool = compare.eq(lc,z)
+  branch done finish(lp,le) header(lr,ls,lm,lw,lo,lp,le,lc)
+block header(hr:readbuf,hs:mutbuf,hm:mutbuf,hw:mutbuf,ho:u64,hp:u64,he:u64,hc:u64)
+  header_size:u64 = const() {"value":4}
+  payload:u64 = int.add.wrap(hp,header_size)
+  enough:bool = compare.le(payload,he)
+  branch enough extent(hr,hs,hm,hw,ho,hp,he,hc,payload) bad()
+block extent(er:readbuf,es:mutbuf,em:mutbuf,ew:mutbuf,eo:u64,ep:u64,ee:u64,ec:u64,ea:u64)
+  at:usize = int.cast(ep) {"mode":"wrap"}
+  size:u64 = call(er,at) {"function":"gev2_read_u32"}
+  one:u64 = const() {"value":1}
+  limit:u64 = const() {"value":16384}
+  low:bool = compare.ge(size,one)
+  high:bool = compare.le(size,limit)
+  end_of_event:u64 = int.add.wrap(ea,size)
+  fits:bool = compare.le(end_of_event,ee)
+  valid_size:bool = bool.and(low,high)
+  valid:bool = bool.and(valid_size,fits)
+  branch valid apply(er,es,em,ew,eo,ea,ee,ec,size,end_of_event) bad()
+block apply(ar:readbuf,as0:mutbuf,am:mutbuf,aw:mutbuf,ao:u64,aa:u64,ae:u64,ac:u64,an:u64,ap:u64)
+  code:u32 = call(ar,aa,an,as0,am,aw,ao) {"function":"gpo_replay"}
+  zero:u32 = const() {"value":0}
+  pass:bool = compare.eq(code,zero)
+  step:u64 = const() {"value":1}
+  remaining:u64 = int.sub.wrap(ac,step)
+  branch pass loop(ar,as0,am,aw,ao,ap,ae,remaining) refused(code)
+block refused(failure:u32)
+  ret(failure)
+block finish(fp:u64,fe:u64)
+  good:bool = compare.eq(fp,fe)
+  branch good success() bad()
+block success()
+  accepted:u32 = const() {"value":0}
+  ret(accepted)
+block bad()
+  invalid:u32 = const() {"value":101}
+  ret(invalid)
+end

@@ -1,0 +1,60 @@
+{
+  "actual_boundary_tests": [
+    {
+      "actual_count": 23,
+      "mode": "default",
+      "profile": null,
+      "returncode": 0,
+      "rustc": "1.95.0",
+      "stderr": {
+        "bytes": 375,
+        "sha256": "58aa17d5e9f30bc6c3ba9f964211494ad2a3f5d4e594108e217378b95e9d72a9"
+      },
+      "stdout": {
+        "bytes": 2517,
+        "sha256": "9e03521310f0b6e020d4014457cee5455ab5edb014e29a175193ed1668bef106"
+      },
+      "unqualified_warning": false
+    },
+    {
+      "actual_count": 37,
+      "mode": "selected",
+      "profile": "selfhost",
+      "returncode": 0,
+      "rustc": "1.95.0",
+      "stderr": {
+        "bytes": 375,
+        "sha256": "177552942212369033821b0ea9bbbc0ea5d2ca84fd5164595613177144c50338"
+      },
+      "stdout": {
+        "bytes": 4003,
+        "sha256": "3174ab74de4604a7d60519696c1936fea63a399f599042f8d43f9cf8f82b8f61"
+      },
+      "unqualified_warning": false
+    }
+  ],
+  "all_six_outputs_verified": true,
+  "normalized_physical_modes": [
+    [
+      "scripts/llm_python_runtime_contract.py",
+      384,
+      420
+    ],
+    [
+      "scripts/test_llm_base_source_closure.py",
+      384,
+      420
+    ]
+  ],
+  "production_activation": false,
+  "raw_v4_receipt": {
+    "bytes": 1401716,
+    "sha256": "1aa42f975c73334112b017d77e5fb6d7d21ca286de73ed7389e7a771136456e8"
+  },
+  "restored_physical_paths": [],
+  "restored_physical_source_count": 0,
+  "schema": "trnm.hia.node-v4-root-boundary-readback.v1",
+  "source_count": 2863,
+  "source_map_and_modes_verified_before_and_after": true,
+  "whole_node_qualified": false
+}

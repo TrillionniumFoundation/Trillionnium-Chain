@@ -1,0 +1,63 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 6966916,
+    "sha256": "e9beb37e28e1485ac50f4c6904ee5bb6da80b03b20140876cc822d0f436f5740"
+  },
+  "bytes": 6966916,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-ingress-pack-evidence-package-v1/journal-ingress-pack-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 10.023905016947538,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 1107,
+  "maximum_part_bytes": 67108864,
+  "members": 2477,
+  "members_manifest": {
+    "bytes": 45316,
+    "path": "journal-ingress-pack-complete-evidence.members.json.xz",
+    "sha256": "b8c9524aa1244409b50ca61a454af4181ddd91ae7b0fa17c2a7b72a0ba202ec7"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 419427305,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "e9beb37e28e1485ac50f4c6904ee5bb6da80b03b20140876cc822d0f436f5740",
+  "source_roots": [
+    "journal-ingress-pack-branch-correction-v1",
+    "journal-ingress-pack-clone-v1",
+    "journal-ingress-pack-handoff-v2",
+    "journal-ingress-pack-source-write-v1",
+    "journal-ingress-pack-tests-v1",
+    "runtime-frozen"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 6966916,
+      "path": "journal-ingress-pack-complete-evidence.tar.xz.part-00",
+      "sha256": "e9beb37e28e1485ac50f4c6904ee5bb6da80b03b20140876cc822d0f436f5740"
+    }
+  ],
+  "unique_regular_payloads": 892,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

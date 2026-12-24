@@ -1,0 +1,26 @@
+{
+  "force_used": false,
+  "full_worker_result": {
+    "bytes": 894636,
+    "sha256": "63f901c67900a9683957491031b153fbf6bc25ebc639b7f37990af335c32bbac"
+  },
+  "main_modified": false,
+  "operator": "ProfHepta",
+  "previous_atomic_http_408_preserved": true,
+  "production_activation": false,
+  "references": {
+    "candidate": {
+      "after": "2a55dee596c95a1d822b0c7ed92724c7e169055d",
+      "before": null,
+      "branch": "feature/chain-private-ingress-replace-v2-qualified"
+    },
+    "source": {
+      "after": "005bd4e0a95346eada867971e2f99befa71c3b0b",
+      "before": "8a8ec149e279a1012152f0e4eeaf6794dc1aa8dc",
+      "branch": "feature/chain-hia-native"
+    }
+  },
+  "repository_markdown_gate": "BLOCKED: tracked historical documentation target materialization continues; previous unchanged checker stderr is retained.",
+  "status": "PASS",
+  "whole_chain_native": false
+}

@@ -1,0 +1,18 @@
+{
+  "after_worker_adapter": {
+    "bytes": 20164,
+    "sha256": "17c4864d18bccb3845a6547c97843147e195fa5f55f46e1057a81c1d5e46f387"
+  },
+  "before_worker_adapter": {
+    "bytes": 20162,
+    "sha256": "098c486b22a35c8cfb3dd44be8976fd01b5b48e499dfb7d95115ee72075ed26d"
+  },
+  "legacy_log_v1_selected_with_new_ack_adapter": false,
+  "new_actual_worker_test_cases": 4,
+  "original_ack_tests_retained_byte_for_byte": 4,
+  "original_framing_weakened": false,
+  "owner_construction_allocator_unwind_equivalence_claimed": false,
+  "prior_draft_worker_runtime_executed": false,
+  "reviewers_found_one_new_fixture_issue": "Initial UTF-8 test input lacked required final LF, so original framing would reject before UTF-8 decoding. The fixture was corrected before native Worker execution.",
+  "schema": "trnm.worker-ack-v2-reviewed-source-notes.v1"
+}

@@ -17,7 +17,8 @@ from pq_source_reader import SourceReadError, read_regular
 from pq_lifetime_budget import (BudgetError, DEFAULT_MANIFEST as LIFETIME_BUDGET,
                                 DEFAULT_SOURCE_LOCK as LIFETIME_SOURCE_LOCK,
                                 )
-from pq_lifetime_current_v2 import (DEFAULT_MAP as LIFETIME_CURRENT_MAP,
+from pq_lifetime_current_v2 import DEFAULT_MAP as LIFETIME_PREVIOUS_MAP
+from pq_lifetime_current_v3 import (DEFAULT_MAP as LIFETIME_CURRENT_MAP,
                                     inspect as inspect_lifetime_current)
 
 CONFIG = 'config/pon/post-quantum-transition-v1.json'
@@ -110,7 +111,13 @@ GATES = {
     'lifetime_budget': (
         LIFETIME_BUDGET,
         LIFETIME_SOURCE_LOCK,
+        LIFETIME_PREVIOUS_MAP,
         LIFETIME_CURRENT_MAP,
+        'scripts/ci/pq_lifetime_current_v3.py',
+        'scripts/ci/test_pq_lifetime_current_v3.py',
+        'config/pon/pq128-v2-historical-event-source-fixture/manifest.json',
+        'config/pon/pq128-v2-historical-event-source-fixture/store.rs.gz',
+        'config/pon/pq128-v2-historical-event-source-fixture/public_v3.rs.gz',
         'scripts/ci/pq_lifetime_current_v2.py',
         'scripts/ci/test_pq_lifetime_current_v2.py',
         'scripts/ci/pq_lifetime_budget.py',

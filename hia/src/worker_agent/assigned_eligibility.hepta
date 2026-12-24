@@ -1,0 +1,130 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_assigned_eligibility_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  v0:usize = buffer.len(input)
+  v1:u64 = int.cast(v0) {"mode":"wrap"}
+  v2:u64 = const() {"value":40}
+  v3:bool = compare.ge(v1,v2)
+  branch v3 header(input,output,v1) error100()
+block header(h_input:readbuf,h_output:mutbuf,h_total:u64)
+  v4:u64 = const() {"value":0}
+  v5:u64 = call(h_input,v4) {"function":"rs_read64"}
+  v6:u64 = const() {"value":3544385890736750935}
+  v7:bool = compare.eq(v5,v6)
+  branch v7 fields(h_input,h_output,h_total) error100()
+block fields(f_input:readbuf,f_output:mutbuf,f_total:u64)
+  v8:u64 = const() {"value":8}
+  v9:u64 = call(f_input,v8) {"function":"rs_read64"}
+  v10:u64 = const() {"value":16}
+  v11:u64 = call(f_input,v10) {"function":"rs_read64"}
+  v12:u64 = const() {"value":24}
+  v13:u64 = call(f_input,v12) {"function":"rs_read64"}
+  v14:u64 = const() {"value":32}
+  v15:u64 = call(f_input,v14) {"function":"rs_read64"}
+  v16:u64 = const() {"value":1}
+  v17:bool = compare.le(v9,v16)
+  v18:u64 = const() {"value":0}
+  v19:bool = compare.ne(v9,v18)
+  v20:bool = compare.eq(v13,v18)
+  v21:bool = bool.or(v19,v20)
+  v22:bool = bool.and(v17,v21)
+  branch v22 lengths(f_input,f_output,f_total,v9,v11,v13,v15) error100()
+block lengths(l_input:readbuf,l_output:mutbuf,l_total:u64,l_present:u64,l_status:u64,l_assigned:u64,l_worker:u64)
+  v23:u64 = const() {"value":40}
+  v24:u64 = int.sub.checked(l_total,v23)
+  v25:bool = compare.le(l_status,v24)
+  branch v25 assigned_length(l_input,l_output,l_present,l_status,l_assigned,l_worker,v24) error100()
+block assigned_length(a_input:readbuf,a_output:mutbuf,a_present:u64,a_status:u64,a_assigned:u64,a_worker:u64,a_remaining:u64)
+  v26:u64 = int.sub.checked(a_remaining,a_status)
+  v27:bool = compare.le(a_assigned,v26)
+  branch v27 worker_length(a_input,a_output,a_present,a_status,a_assigned,a_worker,v26) error100()
+block worker_length(w_input:readbuf,w_output:mutbuf,w_present:u64,w_status:u64,w_assigned:u64,w_worker:u64,w_remaining:u64)
+  v28:u64 = int.sub.checked(w_remaining,w_assigned)
+  v29:bool = compare.eq(w_worker,v28)
+  branch v29 utf8_status(w_input,w_output,w_present,w_status,w_assigned,w_worker) error100()
+block utf8_status(us_input:readbuf,us_output:mutbuf,us_present:u64,us_status:u64,us_assigned:u64,us_worker:u64)
+  v30:u64 = const() {"value":40}
+  v31:u64 = call(us_input,v30,us_status) {"function":"value_utf8"}
+  v32:u64 = const() {"value":1}
+  v33:bool = compare.eq(v31,v32)
+  v34:u64 = int.add.checked(v30,us_status)
+  branch v33 utf8_assigned(us_input,us_output,us_present,us_status,v34,us_assigned,us_worker) error101()
+block utf8_assigned(ua_input:readbuf,ua_output:mutbuf,ua_present:u64,ua_status:u64,ua_at:u64,ua_assigned:u64,ua_worker:u64)
+  v35:u64 = call(ua_input,ua_at,ua_assigned) {"function":"value_utf8"}
+  v36:u64 = const() {"value":1}
+  v37:bool = compare.eq(v35,v36)
+  v38:u64 = int.add.checked(ua_at,ua_assigned)
+  branch v37 utf8_worker(ua_input,ua_output,ua_present,ua_status,ua_at,ua_assigned,v38,ua_worker) error101()
+block utf8_worker(uw_input:readbuf,uw_output:mutbuf,uw_present:u64,uw_status:u64,uw_assigned_at:u64,uw_assigned:u64,uw_worker_at:u64,uw_worker:u64)
+  v39:u64 = call(uw_input,uw_worker_at,uw_worker) {"function":"value_utf8"}
+  v40:u64 = const() {"value":1}
+  v41:bool = compare.eq(v39,v40)
+  branch v41 capacity(uw_input,uw_output,uw_present,uw_status,uw_assigned_at,uw_assigned,uw_worker_at,uw_worker) error101()
+block capacity(c_input:readbuf,c_output:mutbuf,c_present:u64,c_status:u64,c_assigned_at:u64,c_assigned:u64,c_worker_at:u64,c_worker:u64)
+  v42:usize = buffer.len(c_output)
+  v43:u64 = int.cast(v42) {"mode":"wrap"}
+  v44:u64 = const() {"value":16}
+  v45:bool = compare.ge(v43,v44)
+  branch v45 status(c_input,c_output,c_present,c_status,c_assigned_at,c_assigned,c_worker_at,c_worker) error102()
+block status(s_input:readbuf,s_output:mutbuf,s_present:u64,s_status:u64,s_assigned_at:u64,s_assigned:u64,s_worker_at:u64,s_worker:u64)
+  v46:u64 = const() {"value":40}
+  v47:u64 = call(s_input,v46,s_status) {"function":"or_trim_start"}
+  v48:u64 = int.sub.checked(s_assigned_at,v47)
+  v49:u64 = call(s_input,v47,v48) {"function":"or_trim_end"}
+  v50:u64 = int.sub.checked(v49,v47)
+  v51:u64 = const() {"value":1}
+  v52:u64 = call(s_input,v47,v50,v51) {"function":"rs_matches"}
+  v53:bool = compare.eq(v52,v51)
+  branch v53 assigned(s_input,s_output,s_present,s_assigned_at,s_assigned,s_worker_at,s_worker) not_assigned(s_output)
+block not_assigned(na_output:mutbuf)
+  v54:u64 = const() {"value":1}
+  jump publish(na_output,v54)
+block assigned(as_input:readbuf,as_output:mutbuf,as_present:u64,as_at:u64,as_length:u64,as_worker_at:u64,as_worker_length:u64)
+  v55:u64 = const() {"value":1}
+  v56:bool = compare.eq(as_present,v55)
+  branch v56 same_length(as_input,as_output,as_at,as_length,as_worker_at,as_worker_length) missing(as_output)
+block missing(mi_output:mutbuf)
+  v57:u64 = const() {"value":2}
+  jump publish(mi_output,v57)
+block same_length(sl_input:readbuf,sl_output:mutbuf,sl_assigned_at:u64,sl_assigned:u64,sl_worker_at:u64,sl_worker:u64)
+  v58:bool = compare.eq(sl_assigned,sl_worker)
+  v59:u64 = const() {"value":0}
+  branch v58 scan(sl_input,sl_output,sl_assigned_at,sl_worker_at,sl_worker,v59) mismatch(sl_output)
+block scan(sc_input:readbuf,sc_output:mutbuf,sc_assigned_at:u64,sc_worker_at:u64,sc_length:u64,sc_index:u64)
+  v60:bool = compare.lt(sc_index,sc_length)
+  branch v60 byte(sc_input,sc_output,sc_assigned_at,sc_worker_at,sc_length,sc_index) eligible(sc_output)
+block byte(b_input:readbuf,b_output:mutbuf,b_assigned_at:u64,b_worker_at:u64,b_length:u64,b_index:u64)
+  v61:u64 = int.add.checked(b_assigned_at,b_index)
+  v62:u64 = int.add.checked(b_worker_at,b_index)
+  v63:usize = int.cast(v61) {"mode":"wrap"}
+  v64:usize = int.cast(v62) {"mode":"wrap"}
+  v65:u8 = buffer.load(b_input,v63)
+  v66:u8 = buffer.load(b_input,v64)
+  v67:bool = compare.eq(v65,v66)
+  v68:u64 = const() {"value":1}
+  v69:u64 = int.add.checked(b_index,v68)
+  branch v67 scan(b_input,b_output,b_assigned_at,b_worker_at,b_length,v69) mismatch(b_output)
+block eligible(el_output:mutbuf)
+  v70:u64 = const() {"value":0}
+  jump publish(el_output,v70)
+block mismatch(mm_output:mutbuf)
+  v71:u64 = const() {"value":3}
+  jump publish(mm_output,v71)
+block publish(p_output:mutbuf,p_reason:u64)
+  v72:u64 = const() {"value":0}
+  v73:u64 = const() {"value":3544385890837414231}
+  v74:u64 = call(p_output,v72,v73) {"function":"rs_write64"}
+  v75:u64 = const() {"value":8}
+  v76:u64 = call(p_output,v75,p_reason) {"function":"rs_write64"}
+  v77:u32 = const() {"value":0}
+  ret(v77)
+block error100()
+  v78:u32 = const() {"value":100}
+  ret(v78)
+block error101()
+  v79:u32 = const() {"value":101}
+  ret(v79)
+block error102()
+  v80:u32 = const() {"value":102}
+  ret(v80)
+end

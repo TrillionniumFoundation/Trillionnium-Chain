@@ -1,0 +1,41 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/observe-node-r10-cancellation-r1.py"
+    ],
+    "created_unix_ms": 1798064541978,
+    "cwd": "/home/qian-qi",
+    "env_keys": [
+      "DBUS_SESSION_BUS_ADDRESS",
+      "HOME",
+      "LANG",
+      "LC_ALL",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "XDG_RUNTIME_DIR"
+    ],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a4ff911a-d253-1640b",
+    "idempotency_key": "chain-913b-node-r10-cancellation-observation-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a4ff911a-d253-1640b",
+    "request_digest": "9a29d42cf012592fa75c1d62e232b4664d1dbe03ac42c9499c082dbbafbb4b79",
+    "request_fingerprint": 11108643245357422895,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a4ff911a-d253-1640b"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a4ff911a-d253-1640b"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

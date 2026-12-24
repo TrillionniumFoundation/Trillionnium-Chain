@@ -1,0 +1,40 @@
+{
+  "schema": "trnm-partial-colab-result-archive-representation-v1",
+  "production_source_commit": "358568c4b1c409bb6aea861235f0a465dca8cc5d",
+  "build_packet_publication_commit": "8043a3285820ebcd880194b116fdf75af4f90850",
+  "published_archive": {
+    "path": "colab-result-original.tgz",
+    "bytes": 3881691,
+    "sha256": "44a1cdb846b903e5df8b915e3b97e727c2af3109b5599715a51b55e164ad5314",
+    "format": "original gzip"
+  },
+  "original_tar": {
+    "bytes": 4096000,
+    "sha256": "be9c2f64dd64f91e344eb913b2585c7051c860f3853d858ce2e84da1ee567727"
+  },
+  "all_original_members_preserved": true,
+  "outer_members": 15,
+  "outer_manifest_payload_members": 14,
+  "embedded_build_members": 49,
+  "embedded_build_manifest_payload_members": 48,
+  "complete_single_file": true,
+  "source_reader_limit_unchanged": true,
+  "bounded_partial_release_observation_passed": true,
+  "cases": 6,
+  "phases": 12,
+  "topology": "supplier threads and consumer in one observer process over loopback",
+  "cold_scope": "empty consumer CAS; source pages warmed by fixture preparation",
+  "warm_scope": "zero new network payload; fresh admission and residency pool",
+  "message_fields": "precharged frame budget reservations; can include EOF and incomplete cursors",
+  "wire_counts_match_scope": "byte counters only",
+  "native_verification_rerun_by_reviewer": false,
+  "private_scheduler_receipt_included": false,
+  "colab_compilation": false,
+  "phase_cpu_attribution": false,
+  "phase_peak_rss_attribution": false,
+  "independent_failure_domain_experiment": false,
+  "ordinary_hepta_final_use": false,
+  "wan_network_qualification": false,
+  "network_tps_qualified": false,
+  "production_qualified": false
+}

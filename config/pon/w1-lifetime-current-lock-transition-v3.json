@@ -1,0 +1,26 @@
+{
+  "current": {
+    "bytes": 42602,
+    "current_base": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+    "first_reviewed_commit": "8edffc81ada275d16c6c0f118f63d83fa84e7daf",
+    "git_blob": "7dbb4377e74572c566ec9d58f9231aad21f4c3c9",
+    "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+  },
+  "exact_dependency_edge": {
+    "added": "sha2 0.10.9",
+    "package": "trnm-transport",
+    "version": "0.1.0"
+  },
+  "path": "trillionnium/Cargo.lock",
+  "previous": {
+    "bytes": 42586,
+    "commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+    "fixture": "tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock",
+    "git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+    "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+  },
+  "previous_reader_sha256": "fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d",
+  "previous_source_contract_sha256": "9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a",
+  "prior_observation_is_current_acceptance": false,
+  "schema": "TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION3"
+}

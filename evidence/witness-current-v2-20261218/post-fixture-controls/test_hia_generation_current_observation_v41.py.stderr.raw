@@ -1,0 +1,10 @@
+test_all_named_original_profile_node_results_are_read (__main__.ActualNodeObservation.test_all_named_original_profile_node_results_are_read) ... ok
+test_an_actual_named_failure_is_not_hidden_by_the_success_summary (__main__.ActualNodeObservation.test_an_actual_named_failure_is_not_hidden_by_the_success_summary) ... ok
+test_exact_original_bytes_and_failure_provenance_are_preserved (__main__.ActualNodeObservation.test_exact_original_bytes_and_failure_provenance_are_preserved) ... ok
+test_original_counts_cannot_hide_a_missing_or_renamed_test (__main__.ActualNodeObservation.test_original_counts_cannot_hide_a_missing_or_renamed_test) ... ok
+test_outer_summary_and_ignored_names_cannot_be_replaced_by_counts (__main__.ActualNodeObservation.test_outer_summary_and_ignored_names_cannot_be_replaced_by_counts) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.267s
+
+OK

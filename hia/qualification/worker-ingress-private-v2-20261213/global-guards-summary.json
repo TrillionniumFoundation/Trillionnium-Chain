@@ -1,0 +1,228 @@
+{
+  "status": "PASS",
+  "head": "d2de7e45588d84ba578d341eca3c53f19f5fd764",
+  "tree": "a5ef642469f8cd50b933376c94f8cda9f4289b3d",
+  "head_tree_after": [
+    "d2de7e45588d84ba578d341eca3c53f19f5fd764",
+    "a5ef642469f8cd50b933376c94f8cda9f4289b3d"
+  ],
+  "source_unchanged": true,
+  "commands": [
+    {
+      "name": "preflight",
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--audit"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.04304081294685602,
+      "stdout": {
+        "path": "preflight.stdout.raw",
+        "bytes": 166,
+        "sha256": "f6b157fd0af2fc403371d523f6cd68d39b49c61fcb262a98c54c46cef453b0ce"
+      },
+      "stderr": {
+        "path": "preflight.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "raw-source-before",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "d2de7e45588d84ba578d341eca3c53f19f5fd764",
+        "--output",
+        "/home/qq/chain-90ce-work/d2de-global-guards-v1/raw-source-before.json"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.434932679869235,
+      "stdout": {
+        "path": "raw-source-before.stdout.raw",
+        "bytes": 423,
+        "sha256": "4b554136981e8992851ef14b7f16d7bddb1a76a0c58f5eaa7bd6b40eac424650"
+      },
+      "stderr": {
+        "path": "raw-source-before.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "repository-and-markdown",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/check_repository.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 6.587849289178848,
+      "stdout": {
+        "path": "repository-and-markdown.stdout.raw",
+        "bytes": 308,
+        "sha256": "850f2b2321a3cae61f0281984d0829ca993d8756dc32ca167ac311d757212374"
+      },
+      "stderr": {
+        "path": "repository-and-markdown.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "pq-current-corpus",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/check_pq_research_integration.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 0.32017329800873995,
+      "stdout": {
+        "path": "pq-current-corpus.stdout.raw",
+        "bytes": 558,
+        "sha256": "dd4704f6aa7af122fc2f599c54886115adf47d6c271a72217b06474ff833675f"
+      },
+      "stderr": {
+        "path": "pq-current-corpus.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "name": "pq-corpus-regressions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/test_pq_research_integration.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 159.0638504801318,
+      "stdout": {
+        "path": "pq-corpus-regressions.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "pq-corpus-regressions.stderr.raw",
+        "bytes": 215,
+        "sha256": "65d51375fc6ac67b096365f03a33cd95ad3da1aa88118ed7be1bef1b57a1349c"
+      },
+      "tests": 113
+    },
+    {
+      "name": "project-boundary-regressions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/test_project_boundary.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 4.23401746712625,
+      "stdout": {
+        "path": "project-boundary-regressions.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "project-boundary-regressions.stderr.raw",
+        "bytes": 4293,
+        "sha256": "64ef5edd8a9f10ba47d545f741a86afb5398b9b674cc2088d8d395991b451c74"
+      },
+      "tests": 28
+    },
+    {
+      "name": "raw-source-regressions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/test_ci_source_integrity.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 2.041667644865811,
+      "stdout": {
+        "path": "raw-source-regressions.stdout.raw",
+        "bytes": 760,
+        "sha256": "02f8fec65358bd2fa64709e0e62460ce9caed7037f82fa47ce6c1d70077598ef"
+      },
+      "stderr": {
+        "path": "raw-source-regressions.stderr.raw",
+        "bytes": 6414,
+        "sha256": "883db92339fcfc43f2018a0ab91227a735ea6895cb3067d55af2b15d9cd03135"
+      },
+      "tests": 43
+    },
+    {
+      "name": "repository-regressions",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/test_repository.py"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 132.887865555007,
+      "stdout": {
+        "path": "repository-regressions.stdout.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "repository-regressions.stderr.raw",
+        "bytes": 6521,
+        "sha256": "b8e3b499f6fd21f1aba22f271fed4986ac7b4d1b662bea5f498df5e1e6d3e5f7"
+      },
+      "tests": 58
+    },
+    {
+      "name": "raw-source-after",
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "scripts/ci/verify_ci_source.py",
+        "--kind",
+        "head",
+        "--expected-head",
+        "d2de7e45588d84ba578d341eca3c53f19f5fd764",
+        "--output",
+        "/home/qq/chain-90ce-work/d2de-global-guards-v1/raw-source-after.json"
+      ],
+      "cwd": "/home/qq/chain-90ce-d2de7e4",
+      "exit_code": 0,
+      "timed_out": false,
+      "seconds": 33.278600718826056,
+      "stdout": {
+        "path": "raw-source-after.stdout.raw",
+        "bytes": 423,
+        "sha256": "4b554136981e8992851ef14b7f16d7bddb1a76a0c58f5eaa7bd6b40eac424650"
+      },
+      "stderr": {
+        "path": "raw-source-after.stderr.raw",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "tmpdir": "/home/qq/chain-90ce-work/d2de-global-guards-v1/tmp",
+  "activation_claimed": false
+}

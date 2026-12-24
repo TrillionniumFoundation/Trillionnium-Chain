@@ -13,6 +13,23 @@
 //! never reopened. The caller owns the capabilities and creates phase ancestors.
 #![deny(unsafe_op_in_unsafe_fn)]
 
+#[cfg(all(feature = "hia-node-init-io-native", not(node_init_io_hia)))]
+compile_error!("Node initialization HIA I/O requires the source-qualified selfhost build profile");
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_directory_sync;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_cleanup;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_guard_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_io;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_marker_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_path_validation;
+#[cfg(all(feature = "hia-node-init-io-native", node_init_io_hia))]
+pub mod node_init_schema_validation;
+
 mod ledger;
 #[cfg(target_os = "linux")]
 mod owner;

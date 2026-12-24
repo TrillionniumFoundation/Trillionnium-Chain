@@ -1,0 +1,305 @@
+{
+  "clock": {
+    "archive_after": {
+      "bytes": 8992,
+      "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+    },
+    "archive_before": {
+      "bytes": 8992,
+      "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+    },
+    "build": "/home/qq/chain-hia-c9ac-worker-clock-native-r1",
+    "new_objects": [],
+    "objects_after": 2,
+    "objects_before": 2,
+    "preserved_members": [
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 1368,
+          "sha256": "fc8ec937e30a266df6740e50efe322134113fcfa04f52465700e846783d82f3f"
+        },
+        "object_name": "adapter.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 7304,
+          "sha256": "edbbf140602813e38dda34de22a4ec4af61df1d7d563f6888818b15fa60664af"
+        },
+        "object_name": "conversion-renamed.o"
+      }
+    ],
+    "source_files": 94
+  },
+  "decisions": {
+    "archive_after": {
+      "bytes": 1078370,
+      "sha256": "39cc8bec377c3c9bf5a6f9750313821c52ccbb05ee8a064b62f2ad105d8b6fba"
+    },
+    "archive_before": {
+      "bytes": 1073070,
+      "sha256": "6c2a736f95031aabeb1c8a94fadf99017ecd03df938960657868d0facf6c7139"
+    },
+    "build": "/home/qq/chain-hia-c9ac-worker-decisions-native-r1",
+    "new_objects": [
+      {
+        "code": {
+          "bytes": 4564,
+          "sha256": "781005416b9ea3977054f9a4aa8fb67c766461b68279ec33a10e540cda6a81b0"
+        },
+        "imports": [],
+        "object": {
+          "bytes": 5176,
+          "sha256": "d53f0b6211048ed528f1aed8e4f816124fb9e72778408603183f1e9b49b9b904"
+        },
+        "object_name": "audit_path_format.o",
+        "original_object": {
+          "bytes": 5144,
+          "sha256": "a8b580c6c6f5412dbfede6fad1d54e8b459c4a27c1d3a71065328c0d5795a116"
+        },
+        "role": "audit_path_format",
+        "source": "hia/src/worker_agent/audit_path_format.hepta",
+        "symbol": "trnm_worker_audit_path_format_hia_v1"
+      }
+    ],
+    "objects_after": 30,
+    "objects_before": 29,
+    "preserved_members": [
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 16288,
+          "sha256": "dfc9cc948451cb77a0c5971aac40d0897f0e08716d2a3abd971f02c35540f4aa"
+        },
+        "object_name": "model_output.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 36224,
+          "sha256": "697b711c92f5b00a40f4c42df5741a06b6f673eaaa43562f5a2f22c292c17489"
+        },
+        "object_name": "assigned_eligibility.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 4672,
+          "sha256": "8303c93d00e2ff0029df697a637495ce53ab386bcc0c15694bef2933626013de"
+        },
+        "object_name": "adapter_retry_policy.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 28896,
+          "sha256": "33fcc331f331cbfe69901f39a6bc17e635023766d1248187aa096852acfde14d"
+        },
+        "object_name": "workflow_templates.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 19248,
+          "sha256": "4faef14d7e56cad28114b01dd4e69ec5689505a02479e10162d2388982589c1d"
+        },
+        "object_name": "adapter_error_truncate_v2.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 2752,
+          "sha256": "189ae19f9a17d30fc7e8fb1aec82f7a364d26e737782e44cc65e6f5fe3cc1ce6"
+        },
+        "object_name": "ack_flush_verdict.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 20664,
+          "sha256": "00e869b7dba9c41758c0f6b1095099c6336bf6ba56362a71c6cba9234fe20e2c"
+        },
+        "object_name": "adapter_terminal_strip.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 25728,
+          "sha256": "0f043e7ee4b89a4422925197a62d47d36a329134396170fba6ce1ad52b1edee7"
+        },
+        "object_name": "adapter_retry_config_v2.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 6904,
+          "sha256": "cb68b0fdae71faff5c2021b178ba39361aed8dea49b084e2d547bdea9247a8f6"
+        },
+        "object_name": "adapter_attempt_transition.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 11064,
+          "sha256": "513a0fbd459850911766a6e5f87eeaf86a9bd1ec44c7bc790b82bb25670bd2a1"
+        },
+        "object_name": "audit_reputation_projection.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 5816,
+          "sha256": "c41ddd39d58633e9373b65bb102e57bdb636954ec79d71008eb96fc692508816"
+        },
+        "object_name": "llm_attempt_transition.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 13968,
+          "sha256": "f90a0427ed87a6e9ab6efb9b89a61db3b42734e75bae2f9569f2acf782a81345"
+        },
+        "object_name": "audit_active_table_tokens.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 6352,
+          "sha256": "219201789952c47fc3326afaeaa6674be3770ada6f3698b5e67179e8b38e7eed"
+        },
+        "object_name": "audit_cell_fragment.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 10256,
+          "sha256": "49138c938dbc1a2b5b1c89f6a83b6f06359d4c8917f75d8ee7290226fef37e0c"
+        },
+        "object_name": "audit_reputation_fragment.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 15872,
+          "sha256": "4108cfb9ec0952a4294e51b71db254cf05bae699b868e11e87893442e2ce235c"
+        },
+        "object_name": "audit_select.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 25808,
+          "sha256": "1778336165f22c2cf3438e423dcfcc410dfc9054ca16780d0b601dc2a1accf72"
+        },
+        "object_name": "audit_display_labels.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 71032,
+          "sha256": "ec7037bb61ae5a5002e0d38376913fcbff9d9184a32cfea74232bf74b7e1b7a9"
+        },
+        "object_name": "audit_index_group_wig2.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 45672,
+          "sha256": "a2f9a4c202865a0b2375faeda925d7b9fdf84efd135facaba7791d73343acc5b"
+        },
+        "object_name": "audit_index_wire_measure.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 46208,
+          "sha256": "9d803d3934af5558b9d8533a448c737d89748b67f76c1d9842ea7efae00bfe85"
+        },
+        "object_name": "audit_index_wire.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 68288,
+          "sha256": "8109846520d339bfe06cb03f32dbe0f17e17d89b8543211caa83d05e8e8fd7f4"
+        },
+        "object_name": "audit_jsonl_line_measure.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 68688,
+          "sha256": "0728ec7a52fa4e386d5e31a4b9fd1747a2fb0f67f50de3eca82c40303fc96171"
+        },
+        "object_name": "audit_jsonl_line.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 224248,
+          "sha256": "96ad82f3013fb2dea1725120026c776400e3cb38cbc0b1c1c43b798954207c59"
+        },
+        "object_name": "audit_provenance.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 74560,
+          "sha256": "6796f30b3f2dce6ad3dc726ce12f280dfef98de2181daeabe2d5340bfc0d6017"
+        },
+        "object_name": "audit_query_row_measure.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 74952,
+          "sha256": "7ef5711f4e5fa50615af7568c5ab705996e93d6d0e9809a9d00d323b55bde767"
+        },
+        "object_name": "audit_query_row.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 33552,
+          "sha256": "72407471ab3993aa7557ffd3021b86130ae1b09f1212d5abae209ca23b124b76"
+        },
+        "object_name": "audit_query_layout_measure.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 33544,
+          "sha256": "668135618ee8be75e4345a5b4d51745cd7aa37400b9154bf84b14a92c7af8dcc"
+        },
+        "object_name": "audit_query_layout.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 41856,
+          "sha256": "3d5ff4529fe65675082ed7548167bcfc2ce145b8e85e4b73220383ae7d0d9ae3"
+        },
+        "object_name": "audit_index_validation.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 28936,
+          "sha256": "a896495f27c25c88bd849edd62c6a5e5a36bea04e66c2372f3d7f629206fe70a"
+        },
+        "object_name": "audit_lookup.o"
+      },
+      {
+        "byte_identical": true,
+        "identity": {
+          "bytes": 7240,
+          "sha256": "7ad2f8abce875dd9e2818c4245fdacb5c980e42f296bed6823e8db4909ab404e"
+        },
+        "object_name": "audit_query_offsets.o"
+      }
+    ],
+    "source_files": 174
+  },
+  "status": "PUBLISHED_NOT_QUALIFIED"
+}

@@ -21,7 +21,25 @@ import w1_lifetime_current_observation as current
 class CurrentLifetimeObservationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.legacy, cls.contract, cls.sources, cls.pins = current.load(ROOT)
+        # Exact historical V2 source fixture: current physical root has the
+        # separately reviewed V3 lock. Do not relax or repin the V2 reader.
+        cls.fixture_temporary = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.fixture_temporary.cleanup)
+        cls.fixture = Path(cls.fixture_temporary.name)
+        contract = json.loads((ROOT / current.CONTRACT).read_bytes())
+        lock = 'trillionnium/Cargo.lock'
+        old = ROOT / 'tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock'
+        original = old.read_bytes()
+        if (len(original), hashlib.sha256(original).hexdigest(),
+                hashlib.sha1(b'blob ' + str(len(original)).encode('ascii') + b'\0' + original).hexdigest()) != (
+                42586, '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87',
+                'b13a73603073e6f97c5f5ec309d967b5e378db6a'):
+            raise ValueError('exact V2 historical lock fixture differs')
+        for name in [current.LEGACY, current.CONTRACT, *(row['path'] for row in contract['sources'])]:
+            target = cls.fixture / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(old if name == lock else ROOT / name, target)
+        cls.legacy, cls.contract, cls.sources, cls.pins = current.load(cls.fixture)
 
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -30,7 +48,7 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         for name in [current.LEGACY, current.CONTRACT, *self.sources]:
             target = self.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, target)
+            shutil.copyfile(self.fixture / name, target)
 
     def test_current_selected_source_observation_preserves_unknown_security(self):
         result = current.report(self.root)
@@ -38,6 +56,20 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(result['status'], 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD')
         self.assertEqual(result['selected_source_survey']['base_commit'], current.CURRENT)
         self.assertFalse(result['selected_source_survey']['whole_repository_build_or_behavior_verified'])
+        transition = result['current_source_transition']
+        self.assertEqual(transition, {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+         'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+         'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+         'previous': {'bytes': 394623,
+                      'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+                      'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
+         'current': {'bytes': 403675,
+                     'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
+                     'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
+         'prior_observation_is_current_acceptance': False})
+        self.assertIs(transition['prior_observation_is_current_acceptance'], False)
+        self.assertEqual(self.pins[transition['path']], transition['current']['sha256'])
+        self.assertEqual(len(self.sources[transition['path']]), transition['current']['bytes'])
         self.assertIsNone(result['lifetime_ledger']['conditional_union']['project_total_error_upper'])
         self.assertIsNone(result['lifetime_ledger']['sum_of_group_adversary_query_envelopes'])
         self.assertTrue(all(value is False or value is None for value in result['qualification'].values()))
@@ -83,9 +115,9 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         ])
         self.assertEqual(len(self.sources), 20)
         lock = next(row for row in self.contract['sources'] if row['path'] == 'trillionnium/Cargo.lock')
-        self.assertEqual(lock['bytes'], 42127)
+        self.assertEqual(lock['bytes'], 42586)
         self.assertEqual(lock['historical_sha256'], '05cce83ab22c3085ff18ba8107b28bed70349fa56176784eab033897c282216c')
-        self.assertEqual(lock['current_sha256'], '86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e')
+        self.assertEqual(lock['current_sha256'], '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87')
         self.assertEqual(self.contract['sources'][7]['current_sha256'],
                          '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820')
         self.assertEqual(self.contract['sources'][7]['historical_sha256'],
@@ -108,6 +140,18 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256((ROOT / current.CONTRACT).read_bytes()).hexdigest(),
                          current.CONTRACT_SHA256)
         self.assertNotEqual(current.CURRENT, current.HISTORICAL)
+        # Reconstruct the preceding current map exactly. Its old source labels
+        # must not become an accepted substitute for the reviewed current bytes.
+        previous = deepcopy(self.contract)
+        lock = next(row for row in previous['sources'] if row['path'] == 'trillionnium/Cargo.lock')
+        lock.update(bytes=42397,
+                    current_sha256='6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f')
+        previous_raw = (json.dumps(previous, indent=2, sort_keys=True) + '\n').encode()
+        self.assertEqual(hashlib.sha256(previous_raw).hexdigest(),
+                         'b3416e5f447d32b3a3ba6950cd97a354534ac3117a41452d72bd68be70d93571')
+        (self.root / current.CONTRACT).write_bytes(previous_raw)
+        with self.assertRaisesRegex(ValueError, 'unreviewed current source contract'):
+            current.load(self.root)
 
     def test_ledger_arithmetic_and_input_semantics_are_not_rewritten(self):
         raw = self.legacy.template()
@@ -121,8 +165,17 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
 
     def test_store_source_mutation_is_refused(self):
         path = self.root / 'trillionnium/crates/trnm-pon-node/src/store.rs'
-        path.write_bytes(path.read_bytes() + b'\n')
-        with self.assertRaises(ValueError):
+        actual = path.read_bytes()
+        path.write_bytes(actual + b'\n')
+        with self.assertRaisesRegex(ValueError, 'oversized source'):
+            current.report(self.root)
+        path.write_bytes(bytes([actual[0] ^ 1]) + actual[1:])
+        with self.assertRaisesRegex(ValueError, 'current source identity mismatch'):
+            current.report(self.root)
+        # Same-length legacy placeholder cannot masquerade as the old exact pin;
+        # the old full object is independently pinned and never a current input.
+        path.write_bytes(actual[:394623])
+        with self.assertRaisesRegex(ValueError, 'current source identity mismatch'):
             current.report(self.root)
 
     def test_other_selected_source_mutation_is_refused(self):

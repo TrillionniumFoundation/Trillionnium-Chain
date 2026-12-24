@@ -1,0 +1,6 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_raw_capsule_v1
+fn f0(r:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,o:mutbuf,w:mutbuf)
+  result:u32 = call(r,o,w) {"function":"rprep_public"}
+  ret(result)
+end

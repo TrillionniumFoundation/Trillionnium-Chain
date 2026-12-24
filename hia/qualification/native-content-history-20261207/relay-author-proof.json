@@ -1,0 +1,21 @@
+{
+  "artifacts": {
+    "capacity-direct.so": "e56a24e3048cf0ab295fb9d8abcc0eb2ec4bcec15ca6b371235f18161760a7d4",
+    "capacity-selfhost.so": "3bba9ede70f24342557336ed28e165e55d27312179cdd2094ca8c3cc5e0949c9",
+    "history-direct.so": "844443b25290c41c47258de29bf02d55121ff64d03ee1037607a5aab2cec6681",
+    "history-selfhost.so": "ba24e44dc78f0d2ccee1278b8fdfa3a071576d4df81d89c6a6304a4c0ed3d022"
+  },
+  "errors": 0,
+  "failures": 0,
+  "original_sha256": "05f2445b550f19f564efabe5710d428a382d93b4256772b661885e28da1c1979",
+  "passed": true,
+  "source_sha256": {
+    "hia/platform/relay_auth_capacity/README.md": "e6a5584e9e83f1bb2108dbac3cac82527610a536d085ab7a4c6fbc88174085db",
+    "hia/platform/relay_auth_capacity/fixture.hepta": "c3d67a6bd6de36d8b5d20446d3509f6e67fee8dcfa0ae313ce7158b3ffeb7a75",
+    "hia/src/types/RELAY_AUTH_HISTORY.md": "7ff73a5b692ec8898162bd671195f32598523c13c01736a9e3d203147bb902c2",
+    "hia/src/types/relay_auth_history.hepta": "3c01d9e93cb79c963fbd773ecbea08fd073d47f05339db71b96325905baf143b",
+    "hia/tests/rust_relay_auth_history_reference.rs": "076f251ebe99fc1b466f22f31845531c527c8787e654b21e74fcac4b522de14a",
+    "hia/tests/test_relay_auth_history.py": "ec01cdafbf56742c8b2aaf4dda5bb846fb76a8bc7ab7e8e6d766c4a09482f15e"
+  },
+  "tests": 11
+}

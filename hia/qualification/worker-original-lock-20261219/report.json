@@ -1,0 +1,173 @@
+{
+  "all_inputs_unchanged": true,
+  "archive": {
+    "bytes": 3539436,
+    "sha256": "3aade1aeb7646935a1f4efd7f2e4ac4fe31c2e78e64924b0f179dc6dac364008"
+  },
+  "archive_readback_verified": true,
+  "base": "67345bda1c653d9d706f137b56837b9d2df19cca",
+  "bindings": {
+    "lock": {
+      "active_graph_substituted": false,
+      "active_lock": {
+        "bytes": 42586,
+        "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+      },
+      "frozen_lock": {
+        "bytes": 42397,
+        "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+      },
+      "frozen_main_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+      "frozen_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+      "missing_original_is_failure": true,
+      "reader": {
+        "bytes": 2575,
+        "sha256": "56bdc2d5fc5111afd7df268a9db1ef7d03a72e42d447dd929d983ec116c92829"
+      }
+    },
+    "main": {
+      "active_file_sha256": "285748d9e78721ce93c5111d8419dd37c6d7b894fe3c1aa64eb22f637de27ea9",
+      "declaration_guard_sha256": "ae399563a29b82d5fe638279abd0adc1d0ef100d499e565f1174a44e2213aa89",
+      "declarations": {
+        "backoff_delay_ms": "ed611f7d990784c9e61613fb2d2de7561e6bd757935115b565893b0a8d797ae9",
+        "exp_backoff_delay_ms": "854825ac33b32aac4e39a9efd6db189c6c417f8c483b06efcae76348b46ed5e0",
+        "run_adapter_with_retry_inner": "a9f9be72f1a05a715a20845b18dcba9ac4d336d4f3a793868b9eec29e741ecbf",
+        "run_llm_adapter_with_retry_inner": "278a982430279ac180dca6c0d104a73b347053b4a710c92701711ef4b483162c"
+      },
+      "diagnostic_inverse": {
+        "declaration_guard_sha256": "11ddfc5e5b6b9f7d69f68fffb841389db19093583cb2675f790461d73b71c193",
+        "prior_complete_main_sha256": "8e9804a49445841eb21018956eccf5a05ef6888126aaca609feb5005d3a864f0",
+        "reader_sha256": "a95632bd5adaac75ee97ce65bd83303b6245348f16118931c14d70c7eb24f56a",
+        "region_sha256": "1927172951083a6ceff112a688d6aed986c5870e5f5b3752a372f64e7ccfa9cf"
+      },
+      "reader_sha256": "28effb5d90975127fa14ad477c983009ae307d08be7fcc0aea997814a3c9529f",
+      "retained_file_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+    },
+    "workflow": {
+      "active_file_sha256": "5390e49c3c1979e8c997e841e452bc6005d7d7dcc9394f372208df0ea4fb6185",
+      "declarations": {
+        "fn command_shell_token(": "9bf3f57a59ec67e9f804631887bcf842a38fd68ce5313e9832a82df9c14f776d",
+        "pub(crate) fn commit_template(": "c8359d8e650e0b326adff9b6a6ffde944af9f527d2835fac640c6818763c7c6c",
+        "pub(crate) fn reveal_template(": "55cea84f506ef07d88d096372d6c6c54d12057ddcd63601880b66bf65f38cfed"
+      },
+      "reader_sha256": "1b64142fa6d996a6a0bf83c520be2a4e0bff811b60e0fec239a1a6c2d9888715",
+      "retained_file_sha256": "4f77f09be956af006e3d240297b34dabdf2a0a5131f22c72bc0e2bfb47cda2e5"
+    }
+  },
+  "functional_tests": 7,
+  "historical_pins_changed": false,
+  "inherited_full_worker_qualification": {
+    "commit": "67345bda1c653d9d706f137b56837b9d2df19cca",
+    "identity": {
+      "bytes": 13039,
+      "sha256": "a453fe6823dd455dc421a13da72982a82b2b495992018869f4d358c4a47cf01e"
+    },
+    "reexecuted_for_this_oracle_only_change": false,
+    "report": "hia/qualification/worker-error-truncate-decisions-20261219/report.json"
+  },
+  "member_manifest": {
+    "bytes": 145810,
+    "sha256": "a5d217db4f513da514700673a733a13d82a1042eaa1656bdff31365fc8d3206f"
+  },
+  "members": 783,
+  "native_value_images": {
+    "qualification/commitment/direct.so": {
+      "bytes": 113016,
+      "sha256": "6d237c52998de0173790a358a0c15d82f926e52033ddfd4324cc35e650ddb8ff"
+    },
+    "qualification/commitment/selfhost.so": {
+      "bytes": 103272,
+      "sha256": "1c32b44d168c114591b1dbeb9878f6d7f4597b435d811e5df11129dd3bcf96b8"
+    },
+    "qualification/ingress/direct.so": {
+      "bytes": 81552,
+      "sha256": "5549ff78d2a494e086bc3fc1c3bfdab105bbdb9fa3c9a12523c4fe7e3b718c21"
+    },
+    "qualification/ingress/selfhost.so": {
+      "bytes": 78696,
+      "sha256": "0502b5dc9e586046872c1abfac573d8eec1c546c0f2d20e0247b1d73e4e5d168"
+    },
+    "qualification/record/direct.so": {
+      "bytes": 241776,
+      "sha256": "d885d03af76e2ea589a96269365ceb356cbe0dc3ffd7b49938c99798ed899b39"
+    },
+    "qualification/record/selfhost.so": {
+      "bytes": 230736,
+      "sha256": "ca72e289e2ede7c7a57975dc65d38a30d6b52074130e63b2976e9b9796bb5c92"
+    },
+    "qualification/replay/direct.so": {
+      "bytes": 447952,
+      "sha256": "2a8f1ca9218b88d9299f23b3b5a6e840d3dbf8be545ec03635784f928f73dd9b"
+    },
+    "qualification/replay/selfhost.so": {
+      "bytes": 427344,
+      "sha256": "627817ec5027820c88e000cad5d1612e5c2aa36a5650d0c4628a576ee2903f66"
+    }
+  },
+  "observation_records": 4673,
+  "observations": {
+    "commitment": {
+      "bytes": 441482,
+      "records": 1609,
+      "sha256": "0ab93cba686a055767d999966a7a36e10eeb662d977d0ac3fab9960292c2a5a4",
+      "source_unchanged": true
+    },
+    "ingress": {
+      "bytes": 1668427,
+      "records": 712,
+      "sha256": "4b06bbd0a4d4c79d18b77f2086c51ebbe22a56cad39eae0ccd1db235a935876b",
+      "source_unchanged": null
+    },
+    "record": {
+      "bytes": 5320412,
+      "records": 1626,
+      "sha256": "72d9e523e382e9ab3b59b67380f3b99de6b751a20bc00b8464b75a5f3fe930b8",
+      "source_unchanged": true
+    },
+    "replay": {
+      "bytes": 331110,
+      "records": 726,
+      "sha256": "6a321c61be28de829e026ec8c02cfb5eac122b03d72aaf59661ef69a8d2e16a5",
+      "source_unchanged": true
+    }
+  },
+  "original_executables": {
+    "trnm-worker-automatic-record-original": {
+      "bytes": 564560,
+      "sha256": "114fe2e6d99f7069c1192a03eddc0ca0a6ab699485f6b848f2eb6e5ab830cf6f"
+    },
+    "trnm-worker-automatic-replay-prefix-original": {
+      "bytes": 662320,
+      "sha256": "b63564e14569d7f4c44907d0b68177aec3ac5416551c6ae46854157b2969d73f"
+    },
+    "trnm-worker-commitment-original": {
+      "bytes": 482968,
+      "sha256": "b1cc2a42714b7777ffa70faf34ca4a4c1bbd71573c00d07f6bb748b79cf7ae72"
+    },
+    "trnm-worker-ingress-encode-original": {
+      "bytes": 559024,
+      "sha256": "5a8bba9a5d5a7029ea8175ab7addb888591b45b403d70a42cb1c469e3d45e7b7"
+    }
+  },
+  "package_retirement_accepted": false,
+  "private_original_builders": 6,
+  "private_source_controls": 22,
+  "production_activation": false,
+  "qualified_source_files": 553,
+  "remaining_clock_gate": "Separate clock qualifier pins 28 workspace packages; the versioned current graph contains 29.",
+  "retained_failed_intervals": [
+    "private-proof/compatibility/v1",
+    "private-proof/consumers/v1",
+    "private-proof/consumers/v2",
+    "retained-root-failure",
+    "retained-root-inventory-failure"
+  ],
+  "runtime_native_publications_changed": false,
+  "runtime_sources_changed": false,
+  "schema": "trnm.worker-original-lock-evidence.v1",
+  "scope": "Historical original observer compatibility with the current five-entry Worker",
+  "source_controls": 30,
+  "status": "PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

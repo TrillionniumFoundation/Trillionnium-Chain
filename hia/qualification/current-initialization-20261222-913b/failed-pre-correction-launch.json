@@ -1,0 +1,55 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-current-convergence-source-pin-rebind-design-r1/r3/source_pin_rebind.py",
+      "execute",
+      "--config",
+      "/home/qian-qi/chain-hia-913b-current-convergence-source-pin-rebind-design-r1/r3/inputs-ready.json",
+      "--config-sha256",
+      "f08885e6600ca0c66ce660e3f877ae8d4f10cd28167b354e52aafaa1de15eba9"
+    ],
+    "created_unix_ms": 1798021221613,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [
+      "CARGO_HOME",
+      "GIT_NO_LAZY_FETCH",
+      "GIT_NO_REPLACE_OBJECTS",
+      "GIT_OPTIONAL_LOCKS",
+      "GIT_TERMINAL_PROMPT",
+      "HIA_NATIVE_COMPILER",
+      "HIA_NATIVE_COMPILER_SHA256",
+      "HIA_TOOLCHAIN_ROOT",
+      "HOME",
+      "LANG",
+      "LANGUAGE",
+      "LC_ALL",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "RUSTC",
+      "TRNM_HIA_RUSTC"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a26a8ced-d253-121d8",
+    "idempotency_key": "chain-913b-remote808-native-source-pin-rebind-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a26a8ced-d253-121d8",
+    "request_digest": "c5c8386ed4d7008ce9bcbf736bd22eff22b1e2a97e4e342c5a5475e13fa8b1e4",
+    "request_fingerprint": 14251703069482352780,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a26a8ced-d253-121d8"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a26a8ced-d253-121d8"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,5134 @@
+{
+  "artifact": {
+    "bytes": 59288,
+    "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+  },
+  "complete_original_compared": false,
+  "consumers": [
+    {
+      "compiler": {
+        "bytes": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "executable": {
+        "bytes": 21048,
+        "sha256": "4837df725f90522e425809e4eb431b693e8e1c86a5358abd1a87ea1447848dcb"
+      },
+      "language": "c11",
+      "observed": {
+        "abi_refusal_unchanged": true,
+        "independent_tasks": true,
+        "live_contention": true,
+        "owned_fd_closed": true,
+        "repeated_owners": 32,
+        "retained_bytes": true,
+        "retained_dup_explicit_unlock": true,
+        "stable_inode": true,
+        "status": "PASS"
+      },
+      "optimization": "-O0"
+    },
+    {
+      "compiler": {
+        "bytes": 1162264,
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f"
+      },
+      "executable": {
+        "bytes": 16856,
+        "sha256": "cfd9f4db263e95bc26106134af16d73c7006e291b0ab8c893a0d86da7e81e91c"
+      },
+      "language": "c11",
+      "observed": {
+        "abi_refusal_unchanged": true,
+        "independent_tasks": true,
+        "live_contention": true,
+        "owned_fd_closed": true,
+        "repeated_owners": 32,
+        "retained_bytes": true,
+        "retained_dup_explicit_unlock": true,
+        "stable_inode": true,
+        "status": "PASS"
+      },
+      "optimization": "-O2"
+    },
+    {
+      "compiler": {
+        "bytes": 1166360,
+        "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+      },
+      "executable": {
+        "bytes": 21056,
+        "sha256": "ac091cebaa4b29a9ac3f7fa3ad86b988f67813c3dd37daf0e9268fc82dd1df69"
+      },
+      "language": "c++17",
+      "observed": {
+        "abi_refusal_unchanged": true,
+        "independent_tasks": true,
+        "live_contention": true,
+        "owned_fd_closed": true,
+        "repeated_owners": 32,
+        "retained_bytes": true,
+        "retained_dup_explicit_unlock": true,
+        "stable_inode": true,
+        "status": "PASS"
+      },
+      "optimization": "-O0"
+    },
+    {
+      "compiler": {
+        "bytes": 1166360,
+        "sha256": "6b3696e4dcb85e1c949c732a02befa50e3983ecf94ce7e8e58d9d503b954b79d"
+      },
+      "executable": {
+        "bytes": 16872,
+        "sha256": "ed50b16d7a2f0df1ce5329abefa9942b9866328fadd04535bbcc10807d3938e8"
+      },
+      "language": "c++17",
+      "observed": {
+        "abi_refusal_unchanged": true,
+        "independent_tasks": true,
+        "live_contention": true,
+        "owned_fd_closed": true,
+        "repeated_owners": 32,
+        "retained_bytes": true,
+        "retained_dup_explicit_unlock": true,
+        "stable_inode": true,
+        "status": "PASS"
+      },
+      "optimization": "-O2"
+    }
+  ],
+  "filesystem_cases": [
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 503,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "new",
+        "setup": "empty",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 78644,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140212423417856,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 47153,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f85bfb0e000-7f85bfb0f000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140212423417856,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 43664,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140212423417856,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f85bfb0e000-7f85bfb0f000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140212423417856,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            503,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            503,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            503,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            503,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 510,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 3,
+          "path_hex": "64656570",
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 511,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "646565702f6d6f7265",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 512,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "646565702f6d6f72652f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "646565702f6d6f72652f61636b73",
+        "expected": 0,
+        "name": "nested",
+        "setup": "empty",
+        "sidecar_hex": "646565702f6d6f72652f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 72532,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140570399494144,
+          "owner_present": true,
+          "path_hex": "646565702f6d6f72652f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 28599,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "646565702f6d6f72652f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fd918ba5000-7fd918ba6000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140570399494144,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 26435,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140570399494144,
+          "owner_present": true,
+          "path_hex": "646565702f6d6f72652f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fd918ba5000-7fd918ba6000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140570399494144,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            512,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f6d6f72652f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            27,
+            34,
+            512,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            512,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f6d6f72652f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            27,
+            34,
+            512,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 519,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 519,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "existing",
+        "setup": "existing",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 71823,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140278473060352,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 39188,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f95208e7000-7f95208e8000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140278473060352,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 30312,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140278473060352,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f95208e7000-7f95208e8000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140278473060352,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            519,
+            33152,
+            1,
+            1000,
+            20
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            519,
+            33152,
+            1,
+            1000,
+            20,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            519,
+            33152,
+            1,
+            1000,
+            20
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            519,
+            33152,
+            1,
+            1000,
+            20,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 526,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "7261772dff",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 527,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "7261772dff2f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "7261772dff2f61636b73",
+        "expected": 0,
+        "name": "raw-parent",
+        "setup": "empty",
+        "sidecar_hex": "7261772dff2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 182178,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140471136829440,
+          "owner_present": true,
+          "path_hex": "7261772dff2f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 31248,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "7261772dff2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fc1fc364000-7fc1fc365000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140471136829440,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24287,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140471136829440,
+          "owner_present": true,
+          "path_hex": "7261772dff2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fc1fc364000-7fc1fc365000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140471136829440,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            527,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "7261772dff2f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            23,
+            34,
+            527,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            527,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "7261772dff2f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            23,
+            34,
+            527,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 534,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "666f6c646572",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 535,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "666f6c6465722fff",
+        "expected": 0,
+        "name": "raw-leaf-fallback",
+        "setup": "empty",
+        "sidecar_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 107382,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139621069381632,
+          "owner_present": true,
+          "path_hex": "666f6c6465722fff",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 34749,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "666f6c6465722fff",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7efc103e6000-7efc103e7000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139621069381632,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 27562,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139621069381632,
+          "owner_present": true,
+          "path_hex": "666f6c6465722fff",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7efc103e6000-7efc103e7000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139621069381632,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            535,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            535,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            535,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            535,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 542,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "666f6c646572",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 543,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "666f6c6465722fff00",
+        "expected": 0,
+        "name": "invalid-utf8-with-nul-fallback",
+        "setup": "empty",
+        "sidecar_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 63622,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140615605456896,
+          "owner_present": true,
+          "path_hex": "666f6c6465722fff00",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 29421,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "666f6c6465722fff00",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe39f369000-7fe39f36a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140615605456896,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 26168,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140615605456896,
+          "owner_present": true,
+          "path_hex": "666f6c6465722fff00",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe39f369000-7fe39f36a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140615605456896,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            543,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            543,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            543,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            543,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 550,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "e4b8ade69687",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 551,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "e4b8ade696872f2ee5b8b3e596ae2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "e4b8ade696872fe5b8b3e596ae",
+        "expected": 0,
+        "name": "unicode",
+        "setup": "empty",
+        "sidecar_hex": "e4b8ade696872f2ee5b8b3e596ae2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 159910,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139767076732928,
+          "owner_present": true,
+          "path_hex": "e4b8ade696872fe5b8b3e596ae",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 27925,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "e4b8ade696872fe5b8b3e596ae",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1e0ef5c000-7f1e0ef5d000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139767076732928,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24034,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139767076732928,
+          "owner_present": true,
+          "path_hex": "e4b8ade696872fe5b8b3e596ae",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1e0ef5c000-7f1e0ef5d000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139767076732928,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            551,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "e4b8ade696872f2ee5b8b3e596ae2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            26,
+            34,
+            551,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            551,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "e4b8ade696872f2ee5b8b3e596ae2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            26,
+            34,
+            551,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 558,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "",
+        "expected": 0,
+        "name": "empty",
+        "setup": "empty",
+        "sidecar_hex": "2e2f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 66997,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140604445048832,
+          "owner_present": true,
+          "path_hex": "",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 31270,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe106004000-7fe106005000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140604445048832,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 34292,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140604445048832,
+          "owner_present": true,
+          "path_hex": "",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe106004000-7fe106005000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140604445048832,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            558,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            558,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            558,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            558,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 565,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "2e",
+        "expected": 0,
+        "name": "dot",
+        "setup": "empty",
+        "sidecar_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 149285,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140407776292864,
+          "owner_present": true,
+          "path_hex": "2e",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 28687,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb33ba13000-7fb33ba14000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140407776292864,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24894,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140407776292864,
+          "owner_present": true,
+          "path_hex": "2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb33ba13000-7fb33ba14000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140407776292864,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            565,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            41,
+            34,
+            565,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            565,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            41,
+            34,
+            565,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 572,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "2e2e",
+        "expected": 0,
+        "name": "dotdot",
+        "setup": "empty",
+        "sidecar_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 122250,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140104764956672,
+          "owner_present": true,
+          "path_hex": "2e2e",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 47427,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "2e2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6caebf2000-7f6caebf3000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140104764956672,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 43670,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140104764956672,
+          "owner_present": true,
+          "path_hex": "2e2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6caebf2000-7f6caebf3000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140104764956672,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            572,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            41,
+            34,
+            572,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            572,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            41,
+            34,
+            572,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 579,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "2f",
+        "expected": 0,
+        "name": "root",
+        "setup": "empty",
+        "sidecar_hex": "2e2f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 73017,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139752022302720,
+          "owner_present": true,
+          "path_hex": "2f",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 29572,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1a8da56000-7f1a8da57000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139752022302720,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 22841,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139752022302720,
+          "owner_present": true,
+          "path_hex": "2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1a8da56000-7f1a8da57000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139752022302720,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            579,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            579,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            579,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            579,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 586,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "2f2f2f2f",
+        "expected": 0,
+        "name": "multiple-root",
+        "setup": "empty",
+        "sidecar_hex": "2e2f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 85238,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140336618926080,
+          "owner_present": true,
+          "path_hex": "2f2f2f2f",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 51676,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "2f2f2f2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fa2aa51f000-7fa2aa520000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140336618926080,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 38507,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140336618926080,
+          "owner_present": true,
+          "path_hex": "2f2f2f2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fa2aa51f000-7fa2aa520000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140336618926080,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            586,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            586,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            586,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            43,
+            34,
+            586,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 593,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "666f6c646572",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 594,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "666f6c6465722f61636b732f2f2f",
+        "expected": 0,
+        "name": "trailing-separator",
+        "setup": "empty",
+        "sidecar_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 64182,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139895101231104,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f61636b732f2f2f",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 27511,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "666f6c6465722f61636b732f2f2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f3bddd09000-7f3bddd0a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139895101231104,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 25027,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139895101231104,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f61636b732f2f2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f3bddd09000-7f3bddd0a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139895101231104,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            594,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            24,
+            34,
+            594,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            594,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            24,
+            34,
+            594,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 601,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "666f6c646572",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 602,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "666f6c6465722f61636b732f2e2f",
+        "expected": 0,
+        "name": "trailing-dot",
+        "setup": "empty",
+        "sidecar_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 261546,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140196111671296,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f61636b732f2e2f",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 65650,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "666f6c6465722f61636b732f2e2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f81f36f6000-7f81f36f7000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140196111671296,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 52771,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140196111671296,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f61636b732f2e2f",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f81f36f6000-7f81f36f7000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140196111671296,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            602,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            24,
+            34,
+            602,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            602,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            24,
+            34,
+            602,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 609,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 3,
+          "path_hex": "61",
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 610,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "612f62",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 611,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "612f2f622f2f2f61636b73",
+        "expected": 0,
+        "name": "repeated-separator",
+        "setup": "empty",
+        "sidecar_hex": "612f2f622f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 70003,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140397023916032,
+          "owner_present": true,
+          "path_hex": "612f2f622f2f2f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 28844,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "612f2f622f2f2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb0babcf000-7fb0babd0000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140397023916032,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24027,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140397023916032,
+          "owner_present": true,
+          "path_hex": "612f2f622f2f2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb0babcf000-7fb0babd0000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140397023916032,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            611,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            611,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            611,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            611,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 618,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 3,
+          "path_hex": "61",
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 619,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "612f62",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 620,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "612f2e2f622f61636b73",
+        "expected": 0,
+        "name": "parent-dot",
+        "setup": "empty",
+        "sidecar_hex": "612f2e2f622f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 99925,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140602987859968,
+          "owner_present": true,
+          "path_hex": "612f2e2f622f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 39372,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "612f2e2f622f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe0af255000-7fe0af256000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140602987859968,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 41866,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140602987859968,
+          "owner_present": true,
+          "path_hex": "612f2e2f622f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fe0af255000-7fe0af256000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140602987859968,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            620,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            23,
+            34,
+            620,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            620,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "612f622f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            23,
+            34,
+            620,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 628,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 627,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "61",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "612f2e2e2f61636b73",
+        "expected": 0,
+        "name": "parent-dotdot",
+        "setup": "empty",
+        "sidecar_hex": "612f2e2e2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 256703,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140060423495680,
+          "owner_present": true,
+          "path_hex": "612f2e2e2f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 32069,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "612f2e2e2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f625bca2000-7f625bca3000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140060423495680,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 32023,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140060423495680,
+          "owner_present": true,
+          "path_hex": "612f2e2e2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f625bca2000-7f625bca3000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140060423495680,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            628,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            628,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            628,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            628,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 635,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "2e2f61636b73",
+        "expected": 0,
+        "name": "leading-dot",
+        "setup": "empty",
+        "sidecar_hex": "2e2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 60140,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139936081874944,
+          "owner_present": true,
+          "path_hex": "2e2f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 32681,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "2e2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f4568739000-7f456873a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139936081874944,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 25075,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139936081874944,
+          "owner_present": true,
+          "path_hex": "2e2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f4568739000-7f456873a000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139936081874944,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            635,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            19,
+            34,
+            635,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            635,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            19,
+            34,
+            635,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 642,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "666f6c646572",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 643,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "666f6c6465722f2e2e",
+        "expected": 0,
+        "name": "final-parent",
+        "setup": "empty",
+        "sidecar_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 64112,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140137574440960,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f2e2e",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 31176,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "666f6c6465722f2e2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f7452582000-7f7452583000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140137574440960,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 77277,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140137574440960,
+          "owner_present": true,
+          "path_hex": "666f6c6465722f2e2e",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f7452582000-7f7452583000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140137574440960,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            643,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            643,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            643,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "666f6c6465722f2e74726e6d2d776f726b65722d6167656e742d61636b732e6a736f6e6c2e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            48,
+            34,
+            643,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 650,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e615c622e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "615c62",
+        "expected": 0,
+        "name": "backslash",
+        "setup": "empty",
+        "sidecar_hex": "2e615c622e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 68874,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140117829038080,
+          "owner_present": true,
+          "path_hex": "615c62",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 30051,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "615c62",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6fb96d3000-7f6fb96d4000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140117829038080,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24114,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140117829038080,
+          "owner_present": true,
+          "path_hex": "615c62",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6fb96d3000-7f6fb96d4000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140117829038080,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            650,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e615c622e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            16,
+            34,
+            650,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            650,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e615c622e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            16,
+            34,
+            650,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 657,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "6e6577",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "6e65772f61636b0073",
+        "expected": 12884901894,
+        "name": "nul-leaf",
+        "setup": "empty",
+        "sidecar_hex": "6e65772f2e61636b00732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 185080,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6e65772f61636b0073",
+          "status": 12884901894
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "6e65772f006261642f61636b73",
+        "expected": 12884901894,
+        "name": "nul-parent",
+        "setup": "empty",
+        "sidecar_hex": "6e65772f006261642f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 43510,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6e65772f006261642f61636b73",
+          "status": 12884901894
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 670,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "626c6f636b6564",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 670,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "626c6f636b6564",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "626c6f636b65642f61636b73",
+        "expected": 4294967313,
+        "name": "parent-file",
+        "setup": "parent-file",
+        "sidecar_hex": "626c6f636b65642f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 102252,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "626c6f636b65642f61636b73",
+          "status": 4294967313
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 678,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 677,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 679,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "7461726765742f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 678,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 677,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "746172676574",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "6c696e6b2f61636b73",
+        "expected": 0,
+        "name": "parent-symlink-directory",
+        "setup": "parent-symlink-directory",
+        "sidecar_hex": "6c696e6b2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 102837,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140406215725056,
+          "owner_present": true,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 27255,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb2de9cd000-7fb2de9ce000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140406215725056,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 27470,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140406215725056,
+          "owner_present": true,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fb2de9cd000-7fb2de9ce000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140406215725056,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            679,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "7461726765742f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            679,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            679,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "7461726765742f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            679,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 687,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 686,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 687,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 686,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "6c696e6b2f61636b73",
+        "expected": 4294967313,
+        "name": "parent-symlink-file",
+        "setup": "parent-symlink-file",
+        "sidecar_hex": "6c696e6b2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 72739,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 4294967313
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 694,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "616273656e74",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 694,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "616273656e74",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "6c696e6b2f61636b73",
+        "expected": 4294967313,
+        "name": "parent-dangling",
+        "setup": "parent-dangling",
+        "sidecar_hex": "6c696e6b2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 91165,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 4294967313
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 701,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "6c696e6b",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 701,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "6c696e6b",
+          "target_hex": "6c696e6b",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "6c696e6b2f61636b73",
+        "expected": 4294967313,
+        "name": "parent-loop",
+        "setup": "parent-loop",
+        "sidecar_hex": "6c696e6b2f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 53085,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "6c696e6b2f61636b73",
+          "status": 4294967313
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 708,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 708,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 4294967317,
+        "name": "leaf-directory",
+        "setup": "leaf-directory",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 51835,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 4294967317
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 716,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 715,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 716,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "target_hex": "746172676574",
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 715,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 4294967336,
+        "name": "leaf-symlink",
+        "setup": "leaf-symlink",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 54666,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 4294967336
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 723,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 2,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 723,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 2,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 723,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 2,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        },
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 723,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 2,
+          "path_hex": "746172676574",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 12884901890,
+        "name": "leaf-hardlink",
+        "setup": "leaf-hardlink",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 50827,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 12884901890
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 730,
+          "kind": "file",
+          "mode": 33206,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "content_hex": "72657461696e6564206c6f636b2062797465730a",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 730,
+          "kind": "file",
+          "mode": 33206,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 20,
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 12884901890,
+        "name": "leaf-writable",
+        "setup": "leaf-writable",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 52498,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 12884901890
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 738,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 737,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "61636b73",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 737,
+          "kind": "directory",
+          "mode": 16877,
+          "nlink": 2,
+          "path_hex": "61636b73",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "ack-directory",
+        "setup": "ack-directory",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 65688,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139761921495040,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 29407,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1cdbaf1000-7f1cdbaf2000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139761921495040,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 28473,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139761921495040,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f1cdbaf1000-7f1cdbaf2000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139761921495040,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            738,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            738,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            738,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            738,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 746,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        },
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 745,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "61636b73",
+          "target_hex": "616273656e742d61636b",
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 745,
+          "kind": "symlink",
+          "mode": 41471,
+          "nlink": 1,
+          "path_hex": "61636b73",
+          "target_hex": "616273656e742d61636b",
+          "uid": 1000
+        }
+      ],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "ack-symlink",
+        "setup": "ack-symlink",
+        "sidecar_hex": "2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 64641,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140503245905920,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 31692,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fc9760fe000-7fc9760ff000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140503245905920,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 27231,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140503245905920,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7fc9760fe000-7fc9760ff000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140503245905920,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            746,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            746,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            746,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            746,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+        "expected": 4294967332,
+        "name": "overlong-leaf",
+        "setup": "empty",
+        "sidecar_hex": "2e6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161612e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 18
+      },
+      "lifetime": {},
+      "operations": [
+        {
+          "acquired": 18446744073709551615,
+          "action": "try",
+          "elapsed_ns": 137104,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161",
+          "status": 4294967332
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 759,
+          "kind": "directory",
+          "mode": 16832,
+          "nlink": 2,
+          "path_hex": "64656570",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 760,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "646565702f61636b73",
+        "expected": 0,
+        "name": "umask-077",
+        "setup": "empty",
+        "sidecar_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 63
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 62792,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140105180282880,
+          "owner_present": true,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 32953,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6cc7808000-7f6cc7809000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140105180282880,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 25356,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140105180282880,
+          "owner_present": true,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f6cc7808000-7f6cc7809000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140105180282880,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            760,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            760,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            760,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            760,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "dev": 34,
+          "gid": 1000,
+          "ino": 767,
+          "kind": "directory",
+          "mode": 16893,
+          "nlink": 2,
+          "path_hex": "64656570",
+          "uid": 1000
+        },
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 768,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "646565702f61636b73",
+        "expected": 0,
+        "name": "umask-002",
+        "setup": "empty",
+        "sidecar_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+        "task": 7,
+        "umask": 2
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 74271,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140215257661440,
+          "owner_present": true,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 33227,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f8668a00000-7f8668a01000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140215257661440,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 132038,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140215257661440,
+          "owner_present": true,
+          "path_hex": "646565702f61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f8668a00000-7f8668a01000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140215257661440,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            768,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            768,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            768,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "646565702f2e61636b732e7461736b2d372e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            22,
+            34,
+            768,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 775,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d302e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "zero-task",
+        "setup": "empty",
+        "sidecar_hex": "2e61636b732e7461736b2d302e6c6f636b",
+        "task": 0,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 99405,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139845783912448,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 27070,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f3062460000-7f3062461000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139845783912448,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 30158,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 139845783912448,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f3062460000-7f3062461000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 139845783912448,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            775,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d302e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            775,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            775,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d302e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            17,
+            34,
+            775,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    },
+    {
+      "after": [
+        {
+          "content_hex": "",
+          "dev": 34,
+          "gid": 1000,
+          "ino": 782,
+          "kind": "file",
+          "mode": 33152,
+          "nlink": 1,
+          "path_hex": "2e61636b732e7461736b2d31383434363734343037333730393535313631352e6c6f636b",
+          "size": 0,
+          "uid": 1000
+        }
+      ],
+      "artifact": {
+        "bytes": 59288,
+        "sha256": "6c82206fb3e06a7d3f9c3127b23e6570917000bbb416573a51cbb0f5395820df"
+      },
+      "backend": "native",
+      "before": [],
+      "case": {
+        "ack_hex": "61636b73",
+        "expected": 0,
+        "name": "full-u64-task",
+        "setup": "empty",
+        "sidecar_hex": "2e61636b732e7461736b2d31383434363734343037333730393535313631352e6c6f636b",
+        "task": 18446744073709551615,
+        "umask": 18
+      },
+      "lifetime": {
+        "live_contender_busy": true,
+        "owned_fds_closed": true,
+        "reacquired_with_dup_live": true,
+        "retained_dup_explicit_unlock": true,
+        "same_task_busy": true,
+        "stable_inode": true
+      },
+      "operations": [
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 63407,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140024519426048,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "acquired": 0,
+          "action": "try",
+          "elapsed_ns": 32197,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 8170184502915020744,
+          "owner_present": false,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f59ffbd8000-7f59ffbd9000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140024519426048,
+          "status": 0
+        },
+        {
+          "acquired": 1,
+          "action": "try",
+          "elapsed_ns": 24587,
+          "input_unchanged": true,
+          "output_sentinel": 8170184502915020744,
+          "owner_output": 140024519426048,
+          "owner_present": true,
+          "path_hex": "61636b73",
+          "status": 0
+        },
+        {
+          "action": "release",
+          "actual_fd_closed": true,
+          "native_owner_maps_after": [],
+          "native_owner_maps_before": [
+            "7f59ffbd8000-7f59ffbd9000 rw-p 00000000 00:00 0 "
+          ],
+          "owner": 140024519426048,
+          "status": 0
+        }
+      ],
+      "schema": "trnm.worker-task-lock-observation.v1",
+      "snapshots": [
+        {
+          "actual_fd_metadata": [
+            34,
+            782,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d31383434363734343037333730393535313631352e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            36,
+            34,
+            782,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "actual_fd_metadata": [
+            34,
+            782,
+            33152,
+            1,
+            1000,
+            0
+          ],
+          "fd_flags": 1,
+          "flags": 165890,
+          "resolved_private_path_hex": "2e61636b732e7461736b2d31383434363734343037333730393535313631352e6c6f636b",
+          "words": [
+            3552006738973185876,
+            4,
+            36,
+            34,
+            782,
+            33152,
+            1,
+            1000,
+            0,
+            1,
+            1,
+            2
+          ]
+        }
+      ],
+      "status": "PASS"
+    }
+  ],
+  "native_actual_functions_executed": true,
+  "status": "PASS",
+  "whole_worker_native": false
+}

@@ -1,0 +1,57 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/prepare_phase.py",
+      "phase",
+      "--inputs",
+      "/home/qian-qi/chain-hia-913b-current-convergence-journal-qualification-design-r1/node-r7-phase-inputs.ready.json",
+      "--inputs-sha256",
+      "11efe284bf4a9d5fe6dc23fff17c14222c0ef4137ed272c69ae11830f5955daa",
+      "--output",
+      "/home/qian-qi/chain-hia-913b-current-convergence-node-phase-preparation-r7"
+    ],
+    "created_unix_ms": 1798047175743,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [
+      "CARGO_HOME",
+      "GIT_NO_LAZY_FETCH",
+      "GIT_NO_REPLACE_OBJECTS",
+      "GIT_OPTIONAL_LOCKS",
+      "GIT_TERMINAL_PROMPT",
+      "HIA_NATIVE_COMPILER",
+      "HIA_NATIVE_COMPILER_SHA256",
+      "HIA_TOOLCHAIN_ROOT",
+      "HOME",
+      "LANG",
+      "LANGUAGE",
+      "LC_ALL",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "RUSTC",
+      "TRNM_HIA_RUSTC"
+    ],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a3f6943f-d253-1498d",
+    "idempotency_key": "chain-913b-current-convergence-node-phase-preparation-r7-journal-repair-after-cancelled-r6",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a3f6943f-d253-1498d",
+    "request_digest": "83e704be5885d99ce0a73691e10e6ee5aa0ae417c68067a7463bc9d9264543c8",
+    "request_fingerprint": 9504570754164185500,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a3f6943f-d253-1498d"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a3f6943f-d253-1498d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

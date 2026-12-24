@@ -1,0 +1,38 @@
+{
+  "all_failed_attempts_retained": true,
+  "excluded": [],
+  "handoff": {
+    "bytes": 10559,
+    "sha256": "b7b13a893c24a8c49ec1fef8d50885132948ff663112e74a423974f4e6157a6c"
+  },
+  "hardlink_members": 239,
+  "manifest": {
+    "bytes": 2430,
+    "sha256": "381cd38622cee1e39f917604f9f259946034bc21ddb39ceeaa3aa2ce2a1f194f"
+  },
+  "members": 1039,
+  "parts": [
+    {
+      "bytes": 41479304,
+      "path": "worker-ingress-record-complete-v1.tar.xz.part-00",
+      "sha256": "04bcc8635481b51b2755fa6af39b59b5638e6c47b0ecf78b03e96f26b6a62420"
+    }
+  ],
+  "qualified_source_files": 74,
+  "regular_bytes": 287214845,
+  "rust_retired": false,
+  "schema": "trnm.complete-ingress-record-evidence-readback.v1",
+  "second_independent_readback": {
+    "all_logical_members_independently_read_back": true,
+    "all_parts_reread_and_ordered_stream_sha256_verified": true,
+    "hardlink_members": 239,
+    "members": 1039,
+    "unique_regular_payloads": 576,
+    "xz_integrity_test_passed": true
+  },
+  "sources_unchanged": true,
+  "status": "PASS",
+  "unique_regular_payloads": 576,
+  "unobserved_launches": [],
+  "whole_worker_native": false
+}

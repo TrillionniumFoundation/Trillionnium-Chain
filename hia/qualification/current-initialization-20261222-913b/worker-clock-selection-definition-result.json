@@ -1,0 +1,107 @@
+{
+  "added_functions": [
+    "select_worker_clock_input"
+  ],
+  "changed_existing_functions": [
+    "worker_command"
+  ],
+  "configuration_diff": {
+    "identity": {
+      "bytes": 2921,
+      "sha256": "f5a86f060b3952e52a8601cc99ab24739a0d2803c8734ad8d922abf885d7ca51"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/clock-selection-definition-r6/configuration.diff"
+  },
+  "core_compiler_native_cargo_product_tests_executed": false,
+  "current_qualifier_sources_unchanged": true,
+  "failed_native_r3_not_qualified": true,
+  "full_prepare_inverse_equals_original_r5": true,
+  "future_projection_must_bind_actual_complete_pass_native_sequence": true,
+  "input_bytes_modes_frames_unchanged": true,
+  "inspected_inputs": {
+    "identity": {
+      "bytes": 6165,
+      "sha256": "a28416ec99a6a92fc742878a6f9705f6a412369c0587a0bfb03456c979ffff13"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/clock-selection-definition-r6/inspected-inputs.json"
+  },
+  "phase_contracts_and_serial_paths_and_bytes_unchanged": true,
+  "preserved_existing_definitions": {
+    "admit_source": {
+      "bytes": 2519,
+      "sha256": "00fc69acf21957af059d9272a34cf4b047f685725badfb55337c79a24198ee18"
+    },
+    "environment": {
+      "bytes": 729,
+      "sha256": "b8a7d147072f6a2ae42ba1a31b64d30f89f73d3549182aef157f715469f6baa9"
+    },
+    "fresh": {
+      "bytes": 279,
+      "sha256": "1e39e3e8451b00c85684195d70cab65d098c3b25f59c03d01e50b2ba49f3d428"
+    },
+    "inputs": {
+      "bytes": 447,
+      "sha256": "532d59f38ebaafec58d5cc369f039812855c6ff55c2430d9c8a411639be3711a"
+    },
+    "main": {
+      "bytes": 839,
+      "sha256": "6a3098fffd29c12a8ded8e3532e167c3f7d55fa8af4f3d0f648122c21cf611f8"
+    },
+    "node_command": {
+      "bytes": 1942,
+      "sha256": "89b9769fda7340b1bcfb675bd455c48b6fac5a2d48e4a3d3f5ddd2dd4b25cb4d"
+    },
+    "observed_domain": {
+      "bytes": 2783,
+      "sha256": "d615c35af27c5d3f1b8cbfd440efe882b853546961ac770b457872991c584d5b"
+    },
+    "phase": {
+      "bytes": 4511,
+      "sha256": "4bfb508a502f0d8adbc9c6541b0c6e63ff018d722f24de674b9965404162cbb5"
+    },
+    "source_manifest": {
+      "bytes": 2190,
+      "sha256": "885a44b11963c156a8447de50be5529dc3876aaf18ac1d6d45c9a41faa6b0cb6"
+    }
+  },
+  "product_request_prepared": false,
+  "product_started": false,
+  "retained_r3_projection_is_only_historical_input": true,
+  "schema": "trnm.remote808.retained-clock-preparation-definition.v1",
+  "scope_preserved": {
+    "node_commands": 44,
+    "worker_final_elf_paths": 36,
+    "worker_profiles": 9,
+    "worker_suites": 27
+  },
+  "selector_pending": {
+    "identity": {
+      "bytes": 816,
+      "sha256": "38b1cea2ab791e53ca400353fa201585ab26d8b791a3e4205408b1000a33aa8b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/worker-clock-input-selection.pending-r1.json"
+  },
+  "selector_verifier_invoked": false,
+  "source": {
+    "identity": {
+      "bytes": 21713,
+      "sha256": "56d920de78d31f1b541ebe29a90930ec8f7a60810189a14ae58e94e51ee3aa28"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/phase-r5/prepare_phase_clock_selection_r6.py"
+  },
+  "source_diff": {
+    "identity": {
+      "bytes": 5559,
+      "sha256": "ef7775fe94eeb7afbd1097971a834fd64413d6c554ee6610a422dbede98ae0d4"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/clock-selection-definition-r6/source.diff"
+  },
+  "status": "SOURCE_DEFINITION_VERIFIED_PENDING_NATIVE",
+  "worker_pending": {
+    "identity": {
+      "bytes": 5326,
+      "sha256": "5df702e7963ebd9dc540210314752503525c319294325fdcce87fa8b462a35de"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-design-r1/controls/worker-r4-phase-inputs.clock-selection.pending-r2.json"
+  }
+}

@@ -267,8 +267,34 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIs(before['tests_executed_by_identity_check'], False)
         # Explicitly synthetic final-consumer inputs, not project evidence.
         (out / 'lifetime-current.json').write_text(json.dumps({
-            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION2',
+            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION3',
             'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
+            'current_source_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+              'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+              'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+              'previous': {'bytes': 394623,
+                           'sha256': '9d79fd3c37db4a664d0a01b89e943276e07d2800cc64cb4986a1452ccf8fb820',
+                           'git_blob': '7942a89b4395834183741df95a43872fa4db002c'},
+              'current': {'bytes': 403675,
+                          'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
+                          'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
+              'prior_observation_is_current_acceptance': False},
+            'current_lock_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION3',
+                'path': 'trillionnium/Cargo.lock',
+                'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
+                'previous_reader_sha256': 'fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d',
+                'previous': {'bytes': 42586, 'sha256': '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87',
+                  'git_blob': 'b13a73603073e6f97c5f5ec309d967b5e378db6a', 'commit': '4e6de45cde63be5df266388683c2470d046eb5bd',
+                  'fixture': 'tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock'},
+                'current': {'bytes': 42602, 'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119',
+                  'git_blob': '7dbb4377e74572c566ec9d58f9231aad21f4c3c9', 'first_reviewed_commit': '8edffc81ada275d16c6c0f118f63d83fa84e7daf',
+                  'current_base': 'a148b0c21cc5433bcb06a5e684516be0747b0261'},
+                'exact_dependency_edge': {'package': 'trnm-transport', 'version': '0.1.0', 'added': 'sha2 0.10.9'},
+                'prior_observation_is_current_acceptance': False},
+            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v3.json',
+                                         'sha256': '1e83c77fbfdfbc8332767734396f87212c81ac276166b54118844656b1ed78f6'},
+            'selected_source_survey': {'sources': [{'path': 'trillionnium/Cargo.lock', 'bytes': '42602',
+                    'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119'}]},
             'qualification': {'production_activation': False, 'consensus_admission': False,
                 'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
                 'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}}))
@@ -436,6 +462,36 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         fixture = self.fixture()
         path = fixture[1] / 'lifetime-current.json'
         value = json.loads(path.read_text())
+        prior_observation = dict(value)
+        del prior_observation['current_source_transition']
+        path.write_text(json.dumps(prior_observation))
+        self.assert_failed_completion(self.complete(fixture), fixture)
+        self.clear_status(fixture)
+        bad = json.loads(json.dumps(value))
+        bad['current_source_transition']['current']['sha256'] = '0' * 64
+        path.write_text(json.dumps(bad))
+        self.assert_failed_completion(self.complete(fixture), fixture)
+        self.clear_status(fixture)
+        for key in ('current_lock_transition', 'lock_transition_contract'):
+            bad = json.loads(json.dumps(value)); del bad[key]
+            path.write_text(json.dumps(bad))
+            self.assert_failed_completion(self.complete(fixture), fixture)
+            self.clear_status(fixture)
+        for bad in (
+            dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'),
+            dict(value, selected_source_survey={'sources': []}),
+            dict(value, selected_source_survey={'sources': [
+                {'path': 'trillionnium/Cargo.lock', 'bytes': '42586',
+                 'sha256': '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87'}]}),
+        ):
+            path.write_text(json.dumps(bad))
+            self.assert_failed_completion(self.complete(fixture), fixture)
+            self.clear_status(fixture)
+        bad = json.loads(json.dumps(value))
+        bad['current_lock_transition']['current']['sha256'] = '0' * 64
+        path.write_text(json.dumps(bad))
+        self.assert_failed_completion(self.complete(fixture), fixture)
+        self.clear_status(fixture)
         value['qualification']['actual_lifetime_failure_bound'] = 0
         path.write_text(json.dumps(value))
         self.assert_failed_completion(self.complete(fixture), fixture)
@@ -450,7 +506,9 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIn('cmp evidence/pon-w1-lifetime-20261107/project-report.json', historical)
         self.assertIn('source: [head, prospective-merge]', current)
         self.assertIn('scripts/ci/w1_qrom_closure_current_controls.py run', current)
-        self.assertIn('python3 scripts/w1_lifetime_current_observation.py --input', current)
+        self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v3.py', current)
+        self.assertIn('python3 scripts/w1_lifetime_current_observation_v3.py --input', current)
+        self.assertNotIn('python3 scripts/w1_lifetime_current_observation.py --input', current)
         self.assertIn('python3 tests/fixtures/w1-lifetime-historical-7150/ledger.py --root . --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_ledger.py --input', current)
         self.assertNotIn('cmp evidence/pon-w1-lifetime-20261107/project-report.json', current)
@@ -520,7 +578,7 @@ class CurrentSemanticsCorrespondenceTests(unittest.TestCase):
             ('formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock',
              '93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b'),
             ('formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock',
-             'ed6ea70f20cbe45bf0bdef7f841adbdaa7c3b2a9838ffdfed64fa88f129b707a'),
+             'a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853'),
         ])
         self.assertEqual(
             [(row['path'], row['historical_sha256'], row['current_sha256'])
@@ -567,6 +625,12 @@ class CurrentSemanticsCorrespondenceTests(unittest.TestCase):
                 self.reject()
 
     def test_changed_current_lock_bytes_cannot_be_relabelled_in_report(self):
+        # The former current observation is retained, but is not the current
+        # host-lock provenance. Keep this rejection alongside byte mutations.
+        previous = self.repository / 'evidence/pon-w1-qrom-semantics-current-20261114/report.json'
+        self.current.write_bytes(previous.read_bytes())
+        self.reject()
+        self.current.write_bytes(self.actual_bytes)
         for index, name, _, _ in gate.REVIEWED_LOCK_CHANGES:
             with self.subTest(index=index):
                 path = self.root / name

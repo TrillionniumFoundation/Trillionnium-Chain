@@ -1,0 +1,57 @@
+{
+  "composition_entries": {
+    "checked_close": 6632,
+    "metadata": 5608,
+    "ordinary_init": 7400,
+    "ordinary_stdin_read": 7912,
+    "ordinary_stdout_write": 6120
+  },
+  "entries": {
+    "check_named": 4072,
+    "check_named_at": 6888,
+    "lock_for_io": 3304,
+    "open": 1768,
+    "release": 5096,
+    "snapshot": 4840,
+    "try_lock": 2792
+  },
+  "entry": 232,
+  "image_bytes": 12288,
+  "image_sha256": "505a9683d21385e8f5a58e051e6c4c7fb91dee8bc0a2c0e365533116c3d93df6",
+  "lock_deadline_ns": 500000000,
+  "open_mode": 384,
+  "ordinary_sigpipe_policy": "ignore",
+  "ordinary_standard_fds": "rust195-linux-poll-fcntl-open-dup",
+  "ordinary_stdin_buffer_bytes": 8192,
+  "ordinary_stdout_transactions": "linewriter-last-lf-prefix-then-suffix",
+  "owner_magic": 3550327758847104852,
+  "path_offset": 256,
+  "production_activation": false,
+  "protocol_magic": "WJFILE01",
+  "protocol_response_bytes": 160,
+  "retry_sleep_ns": 1000000,
+  "runtime_host_business_proxy": false,
+  "rw_bytes": 4096,
+  "rx_bytes": 8192,
+  "schema": "trnm.worker-journal-file-abi.v1",
+  "semantic_reasons": {
+    "create_without_write_invalid_input": 7,
+    "inode_replaced": 4,
+    "lock_deadline": 5,
+    "named_not_regular": 3,
+    "nonregular": 1,
+    "ownership_mode": 2,
+    "path_nul_invalid_input": 6
+  },
+  "snapshot_bytes": 128,
+  "status_categories": {
+    "invalid_abi": 4,
+    "native_allocation_errno": 5,
+    "original_semantic": 3,
+    "rustix_errno": 2,
+    "stdio_errno": 1
+  },
+  "statx_cache_offset": 8192,
+  "target": "x86_64-linux",
+  "whole_worker_native": false
+}

@@ -1,0 +1,68 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_ack_flush_verdict_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  m:usize = buffer.len(output)
+  six:usize = const() {"value":6}
+  five:usize = const() {"value":5}
+  same:bool = compare.eq(n,six)
+  enough:bool = compare.ge(m,five)
+  valid:bool = bool.and(same,enough)
+  branch valid validate(input,output) refuse()
+block validate(i:readbuf,o:mutbuf)
+  a0:usize = const() {"value":0}
+  a1:usize = const() {"value":1}
+  a2:usize = const() {"value":2}
+  a3:usize = const() {"value":3}
+  a4:usize = const() {"value":4}
+  a5:usize = const() {"value":5}
+  c:u8 = buffer.load(i,a0)
+  r:u8 = buffer.load(i,a1)
+  h:u8 = buffer.load(i,a2)
+  j:u8 = buffer.load(i,a3)
+  t:u8 = buffer.load(i,a4)
+  s:u8 = buffer.load(i,a5)
+  x:u8 = bit.or(c,r)
+  y:u8 = bit.or(h,j)
+  z:u8 = bit.or(t,s)
+  xy:u8 = bit.or(x,y)
+  all:u8 = bit.or(xy,z)
+  one:u8 = const() {"value":1}
+  bounded:bool = compare.le(all,one)
+  branch bounded decide(o,c,r,h,j,t,s) refuse()
+block decide(dest:mutbuf,c_ok:u8,r_ok:u8,c_hash:u8,r_hash:u8,c_term:u8,r_term:u8)
+  done_tag:u8 = const() {"value":1}
+  yes:u8 = bit.and(c_ok,r_ok)
+  evidence:u8 = bit.and(c_hash,r_hash)
+  accept:bool = compare.eq(evidence,done_tag)
+  usable:bool = compare.eq(yes,done_tag)
+  a:u8 = const() {"value":0}
+  commit_unusable:bool = compare.eq(c_ok,a)
+  commit_final:bool = compare.eq(c_term,done_tag)
+  commit_reject:bool = bool.and(commit_final,commit_unusable)
+  terminal:u8 = bit.or(c_term,r_term)
+  terminal_any:bool = compare.eq(terminal,done_tag)
+  b:u8 = const() {"value":1}
+  commit_bad_tag:u8 = const() {"value":2}
+  d:u8 = const() {"value":3}
+  e:u8 = const() {"value":4}
+  good:u8 = select(accept,a,b)
+  rest:u8 = select(terminal_any,d,e)
+  early:u8 = select(commit_reject,commit_bad_tag,rest)
+  result:u8 = select(usable,good,early)
+  zero:usize = const() {"value":0}
+  p1:usize = const() {"value":1}
+  p2:usize = const() {"value":2}
+  p3:usize = const() {"value":3}
+  p4:usize = const() {"value":4}
+  _ = buffer.store(dest,zero,result)
+  _ = buffer.store(dest,p1,a)
+  _ = buffer.store(dest,p2,a)
+  _ = buffer.store(dest,p3,a)
+  _ = buffer.store(dest,p4,a)
+  rc:u32 = const() {"value":0}
+  ret(rc)
+block refuse()
+  refusal_code:u32 = const() {"value":1}
+  ret(refusal_code)
+end

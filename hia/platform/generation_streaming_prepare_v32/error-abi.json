@@ -1,0 +1,464 @@
+{
+  "schema": "trnm.generation-streaming-prepare-error-abi.v32",
+  "protocol": "GE32",
+  "version": 1,
+  "endian": "little",
+  "header_bytes": 64,
+  "header_fields": [
+    {
+      "offset": 0,
+      "bytes": 4,
+      "name": "magic",
+      "value": "GE32"
+    },
+    {
+      "offset": 4,
+      "bytes": 4,
+      "name": "version",
+      "value": 1
+    },
+    {
+      "offset": 8,
+      "bytes": 4,
+      "name": "kind"
+    },
+    {
+      "offset": 12,
+      "bytes": 4,
+      "name": "detail"
+    },
+    {
+      "offset": 16,
+      "bytes": 8,
+      "name": "arg0"
+    },
+    {
+      "offset": 24,
+      "bytes": 8,
+      "name": "arg1"
+    },
+    {
+      "offset": 32,
+      "bytes": 8,
+      "name": "payload0_bytes"
+    },
+    {
+      "offset": 40,
+      "bytes": 8,
+      "name": "payload1_bytes"
+    },
+    {
+      "offset": 48,
+      "bytes": 4,
+      "name": "commit_phase"
+    },
+    {
+      "offset": 52,
+      "bytes": 4,
+      "name": "reserved0",
+      "value": 0
+    },
+    {
+      "offset": 56,
+      "bytes": 8,
+      "name": "reserved1",
+      "value": 0
+    }
+  ],
+  "kinds": {
+    "Invalid": 1,
+    "Callback": 2,
+    "Store": 3,
+    "Io": 4
+  },
+  "invalid_codes": [
+    {
+      "code": 1,
+      "reason": "GENERATION_ARITHMETIC"
+    },
+    {
+      "code": 2,
+      "reason": "GENERATION_CANCEL_TOO_LATE"
+    },
+    {
+      "code": 3,
+      "reason": "GENERATION_CANONICAL_PAYMENT_BINDING"
+    },
+    {
+      "code": 4,
+      "reason": "GENERATION_CLOCK_CONTINUITY_UNKNOWN"
+    },
+    {
+      "code": 5,
+      "reason": "GENERATION_COMMITTED_READBACK"
+    },
+    {
+      "code": 6,
+      "reason": "GENERATION_DISPATCH_FENCE"
+    },
+    {
+      "code": 7,
+      "reason": "GENERATION_EVENT_SIZE"
+    },
+    {
+      "code": 8,
+      "reason": "GENERATION_EXTERNAL_EXPECTATION"
+    },
+    {
+      "code": 9,
+      "reason": "GENERATION_FAILURE_REPLAY"
+    },
+    {
+      "code": 10,
+      "reason": "GENERATION_FOREIGN_DATABASE"
+    },
+    {
+      "code": 11,
+      "reason": "GENERATION_FULL_VERDICT_BINDING"
+    },
+    {
+      "code": 12,
+      "reason": "GENERATION_JOB_REPLAY"
+    },
+    {
+      "code": 13,
+      "reason": "GENERATION_JOB_UNKNOWN"
+    },
+    {
+      "code": 14,
+      "reason": "GENERATION_JOURNAL_ENCODING"
+    },
+    {
+      "code": 15,
+      "reason": "GENERATION_JOURNAL_HEAD"
+    },
+    {
+      "code": 16,
+      "reason": "GENERATION_JOURNAL_IDENTITY"
+    },
+    {
+      "code": 17,
+      "reason": "GENERATION_JOURNAL_LIMIT"
+    },
+    {
+      "code": 18,
+      "reason": "GENERATION_JOURNAL_ROOT"
+    },
+    {
+      "code": 19,
+      "reason": "GENERATION_JOURNAL_ROOT_SIZE"
+    },
+    {
+      "code": 20,
+      "reason": "GENERATION_JOURNAL_SEQUENCE"
+    },
+    {
+      "code": 21,
+      "reason": "GENERATION_JOURNAL_WRITE"
+    },
+    {
+      "code": 22,
+      "reason": "GENERATION_NATIVE_CONTEXT"
+    },
+    {
+      "code": 23,
+      "reason": "GENERATION_NATIVE_OUTPUT"
+    },
+    {
+      "code": 24,
+      "reason": "GENERATION_NATIVE_PIN"
+    },
+    {
+      "code": 25,
+      "reason": "GENERATION_NATIVE_REPIN"
+    },
+    {
+      "code": 26,
+      "reason": "GENERATION_NATIVE_ROW"
+    },
+    {
+      "code": 27,
+      "reason": "GENERATION_NATIVE_SOURCE"
+    },
+    {
+      "code": 28,
+      "reason": "GENERATION_NATIVE_SOURCE_CLOSED"
+    },
+    {
+      "code": 29,
+      "reason": "GENERATION_NATIVE_SOURCE_MISSING"
+    },
+    {
+      "code": 30,
+      "reason": "GENERATION_ORIGINAL_DEADLINE"
+    },
+    {
+      "code": 31,
+      "reason": "GENERATION_PAYMENT_FENCE"
+    },
+    {
+      "code": 32,
+      "reason": "GENERATION_PAYMENT_JOURNAL_CHANGED"
+    },
+    {
+      "code": 33,
+      "reason": "GENERATION_PAYMENT_REOBSERVATION"
+    },
+    {
+      "code": 34,
+      "reason": "GENERATION_PAYMENT_UNRECORDED"
+    },
+    {
+      "code": 35,
+      "reason": "GENERATION_PROVIDER_IDENTITY"
+    },
+    {
+      "code": 36,
+      "reason": "GENERATION_RECEIPT_BINDING"
+    },
+    {
+      "code": 37,
+      "reason": "GENERATION_RECORD_LIMIT"
+    },
+    {
+      "code": 38,
+      "reason": "GENERATION_RECOVERY_TRANSACTION_HEAD"
+    },
+    {
+      "code": 39,
+      "reason": "GENERATION_SETTLEMENT_FENCE"
+    },
+    {
+      "code": 40,
+      "reason": "GENERATION_SETTLEMENT_REPLAY"
+    },
+    {
+      "code": 41,
+      "reason": "GENERATION_SETTLEMENT_UNKNOWN"
+    },
+    {
+      "code": 42,
+      "reason": "GENERATION_SETTLEMENT_WIRE"
+    },
+    {
+      "code": 43,
+      "reason": "GENERATION_STALE_OWNER_SNAPSHOT"
+    },
+    {
+      "code": 44,
+      "reason": "GENERATION_STATEMENT"
+    },
+    {
+      "code": 45,
+      "reason": "GENERATION_STATEMENT_REPLAY"
+    },
+    {
+      "code": 46,
+      "reason": "GENERATION_STORE_CONFIGURATION"
+    },
+    {
+      "code": 47,
+      "reason": "GENERATION_STORE_FILE"
+    },
+    {
+      "code": 48,
+      "reason": "GENERATION_STORE_SCHEMA"
+    },
+    {
+      "code": 49,
+      "reason": "GENERATION_TASK_REPLAY"
+    },
+    {
+      "code": 50,
+      "reason": "GENERATION_TERMINAL_REPLAY"
+    },
+    {
+      "code": 51,
+      "reason": "GENERATION_UNKNOWN"
+    },
+    {
+      "code": 52,
+      "reason": "GENERATION_UNKNOWN_FULL_RESERVATION"
+    },
+    {
+      "code": 53,
+      "reason": "GENERATION_VERDICT_REPLAY"
+    },
+    {
+      "code": 54,
+      "reason": "GENERATION_VERIFICATION_FENCE"
+    },
+    {
+      "code": 55,
+      "reason": "GENERATION_VERIFICATION_REPIN"
+    },
+    {
+      "code": 56,
+      "reason": "GENERATION_RECOVERY_FENCE_ACTIVE"
+    },
+    {
+      "code": 57,
+      "reason": "GENERATION_RECOVERY_SEQUENCE"
+    }
+  ],
+  "invalid_code_policy": "Append new codes; never renumber or reuse existing codes. No generic semantic rejection.",
+  "commit_phases": {
+    "NotAttempted": 0,
+    "AttemptedUncertain": 1,
+    "Acknowledged": 2
+  },
+  "cases": [
+    {
+      "kind": 1,
+      "detail": "invalid_codes.code",
+      "arg0": 0,
+      "arg1": 0,
+      "payload0": "empty",
+      "payload1": "empty"
+    },
+    {
+      "kind": 2,
+      "detail": 0,
+      "arg0": "nonzero once-only token for the exact original callback error in this invocation",
+      "arg1": 0,
+      "payload0": "empty",
+      "payload1": "empty",
+      "commit_phase": 0
+    },
+    {
+      "kind": 3,
+      "detail": 0,
+      "arg0": "nonzero once-only token for the exact original rusqlite::Error object in this invocation",
+      "arg1": 0,
+      "payload0": "empty",
+      "payload1": "empty"
+    },
+    {
+      "kind": 4,
+      "detail": 0,
+      "arg0": "nonzero once-only token for the exact original std::io::Error object in this invocation",
+      "arg1": 0,
+      "payload0": "empty",
+      "payload1": "empty"
+    }
+  ],
+  "rules": [
+    "The error packet is exactly 64 bytes and has no record ID, event count, event root or recovery checkpoint.",
+    "Every error preserves all bytes of the caller's success output. A complete success is a separate 72-byte ID32/countLE8/root32 result.",
+    "Commit phase reports only generation-journal commit progress. It never grants recovery or Witness authority and does not assert that an external owner claim had no effect.",
+    "The new mechanical I/O provider borrows the existing rusqlite Connection exclusively and retains each original Store/Io error object in the invocation context, including boxed sources.",
+    "Callback errors retain the exact original public error object, including Invalid, Owner, Store and Io causes.",
+    "An original cause is moved once only after the complete packet, kind, token and commit phase have been validated. Rejected packets leave the original cause untouched.",
+    "Capture the first failure and keep it across statement/row/provider cleanup; subsequent cleanup failures must not overwrite it.",
+    "The token is meaningful only with this synchronous invocation's live retained slot. A numeric token without its actual original object cannot manufacture an error.",
+    "The GE32 decoder must never reconstruct a previously produced Store/Io failure from text or numbers. Optional diagnostic metadata is read-only audit evidence and is not a production substitute for the original object.",
+    "No Rust business replay, extra clock/funding/claim call, restored snapshot or silent fallback may reconstruct a missing native diagnostic.",
+    "Unknown kind, reason, nonzero subtype, reserved bits, diagnostic lengths, truncated packet or trailing bytes are ABI failures, never a fabricated original Invalid reason.",
+    "No ABI field adds a path-length, record-count or total-journal-size service limit.",
+    "Error delivery requires no resize/re-execution: the fixed packet refers to the already retained original error."
+  ],
+  "original_sources": [
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs",
+      "git_blob": "3ec5b0f4e2a52df5f240ee4b8ef7ab3fb32e348e"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs",
+      "git_blob": "9e468ae38228c30f1ffeb8fa384203edd6cd9670"
+    },
+    {
+      "path": "trillionnium/crates/trnm-service-settlement/src/native_budget.rs",
+      "git_blob": "7c2efcb189f7908b8923f95207a892ae36cfe423"
+    },
+    {
+      "path": "hia/platform/task_kernel/provider.c",
+      "git_blob": "90948cfb9638f15898056c81d5394d99dc0241ca"
+    }
+  ],
+  "rust_error_source": {
+    "repository": "rusqlite/rusqlite",
+    "ref": "v0.41.1",
+    "path": "src/error.rs",
+    "git_blob": "70f213293f7d0b764fc8385161f817c71b6f6a39"
+  },
+  "classification_scope": "Structured error transport and conversion. Full native producer execution, complete original error precedence and service-envelope equivalence require separate differential qualification.",
+  "native_execution_qualified": false,
+  "production_activation": false,
+  "packet_bytes": 64,
+  "frozen_provider_audit_actions": {
+    "sqlite_errmsg": 11,
+    "sqlite_extended_errcode": 12,
+    "sqlite_column_name": 14,
+    "strerror": 24,
+    "sqlite_error_offset": 25,
+    "sqlite_errcode": 27,
+    "sqlite_errstr": 28
+  },
+  "native_codec_factory": {
+    "opcode": 12,
+    "request": "Exactly 24 bytes: selectorLE64, arg0LE64, arg1LE64. No original event payload is provided.",
+    "response": "Exactly 16 bytes: retained tokenLE64, actual retained kindLE64; first error wins.",
+    "original_codec": "borsh 1.8.1 and borsh-derive 1.8.1 from the original Cargo.lock; UTF-8 Display matches Rust 1.95.",
+    "error_kind": "std::io::ErrorKind::InvalidData",
+    "policy": "HIA alone validates bytes and selects the condition. The mechanical provider creates this new invocation-owned codec error exactly once, then GE32 moves that object. It never invokes Rust Borsh, revalidates UTF-8, or reconstructs a previously captured physical/callback cause.",
+    "selectors": [
+      {
+        "selector": 1,
+        "condition": "short input",
+        "arg0": 0,
+        "arg1": 0,
+        "message": "Unexpected length of input"
+      },
+      {
+        "selector": 2,
+        "condition": "trailing input",
+        "arg0": 0,
+        "arg1": 0,
+        "message": "Not all bytes read"
+      },
+      {
+        "selector": 3,
+        "condition": "unknown enum tag",
+        "arg0": "u8 tag",
+        "arg1": 0,
+        "message": "Unexpected variant tag: {arg0 decimal}"
+      },
+      {
+        "selector": 4,
+        "condition": "invalid Option tag",
+        "arg0": "u8 tag in 2..255",
+        "arg1": 0,
+        "message": "Invalid Option representation: {arg0 decimal}. The first byte must be 0 or 1"
+      },
+      {
+        "selector": 5,
+        "condition": "invalid UTF-8 sequence",
+        "arg0": "valid_up_to index",
+        "arg1": "sequence length in 1..3",
+        "message": "invalid utf-8 sequence of {arg1 decimal} bytes from index {arg0 decimal}"
+      },
+      {
+        "selector": 6,
+        "condition": "incomplete UTF-8 sequence",
+        "arg0": "valid_up_to index",
+        "arg1": 0,
+        "message": "incomplete utf-8 byte sequence from index {arg0 decimal}"
+      }
+    ],
+    "qualification": "Factory equivalence and retained object movement are tested against actual original Borsh errors. HIA validation, error priority and the full consumer still require native differential qualification."
+  },
+  "cleanup_error_precedence": {
+    "opcode": 13,
+    "request": "Empty. HIA has selected its primary error before requesting BeginCleanup.",
+    "response": "One LE64 zero acknowledgement.",
+    "policy": "Freeze the primary retained slot, including its absence when HIA selected a native Invalid. Later physical errors are retained separately and returned with their own token/kind; they never replace the primary or force GE32 Invalid to consume a cleanup error.",
+    "observation": "Finished separately exposes cleanup_started, secondary, entry/exit autocommit, abandoned_transaction and emergency cleanup_error. Invalid/Store/Io/Callback remain the original public failure after valid GE32 decoding. Dirty cleanup rejects success and qualification, not the already selected original cause.",
+    "original_drop_source": {
+      "repository": "rusqlite/rusqlite",
+      "ref": "v0.41.1",
+      "path": "src/transaction.rs",
+      "git_blob": "8ae3c71528fe7e4bb72dcb799fe45b43f9213b21"
+    },
+    "rollback_attempt_policy": "A normal HIA cleanup ROLLBACK is attempted once, matching original Transaction::Drop. Record the actual request before executing it; even a failed first attempt is never retried by Provider finish/Drop. Emergency rollback is restricted to an active call-created transaction for which normal rollback was not attempted. Normal/emergency attempt observations and actual connection state remain separately visible."
+  }
+}

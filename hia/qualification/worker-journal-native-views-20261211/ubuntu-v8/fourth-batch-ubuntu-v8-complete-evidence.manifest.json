@@ -1,0 +1,163 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 306485732,
+    "sha256": "07776e76db34960275250bcbff65302eaa138044a1fb4c897b00d853b082f2bb"
+  },
+  "bytes": 306485732,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/fourth-batch-v8-evidence-package-v1/fourth-batch-ubuntu-v8-complete-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 261.7801803019829,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 19,
+      "ctime_ns": 1797014389282051649,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 81586311,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 128,
+      "mtime_ns": 1797014389282051649,
+      "owner_qualification": "observations/worker-journal-next-task/qualification/qualification.json",
+      "owner_qualification_sha256": "e90fe66e70d42e27b9b27a373f7f3a081bc63253480e8b47d4fea9988c075579",
+      "owner_retained_roster_key": "retained",
+      "path": "general-worker-ubuntu2404-v8/observations/worker-journal-next-task/qualification/transactions/original/fixtures/state-no-read/state",
+      "reason": "Exact unreadable live input absent from the actual owner's declared retained-byte roster; original mode and bytes unchanged.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 19,
+      "ctime_ns": 1797014391281986704,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 81663102,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 128,
+      "mtime_ns": 1797014391281986704,
+      "owner_qualification": "observations/worker-journal-next-task/qualification/qualification.json",
+      "owner_qualification_sha256": "e90fe66e70d42e27b9b27a373f7f3a081bc63253480e8b47d4fea9988c075579",
+      "owner_retained_roster_key": "retained",
+      "path": "general-worker-ubuntu2404-v8/observations/worker-journal-next-task/qualification/transactions/native/fixtures/state-no-read/state",
+      "reason": "Exact unreadable live input absent from the actual owner's declared retained-byte roster; original mode and bytes unchanged.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1797014187923564468,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 80646682,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1797014187922741448,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "owner_qualification_sha256": "eb3275978032918abec55c6bcd2b51e888f682f7ce7ac00eb525f2d0cfc1c449",
+      "owner_retained_roster_key": "retained_files",
+      "path": "general-worker-ubuntu2404-v8/hia-observations/worker-journal-file/qualification/cases/open-mode000/original/journal",
+      "reason": "Exact unreadable live input absent from the actual owner's declared retained-byte roster; original mode and bytes unchanged.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1797014188140102746,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 80646694,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1797014188139725759,
+      "owner_qualification": "hia-observations/worker-journal-file/qualification/qualification.json",
+      "owner_qualification_sha256": "eb3275978032918abec55c6bcd2b51e888f682f7ce7ac00eb525f2d0cfc1c449",
+      "owner_retained_roster_key": "retained_files",
+      "path": "general-worker-ubuntu2404-v8/hia-observations/worker-journal-file/qualification/cases/open-mode000/native/journal",
+      "reason": "Exact unreadable live input absent from the actual owner's declared retained-byte roster; original mode and bytes unchanged.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "excluded_fixture_metadata_unchanged_after_packaging": true,
+  "hardlink_members": 212735,
+  "maximum_part_bytes": 67108864,
+  "members": 300184,
+  "members_manifest": {
+    "bytes": 2384812,
+    "path": "fourth-batch-ubuntu-v8-complete-evidence.members.json.xz",
+    "sha256": "e905fc4e60f472c66e517103630a228d6fd283cb865ef7c003cc8b0e9ead35b0"
+  },
+  "original_readable_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 60081221851,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "07776e76db34960275250bcbff65302eaa138044a1fb4c897b00d853b082f2bb",
+  "source_roots": [
+    "bootstrap-clone",
+    "bootstrap-fix",
+    "bootstrap-guarded-apply",
+    "bootstrap-regression",
+    "fourth-apply-before-v7",
+    "fourth-root-checks-before-v7",
+    "general-worker-ubuntu2404-v8",
+    "integration-review",
+    "packaging",
+    "qualified-source",
+    "v8-admission-pass",
+    "v8-admission-refusal-receipt",
+    "v8-admission-refused"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v8-complete-evidence.tar.xz.part-00",
+      "sha256": "fd33d2e59caaea43d2a89f7307deb2b49d35bc0f09e0ede32739b0ab69c808ab"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v8-complete-evidence.tar.xz.part-01",
+      "sha256": "771d5a2539ff88aa3774533130433d5776c520ee9bfd4d7ec7bae4dc10226a72"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v8-complete-evidence.tar.xz.part-02",
+      "sha256": "ecca7a2a168747d038c9d1f5fbf665b4fa4f287f5cdbf0123048b1b501844a70"
+    },
+    {
+      "bytes": 67108864,
+      "path": "fourth-batch-ubuntu-v8-complete-evidence.tar.xz.part-03",
+      "sha256": "d8dcc3b7c62e6eeaf453a8a355aad977cbcd478ac492001f499eeb8027f9de06"
+    },
+    {
+      "bytes": 38050276,
+      "path": "fourth-batch-ubuntu-v8-complete-evidence.tar.xz.part-04",
+      "sha256": "616236d2ef74e668a3df59c907a73f74ce15253cd0caca27756ce29803f05857"
+    }
+  ],
+  "unique_regular_payloads": 23787,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

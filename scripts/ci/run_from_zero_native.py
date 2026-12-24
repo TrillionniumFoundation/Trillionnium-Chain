@@ -1439,6 +1439,46 @@ def complete_confirmation_observation(doc: dict, report: dict) -> dict:
     return report
 
 
+def _last_independent_replay_attribution(replays: list, histories: list, window: int) -> dict:
+    """Bind the last measured replay to its completed fetch without conferring acceptance."""
+    result = {'status': 'unbound', 'intervals': None,
+              'scope': 'local caller timestamps only; replay wall minus caller CPU is not '
+                       'a measurement of I/O, scheduler wait, other-thread CPU or avoidable delay'}
+    if not replays:
+        return result
+    previous_call, previous_end = -1, 0
+    for item in replays:
+        index = item.get('history_call_index')
+        if (type(index) is not int or not previous_call < index < len(histories)
+                or item.get('clock_scope') !=
+                'independent verifier caller thread; wall spans all waits, CPU only this thread'):
+            return result
+        fetched = histories[index]
+        begin, fetch_end = fetched['started_ns'], fetched['ended_ns']
+        start, end = item['replay_started_ns'], item['replay_ended_ns']
+        recorded_end = item.get('history_request_ended_ns')
+        if (type(recorded_end) is not int or recorded_end != fetch_end
+                or not previous_end <= begin <= fetch_end <= start <= end
+                or fetch_end >= window or fetched.get('status') != 'ok'
+                or fetched['returned_after_window'] or fetched['returned_after_deadline']
+                or (index + 1 < len(histories) and end > histories[index + 1]['started_ns'])):
+            return result
+        previous_call, previous_end = index, end
+    wall = item['replay_wall_ns']
+    cpu = item.get('replay_thread_cpu_ns')
+    # CPU stamp endpoints differ slightly from the wall endpoints. Never clamp
+    # an incompatible sample to an apparent zero unattributed interval.
+    remainder = wall - cpu if cpu is not None and cpu <= wall else None
+    return {'status': 'bound', 'scope': result['scope'], 'history_call_index': index,
+            'replay_accepted': item['replay_accepted'], 'replay_error': item.get('replay_error'),
+            'intervals': {'fetch_wall_ns': fetch_end - begin,
+                          'between_fetch_and_replay_ns': start - fetch_end,
+                          'replay_wall_ns': wall, 'replay_calling_thread_cpu_ns': cpu,
+                          'replay_wall_minus_calling_thread_cpu_ns': remainder,
+                          'window_remaining_at_replay_start_ns': max(0, window - start),
+                          'replay_end_over_original_window_ns': max(0, end - window)}}
+
+
 def summarize_confirmation_report(path: Path, *, observation_version: int = 2) -> dict:
     """Describe both passing and failing original reports; never confer authority.
 
@@ -1557,6 +1597,9 @@ def summarize_confirmation_report(path: Path, *, observation_version: int = 2) -
                               'failed_or_late_wall': distribution(failures),
                               'calling_thread_cpu': distribution(cpus, missing_cpu),
                               'known_calling_thread_cpu_sum_ns': sum(cpus),
+                              **({'last_bound_timing': _last_independent_replay_attribution(
+                                  replays, phase['honest_history'], window)}
+                                 if observation_version == 2 else {}),
                               'cpu_scope': 'caller thread only; excludes separately owned worker CPU',
                               'native_stage_snapshots_retained': native_observed,
                               'native_stage_snapshots_missing': len(replays) - native_observed,

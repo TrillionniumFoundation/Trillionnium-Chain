@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journal-writer",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.02177491132169962,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/005.stderr.raw",
+  "stdout": {
+    "bytes": 336,
+    "sha256": "931ee937e26aa6b7d2a5af6a0cc60a0dd9d66950eb3759bb78b9b4d35c688814"
+  },
+  "stdout_path": "commands/005.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

@@ -1,0 +1,133 @@
+{
+  "actual_node15_parent_commit": null,
+  "archive_comparisons": {
+    "ack_append": {
+      "all_member_and_header_bytes_equal_implied_by_complete_archive_equality": true,
+      "complete_archive_bytes_equal": true,
+      "historical_archive": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "identity": {
+        "bytes": 294282,
+        "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+      },
+      "members": [
+        "ack-adapter.o",
+        "append-shared.o",
+        "append-policy.o",
+        "ack-encoder.o",
+        "clock-adapter.o",
+        "clock-millis.o"
+      ],
+      "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-r5/ack_append/libtrnm_worker_ack_append_hia.a"
+    },
+    "ingress_flush_update": {
+      "all_member_and_header_bytes_equal_implied_by_complete_archive_equality": true,
+      "complete_archive_bytes_equal": true,
+      "historical_archive": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "identity": {
+        "bytes": 117982,
+        "sha256": "b77dffad88636f3be907bf7f4be9dc8a082034e1771024cfdc5159707fd3975d"
+      },
+      "members": [
+        "ingress_update.o"
+      ],
+      "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-r5/ingress_flush_update/libtrnm_worker_ingress_flush_update_hia.a"
+    },
+    "log_append": {
+      "all_member_and_header_bytes_equal_implied_by_complete_archive_equality": true,
+      "complete_archive_bytes_equal": true,
+      "historical_archive": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "identity": {
+        "bytes": 87710,
+        "sha256": "4068a69b7fc770774939f4d66da0ec311dfb0728d8c592567c8833e38ebec556"
+      },
+      "members": [
+        "log-adapter.o",
+        "log-encoder.o"
+      ],
+      "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-r5/log_append/libtrnm_worker_log_append_hia.a"
+    },
+    "task_lock": {
+      "all_member_and_header_bytes_equal_implied_by_complete_archive_equality": true,
+      "complete_archive_bytes_equal": true,
+      "historical_archive": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "identity": {
+        "bytes": 51506,
+        "sha256": "8a2e8a394f8a26fe9929775785bfe1be6382434aeaa879855a54f6275fe945ce"
+      },
+      "members": [
+        "adapter.o",
+        "path-private.o"
+      ],
+      "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-r5/task_lock/libtrnm_worker_task_lock_hia.a"
+    }
+  },
+  "candidate_files": {
+    "identity": {
+      "bytes": 10393,
+      "sha256": "535167efa4d09f1b6e9e60aff4532271453b4242bd1e186e6cd43986ad5f30a4"
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-current-profiles-final-candidate-freeze-r1/candidate-files.json"
+  },
+  "candidate_inputs_and_git_administration_unchanged": true,
+  "candidate_source_count": 26,
+  "evidence_root_index": {
+    "identity": {
+      "bytes": 1500738,
+      "sha256": "218b47942d30c40c63e180b1be0bef12331ed62a03a3a23f2c0155f6698112f6"
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-current-profiles-final-candidate-freeze-r1/evidence-root-index.json"
+  },
+  "formal_same_cohort_qualification_pending": true,
+  "full_view_source_count": 3406,
+  "historical_failures_preserved": true,
+  "native_machine_archives_byte_equal": true,
+  "native_result": {
+    "identity": {
+      "bytes": 2687,
+      "sha256": "a91ea0bd39f2a963957435bd6b433db3ff21a53f90e6eda3cc1a4ec513c27c76"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-r5/result.json"
+  },
+  "ordinary_worker_or_node_executed": false,
+  "package_retirement_accepted": false,
+  "process_locale": {
+    "LANG": "C",
+    "LANGUAGE": "C",
+    "LC_ALL": "C"
+  },
+  "production_activation": false,
+  "runtime_result": {
+    "identity": {
+      "bytes": 22107,
+      "sha256": "2879dfb894dedd60bd66f454083a6f83d76a397f0a1fc8527c7438364e6e3ae6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-profiles-native-candidate-runtime-r5/result.json"
+  },
+  "runtime_summary": {
+    "identity": {
+      "bytes": 33610,
+      "sha256": "293e819b4d7bd1f2ad0a3a0dcce6f001df65ab6f13899d7253b3286a9ffda05d"
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/chain-hia-913b-current-profiles-final-candidate-freeze-r1/runtime/summary.json"
+  },
+  "schema": "trnm.worker-current-profiles.final-candidate-freeze.v1",
+  "static_consumer_scope_is_the_original_producers": true,
+  "status": "FROZEN_CANDIDATE_NATIVE_PASS",
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

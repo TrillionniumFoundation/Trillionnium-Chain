@@ -1,0 +1,441 @@
+{
+  "additional_bound_documents": 1,
+  "all_final_sources_match_execution": true,
+  "canonical_source_count": 4462,
+  "hosted_all_37": "NOT_EXECUTED",
+  "markdown_scope": "complete Bench README and evidence README; newly added sole-plan entry",
+  "markdown_targets": [
+    {
+      "document": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "target": "../../hia/qualification/bench-unicode-scope-20261210/README.md",
+      "working_file": {
+        "bytes": 4500,
+        "sha256": "ced8fb15595ad7b578057e3560ac49854dbdbb3bb492934dc78ea39cd088f478"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "trillionnium/crates/trnm-bench/src/main.rs",
+      "target": "../../../trillionnium/crates/trnm-bench/src/main.rs",
+      "working_file": {
+        "bytes": 46481,
+        "sha256": "b15def027a740d4148c4348abaa6271c1c1ff0ce7d21ac368597b4bdd5dd071a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/ENVIRONMENT.md",
+      "target": "ENVIRONMENT.md",
+      "working_file": {
+        "bytes": 11501,
+        "sha256": "ca205cdc6572f6a525c7222faa3290bd12dcdc37824c663059c849d761297d84"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/FORMATTING.md",
+      "target": "FORMATTING.md",
+      "working_file": {
+        "bytes": 2431,
+        "sha256": "7a7646a1d276f71601febc05fcdbc15a68b42fdafa4b231bd09293c0a25aa599"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/LOGARITHM.md",
+      "target": "LOGARITHM.md",
+      "working_file": {
+        "bytes": 8178,
+        "sha256": "c8763dac9f3d2bc18aad11732156a07759f9f0442c217314ef2505102338d303"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/PROFILE.md",
+      "target": "PROFILE.md",
+      "working_file": {
+        "bytes": 7026,
+        "sha256": "3742007d0b4c71a47950ea72e7bb1abc74fb4f9e1b1c8005a354d731437ff527"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/TEXT.md",
+      "target": "TEXT.md",
+      "working_file": {
+        "bytes": 2264,
+        "sha256": "64d477e1c5113bcfa8c76f3da5d6a8aeb4c7b86928c7117caf26bc08e88def1b"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/REPORT.md",
+      "target": "REPORT.md",
+      "working_file": {
+        "bytes": 8452,
+        "sha256": "0980f2ca69a34b9d3f81e40229df50ea18a87d50e8d52dcdc5abd247b59dbf93"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "unix-startup-byte-selection",
+      "resolved": "hia/src/bench/ENVIRONMENT.md",
+      "target": "ENVIRONMENT.md#unix-startup-byte-selection",
+      "working_file": {
+        "bytes": 11501,
+        "sha256": "ca205cdc6572f6a525c7222faa3290bd12dcdc37824c663059c849d761297d84"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "linux-startup-observer",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#linux-startup-observer",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "linux-no-profile-executable",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#linux-no-profile-executable",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "isolated-profile-persistence",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#isolated-profile-persistence",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/platform/bench/startup_emitter.hepta",
+      "target": "../../platform/bench/startup_emitter.hepta",
+      "working_file": {
+        "bytes": 11002,
+        "sha256": "b00452f8ed1a2bd9c6e70898fefaf39bf970e8116fde184efd3c2a9d97b1a213"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/startup_observer.hepta",
+      "target": "startup_observer.hepta",
+      "working_file": {
+        "bytes": 4515,
+        "sha256": "4e1bcfbef1f9eb6c81df943c65b662dee014f6333ac655397304efb95a5c5baa"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/platform/bench/startup_build.py",
+      "target": "../../platform/bench/startup_build.py",
+      "working_file": {
+        "bytes": 2523,
+        "sha256": "cf675209099a6dbfc66f43dc1d3d6e1b61becba4a3c8680d6e78a9d843fc38a2"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_argv_startup.py",
+      "target": "../../tests/test_bench_argv_startup.py",
+      "working_file": {
+        "bytes": 8167,
+        "sha256": "f12e062184b3cfb369248517972302845f86baee382d9439e26ec4919f1dfaf6"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/platform/bench/main_build.py",
+      "target": "../../platform/bench/main_build.py",
+      "working_file": {
+        "bytes": 20825,
+        "sha256": "41face7f054b9eeb3b1180b05f50d404cb7a97fe59a41f5eeaa59b997efb78f3"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "ordinary-classic-aggressivegreedy-fast-path",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#ordinary-classic-aggressivegreedy-fast-path",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "ordinary-footprintdesc-profile",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#ordinary-footprintdesc-profile",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "ordinary-mixed-and-hotstreak-default-policies-without-files",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#ordinary-mixed-and-hotstreak-default-policies-without-files",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "passive-classic-launcher-environment",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#passive-classic-launcher-environment",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "hot-bucket-startup-environment",
+      "resolved": "hia/src/bench/README.md",
+      "target": "#hot-bucket-startup-environment",
+      "working_file": {
+        "bytes": 54818,
+        "sha256": "0ca8928d7f3acf1cb071bb008a4b642c92e24eef3c4b2c76e60a7a546c78218a"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/main_cli.hepta",
+      "target": "main_cli.hepta",
+      "working_file": {
+        "bytes": 87014,
+        "sha256": "943f6bc70471747811af5523c027ebdb82207e1da386a8a677999ab4c564de12"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/main_diagnostics.hepta",
+      "target": "main_diagnostics.hepta",
+      "working_file": {
+        "bytes": 54888,
+        "sha256": "fe824c9c908ab2e4b73e6d3ed41d48aea23a1c008db4dc6912f218bea455daf6"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/main_diagnostics.json",
+      "target": "main_diagnostics.json",
+      "working_file": {
+        "bytes": 8520,
+        "sha256": "d51d413378220f1377b5b0a6981e5b6f50b75288fe28753259775a0e653b28c4"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "heading_anchor": "intentional-safety-correction",
+      "resolved": "hia/src/executor/README.md",
+      "target": "../executor/README.md#intentional-safety-correction",
+      "working_file": {
+        "bytes": 11956,
+        "sha256": "55185917cafbbe44b8bb6450162fbea7f2d2fa98656150f9417d8de604acf7e6"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/platform/bench/main_emitter.hepta",
+      "target": "../../platform/bench/main_emitter.hepta",
+      "working_file": {
+        "bytes": 88019,
+        "sha256": "4902c93649a580906930f20a6a6ee600e149d29213302d27d93048dd8d3b2410"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_footprint.py",
+      "target": "../../tests/test_bench_footprint.py",
+      "working_file": {
+        "bytes": 4494,
+        "sha256": "2e03b98824d68e312bd8a5cc6f185322110463331b8035d7e2c9e82e801fc127"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_main.py",
+      "target": "../../tests/test_bench_main.py",
+      "working_file": {
+        "bytes": 152682,
+        "sha256": "fbcc8632b8e8796a8ef9a7f1fda8f24ed54c82cbaf6cb7e7a7391b51ae734fe2"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": ".github/workflows/hia-bench-corrected-evidence.yml",
+      "target": "../../../.github/workflows/hia-bench-corrected-evidence.yml",
+      "working_file": {
+        "bytes": 4553,
+        "sha256": "eb3f5256679faf1280c3185efbd2289bfd90970cb09e75c4eee15cc24b9ca079"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/bench/environment.hepta",
+      "target": "environment.hepta",
+      "working_file": {
+        "bytes": 49819,
+        "sha256": "dcb24e344a36313b431c8b61b0265f657d8a91850592e628d6f6b7ffc2330d1f"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_main.py",
+      "target": "../../tests/test_bench_main.py",
+      "working_file": {
+        "bytes": 152682,
+        "sha256": "fbcc8632b8e8796a8ef9a7f1fda8f24ed54c82cbaf6cb7e7a7391b51ae734fe2"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_main.py",
+      "target": "../../tests/test_bench_main.py",
+      "working_file": {
+        "bytes": 152682,
+        "sha256": "fbcc8632b8e8796a8ef9a7f1fda8f24ed54c82cbaf6cb7e7a7391b51ae734fe2"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/src/executor/README.md",
+      "target": "../executor/README.md",
+      "working_file": {
+        "bytes": 11956,
+        "sha256": "55185917cafbbe44b8bb6450162fbea7f2d2fa98656150f9417d8de604acf7e6"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/platform/bench/build.py",
+      "target": "../../platform/bench/build.py",
+      "working_file": {
+        "bytes": 8147,
+        "sha256": "b5f14f023e4323d6b55da41759d4d008bae75847ea6000de162c0b17f638d4d4"
+      }
+    },
+    {
+      "document": "hia/src/bench/README.md",
+      "resolved": "hia/tests/test_bench_native.py",
+      "target": "../../tests/test_bench_native.py",
+      "working_file": {
+        "bytes": 34288,
+        "sha256": "1385b088da82bffc4fb2094f78dc719eedbd8c683b8870c712f77eeda1123d6c"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/report.json",
+      "target": "report.json",
+      "working_file": {
+        "bytes": 3001,
+        "sha256": "fc32fb8dd9a2ca569492c5b9c1b9511cfe648fdb11a636c57f9b1996a834b72a"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/bench-main.stderr.raw",
+      "target": "bench-main.stderr.raw",
+      "working_file": {
+        "bytes": 8386,
+        "sha256": "e4fcba82479fd975a4a36715b31e8794e39146bc3da4da33d2e73d39e570550f"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/project-boundary.stderr.raw",
+      "target": "project-boundary.stderr.raw",
+      "working_file": {
+        "bytes": 4294,
+        "sha256": "439f258e5329afa44c390c1ec0c60bfb5bf75ed5d6b4088351390e12a729e57c"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/ordinary-readback.json",
+      "target": "ordinary-readback.json",
+      "working_file": {
+        "bytes": 2229,
+        "sha256": "d6ff87215157f1762f53303e43a36585e2ea6817c5314807e57dbf32b22cfad2"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/candidate-sources.json",
+      "target": "candidate-sources.json",
+      "working_file": {
+        "bytes": 1413,
+        "sha256": "e63fcfdb073c36368787f5d90cfb874b0e32385fba5f108c17d2b2dba964fe3b"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/final-source-map.json.xz",
+      "target": "final-source-map.json.xz",
+      "working_file": {
+        "bytes": 182680,
+        "sha256": "4a52a9fd154f794dd52a53b58b5daeba87163a6c825c653eec519bbe40989966"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/raw-evidence.tar.xz",
+      "target": "raw-evidence.tar.xz",
+      "working_file": {
+        "bytes": 41170552,
+        "sha256": "4926cc7e512e5de4447985054eb054e90cb9ec662ae68f8aee4a91780446c21e"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/raw-evidence-manifest.json.xz",
+      "target": "raw-evidence-manifest.json.xz",
+      "working_file": {
+        "bytes": 764948,
+        "sha256": "9748617ab28f620084060d1d8c444d38fae943fb69c1355fdf1431ca018687d6"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/archive.json",
+      "target": "archive.json",
+      "working_file": {
+        "bytes": 607,
+        "sha256": "4efe5e26d5f8b5b330229a7474d44735217387051d04673d86b5377b845a4447"
+      }
+    },
+    {
+      "document": "hia/qualification/bench-unicode-scope-20261210/README.md",
+      "resolved": "hia/qualification/bench-unicode-scope-20261210/parent.json",
+      "target": "parent.json",
+      "working_file": {
+        "bytes": 181,
+        "sha256": "a9310b7f3ca788e7101cf07cb466c91c216dad4a07b20d2d476148cb2ad9322d"
+      }
+    }
+  ],
+  "ordinary_main_tests": 50,
+  "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "production_activation": false,
+  "project_boundary_tests": 28,
+  "status": "PASS",
+  "whole_bench_99": "NOT_EXECUTED",
+  "whole_chain_native": false
+}

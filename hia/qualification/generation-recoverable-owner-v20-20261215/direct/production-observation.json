@@ -1,0 +1,52 @@
+{
+  "actual_native_pq_and_nested_owners": true,
+  "all_error_domains_qualified": false,
+  "cases": [
+    {
+      "case": "normal",
+      "destructor_reentry": [
+        107,
+        107,
+        107,
+        107,
+        107,
+        107
+      ],
+      "physical_releases": 1,
+      "status": 0
+    },
+    {
+      "case": "readback_rejected",
+      "physical_releases": 1,
+      "status": 117
+    },
+    {
+      "case": "binding_before_readback",
+      "physical_releases": 1,
+      "status": 114
+    },
+    {
+      "case": "context_before_binding",
+      "physical_releases": 1,
+      "status": 123
+    },
+    {
+      "case": "wrong_live_key_kind",
+      "physical_releases": 1,
+      "status": 110
+    },
+    {
+      "case": "descriptor_retains",
+      "physical_releases_after_caller_close": 1,
+      "physical_releases_before_caller_close": 0,
+      "status": 199
+    }
+  ],
+  "fault_injection": false,
+  "image_sha256": "14956e0a40cc2393b5ffaf07675ba276d1e23886647b4776725e4f36c10c12e7",
+  "request_or_readback_service_qualified": false,
+  "schema": "trnm.generation-recoverable-owner-probe.v20",
+  "sealed_native_image": true,
+  "status": "PASS",
+  "whole_chain_native": false
+}

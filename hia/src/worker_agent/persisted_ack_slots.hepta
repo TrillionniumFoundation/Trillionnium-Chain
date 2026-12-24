@@ -1,0 +1,52 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_persisted_ack_slots_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  exact:usize = const() {"value":3}
+  valid:bool = compare.eq(n,exact)
+  branch valid masks(input,output) bad()
+block masks(mi:readbuf,mo:mutbuf)
+  z:usize = const() {"value":0}
+  o:usize = const() {"value":1}
+  t:usize = const() {"value":2}
+  filled:u8 = buffer.load(mi,z)
+  requested:u8 = buffer.load(mi,o)
+  present:u8 = buffer.load(mi,t)
+  all:u8 = const() {"value":3}
+  none:u8 = const() {"value":0}
+  eligible:bool = compare.lt(filled,all)
+  missing:u8 = bit.xor(filled,all)
+  request_ok:bool = compare.eq(missing,requested)
+  conflicts:u8 = bit.and(filled,present)
+  clear:bool = compare.eq(conflicts,none)
+  mask_ok:bool = compare.le(present,all)
+  v1:bool = bool.and(eligible,request_ok)
+  v2:bool = bool.and(clear,mask_ok)
+  v3:bool = bool.and(v1,v2)
+  branch v3 capacity(mo,missing,present) bad()
+block capacity(co:mutbuf,cm:u8,cp:u8)
+  extent:usize = buffer.len(co)
+  required:usize = const() {"value":3}
+  fits:bool = compare.ge(extent,required)
+  branch fits apply(co,cm,cp) short()
+block apply(ao:mutbuf,am:u8,ap:u8)
+  next:u8 = bit.xor(am,ap)
+  false_value:u8 = const() {"value":0}
+  true_value:u8 = const() {"value":1}
+  done:bool = compare.eq(next,false_value)
+  finished:u8 = select(done,true_value,false_value)
+  accept_at:usize = const() {"value":0}
+  next_at:usize = const() {"value":1}
+  done_at:usize = const() {"value":2}
+  _ = buffer.store(ao,accept_at,ap)
+  _ = buffer.store(ao,next_at,next)
+  _ = buffer.store(ao,done_at,finished)
+  pass:u32 = const() {"value":0}
+  ret(pass)
+block bad()
+  refusal:u32 = const() {"value":1}
+  ret(refusal)
+block short()
+  no_capacity:u32 = const() {"value":2}
+  ret(no_capacity)
+end

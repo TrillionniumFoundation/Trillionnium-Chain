@@ -1,0 +1,233 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_reopen_append_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  sl:usize = buffer.len(s)
+  extent:usize = const() {"value":65536}
+  good:bool = compare.eq(sl,extent)
+  branch good phase(r,s,w) reject()
+block phase(pr:readbuf,ps:mutbuf,pw:mutbuf)
+  z:u64 = const() {"value":0}
+  p:u64 = call(ps,z) {"function":"cp_get"}
+  first:bool = compare.eq(p,z)
+  branch first proof(pr,ps,pw) continuation(pr,ps,p)
+block proof(hr:readbuf,hs:mutbuf,hw:mutbuf)
+  proved:bool = call(hr,hw) {"function":"gca_proof"}
+  branch proved start(hr,hs) reject()
+block start(sr:readbuf,ss:mutbuf)
+  n:usize = buffer.len(sr)
+  min:usize = const() {"value":222}
+  max:usize = const() {"value":17116}
+  lo:bool = compare.ge(n,min)
+  hi:bool = compare.le(n,max)
+  fit:bool = bool.and(lo,hi)
+  branch fit check_extent(sr,ss,n) reject()
+block check_extent(er:readbuf,es:mutbuf,en:usize)
+  lp:u64 = const() {"value":212}
+  payload_len:u64 = call(er,lp) {"function":"tr_read"}
+  pmin:u64 = const() {"value":1}
+  pmax:u64 = const() {"value":16384}
+  low:bool = compare.ge(payload_len,pmin)
+  high:bool = compare.le(payload_len,pmax)
+  valid:bool = bool.and(low,high)
+  branch valid file_extent(er,es,en,payload_len) reject()
+block file_extent(fr:readbuf,fs:mutbuf,fn0:usize,fp:u64)
+  header:u64 = const() {"value":220}
+  file:u64 = int.add.wrap(header,fp)
+  total:u64 = int.cast(fn0) {"mode":"wrap"}
+  present:bool = compare.lt(file,total)
+  plen:u64 = int.sub.wrap(total,file)
+  max_path:u64 = const() {"value":512}
+  bounded:bool = compare.le(plen,max_path)
+  path_ok:bool = bool.and(present,bounded)
+  branch path_ok sequences(fr,fs,file,plen) reject()
+block sequences(qr:readbuf,qs:mutbuf,qfile:u64,qp:u64)
+  old_at:u64 = const() {"value":132}
+  new_at:u64 = const() {"value":172}
+  prior:u64 = call(qr,old_at) {"function":"tr_read"}
+  fresh:u64 = call(qr,new_at) {"function":"tr_read"}
+  max_i:u64 = const() {"value":9223372036854775807}
+  one_i:u64 = const() {"value":1}
+  old_ok:bool = compare.lt(prior,max_i)
+  next:u64 = int.add.wrap(prior,one_i)
+  equals:bool = compare.eq(next,fresh)
+  permit:bool = bool.and(old_ok,equals)
+  tail_at:usize = int.cast(qfile) {"mode":"wrap"}
+  tail_count:usize = int.cast(qp) {"mode":"wrap"}
+  end_at:usize = int.add.wrap(tail_at,tail_count)
+  branch permit scan(qr,qs,qfile,qp,tail_at,end_at) reject()
+block scan(xr:readbuf,xs:mutbuf,xf:u64,xn:u64,xi:usize,xe:usize)
+  byte:u8 = buffer.load(xr,xi)
+  nul:u8 = const() {"value":0}
+  clean:bool = compare.ne(byte,nul)
+  branch clean advance(xr,xs,xf,xn,xi,xe) reject()
+block advance(ar:readbuf,as0:mutbuf,af:u64,an:u64,ai:usize,ae:usize)
+  stride:usize = const() {"value":1}
+  next_byte:usize = int.add.wrap(ai,stride)
+  done:bool = compare.eq(next_byte,ae)
+  branch done stage_path(ar,as0,af,an) scan(ar,as0,af,an,next_byte,ae)
+block stage_path(or0:readbuf,os:mutbuf,of:u64,op:u64)
+  z0:u64 = const() {"value":0}
+  base:u64 = const() {"value":20480}
+  _capture:u64 = call(or0,z0,os,base,of) {"function":"cp_copy"}
+  method:u64 = const() {"value":256}
+  reserved:u64 = const() {"value":264}
+  path_at:u64 = const() {"value":280}
+  extent_at:u64 = const() {"value":32}
+  _mode:u64 = call(os,method,z0) {"function":"cp_put"}
+  _reserved:u64 = call(os,reserved,z0) {"function":"cp_put"}
+  _extent:u64 = call(os,extent_at,op) {"function":"cp_put"}
+  _native_path:u64 = call(or0,of,os,path_at,op) {"function":"cp_copy"}
+  n_slot:u64 = const() {"value":60008}
+  path_shadow:u64 = const() {"value":60016}
+  _saved_n:u64 = call(os,n_slot,op) {"function":"cp_put"}
+  _saved_path:u64 = call(or0,of,os,path_shadow,op) {"function":"cp_copy"}
+  stat_start:u64 = const() {"value":40}
+  pending:u32 = call(os,stat_start,op) {"function":"gsp_issue"}
+  ret(pending)
+block continuation(cr:readbuf,cs:mutbuf,cp:u64)
+  stat_phase:u64 = const() {"value":40}
+  filesystem:bool = compare.ge(cp,stat_phase)
+  reopen_base:u64 = const() {"value":100}
+  new_reader:bool = compare.ge(cp,reopen_base)
+  branch new_reader readback(cr,cs,cp) writing(cr,cs,cp,filesystem)
+block writing(jr:readbuf,js:mutbuf,jp:u64,jf:bool)
+  branch jf inspect(jr,js,jp) response(jr,js,jp)
+block readback(kr:readbuf,ks:mutbuf,kp:u64)
+  code:u32 = call(kr,ks,kp) {"function":"gra_read"}
+  ret(code)
+block inspect(ir:readbuf,is:mutbuf,ip:u64)
+  observation:u32 = call(ir,is,ip) {"function":"gfa_stat"}
+  ret(observation)
+block response(rr:readbuf,rs:mutbuf,rp:u64)
+  response_len:usize = buffer.len(rr)
+  min_r:usize = const() {"value":24}
+  fit_r:bool = compare.eq(response_len,min_r)
+  branch fit_r write_close(rr,rs,rp,response_len) reject()
+block write_close(zr:readbuf,zs:mutbuf,zp:u64,zn:usize)
+  write_close_phase:u64 = const() {"value":34}
+  writer_finished:bool = compare.eq(zp,write_close_phase)
+  branch writer_finished fresh_open(zr,zs,zn) take(zr,zs,zp,zn)
+block fresh_open(vr:readbuf,vs:mutbuf,vn:usize)
+  reopened:u32 = call(vr,vs,vn) {"function":"gra_open"}
+  ret(reopened)
+block take(tr:readbuf,ts:mutbuf,tp:u64,tn:usize)
+  ans:u32 = call(tr,ts,tp,tn) {"function":"gsa_responses"}
+  ret(ans)
+block reject()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+end
+
+fn gra_open(r:readbuf,s:mutbuf,n:usize) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,n:usize)
+  zero:u64 = const() {"value":0}
+  closed:bool = call(r,n,zero) {"function":"gso_status"}
+  branch closed prepare(s,zero) bad()
+block prepare(ps:mutbuf,pz:u64)
+  initial_handle:u64 = const() {"value":32}
+  statement:u64 = const() {"value":40}
+  selected:u64 = const() {"value":48}
+  pending:u64 = const() {"value":56}
+  _handle:u64 = call(ps,initial_handle,pz) {"function":"cp_put"}
+  _stmt:u64 = call(ps,statement,pz) {"function":"cp_put"}
+  _selected:u64 = call(ps,selected,pz) {"function":"cp_put"}
+  _pending:u64 = call(ps,pending,pz) {"function":"cp_put"}
+  pin_source:u64 = const() {"value":20480}
+  pin_dest:u64 = const() {"value":64}
+  pin_size:u64 = const() {"value":32}
+  _pin:u64 = call(ps,pin_source,pin_dest,pin_size) {"function":"cp_wcopy"}
+  path_n_save:u64 = const() {"value":60008}
+  path_source:u64 = const() {"value":60016}
+  path_n:u64 = call(ps,path_n_save) {"function":"cp_get"}
+  path_dest:u64 = const() {"value":272}
+  _path:u64 = call(ps,path_source,path_dest,path_n) {"function":"cp_wcopy"}
+  flags:u64 = const() {"value":16777217}
+  flags_at:u64 = const() {"value":256}
+  width_at:u64 = const() {"value":264}
+  _flags:u64 = call(ps,flags_at,flags) {"function":"cp_put"}
+  _width:u64 = call(ps,width_at,path_n) {"function":"cp_put"}
+  header:u64 = const() {"value":16}
+  extent:u64 = int.add.wrap(header,path_n)
+  start:u64 = const() {"value":101}
+  open_op:u64 = const() {"value":2}
+  issued:u32 = call(ps,start,open_op,extent) {"function":"gso_issue"}
+  ret(issued)
+block bad()
+  failure:u32 = const() {"value":100}
+  ret(failure)
+end
+
+fn gra_read(r:readbuf,s:mutbuf,p:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,p:u64)
+  n:usize = buffer.len(r)
+  min:usize = const() {"value":24}
+  good:bool = compare.ge(n,min)
+  branch good phase(r,s,p,n) bad()
+block phase(pr:readbuf,ps:mutbuf,pp:u64,pn:usize)
+  base:u64 = const() {"value":100}
+  local:u64 = int.sub.wrap(pp,base)
+  last:u64 = const() {"value":23}
+  finished:bool = compare.eq(local,last)
+  branch finished final_close(pr,ps,pn) next(pr,ps,local,pn)
+block next(nr:readbuf,ns:mutbuf,np:u64,nn:usize)
+  result:u32 = call(nr,ns,np,nn) {"function":"gso_response"}
+  pending:u32 = const() {"value":198}
+  proceed:bool = compare.eq(result,pending)
+  branch proceed lift(ns,result) bad()
+block lift(ls:mutbuf,lr:u32)
+  slot:u64 = const() {"value":0}
+  stage:u64 = call(ls,slot) {"function":"cp_get"}
+  offset:u64 = const() {"value":100}
+  lifted:u64 = int.add.wrap(stage,offset)
+  _save:u64 = call(ls,slot,lifted) {"function":"cp_put"}
+  ret(lr)
+block final_close(cr:readbuf,cs:mutbuf,cn:usize)
+  zero:u64 = const() {"value":0}
+  closed:bool = call(cr,cn,zero) {"function":"gso_status"}
+  branch closed match_meta(cs) bad()
+block match_meta(ms:mutbuf)
+  observed:u64 = const() {"value":4096}
+  committed:u64 = const() {"value":20480}
+  exact_prefix:u64 = const() {"value":132}
+  same_meta:bool = call(ms,observed,committed,exact_prefix) {"function":"gra_same"}
+  branch same_meta match_head(ms) bad()
+block match_head(hs:mutbuf)
+  head:u64 = const() {"value":4228}
+  candidate:u64 = const() {"value":20652}
+  width:u64 = const() {"value":40}
+  same_head:bool = call(hs,head,candidate,width) {"function":"gra_same"}
+  branch same_head publish(hs,width) bad()
+block publish(us:mutbuf,uw:u64)
+  published:u64 = const() {"value":24}
+  _size:u64 = call(us,published,uw) {"function":"cp_put"}
+  success:u32 = const() {"value":0}
+  ret(success)
+block bad()
+  refusal:u32 = const() {"value":100}
+  ret(refusal)
+end
+
+fn gra_same(s:mutbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(s:mutbuf,a:u64,b:u64,n:u64)
+  jump compare(s,a,b,n)
+block compare(cs:mutbuf,ca:u64,cb:u64,cn:u64)
+  aa:usize = int.cast(ca) {"mode":"wrap"}
+  bb:usize = int.cast(cb) {"mode":"wrap"}
+  actual:u8 = buffer.load(cs,aa)
+  expected:u8 = buffer.load(cs,bb)
+  equal:bool = compare.eq(actual,expected)
+  branch equal advance(cs,ca,cb,cn) bad()
+block advance(xs:mutbuf,xa:u64,xb:u64,xn:u64)
+  one:u64 = const() {"value":1}
+  at:u64 = int.add.wrap(xa,one)
+  bt:u64 = int.add.wrap(xb,one)
+  left:u64 = int.sub.wrap(xn,one)
+  done:bool = compare.eq(xn,one)
+  branch done good() compare(xs,at,bt,left)
+block good()
+  true0:bool = const() {"value":true}
+  ret(true0)
+block bad()
+  false0:bool = const() {"value":false}
+  ret(false0)
+end

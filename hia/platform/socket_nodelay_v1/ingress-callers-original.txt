@@ -1,0 +1,45 @@
+original lines 1101-1107
+    wire: &[u8],
+) -> Result<Option<Hash>> {
+    // Multi-frame challenge negotiation must not inherit delayed small-packet writes.
+    stream.set_nodelay(true)?;
+    let profile = if matches!(request, Request::Submit { .. }) {
+        let hello = AdmissionHello {
+            schema: ADMISSION_HELLO_SCHEMA.into(),
+
+original lines 1125-1131
+                    .filter(|remaining| !remaining.is_zero())
+                    .ok_or("FRAME_DEADLINE")?;
+                *stream = TcpStream::connect_timeout(&stream.peer_addr()?, remaining)?;
+                stream.set_nodelay(true)?;
+                continue;
+            }
+            let ready: AdmissionReady =
+
+original lines 1928-1934
+                            .socket_connections += 1;
+                        socket.set_nonblocking(false)?;
+                        if admission.is_some() {
+                            socket.set_nodelay(true)?;
+                        }
+                        socket.set_read_timeout(Some(Duration::from_secs(5)))?;
+                        socket.set_write_timeout(Some(Duration::from_secs(5)))?;
+
+original lines 2321-2327
+
+pub fn call(address: SocketAddr, request: &Request) -> Result<Value> {
+    let mut stream = TcpStream::connect_timeout(&address, Duration::from_secs(5))?;
+    stream.set_nodelay(true)?;
+    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
+    stream.set_write_timeout(Some(Duration::from_secs(5)))?;
+    write_frame(&mut stream, &serde_json::to_vec(request)?)?;
+
+original lines 4080-4086
+                    ensure(Instant::now() < server_deadline, "TEST_ACCEPT_DEADLINE")?;
+                    match listener.accept() {
+                        Ok((stream, _)) => {
+                            stream.set_nodelay(true)?;
+                            return Ok(stream);
+                        }
+                        Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
+

@@ -1,0 +1,21 @@
+{
+  "schema": "q24-existing-rust-residual-extraction-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "revision": "e82bf2fd860385d5ec6f52e61a7fc568a2372c8f",
+  "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+  "git_blob": "fae23a5317b94977a315d3be374514c365a5c662",
+  "full_source_sha256": "71e2529ed9f0e991fa3c8c780bed06e514c8b7aef907aacd1d1a571d6b5fde6a",
+  "exact_block_sha256": "300c4054e4c7070c1e192b39c43135e9d0df398498b0345af5753b812a559544",
+  "block_start_marker": "    let coefficient = |h: &CellHeadV1,",
+  "block_end_marker_excluded": "    let maximum = residuals.iter()",
+  "oracle_source_sha256": "4c2e919eabc4945e7d3af11771b3f051411f52a2e803947d14c0794bac4284d1",
+  "scope": "Exact existing checked integer residual-construction block only. Test adapters bypass owner bindings and assemble artificial moment columns. No gap-certificate authority or PSD assertion.",
+  "published_equivalent_source": {
+    "revision": "490a882379046996601a99d3c3b807f75becd921",
+    "path": "codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+    "git_blob": "fae23a5317b94977a315d3be374514c365a5c662",
+    "sha256": "71e2529ed9f0e991fa3c8c780bed06e514c8b7aef907aacd1d1a571d6b5fde6a",
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/490a882379046996601a99d3c3b807f75becd921/codex-rs/hepta-neuron/src/cell_head_ridge_certificate.rs",
+    "note": "Link repair only; original local e82 source identity and execution receipts remain unchanged; exact same file blob."
+  }
+}

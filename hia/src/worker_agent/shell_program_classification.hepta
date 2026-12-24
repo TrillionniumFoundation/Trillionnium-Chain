@@ -1,0 +1,140 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_shell_program_v1
+fn f0(path:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(path:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(path)
+  jump skip(path,n)
+block skip(si:readbuf,sn:usize)
+  sz:usize = const() {"value":0}
+  empty:bool = compare.eq(sn,sz)
+  branch empty allowed() tail(si,sn)
+block tail(ti:readbuf,tn:usize)
+  tone:usize = const() {"value":1}
+  end_at:usize = int.sub.wrap(tn,tone)
+  last:u8 = buffer.load(ti,end_at)
+  sep:u8 = const() {"value":47}
+  trailing_slash:bool = compare.eq(last,sep)
+  branch trailing_slash skip(ti,end_at) component(ti,tn,tn)
+block component(ci:readbuf,ce:usize,cp:usize)
+  cz:usize = const() {"value":0}
+  begin:bool = compare.eq(cp,cz)
+  branch begin candidate(ci,cz,ce) segment_byte(ci,ce,cp)
+block segment_byte(bi:readbuf,be:usize,bp:usize)
+  bone:usize = const() {"value":1}
+  previous:usize = int.sub.wrap(bp,bone)
+  observed:u8 = buffer.load(bi,previous)
+  slash:u8 = const() {"value":47}
+  delimiter:bool = compare.eq(observed,slash)
+  branch delimiter candidate(bi,bp,be) component(bi,be,previous)
+block candidate(di:readbuf,ds:usize,de:usize)
+  extent:usize = int.sub.wrap(de,ds)
+  done:usize = const() {"value":1}
+  is_single:bool = compare.eq(extent,done)
+  branch is_single check_one(di,ds) route_length(di,ds,extent)
+block check_one(oi:readbuf,os:usize)
+  oc:u8 = buffer.load(oi,os)
+  dot:u8 = const() {"value":46}
+  is_dot:bool = compare.eq(oc,dot)
+  branch is_dot skip(oi,os) allowed()
+block route_length(ri:readbuf,rs:usize,rn:usize)
+  lo:usize = const() {"value":2}
+  short_limit:usize = const() {"value":5}
+  too_short:bool = compare.lt(rn,lo)
+  branch too_short allowed() route_upper(ri,rs,rn,short_limit)
+block route_upper(ui:readbuf,us:usize,un:usize,uh:usize)
+  short:bool = compare.lt(un,uh)
+  branch short start_short(ui,us,un) route_long(ui,us,un)
+block route_long(li:readbuf,ls:usize,ln:usize)
+  ten:usize = const() {"value":10}
+  long:bool = compare.eq(ln,ten)
+  branch long start_power(li,ls) allowed()
+block start_short(ai:readbuf,as_:usize,an:usize)
+  aword:u64 = const() {"value":0}
+  amode:u32 = const() {"value":0}
+  jump fold(ai,as_,an,aword,amode)
+block start_power(pi:readbuf,ps:usize)
+  five:usize = const() {"value":5}
+  pword:u64 = const() {"value":0}
+  pmode:u32 = const() {"value":1}
+  jump fold(pi,ps,five,pword,pmode)
+block fold(fi:readbuf,fp:usize,fn_:usize,fw:u64,fm:u32)
+  raw:u8 = buffer.load(fi,fp)
+  lower_bit:u8 = const() {"value":32}
+  folded:u8 = bit.or(raw,lower_bit)
+  widened:u64 = int.cast(folded) {"mode":"wrap"}
+  base:u64 = const() {"value":256}
+  shifted:u64 = int.mul.wrap(fw,base)
+  combined:u64 = int.add.wrap(shifted,widened)
+  fone:usize = const() {"value":1}
+  next:usize = int.add.wrap(fp,fone)
+  remaining:usize = int.sub.wrap(fn_,fone)
+  fzero:usize = const() {"value":0}
+  final:bool = compare.eq(remaining,fzero)
+  branch final word_done(fi,next,combined,fm) fold(fi,next,remaining,combined,fm)
+block word_done(wi:readbuf,wp:usize,ww:u64,wm:u32)
+  prefix_mode:u32 = const() {"value":1}
+  is_prefix:bool = compare.eq(wm,prefix_mode)
+  branch is_prefix check_power(wi,wp,ww) suffix_or_short(ww,wm)
+block check_power(ki:readbuf,kp:usize,kw:u64)
+  power:u64 = const() {"value":482906432882}
+  matches_power:bool = compare.eq(kw,power)
+  branch matches_power start_shell(ki,kp) allowed()
+block start_shell(hi:readbuf,hp:usize)
+  five_more:usize = const() {"value":5}
+  hword:u64 = const() {"value":0}
+  hmode:u32 = const() {"value":2}
+  jump fold(hi,hp,five_more,hword,hmode)
+block suffix_or_short(ow:u64,om:u32)
+  mode_two:u32 = const() {"value":2}
+  suffix:bool = compare.eq(om,mode_two)
+  branch suffix check_shell(ow) check_0(ow)
+block check_shell(sw:u64)
+  shell_word:u64 = const() {"value":495672716396}
+  matches_shell:bool = compare.eq(sw,shell_word)
+  branch matches_shell forbidden() allowed()
+block check_0(word_0:u64)
+  expected_0:u64 = const() {"value":29544}
+  match_0:bool = compare.eq(word_0,expected_0)
+  branch match_0 forbidden() check_1(word_0)
+block check_1(word_1:u64)
+  expected_1:u64 = const() {"value":8024936}
+  match_1:bool = compare.eq(word_1,expected_1)
+  branch match_1 forbidden() check_2(word_1)
+block check_2(word_2:u64)
+  expected_2:u64 = const() {"value":7041896}
+  match_2:bool = compare.eq(word_2,expected_2)
+  branch match_2 forbidden() check_3(word_2)
+block check_3(word_3:u64)
+  expected_3:u64 = const() {"value":6517608}
+  match_3:bool = compare.eq(word_3,expected_3)
+  branch match_3 forbidden() check_4(word_3)
+block check_4(word_4:u64)
+  expected_4:u64 = const() {"value":6516068}
+  match_4:bool = compare.eq(word_4,expected_4)
+  branch match_4 forbidden() check_5(word_4)
+block check_5(word_5:u64)
+  expected_5:u64 = const() {"value":1650553704}
+  match_5:bool = compare.eq(word_5,expected_5)
+  branch match_5 forbidden() check_6(word_5)
+block check_6(word_6:u64)
+  expected_6:u64 = const() {"value":1684108136}
+  match_6:bool = compare.eq(word_6,expected_6)
+  branch match_6 forbidden() check_7(word_6)
+block check_7(word_7:u64)
+  expected_7:u64 = const() {"value":1952674664}
+  match_7:bool = compare.eq(word_7,expected_7)
+  branch match_7 forbidden() check_8(word_7)
+block check_8(word_8:u64)
+  expected_8:u64 = const() {"value":1718186856}
+  match_8:bool = compare.eq(word_8,expected_8)
+  branch match_8 forbidden() check_9(word_8)
+block check_9(word_9:u64)
+  expected_9:u64 = const() {"value":1886876520}
+  match_9:bool = compare.eq(word_9,expected_9)
+  branch match_9 forbidden() allowed()
+block allowed()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block forbidden()
+  no:u32 = const() {"value":1}
+  ret(no)
+end

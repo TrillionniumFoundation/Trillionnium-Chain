@@ -1,0 +1,143 @@
+{
+  "actual_candidate_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45",
+  "driver_historical": "83c8c076550ee620f63a889d5f6f14f9a3192a07",
+  "historical_driver_script": {
+    "bytes": 47782,
+    "sha256": "73c94e18183ee77a5322a6ed104be03b1dfb9207cb40bef694868427b781b596"
+  },
+  "historical_driver_tests": {
+    "bytes": 63066,
+    "sha256": "8f0d65d352e51ef156c5404da98aec39cd026e1c19db2a53756ae527eff7f19d"
+  },
+  "historical_driver_tree": "10df7a2bc3c874e028836102c2d827c8fc2a3a09",
+  "historical_input_audit": {
+    "bytes": 4243,
+    "exact_raw_bytes_and_git_blob_equal": true,
+    "pair_input_counts": {
+      "budget-before-v3": 6,
+      "pool-before-v3": 5,
+      "pool-scan-before-v2": 5
+    },
+    "path": "hia/qualification/pon-budget-pair-routing-20261224-dot/historical-input-audit.json",
+    "sha256": "9a9c0d1320f4885f6c07fc6398e83ae7f9aee28cf98d36681750aea6f8c48d6c"
+  },
+  "limitation": "Actual hosted rerun of three historical before lanes and independent historical fixed is required. The local source-pair audit and refusal controls do not constitute a native negative control or a hosted result.",
+  "native_control_denominators_unchanged": {
+    "budget-before-v3": {
+      "expected_failure": 6,
+      "expected_integration_passes": 0,
+      "expected_pass": 1,
+      "names": [
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_continues_from_real_deficit_without_new_credit",
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_keeps_original_resource_cancellation",
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_cannot_renew_original_deadline",
+        "mining::prepare_control_tests::registered_prepare_pre_cancel_keeps_error_before_material_or_parent_io",
+        "mining::prepare_control_tests::registered_prepare_cancels_inside_active_row_scan_before_execution",
+        "mining::prepare_control_tests::registered_prepare_cancels_during_inactive_ancestry_read_and_retries",
+        "mining::prepare_control_tests::registered_prepare_control_preserves_packets_errors_and_cold_commit"
+      ],
+      "required_named_library_controls": 7
+    },
+    "fixed": {
+      "expected_failure": 0,
+      "expected_integration_passes": 10,
+      "expected_pass": 21,
+      "names": [
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_continues_from_real_deficit_without_new_credit",
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_keeps_original_resource_cancellation",
+        "ingress::history_import::tests::detached_budget_controls::shared_detached_history_refill_cannot_renew_original_deadline",
+        "mining::prepare_control_tests::registered_prepare_pre_cancel_keeps_error_before_material_or_parent_io",
+        "mining::prepare_control_tests::registered_prepare_cancels_inside_active_row_scan_before_execution",
+        "mining::prepare_control_tests::registered_prepare_cancels_during_inactive_ancestry_read_and_retries",
+        "mining::prepare_control_tests::registered_prepare_control_preserves_packets_errors_and_cold_commit",
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_batch_parent_scan",
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_registered_and_legacy_prepare",
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_post_search_revalidation",
+        "mining::pool_run_control_tests::pool_run_original_deadline_interrupts_parent_scan",
+        "mining::pool_run_control_tests::pool_run_cancelled_preview_keeps_queue_without_completed_m06",
+        "mining::pool_run_control_tests::pool_run_native_and_sql_failures_survive_concurrent_stop",
+        "mining::pool_run_control_tests::pool_run_completed_packet_and_reconcile_failure_remain_durable",
+        "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_waits_for_original_free_credit_and_preserves_other_reserve",
+        "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_preserves_original_resource_and_deadline",
+        "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_denies_wait_to_unqualified_and_replayed_work",
+        "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_never_revives_refused_or_unknown_operation",
+        "ingress::public_v3::scalar_cpu::history_handoff_tests::history_writer_handoff_keeps_funded_unqualified_path_without_wait",
+        "mining::pool_reconcile_control_tests::pool_run_stop_interrupts_reconciliation_pool_rows",
+        "mining::pool_reconcile_control_tests::pool_run_deadline_interrupts_reconciliation_pool_rows"
+      ],
+      "required_named_library_controls": 21
+    },
+    "pool-before-v3": {
+      "expected_failure": 5,
+      "expected_integration_passes": 0,
+      "expected_pass": 2,
+      "names": [
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_batch_parent_scan",
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_registered_and_legacy_prepare",
+        "mining::pool_run_control_tests::pool_run_stop_interrupts_post_search_revalidation",
+        "mining::pool_run_control_tests::pool_run_original_deadline_interrupts_parent_scan",
+        "mining::pool_run_control_tests::pool_run_cancelled_preview_keeps_queue_without_completed_m06",
+        "mining::pool_run_control_tests::pool_run_native_and_sql_failures_survive_concurrent_stop",
+        "mining::pool_run_control_tests::pool_run_completed_packet_and_reconcile_failure_remain_durable"
+      ],
+      "required_named_library_controls": 7
+    },
+    "pool-scan-before-v2": {
+      "expected_failure": 2,
+      "expected_integration_passes": 0,
+      "expected_pass": 0,
+      "names": [
+        "mining::pool_reconcile_control_tests::pool_run_stop_interrupts_reconciliation_pool_rows",
+        "mining::pool_reconcile_control_tests::pool_run_deadline_interrupts_reconciliation_pool_rows"
+      ],
+      "required_named_library_controls": 2
+    }
+  },
+  "native_control_processes_started": 0,
+  "new_routing_tests": {
+    "elapsed_seconds": 0.001,
+    "failed": 0,
+    "passed": 3
+  },
+  "old_source_current_corpus_qualification": false,
+  "original_runner_refusal_tests": {
+    "elapsed_seconds": 0.971,
+    "failed": 0,
+    "original_test_bytes_equal": true,
+    "passed": 46
+  },
+  "production_activation": false,
+  "project_preflight": "PASS --dev 29 packages",
+  "retained_hosted_failure": {
+    "current_fixed": "PASS on its own current graph",
+    "error": "IDENTICAL_GROUP_TESTS_LOCK_AND_PROFILE_REQUIRED",
+    "historical_source_lanes": "three failed before native execution",
+    "not_reclassified": true,
+    "run_id": "51510173604"
+  },
+  "routing": {
+    "before_driver": "83c8c076550ee620f63a889d5f6f14f9a3192a07",
+    "current_fixed_driver": "actual event head",
+    "current_fixed_is_same_graph_historical_comparator": false,
+    "existing_matrix": [
+      "budget-before-v3",
+      "pool-before-v3",
+      "pool-scan-before-v2",
+      "fixed"
+    ],
+    "historical_fixed_driver_and_subject": "83c8c076550ee620f63a889d5f6f14f9a3192a07"
+  },
+  "routing_tests_sha256": {
+    "bytes": 5273,
+    "sha256": "c862b95f03ae12645dd7f05a29c02b1c7a3bd2d0f16e8b27de2cd4b37bdea0ec"
+  },
+  "schema": "trnm.pon-budget-v4-pair-routing-observation.v1",
+  "status": "PASS_SOURCE_ROUTING_NOT_NATIVE_EXECUTION",
+  "throughput_measured": false,
+  "whole_business_liveness_qualified": false,
+  "workflow_sha256": {
+    "bytes": 7454,
+    "sha256": "ab90eed36ae39676b52a9109fae4c8ea51b0c0e396defa801a45647a76f366d1"
+  },
+  "yaml_parse": "PASS"
+}

@@ -1,0 +1,124 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_pq_outer_envelope_v2
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  extent:usize = buffer.len(input)
+  least:usize = const() {"value":3496}
+  most:usize = const() {"value":2097153}
+  enough:bool = compare.ge(extent,least)
+  bounded:bool = compare.le(extent,most)
+  fits:bool = bool.and(enough,bounded)
+  branch fits direction(input,output,extent) wire_limit()
+block direction(r:readbuf,w:mutbuf,n:usize)
+  tag_at:usize = const() {"value":0}
+  tag:u8 = buffer.load(r,tag_at)
+  tag_last:u8 = const() {"value":5}
+  selected:bool = compare.le(tag,tag_last)
+  branch selected magic(r,w,n,tag) local_shape()
+block magic(rm:readbuf,wm:mutbuf,nm:usize,tm:u8)
+  ia:usize = const() {"value":1}
+  ib:usize = const() {"value":2}
+  ic:usize = const() {"value":3}
+  id:usize = const() {"value":4}
+  a:u8 = buffer.load(rm,ia)
+  b:u8 = buffer.load(rm,ib)
+  c:u8 = buffer.load(rm,ic)
+  d:u8 = buffer.load(rm,id)
+  ea:u8 = const() {"value":80}
+  legacy_b:u8 = const() {"value":78}
+  tls_b:u8 = const() {"value":81}
+  legacy_d:u8 = const() {"value":50}
+  tls_d:u8 = const() {"value":49}
+  legacy_end:u8 = const() {"value":1}
+  loopback_end:u8 = const() {"value":3}
+  low_bit:u8 = const() {"value":1}
+  zero_tag:u8 = const() {"value":0}
+  direction_bit:u8 = bit.and(tm,low_bit)
+  is_req:bool = compare.eq(direction_bit,zero_tag)
+  legacy:bool = compare.le(tm,legacy_end)
+  no_endpoint:bool = compare.le(tm,loopback_end)
+  eb:u8 = select(legacy,legacy_b,tls_b)
+  ed:u8 = select(legacy,legacy_d,tls_d)
+  legacy_req:u8 = const() {"value":81}
+  legacy_rsp:u8 = const() {"value":80}
+  loopback_req:u8 = const() {"value":84}
+  loopback_rsp:u8 = const() {"value":83}
+  endpoint_req:u8 = const() {"value":69}
+  endpoint_rsp:u8 = const() {"value":82}
+  legacy_c:u8 = select(is_req,legacy_req,legacy_rsp)
+  loopback_c:u8 = select(is_req,loopback_req,loopback_rsp)
+  endpoint_c:u8 = select(is_req,endpoint_req,endpoint_rsp)
+  tls_c:u8 = select(no_endpoint,loopback_c,endpoint_c)
+  ec:u8 = select(legacy,legacy_c,tls_c)
+  ok_a:bool = compare.eq(a,ea)
+  ok_b:bool = compare.eq(b,eb)
+  ok_c:bool = compare.eq(c,ec)
+  ok_d:bool = compare.eq(d,ed)
+  ok_ab:bool = bool.and(ok_a,ok_b)
+  ok_cd:bool = bool.and(ok_c,ok_d)
+  ok_magic:bool = bool.and(ok_ab,ok_cd)
+  branch ok_magic length(rm,wm,nm) wire_version()
+block length(rl:readbuf,wl:mutbuf,nl:usize)
+  prefix:usize = const() {"value":3496}
+  actual:usize = int.sub.checked(nl,prefix)
+  actual32:u32 = int.cast(actual) {"mode":"wrap"}
+  lpos0:usize = const() {"value":5}
+  loct0:u8 = buffer.load(rl,lpos0)
+  lval0:u32 = int.cast(loct0) {"mode":"wrap"}
+  lshift0:u32 = const() {"value":24}
+  lpart0:u32 = int.shl.checked(lval0,lshift0)
+  lpos1:usize = const() {"value":6}
+  loct1:u8 = buffer.load(rl,lpos1)
+  lval1:u32 = int.cast(loct1) {"mode":"wrap"}
+  lshift1:u32 = const() {"value":16}
+  lpart1:u32 = int.shl.checked(lval1,lshift1)
+  lpos2:usize = const() {"value":7}
+  loct2:u8 = buffer.load(rl,lpos2)
+  lval2:u32 = int.cast(loct2) {"mode":"wrap"}
+  lshift2:u32 = const() {"value":8}
+  lpart2:u32 = int.shl.checked(lval2,lshift2)
+  lpos3:usize = const() {"value":8}
+  loct3:u8 = buffer.load(rl,lpos3)
+  lval3:u32 = int.cast(loct3) {"mode":"wrap"}
+
+  lab:u32 = bit.or(lpart0,lpart1)
+  lcd:u32 = bit.or(lpart2,lval3)
+  declared:u32 = bit.or(lab,lcd)
+  sized:bool = compare.eq(declared,actual32)
+  branch sized capacity(rl,wl) wire_limit()
+block capacity(rc:readbuf,wc:mutbuf)
+  size:usize = buffer.len(wc)
+  four:usize = const() {"value":4}
+  sufficient:bool = compare.ge(size,four)
+  branch sufficient publish(rc,wc) short()
+block publish(rp:readbuf,wp:mutbuf)
+  rpos0:usize = const() {"value":8}
+  wpos0:usize = const() {"value":0}
+  oct0:u8 = buffer.load(rp,rpos0)
+  _ = buffer.store(wp,wpos0,oct0)
+  rpos1:usize = const() {"value":7}
+  wpos1:usize = const() {"value":1}
+  oct1:u8 = buffer.load(rp,rpos1)
+  _ = buffer.store(wp,wpos1,oct1)
+  rpos2:usize = const() {"value":6}
+  wpos2:usize = const() {"value":2}
+  oct2:u8 = buffer.load(rp,rpos2)
+  _ = buffer.store(wp,wpos2,oct2)
+  rpos3:usize = const() {"value":5}
+  wpos3:usize = const() {"value":3}
+  oct3:u8 = buffer.load(rp,rpos3)
+  _ = buffer.store(wp,wpos3,oct3)
+  success:u32 = const() {"value":0}
+  ret(success)
+block wire_limit()
+  wire_limit_code:u32 = const() {"value":100}
+  ret(wire_limit_code)
+block wire_version()
+  wire_version_code:u32 = const() {"value":101}
+  ret(wire_version_code)
+block short()
+  short_code:u32 = const() {"value":102}
+  ret(short_code)
+block local_shape()
+  local_shape_code:u32 = const() {"value":103}
+  ret(local_shape_code)
+end

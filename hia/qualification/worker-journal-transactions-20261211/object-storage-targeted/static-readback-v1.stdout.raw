@@ -1,0 +1,16 @@
+INDEPENDENT_RETAINED_READBACK_PASS
+ARCHIVE_WRITTEN 189004296
+
+Traceback (most recent call last):
+  File "/home/qq/trnm-chain-c70609a5/journal-object-storage-patch-v1/seal_packet.py", line 180, in <module>
+    stream=tar.extractfile(member);digest=hashlib.sha256();length=0
+  File "/usr/lib/python3.14/tarfile.py", line 2604, in extractfile
+    return self.extractfile(self._find_link_target(tarinfo))
+                            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/usr/lib/python3.14/tarfile.py", line 2984, in _find_link_target
+    member = self._getmember(linkname, tarinfo=limit, normalize=True)
+  File "/usr/lib/python3.14/tarfile.py", line 2945, in _getmember
+    if name == member_name:
+       ^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+

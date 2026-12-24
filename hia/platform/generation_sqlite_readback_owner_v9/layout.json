@@ -1,0 +1,38 @@
+{
+  "state_bytes": 65536,
+  "work_bytes": 1328,
+  "snapshot_bytes": 1048576,
+  "leaf_work_bytes": 1328,
+  "leaf_input_bytes": 544,
+  "response_bytes": 16408,
+  "source_bytes": 684,
+  "buffer_offsets": {
+    "state": 0,
+    "work": 65536,
+    "snapshot": 66864,
+    "leaf_work": 1115440,
+    "leaf_input": 1116768,
+    "response": 1117312,
+    "source": 1133720
+  },
+  "buffer_total": 1134404,
+  "state_offsets": {
+    "phase": 0,
+    "action": 8,
+    "request_length": 16,
+    "publication_length": 24,
+    "result": 32,
+    "snapshot_length": 40,
+    "actual_count_root": 128,
+    "captured_request": 256,
+    "leaf_request": 4096,
+    "candidate": 8192
+  },
+  "candidate_min": 720,
+  "candidate_max": 6221,
+  "max_leaf_calls": 196640,
+  "max_owner_calls": 2,
+  "gr8_core_sha256": "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b",
+  "gr8_row_sha256": "5a84bf353a4b21423a7e8870faaf0f201508a768a760e49964d955f0262c8392",
+  "max_provider_request": 1544
+}

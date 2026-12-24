@@ -1,0 +1,350 @@
+{
+  "all_eight_original_event_tags": true,
+  "bound_source_count": 53,
+  "checkout_head": "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+  "direct_selfhost_observed_streams_equal": true,
+  "frozen_v4_source_commit": "19e2d770576b0cd4fe9d9060b4a6493c88f92667",
+  "immutable_carrier_isa_sha256": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3",
+  "kind": "derived index, raw receipts retained separately",
+  "native_invocations": 52,
+  "new_hia_files": 2,
+  "new_hia_functions": 13,
+  "normal_sha256": "7b0def21b135c4430d4955f6c98468833410fd965b38e527ae1b6e14c29a0d9f",
+  "original_cold_replay_after_every_native_event": true,
+  "original_failed_attempt_retained": true,
+  "original_full_qualification": false,
+  "original_public_bind_cancel_parity": true,
+  "plain_observed_hia_machine_text_equal": true,
+  "preflight_exit_code": 0,
+  "production_node_qualified": false,
+  "profiles": [
+    {
+      "artifact_sha256": "4f0c1fa0a9175aaad325770a14297739dfa4529c147c11cb21c40e420ee78818",
+      "build_receipt_sha256": "db62b2a9fa1c3489bf7b9b2e793fab4ecae674cbdf4ff5176559bd67a4ba84ce",
+      "carrier_readback": {
+        "complete_text_equal_after_exact_relocations": true,
+        "relocations": 14,
+        "runtime_c_carrier": false,
+        "targets": [
+          "calloc",
+          "free",
+          "memcpy",
+          "memset",
+          "trnm_generation_owner_v7_append",
+          "trnm_generation_owner_v7_snapshot",
+          "trnm_generation_owner_v7_step",
+          "trnm_task_provider",
+          "trnm_task_provider_free",
+          "trnm_task_provider_new",
+          "trnm_task_provider_reset"
+        ],
+        "text_bytes": 1189,
+        "text_sha256": "8bf38af0aac2a7439dc0810cbb8d8aa266484aaef81013c719317d015c04fc7f"
+      },
+      "observer_readback": null,
+      "profile": "direct-plain"
+    },
+    {
+      "artifact_sha256": "b31353923ee2cff7603fda8dce97c6288a6bfce4228209e4939a4de3e2869343",
+      "build_receipt_sha256": "11490bafc99a657b28ee3a4fa9d81bc9dbf9761736b4c895b15edb12540e5cc6",
+      "carrier_readback": {
+        "complete_text_equal_after_exact_relocations": true,
+        "relocations": 15,
+        "runtime_c_carrier": false,
+        "targets": [
+          "calloc",
+          "free",
+          "memcpy",
+          "memset",
+          "trnm_generation_owner_v3_observe",
+          "trnm_generation_owner_v7_append",
+          "trnm_generation_owner_v7_snapshot",
+          "trnm_generation_owner_v7_step",
+          "trnm_task_provider",
+          "trnm_task_provider_free",
+          "trnm_task_provider_new",
+          "trnm_task_provider_reset"
+        ],
+        "text_bytes": 1226,
+        "text_sha256": "c61450911ccef650fdd3d97ab34dc9f04fe33fe7bfe5db8c9e725a5e31b3c7ef"
+      },
+      "observer_readback": {
+        "calls": [
+          {
+            "offset": 21,
+            "target": "getenv"
+          },
+          {
+            "offset": 81,
+            "target": "strtoul"
+          },
+          {
+            "offset": 108,
+            "target": "_exit"
+          },
+          {
+            "offset": 117,
+            "target": "__stack_chk_fail"
+          },
+          {
+            "offset": 404,
+            "target": "write"
+          },
+          {
+            "offset": 414,
+            "target": "__errno_location"
+          },
+          {
+            "offset": 429,
+            "target": "_exit"
+          },
+          {
+            "offset": 464,
+            "target": "getpid"
+          },
+          {
+            "offset": 476,
+            "target": "kill"
+          },
+          {
+            "offset": 490,
+            "target": "_exit"
+          },
+          {
+            "offset": 529,
+            "target": "__errno_location"
+          },
+          {
+            "offset": 552,
+            "target": "read"
+          },
+          {
+            "offset": 584,
+            "target": "_exit"
+          },
+          {
+            "offset": 598,
+            "target": "_exit"
+          },
+          {
+            "offset": 603,
+            "target": "__stack_chk_fail"
+          }
+        ],
+        "compiler_profile": {
+          "functions": [
+            {
+              "compare_offset": 45,
+              "failure_call_offset": 116,
+              "function": "option",
+              "load_offset": 4,
+              "stack_slot": 8
+            },
+            {
+              "compare_offset": 330,
+              "failure_call_offset": 602,
+              "function": "trnm_generation_owner_v3_observe",
+              "load_offset": 158,
+              "stack_slot": 56
+            }
+          ],
+          "guarded_text_sha256": "b5f002289345ed8a15216d742ca98575cec1a5f0b54a69af5bf42b0213f987c1",
+          "name": "gcc15-linux-x86_64-fs28-two-functions-v1",
+          "stack_guard_import": true
+        },
+        "complete_text_equal_after_exact_relocations": true,
+        "linked_text_sha256": "0a0739bee1ef79bde656bddc96c3f4e36b723698b5cf577ce72a65f9ca79f9dd",
+        "object_text_sha256": "b5f002289345ed8a15216d742ca98575cec1a5f0b54a69af5bf42b0213f987c1",
+        "option_strings": [
+          "TRNM_GHO_GATE_ACTION",
+          "TRNM_GHO_GATE_FD",
+          "TRNM_GHO_GATE_PHASE",
+          "TRNM_GHO_KILL_ACTION",
+          "TRNM_GHO_KILL_PHASE",
+          "TRNM_GHO_TRACE_FD"
+        ],
+        "test_observer_only": true,
+        "text_bytes": 607
+      },
+      "profile": "direct-observed"
+    },
+    {
+      "artifact_sha256": "5e7b9fa29a45f733467b30f9c0469cca37e28f497f72de3a5d7369432c168b4f",
+      "build_receipt_sha256": "1e048fda37fb40c4963ddb6f0f0286086c9687c492a442dfccfcee7a4981f5b3",
+      "carrier_readback": {
+        "complete_text_equal_after_exact_relocations": true,
+        "relocations": 14,
+        "runtime_c_carrier": false,
+        "targets": [
+          "calloc",
+          "free",
+          "memcpy",
+          "memset",
+          "trnm_generation_owner_v7_append",
+          "trnm_generation_owner_v7_snapshot",
+          "trnm_generation_owner_v7_step",
+          "trnm_task_provider",
+          "trnm_task_provider_free",
+          "trnm_task_provider_new",
+          "trnm_task_provider_reset"
+        ],
+        "text_bytes": 1189,
+        "text_sha256": "8bf38af0aac2a7439dc0810cbb8d8aa266484aaef81013c719317d015c04fc7f"
+      },
+      "observer_readback": null,
+      "profile": "selfhost-plain"
+    },
+    {
+      "artifact_sha256": "6ce0635d57d7e387f9a87d9f95cb97344bd0603be3b47871ac81251131568299",
+      "build_receipt_sha256": "0b84daa25feeecf2d58dfdd291f76d31eb790fd6649bce5eaf263e1b6ce0c5c9",
+      "carrier_readback": {
+        "complete_text_equal_after_exact_relocations": true,
+        "relocations": 15,
+        "runtime_c_carrier": false,
+        "targets": [
+          "calloc",
+          "free",
+          "memcpy",
+          "memset",
+          "trnm_generation_owner_v3_observe",
+          "trnm_generation_owner_v7_append",
+          "trnm_generation_owner_v7_snapshot",
+          "trnm_generation_owner_v7_step",
+          "trnm_task_provider",
+          "trnm_task_provider_free",
+          "trnm_task_provider_new",
+          "trnm_task_provider_reset"
+        ],
+        "text_bytes": 1226,
+        "text_sha256": "c61450911ccef650fdd3d97ab34dc9f04fe33fe7bfe5db8c9e725a5e31b3c7ef"
+      },
+      "observer_readback": {
+        "calls": [
+          {
+            "offset": 21,
+            "target": "getenv"
+          },
+          {
+            "offset": 81,
+            "target": "strtoul"
+          },
+          {
+            "offset": 108,
+            "target": "_exit"
+          },
+          {
+            "offset": 117,
+            "target": "__stack_chk_fail"
+          },
+          {
+            "offset": 404,
+            "target": "write"
+          },
+          {
+            "offset": 414,
+            "target": "__errno_location"
+          },
+          {
+            "offset": 429,
+            "target": "_exit"
+          },
+          {
+            "offset": 464,
+            "target": "getpid"
+          },
+          {
+            "offset": 476,
+            "target": "kill"
+          },
+          {
+            "offset": 490,
+            "target": "_exit"
+          },
+          {
+            "offset": 529,
+            "target": "__errno_location"
+          },
+          {
+            "offset": 552,
+            "target": "read"
+          },
+          {
+            "offset": 584,
+            "target": "_exit"
+          },
+          {
+            "offset": 598,
+            "target": "_exit"
+          },
+          {
+            "offset": 603,
+            "target": "__stack_chk_fail"
+          }
+        ],
+        "compiler_profile": {
+          "functions": [
+            {
+              "compare_offset": 45,
+              "failure_call_offset": 116,
+              "function": "option",
+              "load_offset": 4,
+              "stack_slot": 8
+            },
+            {
+              "compare_offset": 330,
+              "failure_call_offset": 602,
+              "function": "trnm_generation_owner_v3_observe",
+              "load_offset": 158,
+              "stack_slot": 56
+            }
+          ],
+          "guarded_text_sha256": "b5f002289345ed8a15216d742ca98575cec1a5f0b54a69af5bf42b0213f987c1",
+          "name": "gcc15-linux-x86_64-fs28-two-functions-v1",
+          "stack_guard_import": true
+        },
+        "complete_text_equal_after_exact_relocations": true,
+        "linked_text_sha256": "8b47509d3e87d5090be913a46770a466b57431ffab3edc2b9cad36ecffcb473f",
+        "object_text_sha256": "b5f002289345ed8a15216d742ca98575cec1a5f0b54a69af5bf42b0213f987c1",
+        "option_strings": [
+          "TRNM_GHO_GATE_ACTION",
+          "TRNM_GHO_GATE_FD",
+          "TRNM_GHO_GATE_PHASE",
+          "TRNM_GHO_KILL_ACTION",
+          "TRNM_GHO_KILL_PHASE",
+          "TRNM_GHO_TRACE_FD"
+        ],
+        "test_observer_only": true,
+        "text_bytes": 607
+      },
+      "profile": "selfhost-observed"
+    }
+  ],
+  "provider_build_receipt_sha256": "d247cc0c77278822b68fdd8d6134821e459339905714bda5caff0a7affccf36a",
+  "provider_origin": "fresh_build",
+  "provider_sha256": "34ff9eef20e123dc3870231a70136bf47092e24d086c4871fb62c91f8b3514c7",
+  "runtime_c_carrier": false,
+  "rust_owner_retired": false,
+  "scope": "bounded ordinary existing-journal component acceptance",
+  "sources": {
+    "hia/platform/generation_sqlite_owner_v7/README.md": "c73e01adf537360169902e9376f3d0556b0b0406cccf0125a70cbb6c589feb5b",
+    "hia/platform/generation_sqlite_owner_v7/api.h": "4a55e63d9af8509e161781938ce9b39cb05ecb10d0f72234a0562e7203d4e335",
+    "hia/platform/generation_sqlite_owner_v7/authoring/generate_carrier.py": "4bb8d9a4af9aea1819897cf4ab2e9c22aa622c5d8a7522400232a90809ca7960",
+    "hia/platform/generation_sqlite_owner_v7/binding.json": "3e8a838e71dfd71f5f0240c7de5302d0fa1db1d101e5a233271687c5b2f032e6",
+    "hia/platform/generation_sqlite_owner_v7/binding.py": "4ac12bb934b8f3555fc3b9cb098f7cf8daa3d5d12555f3960cd6dba395289339",
+    "hia/platform/generation_sqlite_owner_v7/build.py": "445635b71d434f6a2da2faa34c7cad4e8c174d3ee713a19fdcb7e4a271a6c68c",
+    "hia/platform/generation_sqlite_owner_v7/carrier_emitter.hepta": "894d5a621a30dc537d237d931507d19c4729d678f53b878d4b0617137af3f6c0",
+    "hia/platform/generation_sqlite_owner_v7/carrier_linux_x64.S": "6fd81862caced32771593bd56250b44c96c400a9c8441ed820f6325b36c14de3",
+    "hia/platform/generation_sqlite_owner_v7/carrier_observed_emitter.hepta": "26e9dee12fa0c5f39c1a623e87dc560606300e0180712ad2ca0e1bcb787990b5",
+    "hia/platform/generation_sqlite_owner_v7/component-fragment.json": "08cb156cc04cd60b259dc1e75a78006d89b30b72202871cce78d92ef19318159",
+    "hia/platform/generation_sqlite_owner_v7/emission.py": "c650a893df7b72c2e38a76b64ccfd3b3617bca8632988cde0345c6bfa480ca1b",
+    "hia/platform/generation_sqlite_owner_v7/emit_host.py": "c7fd0e0aa7412a8e46960101eadd50a634bd2153bd25897fc5aab8793725861a",
+    "hia/platform/generation_sqlite_owner_v7/exports.map": "45a52168d6a2e65acb60604c700a1c868d7caec5ad4454c1305dfd651dccd07c",
+    "hia/platform/generation_sqlite_owner_v7/fixture_host.py": "5d5e5ceb3cba4d872a666f3c4c238d27c4df458be512d4a3cb08ed0a4be7fca9",
+    "hia/platform/generation_sqlite_owner_v7/foundation-fragment.json": "b518823d647e9fb60544637109965cc7700f34f9e6fe692bbc456ba2666b41f9",
+    "hia/platform/generation_sqlite_owner_v7/link_readback.py": "e66cf0c936d145570c6523807f84c61bee0f3b621c7a1fa373427ab8fe48664e",
+    "hia/platform/generation_sqlite_owner_v7/observer_readback.py": "05cfdb2ed9023b7ca5321e50ec7603aeee54359f58ef1639cc8b1f961f2794ed",
+    "hia/platform/generation_sqlite_owner_v7/qualify.py": "c4c0e86d06c3f234fb74ce3d8c6c827325b7a6b4cbdf6be0c4e08c3d3723a68d",
+    "hia/tests/test_settlement_generation_sqlite_owner_v7.py": "2968ab23e9b5bda1932859a9db1227123d40f68bd02c872e4884f9a960b08573"
+  },
+  "status": "PASS"
+}

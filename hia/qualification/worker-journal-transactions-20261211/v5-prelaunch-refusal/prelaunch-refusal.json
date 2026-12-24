@@ -1,0 +1,19 @@
+{
+  "actual_docker_code": 1,
+  "actual_docker_stderr": "error: no such object: trnm-c70609a5-general-worker-ubuntu2404-v4\n",
+  "actual_docker_stdout": "[]\n",
+  "corrected_check": "Exact exit1/empty JSON list/normalized diagnostic; no ownership or source guard removed",
+  "native_tests_started": false,
+  "original_files": {
+    "campaign.py": "5bc517490cc3741c212c73f82fe7d8aa5ecf9683f3707b5bcb428bbb9bc4effa",
+    "host-declared-source-before.json": "a1af18ab9352f77080f722d74febcacf95673a70aeea3420bf0332806789d59b",
+    "host-source-before.json": "b1feda2503dbe0d4ebcdc639f471e2b88e857c41f07c5d5a840a34b6792a8150"
+  },
+  "original_job_exit_code": 1,
+  "original_job_id": "1a265ad22d1-10ced-98a8",
+  "original_job_terminal_confirmed": true,
+  "owned_containers_observed": [],
+  "reason": "Case-sensitive Docker absence diagnostic parser rejected lowercase error: no such object",
+  "source_mutated": false,
+  "status": "PRELAUNCH_REFUSAL"
+}

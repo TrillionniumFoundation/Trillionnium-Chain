@@ -1,0 +1,485 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_node_init_schema_validation_v1
+fn f0(i:readbuf,o:mutbuf,s:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,s:mutbuf)
+  count:usize = buffer.len(i)
+  exact:usize = const() {"value":384}
+  same:bool = compare.eq(count,exact)
+  branch same shape(i,o) invalid()
+block shape(si:readbuf,so:mutbuf)
+  valid:bool = call(si) {"function":"ns_shape"}
+  branch valid capacity(si,so) invalid()
+block capacity(ci:readbuf,co:mutbuf)
+  available:usize = buffer.len(co)
+  needed:usize = const() {"value":72}
+  fits:bool = compare.ge(available,needed)
+  branch fits emit(ci,co) short()
+block emit(ei:readbuf,eo:mutbuf)
+  status:u32 = call(ei,eo) {"function":"ns_emit"}
+  ret(status)
+block invalid()
+  bad:u32 = const() {"value":4294967295}
+  ret(bad)
+block short()
+  small:u32 = const() {"value":4294967294}
+  ret(small)
+end
+
+fn ns_shape(i:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf)
+  p0:usize = const() {"value":0}
+  p4:usize = const() {"value":4}
+  p6:usize = const() {"value":6}
+  p2:usize = const() {"value":2}
+  magic:u64 = call(i,p0,p4) {"function":"ns_read"}
+  reserved:u64 = call(i,p6,p2) {"function":"ns_read"}
+  wanted:u64 = const() {"value":827741006}
+  zero:u64 = const() {"value":0}
+  correct_magic:bool = compare.eq(magic,wanted)
+  clean:bool = compare.eq(reserved,zero)
+  header:bool = bool.and(correct_magic,clean)
+  branch header tag(i) refused()
+block tag(ti:readbuf)
+  t4:usize = const() {"value":4}
+  t5:usize = const() {"value":5}
+  t8:usize = const() {"value":8}
+  t320:usize = const() {"value":320}
+  op:u8 = buffer.load(ti,t4)
+  flag:u8 = buffer.load(ti,t5)
+  phase:u64 = call(ti,t320,t8) {"function":"ns_read"}
+  z8:u8 = const() {"value":0}
+  first:bool = compare.eq(op,z8)
+  branch first begin(ti,flag) continue_tag(ti,op,flag,phase)
+block begin(bi:readbuf,bf:u8)
+  one:u8 = const() {"value":1}
+  flag_ok:bool = compare.le(bf,one)
+  b24:usize = const() {"value":24}
+  b384:usize = const() {"value":384}
+  rest_zero:bool = call(bi,b24,b384) {"function":"ns_zero"}
+  begin_ok:bool = bool.and(flag_ok,rest_zero)
+  ret(begin_ok)
+block continue_tag(qi:readbuf,qt:u8,qf:u8,qp:u64)
+  qone:u8 = const() {"value":1}
+  qzero:u8 = const() {"value":0}
+  no_flag:bool = compare.eq(qf,qzero)
+  branch no_flag entry_tag(qi,qt,qp,qone) refused()
+block entry_tag(ri:readbuf,rt:u8,rp:u64,rone:u8)
+  entry_op:bool = compare.eq(rt,rone)
+  branch entry_op entry_state(ri,rp) chunk_tag(ri,rt,rp)
+block entry_state(ei:readbuf,ep:u64)
+  phase_one:u64 = const() {"value":1}
+  entry_phase:bool = compare.eq(ep,phase_one)
+  e8:usize = const() {"value":8}
+  e16:usize = const() {"value":16}
+  e32:usize = const() {"value":32}
+  e328:usize = const() {"value":328}
+  e336:usize = const() {"value":336}
+  e384:usize = const() {"value":384}
+  count_bound:bool = call(ei,e8,e328,e8) {"function":"ns_equal"}
+  observation_start:bool = call(ei,e16,e32) {"function":"ns_zero"}
+  state_start:bool = call(ei,e336,e384) {"function":"ns_zero"}
+  entry_a:bool = bool.and(entry_phase,count_bound)
+  entry_b:bool = bool.and(observation_start,state_start)
+  entry_ok:bool = bool.and(entry_a,entry_b)
+  branch entry_ok chunk(ei) refused()
+block chunk_tag(ci:readbuf,ct:u8,cp:u64)
+  two8:u8 = const() {"value":2}
+  two64:u64 = const() {"value":2}
+  is_chunk:bool = compare.eq(ct,two8)
+  chunk_phase:bool = compare.eq(cp,two64)
+  c8:usize = const() {"value":8}
+  c16:usize = const() {"value":16}
+  c24:usize = const() {"value":24}
+  c32:usize = const() {"value":32}
+  c40:usize = const() {"value":40}
+  c48:usize = const() {"value":48}
+  c56:usize = const() {"value":56}
+  c328:usize = const() {"value":328}
+  state_matches:bool = call(ci,c8,c328,c56) {"function":"ns_equal"}
+  key_lengths_reachable:bool = call(ci,c32,c40,c8) {"function":"ns_equal"}
+  value_lengths_reachable:bool = call(ci,c48,c56,c8) {"function":"ns_equal"}
+  lengths_reachable:bool = bool.and(key_lengths_reachable,value_lengths_reachable)
+  state_key:u64 = call(ci,c16,c8) {"function":"ns_read"}
+  state_value:u64 = call(ci,c24,c8) {"function":"ns_read"}
+  c0:u64 = const() {"value":0}
+  key_started:bool = compare.gt(state_key,c0)
+  value_started:bool = compare.gt(state_value,c0)
+  advanced:bool = bool.or(key_started,value_started)
+  chunk_a:bool = bool.and(is_chunk,chunk_phase)
+  chunk_b:bool = bool.and(state_matches,advanced)
+  chunk_c:bool = bool.and(chunk_b,lengths_reachable)
+  chunk_ok:bool = bool.and(chunk_a,chunk_c)
+  branch chunk_ok chunk(ci) refused()
+block chunk(ki:readbuf)
+  k8:usize = const() {"value":8}
+  k16:usize = const() {"value":16}
+  k24:usize = const() {"value":24}
+  k32:usize = const() {"value":32}
+  k40:usize = const() {"value":40}
+  k48:usize = const() {"value":48}
+  k56:usize = const() {"value":56}
+  remaining:u64 = call(ki,k8,k8) {"function":"ns_read"}
+  ko:u64 = call(ki,k16,k8) {"function":"ns_read"}
+  vo:u64 = call(ki,k24,k8) {"function":"ns_read"}
+  ck:u64 = call(ki,k32,k8) {"function":"ns_read"}
+  ek:u64 = call(ki,k40,k8) {"function":"ns_read"}
+  cv:u64 = call(ki,k48,k8) {"function":"ns_read"}
+  ev:u64 = call(ki,k56,k8) {"function":"ns_read"}
+  nonzero:u64 = const() {"value":1}
+  have_entry:bool = compare.ge(remaining,nonzero)
+  ck_bound:bool = compare.le(ko,ck)
+  ek_bound:bool = compare.le(ko,ek)
+  cv_bound:bool = compare.le(vo,cv)
+  ev_bound:bool = compare.le(vo,ev)
+  keys_bound:bool = bool.and(ck_bound,ek_bound)
+  values_bound:bool = bool.and(cv_bound,ev_bound)
+  bounds:bool = bool.and(keys_bound,values_bound)
+  safe:bool = bool.and(have_entry,bounds)
+  branch safe padding(ki,ko,vo,ck,ek,cv,ev) refused()
+block padding(pi:readbuf,pk:u64,pv:u64,pck:u64,pek:u64,pcv:u64,pev:u64)
+  ckr:u64 = int.sub.wrap(pck,pk)
+  ekr:u64 = int.sub.wrap(pek,pk)
+  cvr:u64 = int.sub.wrap(pcv,pv)
+  evr:u64 = int.sub.wrap(pev,pv)
+  base_ck:usize = const() {"value":64}
+  base_ek:usize = const() {"value":128}
+  base_cv:usize = const() {"value":192}
+  base_ev:usize = const() {"value":256}
+  ck_pad:bool = call(pi,base_ck,ckr) {"function":"ns_pad"}
+  ek_pad:bool = call(pi,base_ek,ekr) {"function":"ns_pad"}
+  cv_pad:bool = call(pi,base_cv,cvr) {"function":"ns_pad"}
+  ev_pad:bool = call(pi,base_ev,evr) {"function":"ns_pad"}
+  offsets_ok:bool = call(pk,pv,pck,pcv) {"function":"ns_offsets"}
+  keys_pad:bool = bool.and(ck_pad,ek_pad)
+  values_pad:bool = bool.and(cv_pad,ev_pad)
+  all_pad:bool = bool.and(keys_pad,values_pad)
+  canonical:bool = bool.and(all_pad,offsets_ok)
+  ret(canonical)
+block refused()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ns_zero(i:readbuf,start:usize,end_at:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,start:usize,end_at:usize)
+  done:bool = compare.eq(start,end_at)
+  branch done accepted() byte(i,start,end_at)
+block byte(bi:readbuf,ba:usize,be:usize)
+  value:u8 = buffer.load(bi,ba)
+  zero:u8 = const() {"value":0}
+  clean:bool = compare.eq(value,zero)
+  branch clean advance(bi,ba,be) refused()
+block advance(ai:readbuf,aa:usize,ae:usize)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(aa,one)
+  finished:bool = compare.eq(next,ae)
+  branch finished accepted() byte(ai,next,ae)
+block accepted()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block refused()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ns_pad(i:readbuf,base:usize,remaining:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,base:usize,remaining:u64)
+  limit:u64 = const() {"value":64}
+  full:bool = compare.ge(remaining,limit)
+  branch full accepted() partial(i,base,remaining)
+block partial(pi:readbuf,pb:usize,pr:u64)
+  used:usize = int.cast(pr) {"mode":"wrap"}
+  width:usize = const() {"value":64}
+  start:usize = int.add.wrap(pb,used)
+  end_at:usize = int.add.wrap(pb,width)
+  clean:bool = call(pi,start,end_at) {"function":"ns_zero"}
+  ret(clean)
+block accepted()
+  yes:bool = const() {"value":true}
+  ret(yes)
+end
+
+fn ns_min(a:u64,b:u64) -> (u64) effects(trap) entry(entry)
+block entry(a:u64,b:u64)
+  first:bool = compare.le(a,b)
+  branch first left(a) right(b)
+block left(la:u64)
+  ret(la)
+block right(rb:u64)
+  ret(rb)
+end
+
+fn ns_offsets(ko:u64,vo:u64,kl:u64,vl:u64) -> (bool) effects(trap) entry(entry)
+block entry(ko:u64,vo:u64,kl:u64,vl:u64)
+  key_max:bool = compare.ge(ko,vo)
+  branch key_max check(ko,vo,kl,vl,ko) check(ko,vo,kl,vl,vo)
+block check(ck:u64,cv:u64,cl:u64,dl:u64,cursor:u64)
+  width:u64 = const() {"value":64}
+  chunks:u64 = int.div.checked(cursor,width)
+  aligned_cursor:u64 = int.mul.wrap(chunks,width)
+  aligned:bool = compare.eq(aligned_cursor,cursor)
+  want_k:u64 = call(cursor,cl) {"function":"ns_min"}
+  want_v:u64 = call(cursor,dl) {"function":"ns_min"}
+  key_position:bool = compare.eq(ck,want_k)
+  value_position:bool = compare.eq(cv,want_v)
+  key_left:bool = compare.lt(ck,cl)
+  value_left:bool = compare.lt(cv,dl)
+  unfinished:bool = bool.or(key_left,value_left)
+  zero:u64 = const() {"value":0}
+  empty_key:bool = compare.eq(cl,zero)
+  empty_value:bool = compare.eq(dl,zero)
+  empty_entry:bool = bool.and(empty_key,empty_value)
+  can_compare:bool = bool.or(unfinished,empty_entry)
+  positions:bool = bool.and(key_position,value_position)
+  progress:bool = bool.and(aligned,can_compare)
+  valid:bool = bool.and(positions,progress)
+  ret(valid)
+end
+
+fn ns_equal(i:readbuf,a:usize,b:usize,count:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:usize,b:usize,count:usize)
+  zero:usize = const() {"value":0}
+  empty:bool = compare.eq(count,zero)
+  branch empty accepted() byte(i,a,b,count)
+block byte(bi:readbuf,ba:usize,bb:usize,bn:usize)
+  left:u8 = buffer.load(bi,ba)
+  right:u8 = buffer.load(bi,bb)
+  same:bool = compare.eq(left,right)
+  branch same advance(bi,ba,bb,bn) refused()
+block advance(ai:readbuf,aa:usize,ab:usize,an:usize)
+  one:usize = const() {"value":1}
+  finished:bool = compare.eq(an,one)
+  branch finished accepted() again(ai,aa,ab,an)
+block again(gi:readbuf,ga:usize,gb:usize,gn:usize)
+  step:usize = const() {"value":1}
+  next_a:usize = int.add.wrap(ga,step)
+  next_b:usize = int.add.wrap(gb,step)
+  remaining:usize = int.sub.wrap(gn,step)
+  jump byte(gi,next_a,next_b,remaining)
+block accepted()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block refused()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn ns_next(offset:u64,length:u64) -> (u64) effects(trap) entry(entry)
+block entry(offset:u64,length:u64)
+  remaining:u64 = int.sub.wrap(length,offset)
+  width:u64 = const() {"value":64}
+  consumed:u64 = call(remaining,width) {"function":"ns_min"}
+  next:u64 = int.add.wrap(offset,consumed)
+  ret(next)
+end
+
+fn ns_emit(i:readbuf,o:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf)
+  p4:usize = const() {"value":4}
+  tag:u8 = buffer.load(i,p4)
+  zero8:u8 = const() {"value":0}
+  is_begin:bool = compare.eq(tag,zero8)
+  branch is_begin begin(i,o) chunk(i,o)
+block begin(bi:readbuf,bo:mutbuf)
+  b8:usize = const() {"value":8}
+  b16:usize = const() {"value":16}
+  current_count:u64 = call(bi,b8,b8) {"function":"ns_read"}
+  expected_count:u64 = call(bi,b16,b8) {"function":"ns_read"}
+  empty:u64 = const() {"value":0}
+  is_empty:bool = compare.eq(current_count,empty)
+  branch is_empty intent(bi,bo) count(bo,current_count,expected_count)
+block intent(ti:readbuf,to:mutbuf)
+  t5:usize = const() {"value":5}
+  marker:u8 = buffer.load(ti,t5)
+  t1:u8 = const() {"value":1}
+  allowed:bool = compare.eq(marker,t1)
+  branch allowed initialize(to) intent_required(to)
+block count(co:mutbuf,cc:u64,ce:u64)
+  same_count:bool = compare.eq(cc,ce)
+  branch same_count next_entry(co,cc) mismatch(co)
+block initialize(io:mutbuf)
+  init_tag:u64 = const() {"value":0}
+  init_status:u32 = call(io,init_tag) {"function":"ns_terminal"}
+  ret(init_status)
+block intent_required(ro:mutbuf)
+  intent_tag:u64 = const() {"value":2}
+  intent_status:u32 = call(ro,intent_tag) {"function":"ns_terminal"}
+  ret(intent_status)
+block chunk(ki:readbuf,ko:mutbuf)
+  k8:usize = const() {"value":8}
+  k16:usize = const() {"value":16}
+  k24:usize = const() {"value":24}
+  k32:usize = const() {"value":32}
+  k40:usize = const() {"value":40}
+  k48:usize = const() {"value":48}
+  k56:usize = const() {"value":56}
+  remaining:u64 = call(ki,k8,k8) {"function":"ns_read"}
+  key_offset:u64 = call(ki,k16,k8) {"function":"ns_read"}
+  value_offset:u64 = call(ki,k24,k8) {"function":"ns_read"}
+  current_key:u64 = call(ki,k32,k8) {"function":"ns_read"}
+  expected_key:u64 = call(ki,k40,k8) {"function":"ns_read"}
+  current_value:u64 = call(ki,k48,k8) {"function":"ns_read"}
+  expected_value:u64 = call(ki,k56,k8) {"function":"ns_read"}
+  key_length_same:bool = compare.eq(current_key,expected_key)
+  value_length_same:bool = compare.eq(current_value,expected_value)
+  lengths_same:bool = bool.and(key_length_same,value_length_same)
+  branch lengths_same bytes(ki,ko,remaining,key_offset,value_offset,current_key,current_value) mismatch(ko)
+block bytes(yi:readbuf,yo:mutbuf,yr:u64,yk:u64,yv:u64,yl:u64,yd:u64)
+  width:usize = const() {"value":64}
+  ck_base:usize = const() {"value":64}
+  ek_base:usize = const() {"value":128}
+  cv_base:usize = const() {"value":192}
+  ev_base:usize = const() {"value":256}
+  same_key:bool = call(yi,ck_base,ek_base,width) {"function":"ns_equal"}
+  same_value:bool = call(yi,cv_base,ev_base,width) {"function":"ns_equal"}
+  same_bytes:bool = bool.and(same_key,same_value)
+  branch same_bytes advance(yi,yo,yr,yk,yv,yl,yd) mismatch(yo)
+block advance(ai:readbuf,ao:mutbuf,ar:u64,ak:u64,av:u64,al:u64,ad:u64)
+  after_key:u64 = call(ak,al) {"function":"ns_next"}
+  after_value:u64 = call(av,ad) {"function":"ns_next"}
+  key_unfinished:bool = compare.lt(after_key,al)
+  value_unfinished:bool = compare.lt(after_value,ad)
+  more_bytes:bool = bool.or(key_unfinished,value_unfinished)
+  branch more_bytes next_chunk(ai,ao,ar,after_key,after_value) complete_entry(ao,ar)
+block complete_entry(eo:mutbuf,er:u64)
+  one:u64 = const() {"value":1}
+  final_entry:bool = compare.eq(er,one)
+  branch final_entry existing(eo) another(eo,er)
+block another(no:mutbuf,nr:u64)
+  unit:u64 = const() {"value":1}
+  rest:u64 = int.sub.wrap(nr,unit)
+  jump next_entry(no,rest)
+block next_entry(fo:mutbuf,fr:u64)
+  entry_status:u32 = call(fo,fr) {"function":"ns_entry"}
+  ret(entry_status)
+block next_chunk(hi:readbuf,ho:mutbuf,hr:u64,hk:u64,hv:u64)
+  chunk_status:u32 = call(hi,ho,hr,hk,hv) {"function":"ns_chunk"}
+  ret(chunk_status)
+block existing(xo:mutbuf)
+  existing_tag:u64 = const() {"value":1}
+  existing_status:u32 = call(xo,existing_tag) {"function":"ns_terminal"}
+  ret(existing_status)
+block mismatch(mo:mutbuf)
+  bad_tag:u64 = const() {"value":3}
+  bad_status:u32 = call(mo,bad_tag) {"function":"ns_terminal"}
+  ret(bad_status)
+end
+
+fn ns_clear(o:mutbuf,start:usize,end_at:usize) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,start:usize,end_at:usize)
+  empty:bool = compare.eq(start,end_at)
+  branch empty done() byte(o,start,end_at)
+block byte(bo:mutbuf,ba:usize,be:usize)
+  zero:u8 = const() {"value":0}
+  _ = buffer.store(bo,ba,zero)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(ba,one)
+  finished:bool = compare.eq(next,be)
+  branch finished done() byte(bo,next,be)
+block done()
+  status:u32 = const() {"value":0}
+  ret(status)
+end
+
+fn ns_terminal(o:mutbuf,tag:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,tag:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p72:usize = const() {"value":72}
+  done:u64 = const() {"value":3}
+  wrote_tag:u32 = call(o,p0,tag) {"function":"ns_write"}
+  wrote_phase:u32 = call(o,p8,done) {"function":"ns_write"}
+  status:u32 = call(o,p16,p72) {"function":"ns_clear"}
+  ret(status)
+end
+
+fn ns_entry(o:mutbuf,remaining:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,remaining:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p72:usize = const() {"value":72}
+  action:u64 = const() {"value":4}
+  phase:u64 = const() {"value":1}
+  wrote_action:u32 = call(o,p0,action) {"function":"ns_write"}
+  wrote_phase:u32 = call(o,p8,phase) {"function":"ns_write"}
+  wrote_remaining:u32 = call(o,p16,remaining) {"function":"ns_write"}
+  status:u32 = call(o,p24,p72) {"function":"ns_clear"}
+  ret(status)
+end
+
+fn ns_chunk(i:readbuf,o:mutbuf,remaining:u64,key:u64,value:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,remaining:u64,key:u64,value:u64)
+  p0:usize = const() {"value":0}
+  p8:usize = const() {"value":8}
+  p16:usize = const() {"value":16}
+  p24:usize = const() {"value":24}
+  p32:usize = const() {"value":32}
+  p40:usize = const() {"value":40}
+  p48:usize = const() {"value":48}
+  p56:usize = const() {"value":56}
+  p64:usize = const() {"value":64}
+  current_key:u64 = call(i,p32,p8) {"function":"ns_read"}
+  expected_key:u64 = call(i,p40,p8) {"function":"ns_read"}
+  current_value:u64 = call(i,p48,p8) {"function":"ns_read"}
+  expected_value:u64 = call(i,p56,p8) {"function":"ns_read"}
+  action:u64 = const() {"value":5}
+  phase:u64 = const() {"value":2}
+  wrote_action:u32 = call(o,p0,action) {"function":"ns_write"}
+  wrote_phase:u32 = call(o,p8,phase) {"function":"ns_write"}
+  wrote_remaining:u32 = call(o,p16,remaining) {"function":"ns_write"}
+  wrote_key_offset:u32 = call(o,p24,key) {"function":"ns_write"}
+  wrote_value_offset:u32 = call(o,p32,value) {"function":"ns_write"}
+  wrote_current_key:u32 = call(o,p40,current_key) {"function":"ns_write"}
+  wrote_expected_key:u32 = call(o,p48,expected_key) {"function":"ns_write"}
+  wrote_current_value:u32 = call(o,p56,current_value) {"function":"ns_write"}
+  wrote_expected_value:u32 = call(o,p64,expected_value) {"function":"ns_write"}
+  ret(wrote_expected_value)
+end
+
+fn ns_read(i:readbuf,at:usize,width:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,at:usize,width:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  jump byte(i,at,width,zero,one)
+block byte(bi:readbuf,ba:usize,bw:usize,bv:u64,bm:u64)
+  octet:u8 = buffer.load(bi,ba)
+  value:u64 = int.cast(octet) {"mode":"wrap"}
+  part:u64 = int.mul.wrap(value,bm)
+  next:u64 = int.add.wrap(bv,part)
+  single:usize = const() {"value":1}
+  remaining:usize = int.sub.wrap(bw,single)
+  finished:bool = compare.eq(bw,single)
+  branch finished done(next) again(bi,ba,remaining,next,bm)
+block again(ai:readbuf,aa:usize,aw:usize,av:u64,am:u64)
+  step:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,step)
+  multiplier:u64 = int.mul.wrap(am,base)
+  jump byte(ai,after,aw,av,multiplier)
+block done(result:u64)
+  ret(result)
+end
+
+fn ns_write(o:mutbuf,at:usize,value:u64) -> (u32) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:usize,value:u64)
+  width:usize = const() {"value":8}
+  jump byte(o,at,value,width)
+block byte(bo:mutbuf,ba:usize,bv:u64,bw:usize)
+  octet:u8 = int.cast(bv) {"mode":"wrap"}
+  _ = buffer.store(bo,ba,octet)
+  single:usize = const() {"value":1}
+  finished:bool = compare.eq(bw,single)
+  branch finished done() again(bo,ba,bv,bw)
+block again(ao:mutbuf,aa:usize,av:u64,aw:usize)
+  one:usize = const() {"value":1}
+  base:u64 = const() {"value":256}
+  after:usize = int.add.wrap(aa,one)
+  rest:u64 = int.div.checked(av,base)
+  remaining:usize = int.sub.wrap(aw,one)
+  jump byte(ao,after,rest,remaining)
+block done()
+  success:u32 = const() {"value":0}
+  ret(success)
+end

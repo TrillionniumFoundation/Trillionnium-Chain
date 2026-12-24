@@ -1,10 +1,17 @@
 name: CodeQL exact-source analysis export
 on:
   pull_request:
+  workflow_run:
+    workflows: [CodeQL]
+    types: [completed]
   workflow_dispatch:
     inputs:
       pr_number:
         description: Same-repository open PR whose current source should be exported
+        required: true
+        type: string
+      head_sha:
+        description: Exact current PR head SHA whose completed analyses should be exported
         required: true
         type: string
 permissions:
@@ -12,18 +19,55 @@ permissions:
   security-events: read
   checks: read
   pull-requests: read
+# This exporter never uses an Actions cache. Deny the cache token's read/write
+# capability for every trigger, including dispatches in the default-branch scope.
+# Read-only GITHUB_TOKEN permissions alone do not restrict that separate token.
+cache-mode: none
 concurrency:
-  group: codeql-analysis-export-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: codeql-analysis-export-${{ github.event_name }}-${{ github.event.workflow_run.id || github.event.pull_request.number || inputs.pr_number }}
   cancel-in-progress: false
 jobs:
+  validate-exporter:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      EXPORTER_HEAD: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Checkout the exact candidate for offline exporter controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.EXPORTER_HEAD }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate candidate exporter without an API token
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$RUNNER_TEMP/codeql-exporter-source-before.json"
+          bash scripts/project-preflight.sh --audit
+          python3 scripts/test_export_codeql_analysis.py
+          python3 scripts/ci/test_codeql_retention.py
+      - name: Verify unchanged candidate exporter source
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$RUNNER_TEMP/codeql-exporter-source-after.json"
   export:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    # workflow_run is active only after this definition reaches the default
+    # branch. A candidate can be reviewed with the explicit PR/head dispatch.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'workflow_run' && github.event.workflow_run.path == 'dynamic/github-code-scanning/codeql' && github.event.workflow_run.event == 'dynamic' && github.event.workflow_run.head_repository.full_name == github.repository && startsWith(github.event.workflow_run.head_branch, 'refs/pull/') && endsWith(github.event.workflow_run.head_branch, '/head'))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
       PYTHONDONTWRITEBYTECODE: "1"
-      EXPORTER_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
-      EXPORT_PR_NUMBER: ${{ inputs.pr_number }}
+      # Completion events execute only the immutable default-branch consumer.
+      # Never checkout workflow_run.head_sha or any PR artifact in this job.
+      EXPORTER_HEAD: ${{ github.sha }}
     steps:
       - name: Reserve a fresh evidence directory
         shell: bash
@@ -45,6 +89,7 @@ jobs:
           python3 scripts/ci/verify_ci_source.py --kind head --expected-head "$EXPORTER_HEAD" --output "$OUT/exporter-source-before.json"
           bash scripts/project-preflight.sh --audit 2>&1 | tee "$OUT/preflight.log"
           python3 scripts/test_export_codeql_analysis.py 2>&1 | tee "$OUT/exporter-offline-tests.log"
+          python3 scripts/ci/test_codeql_retention.py 2>&1 | tee "$OUT/retention-offline-tests.log"
       - name: Export exact PR analyses with the existing read-only token
         env:
           GITHUB_TOKEN: ${{ github.token }}

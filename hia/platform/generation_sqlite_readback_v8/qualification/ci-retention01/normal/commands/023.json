@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+    "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+    "--repeat-public"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.0030368585139513016,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/023.stderr.raw",
+  "stdout": {
+    "bytes": 758,
+    "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+  },
+  "stdout_path": "commands/023.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 60
+}

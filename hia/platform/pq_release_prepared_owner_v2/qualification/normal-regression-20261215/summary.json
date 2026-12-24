@@ -1,0 +1,433 @@
+{
+  "actual_backends": [
+    "selfhost",
+    "direct"
+  ],
+  "actual_command_phases": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+        "cat-file",
+        "blob",
+        "19e2d770576b0cd4fe9d9060b4a6493c88f92667:hia/platform/pq_release_prepared_owner_v1/retain_normal_inputs.py"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "retainer-source",
+      "returncode": 0,
+      "seconds": 0.006857643835246563,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/retainer-source.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3365,
+        "path": "commands/retainer-source.stdout",
+        "sha256": "da055bca6ac21e4f7db6abdd992c09e95f5f34a7c4f43d2e17f289951ae055e9"
+      },
+      "timed_out": false,
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2/hia/platform/pq_release_prepared_owner_v1/retain_normal_inputs.py",
+        "--output",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/inputs"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "retain-inputs",
+      "returncode": 0,
+      "seconds": 25.1714585730806,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/retain-inputs.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 555,
+        "path": "commands/retain-inputs.stdout",
+        "sha256": "7f84d69834dc6950dcc6fbca068b1c3e48143fe39508178dbb3bcf1cc1510451"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2/hia/platform/pq_release_prepared_owner_v2/build.py",
+        "--output",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/selfhost/build",
+        "--backend",
+        "selfhost",
+        "--compiler",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/compiler/E3.elf"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "selfhost-build",
+      "returncode": 0,
+      "seconds": 13.079177084378898,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selfhost-build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 195,
+        "path": "commands/selfhost-build.stdout",
+        "sha256": "3a0e219c7b357f1f18700a6e849ba67f715f3cd815569e9d9269392a77409ddf"
+      },
+      "timed_out": false,
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2/hia/platform/pq_release_prepared_owner_v2/observe_normal.py",
+        "--library",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/selfhost/build/pq-prepared-owner-v2.so",
+        "--corpus",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/inputs/corpus.json",
+        "--original-observations",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/inputs/original",
+        "--output",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/selfhost/normal"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "selfhost-normal",
+      "returncode": 0,
+      "seconds": 0.3593835150822997,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/selfhost-normal.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 569,
+        "path": "commands/selfhost-normal.stdout",
+        "sha256": "dc79e33288bb47d82d433aa81ad8c528423c96d9209b7519a96b9546a5cb5869"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2/hia/platform/pq_release_prepared_owner_v2/build.py",
+        "--output",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/direct/build",
+        "--backend",
+        "direct"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "direct-build",
+      "returncode": 0,
+      "seconds": 10.567299677059054,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/direct-build.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 193,
+        "path": "commands/direct-build.stdout",
+        "sha256": "40edff342ff4a87cafa2eda4e2904783f759bfd2d2cd73b6b18d2e7e7e307296"
+      },
+      "timed_out": false,
+      "timeout_seconds": 900
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2/hia/platform/pq_release_prepared_owner_v2/observe_normal.py",
+        "--library",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/direct/build/pq-prepared-owner-v2.so",
+        "--corpus",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/inputs/corpus.json",
+        "--original-observations",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/inputs/original",
+        "--output",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/pq-v2-ci-run02/evidence/direct/normal"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-pq-v2-ci2",
+      "phase": "direct-normal",
+      "returncode": 0,
+      "seconds": 0.36570719443261623,
+      "status": "PASS",
+      "stderr": {
+        "bytes": 0,
+        "path": "commands/direct-normal.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 570,
+        "path": "commands/direct-normal.stdout",
+        "sha256": "07fce0a9375815038e91e83c4ad477cbc1547b7b02124a30348c5c33f74ec4cb"
+      },
+      "timed_out": false,
+      "timeout_seconds": 180
+    }
+  ],
+  "all_error_equivalence_qualified": false,
+  "archives": {
+    "hia/qualification/pq-release-bundle-v1/original-api-acc7/complete-observations.tar.gz": {
+      "bytes": 4013268,
+      "sha256": "d4dcec6735b0dcde90b75902c66f6067e5fc1db7fc5c49b88483e70ac736c9b9"
+    },
+    "hia/qualification/pq-release-bundle-v1/runtime-acc7/complete-native-and-normal.tar.gz": {
+      "bytes": 2012249,
+      "sha256": "3de6d056bfdef0c8f03ccc8e2bbcf645f0b125a501b0f4a64f1f99149fa20c35"
+    }
+  },
+  "backends": {
+    "direct": {
+      "authored_isa_emitted_by_hia": true,
+      "bound_build_inputs": 66,
+      "bound_normal_sources": 5,
+      "build_receipt": {
+        "bytes": 288451,
+        "sha256": "6bfaee2702b0e935612825a8a9f86212960524975e7ceaf8503a665f51ef0fd1"
+      },
+      "build_status": "LINKED_NOT_EXECUTED",
+      "c_runtime_bridges_linked": false,
+      "compiled_hia_units": 20,
+      "executed_hia_emitters": 6,
+      "exports": 112,
+      "image": {
+        "bytes": 2031112,
+        "sha256": "0cd4794f7cc00feb157868e425ad4f4bf1112941ee1f26ff0813ad13f6b337c5"
+      },
+      "imports": [
+        "abort",
+        "calloc",
+        "free",
+        "malloc",
+        "memcmp",
+        "memcpy",
+        "memset"
+      ],
+      "native_compiled": true,
+      "native_object_identities": {
+        "bundle_bridge": {
+          "bytes": 6744,
+          "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+        },
+        "lifetime": {
+          "bytes": 5480,
+          "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+        }
+      },
+      "normal": {
+        "all_error_equivalence_qualified": false,
+        "cache_immutable_through_accepts": true,
+        "complete_last_owner_leak_qualification": false,
+        "complete_original_gate": false,
+        "constant_time_qualified": false,
+        "fresh_original_rust_execution": false,
+        "generation_bound_cache_rotation": true,
+        "independent_cache_recovery_equal": true,
+        "live_public_handles_remaining": 0,
+        "normal_inputs_only": true,
+        "normal_shared_initial_handle_drop_observation": true,
+        "normal_shared_map_refcount_and_cache_binding_observation": true,
+        "ordinary_accepted": 2,
+        "original_native_recoveries": 1,
+        "production_activation": false,
+        "public_return_projections_compared": 7,
+        "public_states_compared": 10,
+        "retained_original_public_api_comparison": true,
+        "retirement_accepted": false,
+        "root_return_projections_compared": 1,
+        "root_rotations": 1,
+        "same_call_accepted": 5,
+        "shared_material_cache_reuse_executed": false,
+        "shared_material_reference_observations": [
+          3,
+          2,
+          1
+        ],
+        "signature_execution": true,
+        "status": "NORMAL_DOMAIN_PASS",
+        "whole_owner_gate": false
+      },
+      "normal_receipt": {
+        "bytes": 34589,
+        "sha256": "de4cbd0b2ca7c8e3f4a11129b8dea0cb93aca39875fe1bd6388b971098200ae0"
+      },
+      "normal_rows": 10
+    },
+    "selfhost": {
+      "authored_isa_emitted_by_hia": true,
+      "bound_build_inputs": 67,
+      "bound_normal_sources": 5,
+      "build_receipt": {
+        "bytes": 175696,
+        "sha256": "ff251c877892087637a8466dd9d37f2ffded72107a3cec38cdbfc7ca049f8908"
+      },
+      "build_status": "LINKED_NOT_EXECUTED",
+      "c_runtime_bridges_linked": false,
+      "compiled_hia_units": 20,
+      "executed_hia_emitters": 6,
+      "exports": 112,
+      "image": {
+        "bytes": 1930408,
+        "sha256": "ee3c685efd5d527871a3b83685221390aeeec104911d6a6f22e906e5aace2ec4"
+      },
+      "imports": [
+        "calloc",
+        "free",
+        "malloc",
+        "memcmp",
+        "memcpy"
+      ],
+      "native_compiled": true,
+      "native_object_identities": {
+        "bundle_bridge": {
+          "bytes": 6744,
+          "sha256": "acd2ef4c4888ae655f2210b2d96e9f11aeb460a2a542316ed3a827e6069f97ad"
+        },
+        "lifetime": {
+          "bytes": 5480,
+          "sha256": "87507299c709da18380290a4caf44fc2e8523f20e758dab86fba2da89dd5884e"
+        }
+      },
+      "normal": {
+        "all_error_equivalence_qualified": false,
+        "cache_immutable_through_accepts": true,
+        "complete_last_owner_leak_qualification": false,
+        "complete_original_gate": false,
+        "constant_time_qualified": false,
+        "fresh_original_rust_execution": false,
+        "generation_bound_cache_rotation": true,
+        "independent_cache_recovery_equal": true,
+        "live_public_handles_remaining": 0,
+        "normal_inputs_only": true,
+        "normal_shared_initial_handle_drop_observation": true,
+        "normal_shared_map_refcount_and_cache_binding_observation": true,
+        "ordinary_accepted": 2,
+        "original_native_recoveries": 1,
+        "production_activation": false,
+        "public_return_projections_compared": 7,
+        "public_states_compared": 10,
+        "retained_original_public_api_comparison": true,
+        "retirement_accepted": false,
+        "root_return_projections_compared": 1,
+        "root_rotations": 1,
+        "same_call_accepted": 5,
+        "shared_material_cache_reuse_executed": false,
+        "shared_material_reference_observations": [
+          3,
+          2,
+          1
+        ],
+        "signature_execution": true,
+        "status": "NORMAL_DOMAIN_PASS",
+        "whole_owner_gate": false
+      },
+      "normal_receipt": {
+        "bytes": 34592,
+        "sha256": "510794879c6613eda7ba3930d59a1574b374488a8927ecf6f8f817532797d1df"
+      },
+      "normal_rows": 10
+    }
+  },
+  "base_commit": "721950c904be822655c597293fcdc355a6e0c75c",
+  "cache_snapshots_equal": true,
+  "compiler": {
+    "bytes": 673903,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/compiler/E3.elf",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "complete_ci_run_claimed": false,
+  "complete_original_gate": false,
+  "constant_time_qualified": false,
+  "emitted_bridge_objects_equal": true,
+  "errors": 0,
+  "failures": 0,
+  "fresh_original_rust_execution": false,
+  "full_pq_partition_requalified": false,
+  "gate_result": {
+    "bytes": 15452,
+    "sha256": "02bbd56da573d4c2506846da9eae7f18a3c0388eae797ff3cd2ef397b30a0b62"
+  },
+  "inputs": {
+    "corpus.json": {
+      "bytes": 2037453,
+      "sha256": "f263391e60acb90719218f478fb072927274bf1d7a3a80e2e80ac83ce61a71b3"
+    },
+    "original/observations.json": {
+      "bytes": 13699,
+      "sha256": "448b3bf8fa8f47b6f7917cfa3277eac605b6753286d7d0f002bcd7b84e548c82"
+    },
+    "original/receipt.json": {
+      "bytes": 6732,
+      "sha256": "f01c94e015a2fd570def2e19561ec4afcf14dab5562b055f6de372b0aff8e158"
+    }
+  },
+  "native_regression_executed": true,
+  "new_hia_sources": 0,
+  "normal_rows_equal": true,
+  "passed": 4,
+  "production_activation": false,
+  "raw_evidence_archive": {
+    "bytes": 9834215,
+    "members": 972,
+    "sha256": "c57cd3181c2f4ccf52e9b8b029629568441a342cee1a080b5650abd606a76027"
+  },
+  "retirement_accepted": false,
+  "runtime_core_modified": false,
+  "schema": "trnm.pq-prepared-owner-normal-regression-observation.v2",
+  "seconds": 49.58739774860442,
+  "set_up_class_invocations": 1,
+  "setup_note": "One transport launch remained unknown; a local clone failed on disabled lazy fetching. Raw setup observations are retained. The completed isolated checkout used standard Git alternates and the exact committed C tree. One actual unittest gate ran after successful setup.",
+  "shared_material_observations_equal": true,
+  "skips": 0,
+  "source_files": {
+    "hia/platform/pq_release_prepared_owner_v2/REGRESSION.md": {
+      "bytes": 4105,
+      "sha256": "e14450217bf0bfd5398234c1ce07462d6686721e31924b8a3d98014ce6dc0323"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/qualify.py": {
+      "bytes": 16054,
+      "sha256": "c5f063ddd4c38ca619474fb605d860efe16bdf7ae4a133c818e5909f700247cf"
+    },
+    "hia/platform/pq_release_prepared_owner_v2/regression-entry-fragment.json": {
+      "bytes": 955,
+      "sha256": "510c3dc53a6a4605c581543f6f1dca5519f58e981c5a5b29010ac2056eefacde"
+    },
+    "hia/tests/test_pq_release_prepared_owner_v2.py": {
+      "bytes": 4397,
+      "sha256": "f7723491b849159c04489f08474e16dadd3c7fa41a5e5cad2cb8e6bf820e60dd"
+    }
+  },
+  "source_unchanged": true,
+  "status": "NORMAL_DOMAIN_PASS",
+  "terminal_job_id": "1a2792b50a3-10ced-1d057",
+  "terminal_status": {
+    "bytes": 733,
+    "sha256": "322beb438a1433c4d585171649115fa8dc2b7dbfe825d6f89c74878b925025ac"
+  },
+  "test_methods": 4,
+  "test_module": "hia.tests.test_pq_release_prepared_owner_v2",
+  "unittest_stderr": {
+    "bytes": 1016,
+    "sha256": "a688c0ff94dcdb89e697c2a6bde807b7ddcfb5638657a107a008e74fcd45a524"
+  },
+  "unittest_stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "whole_owner_gate": false
+}

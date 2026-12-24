@@ -1,0 +1,60 @@
+{
+  "argv": [
+    "/usr/bin/python3.12",
+    "-B",
+    "-m",
+    "hia.platform.worker_profiles_current_v1.install_current_journal_v3",
+    "--produced",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-native",
+    "--publication-checkpoint",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-repair-checkpoint-r1/result.json",
+    "--publication-checkpoint-sha256",
+    "2e940b88c1ce2eeba7f0b480622611d00b5b19300122bde09fa5e845d10f184d",
+    "--journal-transition",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-source-transition-r1/result.json",
+    "--journal-transition-sha256",
+    "ad2857a221f0d61c25bffdd7d7806720d1da7ff4ac6097a20785959cce3c7727",
+    "--receipt",
+    "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/four-installation.json"
+  ],
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "GIT_NO_LAZY_FETCH": "1",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_TERMINAL_PROMPT": "0",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_NATIVE_COMPILER_SHA256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "HOME": "/home/qian-qi",
+    "LANG": "C",
+    "LANGUAGE": "C",
+    "LC_ALL": "C",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "TMPDIR": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/tmp",
+    "TRNM_HIA_RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "finished_monotonic_ns": 3393913894787838,
+  "started_monotonic_ns": 3393904850329609,
+  "stderr": {
+    "identity": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/commands/four-installation/stderr.raw"
+  },
+  "stdout": {
+    "identity": {
+      "bytes": 905,
+      "sha256": "3fcb90966422291c728396b34657d7b3f2c6ccb617d3c843002e7926afc809e0"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-native-r1/commands/four-installation/stdout.raw"
+  },
+  "timed_out": false,
+  "timeout_seconds": 180,
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

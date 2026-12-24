@@ -1,0 +1,81 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_passive_checkpoint_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  size:usize = const() {"value":488}
+  correct:bool = compare.eq(n,size)
+  branch correct custody(r) refuse()
+block custody(c:readbuf)
+  m:usize = const() {"value":0}
+  a:usize = const() {"value":48}
+  b:usize = const() {"value":96}
+  tm:bool = call(c,m) {"function":"triad"}
+  ta:bool = call(c,a) {"function":"triad"}
+  tb:bool = call(c,b) {"function":"triad"}
+  dm:bool = call(c,m,a) {"function":"different"}
+  da:bool = call(c,m,b) {"function":"different"}
+  db:bool = call(c,a,b) {"function":"different"}
+  ab:bool = bool.and(ta,tb)
+  matched:bool = bool.and(tm,ab)
+  adj:bool = bool.and(dm,da)
+  distinct:bool = bool.and(adj,db)
+  all_ok:bool = bool.and(matched,distinct)
+  branch all_ok retained(c,m) refuse()
+block retained(q:readbuf,start:usize)
+  after_partial:usize = const() {"value":144}
+  reopened:usize = const() {"value":288}
+  span:usize = const() {"value":144}
+  old_mark:usize = const() {"value":432}
+  held_mark:usize = const() {"value":448}
+  mark_width:usize = const() {"value":16}
+  held:bool = call(q,start,after_partial,span) {"function":"equal_words"}
+  same_scope:bool = call(q,start,reopened,span) {"function":"equal_words"}
+  same_mark:bool = call(q,old_mark,held_mark,mark_width) {"function":"equal_words"}
+  custody_stable:bool = bool.and(held,same_scope)
+  stable:bool = bool.and(custody_stable,same_mark)
+  branch stable mark(q,old_mark) refuse()
+block mark(t:readbuf,at:usize)
+  slot:u64 = call(t,at) {"function":"load64"}
+  max_slot:u64 = const() {"value":4}
+  slot_ok:bool = compare.le(slot,max_slot)
+  ceiling_at:usize = const() {"value":440}
+  ceiling:u64 = call(t,ceiling_at) {"function":"load64"}
+  branch slot_ok counters(t,ceiling) refuse()
+block counters(v:readbuf,frame:u64)
+  p_busy:usize = const() {"value":464}
+  p_log:usize = const() {"value":468}
+  p_done:usize = const() {"value":472}
+  f_busy:usize = const() {"value":476}
+  f_log:usize = const() {"value":480}
+  f_done:usize = const() {"value":484}
+  partial_status:u32 = call(v,p_busy) {"function":"load32"}
+  full_status:u32 = call(v,f_busy) {"function":"load32"}
+  partial_log:u32 = call(v,p_log) {"function":"load32"}
+  partial_done:u32 = call(v,p_done) {"function":"load32"}
+  full_log:u32 = call(v,f_log) {"function":"load32"}
+  full_done:u32 = call(v,f_done) {"function":"load32"}
+  z:u32 = const() {"value":0}
+  max:u32 = const() {"value":2147483647}
+  p_ok:bool = compare.eq(partial_status,z)
+  f_ok:bool = compare.eq(full_status,z)
+  completed:bool = compare.eq(full_log,full_done)
+  unchanged_log:bool = compare.eq(partial_log,full_log)
+  signed:bool = compare.le(full_done,max)
+  pd:u64 = int.cast(partial_done) {"mode":"wrap"}
+  pl:u64 = int.cast(partial_log) {"mode":"wrap"}
+  oldest_pins:bool = compare.le(pd,frame)
+  has_later:bool = compare.lt(frame,pl)
+  statuses:bool = bool.and(p_ok,f_ok)
+  full_ok:bool = bool.and(completed,unchanged_log)
+  in_range:bool = bool.and(signed,oldest_pins)
+  pinned:bool = bool.and(in_range,has_later)
+  checkpoints:bool = bool.and(statuses,full_ok)
+  valid:bool = bool.and(checkpoints,pinned)
+  branch valid accept() refuse()
+block refuse()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

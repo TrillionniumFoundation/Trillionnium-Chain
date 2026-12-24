@@ -1,0 +1,113 @@
+{
+  "failed_preparation_changed_to_pass": false,
+  "failure": "AssertionError before historical runtime evidence retention because the minimal checkout did not materialize the existing v5 evidence directory.",
+  "head": "09ccb027ee87796bbfc6048369a13a5beaf7db0c",
+  "original_300_second_failure_preserved": true,
+  "schema": "trnm.worker-seven-owner-construction-preparation-failure.v1",
+  "source_control_exit_code": 0,
+  "source_controls": {
+    "bytes": 876,
+    "sha256": "53330cf766adaaa3f530bdb15bcfe8707f1eaa82e8fe38c79f59d2bdeaf797e4"
+  },
+  "status": "FAIL",
+  "terminal": {
+    "at_unix_ms": 1797240656219,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a273e40502-10ced-17c14",
+    "launch_nonce": "e8a71c2da265394ad38e26b8706e9a3d",
+    "log_bytes": {
+      "stderr": {
+        "seen": 90,
+        "stored": 90
+      },
+      "stdout": {
+        "seen": 155,
+        "stored": 155
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "tracked_history_restored_from_exact_parent_blobs": {
+    "hia/qualification/worker-private-ingress-v5/ack-v2-final-static-composition.json.xz": {
+      "bytes": 13552,
+      "sha256": "8fd1004558d16b134f57ec32d963abb419a8ea4dbeb06c39ab93dcafe8a16404"
+    },
+    "hia/qualification/worker-private-ingress-v5/ack-v2-original-comparison.json.xz": {
+      "bytes": 22484,
+      "sha256": "5b8e7c27d46a40a8fe991f0a3b3bf32c59a71f04391009039ae7707106468c69"
+    },
+    "hia/qualification/worker-private-ingress-v5/append-v2-original-comparison.json.xz": {
+      "bytes": 16876,
+      "sha256": "4e490057fd41fa958f4a40f12971490c8c147352ab06d4d74046a88e2ce7c0ff"
+    },
+    "hia/qualification/worker-private-ingress-v5/cancelled-known-roster-defect-eaa7654f.json": {
+      "bytes": 2025,
+      "sha256": "41e41d8da128e98684ddcc9c0cf2755932182bbf966bbc3966540c31fd57ea22"
+    },
+    "hia/qualification/worker-private-ingress-v5/component-and-preparation-scope.json": {
+      "bytes": 2708,
+      "sha256": "3e9bcacb0f7800f231966650fd00bc749444f66a2b07a525fb1fe71ca9ba4e8f"
+    },
+    "hia/qualification/worker-private-ingress-v5/failed-full-worker-result-1f47a2d9.json.xz": {
+      "bytes": 65764,
+      "sha256": "792b8165611d83e3a3385ff5e3d1b9a304509cc1868a9d08decada9fb1549c0f"
+    },
+    "hia/qualification/worker-private-ingress-v5/failed-worker-build-1f47a2d9.command.json": {
+      "bytes": 1287,
+      "sha256": "b3d6e60d6aaf9538403048da3ac96a91d4a874ce5d2824d7cbda5958baac1683"
+    },
+    "hia/qualification/worker-private-ingress-v5/failed-worker-build-1f47a2d9.stderr.xz": {
+      "bytes": 5152,
+      "sha256": "45826527a888b2e7ea1bcef08c8275d5d430d710addf04f08d0618b7911c6569"
+    },
+    "hia/qualification/worker-private-ingress-v5/failed-worker-build-1f47a2d9.stdout.xz": {
+      "bytes": 4832,
+      "sha256": "f23ee766fd22c543731a155814972a6d81f06e5cfda0b480968ed725749ef999"
+    },
+    "hia/qualification/worker-private-ingress-v5/failed-worker-overlap-scope-1f47a2d9.json": {
+      "bytes": 3792,
+      "sha256": "ec9b54343ce0f22f09e097ffc85fefdf2b61ed151778bca722cd5dceec4020a6"
+    },
+    "hia/qualification/worker-private-ingress-v5/initial-rust-draft-observation.json": {
+      "bytes": 963,
+      "sha256": "b808bb8e51d12520bb1cb7bc45b4da4f9dee5b48051cb52813d532e1952dbda2"
+    },
+    "hia/qualification/worker-private-ingress-v5/preparation-metadata-materialization-failure.json": {
+      "bytes": 3293,
+      "sha256": "e8bea05298c956697295fc9071288f981bcb626a46f561a3591641d9d8df2ff3"
+    },
+    "hia/qualification/worker-private-ingress-v5/preparation-whitespace-failure.json": {
+      "bytes": 2651,
+      "sha256": "682c05f5879f288c562b61e69019344589526baaf56a42664b6fb4f2e1ea466f"
+    },
+    "hia/qualification/worker-private-ingress-v5/rust-peer-review-scope.json": {
+      "bytes": 839,
+      "sha256": "f6791033e9d41a91ebd2052417855fc591f6704d78980b32533bd1359cfdde9b"
+    },
+    "hia/qualification/worker-private-ingress-v5/six-owner-draft-format-observation.json": {
+      "bytes": 1223,
+      "sha256": "7e0bf46fc0e65ed630d643f61410010b46ebbe6157b089b9394162c922f3afea"
+    }
+  },
+  "worker_runtime_started": false
+}

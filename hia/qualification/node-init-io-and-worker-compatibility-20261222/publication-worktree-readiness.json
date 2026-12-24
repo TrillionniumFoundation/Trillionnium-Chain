@@ -1,0 +1,133 @@
+{
+  "base": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+  "commit_or_push_executed": false,
+  "completion_phase": {
+    "job_id": "1a2a094aa63-d253-e2bf",
+    "overall_job_exit_code": 0,
+    "overall_job_status": "succeeded",
+    "report": {
+      "identity": {
+        "bytes": 758317,
+        "sha256": "ba48a85da275bc6518d6ca4c1842778ea94e194048fbadaae26320f70d8eed91"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-desktop-publication-resume-c-r1/result.json"
+    }
+  },
+  "creation_phase": {
+    "failure_retained": {
+      "identity": {
+        "bytes": 6228,
+        "sha256": "744528790eccc74e406f072ac4b321ceff896363ebf2453f00ee9fe059249dfa"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-desktop-publication-creation-c-r2/failure.json"
+    },
+    "job_id": "1a2a093609c-d253-e29c",
+    "overall_job_exit_code": 1,
+    "overall_job_status": "failed",
+    "worktree_add_command_exit_code": 0
+  },
+  "existing_source_index_modified": false,
+  "live_worktree": "/home/qian-qi/chain-hia-913b-node-init-io-20261222",
+  "materialized_file_count": 2510,
+  "new_branch": "feature/chain-hia-node-init-io-publish-20261222-913b",
+  "new_worktree_clean": true,
+  "new_worktree_created": true,
+  "new_worktree_created_refers_to_combined_actual_phases": true,
+  "new_worktree_head": "5da4c687f9b75f55820425a6e9caae4fc772e91f",
+  "original_overall_failure_not_relabelled": true,
+  "publication_worktree": "/home/qian-qi/chain-hia-913b-node-init-io-publish-20261222",
+  "schema": "trnm.node-init-io.desktop-publication-worktree.v1",
+  "shared_config_modified": false,
+  "source_after": {
+    "admin:HEAD": {
+      "bytes": 69,
+      "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+    },
+    "admin:config": {
+      "bytes": 389,
+      "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+    },
+    "admin:config.worktree": {
+      "bytes": 81,
+      "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+    },
+    "admin:index": {
+      "bytes": 8838456,
+      "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+    },
+    "admin:info/sparse-checkout": {
+      "bytes": 303987,
+      "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+    },
+    "branch": {
+      "bytes": 64,
+      "sha256": "70f7f87cc65d51da536e2621f3490ebb9deb18923581b629696bb16e3050b3cb"
+    },
+    "head": {
+      "bytes": 41,
+      "sha256": "2c8292e204a297d47a0c2cd5c2a58674b17cc12dbbfc41daec067c6f1051bb9f"
+    },
+    "index_listing": {
+      "bytes": 7669740,
+      "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+    },
+    "status": {
+      "bytes": 2264,
+      "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+    }
+  },
+  "source_before": {
+    "admin:HEAD": {
+      "bytes": 69,
+      "sha256": "fdb03b02984ccca021994b232d2688f185ad240b092a8e080faa6f7254f3ec1a"
+    },
+    "admin:config": {
+      "bytes": 389,
+      "sha256": "27c71f4295eb392a8a569f9819cfda903f8d81715af065077436d517816846bf"
+    },
+    "admin:config.worktree": {
+      "bytes": 81,
+      "sha256": "f7045e05b581a31e95c9d400466ef8a631e7003eb480bd8ef3066087bc487036"
+    },
+    "admin:index": {
+      "bytes": 8838456,
+      "sha256": "d25e91e4ccf3bc9e5a4b7e764cc6c7ba7efa0301909ceb7d472dde5762d4d60a"
+    },
+    "admin:info/sparse-checkout": {
+      "bytes": 303987,
+      "sha256": "41928402896a4e45246b77dc6f00926347268c1b698697451457aaed58461074"
+    },
+    "branch": {
+      "bytes": 64,
+      "sha256": "70f7f87cc65d51da536e2621f3490ebb9deb18923581b629696bb16e3050b3cb"
+    },
+    "head": {
+      "bytes": 41,
+      "sha256": "2c8292e204a297d47a0c2cd5c2a58674b17cc12dbbfc41daec067c6f1051bb9f"
+    },
+    "index_listing": {
+      "bytes": 7669740,
+      "sha256": "62b9d58ea407c179bd9d86491927fc1ae4df0d9cd7627497552f00bacb66a1e8"
+    },
+    "status": {
+      "bytes": 2264,
+      "sha256": "2e276f569395c10a5eb61a7e454315c5ce56559cc081d0ef38424826a741deae"
+    }
+  },
+  "source_scope": {
+    "node_contract": {
+      "bytes": 447150,
+      "sha256": "869866bc5c3e00b0aac56addcc59062e84c01fde466fce350df8af7a32cee056"
+    },
+    "node_sources": 2334,
+    "union_sources": 2528,
+    "worker_source_map": {
+      "bytes": 120852,
+      "sha256": "aecac17fe19173b4b1d5053b5f10efb8027ef306c9c958604c9687711dd7c1fe"
+    },
+    "worker_sources": 690
+  },
+  "source_state_equal_before_after": true,
+  "status": "PASS",
+  "tests_executed": false
+}

@@ -74,22 +74,40 @@ impl<'a> CanonicalPacketText<'a> {
         Ok(Self { text })
     }
 
-    fn decode(&self) -> Result<crate::Packet> {
+    fn decode_bytes(&self) -> Vec<u8> {
         // The immutable borrow is the exact fully checked ASCII text above.
         // Convert it without another classification or owned hexadecimal copy.
         // This bounded binary allocation and the codec's owned proof/transaction
         // copies remain in the original charged Decode interval.
-        let raw: Vec<u8> = self
-            .text
-            .as_bytes()
+        let mut raw = vec![0; self.text.len() / 2];
+        let mut input = self.text.as_bytes().chunks_exact(8);
+        let mut output = raw.chunks_exact_mut(4);
+        for (from, to) in input.by_ref().zip(output.by_ref()) {
+            let ascii = u64::from_le_bytes(from.try_into().unwrap());
+            // Each already-proven lowercase digit becomes a nibble in its
+            // own byte. Values stay <= 15, so no carry can cross a byte lane.
+            let nibbles =
+                (ascii & 0x0f0f_0f0f_0f0f_0f0f) + 9 * ((ascii >> 6) & 0x0101_0101_0101_0101);
+            let pairs =
+                ((nibbles & 0x000f_000f_000f_000f) << 4) | ((nibbles >> 8) & 0x000f_000f_000f_000f);
+            let joined = (pairs | (pairs >> 8)) & 0x0000_ffff_0000_ffff;
+            let packed = (joined | (joined >> 16)) as u32;
+            to.copy_from_slice(&packed.to_le_bytes());
+        }
+        for (pair, byte) in input
+            .remainder()
             .chunks_exact(2)
-            .map(|pair| {
-                let high = (pair[0] & 15) + 9 * (pair[0] >> 6);
-                let low = (pair[1] & 15) + 9 * (pair[1] >> 6);
-                (high << 4) | low
-            })
-            .collect();
-        crate::Packet::decode(&raw)
+            .zip(output.into_remainder())
+        {
+            let high = (pair[0] & 15) + 9 * (pair[0] >> 6);
+            let low = (pair[1] & 15) + 9 * (pair[1] >> 6);
+            *byte = (high << 4) | low;
+        }
+        raw
+    }
+
+    fn decode(&self) -> Result<crate::Packet> {
+        crate::Packet::decode(&self.decode_bytes())
     }
 }
 

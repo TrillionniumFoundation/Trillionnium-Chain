@@ -1,0 +1,45 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4412,
+      "sha256": "84586b43f28013d447e3e0909ff2bcc23941cfb0f5ab5a2f20767e49c88cbfc1"
+    },
+    "attempt-history.json": {
+      "bytes": 4575,
+      "sha256": "37b8e5612524c63ce9d948699c71b51693ef1e6895ddd740c617ab83595b141e"
+    },
+    "independent-verification.json": {
+      "bytes": 16586,
+      "sha256": "f9511b9f299827a9b04e29d41031c475ddcf17479f727907cf2deed91738df0a"
+    },
+    "integration-source-binding.json": {
+      "bytes": 2589,
+      "sha256": "6cb6cfc3ebbbf9bfc4deb1a48ab794cc17a78399387f41c26b655982195d94fc"
+    },
+    "post-gate-plan-update.json": {
+      "bytes": 824,
+      "sha256": "b05cb2a81ba3b45402c3051bf1a45fe92057d0e08f03f37a4fc42d27a6d83b6f"
+    },
+    "production-source-manifest.json": {
+      "bytes": 2028,
+      "sha256": "3ac8c67e8f2e59ccc78d866c692428ab31dbc5436583eb76590d5ca27526bbfe"
+    },
+    "retained-run.tar.xz": {
+      "bytes": 20608024,
+      "sha256": "679fe1a1520901e857406bced0bba561ce9b0bc30eb54da0dc4dbb4bc5556f9a"
+    },
+    "retention-readback.json": {
+      "bytes": 1242,
+      "sha256": "19be640f7a64dde0b6e2fa677e78d2b7dc52214e5b11450bf05fe35baf7bdc56"
+    },
+    "runtime-result.json": {
+      "bytes": 62230,
+      "sha256": "e41314a329161b5273997461a0a79b424d7e6def6439e0624268a380c3f5552a"
+    },
+    "runtime-status.json": {
+      "bytes": 734,
+      "sha256": "10e6dbaf14aaa00c19db35f8aff7cc92d6799b15c520cc4e0ddfbe2bd206dc6a"
+    }
+  },
+  "schema": "trnm.release-v3-publication-files.v1"
+}

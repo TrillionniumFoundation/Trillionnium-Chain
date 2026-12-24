@@ -1,0 +1,64 @@
+{
+  "schema": "trnm.hia.state-import-row-stream-abi.v1",
+  "base": "hia/platform/state_import_rows/abi.json",
+  "entry": "f0(readbuf,mutbuf,mutbuf)->u32",
+  "target": "x86_64-linux-gnu",
+  "runtime_host_proxy": false,
+  "input": "u64LE frame size followed by the existing 64-byte SVP00001 rowset header and payload",
+  "stream_opcodes": {
+    "9": {
+      "name": "stream.begin",
+      "a": "live target-builder handle",
+      "b": "zero",
+      "arg": "zero",
+      "payload": "u64LE namespace bytes; u64LE key bytes; u64LE declared value bytes; namespace; key",
+      "result": "fresh nonzero nonwrapping native transfer ticket"
+    },
+    "10": {
+      "name": "stream.chunk",
+      "a": "live target-builder handle",
+      "b": "current native transfer ticket",
+      "arg": "exact private received value offset",
+      "payload": "1 through 65536 raw value bytes",
+      "result": "total received value bytes"
+    },
+    "11": {
+      "name": "stream.finish",
+      "a": "live target-builder handle",
+      "b": "current native transfer ticket",
+      "arg": "zero",
+      "payload": "empty",
+      "result": "new committed row count; only complete values are published"
+    },
+    "12": {
+      "name": "stream.cancel",
+      "a": "live target-builder handle",
+      "b": "current native transfer ticket",
+      "arg": "zero",
+      "payload": "empty",
+      "result": "zero; pending row and context allocations zeroed and freed"
+    }
+  },
+  "new_statuses": {
+    "88": "unfinished transfer blocks begin, ordinary append, and seal",
+    "89": "value is incomplete at finish",
+    "90": "chunk offset differs from private received bytes",
+    "91": "missing, stale, or cross-builder ticket",
+    "92": "chunk exceeds declared remaining value bytes"
+  },
+  "private_owner_offsets": {
+    "40": "pending row allocation offset or zero",
+    "48": "received value bytes",
+    "56": "1216-byte private SHA context and ticket allocation offset or zero"
+  },
+  "sha_context_bytes": 1208,
+  "ticket_context_offset": 1208,
+  "maximum_namespace_bytes": 128,
+  "maximum_key_bytes": 65536,
+  "maximum_value_bytes": 16777216,
+  "maximum_rows": 100000000,
+  "single_production_snapshot_owner": false,
+  "source_finality_verified": false,
+  "application_root_recomputed": false,
+  "full_100m_capacity_executed": false
+}

@@ -1,0 +1,338 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_adoption_receipt_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  min:usize = const() {"value":380}
+  max:usize = const() {"value":1468}
+  lo:bool = compare.ge(n,min)
+  n_hi:bool = compare.le(n,max)
+  within:bool = bool.and(lo,n_hi)
+  branch within shape(input,output,scratch,n) malformed()
+block shape(i:readbuf,o:mutbuf,w:mutbuf,length:usize)
+  z:u64 = const() {"value":0}
+  two:u64 = const() {"value":2}
+  four:u64 = const() {"value":4}
+  dl_at:u64 = const() {"value":4}
+  magic:u64 = call(i,z,four) {"function":"car_read"}
+  car:u64 = const() {"value":1128354353}
+  tag_ok:bool = compare.eq(magic,car)
+  dl:u64 = call(i,dl_at,two) {"function":"car_read"}
+  short:u64 = const() {"value":308}
+  long:u64 = const() {"value":372}
+  is_short:bool = compare.eq(dl,short)
+  is_long:bool = compare.eq(dl,long)
+  size_ok:bool = bool.or(is_short,is_long)
+  ca:usize = const() {"value":6}
+  sa:usize = const() {"value":7}
+  cr:u8 = buffer.load(i,ca)
+  sr:u8 = buffer.load(i,sa)
+  one:u8 = const() {"value":1}
+  sixteen:u8 = const() {"value":16}
+  cmin:bool = compare.ge(cr,one)
+  cmax:bool = compare.le(cr,sixteen)
+  smax:bool = compare.le(sr,one)
+  count64:u64 = int.cast(cr) {"mode":"wrap"}
+  ss:u64 = int.cast(sr) {"mode":"wrap"}
+  word:u64 = const() {"value":64}
+  ev:u64 = int.mul.wrap(count64,word)
+  sl:u64 = int.mul.wrap(ss,word)
+  start:u64 = const() {"value":8}
+  e_at:u64 = int.add.wrap(start,dl)
+  s_at:u64 = int.add.wrap(e_at,ev)
+  end:u64 = int.add.wrap(s_at,sl)
+  actual:u64 = int.cast(length) {"mode":"wrap"}
+  fits:bool = compare.eq(end,actual)
+  valid1:bool = bool.and(tag_ok,size_ok)
+  valid2:bool = bool.and(cmin,cmax)
+  valid3:bool = bool.and(smax,fits)
+  valid4:bool = bool.and(valid1,valid2)
+  valid:bool = bool.and(valid4,valid3)
+  branch valid nested(i,o,w,dl,e_at,ev,s_at,sl,ss,is_long) malformed()
+block nested(ii:readbuf,oo:mutbuf,ww:mutbuf,d:u64,e:u64,en:u64,s:u64,sn:u64,sp:u64,l:bool)
+  nd:u64 = const() {"value":8}
+  nb:u64 = const() {"value":46}
+  four2:u64 = const() {"value":4}
+  tad:u64 = call(ii,nd,four2) {"function":"car_read"}
+  tas:u64 = call(ii,nb,four2) {"function":"car_read"}
+  tad_expected:u64 = const() {"value":1413563441}
+  tas_expected:u64 = const() {"value":1413567281}
+  a:bool = compare.eq(tad,tad_expected)
+  b:bool = compare.eq(tas,tas_expected)
+  len_at:u64 = const() {"value":44}
+  two2:u64 = const() {"value":2}
+  inside:u64 = call(ii,len_at,two2) {"function":"car_read"}
+  l1:u64 = const() {"value":141}
+  l2:u64 = const() {"value":205}
+  local_len:u64 = select(l,l2,l1)
+  c:bool = compare.eq(inside,local_len)
+  prior_at:usize = const() {"value":122}
+  prior:u8 = buffer.load(ii,prior_at)
+  pos:u8 = const() {"value":1}
+  neg:u8 = const() {"value":0}
+  prev_flag:u8 = select(l,pos,neg)
+  pf:bool = compare.eq(prior,prev_flag)
+  action_at:u64 = int.add.wrap(nb,local_len)
+  asize:usize = int.cast(action_at) {"mode":"wrap"}
+  act:u8 = buffer.load(ii,asize)
+  upper:u8 = const() {"value":4}
+  al:bool = compare.ge(act,pos)
+  ah:bool = compare.le(act,upper)
+  ab:bool = bool.and(a,b)
+  cp:bool = bool.and(c,pf)
+  acts:bool = bool.and(al,ah)
+  core:bool = bool.and(ab,cp)
+  all:bool = bool.and(core,acts)
+  one2:u64 = const() {"value":1}
+  candidate:u64 = int.add.wrap(action_at,one2)
+  branch all revision(ii,oo,ww,d,e,en,s,sn,sp,candidate) malformed()
+block revision(ri:readbuf,ro:mutbuf,rw:mutbuf,rd:u64,re:u64,ren:u64,rs:u64,rsn:u64,rsp:u64,rc:u64)
+  p:u64 = const() {"value":114}
+  eight:u64 = const() {"value":8}
+  former:u64 = call(ri,p,eight) {"function":"car_read"}
+  overflow_at:u64 = const() {"value":18446744073709551615}
+  okay:bool = compare.ne(former,overflow_at)
+  step:u64 = const() {"value":1}
+  next:u64 = int.add.wrap(former,step)
+  branch okay capacity(ri,ro,rw,rd,re,ren,rs,rsn,rsp,rc,next) overflow()
+block capacity(ci:readbuf,co:mutbuf,cw:mutbuf,cd:u64,ce:u64,cen:u64,cs:u64,csn:u64,csp:u64,cc:u64,cn:u64)
+  cap:usize = buffer.len(co)
+  work:usize = buffer.len(cw)
+  const_out:u64 = const() {"value":205}
+  required:u64 = int.add.wrap(const_out,csn)
+  have:u64 = int.cast(cap) {"mode":"wrap"}
+  work_min:usize = const() {"value":132128}
+  out_ok:bool = compare.ge(have,required)
+  work_ok:bool = compare.ge(work,work_min)
+  cap_ok:bool = bool.and(out_ok,work_ok)
+  branch cap_ok hashes(ci,co,cw,cd,ce,cen,cs,csn,csp,cc,cn) short_io()
+block hashes(hi:readbuf,ho:mutbuf,hw:mutbuf,hd:u64,he:u64,hen:u64,hs:u64,hsn:u64,hsp:u64,hc:u64,hn:u64)
+  hzero:u64 = const() {"value":0}
+  hword:u64 = const() {"value":64}
+  ih:u64 = call(hw) {"function":"s512_init"}
+  domain1:u64 = call(hw,hzero) {"function":"car_domain"}
+  candidate_hash:u64 = call(hi,hc,hword,hw) {"function":"s512_update"}
+  evidence_hash:u64 = call(hi,he,hen,hw) {"function":"s512_update"}
+  final1:u64 = call(hw) {"function":"s512_final"}
+  h1:u64 = bit.or(ih,domain1)
+  h2:u64 = bit.or(candidate_hash,evidence_hash)
+  h3:u64 = bit.or(h1,h2)
+  result1:u64 = bit.or(h3,final1)
+  success1:bool = compare.eq(result1,hzero)
+  branch success1 history(hi,ho,hw,hd,hs,hsn,hsp,hn) internal()
+block history(ji:readbuf,jo:mutbuf,jw:mutbuf,jd:u64,js:u64,jsn:u64,jsp:u64,jn:u64)
+  digest_at:u64 = const() {"value":131168}
+  save_at:u64 = const() {"value":132064}
+  digest_len:u64 = const() {"value":64}
+  saved:u64 = call(jw,digest_at,save_at,digest_len) {"function":"car_move"}
+  iz:u64 = const() {"value":0}
+  one3:u64 = const() {"value":1}
+  io:u64 = const() {"value":8}
+  ip:u64 = const() {"value":7}
+  second_init:u64 = call(jw) {"function":"s512_init"}
+  domain2:u64 = call(jw,one3) {"function":"car_domain"}
+  decision_hash:u64 = call(ji,io,jd,jw) {"function":"s512_update"}
+  digest_hash:u64 = call(jw,save_at,digest_len) {"function":"s512_update_work"}
+  option_hash:u64 = call(ji,ip,one3,jw) {"function":"s512_update"}
+  selection_hash:u64 = call(ji,js,jsn,jw) {"function":"s512_update"}
+  final2:u64 = call(jw) {"function":"s512_final"}
+  j1:u64 = bit.or(second_init,domain2)
+  j2:u64 = bit.or(decision_hash,digest_hash)
+  j3:u64 = bit.or(option_hash,selection_hash)
+  j4:u64 = bit.or(j1,j2)
+  j5:u64 = bit.or(j3,final2)
+  result2:u64 = bit.or(j4,j5)
+  success2:bool = compare.eq(result2,iz)
+  branch success2 publish(ji,jo,jw,js,jsn,jsp,jn) internal()
+block publish(pi:readbuf,po:mutbuf,pw:mutbuf,ps:u64,psn:u64,pp:u64,pn:u64)
+  start0:u64 = const() {"value":0}
+  start1:u64 = const() {"value":64}
+  start2:u64 = const() {"value":132}
+  flag_at:usize = const() {"value":140}
+  start3:u64 = const() {"value":141}
+  flag:u8 = int.cast(pp) {"mode":"wrap"}
+  flag8:u64 = const() {"value":8}
+  final_at:u64 = int.add.wrap(start3,psn)
+  original_prefix:u64 = const() {"value":46}
+  prefix_length:u64 = const() {"value":68}
+  output_evidence:u64 = const() {"value":132064}
+  output_hash:u64 = const() {"value":131168}
+  copy_e:u64 = call(pw,po,output_evidence,start0,start1) {"function":"car_out"}
+  copy_p:u64 = call(pi,po,original_prefix,start1,prefix_length) {"function":"car_copy"}
+  copy_r:u64 = call(po,start2,pn,flag8) {"function":"car_write_be"}
+  _ = buffer.store(po,flag_at,flag)
+  copy_s:u64 = call(pi,po,ps,start3,psn) {"function":"car_copy"}
+  copy_h:u64 = call(pw,po,output_hash,final_at,start1) {"function":"car_out"}
+  suc:u32 = const() {"value":0}
+  ret(suc)
+block malformed()
+  bad:u32 = const() {"value":256}
+  ret(bad)
+block overflow()
+  too_large:u32 = const() {"value":257}
+  ret(too_large)
+block short_io()
+  no_space:u32 = const() {"value":102}
+  ret(no_space)
+block internal()
+  failed:u32 = const() {"value":103}
+  ret(failed)
+end
+
+fn car_read(i:readbuf,start:u64,n:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(i:readbuf,start:u64,n:u64)
+  z:u64 = const() {"value":0}
+  jump loop(i,start,n,z)
+block loop(li:readbuf,at:u64,left:u64,acc:u64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(left,zero)
+  branch done exit(acc) byte(li,at,left,acc)
+block byte(bi:readbuf,bat:u64,bl:u64,ba:u64)
+  pos:usize = int.cast(bat) {"mode":"wrap"}
+  element:u8 = buffer.load(bi,pos)
+  wide:u64 = int.cast(element) {"mode":"wrap"}
+  bits:u64 = const() {"value":8}
+  step:u64 = const() {"value":1}
+  shifted:u64 = int.shl.checked(ba,bits)
+  result:u64 = bit.or(shifted,wide)
+  next:u64 = int.add.wrap(bat,step)
+  remain:u64 = int.sub.wrap(bl,step)
+  jump loop(bi,next,remain,result)
+block exit(v:u64)
+  ret(v)
+end
+
+fn car_write_be(o:mutbuf,at:u64,value:u64,n:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(o:mutbuf,at:u64,value:u64,n:u64)
+  jump loop(o,at,value,n)
+block loop(loop_o:mutbuf,loop_at:u64,loop_value:u64,loop_n:u64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(loop_n,zero)
+  branch done exit() byte(loop_o,loop_at,loop_value,loop_n)
+block byte(bo:mutbuf,ba:u64,bv:u64,bn:u64)
+  one:u64 = const() {"value":1}
+  bit8:u64 = const() {"value":8}
+  rem:u64 = int.sub.wrap(bn,one)
+  off:u64 = int.mul.wrap(rem,bit8)
+  word:u64 = int.shr.checked(bv,off)
+  raw:u8 = int.cast(word) {"mode":"wrap"}
+  pos:usize = int.cast(ba) {"mode":"wrap"}
+  _ = buffer.store(bo,pos,raw)
+  more:u64 = int.add.wrap(ba,one)
+  jump loop(bo,more,bv,rem)
+block exit()
+  good:u64 = const() {"value":0}
+  ret(good)
+end
+
+fn car_copy(i:readbuf,o:mutbuf,src:u64,dst:u64,n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,src:u64,dst:u64,n:u64)
+  jump loop(i,o,src,dst,n)
+block loop(loop_i:readbuf,loop_o:mutbuf,loop_src:u64,loop_dst:u64,loop_n:u64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(loop_n,zero)
+  branch done exit() byte(loop_i,loop_o,loop_src,loop_dst,loop_n)
+block byte(bi:readbuf,bo:mutbuf,bs:u64,bd:u64,bn:u64)
+  read_at:usize = int.cast(bs) {"mode":"wrap"}
+  write_at:usize = int.cast(bd) {"mode":"wrap"}
+  value:u8 = buffer.load(bi,read_at)
+  _ = buffer.store(bo,write_at,value)
+  step:u64 = const() {"value":1}
+  ns:u64 = int.add.wrap(bs,step)
+  nd:u64 = int.add.wrap(bd,step)
+  left:u64 = int.sub.wrap(bn,step)
+  jump loop(bi,bo,ns,nd,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end
+
+fn car_out(i:mutbuf,o:mutbuf,src:u64,dst:u64,n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:mutbuf,o:mutbuf,src:u64,dst:u64,n:u64)
+  jump loop(i,o,src,dst,n)
+block loop(loop_i:mutbuf,loop_o:mutbuf,loop_src:u64,loop_dst:u64,loop_n:u64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(loop_n,zero)
+  branch done exit() byte(loop_i,loop_o,loop_src,loop_dst,loop_n)
+block byte(bi:mutbuf,bo:mutbuf,bs:u64,bd:u64,bn:u64)
+  read_at:usize = int.cast(bs) {"mode":"wrap"}
+  write_at:usize = int.cast(bd) {"mode":"wrap"}
+  value:u8 = buffer.load(bi,read_at)
+  _ = buffer.store(bo,write_at,value)
+  step:u64 = const() {"value":1}
+  ns:u64 = int.add.wrap(bs,step)
+  nd:u64 = int.add.wrap(bd,step)
+  left:u64 = int.sub.wrap(bn,step)
+  jump loop(bi,bo,ns,nd,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end
+
+fn car_move(i:mutbuf,src:u64,dst:u64,n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(i:mutbuf,src:u64,dst:u64,n:u64)
+  jump loop(i,src,dst,n)
+block loop(loop_i:mutbuf,loop_src:u64,loop_dst:u64,loop_n:u64)
+  zero:u64 = const() {"value":0}
+  done:bool = compare.eq(loop_n,zero)
+  branch done exit() byte(loop_i,loop_src,loop_dst,loop_n)
+block byte(bi:mutbuf,bs:u64,bd:u64,bn:u64)
+  read_at:usize = int.cast(bs) {"mode":"wrap"}
+  write_at:usize = int.cast(bd) {"mode":"wrap"}
+  value:u8 = buffer.load(bi,read_at)
+  _ = buffer.store(bi,write_at,value)
+  step:u64 = const() {"value":1}
+  ns:u64 = int.add.wrap(bs,step)
+  nd:u64 = int.add.wrap(bd,step)
+  left:u64 = int.sub.wrap(bn,step)
+  jump loop(bi,ns,nd,left)
+block exit()
+  status:u64 = const() {"value":0}
+  ret(status)
+end
+
+fn car_domain(w:mutbuf,selected:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(w:mutbuf,selected:u64)
+  zero:u64 = const() {"value":0}
+  evidence:bool = compare.eq(selected,zero)
+  branch evidence evidence_words(w) history_words(w)
+block evidence_words(evidence_w:mutbuf)
+  evidence_z:u64 = const() {"value":0}
+  evidence_at_0:u64 = const() {"value":132000}
+  evidence_v_0:u64 = const() {"value":7810722999183495764}
+  evidence_r_0:u64 = call(evidence_w,evidence_z,evidence_at_0,evidence_v_0) {"function":"sha512_store64"}
+  evidence_at_1:u64 = const() {"value":132008}
+  evidence_v_1:u64 = const() {"value":4858365177722842988}
+  evidence_r_1:u64 = call(evidence_w,evidence_z,evidence_at_1,evidence_v_1) {"function":"sha512_store64"}
+  evidence_at_2:u64 = const() {"value":132016}
+  evidence_v_2:u64 = const() {"value":7310575179021971041}
+  evidence_r_2:u64 = call(evidence_w,evidence_z,evidence_at_2,evidence_v_2) {"function":"sha512_store64"}
+  evidence_at_3:u64 = const() {"value":132024}
+  evidence_v_3:u64 = const() {"value":7305804402280461893}
+  evidence_r_3:u64 = call(evidence_w,evidence_z,evidence_at_3,evidence_v_3) {"function":"sha512_store64"}
+  evidence_at_4:u64 = const() {"value":132032}
+  evidence_v_4:u64 = const() {"value":54383672059219}
+  evidence_r_4:u64 = call(evidence_w,evidence_z,evidence_at_4,evidence_v_4) {"function":"sha512_store64"}
+  evidence_len:u64 = const() {"value":39}
+  evidence_status:u64 = call(evidence_w,evidence_at_0,evidence_len) {"function":"s512_update_work"}
+  ret(evidence_status)
+block history_words(history_w:mutbuf)
+  history_z:u64 = const() {"value":0}
+  history_at_0:u64 = const() {"value":132000}
+  history_v_0:u64 = const() {"value":7810722999183495764}
+  history_r_0:u64 = call(history_w,history_z,history_at_0,history_v_0) {"function":"sha512_store64"}
+  history_at_1:u64 = const() {"value":132008}
+  history_v_1:u64 = const() {"value":4714249989646987116}
+  history_r_1:u64 = call(history_w,history_z,history_at_1,history_v_1) {"function":"sha512_store64"}
+  history_at_2:u64 = const() {"value":132016}
+  history_v_2:u64 = const() {"value":4931001140733046628}
+  history_r_2:u64 = call(history_w,history_z,history_at_2,history_v_2) {"function":"sha512_store64"}
+  history_at_3:u64 = const() {"value":132024}
+  history_v_3:u64 = const() {"value":3417791665919320933}
+  history_r_3:u64 = call(history_w,history_z,history_at_3,history_v_3) {"function":"sha512_store64"}
+  history_at_4:u64 = const() {"value":132032}
+  history_v_4:u64 = const() {"value":12662}
+  history_r_4:u64 = call(history_w,history_z,history_at_4,history_v_4) {"function":"sha512_store64"}
+  history_len:u64 = const() {"value":35}
+  history_status:u64 = call(history_w,history_at_0,history_len) {"function":"s512_update_work"}
+  ret(history_status)
+end

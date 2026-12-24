@@ -1,0 +1,135 @@
+{
+  "all_declared_retained_evidence_payloads_archived": true,
+  "archive": {
+    "bytes": 52249332,
+    "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d"
+  },
+  "archive_every_member_read_back": true,
+  "archive_manifest": "worker-state-genuine-hia-complete-v1.manifest.json",
+  "archive_manifest_identity": {
+    "bytes": 3886,
+    "sha256": "22951b9f5be4a4a1a34b27111bdd7343731849e399d56b2e7aa172de7f7ea5b5"
+  },
+  "archive_parts": [
+    {
+      "bytes": 52249332,
+      "path": "worker-state-genuine-hia-complete-v1.tar.xz.part-00",
+      "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d"
+    }
+  ],
+  "handoff": {
+    "bytes": 11582,
+    "sha256": "03c9fb982b1c3c1de2ddaad89fced3e1eafb9d983e54234870aea164215784f4"
+  },
+  "handoff_path": "/home/qq/trnm-chain-c70609a5/state-parser-handoff-v2/handoff.json",
+  "independent_dynamic_loader_gate_closed": false,
+  "packaging_output_files": {
+    "packaging-job/child.json": {
+      "bytes": 118,
+      "sha256": "092b47d48b4a13c4e9d56fa186f0492e4a89d23af22d9c3c43ab4b32012add96"
+    },
+    "packaging-job/exit.json": {
+      "bytes": 499,
+      "sha256": "6224d57a0bc12ba6149b6ba21315f6c44c3483730b0ba18d962dd6bc934db7d6"
+    },
+    "packaging-job/exit.witness.json": {
+      "bytes": 208,
+      "sha256": "9dce69bb7a276e66da66374928285afc5b0f0d5366b1c73d5ebee118d1a41bf2"
+    },
+    "packaging-job/launch.json": {
+      "bytes": 97,
+      "sha256": "c634fbc0babdf9019baba6c350656fdbb4c238b4b98e8b715e48743a8534bd6f"
+    },
+    "packaging-job/launch.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "packaging-job/owner-intent.json": {
+      "bytes": 333,
+      "sha256": "cc1cfdb5f48c403d7fe959c6b1f74684c6fc300b07bd2045c681003f6ea7752c"
+    },
+    "packaging-job/owner.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "packaging-job/request.json": {
+      "bytes": 23469,
+      "sha256": "f3423cc567cd69d5ef499082fb6b4e35ec176e30b49e6a75f960df1c8a80bb6d"
+    },
+    "packaging-job/runner.py": {
+      "bytes": 40463,
+      "sha256": "65564ce756f3a341def2cf34b2c0d54ef3e75960923c6002c4c56db13564ebf1"
+    },
+    "packaging-job/started.json": {
+      "bytes": 333,
+      "sha256": "cc1cfdb5f48c403d7fe959c6b1f74684c6fc300b07bd2045c681003f6ea7752c"
+    },
+    "packaging-job/stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "packaging-job/stdout.log": {
+      "bytes": 825,
+      "sha256": "33cb3feed84b55a5ceeeb433ec6815ec97d776401560a734f75e9f278c39b7e8"
+    },
+    "worker-state-genuine-hia-complete-v1.manifest.json": {
+      "bytes": 3886,
+      "sha256": "22951b9f5be4a4a1a34b27111bdd7343731849e399d56b2e7aa172de7f7ea5b5"
+    },
+    "worker-state-genuine-hia-complete-v1.members.json.xz": {
+      "bytes": 120324,
+      "sha256": "b1895e9b337a9c40be8aeb3009dd5023980e24fdcd7930c54312e4b833d65185"
+    },
+    "worker-state-genuine-hia-complete-v1.tar.xz.part-00": {
+      "bytes": 52249332,
+      "sha256": "bb4bc7fdd5557b912bf195c6f77c2558bbc59ca18dd670d892a595f7442ab76d"
+    },
+    "worker-state-genuine-hia-complete-v1.xz.stderr.raw": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "payload_exclusions": [
+    {
+      "absent_from_owner_retained_files": true,
+      "actual_read_errno": 13,
+      "bytes": 19,
+      "ctime_ns": 1796997529110911970,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 76955196,
+      "kind": "file-payload-not-readable",
+      "mode": 128,
+      "mtime_ns": 1796997529110911970,
+      "owner_qualification": "qualification/qualification.json",
+      "path": "complete-next-task-v1/qualification/transactions/original/fixtures/state-no-read/state",
+      "reason": "Original ordinary permission fixture remains mode0200; preserve metadata without chmod or invented payload hash.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "actual_read_errno": 13,
+      "bytes": 19,
+      "ctime_ns": 1796997530998844159,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 76959179,
+      "kind": "file-payload-not-readable",
+      "mode": 128,
+      "mtime_ns": 1796997530998844159,
+      "owner_qualification": "qualification/qualification.json",
+      "path": "complete-next-task-v1/qualification/transactions/native/fixtures/state-no-read/state",
+      "reason": "Original ordinary permission fixture remains mode0200; preserve metadata without chmod or invented payload hash.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "rust_retired": false,
+  "schema": "trnm.genuine-worker-state-sealed-handoff.v1",
+  "source_count": 119,
+  "sources_still_unchanged": true,
+  "status": "COMPLETE_ORDINARY_EVIDENCE_READBACK_PASS",
+  "unknown_launches_historically_unknown_and_future_fenced": true,
+  "whole_worker_native": false
+}

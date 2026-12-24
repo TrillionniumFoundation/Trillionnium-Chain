@@ -1,0 +1,74 @@
+{
+  "hia/platform/generation_bulk_consumer_v37/build_static.py": {
+    "bytes": 15867,
+    "sha256": "5be11632f49e8c9159bedca461343546ca4543e76f2b5a9c9725d77d490b071a"
+  },
+  "hia/platform/generation_recovery_digests_v47/build_static.py": {
+    "bytes": 16256,
+    "sha256": "652a24ca2158663a260e280307e1d073b1ab446501983ed9b91cc1d2feeb56a0"
+  },
+  "hia/platform/generation_recovery_digests_v47/readback.py": {
+    "bytes": 20172,
+    "sha256": "bba659c39eddfb7e0500f593881186e55e0001b25cdedaf38b9f1a583039c602"
+  },
+  "hia/platform/generation_sqlite_owner_v2/link_readback.py": {
+    "bytes": 7921,
+    "sha256": "80eff6c27966f46d9efdd9ea8fbd4ef1b364f1c1c1a34a94a2a03527113ac313"
+  },
+  "hia/platform/generation_witness_constructor_v17/link_readback.py": {
+    "bytes": 4150,
+    "sha256": "197b297878de535041bf6bb0fc131d7b1309973e39fe1afc802a8a4331effef7"
+  },
+  "hia/platform/task_kernel/readback_provider.py": {
+    "bytes": 50387,
+    "sha256": "9158d74b99752f9445ef0029945f252a1b18a37229a54fbaa4cd6dd1d62f300d"
+  },
+  "scripts/ci/hia_current_execution_scope_v48.py": {
+    "bytes": 13582,
+    "sha256": "3a2ce4585b0c4a454a8b8a9bfd504d217ae95a203ce834f5389553ab9d6762fa"
+  },
+  "scripts/ci/hia_current_graph_compat_v40.py": {
+    "bytes": 7094,
+    "sha256": "4fbdb1e457875e9905d4d49f5c85576dd252d22d655a98924ae22cec2b31284e"
+  },
+  "scripts/ci/hia_current_graph_compat_v42.py": {
+    "bytes": 7850,
+    "sha256": "3b7aebeb98de480e597f50384fda266171392a0e30ce5a4e8b6ec207492e6584"
+  },
+  "scripts/ci/hia_current_profile_common_v48.py": {
+    "bytes": 17084,
+    "sha256": "a7b180f87eeb764ff56e6f44894d1ebf6d06c602f3fb36dee57d8145be4f3483"
+  },
+  "scripts/ci/hia_exact_ci_inputs_v32.py": {
+    "bytes": 27240,
+    "sha256": "a305928b0d7f2c780184a541e974ebe2714ddaf91a09cf762c622e7b17eda9f5"
+  },
+  "scripts/ci/hia_exact_ci_inputs_v40.py": {
+    "bytes": 27561,
+    "sha256": "234fbcae1f88234c113eb62fb098c04612977aab4a664be86d9400376f3efd40"
+  },
+  "scripts/ci/hia_exact_ci_inputs_v42.py": {
+    "bytes": 27909,
+    "sha256": "ac111b8b2dfd282d0abb517af51ff3715f3acf8d19201c68805cb9952eb94415"
+  },
+  "scripts/ci/hia_registry_source_snapshot.py": {
+    "bytes": 11631,
+    "sha256": "e73cca2a099a8ae4b2738007131c2a6d1bf16e3604aca58d60d439495174a269"
+  },
+  "scripts/ci/run_generation_current_consumers_v40.py": {
+    "bytes": 49122,
+    "sha256": "5e412849155207b1bcadcb6c5c3ceceb88c0544c2a440ca32756e0f14bc85f85"
+  },
+  "scripts/ci/run_generation_current_consumers_v48.py": {
+    "bytes": 68204,
+    "sha256": "e61b245ae6e4800a594bd081b3f13f4f53b74df7048a56c05e9d2bb77465c637"
+  },
+  "scripts/ci/run_generation_dispatch_consumer_v40.py": {
+    "bytes": 28802,
+    "sha256": "6e75d728cb35144b34aa48c3cafb7f43eaf33fd7ae9a4d8e08fd0302e0d07716"
+  },
+  "scripts/ci/run_generation_streaming_prepare_v32.py": {
+    "bytes": 61524,
+    "sha256": "b71fac45e94ebd53398f3b40db9689a41bd65946995a802cd3b2afbc0136c935"
+  }
+}

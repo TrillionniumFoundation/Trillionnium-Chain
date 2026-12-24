@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/usr/bin/x86_64-linux-gnu-gcc-15",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-O2",
+    "-I",
+    "/home/qq/trnm-hia-continuation-386149/source-thin/hia/platform/worker_subreaper_shared",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/c-callers/caller.c",
+    "-o",
+    "/home/qq/trnm-hia-continuation-386149/worker-shared-tests-v3/qualification/c-callers/c11"
+  ],
+  "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "exit_code": 0,
+  "seconds": 0.1222234982997179,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdin_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

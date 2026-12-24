@@ -1,0 +1,73 @@
+{
+  "schema": "trnm.worker-journal-replace-frozen.v1",
+  "source_inputs": {
+    "hia/platform/worker_journal_replace/.gitattributes": {
+      "bytes": 113,
+      "sha256": "e4b9bcabcbc20287b00369303c27b298e00f728f251b47e49a49fdd2b97de0c8"
+    },
+    "hia/platform/worker_journal_replace/README.md": {
+      "bytes": 8288,
+      "sha256": "0139213d80411cef7aa14aa9ebb9f2db52111b0f86fbacd22b83bf812f609799"
+    },
+    "hia/platform/worker_journal_replace/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/platform/worker_journal_replace/abi.json": {
+      "bytes": 3367,
+      "sha256": "1a4074f21133be76d3185dffbe139a69eba3cc4470bdb2c9344140ffaccbbfca"
+    },
+    "hia/platform/worker_journal_replace/adapter_linux_x64.S": {
+      "bytes": 5118,
+      "sha256": "9dc1e64ac78b310ff069c6a2d79f4d23ebc80517526ff882ee16d6c5e129e028"
+    },
+    "hia/platform/worker_journal_replace/authoring/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hia/platform/worker_journal_replace/authoring/generate_emitter.py": {
+      "bytes": 6927,
+      "sha256": "726ae450199936eea2bdf8e294b26cd8d0aa2000696e4d5f26f1488da99cc754"
+    },
+    "hia/platform/worker_journal_replace/build.py": {
+      "bytes": 13112,
+      "sha256": "0fab60a1f2053f12e8d43136e76d789b81429c0b194a993ed09ab25d3ec09328"
+    },
+    "hia/platform/worker_journal_replace/contract.py": {
+      "bytes": 7399,
+      "sha256": "d5e33055f6e2e39ac7a18b5548ae1ca55b09a838d785e46a04c143b5b4aba74b"
+    },
+    "hia/platform/worker_journal_replace/emitter.hepta": {
+      "bytes": 93176,
+      "sha256": "7e3308da88ac2014479ad8e4f2327356949196892c8bd61c9d7a5c5bba8869dd"
+    },
+    "hia/platform/worker_journal_replace/normal_linux_x64.inc": {
+      "bytes": 2811,
+      "sha256": "98c02808aa1c94cc9bada6285809f99e15a0ab4162b0dba0ea978713156ebff7"
+    },
+    "hia/platform/worker_journal_replace/original.py": {
+      "bytes": 8511,
+      "sha256": "b76ee07d74948c8aadd3f4c43006e05853a15a074ee1fecaca2ff08a37388c06"
+    },
+    "hia/platform/worker_journal_replace/owned.map": {
+      "bytes": 59,
+      "sha256": "cf7892a4fba4efccc44f6f8ab657d673e6373608eb491ba3d76eda93e79963a4"
+    },
+    "hia/platform/worker_journal_replace/owner_sections.ld": {
+      "bytes": 991,
+      "sha256": "695949baf1d9602e92694d68ae9487c8106151835248913313700b9d75d575f8"
+    },
+    "hia/platform/worker_journal_replace/rust_reference.rs": {
+      "bytes": 7521,
+      "sha256": "f98db8d317299cb9d567ffa89a74d421fe294ac54c7f6cca41ec9febee1ad7a9"
+    },
+    "hia/platform/worker_journal_replace/worker_journal_replace.h": {
+      "bytes": 1311,
+      "sha256": "d2cb024c02652648c53120444488ce2040536c0c08e9c8580624d8a8b374ffcd"
+    },
+    "hia/tests/test_worker_journal_replace.py": {
+      "bytes": 16693,
+      "sha256": "b2b438f6475da29c4dd75f200e46251bfcb62f5ae535c02f188084ef55e2cd3b"
+    }
+  }
+}

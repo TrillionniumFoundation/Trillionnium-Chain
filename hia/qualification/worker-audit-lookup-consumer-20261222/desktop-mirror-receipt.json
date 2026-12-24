@@ -1,0 +1,55 @@
+{
+  "all_members_read_back": true,
+  "archive": {
+    "bytes": 32331608,
+    "sha256": "3056d8a068233b27faa51ccba21054c99f3795f5297bfe8e832c4322e24c503a"
+  },
+  "directories": 1565,
+  "execution_host": "desktop",
+  "files": 4727,
+  "initial_timeout_root_cause_proven": false,
+  "manifest": {
+    "bytes": 1865785,
+    "sha256": "cf48cc592cca5b82fa2a83ea60089e23d8bbeee8f3bec1137a1fcf0c4336ea08"
+  },
+  "mirror_host": "ai395",
+  "mirror_roots": {
+    "cli-artifacts-r1": "/home/qq/chain-hia-913b-lookup-cli-artifacts-r1",
+    "cli-r1": "/home/qq/chain-hia-913b-lookup-cli-r1",
+    "desktop-installation-r1": "/home/qq/chain-hia-913b-lookup-desktop-installation-r1",
+    "journal-diagnostic-r1": "/home/qq/chain-hia-913b-lookup-journal-diagnostic-r1",
+    "journal-diagnostic-r2": "/home/qq/chain-hia-913b-lookup-journal-diagnostic-r2",
+    "journal-recovery-r1": "/home/qq/chain-hia-913b-lookup-qualification-recovery-r1",
+    "journal-review-c-r1": "/home/qq/chain-hia-913b-lookup-journal-review-c-r1",
+    "parent-isolation-r1": "/home/qq/chain-hia-913b-desktop-eleventh-parent-r1",
+    "profiles-r1": "/home/qq/chain-hia-913b-lookup-profiles-r1",
+    "qualification-r1": "/home/qq/chain-hia-913b-lookup-qualification-r1",
+    "qualification-r2": "/home/qq/chain-hia-913b-lookup-qualification-r2"
+  },
+  "original_hardlink_metadata_retained_independent_copies_materialized": true,
+  "original_report_bytes_and_absolute_paths_preserved": true,
+  "qualification_input_base": "efdd1f4f063f7b0d782c521e73231d2fc72120a4",
+  "qualified_source_index_or_refs_modified": false,
+  "retained_failed_diagnostic_setup_roots": [
+    "journal-diagnostic-r1"
+  ],
+  "retained_failed_qualification_roots": [
+    "qualification-r1"
+  ],
+  "schema": "trnm.twelfth-desktop-execution-evidence-mirror.v1",
+  "source_roots": {
+    "cli-artifacts-r1": "/home/qian-qi/chain-hia-913b-lookup-cli-artifacts-r1",
+    "cli-r1": "/home/qian-qi/chain-hia-913b-lookup-cli-r1",
+    "desktop-installation-r1": "/home/qian-qi/chain-hia-913b-lookup-desktop-installation-r1",
+    "journal-diagnostic-r1": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r1",
+    "journal-diagnostic-r2": "/home/qian-qi/chain-hia-913b-lookup-journal-diagnostic-r2",
+    "journal-recovery-r1": "/home/qian-qi/chain-hia-913b-lookup-qualification-recovery-r1",
+    "journal-review-c-r1": "/home/qian-qi/chain-hia-913b-lookup-journal-review-c-r1",
+    "parent-isolation-r1": "/home/qian-qi/chain-hia-913b-desktop-eleventh-parent-r1",
+    "profiles-r1": "/home/qian-qi/chain-hia-913b-lookup-profiles-r1",
+    "qualification-r1": "/home/qian-qi/chain-hia-913b-lookup-qualification-r1",
+    "qualification-r2": "/home/qian-qi/chain-hia-913b-lookup-qualification-r2"
+  },
+  "status": "PASS",
+  "test_execution_performed_by_transfer": false
+}

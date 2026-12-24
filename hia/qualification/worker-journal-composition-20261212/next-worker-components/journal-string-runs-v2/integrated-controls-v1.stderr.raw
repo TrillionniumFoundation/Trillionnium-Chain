@@ -1,0 +1,10 @@
+test_all_partitions_execute_every_fixture_exactly_once (hia.tests.test_component_partition.ComponentPartitions.test_all_partitions_execute_every_fixture_exactly_once) ... ok
+test_workflow_wires_every_exact_job_with_unchanged_deadlines (hia.tests.test_component_partition.ComponentPartitions.test_workflow_wires_every_exact_job_with_unchanged_deadlines) ... ok
+test_native_owner_linker_and_build_metadata_are_source_bound (hia.tests.test_component_partition.ComponentPartitions.test_native_owner_linker_and_build_metadata_are_source_bound) ... ok
+test_new_owner_source_and_test_bytes_are_mandatory (hia.tests.test_component_partition.ComponentReadback.test_new_owner_source_and_test_bytes_are_mandatory) ... ok
+test_worker_journal_transactions_keep_ci_ownership_and_evidence (hia.tests.test_component_partition.ComponentPartitions.test_worker_journal_transactions_keep_ci_ownership_and_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.127s
+
+OK

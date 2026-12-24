@@ -1,0 +1,183 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_m15_clock_interval_v1
+fn f0(i:readbuf,o:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(i:readbuf,o:mutbuf,w:mutbuf)
+  size:usize = buffer.len(i)
+  exact:usize = const() {"value":161}
+  sized:bool = compare.eq(size,exact)
+  branch sized header(i) malformed()
+block header(hi:readbuf)
+  z:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  one:u64 = const() {"value":1}
+  rpos:u64 = const() {"value":5}
+  magic:u64 = call(hi,z,four) {"function":"rac_read_le"}
+  wanted:u64 = const() {"value":826889293}
+  has_magic:bool = compare.eq(magic,wanted)
+  mode:u64 = call(hi,four,one) {"function":"rac_read_le"}
+  has_mode:bool = compare.le(mode,one)
+  rate:u64 = call(hi,rpos,four) {"function":"rac_read_le"}
+  low_rate:u64 = const() {"value":1000000}
+  high_rate:u64 = const() {"value":2000000}
+  low_ok:bool = compare.ge(rate,low_rate)
+  high_ok:bool = compare.le(rate,high_rate)
+  valid_rate:bool = bool.and(low_ok,high_ok)
+  valid_header:bool = bool.and(has_magic,has_mode)
+  valid:bool = bool.and(valid_header,valid_rate)
+  branch valid window(hi,mode,rate) malformed()
+block window(wi:readbuf,wm:u64,wr:u64)
+  floor_at:u64 = const() {"value":9}
+  begin_at:u64 = const() {"value":17}
+  end_at:u64 = const() {"value":25}
+  eight:u64 = const() {"value":8}
+  wzero:u64 = const() {"value":0}
+  floor:u64 = call(wi,floor_at,eight) {"function":"rac_read_le"}
+  begins:u64 = call(wi,begin_at,eight) {"function":"rac_read_le"}
+  ends:u64 = call(wi,end_at,eight) {"function":"rac_read_le"}
+  order:bool = compare.lt(begins,ends)
+  lower:bool = compare.ge(floor,begins)
+  upper:bool = compare.lt(floor,ends)
+  bounds:bool = bool.and(lower,upper)
+  inside:bool = bool.and(order,bounds)
+  only_fresh:bool = compare.eq(wm,wzero)
+  admit_window:bool = bool.or(only_fresh,inside)
+  branch admit_window identity(wi,wr,only_fresh,floor,ends) validity()
+block identity(ii:readbuf,ir:u64,ifr:bool,ifloor:u64,iends:u64)
+  boot0:u64 = const() {"value":65}
+  boot1:u64 = const() {"value":97}
+  ns0:u64 = const() {"value":129}
+  ns1:u64 = const() {"value":145}
+  boot_n:u64 = const() {"value":32}
+  ns_n:u64 = const() {"value":16}
+  boot_eq:bool = call(ii,boot0,boot1,boot_n) {"function":"same"}
+  ns_eq:bool = call(ii,ns0,ns1,ns_n) {"function":"same"}
+  identity_eq:bool = bool.and(boot_eq,ns_eq)
+  branch identity_eq elapsed(ii,ir,ifr,ifloor,iends) identity_changed()
+block elapsed(ei:readbuf,er:u64,ef:bool,efloor:u64,eends:u64)
+  slo:u64 = const() {"value":33}
+  shi:u64 = const() {"value":41}
+  clo:u64 = const() {"value":49}
+  chi:u64 = const() {"value":57}
+  e8:u64 = const() {"value":8}
+  st_lo:u64 = call(ei,slo,e8) {"function":"rac_read_le"}
+  st_hi:u64 = call(ei,shi,e8) {"function":"rac_read_le"}
+  ct_lo:u64 = call(ei,clo,e8) {"function":"rac_read_le"}
+  ct_hi:u64 = call(ei,chi,e8) {"function":"rac_read_le"}
+  high_before:bool = compare.lt(ct_hi,st_hi)
+  high_same:bool = compare.eq(ct_hi,st_hi)
+  low_before:bool = compare.lt(ct_lo,st_lo)
+  both_before:bool = bool.and(high_same,low_before)
+  before:bool = bool.or(high_before,both_before)
+  branch before backwards() subtract(st_lo,st_hi,ct_lo,ct_hi,low_before,er,ef,efloor,eends)
+block subtract(sl:u64,sh:u64,cl:u64,ch:u64,borrow:bool,sr:u64,sf:bool,sfloor:u64,sends:u64)
+  low:u64 = int.sub.wrap(cl,sl)
+  common:u64 = int.sub.wrap(ch,sh)
+  branch borrow borrowed(low,common,sr,sf,sfloor,sends) duration(low,common,sr,sf,sfloor,sends)
+block borrowed(bl:u64,bh:u64,br:u64,bf:bool,bfloor:u64,bends:u64)
+  b1:u64 = const() {"value":1}
+  corrected:u64 = int.sub.wrap(bh,b1)
+  jump duration(bl,corrected,br,bf,bfloor,bends)
+block duration(dl:u64,dh:u64,dr:u64,df:bool,dfloor:u64,dends:u64)
+  zero_d:u64 = const() {"value":0}
+  two_s:u64 = const() {"value":2000000000}
+  high_zero:bool = compare.eq(dh,zero_d)
+  short:bool = compare.le(dl,two_s)
+  on_time:bool = bool.and(high_zero,short)
+  branch on_time fresh(dl,dr,df,dfloor,dends) late(dl,dh,dr)
+block late(ll:u64,lh:u64,lr:u64)
+  fits:bool = call(ll,lh,lr) {"function":"scale_fits"}
+  branch fits timeout() overflow()
+block fresh(fl:u64,fr:u64,ff:bool,ffloor:u64,fends:u64)
+  branch ff good() expiry(fl,fr,ffloor,fends)
+block expiry(xl:u64,xr:u64,xfloor:u64,xends:u64)
+  one_x:u64 = const() {"value":1}
+  billion:u64 = const() {"value":1000000000}
+  ppm:u64 = const() {"value":1000000}
+  round:u64 = const() {"value":999999}
+  four_x:u64 = const() {"value":4}
+  span:u64 = int.sub.wrap(xends,xfloor)
+  room:u64 = int.sub.wrap(span,one_x)
+  unlimited:bool = compare.ge(room,four_x)
+  branch unlimited good() verify_expiry(xl,xr,room,billion,ppm,round)
+block verify_expiry(vl:u64,vr:u64,vroom:u64,vns:u64,vppm:u64,vround:u64)
+  product:u64 = int.mul.wrap(vl,vr)
+  biased:u64 = int.add.wrap(product,vround)
+  rounded:u64 = int.div.checked(biased,vppm)
+  capacity:u64 = int.mul.wrap(vroom,vns)
+  enough:bool = compare.le(rounded,capacity)
+  branch enough good() denied_upper()
+block good()
+  code_good:u32 = const() {"value":0}
+  ret(code_good)
+block validity()
+  code_validity:u32 = const() {"value":1}
+  ret(code_validity)
+block identity_changed()
+  code_identity_changed:u32 = const() {"value":2}
+  ret(code_identity_changed)
+block backwards()
+  code_backwards:u32 = const() {"value":3}
+  ret(code_backwards)
+block overflow()
+  code_overflow:u32 = const() {"value":4}
+  ret(code_overflow)
+block timeout()
+  code_timeout:u32 = const() {"value":5}
+  ret(code_timeout)
+block denied_upper()
+  code_denied_upper:u32 = const() {"value":6}
+  ret(code_denied_upper)
+block malformed()
+  code_malformed:u32 = const() {"value":100}
+  ret(code_malformed)
+end
+
+fn same(i:readbuf,a:u64,b:u64,n:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(i:readbuf,a:u64,b:u64,n:u64)
+  jump compare(i,a,b,n)
+block compare(si:readbuf,sa:u64,sb:u64,sn:u64)
+  eight_s:u64 = const() {"value":8}
+  aa:u64 = call(si,sa,eight_s) {"function":"rac_read_le"}
+  bb:u64 = call(si,sb,eight_s) {"function":"rac_read_le"}
+  equal:bool = compare.eq(aa,bb)
+  branch equal next(si,sa,sb,sn) different()
+block next(ni:readbuf,na:u64,nb:u64,nn:u64)
+  step:u64 = const() {"value":8}
+  done:bool = compare.eq(nn,step)
+  xa:u64 = int.add.wrap(na,step)
+  xb:u64 = int.add.wrap(nb,step)
+  xn:u64 = int.sub.wrap(nn,step)
+  branch done identical() compare(ni,xa,xb,xn)
+block identical()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block different()
+  no:bool = const() {"value":false}
+  ret(no)
+end
+
+fn scale_fits(low:u64,high:u64,rate:u64) -> (bool) effects(trap) entry(entry)
+block entry(low:u64,high:u64,rate:u64)
+  shift:u64 = const() {"value":32}
+  mask:u64 = const() {"value":4294967295}
+  round:u64 = const() {"value":999999}
+  zero:u64 = const() {"value":0}
+  a:u64 = bit.and(low,mask)
+  b:u64 = int.shr.checked(low,shift)
+  c:u64 = bit.and(high,mask)
+  d:u64 = int.shr.checked(high,shift)
+  carry_a:u64 = call(a,rate,round) {"function":"carry"}
+  carry_b:u64 = call(b,rate,carry_a) {"function":"carry"}
+  carry_c:u64 = call(c,rate,carry_b) {"function":"carry"}
+  carry_d:u64 = call(d,rate,carry_c) {"function":"carry"}
+  fits:bool = compare.eq(carry_d,zero)
+  ret(fits)
+end
+
+fn carry(limb:u64,rate:u64,carry_in:u64) -> (u64) effects(trap) entry(entry)
+block entry(limb:u64,rate:u64,carry_in:u64)
+  shift:u64 = const() {"value":32}
+  product:u64 = int.mul.wrap(limb,rate)
+  accum:u64 = int.add.wrap(product,carry_in)
+  carry_out:u64 = int.shr.checked(accum,shift)
+  ret(carry_out)
+end

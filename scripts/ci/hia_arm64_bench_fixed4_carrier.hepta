@@ -1,0 +1,139 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_arm64_bench_fixed4_test
+exports(bench_fixed4_test)
+fn bench_fixed4_test(len:u64,cap:u64,space:u64,selector:u64,w0:u64,w1:u64,w2:u64) -> (u64) effects(read,write,alloc,trap) entry(entry)
+block entry(len:u64,cap:u64,space:u64,selector:u64,w0:u64,w1:u64,w2:u64)
+  frame_max:u64 = const() {"value":17}
+  out_max:u64 = const() {"value":340}
+  scratch_max:u64 = const() {"value":4625}
+  window_max:u64 = const() {"value":43}
+  in_ok:bool = compare.le(len,frame_max)
+  out_ok:bool = compare.le(cap,out_max)
+  scr_ok:bool = compare.le(space,scratch_max)
+  win_ok:bool = compare.le(selector,window_max)
+  io_ok:bool = bool.and(in_ok,out_ok)
+  sw_ok:bool = bool.and(scr_ok,win_ok)
+  bounded:bool = bool.and(io_ok,sw_ok)
+  branch bounded invoke(len,cap,space,selector,w0,w1,w2) carrier_range()
+block carrier_range()
+  invalid:u64 = const() {"value":18446744073709551615}
+  ret(invalid)
+block invoke(n:u64,c:u64,s:u64,sel:u64,a:u64,b:u64,d:u64)
+  in_len:usize = int.cast(n) {"mode":"wrap"}
+  out_len:usize = int.cast(c) {"mode":"wrap"}
+  scr_len:usize = int.cast(s) {"mode":"wrap"}
+  inp:buffer = buffer.new(in_len)
+  out:buffer = buffer.new(out_len)
+  scr:buffer = buffer.new(scr_len)
+  iw:mutbuf = borrow.mut(inp)
+  ow:mutbuf = borrow.mut(out)
+  sw:mutbuf = borrow.mut(scr)
+  x0:usize = const() {"value":0}
+  x8:usize = const() {"value":8}
+  x16:usize = const() {"value":16}
+  _put0:u64 = call(iw,x0,a) {"function":"rac_test_put"}
+  _put1:u64 = call(iw,x8,b) {"function":"rac_test_put"}
+  _put2:u64 = call(iw,x16,d) {"function":"rac_test_put"}
+  _ = loan.end(iw)
+  pat_o:u8 = const() {"value":165}
+  pat_s:u8 = const() {"value":195}
+  _out_fill:u64 = call(ow,pat_o) {"function":"rac_test_fill"}
+  _scr_fill:u64 = call(sw,pat_s) {"function":"rac_test_fill"}
+  ir:readbuf = borrow.read(inp)
+  rc:u32 = call(ir,ow,sw) {"function":"f0"}
+  _ = loan.end(ow)
+  _ = loan.end(sw)
+  ok0:bool = call(ir,x0,a) {"function":"rac_test_expect"}
+  ok1:bool = call(ir,x8,b) {"function":"rac_test_expect"}
+  ok2:bool = call(ir,x16,d) {"function":"rac_test_expect"}
+  ok01:bool = bool.and(ok0,ok1)
+  input_ok:bool = bool.and(ok01,ok2)
+  _ = loan.end(ir)
+  or:readbuf = borrow.read(out)
+  sr:readbuf = borrow.read(scr)
+  buffers_ok:bool = call(or,sr,rc) {"function":"check_fixed4_buffers"}
+  ok:bool = bool.and(input_ok,buffers_ok)
+  scale:u64 = const() {"value":8}
+  start:u64 = int.mul.checked(sel,scale)
+  actual:u64 = int.sub.wrap(start,scale)
+  offset:usize = int.cast(actual) {"mode":"wrap"}
+  word:u64 = call(or,offset) {"function":"rac_test_get"}
+  _ = loan.end(or)
+  _ = loan.end(sr)
+  _ = owner.drop(inp)
+  _ = owner.drop(out)
+  _ = owner.drop(scr)
+  mode0:u64 = const() {"value":0}
+  want_status:bool = compare.eq(sel,mode0)
+  status64:u64 = int.cast(rc) {"mode":"wrap"}
+  chosen:u64 = select(want_status,status64,word)
+  invariant_error:u64 = const() {"value":18446744073709551614}
+  answer:u64 = select(ok,chosen,invariant_error)
+  ret(answer)
+end
+
+fn check_fixed4_buffers(o:readbuf,s:readbuf,rc:u32) -> (bool) effects(read,trap) entry(entry)
+block entry(o:readbuf,s:readbuf,rc:u32)
+  z:u32 = const() {"value":0}
+  yes:bool = compare.eq(rc,z)
+  branch yes success(o,s) refusal(o,s)
+block refusal(fo:readbuf,fs:readbuf)
+  fz:usize = const() {"value":0}
+  fpat_o:u8 = const() {"value":165}
+  fpat_s:u8 = const() {"value":195}
+  fo_same:bool = call(fo,fz,fpat_o) {"function":"rac_test_tail"}
+  fs_same:bool = call(fs,fz,fpat_s) {"function":"rac_test_tail"}
+  fgood:bool = bool.and(fo_same,fs_same)
+  ret(fgood)
+block success(so:readbuf,ss:readbuf)
+  sz:usize = const() {"value":0}
+  ssz:usize = buffer.len(so)
+  cap:u64 = int.cast(ssz) {"mode":"wrap"}
+  size:u64 = call(so,sz) {"function":"rac_test_get"}
+  biggest:u64 = const() {"value":315}
+  prefix:u64 = const() {"value":8}
+  bound:bool = compare.le(size,biggest)
+  tail64:u64 = int.add.wrap(size,prefix)
+  tail_room:bool = compare.le(tail64,cap)
+  inside:bool = bool.and(bound,tail_room)
+  branch inside region(so,ss,tail64) invalid()
+block region(ro:readbuf,rs:readbuf,rt:u64)
+  ro_tail:usize = int.cast(rt) {"mode":"wrap"}
+  ro_val:u8 = const() {"value":165}
+  scratch_val:u8 = const() {"value":195}
+  ro_ok:bool = call(ro,ro_tail,ro_val) {"function":"rac_test_tail"}
+  r0:usize = const() {"value":0}
+  r1:usize = const() {"value":1024}
+  r2:usize = const() {"value":2048}
+  r3:usize = const() {"value":4096}
+  r4:usize = const() {"value":4608}
+  left:bool = call(rs,r0,r1,scratch_val) {"function":"check_fixed4_region"}
+  middle:bool = call(rs,r2,r3,scratch_val) {"function":"check_fixed4_region"}
+  tail:bool = call(rs,r4,scratch_val) {"function":"rac_test_tail"}
+  pass1:bool = bool.and(ro_ok,left)
+  pass2:bool = bool.and(middle,tail)
+  pass:bool = bool.and(pass1,pass2)
+  ret(pass)
+block invalid()
+  bad:bool = const() {"value":false}
+  ret(bad)
+end
+
+fn check_fixed4_region(b:readbuf,p:usize,end:usize,pattern:u8) -> (bool) effects(read,trap) entry(entry)
+block entry(b:readbuf,p:usize,end:usize,pattern:u8)
+  jump loop(b,p,end,pattern)
+block loop(lb:readbuf,lp:usize,le:usize,lv:u8)
+  inside:bool = compare.lt(lp,le)
+  branch inside step(lb,lp,le,lv) good()
+block step(sb:readbuf,sp:usize,se:usize,sv:u8)
+  got:u8 = buffer.load(sb,sp)
+  same:bool = compare.eq(got,sv)
+  one:usize = const() {"value":1}
+  next:usize = int.add.checked(sp,one)
+  branch same loop(sb,next,se,sv) bad()
+block good()
+  yes:bool = const() {"value":true}
+  ret(yes)
+block bad()
+  no:bool = const() {"value":false}
+  ret(no)
+end

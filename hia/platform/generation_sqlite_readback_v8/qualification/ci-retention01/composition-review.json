@@ -1,0 +1,32 @@
+{
+  "actual_source_files": 76,
+  "closed_leaf_then_reset_free_before_publish": true,
+  "core_include_rows_reused_exact": true,
+  "historical_only": true,
+  "named_entry": "gr8_readback(r:readbuf,o:mutbuf,w:mutbuf)->u32",
+  "named_imports": [
+    "gr8_readback",
+    "gr8_shape",
+    "gr8_run",
+    "gr8_execute",
+    "gr8_history_fold",
+    "gr8_check_row",
+    "gr8_find",
+    "gr8_project",
+    "gr8_spans",
+    "gr8_validate_spans",
+    "gr8_field_size",
+    "gr8_charge",
+    "gr8_packet"
+  ],
+  "normal_native_calls": 76,
+  "original_full_history_before_query": true,
+  "private_ABI_not_public_Rust_replacement": true,
+  "private_GRQ8_HIA_constructed": true,
+  "registration_entries": {
+    "platform/generation_sqlite_readback_owner_v9/owner.hepta": 17,
+    "platform/generation_sqlite_readback_v8/core.hepta": 16,
+    "platform/generation_sqlite_readback_v8/row_binding.hepta": 2
+  },
+  "schema": "trnm.v8-v9-sealed-composition-review.v1"
+}

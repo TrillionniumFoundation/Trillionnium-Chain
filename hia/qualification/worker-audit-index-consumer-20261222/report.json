@@ -1,0 +1,502 @@
+{
+  "actual_cli_fixture_count": 12,
+  "actual_clock_observations": 104,
+  "actual_index_export_invocations": 48,
+  "actual_index_query_invocations": 30,
+  "actual_rust_test_executions": 859,
+  "additional_reviewed_registration_inputs": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 159171,
+      "sha256": "2c8f53065c696770e95da11f250dfc5964e997e866909eae1e0e5145b81a1b6f"
+    }
+  },
+  "archive": {
+    "bytes": 49949448,
+    "sha256": "10bd2f616d8943528475c81d3fb9356dc815f8396e444922961f03a26a218f5e"
+  },
+  "archive_member_count": 6958,
+  "cli_binding": {
+    "bytes": 7361,
+    "sha256": "779ad6679198934a5c478c1be8321f5a560bbe5de31c6d74565f66ca372178f1"
+  },
+  "clock_archive": {
+    "bytes": 8992,
+    "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+  },
+  "clock_objects_and_archive_unchanged": true,
+  "complete_cli_fixtures": {
+    "all-excluded": {
+      "archive_directory": "index-cli-r1/fixtures/all-excluded",
+      "identity": {
+        "bytes": 54575,
+        "sha256": "4abaa2ed1a4060403e45691251cb4de5413b1785e37e40e372061da60b48c666"
+      },
+      "input_records": 129,
+      "journal_bytes": 54575,
+      "map_key_counts": {
+        "by_agent_protocol": 0,
+        "by_compliance_profile": 0,
+        "by_model": 0,
+        "by_provenance_fingerprint": 0,
+        "by_provider": 0,
+        "by_status": 0,
+        "by_status_phase": 0,
+        "by_task_id": 0
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 0
+    },
+    "canonical-eight-maps": {
+      "archive_directory": "index-cli-r1/fixtures/canonical-eight-maps",
+      "identity": {
+        "bytes": 224226,
+        "sha256": "f28eab5250b359ad6ec19269dd35984bccb88da1d4cd792f10090d8db0788919"
+      },
+      "input_records": 521,
+      "journal_bytes": 224226,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 59,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 518
+    },
+    "empty": {
+      "archive_directory": "index-cli-r1/fixtures/empty",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "input_records": 0,
+      "journal_bytes": 0,
+      "map_key_counts": {
+        "by_agent_protocol": 0,
+        "by_compliance_profile": 0,
+        "by_model": 0,
+        "by_provenance_fingerprint": 0,
+        "by_provider": 0,
+        "by_status": 0,
+        "by_status_phase": 0,
+        "by_task_id": 0
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 0
+    },
+    "full-100000": {
+      "archive_directory": "index-cli-r1/fixtures/full-100000",
+      "identity": {
+        "bytes": 43323093,
+        "sha256": "6d6a5cf8409cd5f07413376fb55ace7b463a3c08b4c18070218be7020451e447"
+      },
+      "input_records": 100000,
+      "journal_bytes": 43323093,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 59,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 100000
+    },
+    "many-groups-1025": {
+      "archive_directory": "index-cli-r1/fixtures/many-groups-1025",
+      "identity": {
+        "bytes": 426501,
+        "sha256": "0e5f8ce6c253da4cf0a7d3cbbe4be18f8050a141842a60482ecdf656a5a4eedb"
+      },
+      "input_records": 1025,
+      "journal_bytes": 426501,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 1025,
+        "by_provenance_fingerprint": 615,
+        "by_provider": 1025,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 1025
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 1025
+    },
+    "merge-127": {
+      "archive_directory": "index-cli-r1/fixtures/merge-127",
+      "identity": {
+        "bytes": 54487,
+        "sha256": "e270ac14bc4400ee264bcae0302dd44941cc591ce8013088459d20b8397cb373"
+      },
+      "input_records": 127,
+      "journal_bytes": 54487,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 45,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 127
+    },
+    "merge-128": {
+      "archive_directory": "index-cli-r1/fixtures/merge-128",
+      "identity": {
+        "bytes": 54879,
+        "sha256": "59509e8bcd6a2401eae03650a34eebd002d247f4d033e34e85e10a0724abcf29"
+      },
+      "input_records": 128,
+      "journal_bytes": 54879,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 45,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 128
+    },
+    "merge-129": {
+      "archive_directory": "index-cli-r1/fixtures/merge-129",
+      "identity": {
+        "bytes": 55319,
+        "sha256": "999d1c18a54567656cfd20ad946669fa1122559ed6920d43cd5ef221dbcc45a0"
+      },
+      "input_records": 129,
+      "journal_bytes": 55319,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 45,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 129
+    },
+    "merge-63": {
+      "archive_directory": "index-cli-r1/fixtures/merge-63",
+      "identity": {
+        "bytes": 26848,
+        "sha256": "cab820dfb2aeb61ec4b78458b9f0e764650ff398ab90f3d6156f8f44cc3c13ec"
+      },
+      "input_records": 63,
+      "journal_bytes": 26848,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 28,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 63
+    },
+    "merge-64": {
+      "archive_directory": "index-cli-r1/fixtures/merge-64",
+      "identity": {
+        "bytes": 27284,
+        "sha256": "34487e120bc28e57005904f0e8790a0e9160f55d1126fdeeb8fe5b970ae4f9d3"
+      },
+      "input_records": 64,
+      "journal_bytes": 27284,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 28,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 64
+    },
+    "merge-65": {
+      "archive_directory": "index-cli-r1/fixtures/merge-65",
+      "identity": {
+        "bytes": 27854,
+        "sha256": "4277e6650c3cdcc08fce32cf56037690733244c3291b5976dccabd934168a59e"
+      },
+      "input_records": 65,
+      "journal_bytes": 27854,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 28,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 0,
+      "selected_records": 65
+    },
+    "near-journal-limit": {
+      "archive_directory": "index-cli-r1/fixtures/near-journal-limit",
+      "identity": {
+        "bytes": 67104768,
+        "sha256": "909ba9f6586169f66ac163b093396c0f793845765721e4117752f4747bc633c3"
+      },
+      "input_records": 129,
+      "journal_bytes": 67104768,
+      "map_key_counts": {
+        "by_agent_protocol": 2,
+        "by_compliance_profile": 2,
+        "by_model": 3,
+        "by_provenance_fingerprint": 45,
+        "by_provider": 5,
+        "by_status": 4,
+        "by_status_phase": 2,
+        "by_task_id": 5
+      },
+      "maximum_nonindexed_text_bytes": 67049449,
+      "selected_records": 129
+    }
+  },
+  "complete_original_export_field_count": 18,
+  "complete_unfiltered_suites": 6,
+  "component_readme_is_qualified_source": false,
+  "evidence_manifest": {
+    "bytes": 1561746,
+    "sha256": "390ad0634370922f9d8f3e88f48eb2da5198b8c2a8ce20525c0ff0cdcc442de1"
+  },
+  "exact_elf_refusals": 38,
+  "existing_audit_cli_invocations": 16,
+  "external_file_identities": {
+    "README.md": {
+      "bytes": 8189,
+      "sha256": "55a17f47774391d124f31b4e9389739123eff2b7cd2f6bd3715e4fc8460db332"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 7361,
+      "sha256": "779ad6679198934a5c478c1be8321f5a560bbe5de31c6d74565f66ca372178f1"
+    },
+    "cli.json": {
+      "bytes": 457256,
+      "sha256": "0a4a39e2e724c58f4de73bae816619838663c0bb52a08fc9932a22cedf114718"
+    },
+    "integrity-controls.json": {
+      "bytes": 70103,
+      "sha256": "3524f0a1ee3023b4af1fd98d2337c308d6e5c33d2c300ab2f606a5d524a5c952"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "07ee32656dc8c6703f07d62e03adf8049efb973679de0e62626dafc41c7b72b5"
+    },
+    "prevalidation.json": {
+      "bytes": 52925,
+      "sha256": "a9d24788a1021e48d23430394b0b557930b6dbdd2d4203a599020305c8f3feb1"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 555,
+      "sha256": "f56fe9b6c1bc980964420760a448edfa48b42e4acb93a8b69291dc8ec9f321e3"
+    },
+    "profiles.json": {
+      "bytes": 359202,
+      "sha256": "34bd265fe14a58cc4925dc4a21892fcadf6daa2705e4efc9b4737497ddc57e0c"
+    },
+    "qualification.json": {
+      "bytes": 478787,
+      "sha256": "2e972b0eaadbd081466c0ab9b0319548440b200813bd98116870556bfdc2369f"
+    },
+    "source-index-binding.json": {
+      "bytes": 124497,
+      "sha256": "ce4627dcf85bba01c34be157cc4e69b2f36246ba18ae90d2892134bf4bc258c0"
+    }
+  },
+  "final_commit_and_push_receipt": "Recorded after commit in independent seventh publication evidence",
+  "fmt": {
+    "command_directory": "145-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "formal_schema": "trnm.worker-decisions-complete-retry-markdown-selection-display-index-audit-consumer-qualification.v8",
+  "formal_source_files": 618,
+  "full_domain_scratch_bytes": 93027440,
+  "full_qualifier_or_tests_reexecuted": false,
+  "independent_boundary": {
+    "ordinary_worker_qualified": false,
+    "parent": "b28b0943f2be21e8381c51f5b986bfb9d9fb3835",
+    "passed": 10,
+    "result": {
+      "bytes": 38095,
+      "sha256": "0fd6782cde05290328510cc93d4e7d855d15a7d9fc7c46c0811b0b8222a7aa9d"
+    }
+  },
+  "independent_high_cardinality": {
+    "metrics": {
+      "complete_eight_maps_equal": true,
+      "complete_pretty_equal": true,
+      "complete_wire_equal": true,
+      "input_bytes": 35399995,
+      "json_bytes": 52311580,
+      "map_key_counts": [
+        100000,
+        4,
+        2,
+        100000,
+        100000,
+        2,
+        100000,
+        100000
+      ],
+      "rows": 100000,
+      "scratch_bytes": 93027440,
+      "wire_bytes": 41200179,
+      "wire_capacity": 46400040
+    },
+    "ordinary_worker_qualified": false,
+    "passed": 1,
+    "result": {
+      "bytes": 15672,
+      "sha256": "9cb64a7e9f80b5b99832a497e8d0654e8ef4a654e10898c8178057ded014cf05"
+    }
+  },
+  "independent_rust_abi_tests": 10,
+  "integration_parent": "745ff985e0e3fd6205407ddb09856693f99a9492",
+  "internal_concurrency_changed": false,
+  "internal_parallel_workers": 8,
+  "journal_deadline_changed": false,
+  "journal_limit_bytes": 67108864,
+  "journal_limit_records": 100000,
+  "journal_lock_deadline_ms": 500,
+  "later_actual_execution_qualification_status": "PASS",
+  "migration": {
+    "all_hia_source_files": 1102,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 244,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "native_and_index_cli_oracle_tests": 27,
+  "native_archive": {
+    "bytes": 415964,
+    "sha256": "35a2880b93fb2e566a5721eab7fe0f50195557f7697d76d44e64b993e438b4ef"
+  },
+  "native_build_receipt_states": {
+    "clock": "EMITTED_NOT_EXECUTED",
+    "native": "EMITTED_NOT_EXECUTED"
+  },
+  "native_decision_objects": 19,
+  "old_stack_can_be_removed": false,
+  "open_global_gates": 9,
+  "ordinary_required_objects": 18,
+  "original_sixteen_native_objects_unchanged": true,
+  "package_retirement_accepted": false,
+  "parent_publication": {
+    "commit": "745ff985e0e3fd6205407ddb09856693f99a9492",
+    "files": 207,
+    "manifest": {
+      "bytes": 37857,
+      "sha256": "7a2582e8e384650da912ca1d5f62d9032da11a28190648be58d6287c59fdf962"
+    }
+  },
+  "prevalidation": {
+    "bytes": 52925,
+    "sha256": "a9d24788a1021e48d23430394b0b557930b6dbdd2d4203a599020305c8f3feb1"
+  },
+  "production_activation": false,
+  "profile_observations": 10,
+  "profiles_binding": {
+    "bytes": 555,
+    "sha256": "f56fe9b6c1bc980964420760a448edfa48b42e4acb93a8b69291dc8ec9f321e3"
+  },
+  "qualified_base": "745ff985e0e3fd6205407ddb09856693f99a9492",
+  "qualified_snapshots_match_staged_blobs": true,
+  "qualified_sources_match_staged_blobs": true,
+  "runtime_history": {
+    "api_json_reserialized": true,
+    "failed": 16,
+    "manifest": {
+      "bytes": 143313,
+      "sha256": "1c17806c3ba26d8c6261c15e499eb172a7965bc2701f200efc73df0095aa74cb"
+    },
+    "original_closed_jobs": 71,
+    "original_metadata_files": 497,
+    "raw_stream_files": 142,
+    "seal_operations_counted_as_qualification": false,
+    "stderr_bytes": 9648,
+    "stdout_bytes": 364539,
+    "streams_and_metadata_byte_exact": true,
+    "succeeded": 55,
+    "summary": {
+      "bytes": 149943,
+      "sha256": "0346d8feff0e22240cc51a89406dbefedaf3969c37b851c7abc3c1bcabafe453"
+    }
+  },
+  "schema": "trnm.worker-audit-index-consumer-publication.v1",
+  "scope": "Complete native eight-map grouping and pretty JSON in the actual ordinary Worker audit-index consumer",
+  "scratch_is_complete_process_memory_claimed": false,
+  "separate_high_cardinality_rust_abi_tests": 1,
+  "source_binding": {
+    "bytes": 124497,
+    "sha256": "ce4627dcf85bba01c34be157cc4e69b2f36246ba18ae90d2892134bf4bc258c0"
+  },
+  "source_files": 620,
+  "source_guards": 82,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "074-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "144-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "unit_required_objects": 19,
+  "whole_chain_native": false,
+  "whole_worker_native": false
+}

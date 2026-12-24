@@ -1,0 +1,11 @@
+{
+  "all_original_module_ast_unchanged_after_removing_only_diagnostic_addition": true,
+  "baseline_runner_sha256": "1ed94f7a4ed3c26f7f3a25bd92d1b6b5463349324e8dd6359b2333f29debb4ac",
+  "current_source_sha256": {
+    "scripts/ci/run_generation_checked_bulk_consumer_v37.py": "cbd935218ea466781237355b5c465650d378da4d5817e338a5f3d3535d2a7e30",
+    "scripts/ci/test_hia_generation_checked_bulk_consumer_v37.py": "2ed156ade72ecccbe1a08bb290d93f414ab3c362c4c8dbdd1af7adcf2a8bb72c"
+  },
+  "original_returncode_zero_requirement_preserved": true,
+  "scope": "Source comparison only; no Node, M12, Cargo or HIA suite executed.",
+  "status": "PASS"
+}

@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/tmp/chain-hia-8163ac-pq-v2-source/derive.py",
+    "--check"
+  ],
+  "cwd": "/tmp/chain-hia-8163ac/Trillionnium-Chain",
+  "driver": {
+    "bytes": 6163,
+    "sha256": "0fd68dedcdd8e169b1c482e841dc6f52d1b82b1c0419850b85bda9701dabf11b"
+  },
+  "exit_code": 0,
+  "phase": "derive-check",
+  "seconds": 0.5006742810001015,
+  "status": "COMPLETED"
+}

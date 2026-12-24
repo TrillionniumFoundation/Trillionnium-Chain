@@ -1,0 +1,159 @@
+{
+  "schema": "trnm-hia-work-schedule-history-precheck-qualification-v1",
+  "status": "PASS_STANDALONE_DEVELOPMENT_ONLY",
+  "date": "2026-12-24",
+  "chain_base_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "chain_base_tree": "7189199e05f0c77f0eff1fbcb9e39b7b7c4b80a8",
+  "production_activation": false,
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "whole_chain_native": false,
+  "consensus_research_gate": "OPEN",
+  "scope": "Pure ordered historical work-schedule precheck for a projection of an already checked parent context: exact candidate namespace, parent, next bounded height, required target, policy-dependent nondecreasing time and strictly greater-than median time past; distinct candidate and branch saturating clock thresholds. No admission owner.",
+  "platform": "Linux x86_64",
+  "toolchain": {
+    "hepta_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "selfhost_compiler": {
+      "bytes": 673903,
+      "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+    },
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "cargo_version_checked": "1.95.0"
+  },
+  "sources_sha256": {
+    "hia/src/consensus/work_schedule_history_precheck.hepta": "cdee67c7032c74e7ab37454b269fd25ac3cb90104f8fbdb0fcb2cb606030c022",
+    "hia/src/consensus/WORK_SCHEDULE_HISTORY_PRECHECK.md": "d791b97cadba0392c7fd4567b64c9b1d722bd0920fccd67465b6d264bc7ff9ee",
+    "hia/tests/rust_consensus_work_schedule_history_precheck_reference.rs": "dabfec346044d6d7ec2dcd3469040d233d4ef5a00af766076e065204be6f3674",
+    "hia/tests/test_consensus_work_schedule_history_precheck.py": "4baabf6e4c7d80bb7ec2a4a46c22fa43c1f1c45f2ba585680a48270a37a6593b",
+    "trillionnium/crates/trnm-pon-node/src/research_work_schedule.rs": "0f473982fe4a7252830ac869b7cb6b8a2716691cf80067d8a263bb95733bbbfd",
+    "trillionnium/Cargo.lock": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+  },
+  "original_rust": {
+    "build": "cargo build --locked --offline --manifest-path trillionnium/Cargo.toml -p trnm-pon-node --lib --target-dir <isolated target> --message-format=json",
+    "features": {
+      "trnm_pon_node": [
+        "default"
+      ],
+      "trnm_protocol": []
+    },
+    "method": "Link the actual original built libraries into the Rust adapter; construct genuine checked parent contexts through Profile::new and CheckedBranchSchedule::from_parent_first, then call original check_historical_header and both clock eligibility methods. No reimplementation is used as oracle.",
+    "ordered_row_hash_encoding": "Concatenate fixed 336-byte frame, one status byte, and 16-byte output only for successful rows, in emitted order.",
+    "observed": {
+      "ordered_rows": 5472,
+      "ordered_rows_sha256": "3f09f9978dd91472f039137df30cd69087a9d2060733c5a5c727637eea2d0d5c",
+      "runner": {
+        "bytes": 7913760,
+        "sha256": "5e5322afc8dc07f145ed2c4316c5b182144cdb560e1a450d34e3c4fc7bb4b1cb"
+      },
+      "trnm_pon_node": {
+        "bytes": 107432578,
+        "sha256": "afd0bd5c843df2e9b15187d427476df9c8a51a8de5bcf1a3601434e813a20531"
+      },
+      "trnm_protocol": {
+        "bytes": 4615172,
+        "sha256": "f59b2f6d7907ebbb7bc8ccd7441b69c8e6cf6da10ff249e181dad24c53441094"
+      }
+    },
+    "status_counts": {
+      "0": 84,
+      "32": 4104,
+      "33": 684,
+      "34": 342,
+      "35": 171,
+      "36": 54,
+      "37": 33
+    }
+  },
+  "execution": {
+    "preflight": "PASS --dev 29 packages; remote_policy_mutated=false",
+    "unittest_command": "python3 -m unittest -v hia.tests.test_consensus_work_schedule_history_precheck",
+    "unittest_result": "PASS (1 test)",
+    "initial_success_elapsed_seconds": 23.76,
+    "observed_rerun_elapsed_seconds": 23.473,
+    "observed_rerun_method": "Same checked-in test with observation-only wrapper around native construction and original oracle output to hash each actually tested artifact before cleanup; no assertions or input changed.",
+    "original_rows_per_backend": 5472,
+    "local_abi_control_rows_per_backend": 39,
+    "calls_per_backend": 5511,
+    "calls_per_complete_run": 11022,
+    "complete_passing_runs": 2,
+    "not_aggregate_unique_cases": true,
+    "native_artifacts": [
+      {
+        "backend": "direct",
+        "library": {
+          "bytes": 22112,
+          "sha256": "bfaca1931536ff8e40597fbf95f4e4b3dc69a9b143616ecbefc453ffa3621a02"
+        },
+        "receipt_hash_fields": {
+          "artifact_sha256": "bfaca1931536ff8e40597fbf95f4e4b3dc69a9b143616ecbefc453ffa3621a02",
+          "core_sha256": "919c41bab7fde612fc1dd8560ca114f8191e5415a9df336820ba225b2b18b5ff",
+          "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+          "input_sha256": "919c41bab7fde612fc1dd8560ca114f8191e5415a9df336820ba225b2b18b5ff",
+          "machine_text_sha256": "6da2b89962b00d55841be2f54f7e30b2f9b923950d1633909b519c24a9e9a0c1",
+          "object_sha256": "11cd0bafc21727f58b25697c1b064c401890619192d23999597e90df37042a44"
+        },
+        "calls": 5511,
+        "passed": 5511
+      },
+      {
+        "backend": "selfhost",
+        "library": {
+          "bytes": 21352,
+          "sha256": "5aaf53f24adcade223fd333d08974f5d5527cae01a11c9008424269f5c20fa41"
+        },
+        "receipt_hash_fields": {
+          "artifact_sha256": "5aaf53f24adcade223fd333d08974f5d5527cae01a11c9008424269f5c20fa41",
+          "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+          "compiler_wire_sha256": "dbaed50b1507a44eb6718a1a9aff12011c7ef646ee21c29d836789155a2bc080",
+          "object_sha256": "2025dc2e8b6a21ed8659d03404e6a60d675e45508cfd89bc6dd249d1e5478076"
+        },
+        "calls": 5511,
+        "passed": 5511
+      }
+    ],
+    "artifact_retention": "Hashes and sizes observed during the successful instrumented test; NativeModule and temporary oracle runner clean up their generated artifacts. Binary bytes are not committed or claimed retained.",
+    "controls": [
+      "Mixed compound faults and exact first-error refusal",
+      "Fixed and anchored ASERT activation boundaries",
+      "Legacy nonmonotone checked history and maximum-ancestor threshold distinct from candidate threshold",
+      "Median window beyond 11 entries; u64 maximum timestamp and saturating future skew",
+      "Malformed frame and policy, output capacity after semantic refusal, checked parent-height overflow refusal",
+      "Equal input and scratch after every call; no output mutation on errors, suffix canary preserved on success"
+    ]
+  },
+  "retained_failed_observations": [
+    {
+      "stage": "initial sparse source projection",
+      "result": "4000+ unrelated source paths unavailable in broader sparsity; no build or qualification claimed",
+      "resolution": "Reapplied exact donor sparse patterns plus explicitly owned new paths; git status clean and preflight PASS before edits. Full repository materialization not claimed."
+    },
+    {
+      "stage": "initial Selfhost smoke",
+      "result": "Direct returned expected malformed-frame status 1, Selfhost initialization raised ValueError: selfhost requires an explicit compiler path and SHA256",
+      "resolution": "Supplied and verified pinned HIA_NATIVE_COMPILER_SHA256. Both smoke tests then returned expected status."
+    },
+    {
+      "stage": "first full test",
+      "result": "Adapter's assertion incorrectly expected no features; actual trnm_pon_node Cargo record was ['default']. Test failed before native differential.",
+      "resolution": "Require the exact default-feature record; trnm_protocol remains []"
+    },
+    {
+      "stage": "second full test",
+      "result": "Rust adapter failed E0308: original error type is trnm_pon_node::Error, not &str",
+      "resolution": "Map exact original displayed Error string to statuses; retain unexpected-error panic."
+    },
+    {
+      "stage": "successful original Cargo build",
+      "result": "Inherited SQLite I/O boundary warning UNQUALIFIED: normal Cargo loader directory set incomplete (toolchain lib directory missing)",
+      "resolution": "Not resolved or waived. This standalone research arithmetic path does not claim SQLite I/O qualification, any integration owner, or production readiness."
+    }
+  ],
+  "remaining_scope": [
+    "No construction/authentication of checked parent context or profile",
+    "No derivation of required target or median",
+    "No historical statement, block work or cumulative work result construction",
+    "No actual PNH1/PGH2 full packet proof replay or native wire admission",
+    "No production consensus, economic/QROM proof, ordinary Node consumer switching, full-chain migration or retirement",
+    "Hosted CI and other architectures not run"
+  ]
+}

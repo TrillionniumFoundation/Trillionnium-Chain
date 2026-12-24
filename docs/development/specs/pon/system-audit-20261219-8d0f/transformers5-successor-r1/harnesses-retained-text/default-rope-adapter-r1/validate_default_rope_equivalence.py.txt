@@ -1,0 +1,94 @@
+import argparse,copy,hashlib,importlib.metadata,importlib.util,json,os,sys,traceback
+from datetime import datetime,timezone
+from pathlib import Path
+if sys.flags.optimize:raise SystemExit('optimized controls refused')
+p=argparse.ArgumentParser()
+for name in ['output','lock','lock-sha256']:p.add_argument('--'+name,required=True)
+a=p.parse_args();b=Path('/audit/trnm-system-audit/transformers5-successor-r2');source=b/'source-adapter-r1/projection';old=b/'original-test-source-r2'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def encode(x):return json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=True)
+def now():return datetime.now(timezone.utc).isoformat()
+os.umask(0o077);o=Path(a.output);o.mkdir(exist_ok=False)
+r={'schema':'trnm-default-rope-equivalence-controls-v1','started_utc':now(),'production_qualified':False,'full_original_pilot_executed':False,'source_uncommitted':True,'source_revision':'default-rope-adapter-r1','cases':[],'runner_sha256':sha(Path(__file__))}
+try:
+ assert Path(sys.prefix)==b/'venv' and sha(Path(a.lock))==a.lock_sha256
+ assert importlib.metadata.version('torch')=='2.13.0+cpu' and importlib.metadata.version('transformers')=='5.17.0'
+ manifest=source/'source-manifest.json';assert sha(manifest)=='ce04c63ed37efc91c1468c2e26314243d842cd19c8685302cd987158d666d51b'
+ m=json.loads(manifest.read_bytes());pins={x['path']:x['sha256'] for x in m['files']}
+ def snapshot():return {n:sha(source/n) for n in pins}
+ assert snapshot()==pins
+ old_runtime=old/'scripts/llm_runtime_pilot.py';assert sha(old_runtime)=='13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7'
+ assert pins['scripts/llm_runtime_pilot.py']=='1d8fdec7b917885f56bae8178789a7feeab24525f040951f47b13167b3b34794'
+ sys.path.insert(0,str(source/'scripts'))
+ def module(name,path):
+  spec=importlib.util.spec_from_file_location(name,path);mod=importlib.util.module_from_spec(spec);sys.modules[name]=mod;spec.loader.exec_module(mod);return mod
+ baseline=module('rope_baseline_runtime',old_runtime);candidate=module('rope_candidate_runtime',source/'scripts/llm_runtime_pilot.py')
+ config_file=b.with_name('transformers5-successor-r1')/'smollm-materials-r2/config.json';assert sha(config_file)=='8eb740e8bbe4cff95ea7b4588d17a2432deb16e8075bc5828ff7ba9be94d982a'
+ legacy=json.loads(config_file.read_bytes())
+ expected={'schema':'pon-decoder-rms-rope-gqa-swiglu-v1','layers':30,'hidden':576,'intermediate':1536,'attention_heads':9,'kv_heads':3,'vocabulary':49152,'context':8192,'rope_theta':[100000,1],'rms_epsilon':[1,100000],'tied_embeddings':True,'bias':False}
+ assert baseline.architecture(legacy)==expected
+ from transformers import LlamaConfig
+ modern=LlamaConfig.from_dict(copy.deepcopy(legacy)).to_dict()
+ assert 'rope_theta' not in modern and 'rope_scaling' not in modern
+ assert modern['rope_parameters']=={'rope_type':'default','rope_theta':100000}
+ def changed(base,**updates):
+  x=copy.deepcopy(base);x.update(updates);return x
+ def removed(base,*keys):
+  x=copy.deepcopy(base)
+  for key in keys:x.pop(key,None)
+  return x
+ cases=[]
+ def accept(label,config,value=None):cases.append((label,config,copy.deepcopy(expected if value is None else value)))
+ def refuse(label,config):cases.append((label,config,None))
+ accept('fixed_legacy',legacy);accept('actual_v5_modern',modern)
+ accept('equal_mixed',changed(legacy,rope_parameters=modern['rope_parameters']))
+ accept('equal_mixed_float_theta',changed(legacy,rope_parameters={'rope_type':'default','rope_theta':100000.0}))
+ accept('legacy_explicit_default_head',changed(legacy,head_dim=64));accept('legacy_head_none',changed(legacy,head_dim=None))
+ for number,(theta,ratio) in enumerate([(16,[16,1]),(1.5,[3,2]),(0.125,[1,8])]):
+  c=changed(legacy,rope_theta=theta);v=copy.deepcopy(expected);v['rope_theta']=ratio
+  assert baseline.architecture(c)==v
+  accept('legacy_theta_'+str(number),c,v);accept('modern_theta_'+str(number),LlamaConfig.from_dict(copy.deepcopy(c)).to_dict(),v)
+ c=changed(legacy,rms_norm_eps=0.125);v=copy.deepcopy(expected);v['rms_epsilon']=[1,8];assert baseline.architecture(c)==v
+ accept('changed_epsilon_legacy',c,v);accept('changed_epsilon_modern',LlamaConfig.from_dict(copy.deepcopy(c)).to_dict(),v)
+ refuse('not_a_mapping',None)
+ for label,c in [('legacy_missing_theta',removed(legacy,'rope_theta')),('legacy_missing_scaling',removed(legacy,'rope_scaling')),('no_rope_form',removed(legacy,'rope_theta','rope_scaling')),('mixed_partial_legacy',changed(removed(legacy,'rope_scaling'),rope_parameters=modern['rope_parameters'])),('mixed_conflict',changed(legacy,rope_parameters={'rope_type':'default','rope_theta':16}))]:refuse(label,c)
+ for number,rope in enumerate([None,{}, {'rope_type':'default'},{'rope_theta':100000},{'rope_type':'linear','rope_theta':100000},{'rope_type':'default','rope_theta':100000,'factor':1},{'rope_type':'default','rope_theta':100000,'partial_rotary_factor':1.0},{'layers':{'rope_type':'default','rope_theta':100000}}]):refuse('unsupported_modern_'+str(number),changed(modern,rope_parameters=rope))
+ for number,scaling in enumerate([{}, {'rope_type':'default','rope_theta':100000},{'rope_type':'linear','factor':2}]):
+  refuse('legacy_scaling_'+str(number),changed(legacy,rope_scaling=scaling))
+  refuse('mixed_scaling_'+str(number),changed(legacy,rope_scaling=scaling,rope_parameters=modern['rope_parameters']))
+ for number,value in enumerate([True,False,0,-1,float('nan'),float('inf'),float('-inf'),'100000',None]):
+  refuse('legacy_bad_theta_'+str(number),changed(legacy,rope_theta=value))
+  refuse('modern_bad_theta_'+str(number),changed(modern,rope_parameters={'rope_type':'default','rope_theta':value}))
+ for number,head in enumerate([32,0,True,'64',65,-64]):refuse('bad_head_dimension_'+str(number),changed(modern,head_dim=head))
+ for number,partial in enumerate([None,1.0,0.5]):
+  refuse('legacy_partial_extension_'+str(number),changed(legacy,partial_rotary_factor=partial))
+  refuse('modern_partial_extension_'+str(number),changed(modern,partial_rotary_factor=partial))
+ for number,update in enumerate([{'hidden_act':'relu'},{'attention_dropout':0.125},{'rope_interleaved':True},{'attention_bias':True},{'mlp_bias':True},{'tie_word_embeddings':1},{'rms_norm_eps':0},{'rms_norm_eps':True},{'rms_norm_eps':float('inf')}]):
+  for label,base in [('legacy',legacy),('modern',modern)]:refuse(label+'_common_rejection_'+str(number),changed(base,**update))
+ r.update(planned_cases=len(cases),source_manifest_sha256=sha(manifest),source_before=snapshot(),lock_sha256=a.lock_sha256,baseline_canonical=expected,finite_controls_only=True)
+ assert len(cases)==82 and len({label for label,_,_ in cases})==len(cases)
+ for label,config,wanted in cases:
+  row={'label':label,'expected':'reject' if wanted is None else 'accept'}
+  try:
+   before=encode(config)
+   if wanted is None:
+    try:candidate.architecture(config)
+    except ValueError as error:
+     assert str(error)=='RUNTIME_CONFIG_PROFILE';row['observed']='RUNTIME_CONFIG_PROFILE'
+    else:raise AssertionError('unsupported configuration was accepted')
+   else:
+    actual=candidate.architecture(config);assert actual==wanted
+    if 'rope_theta' in config and 'rope_scaling' in config:assert baseline.architecture(config)==wanted
+    roundtrip=LlamaConfig.from_dict(copy.deepcopy(config)).to_dict();assert candidate.architecture(roundtrip)==wanted
+    row.update(canonical=actual,actual_v5_roundtrip_equal=True)
+   assert encode(config)==before,'architecture helper mutated its input'
+   row['passed']=True
+  except Exception as error:row.update(passed=False,error={'type':type(error).__name__,'message':str(error)})
+  r['cases'].append(row)
+ assert len(r['cases'])==r['planned_cases'] and snapshot()==pins
+ assert sha(old_runtime)=='13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7'
+ r['source_after']=snapshot();r['passed_cases']=sum(x['passed'] for x in r['cases']);r['state']='PASS_DEFAULT_ROPE_BOUNDARY_CONTROLS_ONLY' if all(x['passed'] for x in r['cases']) else 'FAILED_DEFAULT_ROPE_BOUNDARY_CONTROLS'
+except Exception as error:r.update(state='FAILED',error={'type':type(error).__name__,'message':str(error)});traceback.print_exc()
+finally:
+ r['finished_utc']=now();raw=(json.dumps(r,sort_keys=True,indent=2)+'\n').encode();(o/'result.json').write_bytes(raw);print(json.dumps({'state':r['state'],'planned_cases':r.get('planned_cases'),'passed_cases':r.get('passed_cases'),'result':str(o/'result.json'),'sha256':hashlib.sha256(raw).hexdigest()}),flush=True)
+if r['state']!='PASS_DEFAULT_ROPE_BOUNDARY_CONTROLS_ONLY':sys.exit(1)

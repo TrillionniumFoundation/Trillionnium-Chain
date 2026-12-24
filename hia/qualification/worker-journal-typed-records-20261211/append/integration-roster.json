@@ -1,0 +1,184 @@
+{
+  "hia/platform/elf_object_storage.md": {
+    "qualified": {
+      "bytes": 2506,
+      "sha256": "c8ac4cc4de4ed9a344400e53d171748dd9985b056decd9659b2c873959890649"
+    },
+    "role": "unchanged-qualified-dependency"
+  },
+  "hia/platform/elf_object_storage.py": {
+    "qualified": {
+      "bytes": 6237,
+      "sha256": "7733dd43eb625a37b2d2f8d690637833f2808daf21a83bd9fcd746ccdf05b82f"
+    },
+    "role": "unchanged-qualified-dependency"
+  },
+  "hia/platform/worker_journal_append/README.md": {
+    "qualified": {
+      "bytes": 10333,
+      "sha256": "3e3c752cc67894a647dff2fac358fee4d72113ac8823494c39260d8ade2e4b49"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/abi.json": {
+    "qualified": {
+      "bytes": 2537,
+      "sha256": "31e56084d768b91916ccdd8904be4ee6b0acbb9300760951ebc6c3fde5d99f72"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/adapter_linux_x64.S": {
+    "qualified": {
+      "bytes": 7800,
+      "sha256": "7d7edf8e9a1373e7e4b44dac0f6646d9bb68ebbe608c0e73fcf9e1488a8d92da"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/authoring/generate_emitter.py": {
+    "qualified": {
+      "bytes": 6662,
+      "sha256": "7baf0f7fcf9eab4979ae283fadf749b42c97795db2b0707e0f6fc7c8bfd46376"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/build.py": {
+    "qualified": {
+      "bytes": 13438,
+      "sha256": "df39748a693118948d62292421c904efb053672cd2d03fdd061c9a442cd42b35"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/caller.c": {
+    "qualified": {
+      "bytes": 3541,
+      "sha256": "1413034ae786bb6053cc2e70fcb544c1a263540ce1b149084ad50c6f350ce809"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/contract.py": {
+    "qualified": {
+      "bytes": 4331,
+      "sha256": "f45746fe15b49430a6e70fdcb8c6e87b2d18ca0364d1ee4d565c6db2c7a8cd24"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/emitter.hepta": {
+    "qualified": {
+      "bytes": 180036,
+      "sha256": "f73ba2e77364fdfb2bbc3035a61f8bfcc25e234d752a8c356ffe6f79f8b5f5d6"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/fixtures.py": {
+    "qualified": {
+      "bytes": 8588,
+      "sha256": "20de4a0448e062f91aff00863d9e175bad356fb1bc8b3ecb98ce9eeb2a5495bf"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/normal_linux_x64.inc": {
+    "qualified": {
+      "bytes": 2770,
+      "sha256": "f7e9613589c8b2a5c6044d0a047f1235e92b0f2f734f119fde2a89661f868873"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/observe.py": {
+    "qualified": {
+      "bytes": 11937,
+      "sha256": "5685106e9db755a745b01bab7fc90669ce5eab0ae9d578dd9fad081ed8114dfc"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/original.py": {
+    "qualified": {
+      "bytes": 6759,
+      "sha256": "0d5dd10b0efba957325fa42537859cbf93df09bf84d052a52ccc803453412d61"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/owned.map": {
+    "qualified": {
+      "bytes": 54,
+      "sha256": "88adf21bb3acdb3ea063a135045072399f20937cc4116af51aedd00c31036437"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/owner_sections.ld": {
+    "qualified": {
+      "bytes": 492,
+      "sha256": "e1eb8cd2e06c14ee14a5de51f6689d9915ecbcdec046bb2c6b2aecf8c9c89713"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/qualify.py": {
+    "qualified": {
+      "bytes": 6089,
+      "sha256": "8eaa2b0b6db3cdfed953a14b2eabf3b3ab158f5d5e6c641c6820a6014b3c980a"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/rust_reference.rs": {
+    "qualified": {
+      "bytes": 5876,
+      "sha256": "c914492f0eb733619e814e4ec31608818a18e99cf49eaf5bfbcec930b00e1802"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/verification.py": {
+    "qualified": {
+      "bytes": 21198,
+      "sha256": "de266561c547dc1b8b8c43321be773ab98ba86e27ebe272bac50e4e9cc8eb30c"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/platform/worker_journal_append/worker_journal_append.h": {
+    "qualified": {
+      "bytes": 1835,
+      "sha256": "f9d8629439ccad54305442e7548f457cda97f83cc91553d609d284df2ab96ed4"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/src/worker_agent/journal_append_policy.hepta": {
+    "qualified": {
+      "bytes": 7838,
+      "sha256": "d0854d13c34e82573b464934fba5ed5d4e7d699f54409ba818efd444c0c60bc2"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/src/worker_agent/journal_value_validate.hepta": {
+    "qualified": {
+      "bytes": 40368,
+      "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+    },
+    "role": "unchanged-qualified-dependency"
+  },
+  "hia/src/worker_agent/journal_value_validate.md": {
+    "qualified": {
+      "bytes": 6619,
+      "sha256": "58fd7785688ac0899436ca8889014c84c0410173c0151734dcb9bfbfca004fdf"
+    },
+    "role": "unchanged-qualified-dependency"
+  },
+  "hia/tests/test_elf_object_storage.py": {
+    "qualified": {
+      "bytes": 6014,
+      "sha256": "c54777071154c0ade586aaee1253c713b1df6c18023ca82423f279f1b7fcc64f"
+    },
+    "role": "unchanged-qualified-dependency"
+  },
+  "hia/tests/test_worker_journal_append.py": {
+    "qualified": {
+      "bytes": 4348,
+      "sha256": "87d6c1ad93168b80cfa68dfc741e6333b5448eb92c2828d815e91cdb4d46f495"
+    },
+    "role": "new-callable-append-owner"
+  },
+  "hia/tests/test_worker_journal_value_validate.py": {
+    "qualified": {
+      "bytes": 18898,
+      "sha256": "5f84722637d7ac0ea3c1057bbb5c04dffecb84e0e3a2d1d37069473dd247336d"
+    },
+    "role": "unchanged-qualified-dependency"
+  }
+}

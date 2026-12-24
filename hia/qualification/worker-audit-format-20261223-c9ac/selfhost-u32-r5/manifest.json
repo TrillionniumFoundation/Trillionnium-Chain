@@ -1,0 +1,851 @@
+{
+  "clock_inputs_unchanged": true,
+  "copied_files": {
+    "README.md": {
+      "copy": "curated explanation of exact retained observations",
+      "identity": {
+        "bytes": 4140,
+        "sha256": "8e54a6520577f71234bc0c033534832db2d4785975cf946d876dc2b285a6c454"
+      }
+    },
+    "controls/source-guards-100.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 21874,
+        "sha256": "a65d4e94e7f111d90b3d0aa948ff4fd7fb0352083aebf35abbdbf8b8972ead2c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-format-all-source-guards-u32-r5.log"
+    },
+    "corrected-sources/audit_path_format.rs": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1818,
+        "sha256": "db20372e857b5893f8603fd7dce58a0aca6a871e983ac4d1826eb9eb78896b37"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-task-state-boundary/src/audit_path_format.rs"
+    },
+    "corrected-sources/rust_worker_audit_path_format_boundary.rs": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 2097,
+        "sha256": "48bf86181c8e0550e474321d2adbe1ee7aa2bfcd7a6d23168191623f94b3894e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tests/rust_worker_audit_path_format_boundary.rs"
+    },
+    "corrected-sources/test_worker_audit_path_format_boundary.py": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 2727,
+        "sha256": "93ebec5e2e92e81455d7aca6ef86157adab7bb4d779c7547bae0a16f272c704e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tests/test_worker_audit_path_format_boundary.py"
+    },
+    "correction/after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1626,
+        "sha256": "c322e1d55211a056fa5eed62ba4763bec4e22d67aa87fecd0f719b10240eed7e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/after.json"
+    },
+    "correction/before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1626,
+        "sha256": "dfeb59c302d1a6fae75e78ba947e568eefeb15e1cc0d496f8cfab69874e96014"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/before.json"
+    },
+    "correction/publication.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1029,
+        "sha256": "74761c3d7739c140d35ff072028abd08749913f0a5aa436b228618f3a80f8765"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/publication.json"
+    },
+    "failed-eof-preparation/exit.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 503,
+        "sha256": "843119450ffba9ce76497299963e8246351be969f3164c8bb912b2d1e81094f5"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/failed-eof-preparation/exit.json"
+    },
+    "failed-eof-preparation/stderr.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 531,
+        "sha256": "f07217a18f38c4c2a23092030e02ca029f448c944c29be4668a72e2139bc7668"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/failed-eof-preparation/stderr.log"
+    },
+    "failed-eof-preparation/stdout.log": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 175,
+        "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-audit-selfhost-u32-correction-r1/failed-eof-preparation/stdout.log"
+    },
+    "historical-r3-README.md": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 6801,
+        "sha256": "25fa575187551468ee507f2bc767996e291e882e7ae9fc14c29ffb6e9a1c3695"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/qualification/worker-audit-format-20261223-c9ac/README.md"
+    },
+    "native/worker-decisions-source.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 49973,
+        "sha256": "7b4ce1747a860d28028963cbfbfea2524cb9ad4ae10890d1e8950789eb6f7a1b"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-native-r3/worker_decisions_source.json"
+    },
+    "producer-abi/all-32-producer-abi-inventory.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 31820,
+        "sha256": "67ce0da9ff2e655eb0ebc1b09166fa1b3de56439d8df668df27ed1577dd40705"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/all-32-producer-abi-inventory.json"
+    },
+    "producer-abi/toolchain.py": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-20261223/hia/tools/toolchain.py"
+    },
+    "profiles/cargo-input.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1645,
+        "sha256": "29419c2d052fe1966e0e850219ca005dcfe482f76638e66a3f6bc327fa91d7df"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/cargo-input.json"
+    },
+    "profiles/commands/000-project-preflight/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 871,
+        "sha256": "fcd848a1df72037c71417883ebcf3a2476bbf86ac0c00aa19632cb3ec2fe78c2"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/000-project-preflight/command.json"
+    },
+    "profiles/commands/000-project-preflight/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/000-project-preflight/stderr.raw"
+    },
+    "profiles/commands/000-project-preflight/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 175,
+        "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/000-project-preflight/stdout.raw"
+    },
+    "profiles/commands/001-selfhost/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 940,
+        "sha256": "930c14f81257ee2567e8b25c10290131582c1706daa6aaaafcfef97a0aea99cd"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/001-selfhost/command.json"
+    },
+    "profiles/commands/001-selfhost/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/001-selfhost/stderr.raw"
+    },
+    "profiles/commands/001-selfhost/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 115222,
+        "sha256": "0423b4459f5b6a49f74b93a53b55c64aabfaa531508e262e6b3223a1804422fc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/001-selfhost/stdout.raw"
+    },
+    "profiles/commands/002-feature-only/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "fff6da9c2df8173587ee930a86073855c42550479855902451c44357e39648c6"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/002-feature-only/command.json"
+    },
+    "profiles/commands/002-feature-only/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/002-feature-only/stderr.raw"
+    },
+    "profiles/commands/002-feature-only/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 3364,
+        "sha256": "23079efc64ab23c841179cf432c39f4b0a06fba5aa45f9c854358797b0a8d8c0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/002-feature-only/stdout.raw"
+    },
+    "profiles/commands/003-missing-feature/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 964,
+        "sha256": "f5de92be021c3949bbaf035172b03668d5a6de2880eab706b5b6401d9a8db513"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/003-missing-feature/command.json"
+    },
+    "profiles/commands/003-missing-feature/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 251,
+        "sha256": "a2ea8e12b022cf02662dc62808e1914ba756c3560ec2e92af00c5fedeb284b41"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/003-missing-feature/stderr.raw"
+    },
+    "profiles/commands/003-missing-feature/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/003-missing-feature/stdout.raw"
+    },
+    "profiles/commands/004-unknown-profile/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 963,
+        "sha256": "2c9398009186058cb6e46cc18f9b56b259f43fb48c908ba25fdd8210d59e38c8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/004-unknown-profile/command.json"
+    },
+    "profiles/commands/004-unknown-profile/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 288,
+        "sha256": "69d599934a973ff121bff235a9d7f99a9fc841cf40fa38353b0dd10173124569"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/004-unknown-profile/stderr.raw"
+    },
+    "profiles/commands/004-unknown-profile/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/004-unknown-profile/stdout.raw"
+    },
+    "profiles/commands/005-unsupported-target/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 973,
+        "sha256": "56db66224c9887f03662057da7bbdf3fe8855aeb861c53fcccdaa13586b52ebb"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/005-unsupported-target/command.json"
+    },
+    "profiles/commands/005-unsupported-target/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 249,
+        "sha256": "b7500da6d6d51fcf4719e29f37e30ef3d861db48486029b6cf79148019f44d24"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/005-unsupported-target/stderr.raw"
+    },
+    "profiles/commands/005-unsupported-target/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/005-unsupported-target/stdout.raw"
+    },
+    "profiles/commands/006-source-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 955,
+        "sha256": "84edd28e08df201f84167321e1a80a8e99450a62322e42f3d403f20a28cc3274"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/006-source-drift/command.json"
+    },
+    "profiles/commands/006-source-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 395,
+        "sha256": "2f6ce83b5c8d516f0fc9bf82171f8e5701a2210b12742d7969254526afa43dc4"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/006-source-drift/stderr.raw"
+    },
+    "profiles/commands/006-source-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 43035,
+        "sha256": "1b2b6be57403b74aa3b92f1cb6be390d524723bf379171bbf0d450bf5cef73bc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/006-source-drift/stdout.raw"
+    },
+    "profiles/commands/007-archive-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 958,
+        "sha256": "75dedfdd95718fd873bddf8233e812d695e69179895b8246609885917e4b8be0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/007-archive-drift/command.json"
+    },
+    "profiles/commands/007-archive-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 396,
+        "sha256": "d062b873e9bf417728d19cc0caefda7ffea320a7667027a4eea0cddd4c45f9bc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/007-archive-drift/stderr.raw"
+    },
+    "profiles/commands/007-archive-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 60846,
+        "sha256": "ae8336fff613e816b5cd5e55813d5e98db1a820a1a2f2077948d247403e4bd0a"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/007-archive-drift/stdout.raw"
+    },
+    "profiles/commands/008-clock-source-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 972,
+        "sha256": "878161db09ccaf4f078a6f145218fbedba838eea5dd62f2b55351cd1bb7384b0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/008-clock-source-drift/command.json"
+    },
+    "profiles/commands/008-clock-source-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 391,
+        "sha256": "a9130f3b2e458e23014296d4c4064895c1f32868430d862ba8437a7a63f5f3f6"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/008-clock-source-drift/stderr.raw"
+    },
+    "profiles/commands/008-clock-source-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 5526,
+        "sha256": "62902aa9097b974ee3ea8fbe830f5b095107218431cea0e6bf6dc78e060eabe0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/008-clock-source-drift/stdout.raw"
+    },
+    "profiles/commands/009-clock-manifest-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 979,
+        "sha256": "de2cab0e66013e0eabda7d068fec5367bc4ea5c184d3995d52cfeae1e49d63e8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/009-clock-manifest-drift/command.json"
+    },
+    "profiles/commands/009-clock-manifest-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 393,
+        "sha256": "b3ec873f10da8f00bf73da406f830c19913cf762ca7cbb84ad2dc864fb8e1c40"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/009-clock-manifest-drift/stderr.raw"
+    },
+    "profiles/commands/009-clock-manifest-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 952,
+        "sha256": "d53d19bf31f950c3f44e89b0d453061ffb403457c3b27c719c8c10be246fd463"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/009-clock-manifest-drift/stdout.raw"
+    },
+    "profiles/commands/010-clock-archive-drift/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 976,
+        "sha256": "565db4878f1b351eafee6fadc57264acff8249525c5c45da17dc92bde481ad18"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/010-clock-archive-drift/command.json"
+    },
+    "profiles/commands/010-clock-archive-drift/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 396,
+        "sha256": "a2ef5df8abb0fb09c0d0a3a640377094541b9a99f6844b89a28b10690315ff87"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/010-clock-archive-drift/stderr.raw"
+    },
+    "profiles/commands/010-clock-archive-drift/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 16217,
+        "sha256": "4247157e963daf0c0e85fb9ccdf3e2f1cb56187260bbd0bccebfd2a360b95066"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/commands/010-clock-archive-drift/stdout.raw"
+    },
+    "profiles/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 511020,
+        "sha256": "6f4ea1c3b1514d87c30ce8f64007a6028d97c663439388662a86fb22e7e1fa3f"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/result.json"
+    },
+    "profiles/source-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "00573d9015a02c62b7252093b2a3667b230e5a16eb2d3f6622db76e8a0a539bc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/source-after.json"
+    },
+    "profiles/source-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 44186,
+        "sha256": "00573d9015a02c62b7252093b2a3667b230e5a16eb2d3f6622db76e8a0a539bc"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/source-before.json"
+    },
+    "qualification/clock-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/clock-after.json"
+    },
+    "qualification/clock-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 941,
+        "sha256": "a99509805473466bfadd712b768639b47f52a2074c57ace8a288b4c3630851f0"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/clock-before.json"
+    },
+    "qualification/commands.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 161998,
+        "sha256": "036d88c8f58dcdac08d18ec5c487fd35aaed9681956e981f9026e533d7485f3c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/commands.json"
+    },
+    "qualification/commands/004-audit-path-format-selfhost-u32-mock/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 933,
+        "sha256": "d94632cd9289321f385c93ec5c87cd9045a8564e313e9b9f60c4448d740d5283"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/004-audit-path-format-selfhost-u32-mock/command.json"
+    },
+    "qualification/commands/004-audit-path-format-selfhost-u32-mock/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 316,
+        "sha256": "66c91c835bba1deea00ddf23cb9445ab57f93219e9ff4ebdcb0e74db4b3de897"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/004-audit-path-format-selfhost-u32-mock/stderr.raw"
+    },
+    "qualification/commands/004-audit-path-format-selfhost-u32-mock/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/004-audit-path-format-selfhost-u32-mock/stdout.raw"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1012,
+        "sha256": "d98a8f6c876d839e744e438a43d85340bb6612201423d3c31db44eaffa359473"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/010-default-trnm-worker-agent-full-suite/command.json"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/010-default-trnm-worker-agent-full-suite/stderr.raw"
+    },
+    "qualification/commands/010-default-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 94497,
+        "sha256": "f50948efa83432b9dd4f376132f394cecedc9eb4b8f6df070d6202a2108c45d7"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/010-default-trnm-worker-agent-full-suite/stdout.raw"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "592867d8bd0198d4aa9bfcfe6fac2a2ce46162771f54b0cc26fe2ca7e26aef8c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/012-default-flush_bounded_runtime-full-suite/command.json"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/012-default-flush_bounded_runtime-full-suite/stderr.raw"
+    },
+    "qualification/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 749,
+        "sha256": "5264a2e4d68312af7124716575bcdc9dd38a80d78542ff79553690c694641dad"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/012-default-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1020,
+        "sha256": "455c647fa60bc2b0ad20b18e1c04fb570b4ad7cfbdc589169aff1dd24b3eea5d"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/014-default-private_submit_stdio-full-suite/command.json"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/014-default-private_submit_stdio-full-suite/stderr.raw"
+    },
+    "qualification/commands/014-default-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 883,
+        "sha256": "4c373afcad0689029bd87f9edfb31b7c4fb4f8c33eec8d09507d2f37c441c206"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/014-default-private_submit_stdio-full-suite/stdout.raw"
+    },
+    "qualification/commands/075-default-strict-clippy/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1167,
+        "sha256": "c5f7e1d69eef3221e38b520916799b3cdd22938d5b7b7aaa415f1ae3d3088b7e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/075-default-strict-clippy/command.json"
+    },
+    "qualification/commands/075-default-strict-clippy/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 60,
+        "sha256": "63bd8a3ac13f8b1c160887cdaf9b30715b07e638d60df463cb8815f661518191"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/075-default-strict-clippy/stderr.raw"
+    },
+    "qualification/commands/075-default-strict-clippy/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/075-default-strict-clippy/stdout.raw"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1017,
+        "sha256": "c83eb8fbb6a5274c74c684558eadecca7c751c5e3d4c2d14f4ee7c1fef8765ec"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/080-selfhost-trnm-worker-agent-full-suite/command.json"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/080-selfhost-trnm-worker-agent-full-suite/stderr.raw"
+    },
+    "qualification/commands/080-selfhost-trnm-worker-agent-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 120587,
+        "sha256": "91f6ecb4464162d9237e49c279bbd5e5f3185fc8b4ec4631c4e605b2b1fc79ac"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/080-selfhost-trnm-worker-agent-full-suite/stdout.raw"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1025,
+        "sha256": "c62dce8db7c0b8e07d3cb5eca46b944e73bc2e8171d3d6c01d4602c97a6f57a1"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/082-selfhost-flush_bounded_runtime-full-suite/command.json"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/082-selfhost-flush_bounded_runtime-full-suite/stderr.raw"
+    },
+    "qualification/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 749,
+        "sha256": "12776f59eae3ec8fa7d25ca019ab7433d94fa8910447884b492bd430cc8e9d1c"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/082-selfhost-flush_bounded_runtime-full-suite/stdout.raw"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1023,
+        "sha256": "7d34634f709fb70cfabd5fa935f8eaac2a669c92e9311b70cb11ef1a59b7c4b4"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/084-selfhost-private_submit_stdio-full-suite/command.json"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/084-selfhost-private_submit_stdio-full-suite/stderr.raw"
+    },
+    "qualification/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 883,
+        "sha256": "bc6d4ba5edf91e5dfb2a3200780879ebe27deed064eb6c0d5582ef891e56eb5e"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/084-selfhost-private_submit_stdio-full-suite/stdout.raw"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 1221,
+        "sha256": "95dff2cfb4e22dc3d4692f342cdd3482a1191cdebb9eaff4dce79c52fa5e6255"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/145-selfhost-strict-clippy/command.json"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 310,
+        "sha256": "24a8fa6c0e2a8752cd2137fa925d1c9a6e4e11359f6a516e1e8931c5879bdc8a"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/145-selfhost-strict-clippy/stderr.raw"
+    },
+    "qualification/commands/145-selfhost-strict-clippy/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/145-selfhost-strict-clippy/stdout.raw"
+    },
+    "qualification/commands/146-workspace-rustfmt/command.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 992,
+        "sha256": "c9ac4290f253122af44a55dc30c5a445687fd411866a2c52d1c4dc1cb5dfc0ae"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/146-workspace-rustfmt/command.json"
+    },
+    "qualification/commands/146-workspace-rustfmt/stderr.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/146-workspace-rustfmt/stderr.raw"
+    },
+    "qualification/commands/146-workspace-rustfmt/stdout.raw": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/commands/146-workspace-rustfmt/stdout.raw"
+    },
+    "qualification/native-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "d3ff9c77472902a77bfae63ebc2ff8f5f0ef20d5a5ad5c6afd89f1c9307e98bd"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/native-after.json"
+    },
+    "qualification/native-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 4654,
+        "sha256": "d3ff9c77472902a77bfae63ebc2ff8f5f0ef20d5a5ad5c6afd89f1c9307e98bd"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/native-before.json"
+    },
+    "qualification/result.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 572522,
+        "sha256": "640a6539d39e51abe90613a055f9cf2b81fa940594dc34eec3c46a83b8bd52ce"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/result.json"
+    },
+    "qualification/source-after.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "665727178b8f6dbbe4b261949d30d279a464b0e361835dd57e69f96466a1aca8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/source-after.json"
+    },
+    "qualification/source-before.json": {
+      "copy": "byte-exact",
+      "identity": {
+        "bytes": 122331,
+        "sha256": "665727178b8f6dbbe4b261949d30d279a464b0e361835dd57e69f96466a1aca8"
+      },
+      "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/source-before.json"
+    }
+  },
+  "current_profiles": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r3/result.json",
+  "current_qualification": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/result.json",
+  "direct_packed_wrapper_is_a_different_backend": true,
+  "earlier_production_packed_status_claim_withdrawn": true,
+  "full_suites": {
+    "default": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 407
+    },
+    "selfhost": {
+      "flush_bounded_runtime": 5,
+      "private_submit_stdio": 5,
+      "trnm-worker-agent": 459
+    }
+  },
+  "full_tests": 886,
+  "mock_contract": {
+    "calls": 10,
+    "invalid_u32": 4,
+    "mutable_buffer_changes": 4,
+    "native_hia_executed": false,
+    "valid": 2
+  },
+  "native_artifacts_unchanged": true,
+  "omitted_artifacts": {
+    "cargo_targets": [
+      "/home/qq/chain-hia-c9ac-worker-default-target",
+      "/home/qq/chain-hia-c9ac-worker-selected-target"
+    ],
+    "clock_directory": "/home/qq/chain-hia-c9ac-worker-clock-native-r2",
+    "native_directory": "/home/qq/chain-hia-c9ac-worker-decisions-native-r3",
+    "qualified_executables": [
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1315752,
+          "sha256": "8a8f5b3e33c00a92c50f9ef3b2116c46b6d113d8c735942be23ee9e6105c2836"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/artifacts/flush_bounded_runtime"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1632728,
+          "sha256": "fa9796235462ceea3c8b3a8eb6edda01d55d56fd96e8e7059e4fc52db4d76ecd"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/artifacts/private_submit_stdio"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6245424,
+          "sha256": "0b2ef142f26f39800ca10c7e2e46b8c82c157eb626d1d6f378373410066c7f70"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/artifacts/trnm-worker-agent"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 5322624,
+          "sha256": "836a73fbeadf0261d5596e14f6e80016d66516e34c30b2e3cd2c94b08daa7ce1"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/artifacts/worker-dev"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 5276640,
+          "sha256": "53fa7a87c6411973423b292bdb4afde811924e73a5e4de4fc193f3f68b778b60"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/default/artifacts/worker-test-profile"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1315752,
+          "sha256": "49c02d52ff56549036cce3e3e450fec8b8c71321775ecec21d28f7f45a51a4d4"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/artifacts/flush_bounded_runtime"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 1632616,
+          "sha256": "a93749c00f86813681ca0a34f088873590f90669abbe5c850aa86251514defa6"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/artifacts/private_submit_stdio"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 8929136,
+          "sha256": "57eef2826890bff183467745c2ec58bd5bd425a7beb96b93edba5002212e59ef"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/artifacts/trnm-worker-agent"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6721680,
+          "sha256": "295928fc23ed52c19a4819077b54d712995e26ef26a364cfd58601c5a85f59ef"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/artifacts/worker-dev"
+      },
+      {
+        "copied": false,
+        "identity": {
+          "bytes": 6675392,
+          "sha256": "dd431e5cfde33a418c0f27a4a1b03e8a9ebff59823f639f7ec08e0b6ab7c9ab1"
+        },
+        "original_location": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r5/selfhost/artifacts/worker-test-profile"
+      }
+    ]
+  },
+  "original_29_production_u32_declarations_unchanged_and_correct": true,
+  "original_source_control_bodies_preserved": 91,
+  "package_retirement_accepted": false,
+  "production_activation": false,
+  "qualification_commands": 147,
+  "return_contract": "Pinned Selfhost f0(readbuf,mutbuf,mutbuf)->u32",
+  "schema": "trnm.worker-audit-format-selfhost-u32-evidence.v1",
+  "source_control_tests": 100,
+  "source_root": "/home/qq/chain-hia-c9ac-20261223",
+  "source_unchanged": true,
+  "status": "PASS",
+  "whole_worker_native": false
+}

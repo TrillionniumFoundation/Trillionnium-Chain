@@ -1,0 +1,99 @@
+{
+  "schema": "trnm.pq-tuf-presigning-message-abi.v1",
+  "platform": "Linux x86-64 little endian SysV",
+  "scope": "Reconstruct the exact original TUF presigning message from a typed parsed Value and trusted scheme",
+  "normal_process": {
+    "argc": 1,
+    "input": "u64le frame byte length followed by exactly that frame",
+    "frame": "u64le UTF-8 scheme byte length, scheme bytes, complete JVT1 parsed Value",
+    "frame_length_range": [
+      17,
+      "0x7ffffffffffff000"
+    ],
+    "artificial_one_mebibyte_frame_limit": false,
+    "work_allocation": "135424 + (((JVT1_bytes - 4) // 5 + 1) + 1) * 104; based on actual frame extent, never declared child counts",
+    "mappings": "private raw and work RW mappings per request; actual munmap of both before any response",
+    "host_runtime_or_dynamic_loader": false
+  },
+  "response": {
+    "magic": "TUFMSG01",
+    "header_bytes": 24,
+    "fields": [
+      {
+        "offset": 0,
+        "bytes": 8,
+        "name": "magic"
+      },
+      {
+        "offset": 8,
+        "type": "u64le",
+        "name": "nonwrapping request ordinal, first 1"
+      },
+      {
+        "offset": 16,
+        "type": "u32le",
+        "name": "status"
+      },
+      {
+        "offset": 20,
+        "type": "u32le",
+        "name": "message bytes, 68 only for status 0"
+      }
+    ],
+    "success_message": "original b'tuf\\x01' followed by SHA-512 of exact original OLPC canonical bytes",
+    "semantic_failure_message_bytes": 0,
+    "clean_eof": "exit 0 only between frames",
+    "partial_output": "a transport failure never certifies a complete final response; prior complete responses remain valid"
+  },
+  "status": {
+    "0": "message success",
+    "1": "Scheme",
+    "2": "MetadataObject",
+    "3": "Integer",
+    "4": "Limit",
+    "100": "private typed frame malformed",
+    "102": "private caller output span too short",
+    "103": "private caller work span too short or extent overflow",
+    "104": "internal SHA invariant refusal"
+  },
+  "exit_status": {
+    "0": "clean EOF",
+    "64": "argv, frame length, partial header or partial body error",
+    "72": "mmap or munmap failure",
+    "73": "request ordinal exhausted",
+    "74": "actual non-EINTR input/output error or zero write",
+    "SIGPIPE": "default signal may terminate writing to a pipe with no reader"
+  },
+  "semantic_limits": {
+    "canonical_bytes": 1048576,
+    "depth": 64,
+    "values": 65536,
+    "scheme": "ml-dsa-65/1",
+    "value_kinds": "all original serde Value kinds; float returns Integer if reached; sorted keys; duplicate typed object entries normalize with last Value retained",
+    "canonical_strings": "only quote and backslash escaped; original UTF-8 and control bytes retained",
+    "priority": "scheme before object and canonicalization; values/depth before value body; immediate child count before container bytes; object key and colon before the child depth check"
+  },
+  "native_layout": {
+    "image_bytes": 187998,
+    "image_sha256": "ea4b0d53b273a6e0c3a6173a6f53b25a2c582afb777236e90f1e1aba18ee8d0c",
+    "adapter_image_offset": 176,
+    "adapter_bytes": 565,
+    "kernel_image_offset": 4096,
+    "kernel_bytes": 183902,
+    "core_functions": 38,
+    "byte_identical_helper_functions": 29,
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "private_flat": {
+    "signature": "u32 f0(input_ptr, input_len, output_ptr, output_len, work_ptr, work_len)",
+    "live_disjoint_spans_required": true,
+    "output_success_bytes": 68,
+    "output_unchanged_on_nonzero_status": true,
+    "work_may_change": true,
+    "public_borrowed_wrapper_extent_unchanged": 1048576
+  },
+  "tuf_sign_verify_owner_complete": false,
+  "verified_metadata_minting": false,
+  "tuf_client_roles_freshness_rotation_or_activation": false,
+  "production_activation": false
+}

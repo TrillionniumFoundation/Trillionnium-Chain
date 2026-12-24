@@ -1,0 +1,33 @@
+{
+  "failure": "Log shared executable/writable ownership differs",
+  "historical_failure_relabelled": false,
+  "later_fixture_correction": "The native DSO observation was corrected for its actual RELRO layout. Final PIE and ordinary Worker protections remain separately and strictly checked.",
+  "ordinary_worker_runtime_accepted": false,
+  "original_job": "1a273adef4d-10ced-177af",
+  "records": {
+    "failed-log-relro-native-build.json.xz": {
+      "compressed": {
+        "bytes": 16956,
+        "sha256": "a4c0b19e4542cc2f486763218fa29c75aa9950633243460b155f42a31d6aad3f"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/log-v2-qualification-v1/qualification/native/build.json",
+      "raw": {
+        "bytes": 64089,
+        "sha256": "3be6392f978c06c03281971ab25e41ec083a4ec78a3c74fa4b53a710ad942465"
+      }
+    },
+    "failed-log-relro-qualification.json.xz": {
+      "compressed": {
+        "bytes": 16984,
+        "sha256": "ce49fe710c7b33cc38cf972a79beaa4b4fa1a1964fcc5b258b2dbdc2cf02ba70"
+      },
+      "path": "/tmp/trnm-chain-hia-replace-v2-b95d52bd/log-v2-qualification-v1/qualification/qualification.json",
+      "raw": {
+        "bytes": 64177,
+        "sha256": "697fddddaae8cc8997071c2f4cfbcd852ffee7ef8d0178c06cf6bd23ece05683"
+      }
+    }
+  },
+  "schema": "trnm.worker-log-v2-retained-relro-fixture-failure.v1",
+  "status": "FAIL"
+}

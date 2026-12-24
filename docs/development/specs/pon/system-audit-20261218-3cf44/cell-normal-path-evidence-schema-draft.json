@@ -1,0 +1,1773 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DRAFT Cell normal-path evidence collection v1",
+  "description": "Draft collection format, not an implemented protocol, authentication result, or claim of passed integration. Native receipt verification and cross-event invariants are mandatory.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "hepta.cell.normal-path-evidence.v1-draft"
+    },
+    "evidence_class": {
+      "enum": [
+        "observed",
+        "illustrative"
+      ]
+    },
+    "campaign_id": {
+      "$ref": "#/$defs/id"
+    },
+    "iteration_id": {
+      "$ref": "#/$defs/id"
+    },
+    "operation_id": {
+      "$ref": "#/$defs/id"
+    },
+    "profile": {
+      "const": "learning-upgrade-with-cold-restore-v1-draft"
+    },
+    "collection_status": {
+      "enum": [
+        "partial",
+        "complete",
+        "failed",
+        "indeterminate"
+      ]
+    },
+    "source_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "chain": {
+          "$ref": "#/$defs/source"
+        },
+        "hepta": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "chain",
+        "hepta"
+      ]
+    },
+    "identity": {
+      "$ref": "#/$defs/identity"
+    },
+    "frozen": {
+      "$ref": "#/$defs/frozen"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      },
+      "minItems": 0,
+      "maxItems": 15
+    },
+    "failure": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/artifact"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "evidence_class",
+    "campaign_id",
+    "iteration_id",
+    "operation_id",
+    "profile",
+    "collection_status",
+    "source_pair",
+    "identity",
+    "frozen",
+    "events",
+    "failure"
+  ],
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "sha512": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{128}$",
+      "not": {
+        "const": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    "git_oid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$",
+      "not": {
+        "const": "0000000000000000000000000000000000000000"
+      }
+    },
+    "u64": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,19})$",
+      "description": "Canonical unsigned decimal; semantic verification also requires <= 18446744073709551615."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[!-~]+$"
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "bytes": {
+          "$ref": "#/$defs/u64"
+        },
+        "media_type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "native_schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "sha512",
+        "bytes",
+        "media_type",
+        "native_schema"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "commit": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "tree": {
+          "$ref": "#/$defs/git_oid"
+        },
+        "working_patch": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "build_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "binary": {
+          "$ref": "#/$defs/artifact"
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "commit",
+        "tree",
+        "working_patch",
+        "build_receipt",
+        "binary",
+        "toolchain"
+      ]
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "principal_id": {
+          "$ref": "#/$defs/id"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/id"
+        },
+        "cell_id": {
+          "$ref": "#/$defs/id"
+        },
+        "spawn_generation": {
+          "$ref": "#/$defs/u64"
+        },
+        "worker_id": {
+          "$ref": "#/$defs/id"
+        },
+        "worker_generation": {
+          "$ref": "#/$defs/u64"
+        }
+      },
+      "required": [
+        "principal_id",
+        "agent_id",
+        "cell_id",
+        "spawn_generation",
+        "worker_id",
+        "worker_generation"
+      ]
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "host_id": {
+          "$ref": "#/$defs/id"
+        },
+        "boot_id_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "clock_domain": {
+          "enum": [
+            "linux-clock-monotonic",
+            "controller-monotonic",
+            "other-declared"
+          ]
+        },
+        "monotonic_ns": {
+          "$ref": "#/$defs/u64"
+        },
+        "wall_unix_ms": {
+          "$ref": "#/$defs/u64"
+        },
+        "clock_witness": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "host_id",
+        "boot_id_sha256",
+        "clock_domain",
+        "monotonic_ns",
+        "wall_unix_ms",
+        "clock_witness"
+      ]
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cts1_sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "tcv1_sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "tcv2_content_sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "chb1_sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "model_closure_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "environment_closure_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "model_generation": {
+          "$ref": "#/$defs/u64"
+        },
+        "environment_generation": {
+          "$ref": "#/$defs/u64"
+        },
+        "loader_profile_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "composition_profile_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "hepta_bundle_digest": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "cts1_sha512",
+        "tcv1_sha512",
+        "tcv2_content_sha512",
+        "chb1_sha512",
+        "model_closure_sha256",
+        "environment_closure_sha256",
+        "model_generation",
+        "environment_generation",
+        "loader_profile_sha256",
+        "composition_profile_sha256",
+        "hepta_bundle_digest"
+      ]
+    },
+    "signed_owner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actor_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "trust_pin": {
+          "$ref": "#/$defs/sha256"
+        },
+        "authority_epoch": {
+          "$ref": "#/$defs/u64"
+        },
+        "original_receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "minItems": 1,
+          "maxItems": 16
+        },
+        "native_identity": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "namespace",
+            "kind",
+            "value"
+          ],
+          "properties": {
+            "namespace": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "kind": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "value": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      },
+      "required": [
+        "actor_id",
+        "role",
+        "trust_pin",
+        "authority_epoch",
+        "original_receipts",
+        "native_identity"
+      ]
+    },
+    "frozen": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluation_profile": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluation_dataset_commitment": {
+          "$ref": "#/$defs/sha256"
+        },
+        "training_budget": {
+          "$ref": "#/$defs/artifact"
+        },
+        "foreground_budget": {
+          "$ref": "#/$defs/artifact"
+        },
+        "transport_budget": {
+          "$ref": "#/$defs/artifact"
+        },
+        "owner_roster": {
+          "$ref": "#/$defs/artifact"
+        },
+        "current_floor": {
+          "$ref": "#/$defs/artifact"
+        },
+        "withdrawal_floor": {
+          "$ref": "#/$defs/artifact"
+        },
+        "protocol_parameters": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "source_task_id",
+        "source_run_id",
+        "source_bundle",
+        "evaluation_profile",
+        "evaluation_dataset_commitment",
+        "training_budget",
+        "foreground_budget",
+        "transport_budget",
+        "owner_roster",
+        "current_floor",
+        "withdrawal_floor",
+        "protocol_parameters"
+      ]
+    },
+    "body_source_task_terminal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "selected_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "task_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "output_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "final_use_witness": {
+          "$ref": "#/$defs/artifact"
+        },
+        "terminal_status": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "task_id",
+        "run_id",
+        "selected_bundle",
+        "task_receipt",
+        "output_digest",
+        "final_use_witness",
+        "terminal_status"
+      ]
+    },
+    "body_experience": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_task_receipt_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "episode_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "ledger_binding": {
+          "$ref": "#/$defs/sha256"
+        },
+        "ledger_head": {
+          "$ref": "#/$defs/sha256"
+        },
+        "append_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "source_task_receipt_digest",
+        "episode_digest",
+        "ledger_binding",
+        "ledger_head",
+        "append_receipt"
+      ]
+    },
+    "body_dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "episode_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "snapshot_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "withdrawal_frontier": {
+          "$ref": "#/$defs/sha256"
+        },
+        "rows": {
+          "$ref": "#/$defs/u64"
+        },
+        "bytes": {
+          "$ref": "#/$defs/u64"
+        },
+        "freeze_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "episode_digest",
+        "snapshot_digest",
+        "withdrawal_frontier",
+        "rows",
+        "bytes",
+        "freeze_receipt"
+      ]
+    },
+    "body_training": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "dataset_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "candidate_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "training_code": {
+          "$ref": "#/$defs/sha256"
+        },
+        "optimizer_config": {
+          "$ref": "#/$defs/sha256"
+        },
+        "numeric_profile": {
+          "$ref": "#/$defs/sha256"
+        },
+        "seed": {
+          "$ref": "#/$defs/u64"
+        },
+        "steps": {
+          "$ref": "#/$defs/u64"
+        },
+        "milliseconds": {
+          "$ref": "#/$defs/u64"
+        },
+        "artifact_bytes": {
+          "$ref": "#/$defs/u64"
+        },
+        "weights_sha512": {
+          "$ref": "#/$defs/sha512"
+        },
+        "training_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "source_bundle",
+        "dataset_digest",
+        "candidate_bundle",
+        "training_code",
+        "optimizer_config",
+        "numeric_profile",
+        "seed",
+        "steps",
+        "milliseconds",
+        "artifact_bytes",
+        "weights_sha512",
+        "training_receipt"
+      ]
+    },
+    "body_evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluation_profile": {
+          "$ref": "#/$defs/sha256"
+        },
+        "evaluation_dataset_commitment": {
+          "$ref": "#/$defs/sha256"
+        },
+        "disposition": {
+          "enum": [
+            "qualified",
+            "no_update",
+            "incomplete"
+          ]
+        },
+        "evaluation_report": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "candidate_bundle",
+        "evaluation_profile",
+        "evaluation_dataset_commitment",
+        "disposition",
+        "evaluation_report"
+      ]
+    },
+    "body_proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proposal_id": {
+          "$ref": "#/$defs/id"
+        },
+        "composition_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "proposal_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "candidate_bundle",
+        "proposal_id",
+        "composition_digest",
+        "proposal_receipt"
+      ]
+    },
+    "body_publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "artifact_id": {
+          "$ref": "#/$defs/id"
+        },
+        "artifact_manifest": {
+          "$ref": "#/$defs/artifact"
+        },
+        "release_binding_artifact": {
+          "$ref": "#/$defs/artifact"
+        },
+        "registry_head": {
+          "$ref": "#/$defs/sha256"
+        },
+        "publication_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "candidate_bundle",
+        "artifact_id",
+        "artifact_manifest",
+        "release_binding_artifact",
+        "registry_head",
+        "publication_receipt"
+      ]
+    },
+    "body_selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "selection_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "current_witness": {
+          "$ref": "#/$defs/sha256"
+        },
+        "current_registry_head": {
+          "$ref": "#/$defs/sha256"
+        },
+        "trust_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "signed_selection": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "candidate_bundle",
+        "selection_digest",
+        "current_witness",
+        "current_registry_head",
+        "trust_digest",
+        "signed_selection"
+      ]
+    },
+    "body_acquisition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "release": {
+          "$ref": "#/$defs/release"
+        },
+        "manifest_count": {
+          "$ref": "#/$defs/u64"
+        },
+        "chunk_reference_count": {
+          "$ref": "#/$defs/u64"
+        },
+        "payload_readback_bytes": {
+          "$ref": "#/$defs/u64"
+        },
+        "network_accounting": {
+          "$ref": "#/$defs/artifact"
+        },
+        "source_endpoints": {
+          "$ref": "#/$defs/artifact"
+        },
+        "complete_readback": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "release",
+        "manifest_count",
+        "chunk_reference_count",
+        "payload_readback_bytes",
+        "network_accounting",
+        "source_endpoints",
+        "complete_readback"
+      ]
+    },
+    "body_retention": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog_anchor": {
+          "$ref": "#/$defs/artifact"
+        },
+        "retained_union": {
+          "$ref": "#/$defs/sha512"
+        },
+        "catalog_snapshot": {
+          "$ref": "#/$defs/artifact"
+        },
+        "current_readback": {
+          "$ref": "#/$defs/artifact"
+        },
+        "duties": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact"
+          },
+          "minItems": 1,
+          "maxItems": 512
+        }
+      },
+      "required": [
+        "catalog_anchor",
+        "retained_union",
+        "catalog_snapshot",
+        "current_readback",
+        "duties"
+      ]
+    },
+    "body_restore": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "complete-copy",
+            "rs46"
+          ]
+        },
+        "release": {
+          "$ref": "#/$defs/release"
+        },
+        "from_anchor": {
+          "$ref": "#/$defs/artifact"
+        },
+        "source_domains": {
+          "$ref": "#/$defs/artifact"
+        },
+        "codec_and_matrix": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distinct_shard_indices": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/artifact"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "complete_readback": {
+          "$ref": "#/$defs/artifact"
+        },
+        "original_deadline": {
+          "$ref": "#/$defs/artifact"
+        },
+        "resource_observation": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "mode",
+        "release",
+        "from_anchor",
+        "source_domains",
+        "codec_and_matrix",
+        "distinct_shard_indices",
+        "complete_readback",
+        "original_deadline",
+        "resource_observation"
+      ]
+    },
+    "body_activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "release": {
+          "$ref": "#/$defs/release"
+        },
+        "selection_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "expected_predecessor_bundle": {
+          "$ref": "#/$defs/sha256"
+        },
+        "owner_generation": {
+          "$ref": "#/$defs/u64"
+        },
+        "current_before": {
+          "$ref": "#/$defs/artifact"
+        },
+        "current_after": {
+          "$ref": "#/$defs/artifact"
+        },
+        "state_cutover_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "model_load_observation": {
+          "$ref": "#/$defs/artifact"
+        },
+        "host_runtime_inventory": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "release",
+        "selection_digest",
+        "expected_predecessor_bundle",
+        "owner_generation",
+        "current_before",
+        "current_after",
+        "state_cutover_receipt",
+        "model_load_observation",
+        "host_runtime_inventory"
+      ]
+    },
+    "body_final_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "next_task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "request_id": {
+          "$ref": "#/$defs/id"
+        },
+        "binding": {
+          "$ref": "#/$defs/artifact"
+        },
+        "grant": {
+          "$ref": "#/$defs/artifact"
+        },
+        "live_entry_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "revocation_head": {
+          "$ref": "#/$defs/artifact"
+        },
+        "reservation": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "next_task_id",
+        "request_id",
+        "binding",
+        "grant",
+        "live_entry_receipt",
+        "revocation_head",
+        "reservation"
+      ]
+    },
+    "body_next_use": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "next_task_id": {
+          "$ref": "#/$defs/id"
+        },
+        "next_run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "release": {
+          "$ref": "#/$defs/release"
+        },
+        "selection_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "committed_step_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "state_cutover_receipt": {
+          "$ref": "#/$defs/artifact"
+        },
+        "actual_driver_observation": {
+          "$ref": "#/$defs/artifact"
+        },
+        "terminal_status": {
+          "enum": [
+            "succeeded",
+            "failed",
+            "indeterminate"
+          ]
+        }
+      },
+      "required": [
+        "next_task_id",
+        "next_run_id",
+        "release",
+        "selection_digest",
+        "committed_step_receipt",
+        "state_cutover_receipt",
+        "actual_driver_observation",
+        "terminal_status"
+      ]
+    },
+    "body_settlement": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/id"
+        },
+        "next_use_receipt_digest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "accounting": {
+          "$ref": "#/$defs/artifact"
+        },
+        "disposition": {
+          "enum": [
+            "development_reserved",
+            "paid_service",
+            "no_payment",
+            "indeterminate"
+          ]
+        },
+        "ledger_receipt": {
+          "$ref": "#/$defs/artifact"
+        }
+      },
+      "required": [
+        "work_id",
+        "next_use_receipt_digest",
+        "accounting",
+        "disposition",
+        "ledger_receipt"
+      ]
+    },
+    "event": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "source_task_terminal"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_source_task_terminal"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "experience"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_experience"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "dataset"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_dataset"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "training"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_training"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "evaluation"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_evaluation"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "proposal"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_proposal"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "publication"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_publication"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "selection"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_selection"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "acquisition"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_acquisition"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "retention"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_retention"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "restore"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_restore"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "activation"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_activation"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "final_use"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_final_use"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "next_use"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_next_use"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sequence": {
+              "$ref": "#/$defs/u64"
+            },
+            "stage": {
+              "const": "settlement"
+            },
+            "operation_id": {
+              "$ref": "#/$defs/id"
+            },
+            "task_id": {
+              "$ref": "#/$defs/id"
+            },
+            "owner": {
+              "$ref": "#/$defs/signed_owner"
+            },
+            "clock": {
+              "$ref": "#/$defs/clock"
+            },
+            "predecessor_event_digest": {
+              "oneOf": [
+                {
+                  "$ref": "#/$defs/sha512"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "body": {
+              "$ref": "#/$defs/body_settlement"
+            },
+            "event_digest": {
+              "$ref": "#/$defs/sha512"
+            }
+          },
+          "required": [
+            "sequence",
+            "stage",
+            "operation_id",
+            "task_id",
+            "owner",
+            "clock",
+            "predecessor_event_digest",
+            "body",
+            "event_digest"
+          ]
+        }
+      ]
+    }
+  }
+}

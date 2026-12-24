@@ -1,0 +1,107 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_adapter_attempt_transition_v1
+fn f0(v1_input:readbuf,v1_output:mutbuf,v1_scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(v1_input:readbuf,v1_output:mutbuf,v1_scratch:mutbuf)
+  v1_n:usize = buffer.len(v1_input)
+  v1_extent:usize = const() {"value":23}
+  v1_exact:bool = compare.eq(v1_n,v1_extent)
+  branch v1_exact tags(v1_input,v1_output) invalid()
+block tags(v2_ti:readbuf,v2_to:mutbuf)
+  v2_p0:usize = const() {"value":0}
+  v2_p1:usize = const() {"value":1}
+  v2_p2:usize = const() {"value":2}
+  v2_success:u8 = buffer.load(v2_ti,v2_p0)
+  v2_current:u8 = buffer.load(v2_ti,v2_p1)
+  v2_prior:u8 = buffer.load(v2_ti,v2_p2)
+  v2_one:u8 = const() {"value":1}
+  v2_a:bool = compare.le(v2_success,v2_one)
+  v2_b:bool = compare.le(v2_current,v2_one)
+  v2_c:bool = compare.le(v2_prior,v2_one)
+  v2_ab:bool = bool.and(v2_a,v2_b)
+  v2_valid:bool = bool.and(v2_ab,v2_c)
+  branch v2_valid attempts(v2_ti,v2_to,v2_success,v2_current,v2_prior) invalid()
+block attempts(v3_ai:readbuf,v3_ao:mutbuf,v3_as_:u8,v3_ac:u8,v3_ap:u8)
+  v3_pa:usize = const() {"value":7}
+  v3_pl:usize = const() {"value":11}
+  v3_four:usize = const() {"value":4}
+  v3_attempt:u64 = call(v3_ai,v3_pa,v3_four) {"function":"worker_retry_read_le"}
+  v3_limit:u64 = call(v3_ai,v3_pl,v3_four) {"function":"worker_retry_read_le"}
+  v3_valid_attempt:bool = compare.le(v3_attempt,v3_limit)
+  branch v3_valid_attempt capacity(v3_ai,v3_ao,v3_as_,v3_ac,v3_ap,v3_attempt,v3_limit) invalid()
+block capacity(v4_ci:readbuf,v4_co:mutbuf,v4_cs:u8,v4_cc:u8,v4_cp:u8,v4_ca:u64,v4_cl:u64)
+  v4_nout:usize = buffer.len(v4_co)
+  v4_needed:usize = const() {"value":10}
+  v4_enough:bool = compare.ge(v4_nout,v4_needed)
+  branch v4_enough pick(v4_ci,v4_co,v4_cs,v4_cc,v4_cp,v4_ca,v4_cl) short()
+block pick(v5_pi:readbuf,v5_po:mutbuf,v5_ps:u8,v5_pc:u8,v5_pp:u8,v5_pa:u64,v5_pl:u64)
+  v5_one:u8 = const() {"value":1}
+  v5_two:u8 = const() {"value":2}
+  v5_here:bool = compare.eq(v5_pc,v5_one)
+  v5_selected:u8 = select(v5_here,v5_two,v5_pp)
+  v5_succeeded:bool = compare.eq(v5_ps,v5_one)
+  v5_zero_action:u8 = const() {"value":0}
+  v5_zero_delay:u64 = const() {"value":0}
+  branch v5_succeeded write(v5_po,v5_zero_action,v5_selected,v5_zero_delay) status(v5_pi,v5_po,v5_selected,v5_pa,v5_pl)
+block status(v6_si:readbuf,v6_so:mutbuf,v6_sr:u8,v6_sa:u64,v6_sl:u64)
+  v6_rc_at:usize = const() {"value":3}
+  v6_rc_width:usize = const() {"value":4}
+  v6_rc:u64 = call(v6_si,v6_rc_at,v6_rc_width) {"function":"worker_retry_read_le"}
+  v6_duplicate:u64 = const() {"value":9}
+  v6_slo:u64 = const() {"value":11}
+  v6_low:bool = compare.ge(v6_rc,v6_duplicate)
+  v6_high:bool = compare.le(v6_rc,v6_slo)
+  v6_reject:bool = bool.and(v6_low,v6_high)
+  v6_terminal:u8 = const() {"value":1}
+  v6_never:u64 = const() {"value":0}
+  branch v6_reject write(v6_so,v6_terminal,v6_sr,v6_never) budget(v6_si,v6_so,v6_sr,v6_sa,v6_sl)
+block budget(v7_bi:readbuf,v7_bo:mutbuf,v7_br:u8,v7_ba:u64,v7_bl:u64)
+  v7_retry:bool = compare.lt(v7_ba,v7_bl)
+  v7_exhausted:u8 = const() {"value":2}
+  v7_no_delay:u64 = const() {"value":0}
+  branch v7_retry delay(v7_bi,v7_bo,v7_br,v7_ba) write(v7_bo,v7_exhausted,v7_br,v7_no_delay)
+block delay(v8_di:readbuf,v8_do_:mutbuf,v8_dr:u8,v8_da:u64)
+  v8_base_at:usize = const() {"value":15}
+  v8_base_width:usize = const() {"value":8}
+  v8_base:u64 = call(v8_di,v8_base_at,v8_base_width) {"function":"worker_retry_read_le"}
+  v8_zero:u64 = const() {"value":0}
+  v8_zero_base:bool = compare.eq(v8_base,v8_zero)
+  v8_more:u8 = const() {"value":3}
+  branch v8_zero_base write(v8_do_,v8_more,v8_dr,v8_zero) exponent(v8_do_,v8_dr,v8_da,v8_base,v8_more)
+block exponent(v9_eo:mutbuf,v9_er:u8,v9_ea:u64,v9_eb:u64,v9_em:u8)
+  v9_limit:u64 = const() {"value":64}
+  v9_maximum:u64 = const() {"value":18446744073709551615}
+  v9_ok:bool = compare.lt(v9_ea,v9_limit)
+  branch v9_ok product(v9_eo,v9_er,v9_ea,v9_eb,v9_em,v9_maximum) write(v9_eo,v9_em,v9_er,v9_maximum)
+block product(v10_xo:mutbuf,v10_xr:u8,v10_xa:u64,v10_xb:u64,v10_xm:u8,v10_xx:u64)
+  v10_room:u64 = int.shr.checked(v10_xx,v10_xa)
+  v10_overflow:bool = compare.gt(v10_xb,v10_room)
+  branch v10_overflow write(v10_xo,v10_xm,v10_xr,v10_xx) multiply(v10_xo,v10_xr,v10_xa,v10_xb,v10_xm)
+block multiply(v11_mo:mutbuf,v11_mr:u8,v11_ma:u64,v11_mb:u64,v11_mm:u8)
+  v11_sleep:u64 = int.shl.checked(v11_mb,v11_ma)
+  jump write(v11_mo,v11_mm,v11_mr,v11_sleep)
+block write(v12_wo:mutbuf,v12_wa:u8,v12_wr:u8,v12_wd:u64)
+  v12_at0:usize = const() {"value":0}
+  v12_at1:usize = const() {"value":1}
+  v12_at2:usize = const() {"value":2}
+  _ = buffer.store(v12_wo,v12_at0,v12_wa)
+  _ = buffer.store(v12_wo,v12_at1,v12_wr)
+  jump le(v12_wo,v12_at2,v12_wd)
+block le(v13_lo:mutbuf,v13_lp:usize,v13_lv:u64)
+  v13_byte:u8 = int.cast(v13_lv) {"mode":"wrap"}
+  _ = buffer.store(v13_lo,v13_lp,v13_byte)
+  v13_one:usize = const() {"value":1}
+  v13_next:usize = int.add.wrap(v13_lp,v13_one)
+  v13_final:usize = const() {"value":10}
+  v13_done:bool = compare.eq(v13_next,v13_final)
+  v13_bits:u64 = const() {"value":8}
+  v13_rest:u64 = int.shr.checked(v13_lv,v13_bits)
+  branch v13_done ok() le(v13_lo,v13_next,v13_rest)
+block ok()
+  v14_success_code:u32 = const() {"value":0}
+  ret(v14_success_code)
+block invalid()
+  v15_invalid_code:u32 = const() {"value":1}
+  ret(v15_invalid_code)
+block short()
+  v16_short_code:u32 = const() {"value":2}
+  ret(v16_short_code)
+end

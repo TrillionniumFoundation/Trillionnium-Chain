@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/qq/chain-hia-c9ac-20261223/hia/platform/worker_decisions/qualify.py", line 755, in qualify
+    require(all(mode["status"] == "PASS" for mode in modes.values()) and result["fmt"]["status"] == "PASS",
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            "A complete ordinary Worker suite or strict gate failed; original failure is retained")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/qq/chain-hia-c9ac-20261223/hia/platform/worker_decisions/static_build.py", line 125, in require
+    raise ValueError(message)
+ValueError: A complete ordinary Worker suite or strict gate failed; original failure is retained

@@ -1,0 +1,16 @@
+setUpClass (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs) ... ERROR
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_worker_journal_utf8_runs.WorkerJournalUtf8Runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/trnm-a73dad-parser-runs-v1/hia/tests/test_worker_journal_utf8_runs.py", line 69, in setUpClass
+    cls.directory.mkdir(parents=True, exist_ok=False)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/tmp/trnm-a73dad-parser-detached-v1/qualification'
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.001s
+
+FAILED (errors=1)

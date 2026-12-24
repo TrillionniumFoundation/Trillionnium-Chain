@@ -2,6 +2,8 @@
 //! Chain release, change CURRENT, or authorize model execution.
 
 mod cell_closure;
+#[cfg(feature = "hia-manifest-hash32-native")]
+mod cell_manifest_hash32_native;
 mod cell_model;
 mod cell_pq;
 
@@ -47,7 +49,8 @@ fetch --store DB --manifest HEX --peers IP:PORT,IP:PORT --output ABSENT_FILE --m
   --transport single-request-v1 (default), persistent-v2 (ordered scheduling) or persistent-rarest-v3 (explicit rarest-first-v1 scheduling). Persistent profiles require explicit --max-requests N and --max-requests-per-connection N. Inventory and payload frames share those budgets; one fixed deadline applies to each connection and frames do not renew it.
   Response-byte default: 2 * max-bytes + 2097152 + 9 * max-connections; 0 is cache-only.
 verify --store DB --manifest HEX
-manifest --store DB --manifest HEX --output ABSENT_FILE
+manifest --store DB --manifest HEX --output ABSENT_FILE [--hash32-profile rust-v1|selfhost-linux-x64-v1]
+  Selfhost is explicit development-only, requires hia-manifest-hash32-native, and does not select any authorization parser.
 prepare-release --store DB --manifests HEX,HEX --output ABSENT_TCR1 --max-bytes N --max-chunks N (--seconds N | --overall-ms N)
   Verify all locally declared members and prepare their canonical TCR1 root; no selection authority.
 fetch-release --store DB --release-file OWNER_TCR1 --release HEX --peers IP:PORT,IP:PORT --output ABSENT_MARKER --max-bytes N --max-chunks N (--seconds N | --overall-ms N) --max-response-bytes N [--parallelism 2] [--request-ms 2000] [--max-connections 32768]
@@ -392,7 +395,24 @@ fn verify(args: &mut Args) -> Result<()> {
 
 fn manifest(args: &mut Args) -> Result<()> {
     let store = PathBuf::from(args.take("--store")?);
-    let pinned = parse_digest(&args.take("--manifest")?)?;
+    let text = args.take("--manifest")?;
+    let profile = args.optional("--hash32-profile", "rust-v1");
+    let pinned = match profile.as_str() {
+        "rust-v1" => parse_digest(&text)?,
+        "selfhost-linux-x64-v1" => {
+            #[cfg(feature = "hia-manifest-hash32-native")]
+            {
+                cell_manifest_hash32_native::decode(&text)?
+            }
+            #[cfg(not(feature = "hia-manifest-hash32-native"))]
+            {
+                return Err(
+                    CellErrorV1::Invalid("manifest hash32 native profile unavailable").into(),
+                );
+            }
+        }
+        _ => return Err(CellErrorV1::Invalid("manifest hash32 profile").into()),
+    };
     let output = PathBuf::from(args.take("--output")?);
     args.finish()?;
     let manifest = CellStoreV1::open_read_only(&store)?

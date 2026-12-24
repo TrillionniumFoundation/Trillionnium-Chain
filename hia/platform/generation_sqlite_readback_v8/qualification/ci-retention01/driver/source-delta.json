@@ -1,0 +1,50 @@
+{
+  "files": {
+    "hia/platform/generation_sqlite_readback_owner_v9/binding.json": {
+      "after": {
+        "bytes": 17849,
+        "sha256": "efc7d0832957caf7b29aa9f7fba5a892c3d07c63129a7a27385b0b87c105b3d6"
+      },
+      "before": {
+        "bytes": 16549,
+        "sha256": "9d5cd731090fb13b309eff932ac541f0e5cc63e09f69f82a51060c6e02f356ba"
+      },
+      "purpose": "Bind the changed v8 CI entrypoint and preserve its original source identity"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/binding.py": {
+      "after": {
+        "bytes": 3003,
+        "sha256": "2c5bc18d2e8370155b96748bc615bb04f6340fa66d6b640e75c3e5e96814c5a7"
+      },
+      "before": {
+        "bytes": 3003,
+        "sha256": "2205979e6325e256fb51eced05da40dc49355756480034566cce26525f70a3c3"
+      },
+      "purpose": "Bind the changed v8 CI entrypoint and preserve its original source identity"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_owner_v9.py": {
+      "after": {
+        "bytes": 1636,
+        "sha256": "a9a65431b74d8b7711a60ccc9c68fbed45960064d5f6e802046713bcb0629cfe"
+      },
+      "before": {
+        "bytes": 1122,
+        "sha256": "230678b20e63e69042539e3743485a3b0ca4784e6fcbfbc97300225d20215102"
+      },
+      "purpose": "CI evidence retention directory selection only"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+      "after": {
+        "bytes": 1869,
+        "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+      },
+      "before": {
+        "bytes": 1689,
+        "sha256": "f3a9cb5866ee3a405c2144a97a47fc42f007b6e666fb9c776f3ecae70b9690d1"
+      },
+      "purpose": "CI evidence retention directory selection only"
+    }
+  },
+  "other_source_bytes_unchanged": true,
+  "schema": "trnm.v8-v9-ci-retention-source-delta.v1"
+}

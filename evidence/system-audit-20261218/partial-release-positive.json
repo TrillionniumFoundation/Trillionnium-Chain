@@ -1,0 +1,26 @@
+{
+  "source_commit": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+  "argv": [
+    "cargo",
+    "test",
+    "--manifest-path",
+    "trillionnium/Cargo.toml",
+    "--locked",
+    "-p",
+    "trnm-data-availability",
+    "--example",
+    "partial_release_observer",
+    "complementary_partial_sources_complete_release_and_all_typed_outputs",
+    "--",
+    "--exact",
+    "--nocapture"
+  ],
+  "started_utc": "2026-12-18T07:22:39.636297+00:00",
+  "exit_code": 0,
+  "wall_seconds": 121.07448146899998,
+  "workspace_files_checked": 1802,
+  "workspace_inputs_unchanged": true,
+  "source_manifest_sha256": "63cc1d5455c139f09446241af1b5c54103016b94e0028d1824ebff4f5a4c2145",
+  "profile": "repository default test profile; CARGO_INCREMENTAL=0; build jobs=2",
+  "log_sha256": "2cf3ebd538eefe0ca38f930d83d12bf387d25b23d45f81d1260dc9cae35864f0"
+}

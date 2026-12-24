@@ -1,0 +1,287 @@
+{
+  "allocation_failure_equivalence": false,
+  "current_final_commit_runtime_qualification": "pending independent complete checkout",
+  "embedded_source_pack": {
+    "ack_source_inputs": 138,
+    "actual_include_bytes_extraction": true,
+    "bytes": 35720618,
+    "files": 1943,
+    "final_worker": {
+      "bytes": 5814576,
+      "sha256": "2aeae59a945878d860eb96b58658d95504c564f7bbcc1739fc7f16a059879b27"
+    },
+    "git_metadata_present": false,
+    "original_worker_tests_run": false,
+    "result": {
+      "bytes": 18732,
+      "sha256": "7c4014d63618e21cf0394514c7154555bb59311bc237a7b24c6f01910b7e0694"
+    },
+    "source_pack_extracted": true,
+    "source_pack_unchanged": true,
+    "source_unchanged": true,
+    "status": "PASS",
+    "task_lock_source_inputs": 109,
+    "worker_built": true
+  },
+  "final_nul_error_regression": {
+    "native_ack_tests": 9,
+    "native_elf": {
+      "bytes": 6304000,
+      "sha256": "e7a50d78c092a039c098b88c8aef94c5e888e36f2dc4ade24fc4ab314cbb6f03"
+    },
+    "native_error_tests": 2,
+    "result": {
+      "bytes": 377,
+      "sha256": "f10d77e2293c59d73d450f21f32820d41e7b394937f212469435cebc5cd92098"
+    },
+    "scope": "Both actual original/native public error comparisons, final combined-profile strict Clippy and actual Ack test ELF; separate from earlier complete Worker failure",
+    "source_unchanged": true,
+    "status": "PASS",
+    "std_source": {
+      "bytes": 1937,
+      "sha256": "6f8b59e7841fcd20e24809e2f182b7120e4c2edff2917877e6de2a5cf5436a73"
+    },
+    "strict_clippy": true
+  },
+  "legacy_v1_adapter_prefix": {
+    "bytes": 679,
+    "sha256": "d7fad3a83fa9c8f761a9e0b26acc2ab984f75c527145ac7f2e0d7fea8e2423e0",
+    "unchanged": true
+  },
+  "local_sparse_pq_check": {
+    "full_current_commit_check": "pending independent complete checkout",
+    "historical_pin_changed": false,
+    "reason": "missing original sparse historical evidence/cell-storage-convergence-f2568-20261109/controls/original-auth-server-tests.rs",
+    "status": "FAIL"
+  },
+  "migration_inventory_negatives": {
+    "seconds": 0.008,
+    "status": "PASS",
+    "tests": 9
+  },
+  "ordinary_c_static": {
+    "archive": {
+      "bytes": 294282,
+      "sha256": "9697a14c13884190ad6d10b786eacfeb581d9248bc042f28db16f89ba743dc08"
+    },
+    "borrowed_consumers": 4,
+    "business_calls": 664,
+    "clock_allocation_controls": 8,
+    "clock_order_consumers": 4,
+    "framing_refusals": 424,
+    "manifest": {
+      "bytes": 30300,
+      "sha256": "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513"
+    },
+    "observation": "ack-borrowed-static-v2",
+    "result": {
+      "bytes": 119858,
+      "sha256": "80e3ef8fb104bc9e9005528a02bec5dc12ab709029064ad4d33382f1853fc227"
+    },
+    "retained_v1_consumers": 4,
+    "source_unchanged": true,
+    "status": "PASS"
+  },
+  "panic_source_location_equivalence": false,
+  "parent_commit": "aec3844180628fbb0ef7642c4ca81df760658207",
+  "parent_full_validation": {
+    "all_features_graph_packages": 190,
+    "archive": {
+      "bytes": 71324,
+      "sha256": "c9405b7100c8fe79f14425eaa71094081f81910c6c2e212d1b3b80e58e01dda9"
+    },
+    "commit": "aec3844180628fbb0ef7642c4ca81df760658207",
+    "current_ack_commit_qualified": false,
+    "default_graph_packages": 185,
+    "format": "PASS",
+    "full_checkout_bytes": 7761531785,
+    "full_checkout_items": 47525,
+    "full_workspace_all_targets_all_features_strict_clippy": "PASS",
+    "members": 92,
+    "prior_container_sigkill_and_tmp_quota_failures_preserved": true,
+    "repository_links": "PASS",
+    "runtime_tests_qualified": false,
+    "source_integrity": "PASS",
+    "strict_clippy_seconds": 77.695,
+    "tree": "fd1ee51459123bcb9541cada1a1413dc9af774d8",
+    "workspace_packages": 28
+  },
+  "production_activation": false,
+  "raw_observation_archive": {
+    "all_members_read_back_and_hashed": true,
+    "bytes": 2277440,
+    "members": 5422,
+    "sha256": "29c2bb9246292d04768cdd77713451bc5e50a29e261b5d07d02a784061a73f66",
+    "uncompressed_selected_file_bytes": 147787068
+  },
+  "retained_ack_suite": {
+    "sources": {
+      "scope": "source identity only; individual unittest results remain authoritative",
+      "source_count": 138,
+      "source_unchanged": true
+    },
+    "status": "PASS",
+    "stderr": {
+      "bytes": 1411,
+      "sha256": "0a4c5ca8893a59f7b2d3a09950e22f3c429a01201b3b155fac60f14011331d9c"
+    },
+    "tests": 7,
+    "wall_seconds": 101.418
+  },
+  "rust_bridge": {
+    "initial_E0425_test_fixture_failure_preserved": true,
+    "manifest_sha256": "027e723878c5f4bfa79ef6d76b0f3ffae4148ce903ac77e4efd6b689b39ae513",
+    "native": {
+      "bytes": 9776936,
+      "sha256": "4d863c72f785415462654fcc7da96e084b7d26f93a0f93e23c8c9b4f05dc52a0"
+    },
+    "original_error_classifier_unchanged": true,
+    "pairs": 42,
+    "requests": 161,
+    "result_sha256": "c09d3fb1e0dcb35f14a38ac303142b20cd48d9f03658346151095d039a48474e",
+    "source_unchanged": true,
+    "status": "PASS",
+    "tests": 10
+  },
+  "schema": "trnm.worker-ack-consumer-local-observations.v1",
+  "source_integrity_negatives": {
+    "seconds": 3.395,
+    "status": "PASS",
+    "tests": 43
+  },
+  "source_pack_controls": {
+    "canonical_paths": 2,
+    "path_refusals": 25,
+    "result": {
+      "bytes": 5650,
+      "sha256": "4c1b56eb6d4a377eeb1216792f8da352af1deabce458a425c968a1eb151e7ae0"
+    },
+    "source_manifest_refusals": 4,
+    "status": "PASS"
+  },
+  "source_pack_discovery": {
+    "generator": {
+      "bytes": 7298,
+      "sha256": "a51014be41e729f05bf1eeac981e47f84e24de2728767b4c6f857f4cf7eafaca"
+    },
+    "inventory": {
+      "bytes": 531349,
+      "sha256": "683c5b52bfaf7cf9e3d98864be7a7940cec920ca0e01c6260b7b1ef5c07a9dd4"
+    },
+    "rg_and_git_inventory_bytes_equal": true,
+    "source_count": 1943,
+    "status": "PASS"
+  },
+  "status": "FAIL",
+  "status_scope": "Complete local Worker runtime gate retains failures; native component, diagnostic, source-pack and parent source/Clippy results remain separately recorded",
+  "whole_chain_native": false,
+  "whole_worker_native": false,
+  "worker_consumer": {
+    "all_original_tests_executed": true,
+    "all_original_tests_retained": true,
+    "command_count": 42,
+    "earlier_incomplete_attempts_retained": [
+      "ack-worker-consumer-v1: inherited internal RUSTC refused by original observer",
+      "ack-worker-consumer-v2: interrupted before Worker profiles under disk pressure"
+    ],
+    "failure": "At least one complete original/native Worker suite failed; retained raw streams",
+    "missing_own_procfs_interface": "ENOENT from /proc/self/task/<own tid>/children",
+    "own_procfs_observation": {
+      "bytes": 289,
+      "sha256": "a0d210c3174c8deafc4dc54076cd704e74d6648646db42b9802c1a069cb0d82c"
+    },
+    "profiles": {
+      "ack-and-task-lock-selfhost": {
+        "flush_bounded_runtime": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 1,
+          "passed": 4,
+          "status": "FAIL",
+          "timed_out": false
+        },
+        "private_submit_stdio": {
+          "complete_roster_executed": true,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 5,
+          "status": "PASS",
+          "timed_out": false
+        },
+        "trnm-worker-agent": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 39,
+          "passed": 357,
+          "status": "FAIL",
+          "timed_out": false
+        }
+      },
+      "ack-selfhost": {
+        "flush_bounded_runtime": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 1,
+          "passed": 4,
+          "status": "FAIL",
+          "timed_out": false
+        },
+        "private_submit_stdio": {
+          "complete_roster_executed": true,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 5,
+          "status": "PASS",
+          "timed_out": false
+        },
+        "trnm-worker-agent": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 39,
+          "passed": 352,
+          "status": "FAIL",
+          "timed_out": false
+        }
+      },
+      "default": {
+        "flush_bounded_runtime": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 1,
+          "passed": 4,
+          "status": "FAIL",
+          "timed_out": false
+        },
+        "private_submit_stdio": {
+          "complete_roster_executed": true,
+          "exit_code": 0,
+          "failed": 0,
+          "passed": 5,
+          "status": "PASS",
+          "timed_out": false
+        },
+        "trnm-worker-agent": {
+          "complete_roster_executed": true,
+          "exit_code": 101,
+          "failed": 36,
+          "passed": 347,
+          "status": "FAIL",
+          "timed_out": false
+        }
+      },
+      "feature-unselected": {
+        "flush_bounded_runtime": null,
+        "private_submit_stdio": null,
+        "trnm-worker-agent": null
+      }
+    },
+    "result": {
+      "bytes": 415569,
+      "sha256": "ef14bff94a0f3f45bb2c84b177ab0055c8b90a19fbbaa0207737ad29473bf609"
+    },
+    "source_scope": "complete local four-profile observation before the final Rust NUL-error correction",
+    "source_unchanged": true,
+    "status": "FAIL",
+    "wall_seconds": 289.3967628719993
+  }
+}

@@ -1,0 +1,87 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_llm_attempt_transition_v1
+fn f0(l1_input:readbuf,l1_output:mutbuf,l1_scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(l1_input:readbuf,l1_output:mutbuf,l1_scratch:mutbuf)
+  l1_size:usize = buffer.len(l1_input)
+  l1_extent:usize = const() {"value":17}
+  l1_exact:bool = compare.eq(l1_size,l1_extent)
+  branch l1_exact outcome(l1_input,l1_output) invalid()
+block outcome(l2_input:readbuf,l2_output:mutbuf)
+  l2_tag_at:usize = const() {"value":16}
+  l2_tag:u8 = buffer.load(l2_input,l2_tag_at)
+  l2_last:u8 = const() {"value":2}
+  l2_valid:bool = compare.le(l2_tag,l2_last)
+  branch l2_valid attempts(l2_input,l2_output,l2_tag) invalid()
+block attempts(l3_input:readbuf,l3_output:mutbuf,l3_tag:u8)
+  l3_attempt_at:usize = const() {"value":8}
+  l3_max_at:usize = const() {"value":12}
+  l3_four:usize = const() {"value":4}
+  l3_attempt:u64 = call(l3_input,l3_attempt_at,l3_four) {"function":"worker_retry_read_le"}
+  l3_max:u64 = call(l3_input,l3_max_at,l3_four) {"function":"worker_retry_read_le"}
+  l3_valid:bool = compare.le(l3_attempt,l3_max)
+  branch l3_valid capacity(l3_input,l3_output,l3_tag,l3_attempt,l3_max) invalid()
+block capacity(l4_input:readbuf,l4_output:mutbuf,l4_tag:u8,l4_attempt:u64,l4_max:u64)
+  l4_size:usize = buffer.len(l4_output)
+  l4_required:usize = const() {"value":9}
+  l4_fits:bool = compare.ge(l4_size,l4_required)
+  branch l4_fits success(l4_input,l4_output,l4_tag,l4_attempt,l4_max) short()
+block success(l5_input:readbuf,l5_output:mutbuf,l5_tag:u8,l5_attempt:u64,l5_max:u64)
+  l5_success:u8 = const() {"value":0}
+  l5_zero:u64 = const() {"value":0}
+  l5_ok:bool = compare.eq(l5_tag,l5_success)
+  branch l5_ok write(l5_output,l5_success,l5_zero) non_retriable(l5_input,l5_output,l5_tag,l5_attempt,l5_max)
+block non_retriable(l6_input:readbuf,l6_output:mutbuf,l6_tag:u8,l6_attempt:u64,l6_max:u64)
+  l6_non_retriable:u8 = const() {"value":2}
+  l6_stop:bool = compare.eq(l6_tag,l6_non_retriable)
+  l6_action:u8 = const() {"value":1}
+  l6_zero:u64 = const() {"value":0}
+  branch l6_stop write(l6_output,l6_action,l6_zero) budget(l6_input,l6_output,l6_attempt,l6_max)
+block budget(l7_input:readbuf,l7_output:mutbuf,l7_attempt:u64,l7_max:u64)
+  l7_more:bool = compare.lt(l7_attempt,l7_max)
+  l7_exhausted:u8 = const() {"value":2}
+  l7_zero:u64 = const() {"value":0}
+  branch l7_more delay(l7_input,l7_output,l7_attempt) write(l7_output,l7_exhausted,l7_zero)
+block delay(l8_input:readbuf,l8_output:mutbuf,l8_attempt:u64)
+  l8_base_at:usize = const() {"value":0}
+  l8_eight:usize = const() {"value":8}
+  l8_base:u64 = call(l8_input,l8_base_at,l8_eight) {"function":"worker_retry_read_le"}
+  l8_zero:u64 = const() {"value":0}
+  l8_disabled:bool = compare.eq(l8_base,l8_zero)
+  l8_continue:u8 = const() {"value":3}
+  branch l8_disabled write(l8_output,l8_continue,l8_zero) exponent(l8_output,l8_attempt,l8_base,l8_continue)
+block exponent(l9_output:mutbuf,l9_attempt:u64,l9_base:u64,l9_action:u8)
+  l9_bits:u64 = const() {"value":64}
+  l9_max:u64 = const() {"value":18446744073709551615}
+  l9_fits:bool = compare.lt(l9_attempt,l9_bits)
+  branch l9_fits product(l9_output,l9_attempt,l9_base,l9_action,l9_max) write(l9_output,l9_action,l9_max)
+block product(l10_output:mutbuf,l10_attempt:u64,l10_base:u64,l10_action:u8,l10_max:u64)
+  l10_room:u64 = int.shr.checked(l10_max,l10_attempt)
+  l10_overflow:bool = compare.gt(l10_base,l10_room)
+  branch l10_overflow write(l10_output,l10_action,l10_max) multiply(l10_output,l10_attempt,l10_base,l10_action)
+block multiply(l11_output:mutbuf,l11_attempt:u64,l11_base:u64,l11_action:u8)
+  l11_sleep:u64 = int.shl.checked(l11_base,l11_attempt)
+  jump write(l11_output,l11_action,l11_sleep)
+block write(l12_output:mutbuf,l12_action:u8,l12_sleep:u64)
+  l12_action_at:usize = const() {"value":0}
+  l12_delay_at:usize = const() {"value":1}
+  _ = buffer.store(l12_output,l12_action_at,l12_action)
+  jump little_endian(l12_output,l12_delay_at,l12_sleep)
+block little_endian(l13_output:mutbuf,l13_at:usize,l13_value:u64)
+  l13_byte:u8 = int.cast(l13_value) {"mode":"wrap"}
+  _ = buffer.store(l13_output,l13_at,l13_byte)
+  l13_one:usize = const() {"value":1}
+  l13_next:usize = int.add.wrap(l13_at,l13_one)
+  l13_end:usize = const() {"value":9}
+  l13_done:bool = compare.eq(l13_next,l13_end)
+  l13_eight:u64 = const() {"value":8}
+  l13_rest:u64 = int.shr.checked(l13_value,l13_eight)
+  branch l13_done ok() little_endian(l13_output,l13_next,l13_rest)
+block ok()
+  l14_status:u32 = const() {"value":0}
+  ret(l14_status)
+block invalid()
+  l15_status:u32 = const() {"value":1}
+  ret(l15_status)
+block short()
+  l16_status:u32 = const() {"value":2}
+  ret(l16_status)
+end

@@ -1,0 +1,252 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_proof_ingress_decision_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  actual:usize = buffer.len(input)
+  first_row:usize = const() {"value":80}
+  maximum:usize = const() {"value":340}
+  enough:bool = compare.ge(actual,first_row)
+  bounded:bool = compare.le(actual,maximum)
+  fits:bool = bool.and(enough,bounded)
+  branch fits header(input,actual) frame()
+block header(r_head:readbuf,extent:usize)
+  magic:u64 = const() {"value":3544385890602799188}
+  zero_at:usize = const() {"value":0}
+  eight:usize = const() {"value":8}
+  found_magic:u64 = call(r_head,zero_at) {"function":"pid_read64"}
+  flags:u64 = call(r_head,eight) {"function":"pid_read64"}
+  magic_ok:bool = compare.eq(magic,found_magic)
+  used:u64 = const() {"value":257}
+  removed:u64 = bit.and(flags,used)
+  flags_ok:bool = compare.eq(removed,flags)
+  both:bool = bool.and(magic_ok,flags_ok)
+  branch both row_extent(r_head,extent,flags) frame()
+block row_extent(r_size:readbuf,limit:usize,flags_size:u64)
+  begin:usize = const() {"value":80}
+  row_width:usize = const() {"value":65}
+  payload:usize = int.sub.checked(limit,begin)
+  remain:usize = int.rem.checked(payload,row_width)
+  empty:usize = const() {"value":0}
+  complete:bool = compare.eq(remain,empty)
+  branch complete candidate(r_size,limit,begin,flags_size) frame()
+block candidate(r_req:readbuf,end_req:usize,cursor:usize,flags_req:u64)
+  low:u64 = const() {"value":1}
+  stop_mask:u64 = const() {"value":256}
+  zero:u64 = const() {"value":0}
+  lane_raw:u64 = bit.and(flags_req,low)
+  lane:u8 = int.cast(lane_raw) {"mode":"wrap"}
+  stopped_raw:u64 = bit.and(flags_req,stop_mask)
+  stopped:bool = compare.ne(stopped_raw,zero)
+  recovery:bool = compare.eq(lane_raw,low)
+  branch recovery candidate_recovery(r_req,end_req,cursor,lane,stopped) start(r_req,end_req,cursor,lane,stopped)
+block candidate_recovery(r_rec:readbuf,end_rec:usize,cursor_rec:usize,lane_rec:u8,stopped_rec:bool)
+  peer_at:usize = const() {"value":16}
+  recovery_peer:bool = call(r_rec,peer_at) {"function":"pid_zero32"}
+  branch recovery_peer start(r_rec,end_rec,cursor_rec,lane_rec,stopped_rec) frame()
+block start(r_start:readbuf,end_start:usize,cursor_start:usize,lane_start:u8,stopped_start:bool)
+  none:u8 = const() {"value":0}
+  no:bool = const() {"value":false}
+  jump scan(r_start,end_start,cursor_start,lane_start,stopped_start,none,none,none,no)
+block scan(r_scan:readbuf,end_scan:usize,at:usize,lane_scan:u8,stopped_scan:bool,public_scan:u8,recovery_scan:u8,peer_scan:u8,dup_scan:bool)
+  more:bool = compare.lt(at,end_scan)
+  branch more row(r_scan,end_scan,at,lane_scan,stopped_scan,public_scan,recovery_scan,peer_scan,dup_scan) policy(lane_scan,stopped_scan,public_scan,recovery_scan,peer_scan,dup_scan)
+block row(r_row:readbuf,end_row:usize,at_row:usize,lane_row:u8,stopped_row:bool,public_row:u8,recovery_row:u8,peer_row:u8,dup_row:bool)
+  kind:u8 = buffer.load(r_row,at_row)
+  max:u8 = const() {"value":1}
+  valid:bool = compare.le(kind,max)
+  branch valid counts(r_row,end_row,at_row,lane_row,stopped_row,public_row,recovery_row,peer_row,dup_row,kind) invalid()
+block counts(r_count:readbuf,end_count:usize,at_count:usize,lane_count:u8,stopped_count:bool,public_count:u8,recovery_count:u8,peer_count:u8,dup_count:bool,kind_count:u8)
+  one_count:u8 = const() {"value":1}
+  zero_count:u8 = const() {"value":0}
+  max_public:u8 = const() {"value":3}
+  is_rec:bool = compare.eq(kind_count,one_count)
+  add_rec:u8 = select(is_rec,one_count,zero_count)
+  add_public:u8 = select(is_rec,zero_count,one_count)
+  new_public:u8 = int.add.checked(public_count,add_public)
+  new_rec:u8 = int.add.checked(recovery_count,add_rec)
+  public_ok:bool = compare.le(new_public,max_public)
+  rec_ok:bool = compare.le(new_rec,one_count)
+  within:bool = bool.and(public_ok,rec_ok)
+  branch within coherent(r_count,end_count,at_count,lane_count,stopped_count,new_public,new_rec,peer_count,dup_count,kind_count) invalid()
+block coherent(r_coh:readbuf,end_coh:usize,at_coh:usize,lane_coh:u8,stopped_coh:bool,public_coh:u8,recovery_coh:u8,peer_coh:u8,dup_coh:bool,kind_coh:u8)
+  consistent:bool = call(r_coh,at_coh,kind_coh) {"function":"pid_prior_rows"}
+  branch consistent tally(r_coh,end_coh,at_coh,lane_coh,stopped_coh,public_coh,recovery_coh,peer_coh,dup_coh,kind_coh) invalid()
+block tally(r_t:readbuf,end_t:usize,at_t:usize,lane_t:u8,stopped_t:bool,public_t:u8,recovery_t:u8,peer_t:u8,dup_t:bool,kind_t:u8)
+  plus_peer:usize = const() {"value":1}
+  plus_id:usize = const() {"value":33}
+  lookup_peer:usize = const() {"value":16}
+  lookup_id:usize = const() {"value":48}
+  row_peer:usize = int.add.checked(at_t,plus_peer)
+  row_id:usize = int.add.checked(at_t,plus_id)
+  same_peer:bool = call(r_t,lookup_peer,row_peer) {"function":"pid_equal32"}
+  same_digest:bool = call(r_t,lookup_id,row_id) {"function":"pid_equal32"}
+  same_lane:bool = compare.eq(lane_t,kind_t)
+  public_lane:u8 = const() {"value":0}
+  row_public:bool = compare.eq(kind_t,public_lane)
+  peer_public:bool = bool.and(row_public,same_peer)
+  collision:bool = bool.and(same_lane,same_digest)
+  dup_next:bool = bool.or(dup_t,collision)
+  unit:u8 = const() {"value":1}
+  no_unit:u8 = const() {"value":0}
+  delta:u8 = select(peer_public,unit,no_unit)
+  peer_next:u8 = int.add.checked(peer_t,delta)
+  step:usize = const() {"value":65}
+  at_next:usize = int.add.checked(at_t,step)
+  jump scan(r_t,end_t,at_next,lane_t,stopped_t,public_t,recovery_t,peer_next,dup_next)
+block policy(lane_p:u8,stop_p:bool,pub_p:u8,rec_p:u8,peer_p:u8,dup_p:bool)
+  branch stop_p stopped() duplicate_check(lane_p,pub_p,rec_p,peer_p,dup_p)
+block duplicate_check(lane_d:u8,pub_d:u8,rec_d:u8,peer_d:u8,dup_d:bool)
+  branch dup_d duplicate() lane_check(lane_d,pub_d,rec_d,peer_d)
+block lane_check(lane_l:u8,pub_l:u8,rec_l:u8,peer_l:u8)
+  zero_l:u8 = const() {"value":0}
+  is_public:bool = compare.eq(lane_l,zero_l)
+  branch is_public public_check(pub_l,peer_l) recovery_check(rec_l)
+block public_check(public_c:u8,peer_c:u8)
+  max_c:u8 = const() {"value":3}
+  full_c:bool = compare.eq(public_c,max_c)
+  branch full_c global() peer_check(peer_c)
+block peer_check(count_pc:u8)
+  cap_pc:u8 = const() {"value":2}
+  full_pc:bool = compare.eq(count_pc,cap_pc)
+  branch full_pc peer() pass()
+block recovery_check(count_rc:u8)
+  cap_rc:u8 = const() {"value":1}
+  full_rc:bool = compare.eq(count_rc,cap_rc)
+  branch full_rc global() pass()
+block frame()
+  frame_status:u32 = const() {"value":1}
+  ret(frame_status)
+block invalid()
+  invalid_status:u32 = const() {"value":2}
+  ret(invalid_status)
+block pass()
+  pass_status:u32 = const() {"value":0}
+  ret(pass_status)
+block global()
+  global_status:u32 = const() {"value":16}
+  ret(global_status)
+block peer()
+  peer_status:u32 = const() {"value":17}
+  ret(peer_status)
+block duplicate()
+  duplicate_status:u32 = const() {"value":18}
+  ret(duplicate_status)
+block stopped()
+  stopped_status:u32 = const() {"value":19}
+  ret(stopped_status)
+end
+fn pid_prior_rows(r:readbuf,at:usize,kind:u8) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize,kind:u8)
+  plus_peer:usize = const() {"value":1}
+  plus_digest:usize = const() {"value":33}
+  row_peer:usize = int.add.checked(at,plus_peer)
+  row_digest:usize = int.add.checked(at,plus_digest)
+  first:usize = const() {"value":80}
+  recovery:u8 = const() {"value":1}
+  zero:u8 = const() {"value":0}
+  local:bool = compare.eq(kind,recovery)
+  branch local check_recovery(r,at,row_peer,row_digest,kind,first,zero) walk(r,at,row_peer,row_digest,kind,first,zero)
+block check_recovery(r_rec:readbuf,end_rec:usize,peer_rec:usize,digest_rec:usize,kind_rec:u8,first_rec:usize,count_rec:u8)
+  zero_peer:bool = call(r_rec,peer_rec) {"function":"pid_zero32"}
+  branch zero_peer walk(r_rec,end_rec,peer_rec,digest_rec,kind_rec,first_rec,count_rec) fail()
+block walk(r_w:readbuf,end_w:usize,peer_w:usize,digest_w:usize,kind_w:u8,cursor:usize,count_w:u8)
+  more:bool = compare.lt(cursor,end_w)
+  branch more compare(r_w,end_w,peer_w,digest_w,kind_w,cursor,count_w) complete()
+block compare(r_c:readbuf,end_c:usize,peer_c:usize,digest_c:usize,kind_c:u8,cursor_c:usize,count_c:u8)
+  prior_kind:u8 = buffer.load(r_c,cursor_c)
+  same_lane:bool = compare.eq(prior_kind,kind_c)
+  branch same_lane same(r_c,end_c,peer_c,digest_c,kind_c,cursor_c,count_c) step(r_c,end_c,peer_c,digest_c,kind_c,cursor_c,count_c)
+block same(r_s:readbuf,end_s:usize,peer_s:usize,digest_s:usize,kind_s:u8,cursor_s:usize,count_s:u8)
+  d_offset:usize = const() {"value":33}
+  prior_digest:usize = int.add.checked(cursor_s,d_offset)
+  same_id:bool = call(r_s,digest_s,prior_digest) {"function":"pid_equal32"}
+  branch same_id fail() peer_count(r_s,end_s,peer_s,digest_s,kind_s,cursor_s,count_s)
+block peer_count(r_p:readbuf,end_p:usize,peer_p:usize,digest_p:usize,kind_p:u8,cursor_p:usize,count_p:u8)
+  p_offset:usize = const() {"value":1}
+  prior_peer:usize = int.add.checked(cursor_p,p_offset)
+  same_peer:bool = call(r_p,peer_p,prior_peer) {"function":"pid_equal32"}
+  yes_count:u8 = const() {"value":1}
+  no_count:u8 = const() {"value":0}
+  extra:u8 = select(same_peer,yes_count,no_count)
+  now:u8 = int.add.checked(count_p,extra)
+  within:bool = compare.le(now,yes_count)
+  branch within step(r_p,end_p,peer_p,digest_p,kind_p,cursor_p,now) fail()
+block step(r_step:readbuf,end_step:usize,peer_step:usize,digest_step:usize,kind_step:u8,cursor_step:usize,count_step:u8)
+  step_width:usize = const() {"value":65}
+  next:usize = int.add.checked(cursor_step,step_width)
+  jump walk(r_step,end_step,peer_step,digest_step,kind_step,next,count_step)
+block fail()
+  no:bool = const() {"value":false}
+  ret(no)
+block complete()
+  yes:bool = const() {"value":true}
+  ret(yes)
+end
+fn pid_equal32(r:readbuf,a:usize,b:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:usize,b:usize)
+  zero:usize = const() {"value":0}
+  jump scan(r,a,b,zero)
+block scan(r_s:readbuf,a_s:usize,b_s:usize,i:usize)
+  lhs_at:usize = int.add.checked(a_s,i)
+  rhs_at:usize = int.add.checked(b_s,i)
+  lhs:u64 = call(r_s,lhs_at) {"function":"pid_read64"}
+  rhs:u64 = call(r_s,rhs_at) {"function":"pid_read64"}
+  equal:bool = compare.eq(lhs,rhs)
+  branch equal next(r_s,a_s,b_s,i) fail()
+block next(r_n:readbuf,a_n:usize,b_n:usize,i_n:usize)
+  step:usize = const() {"value":8}
+  extent:usize = const() {"value":32}
+  advanced:usize = int.add.checked(i_n,step)
+  more:bool = compare.lt(advanced,extent)
+  branch more scan(r_n,a_n,b_n,advanced) done()
+block fail()
+  no:bool = const() {"value":false}
+  ret(no)
+block done()
+  yes:bool = const() {"value":true}
+  ret(yes)
+end
+fn pid_zero32(r:readbuf,a:usize) -> (bool) effects(read,trap) entry(entry)
+block entry(r:readbuf,a:usize)
+  zero:usize = const() {"value":0}
+  jump scan(r,a,zero)
+block scan(r_s:readbuf,a_s:usize,i:usize)
+  at:usize = int.add.checked(a_s,i)
+  word:u64 = call(r_s,at) {"function":"pid_read64"}
+  zero_word:u64 = const() {"value":0}
+  is_zero:bool = compare.eq(word,zero_word)
+  branch is_zero next(r_s,a_s,i) fail()
+block next(r_n:readbuf,a_n:usize,i_n:usize)
+  step:usize = const() {"value":8}
+  extent:usize = const() {"value":32}
+  advanced:usize = int.add.checked(i_n,step)
+  more:bool = compare.lt(advanced,extent)
+  branch more scan(r_n,a_n,advanced) done()
+block fail()
+  no:bool = const() {"value":false}
+  ret(no)
+block done()
+  yes:bool = const() {"value":true}
+  ret(yes)
+end
+fn pid_read64(r:readbuf,offset:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(r:readbuf,offset:usize)
+  initial:usize = const() {"value":0}
+  zero:u64 = const() {"value":0}
+  jump load(r,offset,initial,zero)
+block load(r_load:readbuf,base:usize,i:usize,word:u64)
+  address:usize = int.add.checked(base,i)
+  byte:u8 = buffer.load(r_load,address)
+  wide:u64 = int.cast(byte) {"mode":"wrap"}
+  byte_index:u64 = int.cast(i) {"mode":"wrap"}
+  eight:u64 = const() {"value":8}
+  bit:u64 = int.mul.checked(byte_index,eight)
+  shifted:u64 = int.shl.checked(wide,bit)
+  packed:u64 = bit.or(word,shifted)
+  one:usize = const() {"value":1}
+  count:usize = const() {"value":8}
+  next:usize = int.add.checked(i,one)
+  more:bool = compare.lt(next,count)
+  branch more load(r_load,base,next,packed) done(packed)
+block done(result:u64)
+  ret(result)
+end

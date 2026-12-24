@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Run the unchanged complete Worker v9 gate and retain its actual observations."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import traceback
+import hia_exact_ci_inputs as inputs
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def qualify(input_receipt, expected_head, output, target):
+    output, target = Path(output).resolve(), Path(target).resolve()
+    inputs.require(not output.exists() and not target.exists()
+                   and not output.is_relative_to(ROOT) and not target.is_relative_to(ROOT)
+                   and not output.is_relative_to(target) and not target.is_relative_to(output),
+                   "Use fresh independent evidence and target directories")
+    output.mkdir(parents=True)
+    result = {"schema": "trnm.worker-persisted-v9-public-ci.v1", "status": "FAIL",
+              "expected_head": expected_head, "full_worker_accepted": False,
+              "old_results_reused": False, "production_activation": False}
+    try:
+        _, env = inputs.load_inputs(input_receipt, ROOT, expected_head)
+        before = inputs.source_snapshot(ROOT, expected_head)
+        inputs.save(output / "producer-before.json", before)
+        gate = output / "qualification"
+        process = inputs.run(output, "complete-original-v9-gate", [sys.executable, "-B", "-m",
+            "hia.platform.worker_ingress_consumer_v9.qualify", "--output", gate,
+            "--target-dir", target], cwd=ROOT, env=env, timeout=9000, check=False)
+        observed = json.loads((gate / "result.json").read_bytes())
+        result.update(qualification_receipt=inputs.identity(gate / "result.json"), gate_exit_code=process.returncode)
+        inputs.require(process.returncode == 0 and observed["status"] == "PASS"
+                       and observed["full_worker_accepted"] is True
+                       and observed["actual_reference"]["head"] == expected_head
+                       and observed["all_actual_source_domains_unchanged"] is True,
+                       "The unchanged complete Worker source-pair gate did not pass")
+        phases = {}
+        for role, wanted in (("reference", (390, 5, 5)), ("candidate", (458, 5, 5))):
+            phase, counts = observed["actual_worker_phases"][role], {}
+            for name, count in zip(("trnm-worker-agent", "flush_bounded_runtime", "private_submit_stdio"), wanted):
+                suite = phase["suites"][name]
+                execution = suite["execution"]
+                inputs.require(len(suite["roster"]) == count and suite["filtered"] is False
+                               and execution["passed"] == count and execution["failed"] == 0
+                               and execution["complete_roster_executed"] is True
+                               and execution["status"] == "PASS" and execution["exit_code"] == 0
+                               and not execution["timed_out"], "Actual complete execution differs")
+                counts[name] = {"roster": len(suite["roster"]), "passed": execution["passed"], "failed": execution["failed"]}
+            inputs.require(phase["status"] == phase["fmt"]["status"] == phase["strict_clippy"]["status"] == "PASS",
+                           "Actual formatting or strict Clippy gate failed")
+            phases[role] = {"counts": counts, "fmt": phase["fmt"], "strict_clippy": phase["strict_clippy"],
+                            "actual_context": phase["actual_context"]}
+        inputs.load_inputs(input_receipt, ROOT, expected_head)
+        after = inputs.source_snapshot(ROOT, expected_head)
+        inputs.save(output / "producer-after.json", after)
+        inputs.require(before == after, "Actual producer changed during the complete Worker gate")
+        result.update(status="PASS", full_worker_accepted=True, actual_worker_phases=phases,
+                      native_package=observed["native_package"], source_unchanged=True)
+    except Exception as error:
+        result.update(status="FAIL", failure=repr(error))
+        (output / "failure.txt").write_text(traceback.format_exc())
+    finally:
+        inputs.save(output / "result.json", result)
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inputs", required=True, type=Path)
+    parser.add_argument("--expected-head", required=True)
+    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--target-dir", required=True, type=Path)
+    args = parser.parse_args()
+    result = qualify(args.inputs, args.expected_head, args.output, args.target_dir)
+    print(json.dumps({key: result[key] for key in ("status", "expected_head", "full_worker_accepted")}, sort_keys=True))
+    raise SystemExit(0 if result["status"] == "PASS" else 1)
+
+
+if __name__ == "__main__":
+    main()

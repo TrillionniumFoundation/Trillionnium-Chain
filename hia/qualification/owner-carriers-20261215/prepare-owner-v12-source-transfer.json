@@ -1,0 +1,312 @@
+{
+  "actual_node_owner_calls": 56,
+  "base_commit": "f26884ed65c3cc80163e36230ae949d92dedd395",
+  "complete_archive": {
+    "bytes": 14624040,
+    "path": "prepare-owner-v12-normal01-complete.tar.xz",
+    "sha256": "2a87b8fe342ef62468b4e28b5c9c2c220204fc2776668c6db7dd6054d85e9b13"
+  },
+  "complete_archive_members": 1528,
+  "earlier_native_calls": 64,
+  "earlier_native_execution_checkout": [
+    "02242d87035de1b0bdb971821e99dad3074e55b6",
+    "15b3b688e52874f2d60317eabfd953360758269d"
+  ],
+  "earlier_native_owner_calls": 32,
+  "earlier_native_result": {
+    "bytes": 818009,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v12-normal01-runner/hia-observations/generation-sqlite-prepare-owner-v12/result.json",
+    "sha256": "e88dfe6837d526e995185fbba2f9759281fb3d610d36beda1fc34fb2539a7b57"
+  },
+  "earlier_native_validation_calls": 32,
+  "fresh_exact_commit_native_gate_required": true,
+  "independent_graph_extension_since_execution": [
+    "platform/generation_sqlite_readback_current_v11/owner.hepta"
+  ],
+  "integrated_component_graph": {
+    "bytes": 1053500,
+    "sha256": "be138f3c79199b9d97193386d45fd4c1fc4b3887a76e409665e62c68e5718930"
+  },
+  "new_component_entries": [
+    "platform/generation_sqlite_prepare_owner_v12/make_binding.hepta",
+    "platform/generation_sqlite_prepare_owner_v12/owner.hepta",
+    "platform/generation_sqlite_prepare_owner_v12/replay_commit.hepta"
+  ],
+  "new_tests_routed": {
+    "hia.tests.test_settlement_generation_sqlite_prepare_owner_v12.GenerationSqlitePrepareOwnerV12Tests.test_original_public_prepare_and_replay_with_physical_hia_owner": "general-settlement"
+  },
+  "non_graph_observations_revalidated": 1923,
+  "original_include_entries_preserved": 690,
+  "original_public_prepare_calls": 32,
+  "qualified_component_graph": {
+    "bytes": 1048749,
+    "sha256": "a871e2385d78d285c92a887222a79ed2e880d7632d49af292d96f77b98eed6e5"
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.hia.prepare-owner-v12-source-transfer.v1",
+  "source_archive": {
+    "bytes": 100499,
+    "path": "prepare-owner-v12-source-draft03.zip",
+    "sha256": "e733320802c5c743c3808456b7ce3e11ab10572c2ca1af488de979d01a9d3ffc"
+  },
+  "source_files": {
+    "hia/platform/generation_sqlite_prepare_owner_v12/README.md": {
+      "bytes": 6770,
+      "sha256": "805c1e0bbb4116b4e0b580d2e420f7ed7b1308c80b1f77ccd4d26ddb41bc897a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/api.h": {
+      "bytes": 1099,
+      "sha256": "f74fce7e2556960331ed89ee355db4014ea913d65f0a7b90f165604d13a3c97e"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_carrier.py": {
+      "bytes": 4749,
+      "sha256": "78589747f1368fea2e43b4a7a3e4b7fd96dd4626357d09cb0a70afa155e98119"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_owner.py": {
+      "bytes": 6321,
+      "sha256": "bf7a6d0af813f299b310fafd23925b9c3ef583aac69284c7b703025984dfe3a3"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/owner.dsl.py": {
+      "bytes": 10811,
+      "sha256": "633bdeee6b86ef97520056ed9a82e003613a11298cea036324ee7d10778256a5"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/ownership.hepta.inc": {
+      "bytes": 3536,
+      "sha256": "50303f837e5d876229f5c17443d9d020d700c712a8e722b5859441c33e09e1d1"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/replay_commit.dsl.py": {
+      "bytes": 2987,
+      "sha256": "4b6ced6f660537b04893a378cc337efa240f94b81d4b10ab1855273d6fcccf1f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.json": {
+      "bytes": 5047,
+      "sha256": "5569886b982fd38fea6066da181716558080a5b7821a21da66a4d399e6cc6cc0"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.py": {
+      "bytes": 7838,
+      "sha256": "68e2242368d8f21657832f00bfb4cb56d49401f3f9f5db356bf725d7d3a52340"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/build.py": {
+      "bytes": 12650,
+      "sha256": "db2786397475c29f1a3ee07b59fc2b086168680717fd25ade843fa2cd3c818ed"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_emitter.hepta": {
+      "bytes": 62279,
+      "sha256": "54f84956c2242a1b5dd3f08d2f0fe5757327d91e0488108f633ac30e8fe9be0a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_linux_x64.S": {
+      "bytes": 14647,
+      "sha256": "1dcc40e4094bfe7a7b193c78d572a4169272e7eabc244d06e4b408f7735a42a4"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_observed_emitter.hepta": {
+      "bytes": 64898,
+      "sha256": "f7b84e4bc4f42b9ef3b239f13bd49983fd6baf1f0f4ae39e18d8159c0705ded2"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/component-fragment.json": {
+      "bytes": 10233,
+      "sha256": "4f9d9b747e62d8ec9ff9607158b3368115d4aaeae39deaa673be6534ddcf382f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/emission.py": {
+      "bytes": 4965,
+      "sha256": "2766939928ce5b2803d5f4cf9048648a8a1b45f1420751d5db6ac77ce7c835a1"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/emit_host.py": {
+      "bytes": 2545,
+      "sha256": "c0080b6663c30db275d36ec1c18c40fc1b01acba5b7d00b7caca484af9d65061"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/exports.map": {
+      "bytes": 69,
+      "sha256": "aff11ac89f0f525f52eec218d5d45994523c1d322f6d98dfacae701485f5e543"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/foundation-fragment.json": {
+      "bytes": 4088,
+      "sha256": "b7b6e25cd20f9d1162bd2fb2bfd012fba446d52bb1be9510791eb4edc2750186"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/layout.json": {
+      "bytes": 1613,
+      "sha256": "c5dcb9c57d3099f20ba5eefa4935711dbbbbbd3dc7a157ecbb3f79060588f49e"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/link_readback.py": {
+      "bytes": 4851,
+      "sha256": "1d5f2375766e23aa9748486ccaf8d7c24b0ca7d383568516aa3eab9300e2f37a"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/make_binding.hepta": {
+      "bytes": 2590,
+      "sha256": "b30869ee6db7ac4ed3890af59ff7c11a47202cf836ee8ca1f9cc0bc29a68e8e9"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/owner.hepta": {
+      "bytes": 76694,
+      "sha256": "9cdac68319280c4b26517d66c359f4152fe9c9dec1e808f75175206701f94a4f"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualify.py": {
+      "bytes": 28704,
+      "sha256": "4689163fe530e6758ac3dc4f491ee38bc63f3c8d67a7a3d244820e0f9134b2bb"
+    },
+    "hia/platform/generation_sqlite_prepare_owner_v12/replay_commit.hepta": {
+      "bytes": 26506,
+      "sha256": "79a42efc948ffffcf6b19bb64ff5882bd72c36be16f10f3aef0243d310e0cf7a"
+    },
+    "hia/tests/rust_generation_sqlite_prepare_owner_v12_reference.rs": {
+      "bytes": 43085,
+      "sha256": "c9fcc49fa6ada4980c6cfcba17b64a30718ae9f0fa2320a2ede3815952dd9ff4"
+    },
+    "hia/tests/test_settlement_generation_sqlite_prepare_owner_v12.py": {
+      "bytes": 2514,
+      "sha256": "eee4bf32bf554eecde41d070415bce1b71af157571ad21b2a7c579ffd6c89a1c"
+    }
+  },
+  "source_observations_in_original_interval": 1924,
+  "whole_chain_native": false,
+  "worker_new_qualification_status": "SOURCE_ONLY",
+  "worker_original_phase_exact_adaptations": 7,
+  "worker_source_only": {
+    "actual_native_build_or_execution": false,
+    "actual_worker_suite_execution": false,
+    "authoring_base_commit": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+    "central_workflow_changed": false,
+    "complete_qualification_pass": false,
+    "domains": {
+      "external_donor": "genuine fixed d7624f818394c5d365f5d610dbd125396aa3cf7d canonical independent clone without alternates",
+      "external_producer": "canonical independent clone without alternates",
+      "helper_children_physical_object_stores_independent": false,
+      "old_helper_modified": false,
+      "reference_and_candidate": "original checkout helper: separate worktrees with verified shared immutable Git object-store alternates"
+    },
+    "files": {
+      "hia/platform/worker_ingress_graph_v10/README.md": {
+        "bytes": 6892,
+        "sha256": "f7361e85b9877c185e627f23748c724575996751e486a43ad7c4716b57f5047d"
+      },
+      "hia/platform/worker_ingress_graph_v10/contract.py": {
+        "bytes": 21934,
+        "sha256": "1d814f3dc5c600883762ee31aafc64f95db324eebe11d3aa3a86e7e05d277bd4"
+      },
+      "hia/platform/worker_ingress_graph_v10/package.py": {
+        "bytes": 10436,
+        "sha256": "0f2c7f70940905e6002367869c89b436089d7387ea9f75add4248a5eed0aaa6c"
+      },
+      "hia/platform/worker_ingress_graph_v10/qualify.py": {
+        "bytes": 15977,
+        "sha256": "5b961c9fd2881df941f555f534b1dc1169ebdb5429b240fc374895bcd162653c"
+      },
+      "hia/platform/worker_ingress_graph_v10/worker.py": {
+        "bytes": 14421,
+        "sha256": "77dc56e696744964f7c66e130447b34d73b28faac7bdcd9cc8042a8e9dedb868"
+      },
+      "scripts/ci/run_worker_current_graph_v10.py": {
+        "bytes": 5117,
+        "sha256": "b9a9747a6a66d7950006896e733aec9aa7ed305874e3180280c6bcd19f227b93"
+      }
+    },
+    "old_pins_tests_checks_budgets_changed": false,
+    "original_worker_cargo_jobs": 2,
+    "phase": {
+      "complete_original_phase_retained": true,
+      "exact_adaptations": 7,
+      "original_sha256": "acddaf591875af648806c10f933e9a9d96e6c2ee3ffa492bbf84e2717f147be4",
+      "unmodified_counts": {
+        "candidate": [
+          458,
+          5,
+          5
+        ],
+        "reference": [
+          390,
+          5,
+          5
+        ]
+      }
+    },
+    "producer_component_graph_replaced": false,
+    "production_activation": false,
+    "retirement_accepted": false,
+    "schema": "trnm.worker-current-graph-source-delivery.v10",
+    "source_probe03_scope": "Recorded against draft02 contract. Its donor catalogue program is byte-identical in this final source; no full qualification was executed.",
+    "source_probes": {
+      "01": {
+        "files": {
+          "preflight.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "preflight.stdout": {
+            "bytes": 183,
+            "sha256": "6bd248851c780c249ee8d50d63108aa39d9218ee35f32dd4712cce2af45a2bbe"
+          },
+          "result.json": {
+            "bytes": 3327,
+            "sha256": "fb59a304e914d9cf2f4d00bfeba8be91e1837d249fe0819419778000ec2cb856"
+          }
+        },
+        "status": "FAIL"
+      },
+      "02": {
+        "files": {
+          "donor-catalogue.stderr": {
+            "bytes": 4346,
+            "sha256": "3024953451e4cdba58b718f7e38c594d5cd986c2e9a79a6add029e4e41106e67"
+          },
+          "donor-catalogue.stdout": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "preflight.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "preflight.stdout": {
+            "bytes": 183,
+            "sha256": "6bd248851c780c249ee8d50d63108aa39d9218ee35f32dd4712cce2af45a2bbe"
+          },
+          "result.json": {
+            "bytes": 9324,
+            "sha256": "3f17f7c374d6f2060ca9b7ad5e769faddceedda73f703e7bdc4fd106f170b54f"
+          }
+        },
+        "status": "FAIL"
+      },
+      "03": {
+        "files": {
+          "actual-sources.json": {
+            "bytes": 140745,
+            "sha256": "e924d17fcce9dc227caa0886a4a445076a7993fc680150d3b231ce4880dde4f3"
+          },
+          "donor-catalogue.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "donor-catalogue.stdout": {
+            "bytes": 150706,
+            "sha256": "793b32185deaff9a6a134237c9eb53b25cf4fe9dcc262abf780bdd84408d31a2"
+          },
+          "historical-sources.json": {
+            "bytes": 140745,
+            "sha256": "4b8e8a7149b1f69866e01a3f32d288efc3b15eff9df121c7ed311d736b76cc50"
+          },
+          "preflight.stderr": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "preflight.stdout": {
+            "bytes": 183,
+            "sha256": "6bd248851c780c249ee8d50d63108aa39d9218ee35f32dd4712cce2af45a2bbe"
+          },
+          "result.json": {
+            "bytes": 1797,
+            "sha256": "c0eb1adb98d1ac9b0e92da975553939d7da3392c7e1a30ebc09ccc584a66e843"
+          }
+        },
+        "status": "SOURCE_CATALOGUE_PASS"
+      }
+    },
+    "source_root": "/var/tmp/trnm-hia-8163ac.7orqat23/worker-graph-v10-source",
+    "status": "SOURCE_ONLY_REVIEW_READY",
+    "tool_snapshot_scope": "Worker-specific exact real tools; unchanged original two-job policy. Unsigned helper single-job guard is not selected.",
+    "whole_worker_native": false
+  },
+  "worker_source_package": {
+    "bytes": 242949,
+    "path": "worker-graph-v10-source-only.zip",
+    "sha256": "6ea4838116929ec7d22cb49f942957f6bb0645697e2e0afc453dca24158d6df8"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "--edition=2021",
+    "-Dwarnings",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/pipe-reference.rs",
+    "-L",
+    "dependency=/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/dependency-target/debug/deps",
+    "--extern",
+    "anyhow=/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/dependency-target/debug/deps/libanyhow-e7c1d2086df2d66b.rlib",
+    "--extern",
+    "rustix=/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/dependency-target/debug/deps/librustix-c3d791e3c9883e24.rlib",
+    "-o",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/original/pipe-reference"
+  ],
+  "cwd": "/home/qq/trnm-hia-continuation-386149/source-thin",
+  "exit_code": 0,
+  "seconds": 0.14346193289384246,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

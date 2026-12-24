@@ -1,0 +1,6 @@
+{
+  "gnu_libc_observed_at_sealing": "glibc 2.43",
+  "measured_before_tests": false,
+  "operator_host": "ai395",
+  "scope": "The actual original/native comparisons ran together in the same local userland. This retrospective version observation is not a before/after libc integrity fence and does not certify Ubuntu hosted execution."
+}

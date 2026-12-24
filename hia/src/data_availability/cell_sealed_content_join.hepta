@@ -1,0 +1,59 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_content_join_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  three:usize = const() {"value":3}
+  extent:usize = const() {"value":209}
+  scope:bool = compare.eq(n,three)
+  branch scope pair(input) shape(input,n,extent)
+block shape(si:readbuf,sn:usize,se:usize)
+  exact:bool = compare.eq(sn,se)
+  branch exact member(si) malformed()
+block member(mi:readbuf)
+  zero:usize = const() {"value":0}
+  tag:u8 = buffer.load(mi,zero)
+  member_tag:u8 = const() {"value":1}
+  regular:bool = compare.eq(tag,member_tag)
+  first:usize = const() {"value":1}
+  right:usize = const() {"value":105}
+  branch regular equal(mi,first,right,first) malformed()
+block equal(ei:readbuf,left:usize,right_:usize,index:usize)
+  l:u8 = buffer.load(ei,left)
+  r:u8 = buffer.load(ei,right_)
+  agrees:bool = compare.eq(l,r)
+  branch agrees next(ei,left,right_,index) mismatch()
+block next(ni:readbuf,nleft:usize,nright:usize,idx:usize)
+  limit:usize = const() {"value":104}
+  done:bool = compare.eq(idx,limit)
+  one:usize = const() {"value":1}
+  nl:usize = int.add.wrap(nleft,one)
+  nr:usize = int.add.wrap(nright,one)
+  nx:usize = int.add.wrap(idx,one)
+  branch done matched() equal(ni,nl,nr,nx)
+block pair(pi:readbuf)
+  zero_p:usize = const() {"value":0}
+  first_p:usize = const() {"value":1}
+  second_p:usize = const() {"value":2}
+  tag_p:u8 = buffer.load(pi,zero_p)
+  want_p:u8 = const() {"value":2}
+  kind:bool = compare.eq(tag_p,want_p)
+  branch kind scope_codes(pi,first_p,second_p) malformed()
+block scope_codes(ci:readbuf,first_c:usize,second_c:usize)
+  left_c:u8 = buffer.load(ci,first_c)
+  right_c:u8 = buffer.load(ci,second_c)
+  model:u8 = const() {"value":1}
+  env:u8 = const() {"value":2}
+  l_model:bool = compare.eq(left_c,model)
+  r_env:bool = compare.eq(right_c,env)
+  correct:bool = bool.and(l_model,r_env)
+  branch correct matched() mismatch()
+block matched()
+  yes:u32 = const() {"value":0}
+  ret(yes)
+block mismatch()
+  no:u32 = const() {"value":1}
+  ret(no)
+block malformed()
+  bad:u32 = const() {"value":2}
+  ret(bad)
+end

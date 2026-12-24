@@ -1,0 +1,332 @@
+{
+  "abi": {
+    "bytes": 2287,
+    "sha256": "45e71b108d79455b5a6673fb31fb43d286711e2dcb8ef23b23f3d55a5a76f52b"
+  },
+  "ack_handoff_identity": {
+    "bytes": 10570,
+    "sha256": "1392dd71c8e6e807e36fe2453d84147b221dbc931a04d76681932a277e937df6"
+  },
+  "added_files": 13,
+  "all_business_semantics_genuine_hia": true,
+  "baseline_head": "85798d234ea2c2e7a75d38ea3e0d848a4d0499d4",
+  "baseline_root": "/home/qq/trnm-chain-c70609a5/journal-ack-decode-source",
+  "capacity_calls": 24,
+  "change_count": 14,
+  "changes": [
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 8669,
+        "sha256": "3c8d6c19da59babff19bbe384475f8d7bf90f5fe9189347e316bbb4b4578f871"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/README.md",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 2287,
+        "sha256": "45e71b108d79455b5a6673fb31fb43d286711e2dcb8ef23b23f3d55a5a76f52b"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/abi.json",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 17905,
+        "sha256": "047bee165081ea9cf46f6e4b8a7ecdd4d513ef5b8262aeac8c631fa1531236a2"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/authoring/generate_parser.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 15726,
+        "sha256": "f08be59da669a4d6fe2c2988dad72c8e715ec8aa9395826f02c5c5044f55bdb3"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/build.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 11576,
+        "sha256": "cd8084c8082d9a4d30bf00e6df019fb33adba5bcf2ccfd4c4c295280ae2ab7cb"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/original.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 31,
+        "sha256": "9454191fa24c877e48304eba68d81040f59882ad75a0fa9a124d86f659be3188"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/owned.map",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 9809,
+        "sha256": "fb50d0069ffc1875169ffff6006641010413e0fe8aa5fc0361c60a7ee67a0612"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/qualification/cases.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 10551,
+        "sha256": "e756421e231816e909953bc63dcd59a397bc943911c48754a3c21337aa4cb9f4"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/qualification/observe.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 2707,
+        "sha256": "d4530de94ef0427384f5cfbfdd567e53f18e9e775a3a772a4159235abdb3fec9"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/qualification/oracle.rs",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 21288,
+        "sha256": "c5c74bec9598f9cf6a79c01f57ff5c3504a3ab8641a03a8f57db01090d6fd22e"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/qualify.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 948,
+        "sha256": "48c7998172d2f98681be1d8bc121f9192398057db70dd94e433abd6774abe8f7"
+      },
+      "old": null,
+      "path": "hia/platform/worker_journal_ingress_decode/worker_journal_ingress_decode.h",
+      "posix_mode": 432
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 209607,
+        "sha256": "b38b44d071ca78d6a015b07cdd67c6d9c8cb10a8298d5dea025c5e1ed849ca14"
+      },
+      "old": null,
+      "path": "hia/src/worker_agent/journal_ingress_record_decode.hepta",
+      "posix_mode": 384
+    },
+    {
+      "action": "add",
+      "mode": "100644",
+      "new": {
+        "bytes": 3245,
+        "sha256": "204a36422b1553a6443076ada72d60398a1e2080b48e904c2cb465885e2c902f"
+      },
+      "old": null,
+      "path": "hia/tests/test_worker_journal_ingress_decode.py",
+      "posix_mode": 432
+    },
+    {
+      "action": "merge_component_declaration",
+      "container": "includes",
+      "key": "src/worker_agent/journal_ingress_record_decode.hepta",
+      "merge_only_this_key": true,
+      "new": {
+        "bytes": 1003825,
+        "sha256": "329232553cb8c13b13d698ccd2324d32f1fe91081872321dd5fcf5a34a752cd8"
+      },
+      "old": {
+        "bytes": 1002441,
+        "sha256": "46f846dcb1083d739ffb46f103e2b34b3bdc49de59cc545f4829c7e1e36f64a6"
+      },
+      "path": "hia/components.json"
+    }
+  ],
+  "comparisons": {
+    "direct": {
+      "cases": 17861,
+      "differences": 0,
+      "errors": 3186,
+      "success": 14675,
+      "unexpected_token_checks": 868
+    },
+    "selfhost": {
+      "cases": 17869,
+      "differences": 0,
+      "errors": 3186,
+      "success": 14683,
+      "unexpected_token_checks": 868
+    }
+  },
+  "component_key_merge_only": true,
+  "corpus": {
+    "cases": 17869,
+    "groups": {
+      "depth": 12,
+      "duplicates": 325,
+      "field-order": 6084,
+      "full-domain": 2,
+      "ignored": 128,
+      "missing": 512,
+      "optional-mask": 8256,
+      "ordinary": 21,
+      "sequence": 58,
+      "strings": 37,
+      "syntax": 700,
+      "typed-values": 1728,
+      "wide": 6
+    },
+    "identity": {
+      "bytes": 2197052,
+      "sha256": "a49a631bc3bee674c76195b20fc08319d1d85308bef144768776d9683b7d0be1"
+    },
+    "largest_input": 67108865
+  },
+  "deleted_files": [],
+  "dependencies": {
+    "bytes": 9349,
+    "sha256": "f70860e418ed960169c2b034fa75756e4599d278c308cd75646c61ec0804cb78"
+  },
+  "direct_span_limit": 1048576,
+  "exact_original_type_sha256": "1ff66c5e40ee992b2fb57647b55a266d176aac80314879058da1972e318619bf",
+  "existing_files_overwritten": [],
+  "fresh_evidence_environment": "HIA_WORKER_JOURNAL_INGRESS_DECODE_EVIDENCE",
+  "fresh_original_locked_graph": true,
+  "fresh_primary_source_archive_admission": true,
+  "historical_held_gates_changed": false,
+  "independent_dynamic_loader_gate_closed": false,
+  "integration": "Copy only 13 new files after absence checks, merge the one includes key without replacing full manifest, preserve exact genuine WorkerState and Ack u128 helper dependencies. Parent owns inventory/CI/global docs.",
+  "native_libraries": {
+    "direct": {
+      "bytes": 430144,
+      "sha256": "e5df3ec772eeec410745097eaef026174868564ca3a3cee1a6c335e3d2e0d233"
+    },
+    "original": {
+      "bytes": 6423720,
+      "sha256": "8d26d0e785de8aab89376ea6ef19d08ba1db7676d91a72f6bfa85e99873cfea9"
+    },
+    "selfhost": {
+      "bytes": 414568,
+      "sha256": "40e8dba60628f67e48ceb3d4b9a7ef8cf66a0a578bdf5201ac6afff49f2a6927"
+    }
+  },
+  "offline_controls": 8,
+  "patch": {
+    "bytes": 326549,
+    "sha256": "a76031c0923b9dd7e9a236a0428990ab8c5aabbeb999c2d4adcb55d68324ee75"
+  },
+  "patch_apply_check": {
+    "argv": [
+      "git",
+      "apply",
+      "--check",
+      "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-handoff-v1/changes.patch"
+    ],
+    "cwd": "/home/qq/trnm-chain-c70609a5/journal-ack-decode-source",
+    "exit_code": 0,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "production_activation": false,
+  "qualification": "/home/qq/trnm-chain-c70609a5/journal-ingress-full-tests-v1/qualification",
+  "qualification_identity": {
+    "bytes": 143002,
+    "sha256": "317b3e38aae0d52cff35a79252a51e84f007ab18f6f7329ee7c5bd8790488bcd"
+  },
+  "qualified_source_files": 74,
+  "qualified_sources": {
+    "bytes": 11716,
+    "sha256": "f5ff003cc2deb0f3c0d90f6342f03b8bed970c35eafaa2e9fb2b3db269b3a19a"
+  },
+  "report": {
+    "bytes": 1266,
+    "sha256": "0a05b65d06c086753d4e24dbfe8d5e6ce5e7216b0c2d54546e9b5c68fde23f2f"
+  },
+  "requires_complete_ack_u128_helper": true,
+  "requires_genuine_worker_state_parser": true,
+  "retained_failures_deleted": false,
+  "retained_history": [
+    {
+      "cause": "The complete name dispatcher exceeded the pinned compiler per-function 2048 SSA-name capacity.",
+      "fix": "Split unchanged field-name comparisons into ordinary HIA helpers; preserve compiler limits and all failed source/Core/refusal evidence.",
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-bootstrap-v1",
+      "status": "FAIL"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-bootstrap-v2",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-differential-development-v1",
+      "scope": "17867 original/Selfhost development pairs; reused earlier qualified dependency objects.",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/qq/trnm-chain-c70609a5/journal-ingress-full-tests-v1",
+      "scope": "Fresh original graph, Direct and Selfhost; complete full-domain calls and independent readback.",
+      "status": "PASS"
+    }
+  ],
+  "runtime_host_business_proxy": false,
+  "runtime_records": "/home/qq/trnm-chain-c70609a5/journal-ingress-runtime-records-v1",
+  "rust_retired": false,
+  "schema": "trnm.complete-ingress-record-handoff.v1",
+  "selfhost_object": {
+    "bytes": 402904,
+    "sha256": "fbe5b45ff4d169835cd05aaa056de4b4a8b8e77d23a1608c2ff5437fbb55d824"
+  },
+  "selfhost_semantic_byte_limit": null,
+  "source_root": "/home/qq/trnm-chain-c70609a5/journal-ingress-decode-source",
+  "source_unchanged_after_handoff_capture": true,
+  "state_parser_handoff": "/home/qq/trnm-chain-c70609a5/state-parser-handoff-v2/handoff.json",
+  "state_parser_handoff_identity": {
+    "bytes": 11582,
+    "sha256": "03c9fb982b1c3c1de2ddaad89fced3e1eafb9d983e54234870aea164215784f4"
+  },
+  "status": "QUALIFIED_FROZEN_SOURCE",
+  "test_seconds": 67.081,
+  "tests": 4,
+  "typed_wire_count": 1,
+  "typed_wire_magic": "WJINGE01",
+  "unknown_container_depth_limit": null,
+  "whole_journal_read_composition": false,
+  "whole_worker_native": false,
+  "wrapper_seconds": 67.2443625391461
+}

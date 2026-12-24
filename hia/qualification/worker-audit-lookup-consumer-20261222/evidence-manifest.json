@@ -1,0 +1,101 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 5175,
+      "sha256": "b191f2218f3967f5a4ac4e6db7543ec529fa9991a1eaf1c5e30d3471b06f238f"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 15809,
+      "sha256": "2e94b3efe7562d00531c63aa12ac2a4d78df8195c5bd6fd1ccbb40f8de24761b"
+    },
+    "cli.json": {
+      "bytes": 2706801,
+      "sha256": "32f6ce3743759017829e83602bb2f33c1d9cfa4d7723f337b4d99388fd1a4a34"
+    },
+    "desktop-installation.json": {
+      "bytes": 138210,
+      "sha256": "5edf9d055d911a8b718ab08c665aaf7578a972fa2f580e65d385bf60e9eba25b"
+    },
+    "desktop-mirror-receipt.json": {
+      "bytes": 2787,
+      "sha256": "4e8ee5595c5fbddf69e7dbeacd516c51da8a3b7cec847b11bb02baf99c78be9c"
+    },
+    "desktop-parent-isolation.json": {
+      "bytes": 14065,
+      "sha256": "f069aa650fe83e8a609037648018f3bc177999f2a376db095bc8f67f9f58f006"
+    },
+    "integrity-controls.json": {
+      "bytes": 106326,
+      "sha256": "e695fcc3a0010a4100ad2a635f82c28d6f5a0dc7184e50bbfe9eea45e55145d1"
+    },
+    "journal-cargo-selection.json": {
+      "bytes": 6907,
+      "sha256": "8911dbb0e665cc80a51da6635d9fcbeb14097850af18be18ef96a0ef499ef608"
+    },
+    "journal-diagnostic-r2.json": {
+      "bytes": 5071,
+      "sha256": "c39ad691bbd9edba0d68e92ddbc203298751348e797959778e80bc06b816f2cc"
+    },
+    "journal-diagnostic-setup-failed-r1.json": {
+      "bytes": 2645,
+      "sha256": "1665c8a3734425ceee26e7aa8cc65d8ddc582109d6e0b57d05406f447f0d20b2"
+    },
+    "journal-recovery.json": {
+      "bytes": 12778,
+      "sha256": "0716eac8e1529fbf973241c82800fd7d4639bdc97c2d2888e7830744469bfe4e"
+    },
+    "journal-source-observations.json": {
+      "bytes": 19295,
+      "sha256": "1656be0fb7f88ee14c555a940f700c5026a2bd12a10ea4a9891a1715c9c9ca57"
+    },
+    "journal-source-review.json": {
+      "bytes": 1902,
+      "sha256": "2716e6e2b3054960ef079b7beb1b40c03045c6586db0d046c21bb8d99d95cf27"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "c6e7858c1ceb4e5194006790d9c7fea5f05eb9c40b373c1d989f7451126e5b94"
+    },
+    "native-installation.json": {
+      "bytes": 145064,
+      "sha256": "61b86dc98f87777b49c73332020f7d94bda6cecfe856f8f326a12f930a5dec9a"
+    },
+    "prevalidation.json": {
+      "bytes": 297249,
+      "sha256": "56f93fb8f63dbde391b25fac1e64449c6e00a8c69c52815a359a976f9462f3ff"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 604,
+      "sha256": "a343dbe86b4ebe16a149e559c5dfb66d24daf5dc364d7a413203446fd8535495"
+    },
+    "profiles.json": {
+      "bytes": 474978,
+      "sha256": "78b8feac295f554069ca0445e99eba0edef4364098264c9476c6cb6a17df11bc"
+    },
+    "qualification-failed-r1.json": {
+      "bytes": 548756,
+      "sha256": "ad8a4d6efedc0f08e652974126a43fa3f8f6749d849a6ada51d879504af76e13"
+    },
+    "qualification-recovery-binding.json": {
+      "bytes": 3822,
+      "sha256": "bdc8db187808e993b6ba0bff5766c07fd794ddbcdcfc14dacb2fb9cd24d4412a"
+    },
+    "qualification.json": {
+      "bytes": 555784,
+      "sha256": "1a195c0547600a15a0e5370954d0dcef90dd66bdcf181985fea65f4011ccb20a"
+    },
+    "report.json": {
+      "bytes": 10025,
+      "sha256": "c98d5537d6702ccc3eb2962bb6ec6b51941ae780ffaffdfced44c902bf9d9d22"
+    },
+    "source-index-binding.json": {
+      "bytes": 135833,
+      "sha256": "f3067eb7f4403ed9d2bd743eb8e11b452f3718a32bea5ceb0d4d5570d1e758ca"
+    }
+  },
+  "manifest_covers_itself": false,
+  "raw_archive_committed": false,
+  "raw_streams_committed": false,
+  "schema": "trnm.worker-audit-lookup-fixed-reports.v2",
+  "status": "PASS"
+}

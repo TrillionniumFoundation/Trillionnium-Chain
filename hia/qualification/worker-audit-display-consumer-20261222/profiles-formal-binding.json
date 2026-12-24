@@ -1,0 +1,15 @@
+{
+  "actual_cargo_events": {
+    "bytes": 76091,
+    "sha256": "fad0a266aadf6920aa9b05091c776383197f06b0ea197ec03a50d3b63b02f30f"
+  },
+  "actual_profile_observations": 10,
+  "build_command": "selfhost-complete-tests-build",
+  "formal_result": {
+    "bytes": 457190,
+    "sha256": "b3b38b2793e536ea1161a0f3b6795c005b892291d722064dc4233775334d6619"
+  },
+  "formal_schema": "trnm.worker-decisions-complete-retry-markdown-selection-display-audit-consumer-qualification.v7",
+  "schema": "trnm.worker-audit-display-profile-binding.v1",
+  "status": "PASS"
+}

@@ -1,0 +1,543 @@
+{
+  "actual_pq_current_inspectors": {
+    "pq_lifetime_composition": {
+      "actual_lifetime_failure_bound": null,
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/pq_lifetime_composition.py"
+      ],
+      "composition_coverage_proved": false,
+      "pq_128_qualified": false,
+      "production_activation": false,
+      "schema": "trnm-pq128-lifetime-composition-current-result-v4",
+      "status": "HOLD",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 27068,
+        "sha256": "59804e307912a634e8d5eedffdb0d428e896152e4b5a7347148c2fd50c44958d"
+      },
+      "theorem_applicability_verified": false,
+      "whole_chain_pq_qualified": false
+    },
+    "pq_lifetime_current_v3": {
+      "actual_lifetime_failure_bound": null,
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/pq_lifetime_current_v3.py"
+      ],
+      "composition_coverage_proved": false,
+      "pq_128_qualified": false,
+      "production_activation": false,
+      "schema": "trnm-pq128-lifetime-current-result-v3",
+      "status": "HOLD",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 16672,
+        "sha256": "8beee7dc67386f140a9a0d7c92ad61673dab4d8003617414c5948d4c418e4e03"
+      },
+      "theorem_applicability_verified": false,
+      "whole_chain_pq_qualified": false
+    },
+    "pq_root_dependency_register_current_v4": {
+      "actual_lifetime_failure_bound": null,
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/pq_root_dependency_register_current_v4.py"
+      ],
+      "composition_coverage_proved": false,
+      "pq_128_qualified": false,
+      "production_activation": false,
+      "schema": "trnm-pq-root-register-current-result-v4",
+      "status": "HOLD",
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9414,
+        "sha256": "74e101c969bab3586605188b61ed0d9d8e4a817f89d0ff71a37a0fa228eb2169"
+      },
+      "theorem_applicability_verified": false,
+      "whole_chain_pq_qualified": false
+    }
+  },
+  "execution": {
+    "architecture": "x86_64",
+    "github_hosted_execution": false,
+    "local_only": true,
+    "original_ci_contract_is_python_control_suite_not_workspace_native_build": true,
+    "physical_arm_qualified": false,
+    "platform": "Linux",
+    "python": "3.12.3"
+  },
+  "original_and_successor_tests": {
+    "original_ci_contract": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_ci_contract.py",
+        "-v"
+      ],
+      "elapsed_seconds": 194.613,
+      "errors": 0,
+      "executed": 228,
+      "failed": 0,
+      "passed": 228,
+      "stderr": {
+        "bytes": 39630,
+        "sha256": "1dde7ecad4c07ca84d5949d0f5db42ac060bd9aab709824e2e1614e568664d15"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_native_all_features_profiles": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_native_all_features_profiles.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.414,
+      "errors": 0,
+      "executed": 5,
+      "failed": 0,
+      "passed": 5,
+      "stderr": {
+        "bytes": 906,
+        "sha256": "a79fe653f6989531e23773fbd3613753e3e46ee4072163196089f235ae50ed6e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_lifetime_budget": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_lifetime_budget.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.324,
+      "errors": 0,
+      "executed": 58,
+      "failed": 0,
+      "passed": 58,
+      "stderr": {
+        "bytes": 9494,
+        "sha256": "4a9fdec646ac6663707e2018e186244907d6ae16202b4b91a9d3c044a7d66cc7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_lifetime_composition": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_lifetime_composition.py",
+        "-v"
+      ],
+      "elapsed_seconds": 2.051,
+      "errors": 0,
+      "executed": 65,
+      "failed": 0,
+      "passed": 65,
+      "stderr": {
+        "bytes": 10776,
+        "sha256": "31eac7ccda32266526ac81ba12561a0f14426dc8071607d43e277e1d57b4cfc1"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_lifetime_current_v2": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_lifetime_current_v2.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.781,
+      "errors": 0,
+      "executed": 26,
+      "failed": 0,
+      "passed": 26,
+      "stderr": {
+        "bytes": 3865,
+        "sha256": "d314896c334cded7cdc13b6ad28e04652d9ee1ebc4815580d4457ff3e1902f46"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_lifetime_current_v3": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_lifetime_current_v3.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.697,
+      "errors": 0,
+      "executed": 30,
+      "failed": 0,
+      "passed": 30,
+      "stderr": {
+        "bytes": 4555,
+        "sha256": "4135285f5bf660321f8e79342509f5c777ab1307a00fd2f9305fe74d900c0b9a"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_root_dependency_register": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_root_dependency_register.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.856,
+      "errors": 0,
+      "executed": 56,
+      "failed": 0,
+      "passed": 56,
+      "stderr": {
+        "bytes": 9450,
+        "sha256": "2cac86a3259d7af31e483763e221025b3a5cc8d41ae4648cbb611d3f0559079f"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_pq_root_dependency_register_current_v4": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_pq_root_dependency_register_current_v4.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.35,
+      "errors": 0,
+      "executed": 7,
+      "failed": 0,
+      "passed": 7,
+      "stderr": {
+        "bytes": 1043,
+        "sha256": "9e546d0d0900b2b63e4f00e621171c5a2475f04a56deb51553aff1ddbc2bb1c0"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_w1_lifetime_current_observation": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_w1_lifetime_current_observation.py",
+        "-v"
+      ],
+      "elapsed_seconds": 0.676,
+      "errors": 0,
+      "executed": 14,
+      "failed": 0,
+      "passed": 14,
+      "stderr": {
+        "bytes": 2395,
+        "sha256": "e5dc417a2f5968b066cd057f8d4e66f9d796ccf55d8f6a5671630ba9891149d8"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_w1_lifetime_current_observation_v3": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_w1_lifetime_current_observation_v3.py",
+        "-v"
+      ],
+      "elapsed_seconds": 1.141,
+      "errors": 0,
+      "executed": 7,
+      "failed": 0,
+      "passed": 7,
+      "stderr": {
+        "bytes": 1205,
+        "sha256": "ea339d72bac954d738b22f5b44795346f55dda3317b0a84827c59b429400ec9e"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "test_w1_qrom_closure_current_controls": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_w1_qrom_closure_current_controls.py",
+        "-v"
+      ],
+      "elapsed_seconds": 27.28,
+      "errors": 0,
+      "exact_selected_fixture_inputs": {
+        "bytes": 10120,
+        "sha256": "71dcefab86165c9ac507060dae734d59221d9fa01af8442c0046e8dec6eeb72b"
+      },
+      "executed": 31,
+      "failed": 0,
+      "materialization": "separate exact final-source copy, one absent sparse script recovered as exact HEAD Git blob; no source replacement",
+      "passed": 31,
+      "stderr": {
+        "bytes": 5004,
+        "sha256": "1be865baf42e9f153c43fdb894e5ead5a1d427e71a733f7312d4f31329214e60"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "workspace_artifact_features": {
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/ci/test_authenticated_suite_count.py",
+        "WorkspaceArtifactFeatures",
+        "-v"
+      ],
+      "elapsed_seconds": 0.151,
+      "errors": 0,
+      "executed": 7,
+      "failed": 0,
+      "passed": 7,
+      "stderr": {
+        "bytes": 1282,
+        "sha256": "37627a9e7719e295fafabec4bde6115bc83e325e1bb23f2407539b6f6b11c7f0"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "previous_refusal_observations": {
+    "earlier_source_seed": {
+      "bytes": 53949,
+      "sha256": "e8fc1a2b89bad7a99f98a5784b5eaf96055ec42b03c19ff11cfd8367d9791a88"
+    },
+    "not_current_test_denominator": true,
+    "observations": {
+      "test_pq_lifetime_budget": {
+        "errors": 1,
+        "executed": 58,
+        "failures": 0,
+        "reason": "V2 current correspondence refused changed public_v3 source",
+        "stderr": {
+          "bytes": 10575,
+          "sha256": "0409acaab77b4b2926fb4a35e09e42162e1c4e8eb2e95058d78e6998d1aaea8e"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "test_pq_lifetime_composition": {
+        "errors": 2,
+        "executed": 61,
+        "failures": 1,
+        "reason": "V2 current correspondence refused changed public_v3 source",
+        "stderr": {
+          "bytes": 14211,
+          "sha256": "2d98570623a6391bfe4772df34e6ab617336ca9acaf75b8f4d73fab29c1027ef"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "test_w1_lifetime_exact_current": {
+        "errors": 1,
+        "executed": 0,
+        "failures": 0,
+        "reason": "prior W1 lock byte ceiling refused actual current lock before explicit transition",
+        "stderr": {
+          "bytes": 1404,
+          "sha256": "bf1cb215e06d20eedd365478a2110f0fbe771aef353f4c1ea61ee37493c0dda6"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  },
+  "qualification": {
+    "actual_lifetime_failure_bound": null,
+    "composition_theorem_instantiated": false,
+    "consensus_admission": false,
+    "coverage_exhaustiveness_proved": false,
+    "hosted_required_checks_qualified": false,
+    "physical_arm_qualified": false,
+    "production_qualified": false,
+    "whole_chain_native": false,
+    "whole_chain_post_quantum_qualified": false
+  },
+  "retained_negative_controls": {
+    "historical_v2_still_refuses_current_v3_source": true,
+    "previous_lifetime_composition_authority_is_not_current_acceptance": true,
+    "prior_v2_lock_as_current_v3_input_refused": true,
+    "prior_w1_v2_reader_still_refuses_current_lock": true,
+    "source_and_manifest_laundering_refused": true
+  },
+  "schema": "trnm.hia.wave10.final-a148.lifetime-ci-local-observation.v1",
+  "source_binding": {
+    "base_commit": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+    "base_tree": "55391edd990502b88705d61077e90422e8ec5b9a",
+    "git_sparse_missing_W1_fixture_identity_map": {
+      "bytes": 4573,
+      "sha256": "2b8090da8cf020363a918d84d4d7563eefb0eac9b876a0f46eb2c148e705a55f"
+    },
+    "pq_current_corpus": {
+      "bytes": 816691,
+      "sha256": "272cc3c3ffff8c55ba2441835c427f7b411bf218bf1177ab7edada52fb3796e5"
+    },
+    "reviewed_source_count": 209,
+    "reviewed_source_seed": {
+      "bytes": 58829,
+      "sha256": "249f7b0789f49579e3cdfde64540840e6e573da6cc891301af6d0a2a2dae24d9"
+    },
+    "source_identity_interval_rechecked": true
+  },
+  "static_ci_contract": {
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/ci/check_ci_contract.py"
+    ],
+    "exit_code": 0,
+    "observed_contract": {
+      "artifact_comparison_jobs": 1,
+      "head_jobs": 5,
+      "inline_source_pins": 26,
+      "merge_lanes": 5,
+      "native_cost_architectures": 2,
+      "pq_release_authority_controls": {
+        "complete_release": 55,
+        "groups": {
+          "cch1_content_binding": 3,
+          "initial_root_material": 6,
+          "original_release": 37,
+          "quorum_preflight": 9
+        },
+        "platform_scope": "unix",
+        "python_test_doubles": 18,
+        "tests_executed": false
+      },
+      "pq_system_controls": {
+        "retained_meaningful_controls": 52,
+        "selected_meaningful_controls": 63,
+        "supplemental_meaningful_controls": 11,
+        "tests_executed": false
+      },
+      "tests_executed": false,
+      "typed_pending_worker_controls": {
+        "original_controls": {
+          "test_llm_runtime_exit_binding_pending": 10,
+          "test_llm_runtime_exit_initial_pending": 14,
+          "test_llm_runtime_exit_post_binding_retirement": 12
+        },
+        "selected_original_controls": 36,
+        "tests_executed": false
+      },
+      "w1_actual_reuse_v3_cells": 4
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 852,
+      "sha256": "04a27d4ea2af1ccbbf7ed70f56bad64b02ba958a2645254d6d547d8a28102c55"
+    }
+  },
+  "status": "finite_local_source_bound_original_and_successor_tests_pass",
+  "w1_actual_project_input": {
+    "actual_lifetime_failure_bound": null,
+    "argv": [
+      "python3",
+      "-B",
+      "scripts/w1_lifetime_current_observation_v3.py",
+      "--input",
+      "evidence/pon-w1-lifetime-20261107/project-input.json"
+    ],
+    "exact_current_lock_transition": {
+      "current": {
+        "bytes": 42602,
+        "current_base": "a148b0c21cc5433bcb06a5e684516be0747b0261",
+        "first_reviewed_commit": "8edffc81ada275d16c6c0f118f63d83fa84e7daf",
+        "git_blob": "7dbb4377e74572c566ec9d58f9231aad21f4c3c9",
+        "sha256": "478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119"
+      },
+      "exact_dependency_edge": {
+        "added": "sha2 0.10.9",
+        "package": "trnm-transport",
+        "version": "0.1.0"
+      },
+      "path": "trillionnium/Cargo.lock",
+      "previous": {
+        "bytes": 42586,
+        "commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+        "fixture": "tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock",
+        "git_blob": "b13a73603073e6f97c5f5ec309d967b5e378db6a",
+        "sha256": "994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87"
+      },
+      "previous_reader_sha256": "fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d",
+      "previous_source_contract_sha256": "9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a",
+      "prior_observation_is_current_acceptance": false,
+      "schema": "TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION3"
+    },
+    "historical_reader_or_pin_bytes_changed": false,
+    "input": {
+      "bytes": 6107,
+      "sha256": "a6e43a5c55e71154592a3489f566995e7961b91611e15d40a18a948a495f9f89"
+    },
+    "project_total_error_upper": null,
+    "qualification": {
+      "actual_lifetime_failure_bound": null,
+      "composition_theorem_instantiated": false,
+      "consensus_admission": false,
+      "coverage_exhaustiveness_proved": false,
+      "production_activation": false,
+      "whole_chain_post_quantum_qualified": false
+    },
+    "schema": "TRNM-W1-LIFETIME-CURRENT-OBSERVATION3",
+    "status": "CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD",
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 34939,
+      "sha256": "d1a3bee7fccd4f86fdb42f7dac6b4f3533c519f1818481cd0277203b97ca0cc7"
+    }
+  }
+}

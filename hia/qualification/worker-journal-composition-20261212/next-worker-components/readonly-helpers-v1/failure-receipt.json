@@ -1,0 +1,26 @@
+{
+  "status": "RETAINED_FAILURES",
+  "first_cause": "Development-mode preflight refused real detached HEAD before native compilation",
+  "first_preflight_stderr_retained": true,
+  "first_outer_unittest_stderr_overwritten_by_duplicate_invocation": true,
+  "duplicate_cause": "The same qualification directory already existed; this second refusal is retained separately",
+  "native_calls_executed": 0,
+  "files": {
+    "first-preflight.stderr": {
+      "bytes": 59,
+      "sha256": "1e85d4622435cd769c79fc3bdd3ac3cef3c643c135889988e8479a1ffc4e893e"
+    },
+    "first-preflight.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "first-source-before.json": {
+      "bytes": 2700,
+      "sha256": "de95349f6639746be0e8baaec72127f2680663b5231e90c7c03868d7169d071c"
+    },
+    "duplicate-invocation.stderr": {
+      "bytes": 856,
+      "sha256": "a04f233a537763742a37503fa09dca4cdbfbe8de5afcccc4c28a8780ee52603d"
+    }
+  }
+}

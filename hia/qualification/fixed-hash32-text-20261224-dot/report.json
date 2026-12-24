@@ -1,0 +1,67 @@
+{
+  "base_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "claims": {
+    "authentication_authority": false,
+    "complete_crypto_gate": false,
+    "cross_target_qualification": false,
+    "full_cargo_graph_qualified": false,
+    "portable_fixed_hash_text_candidate_only": true,
+    "production_activation": false
+  },
+  "corpus": {
+    "method": "All 256 byte substitutions at each of 64 positions; width boundaries 0..130; repeated-byte round trips 0..255; mixed malformed and uppercase precedence, UTF-8, 4 KiB malformed/wrong-width input, exact/output-suffix capacities and all 0..31 output capacities. Independent expected corpus compared statuses and complete input/output/scratch contents.",
+    "per_backend": 17431
+  },
+  "native": {
+    "direct": {
+      "artifact_sha256": "5b8f36d63f24c148675438b2cc4dc8fe261ff7f3d64649e6154ef5a27677b4b3",
+      "cases": 17431,
+      "compiler_sha256": null,
+      "matched": 17431
+    },
+    "native_unittest": {
+      "result": "OK",
+      "seconds": 2.698,
+      "tests": 1
+    },
+    "selfhost": {
+      "artifact_sha256": "89526cab5781eb2d17e9deebfa6c63d79852828eb6a3a2bd59942ea261b7c43f",
+      "cases": 17431,
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "matched": 17431
+    },
+    "target": "Linux x86-64",
+    "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548"
+  },
+  "native_source": {
+    "path": "hia/src/crypto/fixed_hash32_text.hepta",
+    "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+  },
+  "reference": {
+    "compiler": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "dependencies": {
+      "anyhow": {
+        "lock_checksum": "2a4385e2e34eb35d6b3efe798b9eb88096925d87726c0798709bf56d9ed84af3",
+        "version": "1.0.103"
+      },
+      "hex": {
+        "lock_checksum": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70",
+        "version": "0.4.3"
+      }
+    },
+    "extracted_functions": [
+      "decode_fixed_hex<const N: usize>",
+      "decode_hash32"
+    ],
+    "extraction_bytes": 737,
+    "extraction_sha256": "3cff8d20728b4d069bd3f40c0ac10b3a97f3504fe041e69a722c3c8fa052feee",
+    "git_blob": "dcfe1aa548438a836743bc60b4375a922a87ff33",
+    "invalid_utf8_explanation": "Outside original Rust &str domain; native raw byte malformed status tested independently. Native output-capacity status 4 is also native ABI-only; Rust comparison used full-capacity original semantics.",
+    "invalid_utf8_raw_inputs": 8192,
+    "method": "Verbatim original extracted functions compiled directly with rustc and real locked-version dependency sources (hex and anyhow); private test-side stdin driver mapped only the exact three returned Rust error strings or returned bytes. This is the extracted original function, not a complete Cargo crate test or proof of registry tarball integrity.",
+    "path": "trillionnium/crates/trnm-crypto-primitives/src/lib.rs",
+    "valid_utf8_cases": 9239,
+    "valid_utf8_matched": 9239
+  },
+  "schema": "trnm.hia.fixed-hash32-original-parity-observation.v1"
+}

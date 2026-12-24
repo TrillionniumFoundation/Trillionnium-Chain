@@ -1,0 +1,139 @@
+{
+  "campaign_budget_seconds": 1200,
+  "compiler_bootstrap_reexecuted": false,
+  "current_host_glibc243_parity_claimed": false,
+  "declared_source_count": 4774,
+  "declared_sources_unchanged": true,
+  "elapsed_seconds": 802.8834239970893,
+  "existing_pinned_compiler_used": true,
+  "failure": "RuntimeError('general-worker failed; exact streams retained')",
+  "head_after": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "head_before": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "hosted_ci_executed": false,
+  "qualification_status": "FAIL",
+  "runtime": {
+    "image": "sha256:f1939517f8e52e8c0ae9dc8506a4a5334fe4ccd1305f2864543c2fb866c6b593",
+    "libc": "glibc 2.39",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "uid": 1000
+  },
+  "schema": "trnm.current-general-worker.runtime-profile.v1",
+  "source_count": 4769,
+  "source_unchanged": true,
+  "stages": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "elapsed_seconds": 0.1649547517299652,
+      "exit_code": 0,
+      "name": "preflight",
+      "remaining_seconds": 1196.298436021898,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 157,
+        "sha256": "0a7cf0a1056a348b18b9695b4d9d6e8654656e209f928c181ccf639a07974a4f"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-c",
+        "import json,os; from pathlib import Path; from hia.tools.ml_dsa_original import check_environment; print(json.dumps(check_environment(Path.cwd(),dict(os.environ)),sort_keys=True))"
+      ],
+      "elapsed_seconds": 0.16533260978758335,
+      "exit_code": 0,
+      "name": "environment-admission",
+      "remaining_seconds": 1196.1328895618208,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 94,
+        "sha256": "222b0f23c508fa1aa16d3f2fd861a3451c767cae7ba967addb66a737ff2af9fe"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "bash",
+        "scripts/ci/build_original_rust_component_policies.sh"
+      ],
+      "elapsed_seconds": 21.64042673492804,
+      "exit_code": 0,
+      "name": "original-policies",
+      "remaining_seconds": 1195.9668470257893,
+      "stderr": {
+        "bytes": 3266,
+        "sha256": "8441673c3a9245d3476cd8c2d93a16c6f61fc4726a5964757f115c1e5bb9e914"
+      },
+      "stdout": {
+        "bytes": 97899,
+        "sha256": "41c94482bda1f30aa284616c8983b5bba0a379da771d4353b3b0cc5b4db6882e"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "hia/tools/qualify.py",
+        "--require-rust-oracle",
+        "--shard",
+        "general-worker",
+        "--output",
+        "/home/qq/trnm-chain-c70609a5/general-worker-ubuntu2404-v7/qualification.json"
+      ],
+      "elapsed_seconds": 776.0089886980131,
+      "exit_code": 1,
+      "name": "general-worker",
+      "remaining_seconds": 1174.3254572660662,
+      "stderr": {
+        "bytes": 5765,
+        "sha256": "fd3a8fed0523846b86c316c0b1b998f05f289369d6c3ffcce0c0ef9390bf5246"
+      },
+      "stdout": {
+        "bytes": 227,
+        "sha256": "41a11ca2a5de9ee9c0eaed107ab11e08fa5fd7b7f65f8f4b025353951493b804"
+      },
+      "timed_out": false
+    }
+  ],
+  "status": "FAIL",
+  "tests": {
+    "errors": [
+      [
+        "test_direct_extra_toolchain_imports_fail_closed (hia.tests.test_worker_journal_audit_owned.WorkerJournalAuditOwned.test_direct_extra_toolchain_imports_fail_closed)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned.py\", line 154, in test_direct_extra_toolchain_imports_fail_closed\n    self.assertFalse(direct_refusal(Path(tmp) / \"direct\")[\"artifact_published\"])\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned.py\", line 62, in direct_refusal\n    from hepta.object_symbols import inspect_object_symbols\nModuleNotFoundError: No module named 'hepta'\n"
+      ],
+      [
+        "test_linked_rust_single_call_and_named_surface (hia.tests.test_worker_journal_audit_owned.WorkerJournalAuditOwned.test_linked_rust_single_call_and_named_surface)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned.py\", line 161, in test_linked_rust_single_call_and_named_surface\n    exe, receipt = link_caller(Path(tmp) / backend, backend, rustc)\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned.py\", line 36, in link_caller\n    library, proof = build(directory, backend)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_audit/build.py\", line 18, in build\n    return build_named(output, backend, source=SOURCE, entry=ENTRY, library_name=LIBRARY,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 49, in build_named\n    from hepta.elf_shared_abi import inspect_owned_shared_elf\nModuleNotFoundError: No module named 'hepta'\n"
+      ],
+      [
+        "test_named_binary_surface_success_caps_and_atomic_refusal (hia.tests.test_worker_audit_owned.WorkerAuditOwnedLibrary.test_named_binary_surface_success_caps_and_atomic_refusal) (backend='selfhost')",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_audit_owned.py\", line 74, in test_named_binary_surface_success_caps_and_atomic_refusal\n    owner = OwnedBinding(Path(temp) / backend, backend)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_audit_owned.py\", line 24, in __init__\n    self.library, self.receipt = build(path, backend)\n                                 ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 42, in build\n    return build_named(output, backend, source=SOURCE, entry=ENTRY, library_name=LIBRARY,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 49, in build_named\n    from hepta.elf_shared_abi import inspect_owned_shared_elf\nModuleNotFoundError: No module named 'hepta'\n"
+      ],
+      [
+        "test_named_binary_surface_success_caps_and_atomic_refusal (hia.tests.test_worker_audit_owned.WorkerAuditOwnedLibrary.test_named_binary_surface_success_caps_and_atomic_refusal) (backend='direct')",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_audit_owned.py\", line 74, in test_named_binary_surface_success_caps_and_atomic_refusal\n    owner = OwnedBinding(Path(temp) / backend, backend)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_audit_owned.py\", line 24, in __init__\n    self.library, self.receipt = build(path, backend)\n                                 ^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 42, in build\n    return build_named(output, backend, source=SOURCE, entry=ENTRY, library_name=LIBRARY,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 49, in build_named\n    from hepta.elf_shared_abi import inspect_owned_shared_elf\nModuleNotFoundError: No module named 'hepta'\n"
+      ],
+      [
+        "test_named_selfhost_real_fixture_files_and_no_clobber (hia.tests.test_worker_journal_audit_owned_files.WorkerJournalAuditOwnedFiles.test_named_selfhost_real_fixture_files_and_no_clobber)",
+        "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned_files.py\", line 124, in test_named_selfhost_real_fixture_files_and_no_clobber\n    exe, proof = link_caller(top / \"build\", rustc_path())\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/tests/test_worker_journal_audit_owned_files.py\", line 27, in link_caller\n    library, proof = build(directory)\n                     ^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_journal_audit_v3/build.py\", line 17, in build\n    return build_named(output, \"selfhost\", source=SOURCE, entry=ENTRY, library_name=LIBRARY,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/qq/trnm-chain-c70609a5/source/hia/platform/worker_audit/build.py\", line 49, in build_named\n    from hepta.elf_shared_abi import inspect_owned_shared_elf\nModuleNotFoundError: No module named 'hepta'\n"
+      ]
+    ],
+    "failures": [],
+    "run": 208,
+    "skipped": []
+  },
+  "whole_chain_native": false
+}

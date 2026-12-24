@@ -12,6 +12,10 @@ role = "experimental-owned-native-sqlite-io-boundary"
 production_activation = false
 consensus_authority = false
 
+[features]
+default = []
+hia-node-init-io-native = []
+
 [dependencies]
 rusqlite = { version = "=0.41.1", features = ["bundled", "fallible_uint"] }
 libsqlite3-sys = { version = "=0.39.1", features = ["bundled"] }

@@ -1,0 +1,92 @@
+//! Narrow Worker task-state Selfhost ABI. Filesystem and lock authority do not cross it.
+#![deny(unsafe_op_in_unsafe_fn)]
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum AdvanceError {
+    Exhausted,
+    InvalidResponse,
+}
+
+pub struct Advanced {
+    identity: u64,
+    bytes: [u8; 51],
+    count: usize,
+}
+
+impl Advanced {
+    pub fn identity(&self) -> u64 {
+        self.identity
+    }
+
+    pub fn json(&self) -> &[u8] {
+        &self.bytes[8..self.count]
+    }
+}
+
+#[cfg(worker_task_state_hia)]
+unsafe extern "C" {
+    fn trnm_worker_task_state_hia_v1(
+        input: *const u8,
+        input_len: usize,
+        output: *mut u8,
+        output_len: usize,
+        scratch: *mut u8,
+        scratch_len: usize,
+    ) -> u32;
+}
+
+/// `None` means this build never selected a native profile. An enabled build
+/// always returns `Some`; a failed call must not be retried by a Rust writer.
+pub fn advance(old: u64) -> Option<Result<Advanced, AdvanceError>> {
+    #[cfg(worker_task_state_hia)]
+    {
+        Some(call(old))
+    }
+    #[cfg(not(worker_task_state_hia))]
+    {
+        let _ = old;
+        None
+    }
+}
+
+#[cfg(worker_task_state_hia)]
+fn call(old: u64) -> Result<Advanced, AdvanceError> {
+    let input = old.to_le_bytes();
+    let mut bytes = [0xa5; 51];
+    let mut scratch = [0x9c; 17];
+    // SAFETY: the sole static symbol is from the exact pinned Selfhost object,
+    // and has this C ABI (u32 result). Three disjoint fixed-size stack arrays
+    // remain live for the synchronous call. The image retains no pointer and
+    // has no imports. Neither this API nor its caller accepts a raw pointer.
+    let status = unsafe {
+        trnm_worker_task_state_hia_v1(
+            input.as_ptr(),
+            input.len(),
+            bytes.as_mut_ptr(),
+            bytes.len(),
+            scratch.as_mut_ptr(),
+            scratch.len(),
+        )
+    };
+    if scratch != [0x9c; 17] {
+        return Err(AdvanceError::InvalidResponse);
+    }
+    if status == 0xffff_fffd && old == u64::MAX && bytes == [0xa5; 51] {
+        return Err(AdvanceError::Exhausted);
+    }
+    let count = status as usize;
+    if !(32..=51).contains(&count) || bytes[count..].iter().any(|&b| b != 0xa5) {
+        return Err(AdvanceError::InvalidResponse);
+    }
+    let mut identity = [0; 8];
+    identity.copy_from_slice(&bytes[..8]);
+    let identity = u64::from_le_bytes(identity);
+    if identity.checked_sub(1) != Some(old) {
+        return Err(AdvanceError::InvalidResponse);
+    }
+    Ok(Advanced {
+        identity,
+        bytes,
+        count,
+    })
+}

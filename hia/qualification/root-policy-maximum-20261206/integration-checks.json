@@ -1,0 +1,86 @@
+{
+  "base_head": "f0c2ef1dcbd41c0fd74c74ca5408fd31ab613359",
+  "ci_partition_and_migration_inventory": {
+    "elapsed_seconds": 40.202,
+    "record": "ci-inventory.txt",
+    "status": "PASS",
+    "tests_run": 53
+  },
+  "full_root_qualification": "NOT_RUN",
+  "original_rust_worktree_unchanged_from_base": true,
+  "physical_controls": "NOT_RUN",
+  "readback_observed_at_utc": "2026-12-06T17:23:04Z",
+  "repository_check": {
+    "activation": false,
+    "head": "f0c2ef1dcbd41c0fd74c74ca5408fd31ab613359",
+    "local_links": 7178,
+    "normal_dependency_edges": 29,
+    "result": "PASS",
+    "runtime_implemented": false,
+    "rust_files": 1626,
+    "source_state": "dirty-candidate",
+    "tree": "c43bd3b6a9ae804dc8337fec20562071cccb1891",
+    "workspace_packages": 28
+  },
+  "retained_logs": {
+    "ci-inventory.txt": {
+      "bytes": 10234,
+      "sha256": "427df3b32650fdac093264548dbefea3833570d6e59485142475d2c514946e59"
+    },
+    "repository-check.json": {
+      "bytes": 307,
+      "sha256": "7f0229872045a65813b84f415b86d24811fe849c1fcb26102d446d6ffdf7fac6"
+    },
+    "source-negative-attempt-01.txt": {
+      "bytes": 7853,
+      "sha256": "a3678dfdfb1e062c470e9e8d55ec8ba7ea470ab03c4a108b012bb5963babfd21"
+    },
+    "source-negative-attempt-02.txt": {
+      "bytes": 118435,
+      "sha256": "387ed88acff35b3e9498e1c4d97f26d095cd1bac51cab5989b1ebd19dbf9783c"
+    },
+    "source-negative.txt": {
+      "bytes": 6520,
+      "sha256": "8fd85172eb356f109ad9469a43ed7b0afa35d7c12c9436b23f1c97aba44f72e0"
+    }
+  },
+  "root_readme_bytes": 0,
+  "schema": "trnm.hia.root-policy-integration-checks.v1",
+  "scope_note": "These repository and CI source checks do not replace the native RootV3 negative corpus, physical controls or full qualification.",
+  "source_negative_suite": {
+    "attempts": [
+      {
+        "attempt": 1,
+        "errors": 1,
+        "failures": 0,
+        "reason": "Root evidence README was linked by the candidate plan before the exact-copy restoration created it.",
+        "record": "source-negative-attempt-01.txt",
+        "status": "FAIL",
+        "tests_run": 58
+      },
+      {
+        "attempt": 2,
+        "errors": 1,
+        "reason": "The unchanged setUpClass copytree exhausted /tmp capacity before repository mutant tests could start.",
+        "record": "source-negative-attempt-02.txt",
+        "status": "FAIL",
+        "tests_run": 18
+      },
+      {
+        "attempt": 3,
+        "elapsed_seconds": 69.062,
+        "environment": {
+          "TMPDIR": "/workspace/scratch/1e67c7876368/root-source-check-tmp"
+        },
+        "reason": "The same complete test suite used an owned temporary directory on the workspace disk with sufficient capacity; no test, input or assertion was modified.",
+        "record": "source-negative.txt",
+        "status": "PASS",
+        "tests_run": 58
+      }
+    ],
+    "command": "python3 -B scripts/ci/test_repository.py",
+    "unchanged_test_source": true
+  },
+  "source_state": "dirty-candidate",
+  "workflow_bytes": 446231
+}

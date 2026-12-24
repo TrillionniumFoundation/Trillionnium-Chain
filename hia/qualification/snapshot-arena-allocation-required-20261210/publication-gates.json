@@ -1,0 +1,176 @@
+{
+  "all_4462_sources_match_final_execution": true,
+  "all_v8_global_sources_byte_identical": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 484906,
+      "sha256": "836d832e28b3bf4d4e0b524fa36a54f995084e9ffe476f1c7ae7dabb054ab5b7"
+    },
+    "hia/tests/test_component_partition.py": {
+      "bytes": 215137,
+      "sha256": "182807ef7429ed0c4fa7d35f6038e9a539819b3d85445372f5a8476aaabbfd67"
+    },
+    "hia/tools/component_partition.py": {
+      "bytes": 35754,
+      "sha256": "1334559abe9f4504c2d6ddfae3cdb4452b5e236fa6f95ab494f3391b36f8689c"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59767,
+      "sha256": "340e395b15b0982f8bca437570e21bf2f4377115db49ad1c222fc3b05392d979"
+    },
+    "hia/tools/qualify_components_ci.py": {
+      "bytes": 21273,
+      "sha256": "487da74ded269d3c86e6145b4c33dcaf2046640da60e5ea9c74ddc52e30380cf"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 85677,
+      "sha256": "364b6d2045c35cb6edd8e1435e86ba607175613e0a0f76a67dbee371cacf313d"
+    }
+  },
+  "markdown_targets": [
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/actual-controls.json",
+      "target": "actual-controls.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/actual-build-validation.json",
+      "target": "actual-build-validation.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/reachable-growth-source-proof.json",
+      "target": "reachable-growth-source-proof.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/runtime-observation.json",
+      "target": "runtime-observation.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/first-probe-summary.json",
+      "target": "first-probe-summary.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/sourcecapture-repair.json",
+      "target": "sourcecapture-repair.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/sourcecapture-rename.json",
+      "target": "sourcecapture-rename.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/initial-execution-summary.json",
+      "target": "initial-execution-summary.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/candidate-sources.json",
+      "target": "candidate-sources.json"
+    },
+    {
+      "document": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/raw-evidence.tar.xz",
+      "target": "raw-evidence.tar.xz"
+    },
+    {
+      "document": "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+      "resolved": "hia/qualification/snapshot-arena-allocation-required-20261210/README.md",
+      "target": "../../hia/qualification/snapshot-arena-allocation-required-20261210/README.md"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/abi.json",
+      "target": "abi.json"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/public.h",
+      "target": "public.h"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/exports.map",
+      "target": "exports.map"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/checked_scan.hepta",
+      "target": "checked_scan.hepta"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/checked_scan_binding.json",
+      "target": "checked_scan_binding.json"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualify.py",
+      "target": "qualify.py"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/README.md",
+      "target": "qualification/README.md"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_row_stream/qualify.py",
+      "target": "../state_import_row_stream/qualify.py"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "target": "qualification/arena/README.md"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena/abi.json",
+      "target": "qualification/arena/abi.json"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/README.md",
+      "resolved": "hia/platform/state_import_snapshot/strict_qualification.json",
+      "target": "strict_qualification.json"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena_observer.S",
+      "target": "../arena_observer.S"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/build_arena_observer.py",
+      "target": "../build_arena_observer.py"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena/abi.json",
+      "target": "abi.json"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena/exports.map",
+      "target": "exports.map"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/arena_qualification.py",
+      "target": "../arena_qualification.py"
+    },
+    {
+      "document": "hia/platform/state_import_snapshot/qualification/arena/README.md",
+      "resolved": "hia/platform/state_import_snapshot/qualification/resource_qualification.py",
+      "target": "../resource_qualification.py"
+    }
+  ],
+  "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "production_activation": false,
+  "status": "PASS",
+  "whole_chain_native": false
+}

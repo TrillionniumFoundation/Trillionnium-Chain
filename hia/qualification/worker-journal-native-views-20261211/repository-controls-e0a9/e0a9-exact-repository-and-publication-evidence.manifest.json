@@ -1,0 +1,57 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 3057860,
+    "sha256": "951e7fe6deefedae0ea38487fc1bfef589616df1b24fee9802403bde7c47deab"
+  },
+  "bytes": 3057860,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/Users/qianqi/chain-c70609a5-e0a9-postcommit-controls-package-v2/e0a9-exact-repository-and-publication-evidence.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 2.413907542,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 88,
+  "maximum_part_bytes": 67108864,
+  "members": 149,
+  "members_manifest": {
+    "bytes": 3748,
+    "path": "e0a9-exact-repository-and-publication-evidence.members.json.xz",
+    "sha256": "208493341a7f806c1217b0b509cab37d19acb525c0786c3761d423c41d221ea7"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 26437102,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "951e7fe6deefedae0ea38487fc1bfef589616df1b24fee9802403bde7c47deab",
+  "source_roots": [
+    "exact_commit_controls",
+    "prior_packaging_failure"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 3057860,
+      "path": "e0a9-exact-repository-and-publication-evidence.tar.xz.part-00",
+      "sha256": "951e7fe6deefedae0ea38487fc1bfef589616df1b24fee9802403bde7c47deab"
+    }
+  ],
+  "unique_regular_payloads": 53,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.4"
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "trnm-public-heldout-curriculum-research-protocol-v1",
+  "hypothesis": "Within-family label variation is a plausible mitigation of the previously observed family-label confound; compare all heldout exact outputs with a family-confounded arm and initialized no-update control.",
+  "source": "public deterministic arithmetic and text-case fixtures, authored before observing any model output in this study",
+  "fixed_inputs_sha256": {
+    "balanced": "4401658f5e16759da7f5ea4739d9b7c587128f9d04f90bb8402fb65b5cf676f2",
+    "confounded": "5ab6eef687de2cf1edd6e2f581604b49d70877666bb0bc3622c79d32504dccc0",
+    "heldout_prompts": "f79d78004eb445bd2ddf9a385fa1c82012b8c257e8ed76efa52d628dcd2a2d3c",
+    "heldout_answers": "63fbd977e4840d9b542d8d5c447d14089cb24a8b4b2f061b9932cc979df09d36"
+  },
+  "training": {
+    "arms": ["confounded", "balanced"],
+    "steps_per_arm": 10,
+    "distinct_rows_per_arm": 10,
+    "yes_per_arm": 5,
+    "no_per_arm": 5,
+    "family_rows_per_arm": {"numeric": 5, "uppercase": 5},
+    "prompt_tokens_per_step": [47,47,47,45,47,46,47,47,48,47],
+    "target_tokens_per_step": [4,4,4,4,4,4,4,4,4,4],
+    "total_tokens_per_arm": 508,
+    "supervised_tokens_per_arm": 40,
+    "seed_and_optimizer": "unchanged original candidate recipe in the actual runtime pilot",
+    "require_equal_initialized_adapter_and_contract": true
+  },
+  "evaluation": {
+    "roles": ["initialized-no-update", "confounded", "balanced"],
+    "heldout_n": 32,
+    "numeric_heldout": 16,
+    "uppercase_heldout": 16,
+    "yes_and_no_per_family": 8,
+    "model_sees_only_prompt_roster_not_answers": true,
+    "primary_metric": "exact decoded string equals fixed answer, all 32 rows (no normalization, exclusion, reordering, or replacement)",
+    "secondary_metrics": "full paired per-row results, per-family correct count, yes/no/other output counts and pairwise wins/losses, fixed exact binomial two-sided McNemar descriptive test",
+    "known_prior_challenge_excluded": "12345 greater than 987 is a prior observed question, not heldout in this study",
+    "failed_supervised_attempts": "retained with exact reason and no acceptance; exact unchanged rerun allowed only for an environmental observation failure, not model output"
+  },
+  "authority": "research-only public deterministic fixture; no owner adoption, deployment, independent organization approval, reward, or general effectiveness claim"
+}

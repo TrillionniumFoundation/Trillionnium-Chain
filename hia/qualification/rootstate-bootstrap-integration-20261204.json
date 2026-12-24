@@ -1,0 +1,227 @@
+{
+  "actual_native_executable": {
+    "bytes": 489037,
+    "sha256": "450926ed81d1bdf1f6bc9a94e0f10fdec20c800d313f1371c705f545c8562f05"
+  },
+  "actual_original_executable": {
+    "bytes": 31096192,
+    "path": "/workspace/scratch/d672f6e6cc7b/rootstate-work/publication-final/qualification/original-build/original-root-v3",
+    "sha256": "c18ce455fd7be9617196dee744046ccb51b6f16a079847fd53ce94d358dc50c0"
+  },
+  "actual_qualification_source_set_sha256": "d3dc213cc72b1e78ff1194d7ded8a0864b1e8b1d2b335aaebafb7b366f6ce555",
+  "all_hia_source_files": 768,
+  "archive": {
+    "bytes": 12953636,
+    "contents": [
+      "Complete publication-final native/original builds, raw commands/responses, cases and receipts",
+      "Complete earlier regression-v1 failure and partial observations, including actual syscall refusal stderr",
+      "Completed publication checks and initial preparation failures"
+    ],
+    "exclusions": [
+      "Reproducible Cargo target directories",
+      "The later full-checkout repository check is preserved directly in validation.repository_check"
+    ],
+    "format": "Concatenate parts in the declared order to reconstruct the original XZ-compressed tar. Parts were joined and compared byte-for-byte before this record was written.",
+    "parts": [
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part01",
+        "sha256": "7686b66b83c47ece9a2d7685481838bd4b242b503f34b787cea73b9933120cc9"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part02",
+        "sha256": "1c86b979cf961ee71700978ed511bdaf0388776971b26972d015988fafe2e96b"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part03",
+        "sha256": "417a722982d80cb784f5b77c382283138379fdb6dcdf5e95bbd9ed4e1890bc76"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part04",
+        "sha256": "375ee71f8fb6d8c26e07e251999d119145b062c5e75bc76a8d3a99781e57af21"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part05",
+        "sha256": "8394a9c5a28f1024eeb806b9d5f3940216bdcb845c7b46083a0c4ab4c8939fd4"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part06",
+        "sha256": "0c74e8edf9bd0d0f0faf22ea069b66a7c5c2f27cfdffb678320c2e5ec768ea62"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part07",
+        "sha256": "d8731a50825410ae3d47d5b7ffa26772ce3fc344cbeb377e17c433ac6e5ed50a"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part08",
+        "sha256": "6472f0d8a9051e160a36ed8fde03c52c591ca94e0194a75f1377604275366001"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part09",
+        "sha256": "c4bbe1d793ff3835ae2aa02aa4c3676a826929c35cee2b19336663c2426066d7"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part10",
+        "sha256": "1fa5cfefd2404aa794b782c794a9e381a0553361252229bd441f22decf93adb9"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part11",
+        "sha256": "b09aefc4bdb0c5fb0f67ce84d3d9cb8c03f3f26abebbc5c8cde570e24d42885f"
+      },
+      {
+        "bytes": 1048576,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part12",
+        "sha256": "df8e7c5696d819c0861393144bfb35f2b31cf3764b71f1df49f81f2f03b818c4"
+      },
+      {
+        "bytes": 370724,
+        "path": "hia/qualification/rootstate-bootstrap-integration-20261204.tar.xz.part13",
+        "sha256": "54cd035d4d8aa9edca0b154ab089f96cd2638d587999a4d38f8fda9673efea53"
+      }
+    ],
+    "sha256": "54dc3ae33769557e395624033a6f4c27cf20d698812a330e29bca1b704c9f8f2"
+  },
+  "base_commit": "d7d8e78d96c7d34e4e5a1e570fb06301fcf86437",
+  "code_and_ci_source_inputs": {
+    ".github/workflows/hia-native-migration.yml": "736f4f7636d62a362036d28ad4457bce763e6b853e54ac2c62805f70ff396410",
+    "config/hia-migration-v1.json": "21b468433e636a9b601745f0febb1b81e8db4452a622f48b86a2ce633e3a2156",
+    "hia/platform/root_v3/README.md": "32da03c2554e1d2dcd4aff2e86adf5b732be592632edaf7a45d4ab90ecc05f43",
+    "hia/platform/root_v3/STATE.md": "efd947127fd3c47439bc0423c46cfc0a5468bdf813b8883f797fd06cdd2eb67f",
+    "hia/platform/root_v3/abi.json": "6aff112c85586aa01e7b2c84368ac0b86628f341fb133e3cd2833c005d1828f5",
+    "hia/platform/root_v3/build.py": "ea9854ae1e881a8b7ccfe1915ffbe0ab7c4cf8b4c360faf26b40b36b84d465ab",
+    "hia/platform/root_v3/includes.json": "faa00c3d980419df62a96a7654f1fe993b56d83ba84e80708ced2485d8de0b69",
+    "hia/platform/root_v3/original.py": "82870b31b737d4c34b6a56c308a9842551ead010194a55e5df88e9fe0b58a3a1",
+    "hia/platform/root_v3/owner.hepta": "7dd972d861ac90cc6bfa9f78f9eb8de18e704a81fc92ebd34c71c422187ab41b",
+    "hia/platform/root_v3/qualify_state.py": "7ec6f9f806eee04c7c4dd29b0b87e79d5ac0171dbe5d18c8a067f250077c8095",
+    "hia/platform/root_v3/rust_reference.rs": "779176aa9e77a73ae2bde3b47c1891dd3b41b039c8d1e0267163be461ac3b5aa",
+    "hia/platform/root_v3/state.hepta": "bf0443286bcda3345c03eb3dfc8afbad58c33881a3fe2449345973d7a022c3e3",
+    "hia/platform/root_v3/verify.py": "141ddc5af010fc7b90a7a933f91d82a35febdd7b9fe4f64fe65a552b54addeb9",
+    "hia/tests/test_root_v3_owner.py": "ccd783bc5a09190cac09bcd68c473325a2100754a2b29543a6536beb6e48466f",
+    "hia/tests/test_root_v3_stream_readback.py": "92fddc78041d0330614dfc3c0c145df116e9aab86a3f1c58e8d53ef2815082c2",
+    "hia/tools/component_partition.py": "b4e41ebdd4384ac1084defe8c30ef0509735a789bbaebff94306b34aeab3639b"
+  },
+  "independent_stream_readback": {
+    "cases": 228,
+    "compared_fields": [
+      "op",
+      "sequence",
+      "status",
+      "result",
+      "data_hex",
+      "live_objects"
+    ],
+    "excluded_comparison_fields": [
+      "live_blocks"
+    ],
+    "input": {
+      "bytes": 26158,
+      "sha256": "e4a9c9e4c5f376db72485b72af5ef568f9deff7e5e8e6d970746bd101f7312c0"
+    },
+    "native_terminal_live_blocks": 0,
+    "output_streams": {
+      "native": {
+        "bytes": 371926,
+        "sha256": "2543137e8eccc962f8ff1308420077f8d465c33e36d829d401711f6f41eee5ab"
+      },
+      "original": {
+        "bytes": 371926,
+        "sha256": "8a628caf390e5cea13445c00d8e579166d0a068e07d0df1c5a7569a29d156f2b"
+      }
+    },
+    "raw_output_streams_equal": false,
+    "semantic_fields_equal": true
+  },
+  "native_foundations": 117,
+  "native_source_units": 439,
+  "old_stack_can_be_removed": false,
+  "prior_combined_graph_full_verifier_observation": {
+    "actual_blocker": "strace PTRACE_TRACEME and PTRACE_SETOPTIONS were denied with Operation not permitted; the first physical syscall control did not execute native commands.",
+    "failure": "RuntimeError('Native exited without a response')",
+    "fourteen_control_qualification_pass": false,
+    "passed_controls": [
+      "fresh-original-signing-and-framing",
+      "original-actual-cryptography-and-custody",
+      "original-full-reservation-and-real-time",
+      "guarded-native-arithmetic-and-private-owner",
+      "independent-mechanical-carrier"
+    ],
+    "source_set_sha256": "7e504379811fada40c2ddcac6ddb5e08b283389c5022d5be7c0ded53172c434a",
+    "status": "FAIL",
+    "transfer_to_current_source_graph": false
+  },
+  "production_activation": false,
+  "publication_metadata_inputs": {
+    "config/pon/pq-cross-branch-corpus-v1.json": "f2724cdfea7933fd275b54e13d89498208d1385c254875df3a6b7e409db6a5ac",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": "ad0d4f8eb72a51fdabf52b5ce2918107f5eb3da0b5cd88843581b1385d89abcb"
+  },
+  "retained_original_packages": 26,
+  "retained_preparation_failures": [
+    "The first bootstrap-script invocation lacked the repository PYTHONPATH and failed three imports. The unchanged script passed with the required repository and scripts/ci search paths.",
+    "The first repository check failed on an original evidence Markdown target absent from sparse checkout. The full exact tracked checkout was materialized; the unchanged repository check then passed.",
+    "Staged preflight refused the changed development plan while its reviewed PQ current-source blob pin was stale. Only that plan pin was rebound to the actual new document; the corpus required roster and HOLD_NO_GO acceptance gates remain unchanged."
+  ],
+  "retired_packages": 0,
+  "schema": "trnm.hia.rootstate-bootstrap-integration-development.v1",
+  "scope": "Original RootStateV3 bootstrap, complete 8323-byte canonical state/checkpoint, private independent clones and explicit erasure. No transition apply, trusted enrollment, persistent authority or production activation.",
+  "staged_pin_refusal_raw": "project boundary failed: PQ source preflight: stale source docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md; rebind the reviewed current-source corpus\n",
+  "status": "DEVELOPMENT_BOOTSTRAP_CUSTODY_PASS_WITH_FULL_PHYSICAL_GATE_OPEN",
+  "validation": {
+    "bootstrap_workflow_methods": 17,
+    "bootstrap_workflow_wall_seconds": 30.727,
+    "hosted_exact_commit_ci": "PENDING",
+    "locked_offline_metadata": "PASS: 26 workspace packages",
+    "original_native_complete_request_pairs": 228,
+    "pq_current_source_check": {
+      "canonical_default_provider_contract_checked": true,
+      "canonical_pnq2_contract_checked": true,
+      "continuous_npq6_combination_accepted": false,
+      "cryptographic_acceptance": false,
+      "exact_source_blobs": 2613,
+      "legacy_qtx1_optional_adapter_contract_checked": true,
+      "native_transfer_account_contract_checked": true,
+      "native_transport_contract_checked": true,
+      "node_activated": false,
+      "production_confidentiality_accepted": false,
+      "schema": "trnm-pq-cross-branch-check-v1",
+      "status": "HOLD_NO_GO",
+      "upstream_heads": 6,
+      "whole_native_authorization_migrated": false
+    },
+    "project_boundary_methods": 28,
+    "project_boundary_wall_seconds": 11.207,
+    "reader_inventory_partition_methods": 60,
+    "reader_inventory_partition_wall_seconds": 58.625,
+    "reader_negative_methods": 7,
+    "repository_check": {
+      "activation": false,
+      "head": "d7d8e78d96c7d34e4e5a1e570fb06301fcf86437",
+      "local_links": 9408,
+      "normal_dependency_edges": 27,
+      "result": "PASS",
+      "runtime_implemented": false,
+      "rust_files": 1621,
+      "source_state": "dirty-candidate",
+      "tree": "75888e1e93918e9dc95232598bffb9609bbfe064",
+      "workspace_packages": 26
+    },
+    "rootstate_wrapper_methods": 1,
+    "rootstate_wrapper_wall_seconds": 39.758,
+    "source_integrity_methods": 43,
+    "source_integrity_wall_seconds": 3.566,
+    "strict_workspace_clippy": "PASS: cargo clippy --workspace --all-targets --locked --offline -- -D warnings",
+    "strict_workspace_clippy_elapsed": "1m 53s",
+    "workflow_actionlint": "PASS: official actionlint 1.7.12",
+    "workspace_fmt": "PASS"
+  },
+  "whole_chain_native": false
+}

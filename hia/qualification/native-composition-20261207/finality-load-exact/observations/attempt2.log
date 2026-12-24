@@ -1,0 +1,23 @@
+test_original_size_canonical_last_wins_and_full_limit (hia.tests.test_release_finality_load_exact.ReleaseFinalityLoadExactTests.test_original_size_canonical_last_wins_and_full_limit) ... ERROR
+
+======================================================================
+ERROR: test_original_size_canonical_last_wins_and_full_limit (hia.tests.test_release_finality_load_exact.ReleaseFinalityLoadExactTests.test_original_size_canonical_last_wins_and_full_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_release_finality_load_exact.py", line 105, in test_original_size_canonical_last_wins_and_full_limit
+    observed=native.call('f0',[raw,output,scratch],timeout=60).require_returned()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 103, in call
+    return self.call_many([(function, arguments)], timeout=timeout)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 106, in call_many
+    return self._run_cases(cases, timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/native_support.py", line 126, in _run_cases
+    raise ValueError("Borrowed arguments must be private bytes within the fixture extent")
+ValueError: Borrowed arguments must be private bytes within the fixture extent
+
+----------------------------------------------------------------------
+Ran 1 test in 35.893s
+
+FAILED (errors=1)

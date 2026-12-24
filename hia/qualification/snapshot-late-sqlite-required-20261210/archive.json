@@ -1,0 +1,317 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_ordered_archive_stream_hashes_match": true,
+  "all_stored_parts_reread": true,
+  "archives": {
+    "execution": {
+      "all_logical_members_independently_read_back": true,
+      "all_parts_reread_and_ordered_stream_sha256_verified": true,
+      "bytes": 243344612,
+      "elapsed_seconds": 169.34908718103543,
+      "encoding": "tar internal hardlinks for byte-identical regular files; xz -T2 -6",
+      "excluded": [
+        {
+          "path": "snapshot-late-sql-v10-canonical-six-v1/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-arena-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-late-sqlite-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-late-sqlite-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-allocation-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-arena-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-late-sqlite-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-late-sqlite-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-allocation-denied/original/target",
+          "reason": "Cargo/Python intermediate"
+        },
+        {
+          "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+          "reason": "Cargo/Python intermediate"
+        }
+      ],
+      "hardlink_members": 56168,
+      "maximum_part_bytes": 67108864,
+      "members": 60890,
+      "readback_method": "Forward-only: every distinct stored payload decoded and hashed, every internal link checked against its earlier verified payload and the independent original-file hash for that logical member.",
+      "regular_bytes": 11586609850,
+      "scope": "Frozen execution and source-review roots. Checkpoint and actual CI-parent adoption are preserved separately in the final supplement.",
+      "sha256": "1ef4329dce3ff1a45e3cbb9384a490b17e58def67a73f53eed361ca17d706cf0",
+      "source_roots": [
+        "snapshot-late-sql-v10-canonical-six-v1",
+        "snapshot-late-sql-v10-canonical-six-v2",
+        "snapshot-late-sql-v10-ci-parent-integration",
+        "snapshot-late-sql-v10-contract-layout-main-v2",
+        "snapshot-late-sql-v10-contract-layout-v2",
+        "snapshot-late-sql-v10-coverage-review",
+        "snapshot-late-sql-v10-finalize-readonly-source",
+        "snapshot-late-sql-v10-finalize-readonly-source-v2",
+        "snapshot-late-sql-v10-finalize-readonly-source-v3",
+        "snapshot-late-sql-v10-finalize-readonly-source-v4",
+        "snapshot-late-sql-v10-finalize-readonly-source-v5",
+        "snapshot-late-sql-v10-finalize-readonly-source-v6",
+        "snapshot-late-sql-v10-first-probe",
+        "snapshot-late-sql-v10-fourth-probe",
+        "snapshot-late-sql-v10-full-eleven-ci-parent-v1",
+        "snapshot-late-sql-v10-provider-static-review",
+        "snapshot-late-sql-v10-second-probe",
+        "snapshot-late-sql-v10-third-probe",
+        "snapshot-late-sql-v10-trace-reader-v1",
+        "snapshot-late-sql-v10-trace-reader-v2",
+        "snapshot-late-sql-v10-write-1a",
+        "snapshot-late-sql-v10-write-1b",
+        "snapshot-late-sql-v10-write-2a",
+        "snapshot-late-sql-v10-final-metadata",
+        "snapshot-late-sql-v10-final-eleven-v1"
+      ],
+      "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+      "stored_parts": [
+        {
+          "bytes": 67108864,
+          "path": "execution-evidence.tar.xz.part-00",
+          "sha256": "bfb4dce6ba11dc1a881af53c7223b22e0c01a9a2f6777da313eafb128c3c4611"
+        },
+        {
+          "bytes": 67108864,
+          "path": "execution-evidence.tar.xz.part-01",
+          "sha256": "4aad1651f71099ba3589627ff4dfc2c168ae93ab7f9ccd5b94290be4e72152aa"
+        },
+        {
+          "bytes": 67108864,
+          "path": "execution-evidence.tar.xz.part-02",
+          "sha256": "76ef23343caa7c3a5f79265cbfdeba5557c2acc66972fcea498a6ecf2bfe371b"
+        },
+        {
+          "bytes": 42018020,
+          "path": "execution-evidence.tar.xz.part-03",
+          "sha256": "217cf6375fcd18a9867a9758361a731676878aa6e9ffbb86cb10eb69e46b1d63"
+        }
+      ],
+      "unique_regular_payloads": 4710,
+      "xz_integrity_test_passed": true,
+      "xz_version": "xz (XZ Utils) 5.8.3"
+    },
+    "supplement": {
+      "all_logical_members_independently_read_back": true,
+      "all_parts_reread_and_ordered_stream_sha256_verified": true,
+      "bytes": 2363636,
+      "elapsed_seconds": 5.283523636404425,
+      "encoding": "tar internal hardlinks for byte-identical regular files; xz -T2 -6",
+      "excluded": [],
+      "hardlink_members": 23,
+      "maximum_part_bytes": 67108864,
+      "members": 97,
+      "readback_method": "Forward-only decoding of every stored payload; each internal link resolved against an earlier independently verified payload and its original logical-file identity.",
+      "regular_bytes": 12255910,
+      "sha256": "0adf3fca66d6df93db20b4fea618df772bfa8974047b264597f409cd9620695c",
+      "source_roots": [
+        "snapshot-late-sql-v10",
+        "snapshot-late-sql-v10-ci-parent-adoption"
+      ],
+      "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+      "stored_parts": [
+        {
+          "bytes": 2363636,
+          "path": "supplementary-evidence.tar.xz",
+          "sha256": "0adf3fca66d6df93db20b4fea618df772bfa8974047b264597f409cd9620695c"
+        }
+      ],
+      "unique_regular_payloads": 74,
+      "xz_integrity_test_passed": true,
+      "xz_version": "xz (XZ Utils) 5.8.3"
+    }
+  },
+  "bytes": 245708248,
+  "combined_manifest": {
+    "bytes": 458208,
+    "path": "raw-evidence-manifest.json.xz",
+    "sha256": "702d3b90c6356bf9a5e4bc5b3d723d012d7b417f2304aaebdbd0a0636e29b3b9"
+  },
+  "core_archive_completed_before_ci_parent_adoption": true,
+  "excluded": [
+    {
+      "path": "snapshot-late-sql-v10-canonical-six-v1/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-arena-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-late-sqlite-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-late-sqlite-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-allocation-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-full-eleven-ci-parent-v1/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-stream-gate-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-arena-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-arena-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-held-wal-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-late-sqlite-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-late-sqlite-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-allocation-denied/original/target",
+      "reason": "Cargo/Python intermediate"
+    },
+    {
+      "path": "snapshot-late-sql-v10-final-eleven-v1/hia-state-import-snapshot/negative-allocation-denied/existing-stream-full-gate/original/target",
+      "reason": "Cargo/Python intermediate"
+    }
+  ],
+  "members": 60987,
+  "readback_method": "Each archive decoded in a complete forward pass. All logical memberships independently matched; the two member sets are disjoint. Every stored part was reread and the concatenated stream SHA256 equals its verified archive.",
+  "regular_bytes": 11598865760,
+  "source_roots": [
+    "snapshot-late-sql-v10-canonical-six-v1",
+    "snapshot-late-sql-v10-canonical-six-v2",
+    "snapshot-late-sql-v10-ci-parent-integration",
+    "snapshot-late-sql-v10-contract-layout-main-v2",
+    "snapshot-late-sql-v10-contract-layout-v2",
+    "snapshot-late-sql-v10-coverage-review",
+    "snapshot-late-sql-v10-finalize-readonly-source",
+    "snapshot-late-sql-v10-finalize-readonly-source-v2",
+    "snapshot-late-sql-v10-finalize-readonly-source-v3",
+    "snapshot-late-sql-v10-finalize-readonly-source-v4",
+    "snapshot-late-sql-v10-finalize-readonly-source-v5",
+    "snapshot-late-sql-v10-finalize-readonly-source-v6",
+    "snapshot-late-sql-v10-first-probe",
+    "snapshot-late-sql-v10-fourth-probe",
+    "snapshot-late-sql-v10-full-eleven-ci-parent-v1",
+    "snapshot-late-sql-v10-provider-static-review",
+    "snapshot-late-sql-v10-second-probe",
+    "snapshot-late-sql-v10-third-probe",
+    "snapshot-late-sql-v10-trace-reader-v1",
+    "snapshot-late-sql-v10-trace-reader-v2",
+    "snapshot-late-sql-v10-write-1a",
+    "snapshot-late-sql-v10-write-1b",
+    "snapshot-late-sql-v10-write-2a",
+    "snapshot-late-sql-v10-final-metadata",
+    "snapshot-late-sql-v10-final-eleven-v1",
+    "snapshot-late-sql-v10",
+    "snapshot-late-sql-v10-ci-parent-adoption"
+  ],
+  "status": "ARCHIVE_SET_EVERY_MEMBER_READ_BACK",
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true
+}

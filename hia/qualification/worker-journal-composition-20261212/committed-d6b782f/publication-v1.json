@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "head": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3",
+  "tree": "484f7e69194c8ab4167e61a3f38666b439ad4da4",
+  "quality_sha256": "01cd5b02d67f14b03cfcf2062cc15806ddf0409d2cd60b45cd08add029048ad9",
+  "encoder_sha256": "0c643ea3ab926ab2f3fa0822af33c0aebe78e2e2ebcdecfe4ca380bb05110bea",
+  "whole_worker_gate": "retained earlier full Worker timeout; exact13 and pristine detached encoder21 only",
+  "force": false,
+  "commands": [
+    {
+      "label": "origin",
+      "exit_code": 0,
+      "stdout": "https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n",
+      "stderr": ""
+    },
+    {
+      "label": "candidate",
+      "exit_code": 0,
+      "stdout": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\n",
+      "stderr": ""
+    },
+    {
+      "label": "before",
+      "exit_code": 0,
+      "stdout": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a\trefs/heads/feature/chain-hia-native\n",
+      "stderr": ""
+    },
+    {
+      "label": "ancestor",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "label": "push",
+      "exit_code": 0,
+      "stdout": "To https://github.com/TrillionniumFoundation/Trillionnium-Chain.git\n \trefs/heads/encoder-readonly-candidate:refs/heads/feature/chain-hia-native\t8a42849..d6b782f\nDone\n",
+      "stderr": "remote: \nremote: GitHub found 48 vulnerabilities on TrillionniumFoundation/Trillionnium-Chain's default branch (4 high, 11 moderate, 33 low). To find out more, visit:        \nremote:      https://github.com/TrillionniumFoundation/Trillionnium-Chain/security/dependabot        \nremote: \n"
+    },
+    {
+      "label": "after",
+      "exit_code": 0,
+      "stdout": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3\trefs/heads/feature/chain-hia-native\n",
+      "stderr": ""
+    }
+  ],
+  "encoder_unittest_sha256": "0bc65dfa84dbc366412c2b7a2daac4a3941ac88c04907833b7915fafbd4591b0",
+  "administrator": "ProfHepta",
+  "remote_before": "8a4284914ab0d85cab6c02cd4b70b1c4b5d3e40a",
+  "remote_after": "d6b782fb60fbd068dbaa5e43a4bf6c8dc24d0df3",
+  "published_at_utc": "2026-12-12T11:39:19.791822+00:00"
+}

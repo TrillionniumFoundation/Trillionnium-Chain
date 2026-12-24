@@ -1,0 +1,176 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_release_finality_committee_wire_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  code:u32 = call(input,output,scratch) {"function":"rfw_verify"}
+  ret(code)
+end
+fn rfw_verify(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(alloc,read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  n:usize = buffer.len(input)
+  maximum:usize = const() {"value":2097152}
+  zero:usize = const() {"value":0}
+  nonempty:bool = compare.gt(n,zero)
+  bounded:bool = compare.le(n,maximum)
+  size:bool = bool.and(nonempty,bounded)
+  branch size output_gate(input,output,scratch) wire_error()
+block output_gate(r_o:readbuf,o_o:mutbuf,w_o:mutbuf)
+  output_size:usize = const() {"value":88}
+  available_o:usize = buffer.len(o_o)
+  enough_o:bool = compare.ge(available_o,output_size)
+  branch enough_o scratch_gate(r_o,o_o,w_o) output_error()
+block scratch_gate(r_w:readbuf,o_w:mutbuf,w_w:mutbuf)
+  scratch_size:usize = const() {"value":140800}
+  available_w:usize = buffer.len(w_w)
+  enough_w:bool = compare.ge(available_w,scratch_size)
+  branch enough_w allocate(r_w,o_w,w_w) scratch_error()
+block allocate(r_a:readbuf,o_a:mutbuf,w_a:mutbuf)
+  stage_size:usize = const() {"value":1096}
+  stage:buffer,allocated:bool = buffer.try_new(stage_size)
+  branch allocated parse(r_a,o_a,w_a,stage) allocation_error(stage)
+block parse(r_p:readbuf,o_p:mutbuf,w_p:mutbuf,stage_p:buffer)
+  typed:mutbuf = borrow.mut(stage_p)
+  status:u32,extent:usize = call(r_p,typed) {"function":"rfw_parse"}
+  _ = loan.end(typed)
+  success:u32 = const() {"value":0}
+  parsed:bool = compare.eq(status,success)
+  branch parsed exact(o_p,w_p,stage_p,extent) drop_bad(stage_p,status)
+block exact(o_e:mutbuf,w_e:mutbuf,stage_e:buffer,extent_e:usize)
+  exact_e:buffer,allocated_e:bool = buffer.try_new(extent_e)
+  branch allocated_e copy(o_e,w_e,stage_e,extent_e,exact_e) allocation_second(stage_e,exact_e)
+block copy(o_c:mutbuf,w_c:mutbuf,stage_c:buffer,extent_c:usize,exact_c:buffer)
+  source:readbuf = borrow.read(stage_c)
+  destination:mutbuf = borrow.mut(exact_c)
+  zero_c:usize = const() {"value":0}
+  _ = buffer.copy_range(destination,source,zero_c,zero_c,extent_c)
+  _ = loan.end(destination)
+  _ = loan.end(source)
+  _ = owner.drop(stage_c)
+  held:readbuf = borrow.read(exact_c)
+  result:u32 = call(held,o_c,w_c) {"function":"rfm_validate"}
+  _ = loan.end(held)
+  _ = owner.drop(exact_c)
+  ret(result)
+block drop_bad(stage_d:buffer,code_d:u32)
+  _ = owner.drop(stage_d)
+  ret(code_d)
+block allocation_second(stage_no:buffer,exact_no:buffer)
+  _ = owner.drop(exact_no)
+  _ = owner.drop(stage_no)
+  no_second:u32 = const() {"value":4}
+  ret(no_second)
+block allocation_error(stage_first:buffer)
+  _ = owner.drop(stage_first)
+  no_first:u32 = const() {"value":4}
+  ret(no_first)
+block wire_error()
+  bad_wire:u32 = const() {"value":1}
+  ret(bad_wire)
+block output_error()
+  bad_output:u32 = const() {"value":2}
+  ret(bad_output)
+block scratch_error()
+  bad_scratch:u32 = const() {"value":3}
+  ret(bad_scratch)
+end
+fn rfw_parse(r:readbuf,w:mutbuf) -> (u32,usize) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf)
+  n:usize = buffer.len(r)
+  max:usize = const() {"value":2097152}
+  zero:usize = const() {"value":0}
+  nonempty:bool = compare.gt(n,zero)
+  bounded:bool = compare.le(n,max)
+  size_ok:bool = bool.and(nonempty,bounded)
+  out_n:usize = buffer.len(w)
+  full:usize = const() {"value":1096}
+  enough:bool = compare.ge(out_n,full)
+  usable:bool = bool.and(size_ok,enough)
+  branch usable allocate(r,w) bad()
+block allocate(r_a:readbuf,w_a:mutbuf)
+  stage_size:usize = const() {"value":1088}
+  stage:buffer,allocated:bool = buffer.try_new(stage_size)
+  branch allocated project(r_a,w_a,stage) allocation_error(stage)
+block project(r_p:readbuf,w_p:mutbuf,stage_p:buffer)
+  target:mutbuf = borrow.mut(stage_p)
+  used:usize = call(r_p,target) {"function":"rcr_parse"}
+  _ = loan.end(target)
+  zero_p:usize = const() {"value":0}
+  accepted:bool = compare.ne(used,zero_p)
+  branch accepted convert(w_p,stage_p,used) drop_bad(stage_p)
+block convert(w_c:mutbuf,stage_c:buffer,used_c:usize)
+  held:readbuf = borrow.read(stage_c)
+  converted:usize = call(held,w_c,used_c) {"function":"rfw_convert"}
+  _ = loan.end(held)
+  _ = owner.drop(stage_c)
+  success:u32 = const() {"value":0}
+  ret(success,converted)
+block drop_bad(stage_d:buffer)
+  _ = owner.drop(stage_d)
+  failed:u32 = const() {"value":1}
+  empty:usize = const() {"value":0}
+  ret(failed,empty)
+block allocation_error(stage_no:buffer)
+  _ = owner.drop(stage_no)
+  allocation_code:u32 = const() {"value":4}
+  allocation_extent:usize = const() {"value":0}
+  ret(allocation_code,allocation_extent)
+block bad()
+  bad_code:u32 = const() {"value":1}
+  bad_extent:usize = const() {"value":0}
+  ret(bad_code,bad_extent)
+end
+fn rfw_convert(r:readbuf,w:mutbuf,used:usize) -> (usize) effects(read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,used:usize)
+  zero:usize = const() {"value":0}
+  word:usize = const() {"value":8}
+  tag:u64 = const() {"value":3544385890753596498}
+  schema:u64 = const() {"value":1}
+  flag_at:usize = call(w,zero,tag,word) {"function":"rfv_put"}
+  genesis_at:usize = call(w,flag_at,schema,word) {"function":"rfv_put"}
+  original_genesis:usize = const() {"value":32}
+  hash_size:usize = const() {"value":32}
+  _ = buffer.copy_range(w,r,genesis_at,original_genesis,hash_size)
+  numbers_at:usize = const() {"value":48}
+  number_bytes:usize = const() {"value":24}
+  _ = buffer.copy_range(w,r,numbers_at,word,number_bytes)
+  old_keys:usize = const() {"value":64}
+  new_keys:usize = const() {"value":72}
+  key_bytes:usize = int.sub.checked(used,old_keys)
+  _ = buffer.copy_range(w,r,new_keys,old_keys,key_bytes)
+  converted:usize = int.add.checked(used,word)
+  ret(converted)
+end
+fn rfw_parse_span(r:readbuf,w:mutbuf,first:usize,last:usize) -> (u32,usize) effects(alloc,read,write,trap) entry(entry)
+block entry(r:readbuf,w:mutbuf,first:usize,last:usize)
+  n:usize = buffer.len(r)
+  nonempty:bool = compare.lt(first,last)
+  inside:bool = compare.le(last,n)
+  bounded:bool = bool.and(nonempty,inside)
+  branch bounded length(r,w,first,last) bad()
+block length(r_l:readbuf,w_l:mutbuf,first_l:usize,last_l:usize)
+  size:usize = int.sub.checked(last_l,first_l)
+  maximum:usize = const() {"value":2097152}
+  valid_size:bool = compare.le(size,maximum)
+  branch valid_size allocate(r_l,w_l,first_l,size) bad()
+block allocate(r_a:readbuf,w_a:mutbuf,first_a:usize,size_a:usize)
+  owner:buffer,allocated:bool = buffer.try_new(size_a)
+  branch allocated copy(r_a,w_a,first_a,size_a,owner) allocation_error(owner)
+block copy(r_c:readbuf,w_c:mutbuf,first_c:usize,size_c:usize,owner_c:buffer)
+  target:mutbuf = borrow.mut(owner_c)
+  zero_c:usize = const() {"value":0}
+  _ = buffer.copy_range(target,r_c,zero_c,first_c,size_c)
+  _ = loan.end(target)
+  held:readbuf = borrow.read(owner_c)
+  result:u32,extent:usize = call(held,w_c) {"function":"rfw_parse"}
+  _ = loan.end(held)
+  _ = owner.drop(owner_c)
+  ret(result,extent)
+block allocation_error(owner_no:buffer)
+  _ = owner.drop(owner_no)
+  no_memory:u32 = const() {"value":4}
+  no_size:usize = const() {"value":0}
+  ret(no_memory,no_size)
+block bad()
+  bad_status:u32 = const() {"value":1}
+  bad_extent:usize = const() {"value":0}
+  ret(bad_status,bad_extent)
+end

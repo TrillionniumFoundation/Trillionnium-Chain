@@ -274,22 +274,27 @@ class W1SemanticsAuditTests(unittest.TestCase):
         self.assertIs(qualification['valid_code_zero_control_digest_excluded'], False)
         self.assertIs(qualification['fresh_receipt_cryptographically_verified'], False)
         self.assertIs(self.report['kernel_release_match']['kernel_source_to_binary_rebuilt'], False)
-        # Both preceding source observations remain frozen. The separately
-        # retained Nov14 observation binds the current two-lock correspondence.
+        # Every preceding source observation remains frozen. The separately
+        # retained Dec17 observation binds the current two-lock correspondence.
+        latest_path = 'evidence/pon-w1-qrom-semantics-current-20261217/report.json'
         current_path = 'evidence/pon-w1-qrom-semantics-current-20261114/report.json'
         prior_current_path = 'evidence/pon-w1-qrom-semantics-current-20261109/report.json'
         historical_path = 'evidence/pon-w1-qrom-semantics-20261107/report.json'
+        latest_raw = (ROOT / latest_path).read_bytes()
         current_raw = (ROOT / current_path).read_bytes()
         prior_current_raw = (ROOT / prior_current_path).read_bytes()
         historical_raw = (ROOT / historical_path).read_bytes()
         encoded = (json.dumps(self.report, indent=2, sort_keys=True) + '\n').encode()
+        self.assertEqual(AUDIT.sha256(latest_raw),
+                         'c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14')
         self.assertEqual(AUDIT.sha256(current_raw),
                          '5101f65f58a7bb067654191126fc385780623fb77ff592035bd776777fb8364f')
         self.assertEqual(AUDIT.sha256(prior_current_raw),
                          '129e7b8bc1b6d34ef55acc25bd12cae273bdc65bdeee9649b1b43e214a4e9ebe')
         self.assertEqual(AUDIT.sha256(historical_raw),
                          '66e017dfb3d58206c6372e6ba059ea7991ed7606dcd91e52dd63c73007d0f221')
-        self.assertEqual(encoded, current_raw)
+        self.assertEqual(encoded, latest_raw)
+        self.assertNotEqual(encoded, current_raw)
         self.assertNotEqual(encoded, prior_current_raw)
         self.assertNotEqual(encoded, historical_raw)
         historical = json.loads(historical_raw)
@@ -306,14 +311,20 @@ class W1SemanticsAuditTests(unittest.TestCase):
         historical['provenance']['lock_checks'][0]['sha256'] = (
             '93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b')
         # Compare all JSON values; the audit's in-memory structures include tuples.
-        self.assertEqual(historical, json.loads(encoded))
+        self.assertEqual(historical, json.loads(current_raw))
         prior_current = json.loads(prior_current_raw)
         self.assertEqual(prior_current['provenance']['lock_checks'][0]['sha256'],
                          '9756a0d8cb88c4f0e67f722dad933d30dcbe93d5bb2b6ca2be15f23fd0a3f2ef')
         prior_current['provenance']['lock_checks'][0]['sha256'] = (
             '93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b')
         self.assertEqual((json.dumps(prior_current, indent=2, sort_keys=True) + '\n').encode(),
-                         encoded)
+                         current_raw)
+        # Only host-lock provenance changes from Nov14. The six selected
+        # RISC Zero identities do not establish equivalence of other packages.
+        historical['provenance']['lock_checks'][2]['sha256'] = (
+            'a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853')
+        self.assertEqual(historical, json.loads(encoded))
+        self.assertIs(self.report['provenance']['whole_cargo_graph_verified'], False)
         workflow = (ROOT / '.github/workflows/pon-w1-qrom-closure.yml').read_text()
         # The two explicitly different source jobs have different consumers.
         # Keep the historical byte comparison in its fixed checkout; the current

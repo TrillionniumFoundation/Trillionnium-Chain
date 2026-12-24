@@ -1,0 +1,932 @@
+{
+  "api_json_is_reserialized": true,
+  "auxiliary_sealing_job_not_counted": true,
+  "failed": 9,
+  "fixed_closed_jobs": 18,
+  "jobs": [
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0c29e60-d253-e90e",
+      "launch_nonce": "e7af451c325fc20e9ce8f2395f7c2ed1",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "7f9e0cd6bebc2c00b75015dcabd54bf6bef0f05ce662ccaecc83707a095b487b"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "f373be57e079c2a1cb3c2f666b7307e29651387ac2251da1fd79026c4b1c0ada"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "f02f9f72c2b6406e4e101215840fe8591f79ee0ebd2033d4bd51bc471238937e"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "8203e6e038ec8bd95c21f010079f38044d690fff284c5430b582d59bd9d2a52d"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "8a4d514ce429b354a46e9d4de3c11d2b03d95808e1cff08dd4bf3a943eb2c6ac"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "f34b3b0b59f62bf7c3350b23bfc7e52fc7b1e1fc1416c8e87c781150cd22ecfe"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "8a4d514ce429b354a46e9d4de3c11d2b03d95808e1cff08dd4bf3a943eb2c6ac"
+        }
+      },
+      "request_digest": "49aa997b2b3e8f7941887b7109b20a6eb727b120fb0a86d6fae1f09c6f9db6d3",
+      "scope": "view-r1 preparation: raw versus logical Git index assertion",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 630,
+          "sha256": "eb631a58e683665b414e42395625f2b9ab4e85910475d16f5d26eaaa1dbd4e79"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0c29e60-d253-e90e"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0c3604e-d253-e924",
+      "launch_nonce": "94fa5ab6febbed37c472d759ccfd7496",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "1835ea19a156cf9194f638bae81c2c27c4ea0df5e76d94f9736dcc4b8785864c"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "43eea0e1a1829985cd1ce74692544db5e4b65054c650d71619ba6f10e9b28563"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "cf93629f6c5658097d472925b9f1451479b8f55fccff619f4da5a66bad7623d6"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "5e8751e1747479f645f219104b0dadd7d1bb49989297fe0b28c209c696de0fdd"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "166a993e2d21b8c3f88939933765d5ca2ab46e37ebeda3f2e81c8a81f815d8be"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "3db7d915699a2ebc19b10ed489058ce03024bfc46d628687bc331252cc766121"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "166a993e2d21b8c3f88939933765d5ca2ab46e37ebeda3f2e81c8a81f815d8be"
+        }
+      },
+      "request_digest": "8898a375685f56589bbac3511ad5dbd54041b3a3ccf59d2efb154ef448b95561",
+      "scope": "view-r2 preparation: obsolete workspace count assertion",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 539,
+          "sha256": "d55f8354e8dbb86cb644bdf6d4b40c18cdfe6bce1f0c720b1a7904adbcaa8d09"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0c3604e-d253-e924"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0c500ea-d253-e960",
+      "launch_nonce": "0b15be6b021393cad0459ac7b30e3d81",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "753dbff01529595a02ae7dfda5ff3c1dd2bfa1ab637849b1c913ba7aaf76eb48"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "03892649e6788a0c605541d3a03d3743c1544e2a7efe9ba29ac77938dd2db1a4"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "9fb911e6f41a0e1e301a9a7bc9fbf69fcfae484dd4255819f4836cc0f55fa2a7"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "369cd7e5c6a211194f6c8891d038bd87eb827a156c5c18e8eecf619e4fba227e"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "8b2a5c8af518a167b4e4d64a07c40184b6df4facf1c8f6642e9ae3bd001ca06e"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "d9811340715ff19f9569593ce415b2fdb77a91db2c90becc2412d7a276ac8b39"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "8b2a5c8af518a167b4e4d64a07c40184b6df4facf1c8f6642e9ae3bd001ca06e"
+        }
+      },
+      "request_digest": "3d25aecc3c4d65d8ab55ddb26e2ed4311dcf9b7f2a136d4b25f7358c6e85b4c0",
+      "scope": "view-r3 preparation: no-lazy-fetch missing original Git blob",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 1132,
+          "sha256": "00cefa30ee6c5db8071bc8ab9890c6118675909c5dcb3a02fafe015903a870f8"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0c500ea-d253-e960"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0c79ca8-d253-e9a8",
+      "launch_nonce": "dfe333f9c196d3e9b0005284fa78c209",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "f1ea86cf15af1f30206e77617763539bb53e59eb34f7a20d3550d88e2c8c4754"
+        },
+        "exit.json": {
+          "bytes": 502,
+          "sha256": "5ba910f0423721289050b7e6badf0c38084be3a7a3b3f99531dff6e4180964ce"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "8abd901e02f3a9edd1e730ddbc8269b7118eea31faaa1e66986d4e1bd71b0ac7"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "3a246bc27e9f1b7be420ace3f23598c33a96702bd3c1e7a0d2d727a5c679285b"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "efc82bd4b84f1190d0067faeecd440c3d8a90fc78bbd92420d7d4ce4c3be7103"
+        },
+        "request.json": {
+          "bytes": 4417,
+          "sha256": "25376e686b060ed8a76662a3f6b0ee6130c9073104166125a82730d4d4f0d639"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "efc82bd4b84f1190d0067faeecd440c3d8a90fc78bbd92420d7d4ce4c3be7103"
+        }
+      },
+      "request_digest": "52a7b3005342b14b510d2551f52563ff0ab381be8f06b41d690532c0f0ad1117",
+      "scope": "read-only exact missing object inventory",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 11112,
+          "sha256": "fc41545c59a25c49960928c59d1185e73071739998891d367be49cbdda5ed887"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0c79ca8-d253-e9a8"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0cb1bd9-d253-ea1c",
+      "launch_nonce": "7d91f8cbb8411f5cfa0ddee0baff7c72",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "2c1399958c6e6e8c50c86c04ac910ab9fddde56ff3ad074e9a9b42531da372e3"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "80c6a8ad61e9e932b0799f0dece2afe4639361823009749dd940d334c92f0216"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "35da49c3a19f2f99be16f87095d1c5c87de794d67c5ce7bb49d67865d50d3162"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "b53c05e2731eec8da716a06e5fbdc0e2f90091273b6637e5ec4ff4a99a8d3c84"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "d0b78306a9d139c279cf21310a6acfeb0ec4283d5d443509828852bef5cd44dd"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "1e5f5fcdebe7b20cf8112d4a9cc3c936690a0c28ee7174693e1430ac8d78395b"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "d0b78306a9d139c279cf21310a6acfeb0ec4283d5d443509828852bef5cd44dd"
+        }
+      },
+      "request_digest": "6d9fa074a4343e8be8b37bad292618305da9a8fc33777d22c5a126a395187fcf",
+      "scope": "view-r4 preparation: ordinary source permission whitelist",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 536,
+          "sha256": "577ad012d5a1925249433844b5553b3edda5a7801eefe0146aa53ec5c6bec12d"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0cb1bd9-d253-ea1c"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0ccf2c3-d253-ea5e",
+      "launch_nonce": "d4ba58d8b8b62e38fd8a5a34cc7c629b",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "e382a6c44a46867b08e385f54b3a26cdaed5e7dcdafa338d29e8f7af26ca5f91"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "afc1f679857e6126fa548b9bc257a34a912f8e3781391996bf1c3d352a302bf5"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "ccb8553d47a4d67e6ac8ef0778858051fe38d986cc5ddb0f00b475d4d59f9e62"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "a8978166cac78fd8212a29580b32d9c171dfbd9f39c244ec09aa0eacf73d435d"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "32a5cccbc4f3e7ee2c885d815681fcee681cae0c2bc2aecc49ff4bc1e85e449b"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "b489b218812dbb0de19d25949dc9a3221c9eeec9de851d77ecb88c6d96660575"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "32a5cccbc4f3e7ee2c885d815681fcee681cae0c2bc2aecc49ff4bc1e85e449b"
+        }
+      },
+      "request_digest": "a0e7d5a82a4354738bc20ab1344b7012e728d57c947824b5cec766b8d1cf71f3",
+      "scope": "view-r5 preparation: missing original Python import",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 1279,
+          "sha256": "ebcc91550e288897a326cb755faeda280fc6aa7148920169df8fcc36b6031a13"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0ccf2c3-d253-ea5e"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0cef2cc-d253-ea98",
+      "launch_nonce": "229a81849935652dcdaea90dca4896d5",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "a84a63120941127557711f6a47f5c94c341019bd02e91d42831c64307fc6d389"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "aaf91abe9ef06a357ca9a0371224d8f3b62d53449c3fdf7479a5603456285b75"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "0bdbfd0e834fd61024f1012c3e592fee927d1cc0bbb87315e137bbae20644994"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "3846d278ec6d5f99225351011890ef4de7108d22618207e9207c1f0149d25fc9"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "72d895108167490d1aac25b39d79e4df7d5761f6b4a5ba048c71ebead1d579a2"
+        },
+        "request.json": {
+          "bytes": 5133,
+          "sha256": "b899423b75a357ab2e790c7871920e312708cb50ef882a75dd16fd987477a334"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "72d895108167490d1aac25b39d79e4df7d5761f6b4a5ba048c71ebead1d579a2"
+        }
+      },
+      "request_digest": "0c2bf915a6456ed9cfe331a67f1163e321578770271fce3ac45e8b3d3c9d4c79",
+      "scope": "read-only original Python import closure",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 298,
+          "sha256": "88fa4339a581d3aa062b01418a1e8d4f9afe4c31a37777e6298bae411c6f09c8"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0cef2cc-d253-ea98"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0cfeeac-d253-eaaa",
+      "launch_nonce": "405141ed884146f1214ab30a93df8ff9",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "02dd08d1db4e7da4954d1308c4e31061c5d49b1329267e780c239ba51de23b96"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "9c64393bb61bcab3341af4cfebc6ad78cf930f3a697ed6c1b15104a37648dc83"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "23a34fc26e53d0311593d74d9e92c4943e95a38e16de14a968e652838e678330"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "b5203074308b2a5260e27807a2188d7c23fe601497b62e94cc0d7918a76c8dc0"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "3a890316a62e1e2b7bb78f732ea65e0bf59c1b45b2e67ff792592da0059d4f7f"
+        },
+        "request.json": {
+          "bytes": 5985,
+          "sha256": "f78cc5f070768bdc887f4b6d7611bbf5b6c9679e5734bffed5e0f1a4bccba56d"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "3a890316a62e1e2b7bb78f732ea65e0bf59c1b45b2e67ff792592da0059d4f7f"
+        }
+      },
+      "request_digest": "3edf0065882b41d059097e537ae9bfb2f01159196d89772c58cdd09e8640212a",
+      "scope": "original TaskLock producer: old audit 28 versus current 29 refusal",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 324,
+          "sha256": "95de87726ddcad80aa79ffe73f6bd1014318a5aa6d5cabea70f9e18b059c73ae"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0cfeeac-d253-eaaa"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0d18320-d253-ead0",
+      "launch_nonce": "e2271e790bcaf16f2d216f62191cf1e2",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "ffc8e950deefba81e60e9970af6417d37eef34998cb872b2588b3a36e975cd48"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "0faf059606a6ce5a9225c935aea8970f1cea89c79df26bccba0eda3636ce4888"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "9e48a84fca9d94cb8f0e9af08329a8c4315fbf9978ee2808ad3ba106df6a135e"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "2a7219977a85bc89fec62d7d564f8f72312d83245bdaa26f89b017899d93f4d2"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "36c1640d9306952a91bc0a3a1b065d886725c045b6083d938e3032e243cb0439"
+        },
+        "request.json": {
+          "bytes": 1399,
+          "sha256": "e122a665acdb25c31d79f548c966a1497ea1302c01fa1295d77c55f94e1d56d8"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "36c1640d9306952a91bc0a3a1b065d886725c045b6083d938e3032e243cb0439"
+        }
+      },
+      "request_digest": "19f51ce191d530a1c95f7f5f8cf79ccafc3e4d5c9a62266158d1fb40e76b5433",
+      "scope": "read-only six audit helper callsite inventory",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 713,
+          "sha256": "b40a69ae74ec868ea321d228f7cc1168650b4176e9ba65e84e488febf3fbb607"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0d18320-d253-ead0"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0d6d379-d253-eb50",
+      "launch_nonce": "c56b2a5a1e8ee33862a691801da1d7b8",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "192f88717f83efdb54002b163d46ac58cb98966f1d0c34681b531136170e1296"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "5e6ca61eb5a3ea5115a0ffe253069deb63a62ceec48660fb83a6a5c8892c1c13"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "18afdb5f8e70d6be7353ecb4bc9688f8c4398bad4b730a99535a4f460922b23f"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "e582f8ef49d5728e69e8cde5ba68520d09d0389d67afac109e1a2a13fb67d995"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "fd524fd046b68e512698b82bc0e734ea2a876d01e9e06c8a4ac6d06919905ddf"
+        },
+        "request.json": {
+          "bytes": 8293,
+          "sha256": "4db793790eb6466823a2e1d454d8b82ba58f125c4093e58da602ed5c727904c0"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "fd524fd046b68e512698b82bc0e734ea2a876d01e9e06c8a4ac6d06919905ddf"
+        }
+      },
+      "request_digest": "01591515d867c48e738cc9acb127c0eee074858f6862364f71c0eb264241763c",
+      "scope": "named-audit adapter definitions and inverse preparation",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 1460,
+          "sha256": "9b17db0ebf180d52f780828526546219c5d635891d791fd6b36cae1957db3529"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0d6d379-d253-eb50"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0dcf691-d253-ec09",
+      "launch_nonce": "c4a7dad6bc224a7aa11770611f4ce8c2",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "9d2de75acae94199567f42ea2ed36957a2d780a193486eca000dcc2795275b88"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "b6d7bc5fcd419332916fba8635bedb2059c9a3493254b4946dee2128edee760d"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "da1b31d865527cf207b6e3b74559ca7b2090512f30babab3af5d3141663e5093"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "1f5b892f6c56e1dd700f0a71009f3a1c18d7abaa4cc2c9a24910ce455d570bd6"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "75ebe454f5aad4bc185a1da1af115ef09c664751c62e073cfe0ffdcfaa6dc50d"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "3b9cada0bcea9fb5cd19e9d28fb456ed292b6075f0397e032ddc96207d9ede3d"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "75ebe454f5aad4bc185a1da1af115ef09c664751c62e073cfe0ffdcfaa6dc50d"
+        }
+      },
+      "request_digest": "f398155da11455fe0a92587f59634e3d4e2ebdb1ba0f57e17267371cb82f62b9",
+      "scope": "adapted view preparation: missing registry presence inputs",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 1031,
+          "sha256": "ab3cee592ef9c2ba91cc394d7f581c2337a733d044b9e7c0af301ec8a829038b"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0dcf691-d253-ec09"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0dfe9e3-d253-ecb4",
+      "launch_nonce": "ae01d820a6ead3343ce999e8de6ec6cc",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "ee7e12388b1538f00e7bf376bd40831c8346f346daa85884aff29142bd5a08d4"
+        },
+        "exit.json": {
+          "bytes": 504,
+          "sha256": "d8187e081d6c1620a43e9c88e49220c949f98b39912950126fd7227bc7717d27"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "0fee2d9fedce83c090f48e0148d5cad3c2916bd24503d259d395d71471827135"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "82e2acd22ea3e7da882609153ae850aa99d7396f165be3c5cf4f2e6914ddeb71"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "db4bcc6a15a0ca219af274833801d8f47000ec6e8dc25accec914b407877a47e"
+        },
+        "request.json": {
+          "bytes": 1581,
+          "sha256": "21e4de75f0cc543b2e990d489dd9405acaf9ffb5de96d5bac3f5627324f05b1c"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "db4bcc6a15a0ca219af274833801d8f47000ec6e8dc25accec914b407877a47e"
+        }
+      },
+      "request_digest": "3ec6f56186fd02f30ad011a105a48e20de96dc216cecfc5dd1e3c618b3329d3a",
+      "scope": "read-only registry presence input inventory",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 290072,
+          "sha256": "b7c81b1b5d17d379b056bc8823e2320f8e5cc6613531f07c1ffa5a25d9748f15"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0dfe9e3-d253-ecb4"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0e1abab-d253-ecfc",
+      "launch_nonce": "a5d98cdb37a237e536a4bb317f0b45ce",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "9d5aa9986acbca6c447dbe97f56494a8c937afaf5c9075954b5b4fbf709c7e19"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "d23e3de3d3473e01d5ed2bfb225f6a3173363ed182a04a3beaafac1212da9770"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "35c07459b5e999a27bea54fe84fe6a6d024e55e17a4b563d893004dca193ac43"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "72515d0407af39d1a5f8473c18cc46c9aaa4a6c31b00d1f85bc4db358545dc0b"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "4f543d15c33eb6194e5280036b0daf9d20d4a73a667b33314708f032f028c23c"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "8deda0a4318ec2ff658a862f8bbb02415dde9761f862f25cea76c4387f76347d"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "4f543d15c33eb6194e5280036b0daf9d20d4a73a667b33314708f032f028c23c"
+        }
+      },
+      "request_digest": "0b7441abf00f01702830807adffb780b934a9544184d676b86b20ff03e68d9fb",
+      "scope": "current source-domain preparation: retained ingress provenance refusal",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 1031,
+          "sha256": "80f183d48d6ee3e5e7314134f3cc00ceaa4e9e1de27b71fd5a6b36a7acea7185"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0e1abab-d253-ecfc"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0e37cb6-d253-ed41",
+      "launch_nonce": "dac64ebdd06788d6ed461e8e8c6b74e5",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "d49dd516b0a6d473e6d0975d73a760b7a2d0603a4bf750623fc19a7672994fb7"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "3681d17b2e6e9f2b9c559f6bfaecdf9d193de07393838fdb35bbc4dcd9461cd7"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "1356b6b6224f5a1f6fc40556ed79e538038d1445530e0fb492cb026f6fba34df"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "82c278c3c9fc69cd5cf2fb3c6a8766a81b3a7954ef1f0a14dcbd1e52d4b5beb8"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "88a4832792bef09e02f0569a4d995f67d1cffd4cf0e6d71a8a0e6722b3151027"
+        },
+        "request.json": {
+          "bytes": 3729,
+          "sha256": "bdc1429b4cd74b5cbfcccaddcc9afd32451f0b296542494876b03ab00164b6a3"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "88a4832792bef09e02f0569a4d995f67d1cffd4cf0e6d71a8a0e6722b3151027"
+        }
+      },
+      "request_digest": "8149160ff71fb648e373d92d47f8ef420395bb667271966e8416244532f1e344",
+      "scope": "original ingress regeneration observation, no native execution",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 422,
+          "sha256": "ac2995d7de92d045f6f73f7d8c47891765e0308d71459118591365f83a7fcb7a"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0e37cb6-d253-ed41"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0e6c928-d253-edd6",
+      "launch_nonce": "0539c29443ccfdc43c90579d3695bcc7",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "a3fddd958625ebf66492bf02d044a65de961513f2b82c16d7e2948f157d5190b"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "5bcfbacb0ebdfb47c55b3f5ca9352a36f7ed2518c4b8d8c0a95dc3fcbb35154f"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "d8283c573a6dc98eb15c39128f7164faab8268afa4dd8479c84ae78218dc1ebc"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "cbea6b57f5f55a5b091085d09d0a34fd79506e974e6eb1b8bb4b95771311f7a9"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "38b9c3fd90afc451b8e5d9ee90ecc49fb6fe6d6413b09152d879f90945cf3487"
+        },
+        "request.json": {
+          "bytes": 1592,
+          "sha256": "3d45aa116fd42fc7e6f79698117c77aa14f437266cf7d8b19981d046f2ed52bf"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "38b9c3fd90afc451b8e5d9ee90ecc49fb6fe6d6413b09152d879f90945cf3487"
+        }
+      },
+      "request_digest": "8ed15f1d421e08b1bbaf0d28d628866b84f3c3b457b7ca155467d302682a1e2b",
+      "scope": "current ingress adapter syntax/inverse preparation only",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 438,
+          "sha256": "bedba80ef9c194cc66b96ab130c6dcf454d85d548a8f4ea15b5a146b720b68e1"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0e6c928-d253-edd6"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 1,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0e8fddf-d253-ee41",
+      "launch_nonce": "258e7fc5cae09ebb6eae4e0e26bb9048",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "216a5b90e6af99fe17a75646c8ff6d6530dc23f6dbf86f40c48fdfa3720df1d3"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "3ffeddfec2d4283d4865e6779adee985bcb89243754ec6185da8440b4675ed83"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "2020b6655387594ad97fa37fced31488b4c89abd8da0ae36cabb387c41b6ec92"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "e3bb7f6734d668a43c6ab332dd12d271b20e81c93108524b90611aa80f7b5e38"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "9e996e50d16eef4642a3c13714fb6a1b2c22e276f131ac26e75230f682598839"
+        },
+        "request.json": {
+          "bytes": 1863,
+          "sha256": "50c4948930c32cc415e6c8426fb0a4cbb2a2f417442066a4ca4f2d87ab1fccf5"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "9e996e50d16eef4642a3c13714fb6a1b2c22e276f131ac26e75230f682598839"
+        }
+      },
+      "request_digest": "18231d23501f661bb24ab1142d7b32c9f502d2412ab4f1215beac383695e2c0c",
+      "scope": "actual four-producer attempt refused by original localized readelf predicate",
+      "state": "failed",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 425,
+          "sha256": "d1c3b0e4d0bce0025d9851f7a9dc3fffd948233cb70cc4186722a5740944fd74"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0e8fddf-d253-ee41"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0ec3598-d253-eed5",
+      "launch_nonce": "95ebddc9e5a0505691373024e1f191e9",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "09f9778e8ce078d0d3030dfa5d46537a552c8089ddcb328d8776daa74323ba0e"
+        },
+        "exit.json": {
+          "bytes": 498,
+          "sha256": "c1f77a53a9144c308b85b3f62e66b02d5593c67a24478b6aade94972db5a2cfe"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "09afe72771143d8c3144695f2d077766af720b9d6d1b0221e5b9638ebe53f60e"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "4a044de5b83fed69bdda14518c47c6f825429537c97f752eb4bb7fd5792d1bec"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "f5b2f17b33c59b77178dfca4e73acbd95309ba3d25e88a60642053175bf2f787"
+        },
+        "request.json": {
+          "bytes": 4894,
+          "sha256": "a2b2ac37c54dae00604a7dfa6cd9bebdd2978bffe1f24e97e6e4cc50e1b94d22"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "f5b2f17b33c59b77178dfca4e73acbd95309ba3d25e88a60642053175bf2f787"
+        }
+      },
+      "request_digest": "bb7a4cbeb8c19337ae055fa4d1e28f40260c0618f986077a5472927f6aaf6d08",
+      "scope": "external assembly and readelf locale observation, no image execution",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 412,
+          "sha256": "679e17aa86b5f1a259ab9d488da456572725d14bc0e30dcf72cb2c3f1ff3a65c"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0ec3598-d253-eed5"
+    },
+    {
+      "api_streams_equal_actual_logs": true,
+      "exit_code": 0,
+      "exit_witness_verified": true,
+      "job_id": "1a2a0edb7cb-d253-ef06",
+      "launch_nonce": "516a7d727168f86ca126dff4eb151b18",
+      "raw_metadata": {
+        "child.json": {
+          "bytes": 118,
+          "sha256": "b441f89efc1224d592dc30d77e0a9026162c9d4dd2983f7e26944b5ed5e72f55"
+        },
+        "exit.json": {
+          "bytes": 500,
+          "sha256": "e2ef6cd9111cb706a75e67487f0a5ee55e271bd003f57c0c955d02d352018423"
+        },
+        "exit.witness.json": {
+          "bytes": 207,
+          "sha256": "b5a325b37a36de1b60249494a3efc8144f388fb460a206d0b97aa820292b01dd"
+        },
+        "launch.json": {
+          "bytes": 96,
+          "sha256": "b54f9a0aec4c723f7abee94a5f0417501f2dd0b77a409e08960de16b7b0b185b"
+        },
+        "owner-intent.json": {
+          "bytes": 332,
+          "sha256": "5e05b1136da18306d7b754c8f87a0152bb53afff91454f5d86ce902684123ae6"
+        },
+        "request.json": {
+          "bytes": 1908,
+          "sha256": "eeeaa6e8f73c0d48eba42f787e6a196c45167dddc08f56d08e5d257bda3ead9c"
+        },
+        "started.json": {
+          "bytes": 332,
+          "sha256": "5e05b1136da18306d7b754c8f87a0152bb53afff91454f5d86ce902684123ae6"
+        }
+      },
+      "request_digest": "c922c9f7811609018b4a029045818b596e81769a447fed7b931e594aeabfdf7d",
+      "scope": "actual four-producer production with fixed process C locale",
+      "state": "succeeded",
+      "streams": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 2620,
+          "sha256": "7b652b17693e1b2210172e0b59f98bfb01287f22f8bc014abbd9d8bf6623bb2b"
+        }
+      },
+      "unit": "hepta-runtime-job-1a2a0edb7cb-d253-ef06"
+    }
+  ],
+  "metadata_and_stream_bytes_are_exact": true,
+  "raw_metadata_files": 126,
+  "raw_stream_files": 36,
+  "schema": "trnm.worker-current-profiles.producer-runtime-evidence.v1",
+  "succeeded": 9,
+  "unknown": 0
+}

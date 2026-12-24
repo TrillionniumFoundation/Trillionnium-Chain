@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 145994356,
+    "sha256": "b66962569a99dcee8eab0886a9241d7fa919e104badddc306f7965a026ba2ed1"
+  },
+  "ordered_parts": [
+    {
+      "bytes": 67108864,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part001",
+      "sha256": "8296b0d2153e05928716c54f128c0341a4f190da75abf0e2cf48c3a2939cf95a"
+    },
+    {
+      "bytes": 67108864,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part002",
+      "sha256": "7d3821330933b9b2ba7b8bf6e4eb1f37f1bf7505a3b3f6da9337f82d33a0ccb0"
+    },
+    {
+      "bytes": 11776628,
+      "name": "worker-journal-append-source-and-evidence-v1.tar.xz.part003",
+      "sha256": "1b30763d025c4c49ce88ba966d52d775efcddec2f16fa8cb6e9878cbb164bc8b"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "actual_native_calls": 664,
+  "actual_socket_outcomes_qualified": false,
+  "all_error_domains_qualified": false,
+  "cases_per_backend": 332,
+  "corpus_sha256": "3099a65b6d5b3c64662cf3ed00c519352f42de238906f191773a32dfae7a33a0",
+  "deadline_performance_closed": false,
+  "evidence": {
+    "direct/build.json": {
+      "bytes": 6525,
+      "sha256": "7dfc2a44c833ed72a6a29758f3929701d7350552966c1016150c0c13b919319c"
+    },
+    "direct/decision.so": {
+      "bytes": 91832,
+      "sha256": "6384734b86c15698fb2edf77ace610f1fdbaa3dcd34c45028c9eb678bedd5e6f"
+    },
+    "direct/observations.json": {
+      "bytes": 4149230,
+      "sha256": "de0cb1ffd5b5e67d270f196dbefcc36bc569024100ec85f5a0cec3086dffb774"
+    },
+    "selfhost/build.json": {
+      "bytes": 2002,
+      "sha256": "2b458de60fe8df65ddc9bd27ee4fff5b440a59e5e8d07d12b88129906cdacc56"
+    },
+    "selfhost/decision.so": {
+      "bytes": 90984,
+      "sha256": "8705c6b41a08a665be39af0be13b9a139c75271ac64f44fe0706526fa0499376"
+    },
+    "selfhost/observations.json": {
+      "bytes": 4149230,
+      "sha256": "de0cb1ffd5b5e67d270f196dbefcc36bc569024100ec85f5a0cec3086dffb774"
+    },
+    "source-after.json": {
+      "bytes": 3050,
+      "sha256": "e68679be6b37ae4778f4a31202ae0d369c7f75dadf0773209696968320943c74"
+    },
+    "source-before.json": {
+      "bytes": 3050,
+      "sha256": "e68679be6b37ae4778f4a31202ae0d369c7f75dadf0773209696968320943c74"
+    },
+    "tests.log": {
+      "bytes": 1426,
+      "sha256": "cddb75dcc32e3da771a3348e753067935363424e1c94660265575f297ae9e03a"
+    }
+  },
+  "fresh_native_builds": true,
+  "full_original_constructor_retired": false,
+  "host_business_decision_proxy": false,
+  "host_crypto_callbacks": 0,
+  "native_images": {
+    "direct": {
+      "bytes": 91832,
+      "sha256": "6384734b86c15698fb2edf77ace610f1fdbaa3dcd34c45028c9eb678bedd5e6f"
+    },
+    "selfhost": {
+      "bytes": 90984,
+      "sha256": "8705c6b41a08a665be39af0be13b9a139c75271ac64f44fe0706526fa0499376"
+    }
+  },
+  "original_rust_differential_executed": false,
+  "owned_adapter_integrated": false,
+  "previous_images_or_results_reused": false,
+  "production_activation": false,
+  "same_inputs_and_results_across_backends": true,
+  "schema": "trnm.generation-witness-physical-result-unit.v23",
+  "scope": "independent-typed-physical-decision-unit",
+  "seconds": 2.1671554630001992,
+  "source_unchanged": true,
+  "status": "TYPED_PHYSICAL_DECISION_UNIT_PASS",
+  "test_errors": 0,
+  "test_failures": 0,
+  "test_skips": 0,
+  "tests_run": 6,
+  "whole_chain_native": false
+}

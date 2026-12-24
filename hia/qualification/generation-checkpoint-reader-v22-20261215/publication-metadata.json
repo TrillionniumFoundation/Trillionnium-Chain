@@ -1,0 +1,33 @@
+{
+  "actual_counts": {
+    "actual_invalid_history_refusals": 4,
+    "actual_native_checkpoint_reads": 12,
+    "actual_original_checkpoint_calls": 6,
+    "actual_same_path_history_changes_observed": 6,
+    "actual_valid_checkpoints": 8
+  },
+  "explicit_uncommitted_source_overlay": true,
+  "mutation_coordinator_qualified": false,
+  "native_images": {
+    "direct": {
+      "bytes": 2413016,
+      "sha256": "f808b5b220f2edc66c1d96ae2ac83656de613fb00ae8ad73688458205ba8f3de"
+    },
+    "selfhost": {
+      "bytes": 2390312,
+      "sha256": "6d663060eb85453b90491488fa42ad25ee1e790d4feb6b234c1ca2ef7551a69c"
+    }
+  },
+  "original_head": "44741f8fbd3315f1a2abdc567d715149cbdac898",
+  "original_native_calls_precede_oracle": true,
+  "original_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+  "original_source_files": 1754,
+  "producer_base_commit": "b2f1a3cbc9fa10c843239175f0d11c17fd96bcf5",
+  "qualification_source_root": "/workspace/scratch/ceb08145d1de/Trillionnium-Chain-publication",
+  "qualified_source_files_equal_at_publication": 187,
+  "retired_original_packages": 0,
+  "schema": "trnm.generation-checkpoint-publication.v22",
+  "source_identities_copied_to_future_commit_without_relabeling_execution": true,
+  "whole_chain_gates_open": 9,
+  "whole_chain_native": false
+}

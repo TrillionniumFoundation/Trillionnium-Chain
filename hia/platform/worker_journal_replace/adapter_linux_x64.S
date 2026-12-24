@@ -1,0 +1,263 @@
+/* Complete replace<MessageIngressRecord> composition. HIA owns all typed
+ * JSON encoding and SHA-256 comparison. Ordinary ABI and OS owner calls
+ * preserve encode -> snapshot lock -> read -> compare -> atomic write. */
+.intel_syntax noprefix
+.text
+.include "owner_offsets.inc"
+.set WJR_STDIO,0x100000000
+.set WJR_SEMANTIC,0x300000000
+.set WJR_ABI,0x400000000
+.set WJR_ALLOCATION,0x500000000
+.set WJR_INTERNAL,0x800000000
+.set WJR_MAGIC,0x00314c50524a5754
+.macro WJR_SAVE amount
+ push rbx
+ push rbp
+ push r12
+ push r13
+ push r14
+ push r15
+ sub rsp,\amount
+.endm
+.macro WJR_RESTORE amount
+ add rsp,\amount
+ pop r15
+ pop r14
+ pop r13
+ pop r12
+ pop rbp
+ pop rbx
+ ret
+.endm
+
+/* Expected is32 live bytes, result is80 live bytes. Caller spans disjoint. */
+.globl trnm_worker_journal_replace_v1
+.type trnm_worker_journal_replace_v1,@function
+trnm_worker_journal_replace_v1:
+ test r8,r8
+ jz wjr_bad_abi
+ test r9,r9
+ jz wjr_bad_abi
+ test rsi,rsi
+ js wjr_bad_abi
+ test rcx,rcx
+ js wjr_bad_abi
+ test rdi,rdi
+ jnz wjr_path_ok
+ test rsi,rsi
+ jnz wjr_bad_abi
+wjr_path_ok:
+ test rdx,rdx
+ jnz wjr_wire_ok
+ test rcx,rcx
+ jnz wjr_bad_abi
+wjr_wire_ok:
+ WJR_SAVE 1544
+ mov [rsp],rdi
+ mov [rsp+8],rsi
+ mov [rsp+16],rdx
+ mov [rsp+24],rcx
+ mov [rsp+32],r8
+ mov [rsp+40],r9
+ mov qword ptr [rsp+48],0
+ mov qword ptr [rsp+56],0
+ mov qword ptr [rsp+64],0
+ mov qword ptr [rsp+72],0
+ mov rdi,r9
+ xor eax,eax
+ mov ecx,10
+ cld
+ rep stosq
+ movabs rax,WJR_MAGIC
+ mov [r9],rax
+ mov qword ptr [r9+40],1
+ /* Entire measurement/refusal precedes allocation and filesystem effects. */
+ mov rdi,[rsp+16]
+ mov rsi,[rsp+24]
+ lea rdx,[rsp+256]
+ xor ecx,ecx
+ lea r8,[rsp+128]
+ mov r9d,128
+ call wjr_encode
+ test rax,rax
+ jz wjr_encoded
+ mov edx,0xfffffffe
+ cmp rax,rdx
+ jne wjr_encode_error
+ mov rsi,[rsp+136]
+ test rsi,rsi
+ jz wjr_internal_error
+ cmp rsi,67108864
+ ja wjr_internal_error
+ mov [rsp+72],rsi
+ xor edi,edi
+ mov edx,3
+ mov r10d,0x22
+ mov r8,-1
+ xor r9d,r9d
+ mov eax,9
+ syscall
+ cmp rax,-4095
+ jae wjr_allocation_errno
+ mov [rsp+64],rax
+ mov rdi,[rsp+16]
+ mov rsi,[rsp+24]
+ mov rdx,rax
+ mov rcx,[rsp+72]
+ lea r8,[rsp+128]
+ mov r9d,128
+ call wjr_encode
+ cmp rax,[rsp+72]
+ jne wjr_internal_error
+wjr_encoded:
+ mov rdi,[rsp+40]
+ mov rax,[rsp+72]
+ mov [rdi+8],rax
+ mov qword ptr [rdi+40],2
+ mov rdi,[rsp]
+ mov rsi,[rsp+8]
+ lea rdx,[rsp+48]
+ call wjr_snapshot_lock
+ test rax,rax
+ jnz wjr_finish
+ mov rdi,[rsp+40]
+ mov qword ptr [rdi+40],3
+ mov rdi,[rsp]
+ mov rsi,[rsp+8]
+ lea rdx,[rsp+56]
+ lea rcx,[rsp+104]
+ call wjr_read_raw
+ test rax,rax
+ jz wjr_view
+ movabs rdx,0x600000000
+ cmp rax,rdx
+ jne wjr_finish
+ mov rdi,[rsp+40]
+ mov rdx,[rsp+104]
+ mov [rdi+24],rdx
+ mov rdx,[rsp+112]
+ mov [rdi+32],rdx
+ jmp wjr_finish
+wjr_view:
+ mov rdi,[rsp+56]
+ lea rsi,[rsp+80]
+ lea rdx,[rsp+88]
+ call wjr_read_view
+ test rax,rax
+ jnz wjr_finish
+ mov rdi,[rsp+40]
+ mov rax,[rsp+88]
+ mov [rdi+16],rax
+ mov qword ptr [rdi+40],4
+ mov rsi,[rsp+32]
+ lea rdi,[rsp+256]
+ mov ecx,4
+ cld
+ rep movsq
+ mov rdi,[rsp+80]
+ mov rsi,[rsp+88]
+ lea rdx,[rsp+256]
+ mov ecx,64
+ lea r8,[rsp+320]
+ mov r9d,1208
+ call wjr_digest
+ mov r12,rax
+ mov rdi,[rsp+40]
+ add rdi,48
+ lea rsi,[rsp+288]
+ mov ecx,4
+ cld
+ rep movsq
+ cmp r12,1
+ je wjr_stale
+ test r12,r12
+ jnz wjr_internal_error
+ mov rdi,[rsp+40]
+ mov qword ptr [rdi+40],5
+ mov rdi,[rsp]
+ mov rsi,[rsp+8]
+ mov rdx,[rsp+64]
+ mov rcx,[rsp+72]
+ call trnm_worker_journal_atomic_write_v1
+ test rax,rax
+ jnz wjr_finish
+ mov rdi,[rsp+40]
+ mov qword ptr [rdi+40],6
+ jmp wjr_finish
+wjr_stale:
+ movabs rax,WJR_SEMANTIC+15
+ jmp wjr_finish
+wjr_encode_error:
+ mov edx,0xfffffffd
+ cmp rax,rdx
+ je wjr_record_capacity
+ mov edx,0xfffffffc
+ cmp rax,rdx
+ je wjr_byte_capacity
+ mov edx,0xffffffff
+ cmp rax,rdx
+ jne wjr_internal_error
+ movabs rax,WJR_ABI+1
+ jmp wjr_finish
+wjr_record_capacity:
+ movabs rax,WJR_SEMANTIC+10
+ jmp wjr_finish
+wjr_byte_capacity:
+ movabs rax,WJR_SEMANTIC+8
+ jmp wjr_finish
+wjr_allocation_errno:
+ neg rax
+ movabs rdx,WJR_ALLOCATION
+ or rax,rdx
+ jmp wjr_finish
+wjr_internal_error:
+ movabs rax,WJR_INTERNAL+65539
+wjr_finish:
+ mov [rsp+96],rax
+ /* Original drops preserve the primary Result. */
+ mov rdi,[rsp+56]
+ test rdi,rdi
+ jz wjr_drop_lock
+ call wjr_read_release
+wjr_drop_lock:
+ mov rdi,[rsp+48]
+ test rdi,rdi
+ jz wjr_drop_encoded
+ call wjr_snapshot_release
+wjr_drop_encoded:
+ mov rdi,[rsp+64]
+ test rdi,rdi
+ jz wjr_return
+ mov rsi,[rsp+72]
+ mov eax,11
+ syscall
+wjr_return:
+ mov rax,[rsp+96]
+ WJR_RESTORE 1544
+.size trnm_worker_journal_replace_v1,.-trnm_worker_journal_replace_v1
+wjr_bad_abi:
+ movabs rax,WJR_ABI
+ ret
+
+.include "normal_linux_x64.inc"
+/* Lock head shares the writer's exact file image/state. */
+.section .wjl_rx,"ax",@progbits
+.balign 4096
+.globl wjr_lock_image
+.hidden wjr_lock_image
+wjr_lock_image:
+.incbin "lock-image.head"
+/* Raw acquisition retains its own qualified reader/file image. */
+.section .wjr_read_rx,"ax",@progbits
+.balign 4096
+.globl wjr_reader_image
+.hidden wjr_reader_image
+wjr_reader_image:
+.incbin "reader-image.rx"
+.section .wjr_read_rw,"aw",@progbits
+.balign 4096
+.globl wjr_reader_state
+.hidden wjr_reader_state
+wjr_reader_state:
+.incbin "reader-image.rw"
+.section .note.GNU-stack,"",@progbits

@@ -17,9 +17,45 @@ pub type Hash = [u8; 32];
 pub type Result<T> = std::result::Result<T, NativeBudgetErrorV1>;
 pub const NAMESPACE: &str = "pon-native-owner-w1-generation-budget-v2";
 pub const PROFILE: &str = "trnm-w1-risc0-3.0.6-poseidon2-join-v2";
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_checkpoint_v45;
+#[cfg(feature = "hia-generation-dispatch-native")]
+mod native_dispatch_v40;
+#[cfg(any(
+    feature = "hia-generation-prepare-native",
+    feature = "hia-generation-local-mutation-native"
+))]
+mod native_error_v32;
+#[cfg(feature = "hia-generation-local-mutation-native")]
+mod native_local_v33;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_payment_v41;
+#[cfg(feature = "hia-generation-prepare-native")]
+mod native_prepare_v32;
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_readback_v44;
+#[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+mod native_recovery_digests_v47;
+#[cfg(feature = "hia-generation-payment-native")]
+mod native_reobserve_v43;
+#[cfg(feature = "hia-generation-settlement-native")]
+mod native_settlement_v42;
+#[cfg(feature = "hia-generation-verify-native")]
+mod native_verify_v39;
 mod recovery_checkpoint_v3;
 pub use recovery_checkpoint_v3::GenerationRecoveryCheckpointV3;
 const APP: i64 = 0x504e_4732;
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 const MAX_EVENT: usize = 16_384;
 const META: &str = "CREATE TABLE native_generation_meta_v2(singleton INTEGER PRIMARY KEY CHECK(singleton=1),configuration BLOB NOT NULL,journal BLOB NOT NULL CHECK(length(journal)=32),sequence INTEGER NOT NULL,root BLOB NOT NULL CHECK(length(root)=32)) STRICT";
 const EVENTS: &str = "CREATE TABLE native_generation_events_v2(sequence INTEGER PRIMARY KEY,payload BLOB NOT NULL CHECK(length(payload) BETWEEN 1 AND 16384),root BLOB NOT NULL CHECK(length(root)=32)) STRICT";
@@ -266,6 +302,7 @@ pub struct GenerationReadbackV2 {
     pub resource_charge: GenerationResourcesV2,
 }
 impl Record {
+    #[cfg(any(test, not(feature = "hia-generation-checked-bulk-fold-native")))]
     fn readback(&self) -> GenerationReadbackV2 {
         GenerationReadbackV2 {
             statement: self.statement.clone(),
@@ -543,6 +580,15 @@ fn check_payment(r: &Record, p: &NativePaymentObservationV1) -> Result<()> {
     )
 }
 
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 fn parse_hash(v: &serde_json::Value, name: &str) -> Result<Hash> {
     let text = v
         .get(name)
@@ -562,6 +608,15 @@ fn parse_hash(v: &serde_json::Value, name: &str) -> Result<Hash> {
     }
     Ok(bytes)
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 fn observe_task(
     owner: &mut impl NativeGenerationOwnerV2,
     s: &GenerationStatementV2,
@@ -623,10 +678,32 @@ pub enum DispatchDecisionV2 {
     Pending,
     Done,
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 enum Update<T> {
     Replay(T),
     Append(Box<Event>, T),
 }
+#[cfg(any(
+    test,
+    not(all(
+        feature = "hia-generation-prepare-native",
+        feature = "hia-generation-local-mutation-native",
+        feature = "hia-generation-verify-native",
+        feature = "hia-generation-dispatch-native",
+        feature = "hia-generation-payment-native",
+        feature = "hia-generation-settlement-native"
+    ))
+))]
 impl<T> Update<T> {
     fn append(event: Event, value: T) -> Self {
         Self::Append(Box::new(event), value)
@@ -814,13 +891,26 @@ impl NativeGenerationStoreV2 {
     fn snapshot_with_head(&self) -> Result<(State, u64, Hash)> {
         let tx = self.connection.unchecked_transaction()?;
         let (s, sequence, root) = load(&tx, &self.configuration, self.journal_identity, None)?;
-        self.check_recovery_expected_v3(sequence, root)?;
+        self.check_recovery_expected_original_v3(sequence, root)?;
         tx.commit()?;
         Ok((s, sequence, root))
     }
+    #[cfg(any(
+        test,
+        not(all(
+            feature = "hia-generation-prepare-native",
+            feature = "hia-generation-local-mutation-native",
+            feature = "hia-generation-verify-native",
+            feature = "hia-generation-dispatch-native",
+            feature = "hia-generation-payment-native",
+            feature = "hia-generation-settlement-native"
+        ))
+    ))]
     fn update<T>(&mut self, make: impl FnOnce(&State) -> Result<Update<T>>) -> Result<T> {
         let expected = self.recovery_expected_v3;
-        let context = expected.map(|_| self.recovery_context_v3()).transpose()?;
+        let context = expected
+            .map(|_| self.recovery_context_original_v3())
+            .transpose()?;
         let tx = self
             .connection
             .transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -829,7 +919,9 @@ impl NativeGenerationStoreV2 {
         if let (Some(expected), Some(context)) = (expected, context) {
             require(
                 expected
-                    == recovery_checkpoint_v3::checkpoint_from_parts_v3(context, sequence, root)?,
+                    == recovery_checkpoint_v3::checkpoint_from_parts_original_v3(
+                        context, sequence, root,
+                    )?,
                 "GENERATION_RECOVERY_TRANSACTION_HEAD",
             )?;
         }
@@ -869,9 +961,9 @@ impl NativeGenerationStoreV2 {
         )?;
         tx.commit()?;
         if let Some(context) = context {
-            self.recovery_committed_v3 = Some(recovery_checkpoint_v3::checkpoint_from_parts_v3(
-                context, sequence, root,
-            )?);
+            self.recovery_committed_v3 = Some(
+                recovery_checkpoint_v3::checkpoint_from_parts_original_v3(context, sequence, root)?,
+            );
         }
         // Failure after commit is uncertainty. Retrying finds Pending, never New.
         let read = self.connection.unchecked_transaction()?;
@@ -885,6 +977,17 @@ impl NativeGenerationStoreV2 {
         Ok(value)
     }
     pub fn readback(&self, id: Hash) -> Result<GenerationReadbackV2> {
+        #[cfg(feature = "hia-generation-checked-bulk-fold-native")]
+        {
+            self.readback_native_v44(id)
+        }
+        #[cfg(not(feature = "hia-generation-checked-bulk-fold-native"))]
+        {
+            self.readback_original_v2(id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-checked-bulk-fold-native")))]
+    fn readback_original_v2(&self, id: Hash) -> Result<GenerationReadbackV2> {
         Ok(self.snapshot()?.record(id)?.readback())
     }
     pub fn journal_identity(&self) -> Hash {
@@ -895,36 +998,60 @@ impl NativeGenerationStoreV2 {
         owner: &mut impl NativeGenerationOwnerV2,
         s: GenerationStatementV2,
     ) -> Result<Hash> {
-        s.check()?;
-        let id = s.id()?;
-        let journal = self.journal_identity;
-        let configuration = self.configuration.clone();
-        self.update(|state| {
-            if let Some(r) = state.records.get(&id) {
-                require(r.statement == s, "GENERATION_STATEMENT_REPLAY")?;
+        #[cfg(feature = "hia-generation-prepare-native")]
+        {
+            self.prepare_native_v32(owner, s)
+        }
+        #[cfg(not(feature = "hia-generation-prepare-native"))]
+        {
+            s.check()?;
+            let id = s.id()?;
+            let journal = self.journal_identity;
+            let configuration = self.configuration.clone();
+            self.update(|state| {
+                if let Some(r) = state.records.get(&id) {
+                    require(r.statement == s, "GENERATION_STATEMENT_REPLAY")?;
+                    owner.claim_generation_task(&s, journal)?;
+                    return Ok(Update::Replay(id));
+                }
+                let (anchor, clock, funding) = observe_task(owner, &s, false)?;
+                // Validate under this same journal write lock before the durable
+                // owner claim. A deterministic local refusal must not strand a
+                // fresh task in a journal that cannot admit its prepare event.
+                state.check_prepare(anchor, &clock, &s, &funding, &configuration)?;
+                // The owner fence still precedes the journal write. If storage
+                // fails after this point, only this same retained journal may retry.
                 owner.claim_generation_task(&s, journal)?;
-                return Ok(Update::Replay(id));
-            }
-            let (anchor, clock, funding) = observe_task(owner, &s, false)?;
-            // Validate under this same journal write lock before the durable
-            // owner claim. A deterministic local refusal must not strand a
-            // fresh task in a journal that cannot admit its prepare event.
-            state.check_prepare(anchor, &clock, &s, &funding, &configuration)?;
-            // The owner fence still precedes the journal write. If storage
-            // fails after this point, only this same retained journal may retry.
-            owner.claim_generation_task(&s, journal)?;
-            Ok(Update::append(
-                Event::Prepare {
-                    anchor,
-                    clock,
-                    statement: Box::new(s),
-                    funding,
-                },
-                id,
-            ))
-        })
+                Ok(Update::append(
+                    Event::Prepare {
+                        anchor,
+                        clock,
+                        statement: Box::new(s),
+                        funding,
+                    },
+                    id,
+                ))
+            })
+        }
     }
     pub fn begin(
+        &mut self,
+        owner: &mut impl NativeGenerationOwnerV2,
+        id: Hash,
+    ) -> Result<DispatchDecisionV2> {
+        #[cfg(feature = "hia-generation-dispatch-native")]
+        {
+            self.begin_native_v40(owner, id)
+        }
+        #[cfg(not(feature = "hia-generation-dispatch-native"))]
+        {
+            self.begin_original_v2(owner, id)
+        }
+    }
+    // The original implementation is retained for cfg-off consumers and an
+    // independent test oracle. A selected native production build has no fallback.
+    #[cfg(any(test, not(feature = "hia-generation-dispatch-native")))]
+    fn begin_original_v2(
         &mut self,
         owner: &mut impl NativeGenerationOwnerV2,
         id: Hash,
@@ -951,13 +1078,20 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn bind_job(&mut self, id: Hash, job: ProviderJobV2) -> Result<()> {
-        self.update(|state| {
-            if let Some(prior) = &state.record(id)?.job {
-                require(prior == &job, "GENERATION_JOB_REPLAY")?;
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::BindJob { id, job }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.bind_job_native_v33(id, job)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if let Some(prior) = &state.record(id)?.job {
+                    require(prior == &job, "GENERATION_JOB_REPLAY")?;
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::BindJob { id, job }, ()))
+            })
+        }
     }
     pub fn verify(
         &mut self,
@@ -965,87 +1099,124 @@ impl NativeGenerationStoreV2 {
         id: Hash,
         evidence: &GenerationEvidenceV2<'_>,
     ) -> Result<()> {
-        let before = self.snapshot()?;
-        let r = before.record(id)?;
-        require(
-            r.cancel.is_none() && r.failure.is_none(),
-            "GENERATION_VERIFICATION_FENCE",
-        )?;
-        require(
-            sha256(evidence.header) == r.statement.header_sha256
-                && evidence.expected_artifacts.len() == 64
-                && sha256(evidence.expected_artifacts) == r.statement.expected_artifacts_sha256
-                && evidence.receipt.len() as u64 <= r.statement.resource_cap.receipt_bytes
-                && evidence.owned_execution_evidence != [0; 32],
-            "GENERATION_EXTERNAL_EXPECTATION",
-        )?;
-        if let Some(v) = &r.verified {
-            require(
-                v.receipt_sha256 == sha256(evidence.receipt)
-                    && v.owned_execution_evidence == evidence.owned_execution_evidence,
-                "GENERATION_VERDICT_REPLAY",
-            )?;
-            return Ok(());
+        #[cfg(feature = "hia-generation-verify-native")]
+        {
+            self.verify_native_v39(owner, id, evidence)
         }
-        let job = r
-            .job
-            .as_ref()
-            .ok_or(NativeBudgetErrorV1::Invalid("GENERATION_JOB_UNKNOWN"))?;
-        r.statement
-            .original_deadline
-            .check(&owner.clock_checkpoint()?)?;
-        // Expensive cryptography is outside the write transaction: cancellation
-        // may commit meanwhile, and the transaction below then refuses Positive.
-        let verdict = owner.verify_full_generation(&r.statement, job, evidence)?;
-        require(
-            verdict.receipt_sha256 == sha256(evidence.receipt)
-                && verdict.consumed.receipt_bytes == evidence.receipt.len() as u64
-                && verdict.owned_execution_evidence == evidence.owned_execution_evidence,
-            "GENERATION_RECEIPT_BINDING",
-        )?;
-        self.update(|state| {
-            let current = state.record(id)?;
+        #[cfg(not(feature = "hia-generation-verify-native"))]
+        {
+            let before = self.snapshot()?;
+            let r = before.record(id)?;
             require(
-                current.statement == r.statement && current.job == r.job,
-                "GENERATION_VERIFICATION_REPIN",
+                r.cancel.is_none() && r.failure.is_none(),
+                "GENERATION_VERIFICATION_FENCE",
             )?;
-            if let Some(prior) = &current.verified {
-                require(prior == &verdict, "GENERATION_VERDICT_REPLAY")?;
-                return Ok(Update::Replay(()));
+            require(
+                sha256(evidence.header) == r.statement.header_sha256
+                    && evidence.expected_artifacts.len() == 64
+                    && sha256(evidence.expected_artifacts) == r.statement.expected_artifacts_sha256
+                    && evidence.receipt.len() as u64 <= r.statement.resource_cap.receipt_bytes
+                    && evidence.owned_execution_evidence != [0; 32],
+                "GENERATION_EXTERNAL_EXPECTATION",
+            )?;
+            if let Some(v) = &r.verified {
+                require(
+                    v.receipt_sha256 == sha256(evidence.receipt)
+                        && v.owned_execution_evidence == evidence.owned_execution_evidence,
+                    "GENERATION_VERDICT_REPLAY",
+                )?;
+                return Ok(());
             }
-            let (anchor, clock, pin) = observe_task(owner, &current.statement, false)?;
-            require(pin == current.funding, "GENERATION_NATIVE_REPIN")?;
-            Ok(Update::append(
-                Event::Verified {
-                    id,
-                    anchor,
-                    clock,
-                    verdict: Box::new(verdict),
-                },
-                (),
-            ))
-        })
+            let job = r
+                .job
+                .as_ref()
+                .ok_or(NativeBudgetErrorV1::Invalid("GENERATION_JOB_UNKNOWN"))?;
+            r.statement
+                .original_deadline
+                .check(&owner.clock_checkpoint()?)?;
+            // Expensive cryptography is outside the write transaction: cancellation
+            // may commit meanwhile, and the transaction below then refuses Positive.
+            let verdict = owner.verify_full_generation(&r.statement, job, evidence)?;
+            require(
+                verdict.receipt_sha256 == sha256(evidence.receipt)
+                    && verdict.consumed.receipt_bytes == evidence.receipt.len() as u64
+                    && verdict.owned_execution_evidence == evidence.owned_execution_evidence,
+                "GENERATION_RECEIPT_BINDING",
+            )?;
+            self.update(|state| {
+                let current = state.record(id)?;
+                require(
+                    current.statement == r.statement && current.job == r.job,
+                    "GENERATION_VERIFICATION_REPIN",
+                )?;
+                if let Some(prior) = &current.verified {
+                    require(prior == &verdict, "GENERATION_VERDICT_REPLAY")?;
+                    return Ok(Update::Replay(()));
+                }
+                let (anchor, clock, pin) = observe_task(owner, &current.statement, false)?;
+                require(pin == current.funding, "GENERATION_NATIVE_REPIN")?;
+                Ok(Update::append(
+                    Event::Verified {
+                        id,
+                        anchor,
+                        clock,
+                        verdict: Box::new(verdict),
+                    },
+                    (),
+                ))
+            })
+        }
     }
     pub fn fail(&mut self, id: Hash, failure: FailureV2) -> Result<()> {
-        self.update(|state| {
-            if let Some(prior) = &state.record(id)?.failure {
-                require(prior == &failure, "GENERATION_FAILURE_REPLAY")?;
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::Failure { id, failure }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.fail_native_v33(id, failure)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if let Some(prior) = &state.record(id)?.failure {
+                    require(prior == &failure, "GENERATION_FAILURE_REPLAY")?;
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::Failure { id, failure }, ()))
+            })
+        }
     }
     pub fn cancel(&mut self, id: Hash, reason: Hash) -> Result<()> {
-        self.update(|state| {
-            if state.record(id)?.cancel.is_some() {
-                return Ok(Update::Replay(()));
-            }
-            Ok(Update::append(Event::Cancel { id, reason }, ()))
-        })
+        #[cfg(feature = "hia-generation-local-mutation-native")]
+        {
+            self.cancel_native_v33(id, reason)
+        }
+        #[cfg(not(feature = "hia-generation-local-mutation-native"))]
+        {
+            self.update(|state| {
+                if state.record(id)?.cancel.is_some() {
+                    return Ok(Update::Replay(()));
+                }
+                Ok(Update::append(Event::Cancel { id, reason }, ()))
+            })
+        }
     }
     /// The successful new intent is the SERVICE cancellation linearization point.
     /// It is not canonical inclusion, and it performs no signing/submission.
     pub fn prepare_settlement(
+        &mut self,
+        owner: &mut impl NativeGenerationOwnerV2,
+        id: Hash,
+        exact_wire: Vec<u8>,
+    ) -> Result<DispatchDecisionV2> {
+        #[cfg(feature = "hia-generation-settlement-native")]
+        {
+            self.prepare_settlement_native_v42(owner, id, exact_wire)
+        }
+        #[cfg(not(feature = "hia-generation-settlement-native"))]
+        {
+            self.prepare_settlement_original_v2(owner, id, exact_wire)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-settlement-native")))]
+    fn prepare_settlement_original_v2(
         &mut self,
         owner: &mut impl NativeGenerationOwnerV2,
         id: Hash,
@@ -1094,6 +1265,21 @@ impl NativeGenerationStoreV2 {
         owner: &mut impl NativeFundingOwnerV1,
         id: Hash,
     ) -> Result<()> {
+        #[cfg(feature = "hia-generation-payment-native")]
+        {
+            self.record_payment_native_v41(owner, id)
+        }
+        #[cfg(not(feature = "hia-generation-payment-native"))]
+        {
+            self.record_payment_original_v2(owner, id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-payment-native")))]
+    fn record_payment_original_v2(
+        &mut self,
+        owner: &mut impl NativeFundingOwnerV1,
+        id: Hash,
+    ) -> Result<()> {
         self.update(|state| {
             let r = state.record(id)?;
             if r.payment.is_some() {
@@ -1114,6 +1300,21 @@ impl NativeGenerationStoreV2 {
         })
     }
     pub fn reobserve_payment(
+        &self,
+        owner: &mut impl NativeFundingOwnerV1,
+        id: Hash,
+    ) -> Result<NativePaymentObservationV1> {
+        #[cfg(feature = "hia-generation-payment-native")]
+        {
+            self.reobserve_payment_native_v43(owner, id)
+        }
+        #[cfg(not(feature = "hia-generation-payment-native"))]
+        {
+            self.reobserve_payment_original_v2(owner, id)
+        }
+    }
+    #[cfg(any(test, not(feature = "hia-generation-payment-native")))]
+    fn reobserve_payment_original_v2(
         &self,
         owner: &mut impl NativeFundingOwnerV1,
         id: Hash,

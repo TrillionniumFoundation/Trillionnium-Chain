@@ -1,0 +1,32 @@
+{
+  "schema": "trnm.private-manual-integration-input-review.v1",
+  "qualified_inputs": 96,
+  "identical_inputs": 94,
+  "differences": [
+    {
+      "path": "hia/components.json",
+      "qualified_input": {
+        "bytes": 1011043,
+        "sha256": "1c93114d03b64aff5c1b368c815d87b201d91e82088926958e170f370e0681c6"
+      },
+      "integrated_input": {
+        "bytes": 1016868,
+        "sha256": "ddac130097d10d3cde9a4e4ceb3b78d0d15a787595834978003aad3a5157d8cd"
+      }
+    },
+    {
+      "path": "hia/platform/worker_subreaper_install/original.py",
+      "qualified_input": {
+        "bytes": 11157,
+        "sha256": "4e3b2d8772f838e192a2cb27a75189ac53bf7e898132fa14ee1b508ab5e8cf79"
+      },
+      "integrated_input": {
+        "bytes": 11579,
+        "sha256": "a4fcd045f8287851b0fd4cfe1ce5ab98f93bf3e2e353c202109d33baa382b449"
+      }
+    }
+  ],
+  "full_exact_candidate_rerun_required": true,
+  "scope": "historical seven-method result preserved; current merged candidate will execute its own complete manual suite",
+  "integrated_control_source_sha256": "5a95166c28dbd7af692a35d49c2445380381ccebae0d789f4533dffbe620f7be"
+}

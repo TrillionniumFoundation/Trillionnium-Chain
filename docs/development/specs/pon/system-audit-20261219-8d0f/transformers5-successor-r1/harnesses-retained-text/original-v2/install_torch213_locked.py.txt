@@ -1,0 +1,45 @@
+import hashlib,json,os,subprocess,sys,time
+from pathlib import Path
+from datetime import datetime,timezone
+if sys.flags.optimize:raise SystemExit('optimized mode refused')
+b=Path('/audit/trnm-system-audit/transformers5-successor-r2');shared=b.with_name('transformers5-successor-r1');o=b/'installation-r1'
+os.umask(0o077);o.mkdir(exist_ok=False)
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def now():return datetime.now(timezone.utc).isoformat()
+r={'started_utc':now(),'model_executed':False,'production_qualified':False,'CVE_2026_4538_upstream_fix_verified':False,'global_advisory_api_complete':False,'profile_revision':'torch213-successor-v2','commands':[],'runner_sha256':sha(Path(__file__)),'python_executable':sys.executable,'python_version':sys.version,'python_optimize':sys.flags.optimize}
+def run(label,args,timeout):
+ t=time.monotonic()
+ with (o/(label+'.stdout')).open('wb') as out,(o/(label+'.stderr')).open('wb') as err:
+  p=subprocess.run(args,stdin=subprocess.DEVNULL,stdout=out,stderr=err,timeout=timeout,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PIP_CONFIG_FILE=os.devnull))
+ row={'label':label,'argv':args,'exit_code':p.returncode,'seconds':time.monotonic()-t}
+ for side in ['stdout','stderr']:
+  q=o/(label+'.'+side);row[side]={'bytes':q.stat().st_size,'sha256':sha(q)}
+ r['commands'].append(row);assert p.returncode==0,label+' failed'
+ return (o/(label+'.stdout')).read_bytes()
+try:
+ resolved=b/'resolver-r3-offline/result.json';assert sha(resolved)=='15ed4035b6d0f5e6a61515bb546c2ad77659f814e5d121704c516438d1407d33'
+ d=json.loads(resolved.read_bytes());assert d['state']=='RESOLVED_HASH_CLOSURE_NOT_INSTALLED' and d['wheel_count']==46
+ gate=b/'closure-validation-r1/result.json';assert sha(gate)=='208ce0725cd3f585a95c7e8ecd1ec44908d511ac1fe8d6138de51d93198dc71d';g=json.loads(gate.read_bytes());assert g['resolved_sha256']==sha(resolved) and g['state']=='HASH_AND_RANGE_CLOSURE_VERIFIED_NO_PYPI_LISTED_ADVISORIES'
+ r['closure_gate']={'sha256':sha(gate),'state':g['state'],'scope':'No records in the retrieved version-specific PyPI lists; this is not proof of all upstream fixes or complete global advisory coverage'}
+ download=b/'torch-wheel-download-r3/result.json';assert sha(download)=='a4bead6a5a25bd0daea6a8e8849b946c99278b39eae44bcaee78fbd936e9aed0'
+ wd=json.loads(download.read_bytes());assert wd['state']=='CPU_WHEEL_VERIFIED_SEPARATE_RANGE_COMPLETION_NOT_INSTALLED'
+ assert wd['wheel']['sha256']=='4ca4a9394b0c771238a4f73590fdbbc4debad85ed0fa63d026ae1b085da7d6e2'
+ r['cpu_wheel_source_receipt_sha256']=sha(download)
+ lock=Path(d['lock']['path']);assert sha(lock)=='3075a2399629b935016c167d840cd2d68ebd6616375e58814a030723c8c93334'
+ assert 'include-system-site-packages = false' in (b/'venv/pyvenv.cfg').read_text()
+ py=str(b/'venv/bin/python');prefix=[py,'-I','-B','-m','pip','--isolated','--disable-pip-version-check','--no-cache-dir']
+ r['before_packages']=json.loads(run('before-list',prefix+['list','--format=json'],60))
+ assert {x['name'].lower().replace('_','-') for x in r['before_packages']} <= {'pip','setuptools'},'new venv unexpectedly populated'
+ cmd=prefix+['install','--no-index','--find-links',str(shared/'wheelhouse-r1/wheels'),'--find-links',str(b/'torch-wheel-download-r3'),'--require-hashes','--only-binary=:all:','--no-compile','--report',str(o/'pip-install-report.json'),'-r',str(lock)]
+ run('install',cmd,600);run('pip-check',prefix+['check'],60)
+ actual=json.loads(run('after-list',prefix+['list','--format=json'],60));versions={x['name'].lower().replace('_','-'):x['version'] for x in actual}
+ for e in d['wheels']:assert versions[e['name']]==e['version']
+ assert not any(n.startswith(('nvidia-','triton')) for n in versions)
+ assert set(versions)=={x['name'] for x in d['wheels']}|{'pip'},'unexpected installed package'
+ assert sha(gate)=='208ce0725cd3f585a95c7e8ecd1ec44908d511ac1fe8d6138de51d93198dc71d' and sha(download)=='a4bead6a5a25bd0daea6a8e8849b946c99278b39eae44bcaee78fbd936e9aed0'
+ assert sha(lock)==d['lock']['sha256'] and sha(resolved)=='15ed4035b6d0f5e6a61515bb546c2ad77659f814e5d121704c516438d1407d33'
+ r.update(state='INSTALLED_VERIFIED_HASH_CLOSURE_MODELS_NOT_RUN',installed_packages=actual,lock_sha256=sha(lock),install_report_sha256=sha(o/'pip-install-report.json'))
+except Exception as e:r.update(state='FAILED',error={'type':type(e).__name__,'message':str(e)})
+finally:
+ r['finished_utc']=now();(o/'result.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');print(json.dumps({'state':r['state'],'result':str(o/'result.json'),'sha256':sha(o/'result.json'),'error':r.get('error')}))
+if r['state']=='FAILED':sys.exit(1)

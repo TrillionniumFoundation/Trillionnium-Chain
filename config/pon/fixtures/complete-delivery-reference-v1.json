@@ -1,0 +1,56 @@
+{
+  "expected_stable_result": {
+    "all_finite_checks_passed": true,
+    "checks": {
+      "canonical_cases_sha256": "a03403ea6e6ce1a095f63ed68720c1d105e36f740fe84be783fd9d180314bfdf",
+      "cost_masks_by_stage_count": {
+        "2": 64,
+        "3": 22
+      },
+      "fifo_delay_checks": 70200,
+      "largest_observed_delay_to_bound_ratio": "5/6",
+      "leftover_pointwise_comparisons": 19520,
+      "minplus_breakpoint_comparisons": 24400,
+      "ordinary_fifo_schedules": 23400,
+      "release_tuples": 20,
+      "scope": "finite exact ordinary scheduling arithmetic, not native throughput",
+      "three_stage_cost_scope": "22 selected of 512 binary cost matrices; not exhaustive",
+      "total_and_intermediate_backlog_checks": 246240,
+      "weighted_debt_checks": 70200
+    },
+    "consensus_security_qualified": false,
+    "native_execution_performed": false,
+    "native_parameters_calibrated": false,
+    "network_requests_performed": false,
+    "production_activation": false,
+    "proof_scope": "conditional consequences; finite checks do not establish native premises",
+    "schema": "trnm.complete-delivery-reference-result.v1",
+    "source_sha256": "a04b65a93b1e3e8400693297271ecbf7403fbf9af1e6828d47a834e3b0e44650",
+    "toy_profile": {
+      "backlog_bound": "73/15",
+      "delay_bound": "101/30",
+      "double_counted_cpu_rate_wrong": "10/3",
+      "hypothetical_only": true,
+      "latency": "28/15",
+      "not_chain_profile_constants": true,
+      "rate": "2",
+      "shared_cpu_robust_fluid_rate": "2",
+      "stage_names": [
+        "transfer",
+        "relation",
+        "application",
+        "commit"
+      ]
+    }
+  },
+  "joint_consensus_qualified": false,
+  "native_complete_delivery_obligation_closed": false,
+  "production_activation": false,
+  "reference_source": {
+    "original_external_artifact_name": "delivery_pipeline_exact_v1.py",
+    "path": "scripts/pon_complete_delivery_reference.py",
+    "sha256": "a04b65a93b1e3e8400693297271ecbf7403fbf9af1e6828d47a834e3b0e44650"
+  },
+  "schema": "trnm.complete-delivery-reference-fixture.v1",
+  "scope": "Fixed finite exact arithmetic expectations; no native premises, performance thresholds or runtime qualification."
+}

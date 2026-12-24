@@ -1,0 +1,121 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_generation_sqlite_wal_restart_v2
+fn f0(r:readbuf,s:mutbuf,w:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(r:readbuf,s:mutbuf,w:mutbuf)
+  extent:usize = buffer.len(r)
+  exact:usize = const() {"value":408}
+  valid:bool = compare.eq(extent,exact)
+  branch valid custody(r) refuse()
+block custody(c:readbuf)
+  m:usize = const() {"value":0}
+  a:usize = const() {"value":48}
+  b:usize = const() {"value":96}
+  tm:bool = call(c,m) {"function":"triad"}
+  ta:bool = call(c,a) {"function":"triad"}
+  tb:bool = call(c,b) {"function":"triad"}
+  dm:bool = call(c,m,a) {"function":"different"}
+  da:bool = call(c,m,b) {"function":"different"}
+  db:bool = call(c,a,b) {"function":"different"}
+  ab:bool = bool.and(ta,tb)
+  matched:bool = bool.and(tm,ab)
+  adj:bool = bool.and(dm,da)
+  distinct:bool = bool.and(adj,db)
+  all_ok:bool = bool.and(matched,distinct)
+  branch all_ok scope(c,m) refuse()
+block scope(q:readbuf,start:usize)
+  new_scope:usize = const() {"value":176}
+  physical:usize = const() {"value":144}
+  header_old:usize = const() {"value":144}
+  restart_header:usize = const() {"value":352}
+  header_bytes:usize = const() {"value":32}
+  same_ids:bool = call(q,start,new_scope,physical) {"function":"equal_words"}
+  before_new_write:bool = call(q,header_old,restart_header,header_bytes) {"function":"equal_words"}
+  stable:bool = bool.and(same_ids,before_new_write)
+  branch stable headers(q,header_old) refuse()
+block headers(h:readbuf,at:usize)
+  new_at:usize = const() {"value":320}
+  old_magic_version:u64 = call(h,at) {"function":"read_be64"}
+  new_magic_version:u64 = call(h,new_at) {"function":"read_be64"}
+  little:u64 = const() {"value":3998922149546811928}
+  big:u64 = const() {"value":3998922153841779224}
+  valid_little:bool = compare.eq(old_magic_version,little)
+  valid_big:bool = compare.eq(old_magic_version,big)
+  valid_format:bool = bool.or(valid_little,valid_big)
+  stable_format:bool = compare.eq(old_magic_version,new_magic_version)
+  header_format:bool = bool.and(valid_format,stable_format)
+  branch header_format generations(h) refuse()
+block generations(g:readbuf)
+  old_at:usize = const() {"value":152}
+  generation_new_at:usize = const() {"value":328}
+  old_page_ckpt:u64 = call(g,old_at) {"function":"read_be64"}
+  new_page_ckpt:u64 = call(g,generation_new_at) {"function":"read_be64"}
+  shift:u64 = const() {"value":32}
+  old_pagesize:u64 = int.shr.checked(old_page_ckpt,shift)
+  new_pagesize:u64 = int.shr.checked(new_page_ckpt,shift)
+  size_same:bool = compare.eq(old_pagesize,new_pagesize)
+  min:u64 = const() {"value":512}
+  max:u64 = const() {"value":65536}
+  min_ok:bool = compare.ge(old_pagesize,min)
+  max_ok:bool = compare.le(old_pagesize,max)
+  size_ok_0:bool = bool.and(size_same,min_ok)
+  size_ok_1:bool = bool.and(size_ok_0,max_ok)
+  one64:u64 = const() {"value":1}
+  prior:u64 = int.sub.wrap(old_pagesize,one64)
+  remaining:u64 = bit.and(old_pagesize,prior)
+  zero:u64 = const() {"value":0}
+  pow2:bool = compare.eq(remaining,zero)
+  size_ok:bool = bool.and(size_ok_1,pow2)
+  old_gen:u32 = int.cast(old_page_ckpt) {"mode":"wrap"}
+  new_gen:u32 = int.cast(new_page_ckpt) {"mode":"wrap"}
+  gen_one:u32 = const() {"value":1}
+  bumped:u32 = int.add.wrap(old_gen,gen_one)
+  advanced:bool = compare.eq(new_gen,bumped)
+  changed:bool = bool.and(size_ok,advanced)
+  branch changed salts(g,shift) refuse()
+block salts(a_r:readbuf,shift_r:u64)
+  old_salt:usize = const() {"value":160}
+  new_salt:usize = const() {"value":336}
+  salt_a:u64 = call(a_r,old_salt) {"function":"read_be64"}
+  salt_b:u64 = call(a_r,new_salt) {"function":"read_be64"}
+  old_first:u64 = int.shr.checked(salt_a,shift_r)
+  new_first:u64 = int.shr.checked(salt_b,shift_r)
+  old_first32:u32 = int.cast(old_first) {"mode":"wrap"}
+  new_first32:u32 = int.cast(new_first) {"mode":"wrap"}
+  salt_one:u32 = const() {"value":1}
+  next:u32 = int.add.wrap(old_first32,salt_one)
+  correct:bool = compare.eq(new_first32,next)
+  branch correct counters(a_r) refuse()
+block counters(v:readbuf)
+  busy_at:usize = const() {"value":384}
+  busy_log_at:usize = const() {"value":388}
+  busy_done_at:usize = const() {"value":392}
+  pass_at:usize = const() {"value":396}
+  pass_log_at:usize = const() {"value":400}
+  pass_done_at:usize = const() {"value":404}
+  busy:u32 = call(v,busy_at) {"function":"load32"}
+  old_log:u32 = call(v,busy_log_at) {"function":"load32"}
+  old_done:u32 = call(v,busy_done_at) {"function":"load32"}
+  status:u32 = call(v,pass_at) {"function":"load32"}
+  new_log:u32 = call(v,pass_log_at) {"function":"load32"}
+  new_done:u32 = call(v,pass_done_at) {"function":"load32"}
+  ok_busy:u32 = const() {"value":1}
+  ok_pass:u32 = const() {"value":0}
+  signed_max:u32 = const() {"value":2147483647}
+  blocked:bool = compare.eq(busy,ok_busy)
+  success:bool = compare.eq(status,ok_pass)
+  same:bool = compare.eq(old_log,new_log)
+  was_partial:bool = compare.lt(old_done,old_log)
+  is_complete:bool = compare.eq(new_log,new_done)
+  in_range:bool = compare.le(new_log,signed_max)
+  statuses:bool = bool.and(blocked,success)
+  same_log:bool = bool.and(same,was_partial)
+  valid_complete:bool = bool.and(is_complete,in_range)
+  valid_parts:bool = bool.and(same_log,valid_complete)
+  checkpoint_valid:bool = bool.and(statuses,valid_parts)
+  branch checkpoint_valid accept() refuse()
+block refuse()
+  bad:u32 = const() {"value":100}
+  ret(bad)
+block accept()
+  ok:u32 = const() {"value":0}
+  ret(ok)
+end

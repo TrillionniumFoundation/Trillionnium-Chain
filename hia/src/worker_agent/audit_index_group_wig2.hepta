@@ -1,0 +1,690 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_worker_audit_index_wig2
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  raw_size:usize = buffer.len(input)
+  size:u64 = int.cast(raw_size) {"mode":"wrap"}
+  min_input:u64 = const() {"value":8}
+  max_input:u64 = const() {"value":35400008}
+  enough:bool = compare.ge(size,min_input)
+  bounded:bool = compare.le(size,max_input)
+  sized:bool = bool.and(enough,bounded)
+  branch sized header(input,output,scratch,size) malformed()
+block header(hi:readbuf,ho:mutbuf,hs:mutbuf,hn:u64)
+  hz:u64 = const() {"value":0}
+  hfour:u64 = const() {"value":4}
+  expected:u64 = const() {"value":843532631}
+  magic:u64 = call(hi,hz,hfour) {"function":"wa_read"}
+  count:u64 = call(hi,hfour,hfour) {"function":"wa_read"}
+  maximum:u64 = const() {"value":100000}
+  marker_ok:bool = compare.eq(magic,expected)
+  count_ok:bool = compare.le(count,maximum)
+  header_ok:bool = bool.and(marker_ok,count_ok)
+  branch header_ok workspace(hi,ho,hs,hn,count) malformed()
+block workspace(wi:readbuf,wo:mutbuf,ws:mutbuf,wn:u64,wc:u64)
+  sixty_three:u64 = const() {"value":63}
+  six:u64 = const() {"value":6}
+  one:u64 = const() {"value":1}
+  zero:u64 = const() {"value":0}
+  per_row:u64 = const() {"value":464}
+  per_frame:u64 = const() {"value":40}
+  leaf_space:u64 = const() {"value":102400}
+  eight:u64 = const() {"value":8}
+  rounded:u64 = int.add.wrap(wc,sixty_three)
+  quotient:u64 = int.shr.checked(rounded,six)
+  empty:bool = compare.eq(wc,zero)
+  leaves:u64 = select(empty,one,quotient)
+  rows_space:u64 = int.mul.wrap(wc,per_row)
+  frames_space:u64 = int.mul.wrap(leaves,per_frame)
+  buffer_space:u64 = int.add.wrap(rows_space,frames_space)
+  twice:u64 = int.add.wrap(buffer_space,buffer_space)
+  needed:u64 = int.add.wrap(leaf_space,twice)
+  native_space:usize = buffer.len(ws)
+  available:u64 = int.cast(native_space) {"mode":"wrap"}
+  room:bool = compare.ge(available,needed)
+  branch room leaf_loop(wi,wo,ws,wn,wc,leaves,buffer_space,zero,zero,eight,leaf_space) capacity()
+block leaf_loop(li:readbuf,lo:mutbuf,ls:mutbuf,ln:u64,lc:u64,ll:u64,lb:u64,done:u64,base:u64,at:u64,dst:u64)
+  more:bool = compare.lt(done,ll)
+  branch more leaf_read(li,lo,ls,ln,lc,ll,lb,done,base,at,dst) leaves_done(lo,ls,ln,lc,ll,lb,at,dst)
+block leaf_read(ri:readbuf,ro:mutbuf,rs:mutbuf,rn:u64,rc:u64,rl:u64,rb:u64,rd:u64,rbase:u64,ra:u64,rout:u64)
+  max_leaf:u64 = const() {"value":64}
+  remaining:u64 = int.sub.wrap(rc,rbase)
+  short:bool = compare.lt(remaining,max_leaf)
+  local_count:u64 = select(short,remaining,max_leaf)
+  after:u64 = call(ri,rs,rn,local_count,ra) {"function":"w2_leaf"}
+  absent:u64 = const() {"value":0}
+  accepted:bool = compare.ne(after,absent)
+  branch accepted leaf_stage(ro,rs,rn,rc,rl,rb,rd,rbase,after,rout,local_count,ri) malformed()
+block leaf_stage(so:mutbuf,ss:mutbuf,sn:u64,sc:u64,sl:u64,sb:u64,sd:u64,sbase:u64,sa:u64,sout:u64,local:u64,si:readbuf)
+  extent:u64 = call(ss,local) {"function":"wg_stage"}
+  valid:bool = call(ss,extent,sbase,local,sc) {"function":"w2_rebase"}
+  branch valid leaf_copy(si,so,ss,sn,sc,sl,sb,sd,sbase,sa,sout,local,extent) malformed()
+block leaf_copy(ci:readbuf,co:mutbuf,cs:mutbuf,cn:u64,cc:u64,cl:u64,cb:u64,cd:u64,cbase:u64,ca:u64,cout:u64,local_n:u64,ce:u64)
+  copy_dst:usize = int.cast(cout) {"mode":"wrap"}
+  copy_src:usize = const() {"value":0}
+  copy_count:usize = int.cast(ce) {"mode":"wrap"}
+  _ = buffer.move_within(cs,copy_dst,copy_src,copy_count)
+  copy_one:u64 = const() {"value":1}
+  next_done:u64 = int.add.wrap(cd,copy_one)
+  next_base:u64 = int.add.wrap(cbase,local_n)
+  next_out:u64 = int.add.wrap(cout,ce)
+  jump leaf_loop(ci,co,cs,cn,cc,cl,cb,next_done,next_base,ca,next_out)
+block leaves_done(do_:mutbuf,ds:mutbuf,dn:u64,dc:u64,dl:u64,db:u64,da:u64,dout:u64)
+  consumed:bool = compare.eq(da,dn)
+  first_buffer:u64 = const() {"value":102400}
+  second_buffer:u64 = int.add.wrap(first_buffer,db)
+  used:u64 = int.sub.wrap(dout,first_buffer)
+  branch consumed merge_round(do_,ds,dc,dl,db,first_buffer,second_buffer,used) malformed()
+block merge_round(mo:mutbuf,ms:mutbuf,mc:u64,mruns:u64,mb:u64,source:u64,dest:u64,mused:u64)
+  last:u64 = const() {"value":1}
+  merging:bool = compare.gt(mruns,last)
+  branch merging merge_pass(mo,ms,mc,mruns,mb,source,dest,mused) publish(mo,ms,source,mused)
+block merge_pass(po:mutbuf,ps:mutbuf,pc:u64,pr:u64,pb:u64,psrc:u64,pdst:u64,pu:u64)
+  next_used:u64 = call(ps,psrc,pu,pdst,pb,pc,pr) {"function":"w2_pass"}
+  none:u64 = const() {"value":0}
+  good:bool = compare.ne(next_used,none)
+  pone:u64 = const() {"value":1}
+  sum:u64 = int.add.wrap(pr,pone)
+  next_runs:u64 = int.shr.checked(sum,pone)
+  branch good merge_round(po,ps,pc,next_runs,pb,pdst,psrc,next_used) malformed()
+block publish(oo:mutbuf,os:mutbuf,oa:u64,on:u64)
+  output_size:usize = buffer.len(oo)
+  output_cap:u64 = int.cast(output_size) {"mode":"wrap"}
+  fits:bool = compare.le(on,output_cap)
+  branch fits copy_result(oo,os,oa,on) capacity()
+block copy_result(eo:mutbuf,es:mutbuf,ea:u64,en:u64)
+  loan:readbuf = borrow.read(es)
+  dest_zero:usize = const() {"value":0}
+  origin:usize = int.cast(ea) {"mode":"wrap"}
+  bytes:usize = int.cast(en) {"mode":"wrap"}
+  _ = buffer.copy_range(eo,loan,dest_zero,origin,bytes)
+  _ = loan.end(loan)
+  result:u32 = int.cast(en) {"mode":"wrap"}
+  ret(result)
+block malformed()
+  invalid:u32 = const() {"value":4294967295}
+  ret(invalid)
+block capacity()
+  insufficient:u32 = const() {"value":4294967294}
+  ret(insufficient)
+end
+fn w2_read(s:mutbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(s:mutbuf,at:u64)
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  shift8:u64 = const() {"value":8}
+  shift16:u64 = const() {"value":16}
+  shift24:u64 = const() {"value":24}
+  p1:u64 = int.add.wrap(at,one)
+  p2:u64 = int.add.wrap(at,two)
+  p3:u64 = int.add.wrap(at,three)
+  i0:usize = int.cast(at) {"mode":"wrap"}
+  i1:usize = int.cast(p1) {"mode":"wrap"}
+  i2:usize = int.cast(p2) {"mode":"wrap"}
+  i3:usize = int.cast(p3) {"mode":"wrap"}
+  b0:u8 = buffer.load(s,i0)
+  b1:u8 = buffer.load(s,i1)
+  b2:u8 = buffer.load(s,i2)
+  b3:u8 = buffer.load(s,i3)
+  v0:u64 = int.cast(b0) {"mode":"wrap"}
+  v1:u64 = int.cast(b1) {"mode":"wrap"}
+  v2:u64 = int.cast(b2) {"mode":"wrap"}
+  v3:u64 = int.cast(b3) {"mode":"wrap"}
+  x1:u64 = int.shl.checked(v1,shift8)
+  x2:u64 = int.shl.checked(v2,shift16)
+  x3:u64 = int.shl.checked(v3,shift24)
+  low:u64 = bit.or(v0,x1)
+  high:u64 = bit.or(x2,x3)
+  value:u64 = bit.or(low,high)
+  ret(value)
+end
+fn w2_leaf(input:readbuf,scratch:mutbuf,extent:u64,count:u64,start:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,scratch:mutbuf,extent:u64,count:u64,start:u64)
+  initial:u64 = const() {"value":0}
+  jump rows(input,scratch,extent,count,initial,start)
+block rows(i:readbuf,s:mutbuf,n:u64,c:u64,r:u64,at:u64)
+  more:bool = compare.lt(r,c)
+  branch more available(i,s,n,c,r,at) done(at)
+block available(ai:readbuf,as_:mutbuf,an:u64,ac:u64,ar:u64,aa:u64)
+  fixed:u64 = const() {"value":14}
+  remaining:u64 = int.sub.wrap(an,aa)
+  enough:bool = compare.ge(remaining,fixed)
+  branch enough task(ai,as_,an,ac,ar,aa,fixed) bad()
+block task(ti:readbuf,ts:mutbuf,tn:u64,tc:u64,tr:u64,ta:u64,th:u64)
+  zero:u64 = const() {"value":0}
+  eight:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  spec:u64 = const() {"value":70643680821265}
+  task_id:u64 = call(ti,ta,eight) {"function":"wa_read"}
+  slot:u64 = call(zero,tr) {"function":"wg_cell"}
+  digits_at:u64 = int.add.wrap(slot,one)
+  width:u64 = call(ts,digits_at,task_id,zero) {"function":"value_integer_write"}
+  yes:bool = const() {"value":true}
+  ignored:u64 = call(ts,slot,width,one,yes) {"function":"wa_word"}
+  lengths:u64 = int.add.wrap(ta,eight)
+  payload:u64 = int.add.wrap(ta,th)
+  following:u64 = call(ti,ts,tn,tr,lengths,payload,spec) {"function":"wg_fields"}
+  valid:bool = compare.ne(following,zero)
+  next:u64 = int.add.wrap(tr,one)
+  branch valid rows(ti,ts,tn,tc,next,following) bad()
+block done(end_at:u64)
+  ret(end_at)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_map_end(s:mutbuf,at:u64,limit:u64,records:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(s:mutbuf,at:u64,limit:u64,records:u64)
+  located:bool = compare.le(at,limit)
+  branch located room(s,at,limit,records) bad()
+block room(rs:mutbuf,ra:u64,rl:u64,rr:u64)
+  four:u64 = const() {"value":4}
+  remain:u64 = int.sub.wrap(rl,ra)
+  enough:bool = compare.ge(remain,four)
+  branch enough count(rs,ra,rl,rr,four) bad()
+block count(cs:mutbuf,ca:u64,cl:u64,cr:u64,cw:u64)
+  entries:u64 = call(cs,ca) {"function":"w2_read"}
+  bounded:bool = compare.le(entries,cr)
+  next:u64 = int.add.wrap(ca,cw)
+  branch bounded scan(cs,next,cl,entries,cr) bad()
+block scan(ss:mutbuf,sa:u64,sl:u64,left:u64,budget:u64)
+  zero:u64 = const() {"value":0}
+  more:bool = compare.ne(left,zero)
+  branch more header(ss,sa,sl,left,budget) done(sa)
+block header(hs:mutbuf,ha:u64,hl:u64,hleft:u64,hbudget:u64)
+  eight:u64 = const() {"value":8}
+  available:u64 = int.sub.wrap(hl,ha)
+  complete:bool = compare.ge(available,eight)
+  branch complete fields(hs,ha,hl,hleft,hbudget,available,eight) bad()
+block fields(fs:mutbuf,fa:u64,fl:u64,fleft:u64,fbudget:u64,favailable:u64,feight:u64)
+  ffour:u64 = const() {"value":4}
+  fzero:u64 = const() {"value":0}
+  max_key:u64 = const() {"value":128}
+  key_size:u64 = call(fs,fa) {"function":"w2_read"}
+  hits_at:u64 = int.add.wrap(fa,ffour)
+  hits:u64 = call(fs,hits_at) {"function":"w2_read"}
+  has_key:bool = compare.ne(key_size,fzero)
+  bounded_key:bool = compare.le(key_size,max_key)
+  key_ok:bool = bool.and(has_key,bounded_key)
+  has_hits:bool = compare.ne(hits,fzero)
+  bounded_hits:bool = compare.le(hits,fbudget)
+  hits_ok:bool = bool.and(has_hits,bounded_hits)
+  values_ok:bool = bool.and(key_ok,hits_ok)
+  hit_bytes:u64 = int.mul.wrap(hits,ffour)
+  body:u64 = int.add.wrap(key_size,hit_bytes)
+  capacity:u64 = int.sub.wrap(favailable,feight)
+  fits:bool = compare.le(body,capacity)
+  valid:bool = bool.and(values_ok,fits)
+  first:u64 = int.add.wrap(fa,feight)
+  following:u64 = int.add.wrap(first,body)
+  next_budget:u64 = int.sub.wrap(fbudget,hits)
+  fone:u64 = const() {"value":1}
+  next_left:u64 = int.sub.wrap(fleft,fone)
+  branch valid scan(fs,following,fl,next_left,next_budget) bad()
+block done(end_at:u64)
+  ret(end_at)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_frame_end(s:mutbuf,start:u64,limit:u64,records:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(s:mutbuf,start:u64,limit:u64,records:u64)
+  placed:bool = compare.le(start,limit)
+  branch placed room(s,start,limit,records) bad()
+block room(rs:mutbuf,ra:u64,rl:u64,rr:u64)
+  minimum:u64 = const() {"value":40}
+  remaining:u64 = int.sub.wrap(rl,ra)
+  enough:bool = compare.ge(remaining,minimum)
+  branch enough header(rs,ra,rl,rr) bad()
+block header(hs:mutbuf,ha:u64,hl:u64,hr:u64)
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  zero:u64 = const() {"value":0}
+  expected:u64 = const() {"value":827869527}
+  magic:u64 = call(hs,ha) {"function":"w2_read"}
+  count_at:u64 = int.add.wrap(ha,four)
+  count:u64 = call(hs,count_at) {"function":"w2_read"}
+  ours:bool = compare.eq(magic,expected)
+  same:bool = compare.eq(count,hr)
+  valid:bool = bool.and(ours,same)
+  first:u64 = int.add.wrap(ha,eight)
+  branch valid maps(hs,first,hl,hr,zero) bad()
+block maps(ms:mutbuf,ma:u64,ml:u64,mr:u64,map:u64)
+  roster:u64 = const() {"value":8}
+  more:bool = compare.lt(map,roster)
+  branch more advance(ms,ma,ml,mr,map) done(ma)
+block advance(as_:mutbuf,aa:u64,al:u64,ar:u64,amap:u64)
+  after:u64 = call(as_,aa,al,ar) {"function":"w2_map_end"}
+  none:u64 = const() {"value":0}
+  good:bool = compare.ne(after,none)
+  one:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(amap,one)
+  branch good maps(as_,after,al,ar,following) bad()
+block done(end_at:u64)
+  ret(end_at)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_rebase_hits(s:mutbuf,at:u64,count:u64,base:u64,local:u64,total:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,at:u64,count:u64,base:u64,local:u64,total:u64)
+  first_floor:u64 = const() {"value":0}
+  jump scan(s,at,count,base,local,total,first_floor)
+block scan(ss:mutbuf,sa:u64,sc:u64,sb:u64,sl:u64,st:u64,floor:u64)
+  zero:u64 = const() {"value":0}
+  more:bool = compare.ne(sc,zero)
+  branch more value(ss,sa,sc,sb,sl,st,floor) done()
+block value(vs:mutbuf,va:u64,vc:u64,vb:u64,vl:u64,vt:u64,vfloor:u64)
+  ordinal:u64 = call(vs,va) {"function":"w2_read"}
+  local_ok:bool = compare.lt(ordinal,vl)
+  ascending:bool = compare.ge(ordinal,vfloor)
+  rebased:u64 = int.add.wrap(ordinal,vb)
+  global_ok:bool = compare.lt(rebased,vt)
+  ordered:bool = bool.and(local_ok,ascending)
+  valid:bool = bool.and(ordered,global_ok)
+  branch valid save(vs,va,vc,vb,vl,vt,ordinal,rebased) bad()
+block save(ws:mutbuf,wa:u64,wc:u64,wb:u64,wl:u64,wt:u64,wordinal:u64,wvalue:u64)
+  four:u64 = const() {"value":4}
+  yes:bool = const() {"value":true}
+  next_at:u64 = call(ws,wa,wvalue,four,yes) {"function":"wa_word"}
+  one:u64 = const() {"value":1}
+  next_count:u64 = int.sub.wrap(wc,one)
+  next_floor:u64 = int.add.wrap(wordinal,one)
+  jump scan(ws,next_at,next_count,wb,wl,wt,next_floor)
+block done()
+  accepted:bool = const() {"value":true}
+  ret(accepted)
+block bad()
+  invalid:bool = const() {"value":false}
+  ret(invalid)
+end
+fn w2_rebase_map(s:mutbuf,at:u64,end_at:u64,base:u64,local:u64,total:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,at:u64,end_at:u64,base:u64,local:u64,total:u64)
+  count:u64 = call(s,at) {"function":"w2_read"}
+  four:u64 = const() {"value":4}
+  first:u64 = int.add.wrap(at,four)
+  jump entries(s,first,end_at,count,base,local,total)
+block entries(es:mutbuf,ea:u64,ee:u64,ec:u64,eb:u64,el:u64,et:u64)
+  zero:u64 = const() {"value":0}
+  more:bool = compare.ne(ec,zero)
+  branch more item(es,ea,ee,ec,eb,el,et) finish(ea,ee)
+block item(is_:mutbuf,ia:u64,ie:u64,ic:u64,ib:u64,il:u64,it:u64)
+  ifour:u64 = const() {"value":4}
+  ieight:u64 = const() {"value":8}
+  key_len:u64 = call(is_,ia) {"function":"w2_read"}
+  hits_field:u64 = int.add.wrap(ia,ifour)
+  hits:u64 = call(is_,hits_field) {"function":"w2_read"}
+  key_at:u64 = int.add.wrap(ia,ieight)
+  ordinals:u64 = int.add.wrap(key_at,key_len)
+  valid:bool = call(is_,ordinals,hits,ib,il,it) {"function":"w2_rebase_hits"}
+  ordinal_bytes:u64 = int.mul.wrap(hits,ifour)
+  next:u64 = int.add.wrap(ordinals,ordinal_bytes)
+  ione:u64 = const() {"value":1}
+  remain:u64 = int.sub.wrap(ic,ione)
+  branch valid entries(is_,next,ie,remain,ib,il,it) bad()
+block finish(actual:u64,expected:u64)
+  exact:bool = compare.eq(actual,expected)
+  ret(exact)
+block bad()
+  invalid:bool = const() {"value":false}
+  ret(invalid)
+end
+fn w2_rebase(s:mutbuf,extent:u64,base:u64,local:u64,total:u64) -> (bool) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,extent:u64,base:u64,local:u64,total:u64)
+  forty:u64 = const() {"value":40}
+  charge:u64 = const() {"value":464}
+  sixty_four:u64 = const() {"value":64}
+  row_bytes:u64 = int.mul.wrap(local,charge)
+  maximum:u64 = int.add.wrap(forty,row_bytes)
+  enough:bool = compare.ge(extent,forty)
+  within:bool = compare.le(extent,maximum)
+  leaf_bound:bool = compare.le(local,sixty_four)
+  last:u64 = int.add.wrap(base,local)
+  range_ok:bool = compare.le(last,total)
+  extent_ok:bool = bool.and(enough,within)
+  count_ok:bool = bool.and(leaf_bound,range_ok)
+  valid:bool = bool.and(extent_ok,count_ok)
+  branch valid header(s,extent,base,local,total) bad()
+block header(hs:mutbuf,he:u64,hb:u64,hl:u64,ht:u64)
+  zero:u64 = const() {"value":0}
+  four:u64 = const() {"value":4}
+  expected:u64 = const() {"value":827869527}
+  magic:u64 = call(hs,zero) {"function":"w2_read"}
+  count:u64 = call(hs,four) {"function":"w2_read"}
+  marker_ok:bool = compare.eq(magic,expected)
+  count_ok_h:bool = compare.eq(count,hl)
+  accepted:bool = bool.and(marker_ok,count_ok_h)
+  branch accepted replace_count(hs,he,hb,hl,ht,four,zero) bad()
+block replace_count(rs:mutbuf,re:u64,rb:u64,rl:u64,rt:u64,rword:u64,rzero:u64)
+  yes:bool = const() {"value":true}
+  first:u64 = call(rs,rword,rt,rword,yes) {"function":"wa_word"}
+  jump maps(rs,first,re,rb,rl,rt,rzero)
+block maps(ms:mutbuf,ma:u64,me:u64,mb:u64,ml:u64,mt:u64,map:u64)
+  eight:u64 = const() {"value":8}
+  more:bool = compare.lt(map,eight)
+  branch more next(ms,ma,me,mb,ml,mt,map) finish(ma,me)
+block next(ns:mutbuf,na:u64,ne:u64,nb:u64,nl:u64,nt:u64,nmap:u64)
+  after:u64 = call(ns,na,ne,nl) {"function":"w2_map_end"}
+  none:u64 = const() {"value":0}
+  bounded:bool = compare.ne(after,none)
+  branch bounded rebase_map(ns,na,ne,nb,nl,nt,nmap,after) bad()
+block rebase_map(xs:mutbuf,xa:u64,xe:u64,xb:u64,xl:u64,xt:u64,xmap:u64,xend:u64)
+  rebased:bool = call(xs,xa,xend,xb,xl,xt) {"function":"w2_rebase_map"}
+  one:u64 = const() {"value":1}
+  following:u64 = int.add.wrap(xmap,one)
+  branch rebased maps(xs,xend,xe,xb,xl,xt,following) bad()
+block finish(actual:u64,expected_end:u64)
+  exact:bool = compare.eq(actual,expected_end)
+  ret(exact)
+block bad()
+  invalid:bool = const() {"value":false}
+  ret(invalid)
+end
+fn w2_key_compare(source:mutbuf,left_at:u64,left_length:u64,right_at:u64,right_length:u64) -> (u8) effects(read,trap) entry(entry)
+block entry(source:mutbuf,left_at:u64,left_length:u64,right_at:u64,right_length:u64)
+  jump scan(source,left_at,left_length,right_at,right_length)
+block scan(s:mutbuf,left:u64,left_size:u64,right:u64,right_size:u64)
+  zero:u64 = const() {"value":0}
+  left_more:bool = compare.ne(left_size,zero)
+  right_more:bool = compare.ne(right_size,zero)
+  both:bool = bool.and(left_more,right_more)
+  branch both octet(s,left,left_size,right,right_size) lengths(left_size,right_size)
+block octet(os:mutbuf,ol:u64,oln:u64,orr:u64,orn:u64)
+  li:usize = int.cast(ol) {"mode":"wrap"}
+  ri:usize = int.cast(orr) {"mode":"wrap"}
+  lhs:u8 = buffer.load(os,li)
+  rhs:u8 = buffer.load(os,ri)
+  a:u64 = int.cast(lhs) {"mode":"wrap"}
+  b:u64 = int.cast(rhs) {"mode":"wrap"}
+  same:bool = compare.eq(lhs,rhs)
+  branch same advance(os,ol,oln,orr,orn) lengths(a,b)
+block advance(as_:mutbuf,al:u64,aln:u64,ar:u64,arn:u64)
+  one:u64 = const() {"value":1}
+  next_left:u64 = int.add.wrap(al,one)
+  next_right:u64 = int.add.wrap(ar,one)
+  left_rest:u64 = int.sub.wrap(aln,one)
+  right_rest:u64 = int.sub.wrap(arn,one)
+  jump scan(as_,next_left,left_rest,next_right,right_rest)
+block lengths(a_len:u64,b_len:u64)
+  equal_code:u8 = const() {"value":0}
+  less_code:u8 = const() {"value":1}
+  greater_code:u8 = const() {"value":2}
+  equal:bool = compare.eq(a_len,b_len)
+  less:bool = compare.lt(a_len,b_len)
+  differing:u8 = select(less,less_code,greater_code)
+  result:u8 = select(equal,equal_code,differing)
+  ret(result)
+end
+fn w2_entry_size(s:mutbuf,at:u64) -> (u64) effects(read,trap) entry(entry)
+block entry(s:mutbuf,at:u64)
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  key_size:u64 = call(s,at) {"function":"w2_read"}
+  hits_at:u64 = int.add.wrap(at,four)
+  hits:u64 = call(s,hits_at) {"function":"w2_read"}
+  ordinal_bytes:u64 = int.mul.wrap(hits,four)
+  body:u64 = int.add.wrap(key_size,ordinal_bytes)
+  extent:u64 = int.add.wrap(eight,body)
+  ret(extent)
+end
+fn w2_copy_entry(s:mutbuf,source:u64,dest:u64,limit:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,source:u64,dest:u64,limit:u64)
+  extent:u64 = call(s,source) {"function":"w2_entry_size"}
+  remaining:u64 = int.sub.wrap(limit,dest)
+  enough:bool = compare.le(extent,remaining)
+  branch enough copy(s,source,dest,extent) bad()
+block copy(cs:mutbuf,ca:u64,cd:u64,cn:u64)
+  dst:usize = int.cast(cd) {"mode":"wrap"}
+  src:usize = int.cast(ca) {"mode":"wrap"}
+  count:usize = int.cast(cn) {"mode":"wrap"}
+  _ = buffer.move_within(cs,dst,src,count)
+  after:u64 = int.add.wrap(cd,cn)
+  ret(after)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_join_entry(s:mutbuf,left:u64,right:u64,dest:u64,limit:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,left:u64,right:u64,dest:u64,limit:u64)
+  four:u64 = const() {"value":4}
+  eight:u64 = const() {"value":8}
+  one:u64 = const() {"value":1}
+  max_count:u64 = const() {"value":100000}
+  left_size:u64 = call(s,left) {"function":"w2_read"}
+  right_size:u64 = call(s,right) {"function":"w2_read"}
+  lh_at:u64 = int.add.wrap(left,four)
+  rh_at:u64 = int.add.wrap(right,four)
+  left_hits:u64 = call(s,lh_at) {"function":"w2_read"}
+  right_hits:u64 = call(s,rh_at) {"function":"w2_read"}
+  hits:u64 = int.add.wrap(left_hits,right_hits)
+  lhs_start:u64 = int.add.wrap(left,eight)
+  rhs_key:u64 = int.add.wrap(right,eight)
+  rhs_start:u64 = int.add.wrap(rhs_key,right_size)
+  left_ordinals:u64 = int.add.wrap(lhs_start,left_size)
+  left_last_index:u64 = int.sub.wrap(left_hits,one)
+  left_last_offset:u64 = int.mul.wrap(left_last_index,four)
+  left_last_at:u64 = int.add.wrap(left_ordinals,left_last_offset)
+  left_last:u64 = call(s,left_last_at) {"function":"w2_read"}
+  right_first:u64 = call(s,rhs_start) {"function":"w2_read"}
+  ordered:bool = compare.lt(left_last,right_first)
+  same_size:bool = compare.eq(left_size,right_size)
+  hits_fit:bool = compare.le(hits,max_count)
+  joined_ok:bool = bool.and(ordered,same_size)
+  values_ok:bool = bool.and(joined_ok,hits_fit)
+  lhs_bytes:u64 = int.mul.wrap(left_hits,four)
+  rhs_bytes:u64 = int.mul.wrap(right_hits,four)
+  left_body:u64 = int.add.wrap(left_size,lhs_bytes)
+  full_body:u64 = int.add.wrap(left_body,rhs_bytes)
+  total_size:u64 = int.add.wrap(eight,full_body)
+  room:u64 = int.sub.wrap(limit,dest)
+  fits:bool = compare.le(total_size,room)
+  valid:bool = bool.and(values_ok,fits)
+  branch valid copy(s,dest,left_size,hits,lhs_start,left_body,rhs_start,rhs_bytes,total_size) bad()
+block copy(cs:mutbuf,cd:u64,ck:u64,ch:u64,cl:u64,cln:u64,cr:u64,crn:u64,ct:u64)
+  width:u64 = const() {"value":4}
+  yes:bool = const() {"value":true}
+  hits_field:u64 = call(cs,cd,ck,width,yes) {"function":"wa_word"}
+  body:u64 = call(cs,hits_field,ch,width,yes) {"function":"wa_word"}
+  first_dst:usize = int.cast(body) {"mode":"wrap"}
+  first_src:usize = int.cast(cl) {"mode":"wrap"}
+  first_n:usize = int.cast(cln) {"mode":"wrap"}
+  _ = buffer.move_within(cs,first_dst,first_src,first_n)
+  second:u64 = int.add.wrap(body,cln)
+  second_dst:usize = int.cast(second) {"mode":"wrap"}
+  second_src:usize = int.cast(cr) {"mode":"wrap"}
+  second_n:usize = int.cast(crn) {"mode":"wrap"}
+  _ = buffer.move_within(cs,second_dst,second_src,second_n)
+  result:u64 = int.add.wrap(cd,ct)
+  ret(result)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_map_merge(s:mutbuf,left:u64,left_end:u64,right:u64,right_end:u64,dest:u64,limit:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,left:u64,left_end:u64,right:u64,right_end:u64,dest:u64,limit:u64)
+  four:u64 = const() {"value":4}
+  room:u64 = int.sub.wrap(limit,dest)
+  fits:bool = compare.ge(room,four)
+  branch fits begin(s,left,left_end,right,right_end,dest,limit,four) bad()
+block begin(bs:mutbuf,bl:u64,ble:u64,br:u64,bre:u64,bd:u64,bc:u64,bfour:u64)
+  left_count:u64 = call(bs,bl) {"function":"w2_read"}
+  right_count:u64 = call(bs,br) {"function":"w2_read"}
+  first_left:u64 = int.add.wrap(bl,bfour)
+  first_right:u64 = int.add.wrap(br,bfour)
+  first_out:u64 = int.add.wrap(bd,bfour)
+  zero:u64 = const() {"value":0}
+  jump pairs(bs,first_left,left_count,ble,first_right,right_count,bre,bd,first_out,bc,zero)
+block pairs(ps:mutbuf,pl:u64,pln:u64,ple:u64,pr:u64,prn:u64,pre:u64,ph:u64,po:u64,pc:u64,groups:u64)
+  pzero:u64 = const() {"value":0}
+  left_empty:bool = compare.eq(pln,pzero)
+  branch left_empty remainder(ps,pr,pre,prn,ph,po,pc,groups) right_present(ps,pl,pln,ple,pr,prn,pre,ph,po,pc,groups)
+block right_present(rs:mutbuf,rl:u64,rln:u64,rle:u64,rr:u64,rrn:u64,rre:u64,rh:u64,ro:u64,rc:u64,rg:u64)
+  rzero:u64 = const() {"value":0}
+  right_empty:bool = compare.eq(rrn,rzero)
+  branch right_empty remainder(rs,rl,rle,rln,rh,ro,rc,rg) compare_keys(rs,rl,rln,rle,rr,rrn,rre,rh,ro,rc,rg)
+block compare_keys(ks:mutbuf,kl:u64,kln:u64,kle:u64,kr:u64,krn:u64,kre:u64,kh:u64,ko:u64,kc:u64,kg:u64)
+  key_l:u64 = call(ks,kl) {"function":"w2_read"}
+  key_r:u64 = call(ks,kr) {"function":"w2_read"}
+  eight:u64 = const() {"value":8}
+  ltext:u64 = int.add.wrap(kl,eight)
+  rtext:u64 = int.add.wrap(kr,eight)
+  relation:u8 = call(ks,ltext,key_l,rtext,key_r) {"function":"w2_key_compare"}
+  equal_code:u8 = const() {"value":0}
+  equal:bool = compare.eq(relation,equal_code)
+  branch equal join(ks,kl,kln,kle,kr,krn,kre,kh,ko,kc,kg) choose(ks,kl,kln,kle,kr,krn,kre,kh,ko,kc,kg,relation)
+block choose(cs:mutbuf,cl:u64,cln:u64,cle:u64,cr:u64,crn:u64,cre:u64,ch:u64,co:u64,cc:u64,cg:u64,crank:u8)
+  less_code:u8 = const() {"value":1}
+  less:bool = compare.eq(crank,less_code)
+  branch less copy_left(cs,cl,cln,cle,cr,crn,cre,ch,co,cc,cg) copy_right(cs,cl,cln,cle,cr,crn,cre,ch,co,cc,cg)
+block copy_left(ls:mutbuf,ll:u64,lln:u64,lle:u64,lr:u64,lrn:u64,lre:u64,lh:u64,lo:u64,lc:u64,lg:u64)
+  after_left:u64 = call(ls,ll,lo,lc) {"function":"w2_copy_entry"}
+  none_l:u64 = const() {"value":0}
+  good_l:bool = compare.ne(after_left,none_l)
+  bytes_l:u64 = int.sub.wrap(after_left,lo)
+  next_left:u64 = int.add.wrap(ll,bytes_l)
+  one_l:u64 = const() {"value":1}
+  remain_left:u64 = int.sub.wrap(lln,one_l)
+  groups_left:u64 = int.add.wrap(lg,one_l)
+  branch good_l pairs(ls,next_left,remain_left,lle,lr,lrn,lre,lh,after_left,lc,groups_left) bad()
+block copy_right(xs:mutbuf,xl:u64,xln:u64,xle:u64,xr:u64,xrn:u64,xre:u64,xh:u64,xo:u64,xc:u64,xg:u64)
+  after_right:u64 = call(xs,xr,xo,xc) {"function":"w2_copy_entry"}
+  none_r:u64 = const() {"value":0}
+  good_r:bool = compare.ne(after_right,none_r)
+  bytes_r:u64 = int.sub.wrap(after_right,xo)
+  next_right:u64 = int.add.wrap(xr,bytes_r)
+  one_r:u64 = const() {"value":1}
+  remain_right:u64 = int.sub.wrap(xrn,one_r)
+  groups_right:u64 = int.add.wrap(xg,one_r)
+  branch good_r pairs(xs,xl,xln,xle,next_right,remain_right,xre,xh,after_right,xc,groups_right) bad()
+block join(js:mutbuf,jl:u64,jln:u64,jle:u64,jr:u64,jrn:u64,jre:u64,jh:u64,jo:u64,jc:u64,jg:u64)
+  left_bytes:u64 = call(js,jl) {"function":"w2_entry_size"}
+  right_bytes:u64 = call(js,jr) {"function":"w2_entry_size"}
+  joined:u64 = call(js,jl,jr,jo,jc) {"function":"w2_join_entry"}
+  none_j:u64 = const() {"value":0}
+  good_j:bool = compare.ne(joined,none_j)
+  next_l:u64 = int.add.wrap(jl,left_bytes)
+  next_r:u64 = int.add.wrap(jr,right_bytes)
+  one_j:u64 = const() {"value":1}
+  remaining_l:u64 = int.sub.wrap(jln,one_j)
+  remaining_r:u64 = int.sub.wrap(jrn,one_j)
+  groups_j:u64 = int.add.wrap(jg,one_j)
+  branch good_j pairs(js,next_l,remaining_l,jle,next_r,remaining_r,jre,jh,joined,jc,groups_j) bad()
+block remainder(ts:mutbuf,ta:u64,te:u64,tn:u64,th:u64,to:u64,tc:u64,tg:u64)
+  bytes_t:u64 = int.sub.wrap(te,ta)
+  room_t:u64 = int.sub.wrap(tc,to)
+  fits_t:bool = compare.le(bytes_t,room_t)
+  branch fits_t finish(ts,ta,bytes_t,tn,th,to,tg) bad()
+block finish(fs:mutbuf,fa:u64,fn:u64,fc:u64,fh:u64,fo:u64,fg:u64)
+  dst:usize = int.cast(fo) {"mode":"wrap"}
+  src:usize = int.cast(fa) {"mode":"wrap"}
+  bytes:usize = int.cast(fn) {"mode":"wrap"}
+  _ = buffer.move_within(fs,dst,src,bytes)
+  entries:u64 = int.add.wrap(fg,fc)
+  width:u64 = const() {"value":4}
+  yes:bool = const() {"value":true}
+  ignored:u64 = call(fs,fh,entries,width,yes) {"function":"wa_word"}
+  result:u64 = int.add.wrap(fo,fn)
+  ret(result)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_merge(s:mutbuf,left:u64,left_end:u64,right:u64,right_end:u64,dest:u64,limit:u64,records:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,left:u64,left_end:u64,right:u64,right_end:u64,dest:u64,limit:u64,records:u64)
+  eight:u64 = const() {"value":8}
+  available:u64 = int.sub.wrap(limit,dest)
+  fits:bool = compare.ge(available,eight)
+  branch fits header(s,left,left_end,right,right_end,dest,limit,records,eight) bad()
+block header(hs:mutbuf,hl:u64,hle:u64,hr:u64,hre:u64,ho:u64,hc:u64,hn:u64,he:u64)
+  magic:u64 = const() {"value":827869527}
+  width:u64 = const() {"value":4}
+  yes:bool = const() {"value":true}
+  count_field:u64 = call(hs,ho,magic,width,yes) {"function":"wa_word"}
+  first_out:u64 = call(hs,count_field,hn,width,yes) {"function":"wa_word"}
+  first_left:u64 = int.add.wrap(hl,he)
+  first_right:u64 = int.add.wrap(hr,he)
+  zero:u64 = const() {"value":0}
+  jump maps(hs,first_left,hle,first_right,hre,first_out,hc,hn,zero)
+block maps(ms:mutbuf,ml:u64,mle:u64,mr:u64,mre:u64,mo:u64,mc:u64,mn:u64,map:u64)
+  roster:u64 = const() {"value":8}
+  more:bool = compare.lt(map,roster)
+  branch more boundaries(ms,ml,mle,mr,mre,mo,mc,mn,map) finish(ml,mle,mr,mre,mo)
+block boundaries(bs:mutbuf,bl:u64,ble:u64,br:u64,bre:u64,bo:u64,bc:u64,bn:u64,bmap:u64)
+  left_after:u64 = call(bs,bl,ble,bn) {"function":"w2_map_end"}
+  right_after:u64 = call(bs,br,bre,bn) {"function":"w2_map_end"}
+  none:u64 = const() {"value":0}
+  left_good:bool = compare.ne(left_after,none)
+  right_good:bool = compare.ne(right_after,none)
+  valid:bool = bool.and(left_good,right_good)
+  branch valid merge_map(bs,bl,ble,br,bre,bo,bc,bn,bmap,left_after,right_after) bad()
+block merge_map(js:mutbuf,jl:u64,jle:u64,jr:u64,jre:u64,jo:u64,jc:u64,jn:u64,jmap:u64,jlnext:u64,jrnext:u64)
+  after:u64 = call(js,jl,jlnext,jr,jrnext,jo,jc) {"function":"w2_map_merge"}
+  absent:u64 = const() {"value":0}
+  accepted:bool = compare.ne(after,absent)
+  one:u64 = const() {"value":1}
+  next_map:u64 = int.add.wrap(jmap,one)
+  branch accepted maps(js,jlnext,jle,jrnext,jre,after,jc,jn,next_map) bad()
+block finish(actual_l:u64,expected_l:u64,actual_r:u64,expected_r:u64,final_out:u64)
+  left_exact:bool = compare.eq(actual_l,expected_l)
+  right_exact:bool = compare.eq(actual_r,expected_r)
+  exact:bool = bool.and(left_exact,right_exact)
+  branch exact done(final_out) bad()
+block done(value:u64)
+  ret(value)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end
+fn w2_pass(s:mutbuf,source:u64,used:u64,dest:u64,capacity:u64,records:u64,runs:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(s:mutbuf,source:u64,used:u64,dest:u64,capacity:u64,records:u64,runs:u64)
+  source_end:u64 = int.add.wrap(source,used)
+  dest_end:u64 = int.add.wrap(dest,capacity)
+  jump run_loop(s,source,source_end,records,runs,dest,dest,dest_end)
+block run_loop(rs:mutbuf,ra:u64,re:u64,rn:u64,remaining:u64,origin:u64,ro:u64,limit:u64)
+  zero:u64 = const() {"value":0}
+  more:bool = compare.ne(remaining,zero)
+  branch more first(rs,ra,re,rn,remaining,origin,ro,limit) finish(ra,re,origin,ro)
+block first(fs:mutbuf,fa:u64,fe:u64,fn:u64,fr:u64,fbase:u64,fo:u64,fc:u64)
+  left_end:u64 = call(fs,fa,fe,fn) {"function":"w2_frame_end"}
+  absent:u64 = const() {"value":0}
+  valid:bool = compare.ne(left_end,absent)
+  branch valid paired(fs,fa,fe,fn,fr,fbase,fo,fc,left_end) bad()
+block paired(ps:mutbuf,pa:u64,pe:u64,pn:u64,pr:u64,pbase:u64,po:u64,pc:u64,plend:u64)
+  one:u64 = const() {"value":1}
+  last:bool = compare.eq(pr,one)
+  branch last carry(ps,pa,pe,pn,pbase,po,pc,plend) second(ps,pa,pe,pn,pr,pbase,po,pc,plend)
+block second(ss:mutbuf,sa:u64,se:u64,sn:u64,sr:u64,sbase:u64,so:u64,sc:u64,slend:u64)
+  right_end:u64 = call(ss,slend,se,sn) {"function":"w2_frame_end"}
+  none:u64 = const() {"value":0}
+  bounded:bool = compare.ne(right_end,none)
+  branch bounded combine(ss,sa,se,sn,sr,sbase,so,sc,slend,right_end) bad()
+block combine(cs:mutbuf,ca:u64,ce:u64,cn:u64,cr:u64,cbase:u64,co:u64,cc:u64,clend:u64,crend:u64)
+  after:u64 = call(cs,ca,clend,clend,crend,co,cc,cn) {"function":"w2_merge"}
+  invalid_end:u64 = const() {"value":0}
+  good:bool = compare.ne(after,invalid_end)
+  two:u64 = const() {"value":2}
+  next_remaining:u64 = int.sub.wrap(cr,two)
+  branch good run_loop(cs,crend,ce,cn,next_remaining,cbase,after,cc) bad()
+block carry(ts:mutbuf,ta:u64,te:u64,tn:u64,tbase:u64,to:u64,tc:u64,tend:u64)
+  extent:u64 = int.sub.wrap(tend,ta)
+  room:u64 = int.sub.wrap(tc,to)
+  fits:bool = compare.le(extent,room)
+  branch fits copy(ts,ta,te,tn,tbase,to,tc,tend,extent) bad()
+block copy(xs:mutbuf,xa:u64,xe:u64,xn:u64,xbase:u64,xo:u64,xc:u64,xend:u64,xbytes:u64)
+  dst:usize = int.cast(xo) {"mode":"wrap"}
+  src:usize = int.cast(xa) {"mode":"wrap"}
+  bytes:usize = int.cast(xbytes) {"mode":"wrap"}
+  _ = buffer.move_within(xs,dst,src,bytes)
+  after_copy:u64 = int.add.wrap(xo,xbytes)
+  empty:u64 = const() {"value":0}
+  jump run_loop(xs,xend,xe,xn,empty,xbase,after_copy,xc)
+block finish(at:u64,end_at:u64,start_out:u64,end_out:u64)
+  exact:bool = compare.eq(at,end_at)
+  produced:u64 = int.sub.wrap(end_out,start_out)
+  branch exact done(produced) bad()
+block done(value:u64)
+  ret(value)
+block bad()
+  invalid:u64 = const() {"value":0}
+  ret(invalid)
+end

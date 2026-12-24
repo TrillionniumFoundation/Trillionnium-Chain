@@ -1,0 +1,34 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-B",
+      "-c",
+      "import json,sys\nfrom pathlib import Path\nsys.path.insert(0,\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/candidate-r1\")\nimport eof_source_contract as e\nq=e.q\ng,m=e.verify_generation(e.GENERATION)\nfailure={\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-native-r1/result.json\",\"identity\":{\"bytes\":26352,\"sha256\":\"6701a4040da4d9386ae5777a23280dc6cf3b6f8bcbda55c209a975ff958472ae\"}}\nf=q.fixed_json(failure)\nq.require(f[\"status\"]==\"FAIL\" and f[\"exit_code\"]==1 and f[\"final_guard_errors\"]==[]\n and f[\"source_manifest_after\"] is None and [r[\"name\"] for r in f[\"native_steps\"]]==[\"four-producers\"]\n and f[\"error\"]=={\"type\":\"RuntimeError\",\"message\":\"Set HIA_TOOLCHAIN_ROOT to the checkout in hia/toolchain.lock.json\"},\"Original native failure differs\")\ninstall=q.fixed_json({\"path\":\"/home/qian-qi/chain-hia-913b-current-convergence-eof-native-r1/four-installation.json\",\"identity\":{\"bytes\":4414,\"sha256\":\"ff427a4af607d3a85182d692e1bc4ec492c7685520b5e6a0389defa7488fd03b\"}})\nq.require(install[\"status\"]==\"FAIL\" and install[\"write_progress\"]==[],\"Failed verification must not have written a publication\")\nq.require(q.repository_state(e.ROOT)==g[\"repository_before_after\"] and q.protected_state(sorted(g[\"protected_before_after\"]),e.ROOT)==g[\"protected_before_after\"],\"Post-failure source administration differs\")\nc=q.fixed_json(f[\"configuration\"])\nc[\"output\"]=\"/home/qian-qi/chain-hia-913b-current-convergence-eof-native-r2\"\nout=Path(\"/home/qian-qi/chain-hia-913b-current-convergence-eof-source-generation-design-r1/native-inputs-r2\")\nq.require(not out.exists() and not Path(c[\"output\"]).exists(),\"Fresh native retry output required\")\nout.mkdir(mode=0o700);configuration=q.save(out/\"config.json\",c)\nreceipt=q.save(out/\"readmission.json\",{\"schema\":\"trnm.remote808.eof-native-no-write-retry.v1\",\"status\":\"SOURCE_RECHECKED_NOT_EXECUTED\",\n \"failed_execution\":failure,\"configuration\":configuration,\"source_generation\":e.GENERATION,\n \"full_source_union_verified\":True,\"publication_written\":False,\"prior_native_prefix_reused\":False,\n \"all_six_steps_required\":True,\"product_executed\":False})\nprint(json.dumps({\"configuration\":configuration,\"readmission\":receipt},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1798072848293,
+    "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+    "env_keys": [],
+    "executable": "/usr/bin/python3.12",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2a57e4fa5-d253-16f70",
+    "idempotency_key": "chain-913b-p0-eof-native-r2-source-recheck-r1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2a57e4fa5-d253-16f70",
+    "request_digest": "0f6aec0170bad2286fa0387c9060ba1671660e0d190e338613ced5c1310b3bf3",
+    "request_fingerprint": 1110959749030662696,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2a57e4fa5-d253-16f70"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2a57e4fa5-d253-16f70"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

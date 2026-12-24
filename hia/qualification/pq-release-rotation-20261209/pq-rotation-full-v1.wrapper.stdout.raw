@@ -1,0 +1,13 @@
+{"stage": "preflight", "exit_code": 0, "seconds": 0.03197849402204156}
+{"stage": "rustc-version", "exit_code": 0, "seconds": 0.11369246896356344}
+{"stage": "metadata", "exit_code": 0, "seconds": 0.21398629498435184}
+{"stage": "original-build", "exit_code": 0, "seconds": 7.326085206004791}
+{"stage": "original-library-build", "exit_code": 0, "seconds": 0.5645076970104128}
+{"stage": "list-00", "exit_code": 0, "seconds": 0.003749410971067846}
+{"stage": "test-00", "exit_code": 0, "seconds": 55.74733586102957}
+{"stage": "doctests", "exit_code": 0, "seconds": 0.11426605301676318}
+{"stage": "original-clippy", "exit_code": 0, "seconds": 2.968205781013239}
+{"stage": "observer-format", "exit_code": 0, "seconds": 0.015647650987375528}
+{"stage": "observer-compile", "exit_code": 0, "seconds": 0.7146182280266657}
+{"stage": "observer-clippy", "exit_code": 0, "seconds": 0.1139367229770869}
+{"stage": "observer-execute", "exit_code": 0, "seconds": 54.747737441037316}

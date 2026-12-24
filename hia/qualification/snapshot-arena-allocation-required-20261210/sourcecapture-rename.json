@@ -1,0 +1,29 @@
+{
+  "after": {
+    "elapsed_seconds": 0.5817649150267243,
+    "exit_code": 0
+  },
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_state_import_snapshot_owner.SnapshotArenaSourceCapture"
+  ],
+  "before": {
+    "actual_two_source_omissions": true,
+    "elapsed_seconds": 0.721377404872328,
+    "exit_code": 1
+  },
+  "global_source_capture_implementation_unchanged": true,
+  "paths": {
+    "hia/platform/state_import_snapshot/qualification/arena/abi.json": "46619ac1d3f008645843dff4a8880c3efec40de5ce4b78565a7e8d0f211f7099",
+    "hia/platform/state_import_snapshot/qualification/arena/exports.map": "6ca28cc246f32303a016d42487ea5602ee4af30da2d048221aa97d06f4220ee2",
+    "hia/platform/state_import_snapshot/qualification/arena_observer.S": "386ff58592b3d59ac9adead4cf4ad3a2b9af05bb88848e348ec3fcedbe72b819",
+    "hia/platform/state_import_snapshot/qualification/arena_qualification.py": "32a9490366e39532807555bc2472f64f173ef657e514925f063a3480682af071",
+    "hia/platform/state_import_snapshot/qualification/build_arena_observer.py": "edec9cde25f7e6d7ad23226569ec20c6828cc3d8bb96dcb9ea4908206832e46d"
+  },
+  "source_count": 4460,
+  "status": "PASS"
+}

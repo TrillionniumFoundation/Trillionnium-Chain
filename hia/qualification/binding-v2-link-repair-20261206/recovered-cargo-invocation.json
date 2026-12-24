@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/workspace/scratch/4b8f869f271b/Trillionnium-Chain/trillionnium/Cargo.toml",
+    "--target-dir",
+    "/tmp/trnm-validation-recovered-4b8f869f271b/trnm-general-c-trnm-service-settlement-0mgbq0ge",
+    "-p",
+    "trnm-service-settlement",
+    "--message-format=json"
+  ],
+  "returncode": 0,
+  "timeout": 160,
+  "jobs": "2"
+}

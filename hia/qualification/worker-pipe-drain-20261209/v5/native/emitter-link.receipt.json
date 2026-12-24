@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "/usr/bin/x86_64-linux-gnu-ld.bfd",
+    "-m",
+    "elf_x86_64",
+    "-shared",
+    "-z",
+    "defs",
+    "-z",
+    "noexecstack",
+    "-z",
+    "relro",
+    "-z",
+    "now",
+    "--build-id=none",
+    "--hash-style=both",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/emitter.o",
+    "-lc",
+    "-o",
+    "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v5/qualification/native/emitter-relinked.so"
+  ],
+  "exit_code": 0,
+  "linker_sha256": "54faa28157794020d1eca7766cfc2264953cb7015d99859434c9366e8c1df543",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

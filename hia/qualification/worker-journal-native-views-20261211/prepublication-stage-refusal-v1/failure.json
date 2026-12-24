@@ -1,0 +1,5 @@
+{
+  "error": "",
+  "status": "FAIL",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/qq/trnm-chain-c70609a5/validate-fourth-batch-stage-v1.py\", line 49, in <module>\n    assert all(row[\"action\"] in (\"add\",\"modify\") for row in exact.values())\n           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+}

@@ -1,0 +1,11 @@
+{
+  "cause": "Held compiler fd reused the captured source-map variable name; Python TypeError at the later source-map guard.",
+  "correction": "Rename the held compiler fd to compiler_fd. No original helper body or native instruction change. Fresh v5 all four tests passed.",
+  "full_failed_output": "/home/qq/trnm-hia-continuation-386149/worker-pipe-tests-v4",
+  "job_id": "1a25e2441ce-10ced-beb",
+  "raw_failure_log": "wrapper-logs/v4.stderr.raw",
+  "source_archive_sha256": "d1318045d71f345919a7af8b40821396bc39545892911bb3a1e81064c33821e1",
+  "stage": "qualification native build source capture",
+  "status": "FAILED_PRESERVED",
+  "test_methods_run": 0
+}

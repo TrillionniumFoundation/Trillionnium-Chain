@@ -1,0 +1,37 @@
+{
+  "excluded_payloads": [
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796990690266147068,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 73849545,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796990690265612397,
+      "owner_qualification": "worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-v1/worker-journal-file/qualification/cases/open-mode000/original/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    },
+    {
+      "absent_from_owner_retained_files": true,
+      "bytes": 21,
+      "ctime_ns": 1796990690316613599,
+      "device": 66306,
+      "gid": 1000,
+      "inode": 73849552,
+      "kind": "regular-live-refusal-fixture",
+      "mode": 0,
+      "mtime_ns": 1796990690315604786,
+      "owner_qualification": "worker-journal-file/qualification/qualification.json",
+      "path": "general-worker-v1/worker-journal-file/qualification/cases/open-mode000/native/journal",
+      "reason": "Intentional unreadable mode000 live input fixture; not a declared retained-evidence payload. Original permissions and bytes were not changed.",
+      "sha256": null,
+      "uid": 1000
+    }
+  ],
+  "schema": "trnm.unreadable-live-fixture-metadata.v1"
+}

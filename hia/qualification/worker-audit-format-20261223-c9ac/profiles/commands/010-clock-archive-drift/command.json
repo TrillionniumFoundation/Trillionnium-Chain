@@ -1,0 +1,30 @@
+{
+  "argv": [
+    "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/inputs/build-script-build"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-worker-decisions-profiles-r1/tmp/clock-archive-drift-30avorvp/source/trillionnium/crates/trnm-worker-task-state-boundary",
+  "directory": "010-clock-archive-drift",
+  "exit_code": 101,
+  "launch_error": null,
+  "name": "clock-archive-drift",
+  "seconds": 0.031646125949919224,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 396,
+    "sha256": "291184845a881ba6c901037bb3586ee2e36463729d095d5a818cfdc7da065b3c"
+  },
+  "stdout": {
+    "bytes": 16217,
+    "sha256": "21744ea14f35110f24709ed59cb82c3a47bf0ecba8f44ecc1928242af850c3f0"
+  },
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "tool_after": {
+    "bytes": 1069856,
+    "sha256": "fe857d2552629edf8547f5caede9a081e1dc7a1c3617126f4bb2abaa360c32b3"
+  },
+  "tool_before": {
+    "bytes": 1069856,
+    "sha256": "fe857d2552629edf8547f5caede9a081e1dc7a1c3617126f4bb2abaa360c32b3"
+  }
+}

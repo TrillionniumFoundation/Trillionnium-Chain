@@ -1,0 +1,33 @@
+{
+  "id": "platform/generation-sqlite-prepare-owner-v12",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive Linux x86-64 physical existing-journal prepare owner replaces the Rust candidate SQLite transaction loop with an actual HIA coordinator, the byte-bound v10 make core, original held snapshot/append/write-owner state machines and a HIA-emitted hand-authored SysV carrier. One actual BEGIN IMMEDIATE retains the real database across complete history capture and actual external Node clock/funding/claim calls. Prepare matches the original owner's first journal/path request byte for byte before transferring the already held snapshot, then retains real INSERT, changed-row checks, old-head CAS, transaction-local replay, COMMIT, postcommit full-history replay and CLOSE. Replay performs a complete same-writer rescan, a new HIA COMMIT PREPARE/STEP/FINALIZE continuation, and the original mode1 read/commit/close path without an append/CAS continuation. The 4702880-byte private arena, full64 ABI checks, original bounded leaf loops, pre-COMMIT versus uncertain106 mapping, provider reset/free before public72 and subsequent actual wipe/free are explicit. The transport's ELF bytes must be emitted by actual Direct or pinned Selfhost HIA execution, equal an independent assembler object and pass complete linked-text/relocation readback. The normal gate checks four independent eight-case profiles, 32 physical owner plus 32 independent readback ABI calls, 32 original public prepare comparisons over nine fields, actual external Node callbacks and observed callback prefixes inside the real writer transaction. It preserves every failure and source/tool/provider interval. This closes only the bounded physical prepare/Replay carrier through a private GP12 ABI. The real Rust Node owner and its separate durable claim store remain external authority; no atomic transaction spanning that store and the generation journal is claimed. SQLite/libc/frozen provider and the observation-only C hook remain. Public Rust ABI replacement, readback_current/recovery authority integration, full capacities/errors/allocation/panic/interruption/power-loss qualification, service budgets, non-Linux targets, generic high-level HIA FFI, production activation, Node package integration and Rust retirement remain open.",
+  "sources": [
+    "hia/platform/generation_sqlite_prepare_owner_v12/owner.hepta",
+    "hia/platform/generation_sqlite_prepare_owner_v12/make_binding.hepta",
+    "hia/platform/generation_sqlite_prepare_owner_v12/replay_commit.hepta",
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_emitter.hepta",
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_observed_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/owner.dsl.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/replay_commit.dsl.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/ownership.hepta.inc",
+    "hia/platform/generation_sqlite_prepare_owner_v12/api.h",
+    "hia/platform/generation_sqlite_prepare_owner_v12/layout.json",
+    "hia/platform/generation_sqlite_prepare_owner_v12/exports.map",
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_owner.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/carrier_linux_x64.S",
+    "hia/platform/generation_sqlite_prepare_owner_v12/authoring/generate_carrier.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/emit_host.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/emission.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/link_readback.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/build.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.json",
+    "hia/platform/generation_sqlite_prepare_owner_v12/binding.py",
+    "hia/platform/generation_sqlite_prepare_owner_v12/qualify.py",
+    "hia/tests/rust_generation_sqlite_prepare_owner_v12_reference.rs",
+    "hia/tests/test_settlement_generation_sqlite_prepare_owner_v12.py"
+  ]
+}

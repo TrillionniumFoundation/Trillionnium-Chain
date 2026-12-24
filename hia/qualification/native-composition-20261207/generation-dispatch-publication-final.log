@@ -1,0 +1,24 @@
+test_actual_allocation_failures_release_private_buffers (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_actual_allocation_failures_release_private_buffers) ... ok
+test_all_eight_dispatches_and_every_state_bit (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_all_eight_dispatches_and_every_state_bit) ... {"generation_dispatch": "test_all_eight_dispatches_and_every_state_bit", "native_calls": 16, "original_cases": 8, "statuses": {"0": 8}}
+{"generation_dispatch": "test_all_eight_dispatches_and_every_state_bit", "native_calls": 3584, "original_cases": 1792, "statuses": {"0": 116, "1": 384, "3": 608, "4": 232, "6": 452}}
+ok
+test_codec_refusals_capacities_and_exact_extent (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_codec_refusals_capacities_and_exact_extent) ... {"generation_dispatch": "test_codec_refusals_capacities_and_exact_extent", "native_calls": 76, "original_cases": 38, "statuses": {"101": 38}}
+ok
+test_native_candidates_drive_original_ordered_histories (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_native_candidates_drive_original_ordered_histories) ... ok
+test_original_error_order_payloads_and_census_limits (hia.tests.test_settlement_generation_replay_dispatch_v2.GenerationReplayDispatchV2Tests.test_original_error_order_payloads_and_census_limits) ... {"generation_dispatch": "test_original_error_order_payloads_and_census_limits", "native_calls": 72, "original_cases": 36, "statuses": {"0": 14, "1": 4, "2": 6, "3": 4, "6": 6, "101": 1, "105": 1}}
+ok
+test_actual_original_prefix_and_linked_synthetic_suffix (hia.tests.test_settlement_generation_native_lifecycle_v2.GenerationNativeLifecycleV2Tests.test_actual_original_prefix_and_linked_synthetic_suffix) ... ok
+test_distinct_owners_may_share_a_real_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_distinct_owners_may_share_a_real_test_caller) ... ok
+test_duplicate_source_or_identity_cannot_hide_ownership (hia.tests.test_migration_inventory.CompleteSourceInventory.test_duplicate_source_or_identity_cannot_hide_ownership) ... ok
+test_each_owner_requires_a_nonempty_distinct_test_roster (hia.tests.test_migration_inventory.CompleteSourceInventory.test_each_owner_requires_a_nonempty_distinct_test_roster) ... ok
+test_finite_foundation_cannot_claim_node_integration_or_retirement (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_foundation_cannot_claim_node_integration_or_retirement) ... ok
+test_finite_kernel_cannot_claim_node_integration (hia.tests.test_migration_inventory.CompleteSourceInventory.test_finite_kernel_cannot_claim_node_integration) ... ok
+test_hia_source_cannot_substitute_for_a_test_caller (hia.tests.test_migration_inventory.CompleteSourceInventory.test_hia_source_cannot_substitute_for_a_test_caller) ... ok
+test_kernels_runtime_and_native_callers_are_all_accounted_for (hia.tests.test_migration_inventory.CompleteSourceInventory.test_kernels_runtime_and_native_callers_are_all_accounted_for) ... ok
+test_missing_aliased_or_escaping_inputs_are_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_missing_aliased_or_escaping_inputs_are_refused) ... ok
+test_unlisted_source_in_any_hia_subdirectory_is_refused (hia.tests.test_migration_inventory.CompleteSourceInventory.test_unlisted_source_in_any_hia_subdirectory_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 36.104s
+
+OK

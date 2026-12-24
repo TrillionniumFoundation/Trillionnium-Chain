@@ -1,0 +1,384 @@
+{
+  "schema": "trnm.worker-v12-source-route-handoff.v1",
+  "status": "SOURCE_CONTROLS_PASS_NATIVE_EXECUTION_OPEN",
+  "head": "5a0b6c3b656a458a89897f504b49cddedab72008",
+  "parent": "21b09953ad6eb2cb68564afc72e57b79ad86e3fa",
+  "tree": "69e4a4d2f3b805b2377d831d5fdf54c5c9fdd7c6",
+  "worktree": "/workspace/scratch/f735ee76b68c/chain-v40-current-ci-recovery",
+  "branch": "fix/chain-hia-worker-current-v12-20261218",
+  "files": [
+    ".github/workflow-history/exact-source-v1/worker-current-graph-v11.yml",
+    ".github/workflows/hia-current-profiles-v42.yml",
+    ".github/workflows/worker-current-graph-v11.yml",
+    "config/pon/pq-cross-branch-corpus-v1.json",
+    "hia/platform/worker_ingress_current_graph_v12/README.md",
+    "hia/platform/worker_ingress_current_graph_v12/contract.py",
+    "hia/platform/worker_ingress_current_graph_v12/graph.py",
+    "hia/platform/worker_ingress_current_graph_v12/package.py",
+    "hia/platform/worker_ingress_current_graph_v12/qualify.py",
+    "hia/platform/worker_ingress_current_graph_v12/worker.py",
+    "scripts/ci/README-hia-current-source-routing-v42.md",
+    "scripts/ci/hia_current_profile_adapters_v42.json",
+    "scripts/ci/hia_current_profile_v42.py",
+    "scripts/ci/hia_current_profiles_v42.json",
+    "scripts/ci/hia_current_workflow_v42.py",
+    "scripts/ci/hia_workflow_source_scope_v42.py",
+    "scripts/ci/run_current_profile_v42_worker_current_v12.py",
+    "scripts/ci/run_worker_current_graph_v12.py",
+    "scripts/ci/test_generation_witness_owned_transport_current_v3.py",
+    "scripts/ci/test_hia_current_profiles_v42.py",
+    "scripts/ci/test_hia_workflow_source_scope_v42.py",
+    "scripts/ci/test_worker_current_graph_v12.py"
+  ],
+  "patch": {
+    "path": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-5a0b6c3b6.patch",
+    "bytes": 208088,
+    "sha256": "66f356e3d4e2729cfb5b4745423cc5a61f40b7a5509de8321a3318d8046b710b"
+  },
+  "controls": {
+    "component": {
+      "tests": 37,
+      "directory": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-committed-component-01",
+      "command": {
+        "bytes": 509,
+        "sha256": "30422099d09e7bf6c0d28f708ac27a54c326a103b91e4060e6200123593e33f0"
+      },
+      "stderr": {
+        "bytes": 6305,
+        "sha256": "de5ac3692cae1c4e18c4ba00ed67e2565b5d46a4a235624daf8dee06300b2e55"
+      }
+    },
+    "profiles": {
+      "tests": 18,
+      "directory": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-committed-profiles-01",
+      "command": {
+        "bytes": 507,
+        "sha256": "4de0f4e1017c00c2b9c8943fa4397591fd24c656f8f037258d09e552ed3f2be7"
+      },
+      "stderr": {
+        "bytes": 2808,
+        "sha256": "00204e78a2ec63c44c06b272fdedcd9b51e0a8d746d8d98d72a460a6a75a6105"
+      }
+    },
+    "routing": {
+      "tests": 32,
+      "directory": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-committed-routing-01",
+      "command": {
+        "bytes": 514,
+        "sha256": "55233b44a26e3f6749c6b1f22041f6d5546ce2470cffce4fc04da55401cbd580"
+      },
+      "stderr": {
+        "bytes": 5479,
+        "sha256": "5a61ce35aff0460a29d84f1e5470baaaa1ef7c9cc39326932ac4f920374399dc"
+      }
+    },
+    "witness": {
+      "tests": 15,
+      "directory": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-committed-witness-01",
+      "command": {
+        "bytes": 530,
+        "sha256": "6b80c5c0ae045dc8940142940d77ab90d4dbe41b6cc9ff7330139146026c9fe2"
+      },
+      "stderr": {
+        "bytes": 2883,
+        "sha256": "17fefc97a40fdb88b4b3a767f69dc582fbdf3f8e45f3a7dd0108b68603c39301"
+      }
+    }
+  },
+  "total_source_controls": 102,
+  "coverage": {
+    "actual_historical_git_bytes_checked": true,
+    "current_native_jobs": 26,
+    "current_native_profiles": 25,
+    "historical_workflows": 28,
+    "original_job_scopes": [
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-checked-bulk-consumer-v37.yml",
+        "current_profile": "generation-checked-bulk-consumer-v37",
+        "historical_blob": "9437836036ded4354db225e411d3e274493d84d0",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-generation-checked-bulk-v37",
+        "workflow": ".github/workflows/generation-checked-bulk-consumer-v37.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-checkpoint-v22.yml",
+        "current_profile": "generation-checkpoint-v22",
+        "historical_blob": "cbe8aaf2712dee7ff02651d4aca88bac9434bf69",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "physical-generation-checkpoint-v22",
+        "workflow": ".github/workflows/generation-checkpoint-v22.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-current-consumers-v40.yml",
+        "current_profile": "current-consumers-v42",
+        "historical_blob": "00911dbd90538672966dc9943be5e2aace3224bd",
+        "historical_head": "f8b26a32b3767600c15be1167bf76b5dc7eb4a04",
+        "job": "current-complete-generation-v40",
+        "workflow": ".github/workflows/generation-current-consumers-v40.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-dispatch-consumer-v40.yml",
+        "current_profile": "current-consumers-v42",
+        "historical_blob": "fbee077f9ea1c6c69a599b83ec84d4f83a07b1fc",
+        "historical_head": "f8b26a32b3767600c15be1167bf76b5dc7eb4a04",
+        "job": "current-complete-dispatch-v40",
+        "workflow": ".github/workflows/generation-dispatch-consumer-v40.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-native-current-v14.yml",
+        "current_profile": "generation-native-current-v14",
+        "historical_blob": "437f7310a17d615860f85c316735cf431d33d202",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "normal-native-composition-v14",
+        "workflow": ".github/workflows/generation-native-current-v14.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-native-mutation-v29.yml",
+        "current_profile": "generation-native-mutation-v29",
+        "historical_blob": "f3e3b26ac5588906a84932d7ac718176115b19f9",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "native-generation-mutation-v29",
+        "workflow": ".github/workflows/generation-native-mutation-v29.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-optimized-native-mutation-v31.yml",
+        "current_profile": "generation-optimized-native-mutation-v31",
+        "historical_blob": "d8f87338045e461078b325263c4a1e484d186e7d",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "native-generation-mutation-v31",
+        "workflow": ".github/workflows/generation-optimized-native-mutation-v31.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-physical-result-v23.yml",
+        "current_profile": "generation-physical-result-v23",
+        "historical_blob": "09345613abb4828ce345b77e58b49b79ad8fc36c",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "native-typed-result-v23",
+        "workflow": ".github/workflows/generation-physical-result-v23.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-fenced-prepare-v21.yml",
+        "current_profile": "generation-sqlite-fenced-prepare-v21",
+        "historical_blob": "3485652b52950ed711a51ba93cfa45254d84b713",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "physical-recovery-fence-v21",
+        "workflow": ".github/workflows/generation-sqlite-fenced-prepare-v21.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-readback-owned-witness-v18.yml",
+        "current_profile": "generation-sqlite-readback-owned-witness-v18",
+        "historical_blob": "0ac54b259215a6b737b63824e41b28aedaf331e7",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "normal-generation-owned-readback-v18",
+        "workflow": ".github/workflows/generation-sqlite-readback-owned-witness-v18.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-sqlite-readback-recoverable-owner-v20.yml",
+        "current_profile": "generation-sqlite-readback-recoverable-owner-v20",
+        "historical_blob": "dc39007e011514b7dc28b9e0bab2e02e14679949",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "recoverable-constructor-ownership-v20",
+        "workflow": ".github/workflows/generation-sqlite-readback-recoverable-owner-v20.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-streaming-bulk-fold-v34.yml",
+        "current_profile": "generation-streaming-bulk-fold-v34",
+        "historical_blob": "0b23b779ba7483270964eebc19ce6e4caec85921",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-generation-bulk-fold-v34",
+        "workflow": ".github/workflows/generation-streaming-bulk-fold-v34.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-streaming-local-mutation-v33.yml",
+        "current_profile": "generation-streaming-local-mutation-v33",
+        "historical_blob": "38006d3013badfcd3bd78b55487f1eabfe77c4b8",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-generation-local-mutation-v33",
+        "workflow": ".github/workflows/generation-streaming-local-mutation-v33.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-streaming-prepare-v32.yml",
+        "current_profile": "generation-streaming-prepare-v32",
+        "historical_blob": "ca74ea51e330e1af465618b8f8ff6d430a775614",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-generation-prepare-v32",
+        "workflow": ".github/workflows/generation-streaming-prepare-v32.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-verify-consumer-v39.yml",
+        "current_profile": "generation-verify-consumer-v39",
+        "historical_blob": "0022bee1e47ba54e9d2fb99ef164de3128363311",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-generation-verify-v39",
+        "workflow": ".github/workflows/generation-verify-consumer-v39.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-binding-v15.yml",
+        "current_profile": "generation-witness-binding-v15",
+        "historical_blob": "14d94cbc03d66b707d2c709caa32762456cef667",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "normal-generation-binding-v15",
+        "workflow": ".github/workflows/generation-witness-binding-v15.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-constructor-v17.yml",
+        "current_profile": "generation-witness-constructor-v17",
+        "historical_blob": "88f4395e97942623e8c9d76973d7ff585968e5c3",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "normal-generation-constructor-v17",
+        "workflow": ".github/workflows/generation-witness-constructor-v17.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-linux-io-v26.yml",
+        "current_profile": "generation-witness-linux-io-v26",
+        "historical_blob": "16043e4e9b9c538844a2b1b3d092c2fa0f6d88e3",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "native-linux-io-v26",
+        "workflow": ".github/workflows/generation-witness-linux-io-v26.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-native-stack-v27.yml",
+        "current_profile": "generation-witness-native-stack-v27",
+        "historical_blob": "ec03d5693c4033fb194088c5312a64458290a883",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "native-witness-stack-v27",
+        "workflow": ".github/workflows/generation-witness-native-stack-v27.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-optimized-native-stack-v30.yml",
+        "current_profile": "generation-witness-optimized-native-stack-v30",
+        "historical_blob": "793cf507272b4334ab7c7878509ace1f2f2ce6ac",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "native-witness-stack-v30",
+        "workflow": ".github/workflows/generation-witness-optimized-native-stack-v30.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-owned-transport-v25.yml",
+        "current_profile": "generation-witness-owned-transport-v25",
+        "historical_blob": "0063dadaafe00cc8701c062a3b203e83f4b40332",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "owned-typed-witness-v25",
+        "workflow": ".github/workflows/generation-witness-owned-transport-v25.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-request-v16.yml",
+        "current_profile": "generation-witness-request-v16",
+        "historical_blob": "8983b47b551767bd6905b4f0e38d36965748214b",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "normal-native-request-v16",
+        "workflow": ".github/workflows/generation-witness-request-v16.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/pq-sign-matrix-cache-v24.yml",
+        "current_profile": "pq-sign-matrix-cache-v24",
+        "historical_blob": "a060f9a073428fcd0a420042a0240d8cae382939",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "pq-sign-matrix-cache-v24",
+        "workflow": ".github/workflows/pq-sign-matrix-cache-v24.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/release-unsigned-source-pair-v3.yml",
+        "current_profile": "release-unsigned-current-v5",
+        "historical_blob": "837e1486b1b524d6c8ada5b84f6746dcf4446caa",
+        "historical_head": "523f1bf1186f7f2ea0fc1fb9f1b40fb4dee49a9b",
+        "job": "current-release-unsigned-current-graph-v4",
+        "workflow": ".github/workflows/release-unsigned-source-pair-v3.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/worker-persisted-v9-qualification.yml",
+        "current_profile": "worker-current-v42",
+        "historical_blob": "e710fe2e4841ae16dd06823483d7dccd19100c53",
+        "historical_head": "a78f1e44e1818fa0cf75662ff65e0abb5bbcfb3c",
+        "job": "complete-worker-current-graph-v10",
+        "workflow": ".github/workflows/worker-persisted-v9-qualification.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/worker-persisted-v9-release-v2-c7e2.yml",
+        "current_profile": "release-unsigned-current-v5",
+        "historical_blob": "aab6a3bd6b4383ff955a40d8f4fd9e42eadf3c31",
+        "historical_head": "c7e2f81f332cc40c4294729cb1529bc71ab85b97",
+        "historical_rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+        "job": "complete-release-unsigned-v2",
+        "workflow": ".github/workflows/worker-persisted-v9-qualification.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-current-consumers-v41.yml",
+        "current_profile": "current-consumers-v42",
+        "historical_blob": "ff42e97605a71f2029fafebc1c3dd277a6e65fbc",
+        "historical_head": "c8f1837dd06584ad3b6d4924588386e6e50cc87a",
+        "job": "current-complete-generation-v41",
+        "workflow": ".github/workflows/generation-current-consumers-v41.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-current-consumers-v41.yml",
+        "current_profile": "current-consumers-v42",
+        "historical_blob": "ff42e97605a71f2029fafebc1c3dd277a6e65fbc",
+        "historical_head": "c8f1837dd06584ad3b6d4924588386e6e50cc87a",
+        "job": "current-complete-generation-v41-join",
+        "workflow": ".github/workflows/generation-current-consumers-v41.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/generation-witness-owned-transport-current-v2.yml",
+        "current_profile": "generation-witness-owned-transport-current-v3",
+        "historical_blob": "9d160bae552a27388fe30b8fb1f27f96b1a58ed8",
+        "historical_head": "b84fd5dd5900bd563c07e77cd8cc80a9c752bd04",
+        "job": "current-owned-typed-witness-v2",
+        "workflow": ".github/workflows/generation-witness-owned-transport-current-v2.yml"
+      },
+      {
+        "archive": ".github/workflow-history/exact-source-v1/worker-current-graph-v11.yml",
+        "current_profile": "worker-current-v12",
+        "historical_blob": "50dcfea9ebc40391a8757ac47bd0d4c1da08055e",
+        "historical_head": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+        "job": "complete-worker-current-v41",
+        "workflow": ".github/workflows/worker-current-graph-v11.yml"
+      }
+    ],
+    "original_jobs": 30,
+    "separate_current_consumer_contexts": 31
+  },
+  "source_interval": {
+    "directory": "/workspace/scratch/f735ee76b68c/v42-current-ci-control-artifacts/worker-v12-committed-source-interval-01",
+    "sources": 177,
+    "before": {
+      "bytes": 48382,
+      "sha256": "2e7d015a8cd651cf15384a034102acbf6825748d403ee26e13d17131a0d36344"
+    },
+    "after": {
+      "bytes": 48381,
+      "sha256": "c92e6dfdafb173dbf962b5ceb5bfc369ede7abe5850e7ac460b0b2c460acb020"
+    },
+    "unchanged": true
+  },
+  "original_ci_contract": "PASS",
+  "original_staged_gate": "PASS",
+  "diff_check": "PASS",
+  "current_corpus": {
+    "pinned_blobs": 3226,
+    "required_paths": 3130
+  },
+  "frozen_v10_v11_current_v42_component_files_unchanged": true,
+  "cargo_lock_and_native_sources_unchanged": true,
+  "original_native_commands_counts_deadlines_preserved": true,
+  "two_current_worker_jobs_retained": true,
+  "workflow_archive_genuine_head": "8eafe632e77abc78cd74b3a7b92bc56de27a3c82",
+  "workflow_archive_blob": "50dcfea9ebc40391a8757ac47bd0d4c1da08055e",
+  "failures_preserved": [
+    "worker-v12-profile-controls-01",
+    "worker-v12-corpus-enospc-partial.raw",
+    "worker-v12-current-pins-01.json"
+  ],
+  "native_execution_performed": false,
+  "complete_worker_qualified": false,
+  "full_node_qualified": false,
+  "all_31_contexts_qualified": false,
+  "whole_chain_native": false,
+  "production_activation": false,
+  "remote_ref_mutation": false,
+  "node_scoped_development": {
+    "source_head": "b319f12f5a5ff3337bf7c804bf9b8d09d9dc3c2b",
+    "owner": "runtime_channel",
+    "fresh_prepare_job": "1a2894ffed2-774e-56c2",
+    "native_consumer_execution_not_yet_observed": true
+  }
+}

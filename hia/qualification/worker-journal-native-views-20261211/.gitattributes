@@ -1,0 +1,7 @@
+# Retain exact successful and failed observation bytes and captured source patches.
+*.raw -text -whitespace
+*.log -text -whitespace
+*.patch -text -whitespace
+*.diff -text -whitespace
+*.part* -text -whitespace
+*.xz -text -whitespace

@@ -1,0 +1,35 @@
+{
+  "description": "These records establish only the current future-launch fences. They do not establish historical execution, effects or process quiescence.",
+  "historical_execution_outcome": "unknown",
+  "management_records": [
+    {
+      "job_id": "1a26d976a65-10ced-11355",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"authority_scope\": \"current_fence_only\",\n  \"automatic_retry\": false,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1797135029171,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 66306,\n    \"inode\": 115508061,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 823,\n  \"fence_sha256\": \"4ab77f1e86a32177900a4a31d8eaaa79e967963728d1b9281682dc5e7acbb809\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"historical_output_available\": false,\n  \"job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a26d976a65-10ced-11355\",\n  \"job_id\": \"1a26d976a65-10ced-11355\",\n  \"launch_lock_identity\": {\n    \"device\": 66306,\n    \"inode\": 115508062,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"historical_unknown\",\n  \"output_complete\": false,\n  \"request_digest\": \"0dca9912cd8627550a787db2ff0326edff0203b0025287980317cb9eb7c97cf9\",\n  \"retirement_observed_unix_ms\": 1797136810442,\n  \"retirement_publication_confirmed\": false,\n  \"reused_retirement\": true,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"status_authoritative\": true,\n  \"unit\": \"hepta-runtime-job-1a26d976a65-10ced-11355\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    },
+    {
+      "job_id": "1a26d97c009-10ced-1136a",
+      "result": {
+        "content": [
+          {
+            "text": "{\n  \"audit_recorded\": true,\n  \"authority_scope\": \"current_fence_only\",\n  \"automatic_retry\": false,\n  \"business_effects_reverted\": false,\n  \"created_unix_ms\": 1797135031937,\n  \"current_process_quiescence_verified\": false,\n  \"directory_identity\": {\n    \"device\": 66306,\n    \"inode\": 115508064,\n    \"uid\": 1000\n  },\n  \"fence_bytes\": 823,\n  \"fence_sha256\": \"1eb47a272de451024a2e67360562da3e734abd38fb9b3e409053f01ee24ebc8e\",\n  \"future_original_launch_fenced\": true,\n  \"historical_execution_outcome\": \"unknown\",\n  \"historical_output_available\": false,\n  \"job_dir\": \"/home/qq/.local/state/hepta-runtime-mac-worker/jobs/1a26d97c009-10ced-1136a\",\n  \"job_id\": \"1a26d97c009-10ced-1136a\",\n  \"launch_lock_identity\": {\n    \"device\": 66306,\n    \"inode\": 115508065,\n    \"uid\": 1000\n  },\n  \"old_start_helper_sha256\": \"b4a01e3fb1f7f24b174948d804dab7857e339900d36f29436e1023750166c2ec\",\n  \"original_request_must_not_be_replayed\": true,\n  \"outcome\": \"historical_unknown\",\n  \"output_complete\": false,\n  \"request_digest\": \"0dca9912cd8627550a787db2ff0326edff0203b0025287980317cb9eb7c97cf9\",\n  \"retirement_observed_unix_ms\": 1797136810442,\n  \"retirement_publication_confirmed\": false,\n  \"reused_retirement\": true,\n  \"schema\": \"hepta.process-retire-unobserved-result.v1\",\n  \"state\": \"retired_unobserved\",\n  \"status_authoritative\": true,\n  \"unit\": \"hepta-runtime-job-1a26d97c009-10ced-1136a\"\n}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": null
+      }
+    }
+  ],
+  "requested_read_only_inspection_source": "import collections,hashlib,json,os,pathlib,subprocess\nR=pathlib.Path(\"/home/qq/chain-hia-d0bb-full-source/ci-frozen-worker-oracle\")\ndef cmd(a):\n p=subprocess.run(a,cwd=R,capture_output=True,text=True);return {\"returncode\":p.returncode,\"stdout\":p.stdout,\"stderr\":p.stderr}\ns=cmd([\"git\",\"status\",\"--porcelain=v1\",\"-z\",\"--untracked-files=all\"]); entries=s[\"stdout\"].split(\"\\0\");entries=[x for x in entries if x]\nprint(json.dumps({\"status_rc\":s[\"returncode\"],\"total\":len(entries),\"codes\":dict(collections.Counter(x[:2] for x in entries)),\"topdirs\":dict(collections.Counter(x[3:].split(\"/\")[0] for x in entries)),\"first\":entries[:5],\"last\":entries[-5:],\"stderr\":s[\"stderr\"]}))\nprint(json.dumps({\"disk\":cmd([\"df\",\"-h\",str(R)]),\"sparse\":cmd([\"git\",\"config\",\"--get\",\"core.sparseCheckout\"]),\"index\":cmd([\"git\",\"diff\",\"--cached\",\"--stat\"]),\"root\":cmd([\"git\",\"rev-parse\",\"--show-toplevel\",\"--git-dir\",\"HEAD\",\"HEAD^{tree}\"])}))\nfor p in [R/\"evidence\",R/\"hia\",R/\"trillionnium\",R/\"AGENTS.md\",R/\"evidence/.gitattributes\"]:\n print(json.dumps({\"path\":str(p),\"exists\":p.exists(),\"symlink\":p.is_symlink(),\"stat\":str(p.stat()) if p.exists() else None}))\n",
+  "schema": "trnm.checkout-runtime-observations.v1",
+  "source_mutation_authorized": false
+}

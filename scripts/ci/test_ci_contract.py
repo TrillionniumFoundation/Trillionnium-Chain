@@ -6,6 +6,7 @@ import ast
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -40,6 +41,7 @@ from check_ci_contract import (check_pq_system_required_controls, PQ_SYSTEM_REQU
                                PQ_SYSTEM_SUPPLEMENTAL_MANIFEST, PQ_SYSTEM_REQUIRED_STEP,
                                PQ_SYSTEM_SUPPLEMENTAL_STEP, PQ_CHECKPOINT_OWNERSHIP_STEP)
 from check_ci_contract import check_typed_pending_worker_controls
+from check_ci_contract import check_required_run_concurrency
 from check_cross_arch_cost import (COST_JOB_OVERHEAD_SECONDS, COST_JOB_TIMEOUT_MINUTES,
                                    cost_job_budget_seconds, rejection_job_budget_seconds)
 from report_current_implementation import DESTINATION, markdown, projection, validate as current_validate
@@ -83,6 +85,252 @@ synthetic_growth_v2_native() {
 }
 '''
 
+
+
+class RequiredRunConcurrencyTests(unittest.TestCase):
+    """Evaluate the actual limited expressions on synthetic trusted event data.
+
+    This parser tests the concrete grammar used here, not a replacement for
+    GitHub's expression engine or an observation of hosted execution.
+    """
+    names = ('trnm-required-baseline.yml', 'hia-native-migration.yml')
+    repo = 'TrillionniumFoundation/Trillionnium-Chain'
+
+    @staticmethod
+    def expression(text):
+        line = next(x.strip() for x in text.splitlines() if x.startswith('  group: '))
+        match = re.fullmatch(r'group: (.*?)\$\{\{ (.*?) \}\}', line)
+        if match is None:
+            raise ValueError('invalid literal expression')
+        return match[1], match[2]
+
+    @staticmethod
+    def evaluate(expression, github):
+        # Deliberately small expression interpreter for the actual tokens in
+        # these two workflow literals. Equality of strings is case-insensitive
+        # as documented for GitHub expressions; missing PR values are null.
+        prefix, expression = expression
+        token = re.compile(r"\s*('[^']*'|!=|==|&&|\|\||[(),]|[0-9]+|[A-Za-z_][A-Za-z0-9_.]*)")
+        ts = []
+        at = 0
+        while at < len(expression):
+            match = token.match(expression, at)
+            if not match:
+                raise ValueError('unrecognized expression token')
+            ts.append(match[1])
+            at = match.end()
+        i = 0
+
+        def peek():
+            return ts[i] if i < len(ts) else None
+
+        def take(want=None):
+            nonlocal i
+            got = peek()
+            if got is None or (want is not None and got != want):
+                raise ValueError('unexpected expression token')
+            i += 1
+            return got
+
+        def property_value(name):
+            if name == 'true':
+                return True
+            if name.isdigit():
+                return int(name)
+            if name.startswith("'"):
+                return name[1:-1]
+            parts = name.split('.')
+            if parts[0] != 'github':
+                raise ValueError('unsupported expression context')
+            value = github
+            for part in parts[1:]:
+                value = value.get(part) if isinstance(value, dict) else None
+            return value
+
+        def primary():
+            name = take()
+            if name == 'format':
+                take('(')
+                args = [parse_or()]
+                while peek() == ',':
+                    take(',')
+                    args.append(parse_or())
+                take(')')
+                return args[0].format(*('' if v is None else v for v in args[1:]))
+            if name == '(':
+                value = parse_or()
+                take(')')
+                return value
+            return property_value(name)
+
+        def equal(a, b):
+            if isinstance(a, str) and isinstance(b, str):
+                return a.casefold() == b.casefold()
+            if (a is None and b == '') or (b is None and a == ''):
+                return True
+            return a == b
+
+        def comparison():
+            a = primary()
+            if peek() in ('==', '!='):
+                operation = take()
+                b = primary()
+                same = equal(a, b)
+                return same if operation == '==' else not same
+            return a
+
+        def parse_and():
+            value = comparison()
+            while peek() == '&&':
+                take('&&')
+                rhs = comparison()
+                value = rhs if value else value
+            return value
+
+        def parse_or():
+            value = parse_and()
+            while peek() == '||':
+                take('||')
+                rhs = parse_and()
+                value = value if value else rhs
+            return value
+
+        value = parse_or()
+        if i != len(ts) or not isinstance(value, str):
+            raise ValueError('incomplete concurrency expression')
+        return prefix + value
+
+    def event(self, workflow):
+        return {'repository': self.repo, 'workflow': workflow, 'event_name': 'pull_request',
+                'ref': 'refs/pull/949/merge', 'sha': 'a' * 40,
+                'event': {'pull_request': {'number': 949, 'draft': True,
+                   'head': {'repo': {'full_name': self.repo},
+                            'ref': 'feature/chain-hia-native', 'sha': 'b' * 40},
+                   'base': {'ref': 'main', 'sha': 'c' * 40}}}}
+
+    def test_immutable_exact_pr_keys_do_not_replace_different_sources(self):
+        check_required_run_concurrency(ROOT)
+        actual = {}
+        for name in self.names:
+            workflow = name.removesuffix('.yml')
+            text = (ROOT / '.github/workflows' / name).read_text()
+            expr = self.expression(text)
+            original = self.event(workflow)
+            key = self.evaluate(expr, original)
+            expected = ('portable-trnm-required-baseline-hia949-' + 'b' * 40 + '-' + 'c' * 40 + '-' + 'a' * 40
+                        if 'baseline' in name else 'hia-native-' + 'a' * 40)
+            self.assertEqual(key, expected)
+            self.assertEqual(self.evaluate(expr, json.loads(json.dumps(original))), key)
+            actual[name] = key
+            for path, replacement in (
+                (('event', 'pull_request', 'head', 'sha'), 'd' * 40),
+                (('event', 'pull_request', 'base', 'sha'), 'e' * 40),
+                (('sha',), 'f' * 40),
+            ):
+                changed = json.loads(json.dumps(original))
+                leaf = changed
+                for part in path[:-1]:
+                    leaf = leaf[part]
+                leaf[path[-1]] = replacement
+                with self.subTest(workflow=name, field=path):
+                    if 'baseline' in name or path == ('sha',):
+                        self.assertNotEqual(self.evaluate(expr, changed), key)
+                    else:
+                        # Artificially changing a parent without changing the
+                        # Git merge object is impossible on a real PR event.
+                        # HIA intentionally keys the immutable object itself.
+                        self.assertEqual(self.evaluate(expr, changed), key)
+            if 'hia-native' in name:
+                # A different real merge object always changes the compact key,
+                # even when the source head itself is unchanged.
+                altered = json.loads(json.dumps(original))
+                altered['event']['pull_request']['base']['sha'] = 'e' * 40
+                altered['sha'] = 'f' * 40
+                self.assertNotEqual(self.evaluate(expr, altered), key)
+        self.assertEqual(len(set(actual.values())), 2)
+
+    def test_all_other_events_keep_the_original_ref_group(self):
+        for name in self.names:
+            workflow = name.removesuffix('.yml')
+            text = (ROOT / '.github/workflows' / name).read_text()
+            expr = self.expression(text)
+            for path, replacement in (
+                (('repository',), 'other/fork'),
+                (('event_name',), 'push'),
+                (('event_name',), 'workflow_dispatch'),
+                (('event', 'pull_request', 'number'), 950),
+                (('event', 'pull_request', 'draft'), False),
+                (('event', 'pull_request', 'head', 'repo', 'full_name'), 'other/fork'),
+                (('event', 'pull_request', 'head', 'ref'), 'other/branch'),
+                (('event', 'pull_request', 'base', 'ref'), 'other/base'),
+                (('event', 'pull_request', 'head', 'sha'), ''),
+                (('event', 'pull_request', 'base', 'sha'), ''),
+                (('sha',), ''),
+                (('event',), {}),
+                (('ref',), 'refs/pull/950/merge'),
+            ):
+                changed = self.event(workflow)
+                leaf = changed
+                for part in path[:-1]:
+                    leaf = leaf[part]
+                leaf[path[-1]] = replacement
+                if path == ('event_name',):
+                    changed['event'] = {}
+                    changed['ref'] = 'refs/heads/feature/chain-hia-native'
+                if 'baseline' in name and path == ('ref',):
+                    # A fabricated mismatch between PR number and merge ref
+                    # cannot occur in an authentic GitHub PR event.
+                    expected = self.evaluate(expr, self.event(workflow))
+                elif 'hia-native' in name and changed['ref'] == 'refs/pull/949/merge' and changed['sha']:
+                    # The compact HIA predicate is repository-local merge ref
+                    # 949 (draft/current branch constraints belong to baseline).
+                    expected = 'hia-native-' + changed['sha']
+                else:
+                    expected = ('portable-' + workflow + '-' if 'baseline' in name
+                                else 'hia-native-') + changed['ref']
+                with self.subTest(workflow=name, field=path):
+                    self.assertEqual(self.evaluate(expr, changed), expected)
+
+    def test_scope_queue_and_exact_source_constraints_refuse_mutations(self):
+        with tempfile.TemporaryDirectory(prefix='trnm-required-concurrency-') as directory:
+            root = Path(directory)
+            workflows = root / '.github/workflows'
+            workflows.mkdir(parents=True)
+            for name in self.names:
+                shutil.copyfile(ROOT / '.github/workflows' / name, workflows / name)
+            check_required_run_concurrency(root)
+            for name in self.names:
+                path = workflows / name
+                original = path.read_text()
+                variants = [
+                    original.replace('  cancel-in-progress: false', '  cancel-in-progress: true', 1),
+                    original.replace('  cancel-in-progress: false', '  queue: max\n  cancel-in-progress: false', 1),
+                    original.replace('  contents: read', '  contents: write', 1),
+                    original + '\nconcurrency:\n  group: unrelated\n',
+                ]
+                if 'baseline' in name:
+                    variants += [
+                    original.replace('github.event.pull_request.number == 949', 'github.event.pull_request.number == 950', 1),
+                    original.replace('github.event.pull_request.draft == true && ', '', 1),
+                    original.replace('github.event.pull_request.head.repo.full_name == github.repository && ', '', 1),
+                    original.replace('github.event.pull_request.base.ref == \'main\' && ', '', 1),
+                    original.replace('github.event.pull_request.base.sha, github.sha)', 'github.sha, github.sha)', 1),
+                    ]
+                else:
+                    variants += [
+                        original.replace("github.ref=='refs/pull/949/merge'", "github.ref=='refs/pull/950/merge'", 1),
+                        original.replace('&&github.sha||github.ref', '&&github.ref||github.ref', 1),
+                        original.replace('||github.ref', "||'all-events'", 1),
+                        original + '\n# ' + 'x' * 64 + '\n',
+                    ]
+                for index, variant in enumerate(variants):
+                    self.assertNotEqual(variant, original)
+                    try:
+                        path.write_text(variant)
+                        with self.subTest(workflow=name, mutation=index), self.assertRaisesRegex(ValueError, 'concurrency'):
+                            check_required_run_concurrency(root)
+                    finally:
+                        path.write_text(original)
 
 
 class TypedPendingWorkerWiringTests(unittest.TestCase):
@@ -289,6 +537,7 @@ class RustBaselineReceiptRetentionTests(unittest.TestCase):
         prefix = lane.split('    (\n', 1)[1].split(
             '      unset TRNM_ZERO_PAIRED_PREFIX_OUTPUT\n', 1)[0]
         prelude = """set -euo pipefail
+source scripts/ci/native_all_features_profiles.sh
 cargo() {
   test "$1" = test
   command python3 - <<'PY_RECEIPT_CONTROL'
@@ -653,7 +902,8 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
                         self.script.replace(CREDIT_MODEL_PREFIX, replacement), self.lanes)
     def test_native_v3_and_dependency_commands_cannot_disappear_or_skip(self):
         for file in ('run_pq_root_native_v3.py', 'test_run_pq_root_native_v3.py',
-                     'test_pq_root_dependency_register.py', 'pq_root_dependency_register.py',
+                     'test_pq_root_dependency_register.py', 'test_pq_root_dependency_register_current_v4.py',
+                     'pq_root_dependency_register_current_v4.py',
                      'run_pq_root_continuation_v4.py', 'test_run_pq_root_continuation_v4.py',
                      'run_pq_root_witness_v5.py', 'test_run_pq_root_witness_v5.py',
                      'test_ci_observation_process.py',
@@ -2076,7 +2326,8 @@ class CiContractTests(unittest.TestCase):
         path = 'scripts/ci/ci_job.sh'
         for command in ('    python3 scripts/ci/test_pq_lifetime_budget.py\n',
                         '    python3 scripts/ci/test_pq_lifetime_current_v2.py\n',
-                        '    python3 scripts/ci/pq_lifetime_current_v2.py\n',
+                        '    python3 scripts/ci/test_pq_lifetime_current_v3.py\n',
+                        '    python3 scripts/ci/pq_lifetime_current_v3.py\n',
                         '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
                         '    python3 scripts/ci/pq_authority_effect_register.py\n',
                         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n"):
@@ -2464,10 +2715,12 @@ class CiContractTests(unittest.TestCase):
             root = Path(directory) / 'receipt with spaces'
             root.mkdir()
             env = {'PATH': '/usr/bin:/bin', 'TRNM_TEST_RECEIPT': str(root)}
-            prelude = 'set -euo pipefail\ntrnm_model_receipt_root="$TRNM_TEST_RECEIPT"\n'
+            prelude = ('set -euo pipefail\n'
+                       'source scripts/ci/native_all_features_profiles.sh\n'
+                       'trnm_model_receipt_root="$TRNM_TEST_RECEIPT"\n')
             failed = subprocess.run(['bash', '-c', prelude +
                 "cargo() { printf '%s\n' 'synthetic stdout'; printf '%s\n' 'synthetic stderr' >&2; return 7; }\n" +
-                block + 'touch "$TRNM_TEST_RECEIPT/incorrect-success"\n'], env=env,
+                block + 'touch "$TRNM_TEST_RECEIPT/incorrect-success"\n'], cwd=ROOT, env=env,
                 capture_output=True, text=True, timeout=10)
             self.assertEqual(failed.returncode, 7, failed.stderr)
             log = root / 'workspace-tests.log'
@@ -2477,14 +2730,14 @@ class CiContractTests(unittest.TestCase):
             before = log.read_bytes()
             stale = subprocess.run(['bash', '-c', prelude +
                 'cargo() { touch "$TRNM_TEST_RECEIPT/incorrect-start"; }\n' + block],
-                env=env, capture_output=True, text=True, timeout=10)
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
             self.assertNotEqual(stale.returncode, 0)
             self.assertEqual(log.read_bytes(), before)
             self.assertFalse((root / 'incorrect-start').exists())
             log.unlink()
             sink_failure = subprocess.run(['bash', '-c', prelude +
                 'cargo() { return 0; }\ntee() { return 9; }\n' + block],
-                env=env, capture_output=True, text=True, timeout=10)
+                cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
             self.assertEqual(sink_failure.returncode, 9)
 
     def test_full_capacity_and_account_verification_execute_exact_release_tests_sequentially(self):
@@ -3166,7 +3419,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_envelope_contract.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_normalized_search_cost.py' -v\n",
         ), '    python3 scripts/ci/test_project_boundary.py\n'),
-        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v2.py\n', (
+        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v3.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n",
@@ -3174,7 +3427,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 formal/pon-nakamoto-v1/test_pq_root_effect_readback_v2.py -v\n',
             '    python3 formal/pon-nakamoto-v1/test_pq_root_journal_cleanup.py -v\n',
             '    python3 scripts/ci/test_pq_root_dependency_register.py\n',
-            '    python3 scripts/ci/pq_root_dependency_register.py\n',
+            '    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py\n',
+            '    python3 scripts/ci/pq_root_dependency_register_current_v4.py\n',
             '    python3 scripts/ci/test_run_pq_root_native_v3.py\n',
             '    python3 scripts/ci/test_pq_root_custody_review_v1.py\n',
             '    python3 scripts/ci/pq_root_custody_review_v1.py\n',
@@ -3186,6 +3440,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 scripts/ci/test_run_pq_root_witness_v5.py\n',
             '    python3 scripts/ci/test_ci_observation_process.py\n',
             '    python3 scripts/ci/test_authenticated_suite_count.py\n',
+            '    python3 scripts/ci/test_native_all_features_profiles.py\n',
         ), '    python3 scripts/ci/test_pq_chain_claim_guard.py\n'),
         'native_observation_guards': ('repository-truth',
             '    python3 scripts/ci/test_run_legacy_reorg_root_abba.py\n', (
@@ -3218,7 +3473,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
         ), '    # Current lifetime source observation is separate from historical positive replay.\n    python3 scripts/ci/test_w1_lifetime_current_observation.py\n'),
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
             '    python3 scripts/ci/test_w1_lifetime_current_observation.py\n',
-            '    python3 scripts/w1_lifetime_current_observation.py\n',
+            '    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py\n',
+            '    python3 scripts/w1_lifetime_current_observation_v3.py\n',
             '    python3 scripts/ci/test_w1_qrom_closure_current_controls.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
@@ -3246,8 +3502,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
         ), '    python3 formal/pon-nakamoto-v1/stateful_tail.py\n'),
         'joint_consensus_qualification': ('repository-truth',
             '    python3 formal/pon-nakamoto-v1/test_joint_consensus_boundaries.py -v\n', (
-            '    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --check\n',
-            '    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py\n',
+            '    python3 formal/pon-nakamoto-v1/joint_consensus_qualification.py --current-source-v5 --check\n',
+            '    python3 formal/pon-nakamoto-v1/test_joint_consensus_qualification.py --current-source-v5\n',
             '    python3 formal/pon-nakamoto-v1/test_dynamic_participation_v1.py\n',
             '    python3 formal/pon-nakamoto-v1/test_joint_production_tail_v1.py\n',
         ), '    python3 formal/pon-nakamoto-v1/certificate_event_coverage_tests.py -v\n'),

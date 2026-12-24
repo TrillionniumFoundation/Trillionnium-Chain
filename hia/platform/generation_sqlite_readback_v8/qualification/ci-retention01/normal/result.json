@@ -1,0 +1,3355 @@
+{
+  "all_error_equivalence": false,
+  "cases": [
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 111,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 830,
+            "sha256": "38790b76f1780f508044e0c4df14d33410c51450b202d32c12f65fbfe809b52f"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 111,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 830,
+            "sha256": "38790b76f1780f508044e0c4df14d33410c51450b202d32c12f65fbfe809b52f"
+          }
+        }
+      },
+      "name": "original-public-journal-1",
+      "original_body": {
+        "bytes": 718,
+        "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 718,
+        "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1746,
+        "sha256": "d56c41f104c25e530378b6c7d08097a494e867cbabec211de1fdf96b21da9b3d"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 352,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1071,
+            "sha256": "e9b38ab743bd3b0398173e444b70920f5d23b13193907fd94418d1ebc5fcefa5"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 352,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1071,
+            "sha256": "e9b38ab743bd3b0398173e444b70920f5d23b13193907fd94418d1ebc5fcefa5"
+          }
+        }
+      },
+      "name": "original-public-journal-2",
+      "original_body": {
+        "bytes": 959,
+        "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 959,
+        "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+      },
+      "query": "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+      "request": {
+        "bytes": 1987,
+        "sha256": "f25feb39c419cf9f7c2844a061192170e5f8ec2273de43dfed7d616f9427c4ac"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "fca8d0db9c68c2285ec9ba7468b85fe97c70d6c569a1dfd5e5ba0b1157b4ef1e"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "fca8d0db9c68c2285ec9ba7468b85fe97c70d6c569a1dfd5e5ba0b1157b4ef1e"
+          }
+        }
+      },
+      "name": "paid-history-prefix-1",
+      "original_body": {
+        "bytes": 608,
+        "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 608,
+        "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1258,
+        "sha256": "368feb65a79441372d2622418aa3b95bf73ffa485ce422edbf9a9dbb6071264b"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "393d996a1cb7f028b3d1c591b23551589c2282124b5689f5dbbba2ecba58c068"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "393d996a1cb7f028b3d1c591b23551589c2282124b5689f5dbbba2ecba58c068"
+          }
+        }
+      },
+      "name": "paid-history-prefix-2",
+      "original_body": {
+        "bytes": 608,
+        "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 608,
+        "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1555,
+        "sha256": "f71545c588a798bc11b5d2cf690e4af1811c70c5bce5daee0de73a7f86c77b0a"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 836,
+            "sha256": "4b7e5a60cff49c6a493ee3899a3a09429d7a90eebe6aa3b269cfb946b1c5403d"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 836,
+            "sha256": "4b7e5a60cff49c6a493ee3899a3a09429d7a90eebe6aa3b269cfb946b1c5403d"
+          }
+        }
+      },
+      "name": "paid-history-prefix-3",
+      "original_body": {
+        "bytes": 724,
+        "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 724,
+        "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1752,
+        "sha256": "917f1a2800ffbe6d8ccacb168008f833cd2f435ef52857bdf9fd16cafa3ac831"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1174,
+            "sha256": "8c06cb8619d370b83423d3bb83269a3e582f0686a444567f6d4d9d29a2ac0bea"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1174,
+            "sha256": "8c06cb8619d370b83423d3bb83269a3e582f0686a444567f6d4d9d29a2ac0bea"
+          }
+        }
+      },
+      "name": "paid-history-prefix-4",
+      "original_body": {
+        "bytes": 1062,
+        "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 1062,
+        "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 2387,
+        "sha256": "b0dde3613c238566e54bf9ca02e94a6fbd9d83e55c874a47e1486d2161b10247"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1226,
+            "sha256": "4ec2737ae2932c2bc93eb44b9aba54a5030ef673274f10128fdafa77a4cb040a"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1226,
+            "sha256": "4ec2737ae2932c2bc93eb44b9aba54a5030ef673274f10128fdafa77a4cb040a"
+          }
+        }
+      },
+      "name": "paid-history-prefix-5",
+      "original_body": {
+        "bytes": 1114,
+        "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 1114,
+        "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 2736,
+        "sha256": "355603da1b6ae9499cb7879930da5009166f9759e9e86bb4af4f6aa269f08f68"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 322,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1547,
+            "sha256": "d2e5a3b9cea645ebd2af39fb754e2af410f347f5f7b6de4e96d0dae4143b7cce"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 322,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1547,
+            "sha256": "d2e5a3b9cea645ebd2af39fb754e2af410f347f5f7b6de4e96d0dae4143b7cce"
+          }
+        }
+      },
+      "name": "paid-history-prefix-6",
+      "original_body": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "original_public_reobservation": true,
+      "original_repeat_body": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 3138,
+        "sha256": "823397271ceb956cb6de29e16b7b2819c4e63fe068567ca6df46bd3f4cc430e4"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 35,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 870,
+            "sha256": "7ec85a4a6df19964ef36fb5c60097c375790aa686a4f3e6d6fd47a72c1a79b49"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 35,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 870,
+            "sha256": "7ec85a4a6df19964ef36fb5c60097c375790aa686a4f3e6d6fd47a72c1a79b49"
+          }
+        }
+      },
+      "name": "unknown-full-reservation",
+      "original_body": {
+        "bytes": 758,
+        "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 758,
+        "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1867,
+        "sha256": "765618d5d27cec93e87680860b51fd4258485dff1bf15915024b729014e1270b"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 35,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "6842d6e1ba0f65f91db9d1fadb20d9f57d7ad6197bfcb511bafe25ac99b5b08f"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 35,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "6842d6e1ba0f65f91db9d1fadb20d9f57d7ad6197bfcb511bafe25ac99b5b08f"
+          }
+        }
+      },
+      "name": "unknown-full-reservation-then-cancel",
+      "original_body": {
+        "bytes": 790,
+        "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 790,
+        "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1980,
+        "sha256": "fc5c00ad8fa8e6bde033550c59661ccda1c78b345b56af00e2a8bab09ab496c7"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "3d92fd019f6161c843b29ee4778b72a4c07c07d8a0cf036a49e4608ff8fbb30b"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "3d92fd019f6161c843b29ee4778b72a4c07c07d8a0cf036a49e4608ff8fbb30b"
+          }
+        }
+      },
+      "name": "measured-zero",
+      "original_body": {
+        "bytes": 790,
+        "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 790,
+        "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1899,
+        "sha256": "ab653481d6d250be80f7e5e7f4991ceb17712240eb4f7c33a85af7b20046d4a3"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 934,
+            "sha256": "f8c15b8bf74589b01ae1ee668b0a5f9fb964a90e42ad1b4fde89603652166e6d"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 934,
+            "sha256": "f8c15b8bf74589b01ae1ee668b0a5f9fb964a90e42ad1b4fde89603652166e6d"
+          }
+        }
+      },
+      "name": "measured-zero-then-cancel",
+      "original_body": {
+        "bytes": 822,
+        "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 822,
+        "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 2012,
+        "sha256": "850da20ee8c911e3fe71ae0d19bfa2647644543ee699a3268b020de27bc974b2"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "1bcb28a79bfce5fc43756e5f3e2bd4f034425c6a39be99328a6e583746860f32"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 902,
+            "sha256": "1bcb28a79bfce5fc43756e5f3e2bd4f034425c6a39be99328a6e583746860f32"
+          }
+        }
+      },
+      "name": "measured-overrun",
+      "original_body": {
+        "bytes": 790,
+        "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 790,
+        "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1899,
+        "sha256": "b3f872cda5d1758ea1da5d82fc82695468439417ca258a726479700dec6520dd"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 934,
+            "sha256": "4a9dd0c3bfccc9253c9b16d7a1104a8b0793ab9afe9e4d656a21833a4ebe911d"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 67,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 934,
+            "sha256": "4a9dd0c3bfccc9253c9b16d7a1104a8b0793ab9afe9e4d656a21833a4ebe911d"
+          }
+        }
+      },
+      "name": "measured-overrun-then-cancel",
+      "original_body": {
+        "bytes": 822,
+        "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 822,
+        "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 2012,
+        "sha256": "cd93a134c594d3df4a58c5fd93d8f61a4ead2f23c0592c7563f5c82022faf070"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 752,
+            "sha256": "677d9b96c5508951ab671625f8693f2379c0b78cea14f8bb952b7d5ce83ff4df"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 752,
+            "sha256": "677d9b96c5508951ab671625f8693f2379c0b78cea14f8bb952b7d5ce83ff4df"
+          }
+        }
+      },
+      "name": "some-zero-cancellation",
+      "original_body": {
+        "bytes": 640,
+        "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 640,
+        "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 1371,
+        "sha256": "bc79fae57c0bda2d5cc42d05e05f86e37b2200d5ed00e9898fa9675c6de0184f"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1206,
+            "sha256": "5f6ac9196cb03f48616bdc54f55ea60b7960178bc20a23858608f99d1c98e19a"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 33,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1206,
+            "sha256": "5f6ac9196cb03f48616bdc54f55ea60b7960178bc20a23858608f99d1c98e19a"
+          }
+        }
+      },
+      "name": "cancel-after-verified-keeps-measurement",
+      "original_body": {
+        "bytes": 1094,
+        "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 1094,
+        "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 2500,
+        "sha256": "af8d5a3a0545455e41bd7522153dd9aa06dbae43fbcc9459c18b50b1f2df9360"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 322,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1547,
+            "sha256": "c52eed00f5fd7f64f0326458afc6b056c748d4f43e88c3f5fd386ab2998e7591"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 322,
+              "equal": true
+            },
+            "job": {
+              "bytes": 117,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 53,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 339,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 1547,
+            "sha256": "c52eed00f5fd7f64f0326458afc6b056c748d4f43e88c3f5fd386ab2998e7591"
+          }
+        }
+      },
+      "name": "historical-payment-keeps-event-anchor",
+      "original_body": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "query": "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+      "request": {
+        "bytes": 4052,
+        "sha256": "b5033dd81c32536d5e84a549b9b8e10ef015f773e9d2d97da44d09cb9a5e5f66"
+      }
+    },
+    {
+      "backends": {
+        "direct": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "894ec0b4b66cab69e14532b69f8a2365d4af10a83c723f17a632ccdfe2a33226"
+          }
+        },
+        "selfhost": {
+          "fields": {
+            "cancellation": {
+              "bytes": 1,
+              "equal": true
+            },
+            "dispatch_intent": {
+              "bytes": 1,
+              "equal": true
+            },
+            "failure": {
+              "bytes": 1,
+              "equal": true
+            },
+            "historical_payment": {
+              "bytes": 1,
+              "equal": true
+            },
+            "job": {
+              "bytes": 1,
+              "equal": true
+            },
+            "resource_charge": {
+              "bytes": 32,
+              "equal": true
+            },
+            "settlement": {
+              "bytes": 1,
+              "equal": true
+            },
+            "statement": {
+              "bytes": 569,
+              "equal": true
+            },
+            "verified": {
+              "bytes": 1,
+              "equal": true
+            }
+          },
+          "publication": {
+            "bytes": 720,
+            "sha256": "894ec0b4b66cab69e14532b69f8a2365d4af10a83c723f17a632ccdfe2a33226"
+          }
+        }
+      },
+      "name": "second-record-unprepared-fields-remain-absent",
+      "original_body": {
+        "bytes": 608,
+        "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+      },
+      "original_public_reobservation": false,
+      "original_repeat_body": {
+        "bytes": 608,
+        "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+      },
+      "query": "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+      "request": {
+        "bytes": 4052,
+        "sha256": "3a28f589dea27299e98be2171950a8b3afc02b4b7483fbfa3c7d37c6900e8aa5"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002590075135231018,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/000.stderr.raw",
+      "stdout": {
+        "bytes": 82,
+        "sha256": "e7a6d3e087f8ca1b3226634c2e1e62b681612fe757f0d98508e18c0275e1ed9c"
+      },
+      "stdout_path": "commands/000.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.013790758326649666,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/001.stderr.raw",
+      "stdout": {
+        "bytes": 36,
+        "sha256": "f4d034f5660bb49f22bfcba3f3445be67e25b704c193ff421b53863b4faee148"
+      },
+      "stdout_path": "commands/001.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/Cargo.toml",
+        "--target-dir",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z",
+        "-p",
+        "trnm-service-settlement",
+        "--message-format=json"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 10.560603573918343,
+      "selected_environment": {
+        "CARGO_BUILD_JOBS": "2",
+        "CARGO_HOME": "/var/tmp/trnm-hia-8163ac.7orqat23/cargo-home",
+        "RUSTC": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "TMPDIR": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp"
+      },
+      "stderr": {
+        "bytes": 2256,
+        "sha256": "1268ba785b6b92ae6e19277fc2aaba62c013b8260920eb3061554757a71bce16"
+      },
+      "stderr_path": "commands/002.stderr.raw",
+      "stdout": {
+        "bytes": 71202,
+        "sha256": "8242451d5f06c65b14b16cd1324eef7732219393e009b0f8882ea26cff165380"
+      },
+      "stdout_path": "commands/002.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 160
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "--edition=2024",
+        "-Dwarnings",
+        "--extern",
+        "trnm_service_settlement=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/libtrnm_service_settlement.rlib",
+        "-L",
+        "dependency=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps",
+        "-L",
+        "native=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/build/libsqlite3-sys-5257727007528ba7/out",
+        "--extern",
+        "serde_json=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps/libserde_json-f761028051cda371.rlib",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_event_root_v2_reference.rs",
+        "-o",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journal-writer"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.12975719198584557,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/003.stderr.raw",
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_path": "commands/003.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+        "--edition=2024",
+        "-Dwarnings",
+        "--extern",
+        "trnm_service_settlement=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/libtrnm_service_settlement.rlib",
+        "-L",
+        "dependency=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps",
+        "-L",
+        "native=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/build/libsqlite3-sys-5257727007528ba7/out",
+        "--extern",
+        "borsh=/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z/debug/deps/libborsh-befc9a2da209c367.rlib",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/hia/tests/rust_generation_sqlite_readback_v8_reference.rs",
+        "-o",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.1215894240885973,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/004.stderr.raw",
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout_path": "commands/004.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journal-writer",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-journals"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.02177491132169962,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/005.stderr.raw",
+      "stdout": {
+        "bytes": 336,
+        "sha256": "931ee937e26aa6b7d2a5af6a0cc60a0dd9d66950eb3759bb78b9b4d35c688814"
+      },
+      "stdout_path": "commands/005.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002565024420619011,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/006.stderr.raw",
+      "stdout": {
+        "bytes": 718,
+        "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+      },
+      "stdout_path": "commands/006.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-1.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002773440442979336,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/007.stderr.raw",
+      "stdout": {
+        "bytes": 718,
+        "sha256": "96e1e7eb93f07fc822f2b01e0b13cb139c07ea2dd479964f7f880c6adbf13e9d"
+      },
+      "stdout_path": "commands/007.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0018173102289438248,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/008.stderr.raw",
+      "stdout": {
+        "bytes": 959,
+        "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+      },
+      "stdout_path": "commands/008.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/original-public-journal-2.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002448595128953457,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/009.stderr.raw",
+      "stdout": {
+        "bytes": 959,
+        "sha256": "da31f4e6e8e50f8c7e55584ef755d568d80994bb0f691f3b5c92261e899228c5"
+      },
+      "stdout_path": "commands/009.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0018431516364216805,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/010.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+      },
+      "stdout_path": "commands/010.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-1.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002079879865050316,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/011.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "656d0787564f2206d6a86573acf75e4711d1896447405f93ab017ab0ebbe9e72"
+      },
+      "stdout_path": "commands/011.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.001582164317369461,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/012.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+      },
+      "stdout_path": "commands/012.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-2.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0019841697067022324,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/013.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "3927c5000b9010ce80b9ec73bcc160a67578100df35cc22a6576258766e535f7"
+      },
+      "stdout_path": "commands/013.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0016285628080368042,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/014.stderr.raw",
+      "stdout": {
+        "bytes": 724,
+        "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+      },
+      "stdout_path": "commands/014.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-3.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0023620063439011574,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/015.stderr.raw",
+      "stdout": {
+        "bytes": 724,
+        "sha256": "35121c0a19600582fbb2c473255ac65a600b8be037a36eff70a29d81650758d2"
+      },
+      "stdout_path": "commands/015.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0017915116623044014,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/016.stderr.raw",
+      "stdout": {
+        "bytes": 1062,
+        "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+      },
+      "stdout_path": "commands/016.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-4.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002984778955578804,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/017.stderr.raw",
+      "stdout": {
+        "bytes": 1062,
+        "sha256": "b923abdbb0ca7916bf2140df58d846eef9fcbed41eb5d852017f0c7e863253bf"
+      },
+      "stdout_path": "commands/017.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.001378815621137619,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/018.stderr.raw",
+      "stdout": {
+        "bytes": 1114,
+        "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+      },
+      "stdout_path": "commands/018.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-5.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0030771372839808464,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/019.stderr.raw",
+      "stdout": {
+        "bytes": 1114,
+        "sha256": "2e0865a2347f025e55c9fa200813490d0d58fc10f180007c0d048b00ec231b9d"
+      },
+      "stdout_path": "commands/019.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0016205431893467903,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/020.stderr.raw",
+      "stdout": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "stdout_path": "commands/020.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/paid-history-prefix-6.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--reobserve-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0035136546939611435,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/021.stderr.raw",
+      "stdout": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "stdout_path": "commands/021.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0017235521227121353,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/022.stderr.raw",
+      "stdout": {
+        "bytes": 758,
+        "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+      },
+      "stdout_path": "commands/022.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0030368585139513016,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/023.stderr.raw",
+      "stdout": {
+        "bytes": 758,
+        "sha256": "01616280502da42ea64c04d974db7e066bf2637ff337a3328e1b15c57fa270b2"
+      },
+      "stdout_path": "commands/023.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0012365970760583878,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/024.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+      },
+      "stdout_path": "commands/024.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/unknown-full-reservation-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0031267981976270676,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/025.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "de394a6358b54c0c7e69aa09f0607b52e9cbaf28074609eae4921e9ccce5b109"
+      },
+      "stdout_path": "commands/025.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0018196925520896912,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/026.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+      },
+      "stdout_path": "commands/026.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0023543061688542366,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/027.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "d3295f038bf153f90e85acf94ec1bb6f1588f1faeb046c210d1aeb1bf35c84e0"
+      },
+      "stdout_path": "commands/027.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0015505841001868248,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/028.stderr.raw",
+      "stdout": {
+        "bytes": 822,
+        "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+      },
+      "stdout_path": "commands/028.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-zero-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.003072507679462433,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/029.stderr.raw",
+      "stdout": {
+        "bytes": 822,
+        "sha256": "e6389f568021ab4331a1471d676dd57694bca146fc7c9aebf9a5b17b729e446e"
+      },
+      "stdout_path": "commands/029.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0017756326124072075,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/030.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+      },
+      "stdout_path": "commands/030.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002475614659488201,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/031.stderr.raw",
+      "stdout": {
+        "bytes": 790,
+        "sha256": "a3316733136602f844419436672e1d9fe9cba255b1477286d9e1d37140ea4bd7"
+      },
+      "stdout_path": "commands/031.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0013872254639863968,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/032.stderr.raw",
+      "stdout": {
+        "bytes": 822,
+        "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+      },
+      "stdout_path": "commands/032.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/measured-overrun-then-cancel.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0032680872827768326,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/033.stderr.raw",
+      "stdout": {
+        "bytes": 822,
+        "sha256": "8c5b67e7c8986690718bce516e3f421bcd4d1ebc679506a9cd303e8bb2af2d3e"
+      },
+      "stdout_path": "commands/033.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0017255526036024094,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/034.stderr.raw",
+      "stdout": {
+        "bytes": 640,
+        "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+      },
+      "stdout_path": "commands/034.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/some-zero-cancellation.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.001981910318136215,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/035.stderr.raw",
+      "stdout": {
+        "bytes": 640,
+        "sha256": "c7f0dfb714075bc65ebc3e0f58a64bf7c694aebfc0486d1c614fffccc7552a43"
+      },
+      "stdout_path": "commands/035.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0016053132712841034,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/036.stderr.raw",
+      "stdout": {
+        "bytes": 1094,
+        "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+      },
+      "stdout_path": "commands/036.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/cancel-after-verified-keeps-measurement.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0030064191669225693,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/037.stderr.raw",
+      "stdout": {
+        "bytes": 1094,
+        "sha256": "3c519e0f09f4dd5d567e2e9544a87cd5958a668951668ed6f92fbc27272bc7d5"
+      },
+      "stdout_path": "commands/037.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0013899458572268486,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/038.stderr.raw",
+      "stdout": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "stdout_path": "commands/038.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/historical-payment-keeps-event-anchor.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "ed9d88cc7a1e4dce002aa3dffff60b44557ade6e69397ed902377e4ad792d111",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0033797351643443108,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/039.stderr.raw",
+      "stdout": {
+        "bytes": 1435,
+        "sha256": "09bb956b3b43fff8411ed1d927d2cb3881eb23d2187be68ce1b59e87150f078c"
+      },
+      "stdout_path": "commands/039.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0016691731289029121,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/040.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+      },
+      "stdout_path": "commands/040.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/original-public-readback",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/cases/second-record-unprepared-fields-remain-absent.sqlite",
+        "/var/tmp/trnm-hia-8163ac.7orqat23/builds/v8-v9-ci-retention01-runner/hia-observations/generation-sqlite-readback-v8/configuration.borsh",
+        "d67de05b5574af77597df547cd470ccb54e41284379afc30d1ea6c41eaae3f4e",
+        "--repeat-public"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.002040138468146324,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/041.stderr.raw",
+      "stdout": {
+        "bytes": 608,
+        "sha256": "e0875493bbb7b21afbd2940f35b93df33b93277466cff775cca4177c5d3f9afe"
+      },
+      "stdout_path": "commands/041.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+      "returncode": 0,
+      "seconds": 0.0011942675337195396,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_path": "commands/042.stderr.raw",
+      "stdout": {
+        "bytes": 82,
+        "sha256": "e7a6d3e087f8ca1b3226634c2e1e62b681612fe757f0d98508e18c0275e1ed9c"
+      },
+      "stdout_path": "commands/042.stdout.raw",
+      "timed_out": false,
+      "timeout_seconds": 60
+    }
+  ],
+  "compiler": {
+    "bytes": 673903,
+    "path": "/var/tmp/trnm-hia-8163ac.7orqat23/compiler/E3.elf",
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "complete_original_fields": 9,
+  "fault_injection": false,
+  "fresh_original_public_reference": true,
+  "full_public_api_migrated": false,
+  "git_after": [
+    "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+    "e31a648c2927c4e340f62f37680ba40d2c104de5"
+  ],
+  "git_before": [
+    "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+    "e31a648c2927c4e340f62f37680ba40d2c104de5"
+  ],
+  "historical_payment_own_anchor_preserved": true,
+  "live_recovery_fence_authorization": false,
+  "native_builds": {
+    "direct": {
+      "image": {
+        "bytes": 279312,
+        "sha256": "7a56c89c5ef5cd8d401eee3f088565cae18c69a3c2ce88c8a1dfa6bfaf1489ac"
+      },
+      "image_path": "direct.so",
+      "receipt": {
+        "bytes": 10995,
+        "sha256": "f3450681e838703c515884dc4a5b673603ea14733522acc11da7be4c0a8c3340"
+      },
+      "receipt_path": "direct-build.json"
+    },
+    "selfhost": {
+      "image": {
+        "bytes": 263504,
+        "sha256": "b19c7d969c2b8a6e393e8968a50153b728f9a46ced364ac8aeee88dc1f226e7a"
+      },
+      "image_path": "selfhost.so",
+      "receipt": {
+        "bytes": 4883,
+        "sha256": "1002835c6dcd673504e431b8583cc954b85645d22d610f6ed82dba08df877d43"
+      },
+      "receipt_path": "selfhost-build.json"
+    }
+  },
+  "native_calls": 36,
+  "native_sqlite_snapshot_owner": false,
+  "normal_cases": 18,
+  "opaque_settlement_wire_preserved": true,
+  "original": {
+    "borsh_library": {
+      "bytes": 755442,
+      "sha256": "2d66b32c1a746b5d902277bc71a8aeb52720f0f4c4c3c21b8661ba09a10960e6"
+    },
+    "reference": {
+      "bytes": 26647392,
+      "sha256": "d3d9723aa41a2c827e3af6a709ba1ea02602ab86284d2c6ae95e0e5da4ccd63b"
+    },
+    "serde_json_library": {
+      "bytes": 4444498,
+      "sha256": "b0f0e6c9a30f6a2640cf28cde75494e9e358d762301ef697afcbd9d21d96c26c"
+    },
+    "settlement_library": {
+      "bytes": 23854260,
+      "sha256": "18e809c641245991299e5d2826c405121a8d139e5055a7fc0e9d109a582598b0"
+    },
+    "sqlite_library": {
+      "bytes": 5933834,
+      "sha256": "bf7af6a592a8e743eba17eeadf2b60e4862fdad861830083e8b96ea26f196647"
+    },
+    "writer": {
+      "bytes": 26740400,
+      "sha256": "76aa9fb5c15b45dc7528e78f08d04766bbab4303deae481452cf9276fe96fb09"
+    }
+  },
+  "original_public_reobservations": 1,
+  "original_public_replay_checks": 18,
+  "resource_priority_and_unclipped_measurements_compared": true,
+  "runtime_host_business_proxy": false,
+  "schema": "trnm.generation-readback-core-normal.v8",
+  "scope": "historical-readback-core-normal-domain-only",
+  "seconds": 15.111898543313146,
+  "source_after": {
+    "hia/components.json": {
+      "bytes": 1032922,
+      "sha256": "e188844c23609ad7ad9071b59e965c3c7bdaec118ce64feeec84f752de9b036a"
+    },
+    "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+      "bytes": 4585,
+      "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+    },
+    "hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+      "bytes": 34550,
+      "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+    },
+    "hia/platform/generation_sqlite_readback_v8/README.md": {
+      "bytes": 6951,
+      "sha256": "deabcb75a59940d64083de0e6708f5617dc8ed0eec737b75289ae8c30a8b511c"
+    },
+    "hia/platform/generation_sqlite_readback_v8/component-fragment.json": {
+      "bytes": 3903,
+      "sha256": "071bf0afccf113d75cb8ac77d9dc6c43da04709f5efee389d60a0a36d12da967"
+    },
+    "hia/platform/generation_sqlite_readback_v8/core.hepta": {
+      "bytes": 50665,
+      "sha256": "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b"
+    },
+    "hia/platform/generation_sqlite_readback_v8/frozen-inputs.json": {
+      "bytes": 6371,
+      "sha256": "7eb2540ffdc0d613d4a3486eb2768651db03873ee359829d6c43faf07139ca29"
+    },
+    "hia/platform/generation_sqlite_readback_v8/qualify.py": {
+      "bytes": 20403,
+      "sha256": "57a9b747d3669cb6f065ec2c330d56635e77a81712496447124b6b264b48d5f6"
+    },
+    "hia/platform/generation_sqlite_readback_v8/row_binding.hepta": {
+      "bytes": 5568,
+      "sha256": "5a84bf353a4b21423a7e8870faaf0f201508a768a760e49964d955f0262c8392"
+    },
+    "hia/platform/generation_sqlite_readback_v8/wire.py": {
+      "bytes": 4964,
+      "sha256": "860bdc488017e109a6648c788cfbe58289f2b7ed0e22a3736a24ce9012df45be"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/service_settlement/generation_event_codec_v2.hepta": {
+      "bytes": 12105,
+      "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+    },
+    "hia/src/service_settlement/generation_journal_row_v2.hepta": {
+      "bytes": 5547,
+      "sha256": "b37ba88e57bc5df8eecd050f2347dd3c7ba955eda3a6490feed8c98e8c6cf6c8"
+    },
+    "hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+      "bytes": 24466,
+      "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+    },
+    "hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+      "bytes": 8510,
+      "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+    },
+    "hia/src/service_settlement/generation_replay_local_v2.hepta": {
+      "bytes": 11210,
+      "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+    },
+    "hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+      "bytes": 6681,
+      "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+    },
+    "hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+      "bytes": 11040,
+      "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+    },
+    "hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+      "bytes": 8938,
+      "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+    },
+    "hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+      "bytes": 11199,
+      "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+    },
+    "hia/src/state_import/export_row_validate.hepta": {
+      "bytes": 8151,
+      "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+    },
+    "hia/src/verification/closed_round.hepta": {
+      "bytes": 19992,
+      "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+    },
+    "hia/tests/locked_cargo_target.py": {
+      "bytes": 5526,
+      "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+    },
+    "hia/tests/rust_generation_event_root_v2_reference.rs": {
+      "bytes": 6522,
+      "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+    },
+    "hia/tests/rust_generation_sqlite_readback_v8_reference.rs": {
+      "bytes": 6511,
+      "sha256": "34f5160e57087b10c080e9052453ddd56aa2a5239a5051e69b9654991c23d813"
+    },
+    "hia/tests/test_settlement_generation_event_root_v2.py": {
+      "bytes": 8399,
+      "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+    },
+    "hia/tests/test_settlement_generation_recovery_checkpoint_v3.py": {
+      "bytes": 5838,
+      "sha256": "a078169bb82e53b465a55a272b3a94f0a3b49aee3c0fbfa7b3efe90ec5715093"
+    },
+    "hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+      "bytes": 15029,
+      "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+    },
+    "hia/tests/test_settlement_generation_sqlite_observation_v2.py": {
+      "bytes": 7074,
+      "sha256": "26051ac7544602a17892ae16f97a5b2d6186360ccc0768878261d644158a6eb1"
+    },
+    "hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+      "bytes": 24186,
+      "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+      "bytes": 1869,
+      "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+      "bytes": 71463,
+      "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 44734,
+      "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs": {
+      "bytes": 3651,
+      "sha256": "af4d32879a2509f2cd9877b19b69b233ca3fe609949eed04dba7942a00340618"
+    }
+  },
+  "source_before": {
+    "hia/components.json": {
+      "bytes": 1032922,
+      "sha256": "e188844c23609ad7ad9071b59e965c3c7bdaec118ce64feeec84f752de9b036a"
+    },
+    "hia/platform/generation_sqlite_owner_v2/dispatch_binding.hepta": {
+      "bytes": 4585,
+      "sha256": "e4929c230b7a45eb5156d1f52ed242280bf85c26ce48d42e34985fa470532e63"
+    },
+    "hia/platform/generation_sqlite_owner_v2/owner.hepta": {
+      "bytes": 34550,
+      "sha256": "e3ce5ad7ac32e3253531c17d9c88f153a062f632479d0c24541f783d1d8a4a42"
+    },
+    "hia/platform/generation_sqlite_readback_v8/README.md": {
+      "bytes": 6951,
+      "sha256": "deabcb75a59940d64083de0e6708f5617dc8ed0eec737b75289ae8c30a8b511c"
+    },
+    "hia/platform/generation_sqlite_readback_v8/component-fragment.json": {
+      "bytes": 3903,
+      "sha256": "071bf0afccf113d75cb8ac77d9dc6c43da04709f5efee389d60a0a36d12da967"
+    },
+    "hia/platform/generation_sqlite_readback_v8/core.hepta": {
+      "bytes": 50665,
+      "sha256": "3331d2d60e601077d8d57074ab7bb9f21d6ffd54df6fadaced21d9c1af36598b"
+    },
+    "hia/platform/generation_sqlite_readback_v8/frozen-inputs.json": {
+      "bytes": 6371,
+      "sha256": "7eb2540ffdc0d613d4a3486eb2768651db03873ee359829d6c43faf07139ca29"
+    },
+    "hia/platform/generation_sqlite_readback_v8/qualify.py": {
+      "bytes": 20403,
+      "sha256": "57a9b747d3669cb6f065ec2c330d56635e77a81712496447124b6b264b48d5f6"
+    },
+    "hia/platform/generation_sqlite_readback_v8/row_binding.hepta": {
+      "bytes": 5568,
+      "sha256": "5a84bf353a4b21423a7e8870faaf0f201508a768a760e49964d955f0262c8392"
+    },
+    "hia/platform/generation_sqlite_readback_v8/wire.py": {
+      "bytes": 4964,
+      "sha256": "860bdc488017e109a6648c788cfbe58289f2b7ed0e22a3736a24ce9012df45be"
+    },
+    "hia/src/codec/json_primitives.hepta": {
+      "bytes": 8258,
+      "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+    },
+    "hia/src/control_plane/core.hepta": {
+      "bytes": 109130,
+      "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+    },
+    "hia/src/crypto/sha256_stream.hepta": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "hia/src/service_settlement/generation_event_codec_v2.hepta": {
+      "bytes": 12105,
+      "sha256": "8720dcc42a5146070357ee5c47d79043ae8872963994d65b29c22cd2b9bb6ce0"
+    },
+    "hia/src/service_settlement/generation_journal_row_v2.hepta": {
+      "bytes": 5547,
+      "sha256": "b37ba88e57bc5df8eecd050f2347dd3c7ba955eda3a6490feed8c98e8c6cf6c8"
+    },
+    "hia/src/service_settlement/generation_replay_dispatch_v2.hepta": {
+      "bytes": 24466,
+      "sha256": "8dcae3871978259511e6fb823accabc5a2207f42220e1efff5f23e5a2ca2d82e"
+    },
+    "hia/src/service_settlement/generation_replay_intent_v2.hepta": {
+      "bytes": 8510,
+      "sha256": "b9294d8044b0202bfa9713da820e0b95dfc75f8b4883ec2db037d783450955cf"
+    },
+    "hia/src/service_settlement/generation_replay_local_v2.hepta": {
+      "bytes": 11210,
+      "sha256": "4518a88d88f46033d2b44289ab7a124f52e8f07f4e60aab0e69e795ecc9e1b3a"
+    },
+    "hia/src/service_settlement/generation_replay_payment_v2.hepta": {
+      "bytes": 6681,
+      "sha256": "bb1f0c7f7ee787a62634c872020f4d9ae6a5ccd2736640c7083022bddda3c44e"
+    },
+    "hia/src/service_settlement/generation_replay_prepare_v2.hepta": {
+      "bytes": 11040,
+      "sha256": "2855151e45e82186fc9cba6af6a82b26a7f37fc3c742636d1b69fe5577ccf01e"
+    },
+    "hia/src/service_settlement/generation_replay_settlement_v2.hepta": {
+      "bytes": 8938,
+      "sha256": "ddb7053bdf4b113960f801c05e967b29696e0a7f75be257ac35915a99216d97f"
+    },
+    "hia/src/service_settlement/generation_replay_verified_v2.hepta": {
+      "bytes": 11199,
+      "sha256": "4e0fd61eba845004ff8305f34a0d62d6c4f1c9fb1cd65127dc72fc3eb3830aad"
+    },
+    "hia/src/state_import/export_row_validate.hepta": {
+      "bytes": 8151,
+      "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+    },
+    "hia/src/verification/closed_round.hepta": {
+      "bytes": 19992,
+      "sha256": "59a8334c55c10bb4dfc0284b714e0a19a9ea96ea67ed1f78f08ddcbcc0d2a6f2"
+    },
+    "hia/tests/locked_cargo_target.py": {
+      "bytes": 5526,
+      "sha256": "0600e92ae6729fe1b5ece5357fbf1b8e585ce768c20ad4b9bed5ba08341dd092"
+    },
+    "hia/tests/rust_generation_event_root_v2_reference.rs": {
+      "bytes": 6522,
+      "sha256": "ad33c68acad85923e95ad622c032adc6b5c53778af712d2f76d423a9fdb9007b"
+    },
+    "hia/tests/rust_generation_sqlite_readback_v8_reference.rs": {
+      "bytes": 6511,
+      "sha256": "34f5160e57087b10c080e9052453ddd56aa2a5239a5051e69b9654991c23d813"
+    },
+    "hia/tests/test_settlement_generation_event_root_v2.py": {
+      "bytes": 8399,
+      "sha256": "6daaf64235d71ee48e850a4ba2bd882693890fa2166ac19a02e9e7a59aee66a4"
+    },
+    "hia/tests/test_settlement_generation_recovery_checkpoint_v3.py": {
+      "bytes": 5838,
+      "sha256": "a078169bb82e53b465a55a272b3a94f0a3b49aee3c0fbfa7b3efe90ec5715093"
+    },
+    "hia/tests/test_settlement_generation_replay_dispatch_v2.py": {
+      "bytes": 15029,
+      "sha256": "bf98647f71d9c2d8a06cc7b2ab046242ef1dc6e66ef5f900495686c84489fee6"
+    },
+    "hia/tests/test_settlement_generation_sqlite_observation_v2.py": {
+      "bytes": 7074,
+      "sha256": "26051ac7544602a17892ae16f97a5b2d6186360ccc0768878261d644158a6eb1"
+    },
+    "hia/tests/test_settlement_generation_sqlite_owner_v2.py": {
+      "bytes": 24186,
+      "sha256": "9a6327a7e0488b77670cf5b7ab7510e863cdb05fa369b9d7a014111245bead8f"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_v8.py": {
+      "bytes": 1869,
+      "sha256": "9dce893de93a8f38b3f870db2c573c35a41916b3bfb07e203f0e72da340d6254"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget.rs": {
+      "bytes": 71463,
+      "sha256": "ca9cbdcf910d777d703793fcb0667426f3003c7c76b4c99feb750dc01815fe81"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2.rs": {
+      "bytes": 44734,
+      "sha256": "05f0896425d3495124758396c3513d52949f29550e84eef7fe9d6790715c2257"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_generation_budget_v2/recovery_checkpoint_v3.rs": {
+      "bytes": 3651,
+      "sha256": "af4d32879a2509f2cd9877b19b69b233ca3fe609949eed04dba7942a00340618"
+    }
+  },
+  "source_unchanged": true,
+  "status": "NORMAL_CORE_PASS",
+  "stress_or_fuzz": false,
+  "unicode_job_preserved": true
+}

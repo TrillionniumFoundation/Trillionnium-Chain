@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh"
+      ],
+      "exit_code": 0,
+      "seconds": 0.08691219799948158
+    },
+    {
+      "argv": [
+        "/workspace/scratch/d0bb6b996b60/rust-1.95.0/bin/cargo",
+        "fmt",
+        "--all",
+        "--check",
+        "--manifest-path",
+        "trillionnium/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "seconds": 18.44772669000122
+    },
+    {
+      "argv": [
+        "python",
+        "-B",
+        "scripts/refresh_distributed_source_inventory.py",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1788522959996044
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.0780166710010235
+    }
+  ],
+  "prior_unconfigured_cargo_fmt": {
+    "exit_code": 101,
+    "error": "error: no such command: `fmt`",
+    "source_check_executed": false,
+    "corrected_environment": "Pinned Rust 1.95 bin directory prepended to PATH"
+  }
+}

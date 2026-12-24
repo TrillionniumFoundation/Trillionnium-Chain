@@ -1,0 +1,47 @@
+{
+  "all_input_bytes_modes_frames_unchanged": true,
+  "current_source_or_index_written": false,
+  "error": {
+    "message": "malformed node or string on line 38: <ast.Call object at 0x795e89629c50>",
+    "traceback": "Traceback (most recent call last):\n  File \"<string>\", line 25, in <module>\n  File \"/usr/lib/python3.12/ast.py\", line 112, in literal_eval\n    return _convert(node_or_string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 111, in _convert\n    return _convert_signed_num(node)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 85, in _convert_signed_num\n    return _convert_num(node)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 76, in _convert_num\n    _raise_malformed_node(node)\n  File \"/usr/lib/python3.12/ast.py\", line 73, in _raise_malformed_node\n    raise ValueError(msg + f': {node!r}')\nValueError: malformed node or string on line 38: <ast.Call object at 0x795e89629c50>\n",
+    "type": "ValueError"
+  },
+  "finished_unix_ns": 1798043157454957968,
+  "inputs": {
+    "capture": {
+      "identity": {
+        "bytes": 47668,
+        "sha256": "9f38727bf506c50070ba45ae3a675439ff639e9362d0331115f3e48f64315a26"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1/candidate-r1/capture_pending.py"
+    },
+    "control": {
+      "identity": {
+        "bytes": 22430,
+        "sha256": "41b3f9bc95f3f4aca9b3a95a6ba53533d105e68f882d803d16caf814df76e4f3"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-remote808-cohort-phase-design-r1/r4/phase_contracts.py"
+    },
+    "prior_publisher": {
+      "identity": {
+        "bytes": 24500,
+        "sha256": "f3c27d51fd93b524daaee47ea4966b77a3321137015d917a29c3ead87bdd55f5"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-publication-controls-r1/publish-worker-history-r2.py"
+    },
+    "publisher": {
+      "identity": {
+        "bytes": 25680,
+        "sha256": "01f58de41506ccd6ab2ef9f00ebab3cfd2f060182385899df0385dd042bea2ec"
+      },
+      "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-publication-design-r1/candidate-r1/publish_journal_repair.py"
+    }
+  },
+  "native_executed": false,
+  "native_writer_bound": false,
+  "products_executed": false,
+  "schema": "trnm.remote808.journal-publication-source-preparation.v1",
+  "started_unix_ns": 1798043157400820096,
+  "status": "FAIL",
+  "tests_executed": 0
+}

@@ -1,0 +1,97 @@
+{
+  "all_11_original_bodies_still_byte_identical": true,
+  "bootstrap_admissions": 84,
+  "current_helper_bindings": {
+    "scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "actual": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      },
+      "captured_sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+    },
+    "scripts/ci/install_original_linux_rust_1_95.sh": {
+      "actual": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      },
+      "captured_sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+    }
+  },
+  "entire_expanded_yaml_equivalence_still_holds": true,
+  "every_original_admission_job_unchanged": true,
+  "exact_fix": "Only two explicit helper paths added to qualify.sources; existing identity test now checks actual captured hashes for all four extracted policy helpers.",
+  "full_tests_rerun_by_reviewer": false,
+  "native_sources_changed_by_review": false,
+  "original_omissions": {
+    "scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "captured": false,
+      "expected": {
+        "bytes": 749,
+        "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+      }
+    },
+    "scripts/ci/install_original_linux_rust_1_95.sh": {
+      "captured": false,
+      "expected": {
+        "bytes": 636,
+        "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+      }
+    }
+  },
+  "original_qualify_source": {
+    "bytes": 59496,
+    "sha256": "e71db8a06e54e06e9be4274ba78088623dfd4373a05f37fa9f26b942ebbf9b88"
+  },
+  "prior_failure_report": {
+    "bytes": 9898,
+    "sha256": "c84e9340ebc7c702c372a89bf2523fb62fd2e18f190242eccf3d3d6323aa20bf"
+  },
+  "schema": "trnm.hia-ci-extraction-independent-repair-review.v1",
+  "scope": "Five exact current inputs; read-only source/semantics review. The separately retained complete test run is owned by root.",
+  "source_after": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 480444,
+      "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59640,
+      "sha256": "7c97859b3ab187ccb5a7184f19df8391f2ccbe46c74f18eaea25f72eeeb96e2a"
+    },
+    "scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "bytes": 749,
+      "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+    },
+    "scripts/ci/install_original_linux_rust_1_95.sh": {
+      "bytes": 636,
+      "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 76515,
+      "sha256": "c5b602aec0ac35088e4bec74209c254580fbdc6c63920197fd3ec41a2a422866"
+    }
+  },
+  "source_before": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 480444,
+      "sha256": "dde265cbf87f3a785fff0e5a1f22bf65fd19b8a432c01c133f238f4523d42e2b"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 59640,
+      "sha256": "7c97859b3ab187ccb5a7184f19df8391f2ccbe46c74f18eaea25f72eeeb96e2a"
+    },
+    "scripts/ci/bootstrap_native_hia_pool_compiler.sh": {
+      "bytes": 749,
+      "sha256": "5944eaa4534a6c9180b9016258bb932d43a3737dcaac48d153d0c71d28a77bfb"
+    },
+    "scripts/ci/install_original_linux_rust_1_95.sh": {
+      "bytes": 636,
+      "sha256": "7ee3461abacfe76c1ad412061e51a8f2ab6a93cd1945b599d8f35d5626f559b2"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 76515,
+      "sha256": "c5b602aec0ac35088e4bec74209c254580fbdc6c63920197fd3ec41a2a422866"
+    }
+  },
+  "source_unchanged": true,
+  "status": "PASS"
+}

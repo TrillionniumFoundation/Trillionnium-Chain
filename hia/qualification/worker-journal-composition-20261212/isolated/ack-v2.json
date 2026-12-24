@@ -1,0 +1,635 @@
+{
+  "schema": "trnm-a73dad-remote-ack-readback-v1",
+  "status": "PASS",
+  "test_methods": 6,
+  "execution": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_worker_journal_ack_lookup"
+    ],
+    "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain",
+    "exit_code": 0,
+    "timed_out": false,
+    "timeout_seconds": 600,
+    "seconds": 85.89379775943235,
+    "evidence": "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence"
+  },
+  "source_input_count": 161,
+  "source_equal_before_after_readback": true,
+  "source_manifest": {
+    "bytes": 25853,
+    "sha256": "659fed0cc2abcafb2e3788d082325d140ed9580a4712567c9db78eb7da831fac"
+  },
+  "cases": [
+    {
+      "kind": 1,
+      "name": "late-typed-failure",
+      "ok": false,
+      "original_error_chain": [
+        "invalid worker journal record",
+        "missing field `task_id` at line 1 column 16"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        2,
+        2,
+        170,
+        16,
+        0,
+        0
+      ],
+      "phase": 2,
+      "status": 38654705704,
+      "typed": {
+        "category": 2,
+        "code": 40,
+        "column": 16,
+        "field": 1,
+        "length": 0,
+        "line": 1,
+        "ok": false
+      }
+    },
+    {
+      "kind": 1,
+      "name": "late-json-failure",
+      "ok": false,
+      "original_error_chain": [
+        "invalid worker journal record",
+        "EOF while parsing an object at line 1 column 1"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        2,
+        2,
+        170,
+        1,
+        0,
+        0
+      ],
+      "phase": 2,
+      "status": 38654705666,
+      "typed": {
+        "category": 3,
+        "code": 2,
+        "column": 1,
+        "field": 18446744073709551615,
+        "length": 0,
+        "line": 1,
+        "ok": false
+      }
+    },
+    {
+      "kind": 1,
+      "name": "utf8-before-typed",
+      "ok": false,
+      "original_error_chain": [
+        "invalid utf-8 sequence of 1 bytes from index 3"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        3,
+        1
+      ],
+      "phase": 1,
+      "status": 25769803776,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "terminal-lf-before-utf8",
+      "ok": false,
+      "original_error_chain": [
+        "incomplete worker journal record"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901897,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "record-limit-before-json",
+      "ok": false,
+      "original_error_chain": [
+        "worker journal record capacity"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901898,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "byte-limit-before-json",
+      "ok": false,
+      "original_error_chain": [
+        "worker journal byte capacity"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901896,
+      "typed": null
+    },
+    {
+      "input_records": 100000,
+      "name": "record-limit-100000",
+      "native_set_sha256": "5aade53350b2760c2edb2ab75e84133cdb25f6e7c078bbe0bdbefd91e96fed27",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 5539738,
+      "unique": 50000
+    },
+    {
+      "input_records": 1,
+      "name": "exact-64mib",
+      "native_set_sha256": "8a2b9c324a99e76f0d82858b4400ce38cc00da0dade931745a1f144809fb9972",
+      "ok": true,
+      "queries": 1,
+      "raw_bytes": 67108864,
+      "unique": 1
+    },
+    {
+      "input_records": 0,
+      "name": "empty",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 0,
+      "unique": 0
+    },
+    {
+      "input_records": 0,
+      "name": "missing",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 0,
+      "unique": 0
+    },
+    {
+      "kind": 1,
+      "name": "filesystem-directory",
+      "ok": false,
+      "original_error_chain": [
+        "worker journal requires a regular file"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901889,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "filesystem-symlink",
+      "ok": false,
+      "original_error_chain": [
+        "Too many levels of symbolic links (os error 40)"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 4294967336,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "filesystem-writable",
+      "ok": false,
+      "original_error_chain": [
+        "worker journal must be owned locally and not writable by other users"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901890,
+      "typed": null
+    },
+    {
+      "kind": 1,
+      "name": "filesystem-locked",
+      "ok": false,
+      "original_error_chain": [
+        "worker journal lock deadline"
+      ],
+      "outer_words": [
+        13882731546298967,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "phase": 1,
+      "status": 12884901893,
+      "typed": null
+    },
+    {
+      "input_records": 2,
+      "name": "status-0",
+      "native_set_sha256": "382a230882c702c7b41eb757cc27667044e17d9923f19a1f73f9e7dd1735c701",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 359,
+      "unique": 2
+    },
+    {
+      "input_records": 2,
+      "name": "status-1",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 359,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-2",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 361,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-3",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 361,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-4",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 371,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-5",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 367,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-6",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 363,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-7",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 359,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-8",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 343,
+      "unique": 0
+    },
+    {
+      "input_records": 2,
+      "name": "status-9",
+      "native_set_sha256": "17c8323dc1d8aa8e64cff2ea389beb9cd5a0de6f0182035e1c81f328622800cc",
+      "ok": true,
+      "queries": 2,
+      "raw_bytes": 361,
+      "unique": 0
+    },
+    {
+      "input_records": 5,
+      "name": "duplicates",
+      "native_set_sha256": "fffe74e51f09529cd76e2ed8c33d7b8fffd4d4dadb5b78d368f04243461f0583",
+      "ok": true,
+      "queries": 4,
+      "raw_bytes": 906,
+      "unique": 3
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-0",
+      "native_set_sha256": "03d5b8df3080af90ccfa095a49407235385afe0d1ea2a6f7fbe0260236ab3846",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28178,
+      "unique": 12
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-1",
+      "native_set_sha256": "3d38b97df5d37f41aa3b67debd288b6de3f81414741f26fde6d4dce741deb1e4",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28280,
+      "unique": 13
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-2",
+      "native_set_sha256": "0e30eb1928fd580e30933388d99c8cbef65c8a70b83bea9fe3ccd4c0f723f680",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28075,
+      "unique": 11
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-3",
+      "native_set_sha256": "b4bd622afac1ee3f82fcefd0f94e67a6163829beb10b34353487f7db8e7bbf3c",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28347,
+      "unique": 8
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-4",
+      "native_set_sha256": "09a5ceb1184b26bd08195bc645f163770f856c36ec991e42d0c7febe2b48976a",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28250,
+      "unique": 11
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-5",
+      "native_set_sha256": "ba7b28a21c40f845aa262af1e6b3c4eb2f9688799d6fbd37cd2d8e60c964b4ce",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28282,
+      "unique": 12
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-6",
+      "native_set_sha256": "04c5eac4b5a692e9723c0b2b75c2926aa22cffc42114f83446d29152cfcbc084",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28198,
+      "unique": 9
+    },
+    {
+      "input_records": 150,
+      "name": "seeded-7",
+      "native_set_sha256": "187c23fe99339a3b2a5d60ae522d432c21b0159181db01885583e5503f5b435b",
+      "ok": true,
+      "queries": 6,
+      "raw_bytes": 28284,
+      "unique": 11
+    },
+    {
+      "input_records": 4,
+      "name": "source-replaced",
+      "native_set_sha256": "fffe74e51f09529cd76e2ed8c33d7b8fffd4d4dadb5b78d368f04243461f0583",
+      "ok": true,
+      "queries": 3,
+      "raw_bytes": 717,
+      "unique": 3
+    },
+    {
+      "input_records": 4,
+      "name": "source-unlinked",
+      "native_set_sha256": "fffe74e51f09529cd76e2ed8c33d7b8fffd4d4dadb5b78d368f04243461f0583",
+      "ok": true,
+      "queries": 3,
+      "raw_bytes": 717,
+      "unique": 3
+    }
+  ],
+  "case_count": 35,
+  "native_artifact": {
+    "bytes": 784216,
+    "sha256": "a006fd9856a22e3dcff4e0738e6b9b7cba2abc2b914ca0aa77891bda12270da1"
+  },
+  "original_artifact": {
+    "bytes": 9589760,
+    "sha256": "5f62a8384178c7306484e2f64f15446aaf3e8687dd21d640e42935cede090f90"
+  },
+  "original_unchanged_operations": [
+    "load_ack_records",
+    "load_acked",
+    "is_task_acked"
+  ],
+  "clients": {
+    "cpp17-O2": {
+      "caller": {
+        "bytes": 16376,
+        "sha256": "bea5349a5a1d8bd0e3b80b2e6ad87847e7711c626dcfe7d88185dd4937fc6327"
+      },
+      "caller_exit": 0,
+      "compile_argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ack_lookup/caller.c",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/native/owner.so",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/cpp17-O2/caller"
+      ],
+      "compile_exit": 0,
+      "library": {
+        "bytes": 784216,
+        "sha256": "a006fd9856a22e3dcff4e0738e6b9b7cba2abc2b914ca0aa77891bda12270da1"
+      },
+      "public_calls": 6
+    },
+    "c11-O0": {
+      "caller": {
+        "bytes": 16424,
+        "sha256": "7886955d4c7656cabd424cc2ee1c2bc48df293f1782547e36da158042db23648"
+      },
+      "caller_exit": 0,
+      "compile_argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ack_lookup/caller.c",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/native/owner.so",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/c11-O0/caller"
+      ],
+      "compile_exit": 0,
+      "library": {
+        "bytes": 784216,
+        "sha256": "a006fd9856a22e3dcff4e0738e6b9b7cba2abc2b914ca0aa77891bda12270da1"
+      },
+      "public_calls": 6
+    },
+    "cpp17-O0": {
+      "caller": {
+        "bytes": 16424,
+        "sha256": "c7ec0fd634895d1995e6b1e0a04903ac13b3823afd333ced33403b36559bd484"
+      },
+      "caller_exit": 0,
+      "compile_argv": [
+        "/usr/bin/g++",
+        "-std=c++17",
+        "-O0",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ack_lookup/caller.c",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/native/owner.so",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/cpp17-O0/caller"
+      ],
+      "compile_exit": 0,
+      "library": {
+        "bytes": 784216,
+        "sha256": "a006fd9856a22e3dcff4e0738e6b9b7cba2abc2b914ca0aa77891bda12270da1"
+      },
+      "public_calls": 6
+    },
+    "c11-O2": {
+      "caller": {
+        "bytes": 16376,
+        "sha256": "bea5349a5a1d8bd0e3b80b2e6ad87847e7711c626dcfe7d88185dd4937fc6327"
+      },
+      "caller_exit": 0,
+      "compile_argv": [
+        "/usr/bin/gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain/hia/platform/worker_journal_ack_lookup/caller.c",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/native/owner.so",
+        "-o",
+        "/home/qq/work/trnm-hia-a73dad-20261212/ack-lookup-full-v2-evidence/c11-O2/caller"
+      ],
+      "compile_exit": 0,
+      "library": {
+        "bytes": 784216,
+        "sha256": "a006fd9856a22e3dcff4e0738e6b9b7cba2abc2b914ca0aa77891bda12270da1"
+      },
+      "public_calls": 6
+    }
+  },
+  "public_calls": 24,
+  "files": {
+    "ack-lookup-full-v2-evidence/summary.json": {
+      "bytes": 37735,
+      "sha256": "b1cb0937cd4dc48f3a12071585181f2fb3932de3813dbcbce8208697c48a62e7"
+    },
+    "ack-lookup-full-v2-evidence/source-before.json": {
+      "bytes": 25853,
+      "sha256": "659fed0cc2abcafb2e3788d082325d140ed9580a4712567c9db78eb7da831fac"
+    },
+    "ack-lookup-full-v2-evidence/source-after.json": {
+      "bytes": 25853,
+      "sha256": "659fed0cc2abcafb2e3788d082325d140ed9580a4712567c9db78eb7da831fac"
+    },
+    "ack-lookup-full-v2-evidence/native/build.json": {
+      "bytes": 184651,
+      "sha256": "66da652b5a6395383108e3c355c7aeaddab7be714044a743b2985a57a14caec1"
+    },
+    "ack-lookup-full-v2-evidence/original/original-build.json": {
+      "bytes": 49855,
+      "sha256": "24a0fe852a756dc2fe9366e36db22a75ca04ab230802a8ed62817a6c6bf036af"
+    },
+    "logs/ack-lookup-full-v2.stderr": {
+      "bytes": 1147,
+      "sha256": "a1271104fb986aca7eeb65a7aa40f217e6da004d9b59a22de62e4b923b17f301"
+    },
+    "logs/ack-lookup-full-v2.json": {
+      "bytes": 367,
+      "sha256": "f33d76281b3f8afad1e8e1204025f3dc1062f2fa8fe03c6c5732e56472e516ec"
+    }
+  },
+  "genuine_hia_business_logic": true,
+  "platform_isa_boundary": true,
+  "runtime_host_business_proxy": false,
+  "whole_worker_native": false,
+  "production_activation": false,
+  "historical_independent_loader_gate_closed": false
+}

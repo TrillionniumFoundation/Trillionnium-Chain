@@ -1,0 +1,18 @@
+test_actual_original_lane_modules (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_lane_modules) ... ok
+test_actual_original_qos_snapshot_after_real_admissions (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_actual_original_qos_snapshot_after_real_admissions) ... ok
+test_complete_qos_snapshot_saturates_total_and_preserves_spans (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_complete_qos_snapshot_saturates_total_and_preserves_spans) ... ok
+test_composite_projection_one_call_and_canaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_composite_projection_one_call_and_canaries) ... ok
+test_malformed_frames_do_not_publish_an_output (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_malformed_frames_do_not_publish_an_output) ... ok
+test_native_full_u64_and_reserve_boundaries (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_native_full_u64_and_reserve_boundaries) ... ok
+test_original_pop_lane_choice_after_actual_ingress (hia.tests.test_mempool_quota.NativeMempoolQuotaTests.test_original_pop_lane_choice_after_actual_ingress) ... ok
+test_actual_complete_original_rust_gate_for_every_public_sequence (hia.tests.test_mempool_owner.MempoolOwner.test_actual_complete_original_rust_gate_for_every_public_sequence) ... ok
+test_exhaustive_short_histories_zero_and_max_ids (hia.tests.test_mempool_owner.MempoolOwner.test_exhaustive_short_histories_zero_and_max_ids) ... ok
+test_invalid_requests_do_not_publish_or_mutate_owner (hia.tests.test_mempool_owner.MempoolOwner.test_invalid_requests_do_not_publish_or_mutate_owner) ... ok
+test_malformed_private_shape_is_refused_without_repair (hia.tests.test_mempool_owner.MempoolOwner.test_malformed_private_shape_is_refused_without_repair) ... ok
+test_real_allocator_failure_is_atomic_and_close_does_not_allocate (hia.tests.test_mempool_owner.MempoolOwner.test_real_allocator_failure_is_atomic_and_close_does_not_allocate) ... ok
+test_stateful_public_sequences_and_wraparound (hia.tests.test_mempool_owner.MempoolOwner.test_stateful_public_sequences_and_wraparound) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 30.618s
+
+OK

@@ -1,0 +1,11 @@
+# Preserve captured observation bytes; source and documentation are unaffected.
+/repository-controls-stdout.txt -text -whitespace
+/repository-controls-stderr.txt -text -whitespace
+/initial-source-controls-stderr.txt -text -whitespace
+/final-repository-controls-stdout.txt -text -whitespace
+/final-repository-controls-stderr.txt -text -whitespace
+/final-preflight-stdout.txt -text -whitespace
+/final-preflight-stderr.txt -text -whitespace
+/final-migration-stderr.txt -text -whitespace
+/abi-review/task_state-entry.asm -text -whitespace
+/abi-review/payload_digest-entry.asm -text -whitespace

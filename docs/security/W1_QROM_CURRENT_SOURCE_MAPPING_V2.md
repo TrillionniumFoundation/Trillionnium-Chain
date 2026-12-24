@@ -5,14 +5,26 @@ sole [development plan](../development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLA
 It does not replace the historical implementation contract, its test roster,
 its failed workflow results or its unknown cryptographic obligations.
 
-## Active selected mapping, 2026-11-15
+## Active selected mapping, 2026-12-04
 
 The active contract retains `source_base_commit`
-`5c04c60e463462d9df8884786e0d5bb32af08a64` as its historical source anchor
-and binds the current bytes of 145 inputs in the same six local Cargo-reachable
-crates and 16 selected project paths. Its 50,313 bytes have SHA-256
-`b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1`. The current selected profile descriptor is
-`2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4`.
+`5c04c60e463462d9df8884786e0d5bb32af08a64` as its historical source anchor.
+It binds 148 local inputs in seven Cargo-reachable crates and the same 16
+selected project paths. The 51,647-byte contract has SHA-256
+`cc9b64b8822bac044533a1df4bccbc25db2091fe2a056a61b98170ab005af946`
+and selected descriptor
+`ee72d9913bb7f32ab824f83c005b87779795e4ce451d00068b88b8154db9fac8`.
+The W1 bridge adds a reviewed package manifest, build script, and Rust
+boundary. The default build does not link the native provider. This binding
+does not qualify selected execution or discharge a security obligation.
+
+## Retained cache continuation, 2026-11-15
+
+That checkpoint's 50,313-byte mapping
+`b8249228d4399f12f58cb593599536b2831bb11145af59b74b7217435a68d6c1`
+and selected descriptor
+`2b107d47346897e951fe690b154ec6e927ce22de5b422fc52379df48fdd15cb4`
+are retained as historical identities.
 
 The continuation from reviewed candidate
 `32989461a183dd5cc723100721e409a5450b72e3` updates exactly the two existing
@@ -35,7 +47,7 @@ The preceding 50,313-byte mapping remains historical with SHA-256
 `77f3901f137119ce245bf361990990b51ecb9affdc87f273404c4330a2870ee5` and selected descriptor
 `8e95754db175bf8f2c4b3ffc0afe46f7b1eff476479d15fb2c005bf6d79dd0f1`. At the earlier corrective checkpoint
 `fc39da5f35298ce8a4c34aa5bdb25849648612f9`, node `store.rs` and CI-reader
-changes were outside that mapping's inventory. The present two-file cache
+changes were outside that mapping's inventory. That two-file cache
 continuation changes its selected input bytes and therefore needs its own
 current mapping and descriptor; it inherits no historical native qualification.
 All qualification flags remain false; the upstream current-approval list stays

@@ -1,0 +1,126 @@
+{
+  "schema": "trnm.chain-native-integration.evidence.v1",
+  "base_commit": "cdd51efb50d261195ba36755d28acd9bb4045483",
+  "files": [
+    {
+      "file": "repository-controls-result.json",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r2/result.json",
+      "bytes": 280,
+      "sha256": "e94f072196116d5ec67b96b2c94b27c0ec77cbd0cc3122aec1cdfa9679acdaeb"
+    },
+    {
+      "file": "repository-controls-stdout.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r2/stdout.txt",
+      "bytes": 484,
+      "sha256": "d6e5fabb77ca198b0aa8138a74f462b9fe35137496109c06cbec02d7e784af5b"
+    },
+    {
+      "file": "repository-controls-stderr.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r2/stderr.txt",
+      "bytes": 14921,
+      "sha256": "f2c630b9892a0150d74bd55e1c54595ad71daebd778daeaee3529e0c8fbbaa97"
+    },
+    {
+      "file": "initial-source-controls-result.json",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r1/result.json",
+      "bytes": 280,
+      "sha256": "381d390dded883f2272d1a6d7e8b87b52335a02942f83e5090d993af10a847c0"
+    },
+    {
+      "file": "initial-source-controls-stderr.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r1/stderr.txt",
+      "bytes": 30706,
+      "sha256": "f4abfef6c6467844e1822ba8ae9fcde59d73f6c751fc7ba557e54e2edfcc40e2"
+    },
+    {
+      "file": "migration-inventory-observation.json",
+      "source": "/home/qq/chain-hia-c9ac-migration-check-r1.json",
+      "bytes": 686,
+      "sha256": "76664c135d54aeeda4cbbf38070356cddf3ec1b78003ab9cea14dfa7ffdd9b81"
+    },
+    {
+      "file": "abi-review/ABI_CONTRACT_REVIEW.md",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/ABI_CONTRACT_REVIEW.md",
+      "bytes": 2059,
+      "sha256": "ce321f09c5c82321b297a6d0b6c8b69c68e67cf6234af42ef587dafd6334d2bf"
+    },
+    {
+      "file": "abi-review/review-disposition.json",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/review-disposition.json",
+      "bytes": 243,
+      "sha256": "c17eb527297d223d5cc90041dcc43ba91ffee6d382016b134de66fc823743e80"
+    },
+    {
+      "file": "abi-review/all-32-producer-abi-inventory.json",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/all-32-producer-abi-inventory.json",
+      "bytes": 31820,
+      "sha256": "67ce0da9ff2e655eb0ebc1b09166fa1b3de56439d8df668df27ed1577dd40705"
+    },
+    {
+      "file": "abi-review/object-evidence.json",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/object-evidence.json",
+      "bytes": 1814,
+      "sha256": "1ece66db11d37daf5ec18d3160e7023d542c47f9b9d68d25c0a77459e7e873a5"
+    },
+    {
+      "file": "abi-review/task_state-entry.asm",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/task_state-entry.asm",
+      "bytes": 969,
+      "sha256": "b2fc6e2bba4fa012d909123bb6a4f993f96a64e23b5cba4fa43962abe1c98cfe"
+    },
+    {
+      "file": "abi-review/payload_digest-entry.asm",
+      "source": "/home/qq/chain-hia-c9ac-lib-abi-inspection-r1/payload_digest-entry.asm",
+      "bytes": 981,
+      "sha256": "6532a0d95aea5d2ea82cde55eb9ffde59a370e6b7354df051db3818b3a6adb8c"
+    },
+    {
+      "file": "migration-inventory-final-inputs.json",
+      "source": "/home/qq/chain-hia-c9ac-migration-check-r2.json",
+      "bytes": 686,
+      "sha256": "76664c135d54aeeda4cbbf38070356cddf3ec1b78003ab9cea14dfa7ffdd9b81"
+    },
+    {
+      "file": "final-repository-controls-result.json",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/result.json",
+      "bytes": 2589,
+      "sha256": "595233ddc4ad6169e8941a19b8c4f102a092d87d52d56ae0572d123563e7a5f5"
+    },
+    {
+      "file": "final-repository-controls-stdout.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/stdout.txt",
+      "bytes": 484,
+      "sha256": "692451f419e3822570a0821ccdfd23f41a4422ba3ad640f11e70976d6ba45d56"
+    },
+    {
+      "file": "final-repository-controls-stderr.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/stderr.txt",
+      "bytes": 14921,
+      "sha256": "9582da939c44f8e5c645ea21f8fc7942668891463e9a271f276cd500f76064d4"
+    },
+    {
+      "file": "final-preflight-stdout.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/preflight-stdout.txt",
+      "bytes": 175,
+      "sha256": "524085080246c045c961c713f1e00d336ab96bf00e81eb834c616ea35d8ddb8e"
+    },
+    {
+      "file": "final-preflight-stderr.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/preflight-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "final-migration-observation.json",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/migration-stdout.json",
+      "bytes": 686,
+      "sha256": "76664c135d54aeeda4cbbf38070356cddf3ec1b78003ab9cea14dfa7ffdd9b81"
+    },
+    {
+      "file": "final-migration-stderr.txt",
+      "source": "/home/qq/chain-hia-c9ac-repository-controls-r3/migration-stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

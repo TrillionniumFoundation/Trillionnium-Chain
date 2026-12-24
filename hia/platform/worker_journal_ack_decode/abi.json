@@ -1,0 +1,77 @@
+{
+  "schema": "trnm.genuine-ack-record-buffer-abi.v1",
+  "module": "trnm_worker_journal_ack_record_decode_v1",
+  "entry": "f0",
+  "calling_convention": "SysV x86_64 six scalars",
+  "buffers": [
+    {
+      "role": "input",
+      "access": "read",
+      "capacity": "input byte length"
+    },
+    {
+      "role": "result_and_private_workspace",
+      "access": "write",
+      "capacity": "input byte length + 1024"
+    },
+    {
+      "role": "scratch",
+      "access": "write",
+      "capacity": "input byte length"
+    }
+  ],
+  "spans": "valid, live, caller-owned and disjoint",
+  "result": {
+    "magic": "WJACKR01",
+    "header_bytes": 256,
+    "word_bytes": 8,
+    "endianness": "little",
+    "timestamp_words": [
+      12,
+      13
+    ],
+    "task_id_word": 14,
+    "string_presence_word": 15,
+    "string_pairs_words": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "arena_bytes_word": 26,
+    "string_order": [
+      "status",
+      "commit_tx_hash",
+      "reveal_tx_hash",
+      "reason_code",
+      "run_id"
+    ],
+    "diagnostic_words": {
+      "line": 2,
+      "column": 3,
+      "category": 4,
+      "status": 5,
+      "unexpected_kind": 6,
+      "bits_or_decoded_length": 7,
+      "token_begin": 8,
+      "token_end": 9,
+      "field_index_or_u64max": 10,
+      "sequence_length": 11
+    }
+  },
+  "capacity_refusal": 100,
+  "capacity_refusal_preserves_writable_buffers": true,
+  "semantic_input_limit": null,
+  "unknown_depth_limit": null,
+  "direct_foreign_span_limit": 1048576,
+  "selfhost_foreign_span_limit": null,
+  "standalone_whole_journal_io": false,
+  "whole_worker_native": false,
+  "rust_retired": false
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python3",
+    "-B",
+    "scripts/ci/test_hia_workflow_source_scope_v42.py",
+    "-v"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 8.749,
+  "test_source_unchanged": true,
+  "source_identity": {
+    "bytes": 36490,
+    "sha256": "3cb909392c08f68e8dd7b3a9a3ebb0bc95ff0260a1c92abb773ca513e537b6fb"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 6065,
+    "sha256": "c2daeecb4d1e37e971dc476798f9ade7b2d59bf5f599658d2eef6e2416db8259"
+  },
+  "native_execution_performed": false
+}

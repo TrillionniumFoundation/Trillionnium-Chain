@@ -1,0 +1,57 @@
+{
+  "all_other_json_values_unchanged": true,
+  "base": "8089632b9307882fdade69e20d951bcdcf6d3d15",
+  "exact_single_field_byte_replacement": true,
+  "execution_index_modified": false,
+  "json_path": [
+    "pinned_blobs",
+    "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md"
+  ],
+  "new_git_blob": "c6244302ee457a4ee9069d76534ee3bda0907977",
+  "new_source": {
+    "identity": {
+      "bytes": 769569,
+      "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-source-rebind-r1/opaque-corrected.json"
+  },
+  "old_git_blob": "b2ae015e25125378a2da3e72b5720b4f13aeb5a9",
+  "old_source": {
+    "identity": {
+      "bytes": 769569,
+      "sha256": "d47cf88ddf60c024772a847bd546d5e8bd561743453da97fc07e088d6af9a276"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-native-source-rebind-r1/opaque-original.json"
+  },
+  "path": "config/pon/pq-cross-branch-corpus-v1.json",
+  "physical_mode_before_after": 420,
+  "plan": {
+    "git_blob": "c6244302ee457a4ee9069d76534ee3bda0907977",
+    "identity": {
+      "bytes": 1863815,
+      "sha256": "ff072000d01361c22daae149ac364dd2bab1a519ae142f0b440ae9751dca02f4"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md",
+    "physical_mode": 420
+  },
+  "product_execution_performed": false,
+  "research_or_corpus_entry_executed": false,
+  "research_or_corpus_semantics_analyzed": false,
+  "reviewed_repair_candidate": {
+    "identity": {
+      "bytes": 769569,
+      "sha256": "2eeddcf00bad02b9c04ccb89741b47b9fd1064a3663074f47c1929138fae62e8"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-actual808-opaque-plan-pin-repair-design-r1/candidate/config/pon/pq-cross-branch-corpus-v1.json"
+  },
+  "reviewed_repair_contract": {
+    "identity": {
+      "bytes": 1423,
+      "sha256": "af978e3e1a6831ca5e7ba882e8e53d98e14bdb7ce97fdc669aa0bab68674a04b"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-actual808-opaque-plan-pin-repair-design-r1/repair-contract.json"
+  },
+  "schema": "trnm.remote808.single-opaque-source-pin-correction.v1",
+  "status": "SOURCE_PIN_CORRECTED_NOT_QUALIFIED",
+  "worktree": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222"
+}

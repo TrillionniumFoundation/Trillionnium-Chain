@@ -1,0 +1,102 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_persistent_state_merge_head_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  length:usize = buffer.len(input)
+  low:usize = const() {"value":8}
+  high:usize = const() {"value":328}
+  in_low:bool = compare.ge(length,low)
+  in_high:bool = compare.le(length,high)
+  extent:bool = bool.and(in_low,in_high)
+  branch extent magic(input,length,low) malformed()
+block magic(mi:readbuf,mn:usize,mhead:usize)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":2}
+  left_magic:usize = call(mi,first) {"function":"sm_u16"}
+  right_magic:usize = call(mi,second) {"function":"sm_u16"}
+  want_left:usize = const() {"value":19795}
+  want_right:usize = const() {"value":12616}
+  left_ok:bool = compare.eq(left_magic,want_left)
+  right_ok:bool = compare.eq(right_magic,want_right)
+  good:bool = bool.and(left_ok,right_ok)
+  branch good lengths(mi,mn,mhead) malformed()
+block lengths(li:readbuf,ln:usize,lstart:usize)
+  lpos:usize = const() {"value":4}
+  rpos:usize = const() {"value":6}
+  lraw:usize = call(li,lpos) {"function":"sm_u16"}
+  rraw:usize = call(li,rpos) {"function":"sm_u16"}
+  absent:usize = const() {"value":65535}
+  zero:usize = const() {"value":0}
+  no_left:bool = compare.eq(lraw,absent)
+  no_right:bool = compare.eq(rraw,absent)
+  nl:usize = select(no_left,zero,lraw)
+  nr:usize = select(no_right,zero,rraw)
+  cap:usize = const() {"value":160}
+  lbound:bool = compare.le(nl,cap)
+  rbound:bool = compare.le(nr,cap)
+  both_bound:bool = bool.and(lbound,rbound)
+  right_at:usize = int.add.wrap(lstart,nl)
+  end:usize = int.add.wrap(right_at,nr)
+  exact:bool = compare.eq(end,ln)
+  dimensions:bool = bool.and(both_bound,exact)
+  branch dimensions heads(li,lstart,nl,right_at,nr,no_left,no_right) malformed()
+block heads(hi:readbuf,hl:usize,hnl:usize,hr:usize,hnr:usize,hno_l:bool,hno_r:bool)
+  branch hno_l left_empty(hno_r) right_check(hi,hl,hnl,hr,hnr,hno_r)
+block left_empty(really_empty:bool)
+  branch really_empty none() right_only()
+block right_check(ri:readbuf,rl:usize,rnl:usize,rr:usize,rnr:usize,rnone:bool)
+  branch rnone left_only() compare_heads(ri,rl,rnl,rr,rnr)
+block compare_heads(ci:readbuf,cl:usize,cnl:usize,cr:usize,cnr:usize)
+  exhausted:usize = const() {"value":0}
+  stop_l:bool = compare.eq(cnl,exhausted)
+  stop_r:bool = compare.eq(cnr,exhausted)
+  stop:bool = bool.or(stop_l,stop_r)
+  branch stop compare_length(cnl,cnr) byte(ci,cl,cnl,cr,cnr)
+block compare_length(left_remaining:usize,right_remaining:usize)
+  same_remaining:bool = compare.eq(left_remaining,right_remaining)
+  branch same_remaining same() shorter(left_remaining,right_remaining)
+block shorter(left_prefix:usize,right_prefix:usize)
+  left_short:bool = compare.lt(left_prefix,right_prefix)
+  branch left_short left_only() right_only()
+block byte(bi:readbuf,bl:usize,bnl:usize,br:usize,bnr:usize)
+  a:u8 = buffer.load(bi,bl)
+  b:u8 = buffer.load(bi,br)
+  eq:bool = compare.eq(a,b)
+  step:usize = const() {"value":1}
+  next_left:usize = int.add.wrap(bl,step)
+  next_right:usize = int.add.wrap(br,step)
+  rem_left:usize = int.sub.wrap(bnl,step)
+  rem_right:usize = int.sub.wrap(bnr,step)
+  branch eq compare_heads(bi,next_left,rem_left,next_right,rem_right) lower(a,b)
+block lower(left_byte:u8,right_byte:u8)
+  left_first:bool = compare.lt(left_byte,right_byte)
+  branch left_first left_only() right_only()
+block none()
+  finished:u32 = const() {"value":0}
+  ret(finished)
+block left_only()
+  left_code:u32 = const() {"value":1}
+  ret(left_code)
+block same()
+  same_code:u32 = const() {"value":2}
+  ret(same_code)
+block right_only()
+  right_code:u32 = const() {"value":3}
+  ret(right_code)
+block malformed()
+  shape_code:u32 = const() {"value":256}
+  ret(shape_code)
+end
+
+fn sm_u16(r:readbuf,at:usize) -> (usize) effects(read,trap) entry(entry)
+block entry(r:readbuf,at:usize)
+  low:u8 = buffer.load(r,at)
+  lo:usize = int.cast(low) {"mode":"wrap"}
+  step:usize = const() {"value":1}
+  next:usize = int.add.wrap(at,step)
+  high:u8 = buffer.load(r,next)
+  hi:usize = int.cast(high) {"mode":"wrap"}
+  multiplier:usize = const() {"value":256}
+  shifted:usize = int.mul.wrap(hi,multiplier)
+  word:usize = int.add.wrap(shifted,lo)
+  ret(word)
+end

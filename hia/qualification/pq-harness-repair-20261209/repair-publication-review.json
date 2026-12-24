@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "review_archive_sha256": "ef3c86d0dbfe001842e459543eba308b604bde2e72c76d594dc4dbd597e04e2d",
+  "manifest_bound_files": 1077,
+  "source_files_exact": 15,
+  "review": "PID-qualified retained sealed descriptors defeat reproduced legacy cache alias; affected multi-image API/emitter call sites use one helper; read-only audit command and retained results are checked; isolated legacy namespace remains an actual failing control; no native runtime source/object change",
+  "scope": "static source and full compact manifest verification; full parent and rotation runtime qualifications remain running"
+}

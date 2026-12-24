@@ -1,0 +1,68 @@
+{
+  "additional_bound_documents": 1,
+  "all_inputs_current_and_captured_match": true,
+  "compiled_hia_parts_unchanged": 9,
+  "complete_repository_object_graph_claimed": false,
+  "enum_attached_split_refusals": 4,
+  "hosted_ci_executed": false,
+  "ordinary_observations": [
+    {
+      "actual_runs": 439,
+      "directory": "bench-unicode-scope-before-v3",
+      "native": {
+        "bytes": 952860,
+        "sha256": "caf2ce4fdd03dc229c19ff42bb3a1b23e79a15811ea74a5d897ecf565cf0210c"
+      },
+      "original": {
+        "bytes": 21156736,
+        "sha256": "615a5da9a750595062ef37265cff46d79ae72a792b18b2ea27cbef5ca909f99c"
+      }
+    },
+    {
+      "actual_runs": 11517,
+      "directory": "bench-unicode-scope-final-v1",
+      "native": {
+        "bytes": 952859,
+        "sha256": "4567f32b41751a60d0ff07c4bbe5c347091bac2d76619b7c419e59ad583ba4cd"
+      },
+      "original": {
+        "bytes": 21156736,
+        "sha256": "c38c7f18a64b80e1a14a50e4f91ed2c6eebcfaa98e3c5940e9e1eb6d1745fee8"
+      }
+    },
+    {
+      "actual_runs": 11517,
+      "directory": "bench-unicode-final-gate-v1",
+      "native": {
+        "bytes": 952858,
+        "sha256": "69066aadaef60c157a9001232f89d78352d09c111d1799a3ef6a42df29464bbd"
+      },
+      "original": {
+        "bytes": 21156720,
+        "sha256": "6391d3d678c15b720ce2a2aa4ca95dccf61f07a8517d824235cdbbce41d415b1"
+      }
+    }
+  ],
+  "original_archive": {
+    "bytes": 31037440,
+    "sha256": "0f82b38b983b71cb20743ebc95881845655666c43a8d360b1e6eaf662aae51c3"
+  },
+  "original_archive_members": 1715,
+  "original_archive_mode_policy": {
+    "documentation": "https://git-scm.com/docs/git-archive#Documentation/git-archive.txt-tarumask",
+    "executable_basis": "0777",
+    "git_version": "git version 2.53.0",
+    "regular_basis": "0666",
+    "source": "Git documented default; no configured override",
+    "tar_umask": "0002",
+    "tar_umask_config_exit": 1,
+    "tar_umask_config_stderr_hex": "",
+    "tar_umask_config_stdout_hex": ""
+  },
+  "original_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+  "source_count": 4462,
+  "status": "PASS",
+  "three_flag_pairs": 3,
+  "whole_bench_shard_99_executed": false,
+  "whole_profile_bound_images_identical_claimed": false
+}

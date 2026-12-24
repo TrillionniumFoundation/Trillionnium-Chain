@@ -1,0 +1,284 @@
+{
+  "actual_cli_fixture_count": 8,
+  "actual_clock_observations": 104,
+  "actual_display_cli_invocations": 32,
+  "actual_display_cli_successes": 32,
+  "actual_rust_test_executions": 855,
+  "additional_reviewed_registration_inputs": {
+    "config/hia-migration-additions-v2.json": {
+      "bytes": 153766,
+      "sha256": "e6a7a7fb321220b8299700383de2713b7107316cc080875bd33d82f43c80180a"
+    }
+  },
+  "archive": {
+    "bytes": 22843916,
+    "sha256": "1b823d228e9ced8705975e9ca06939ed685123e08fb48cdd18d19bda03da373a"
+  },
+  "archive_member_count": 3767,
+  "cli_binding": {
+    "bytes": 5104,
+    "sha256": "f4fdcd524e042068ffc5676ca961d998f1f91e166314846456ca0b16a08e7f02"
+  },
+  "clock_archive": {
+    "bytes": 8992,
+    "sha256": "db6018ba7491f6fe02496a3c04e1f26b895f5d97b97de42ac6d75f70b0a03704"
+  },
+  "clock_objects_and_archive_unchanged": true,
+  "complete_cli_fixtures": {
+    "ascii-duplicates": {
+      "archive_directory": "cli/fixtures/ascii-duplicates",
+      "identity": {
+        "bytes": 50772,
+        "sha256": "4db2d0f89322a39a90f808e68341017fb30bad4771bab1b588519f980d91bb73"
+      }
+    },
+    "near-journal-limit": {
+      "archive_directory": "cli/fixtures/near-journal-limit",
+      "identity": {
+        "bytes": 67104768,
+        "sha256": "96917ac88add5329af9f80cd476a7d1b8fd0bf667952125050e5ddc262a445d8"
+      }
+    },
+    "optional-aliases": {
+      "archive_directory": "cli/fixtures/optional-aliases",
+      "identity": {
+        "bytes": 23857,
+        "sha256": "07f4d6561f15d924f19be3623682665329fbc565090d7e048c44ad18eb77900b"
+      }
+    },
+    "unicode-length-boundaries": {
+      "archive_directory": "cli/fixtures/unicode-length-boundaries",
+      "identity": {
+        "bytes": 167134,
+        "sha256": "b627e5386545d35bb93fb6944c3986bed772c90f6da507b7f1fac025efec0c6f"
+      }
+    },
+    "wide-adapter": {
+      "archive_directory": "cli/fixtures/wide-adapter",
+      "identity": {
+        "bytes": 17831401,
+        "sha256": "00391c5f6cf06a6301b9bc8efeccf14cdee33415d6d5d3e0acff9dfe7798705b"
+      }
+    },
+    "wide-model": {
+      "archive_directory": "cli/fixtures/wide-model",
+      "identity": {
+        "bytes": 17831403,
+        "sha256": "b53f565a2fe4efb8bfc7b4edf07b8ac0cfc1306a4753e9a40652084e43a4a2da"
+      }
+    },
+    "wide-provider": {
+      "archive_directory": "cli/fixtures/wide-provider",
+      "identity": {
+        "bytes": 17831400,
+        "sha256": "3514492ed8943ce7b6a205d4d680984aaacfb4ce69ae300ad497f1cc8b8073fc"
+      }
+    },
+    "wide-schema": {
+      "archive_directory": "cli/fixtures/wide-schema",
+      "identity": {
+        "bytes": 17831406,
+        "sha256": "51012509dffab8449954854b8a8567917d6f42418b5f5d667b9b22d480111882"
+      }
+    }
+  },
+  "complete_original_export_field_count": 18,
+  "complete_unfiltered_suites": 6,
+  "component_readme_is_qualified_source": false,
+  "evidence_manifest": {
+    "bytes": 851126,
+    "sha256": "0018ae9508f0dfc6b55d65b27f235a64ee8b73095866f70b8693f7c0e2b249d5"
+  },
+  "exact_elf_refusals": 29,
+  "existing_audit_cli_invocations": 16,
+  "external_file_identities": {
+    "README.md": {
+      "bytes": 7740,
+      "sha256": "8eb4ed0ebe3b88a05f3e0bbcd1bd4181c1e48c11b9f4e6aa9993fc66e9539d25"
+    },
+    "cli-formal-binding.json": {
+      "bytes": 5104,
+      "sha256": "f4fdcd524e042068ffc5676ca961d998f1f91e166314846456ca0b16a08e7f02"
+    },
+    "cli.json": {
+      "bytes": 389291,
+      "sha256": "874710832aaa00daff392c109636bb1278fe639ce465f6d27282a147123b9ba0"
+    },
+    "integrity-controls.json": {
+      "bytes": 57891,
+      "sha256": "8c776c22c0846b19802313de6fff0cfd4c148d13298cf2c820d5d27c03a10dce"
+    },
+    "migration.json": {
+      "bytes": 770,
+      "sha256": "8d80fa411ec87caebf64b8d966675b76d48cba4afe92d698157570fcec879b8a"
+    },
+    "prevalidation.json": {
+      "bytes": 43749,
+      "sha256": "f7d55a6a9d25b9a5ba28e0f48f56252457bdc393d5855f1aa72bf8686fea72e1"
+    },
+    "profiles-formal-binding.json": {
+      "bytes": 551,
+      "sha256": "3bebb863901cc9311a2979bad30bd790ac55f77595e721ca8024d3124613d2d4"
+    },
+    "profiles.json": {
+      "bytes": 322591,
+      "sha256": "3217ad29c80ab61998ec340490ba6d31183df1540a071259d4627a5df787da8f"
+    },
+    "qualification.json": {
+      "bytes": 457190,
+      "sha256": "b3b38b2793e536ea1161a0f3b6795c005b892291d722064dc4233775334d6619"
+    },
+    "source-index-binding.json": {
+      "bytes": 120028,
+      "sha256": "d2170485183f24438efc184c85a145cbb6cf0e25f21cad5fc3ed85896a6ed752"
+    }
+  },
+  "final_commit_and_push_receipt": "Recorded after commit in independent sixth publication evidence",
+  "fmt": {
+    "command_directory": "145-workspace-rustfmt",
+    "exit_code": 0,
+    "status": "PASS",
+    "timed_out": false
+  },
+  "formal_schema": "trnm.worker-decisions-complete-retry-markdown-selection-display-audit-consumer-qualification.v7",
+  "formal_source_files": 598,
+  "formal_worker_artifact_role": "ordinary test-profile",
+  "full_qualifier_or_tests_reexecuted": false,
+  "historical_unknown": {
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "historical_workload_logs_fabricated": false,
+    "job_id": "1a29d6e8e47-d253-9b5f",
+    "management_state": "retired_unobserved",
+    "original_request_must_not_be_replayed": true,
+    "quiescence_receipt": {
+      "bytes": 894,
+      "sha256": "e814367c12703c0716c07599032b5e81635d6e1ba9e29a3f7580573b953ab410"
+    },
+    "request_digest": "ff23d18526b05424cfa2d06fff23c190fdf779475b711d9ec7906b011ebab9c0",
+    "retirement_receipt": {
+      "bytes": 1381,
+      "sha256": "405a2e6157d919b12772d1e61f24796755200ebb0df072fe7b2048c38ea16a96"
+    }
+  },
+  "independent_boundary": {
+    "ordinary_worker_qualified": false,
+    "parent": "c665401745ec19099320f9181a305e8576b76edf",
+    "passed": 8,
+    "result": {
+      "bytes": 24510,
+      "sha256": "95a9733ae799f234d5da3abae39d20cb17d27b32041a0f99050bcbf9feb35568"
+    }
+  },
+  "independent_rust_abi_tests": 8,
+  "integration_parent": "b28b0943f2be21e8381c51f5b986bfb9d9fb3835",
+  "internal_concurrency_changed": false,
+  "internal_parallel_workers": 8,
+  "journal_deadline_changed": false,
+  "journal_limit_bytes": 67108864,
+  "journal_lock_deadline_ms": 500,
+  "later_actual_execution_qualification_status": "PASS",
+  "migration": {
+    "all_hia_source_files": 1100,
+    "archive_index_sha256": "c5618a7a653e8492e3977ed2dc0cf54ce0975edc8ebbe9ae0e6d4cdc08474c3b",
+    "legacy_packages_accounted_for": 26,
+    "native_foundations": 242,
+    "native_source_units": 558,
+    "old_stack_can_be_removed": false,
+    "open_gates": [
+      "system-io",
+      "persistent-node",
+      "cryptography",
+      "node-integration",
+      "service-budget",
+      "cross-target",
+      "model-loop",
+      "consensus-research",
+      "retirement"
+    ],
+    "result": "PASS",
+    "retained_compiler_qualification": {
+      "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+      "nested_checks": 5049,
+      "outer_checks": 11,
+      "wall_seconds": 154.807339324
+    },
+    "retired_packages": 0,
+    "whole_chain_native": false
+  },
+  "native_and_display_cli_oracle_tests": 22,
+  "native_archive": {
+    "bytes": 252664,
+    "sha256": "542883978fe6aaca7626509f36ad64912dd8929799a309c189cd7173ef76cf93"
+  },
+  "native_build_receipt_states": {
+    "clock": "EMITTED_NOT_EXECUTED",
+    "native": "EMITTED_NOT_EXECUTED"
+  },
+  "native_decision_objects": 16,
+  "near_journal_limit_bytes": 67104768,
+  "old_stack_can_be_removed": false,
+  "open_global_gates": 9,
+  "ordinary_required_objects": 15,
+  "original_fifteen_native_objects_unchanged": true,
+  "package_retirement_accepted": false,
+  "parent_publication": {
+    "commit": "b28b0943f2be21e8381c51f5b986bfb9d9fb3835",
+    "files": 248,
+    "manifest_sha256": "ff2cd369803020e1e3a0e0d71da8ddc5a7807d1da2d1e25ff310b6414233bbd4"
+  },
+  "prevalidation": {
+    "bytes": 43749,
+    "sha256": "f7d55a6a9d25b9a5ba28e0f48f56252457bdc393d5855f1aa72bf8686fea72e1"
+  },
+  "production_activation": false,
+  "profile_observations": 10,
+  "profiles_binding": {
+    "bytes": 551,
+    "sha256": "3bebb863901cc9311a2979bad30bd790ac55f77595e721ca8024d3124613d2d4"
+  },
+  "qualified_base": "b28b0943f2be21e8381c51f5b986bfb9d9fb3835",
+  "qualified_snapshots_match_staged_blobs": true,
+  "qualified_sources_match_staged_blobs": true,
+  "runtime_history": {
+    "api_json_reserialized": true,
+    "auxiliary_first_seal_failure_included_in_closed_counts": false,
+    "failed": 2,
+    "historical_unknown_included_in_closed_counts": false,
+    "manifest_sha256": "ddf1018a68e9debe88c3763ceaf56bc2dae65d50dc4e96af19f6b1ffef28afd0",
+    "original_closed_jobs": 23,
+    "streams_and_metadata_byte_exact": true,
+    "succeeded": 21,
+    "summary": {
+      "bytes": 49799,
+      "sha256": "293b1652183590db259dad7fdeb5d0513c3f2be3316be24eb94f5d6c0e70a047"
+    }
+  },
+  "schema": "trnm.worker-audit-display-consumer-publication.v1",
+  "scope": "Original shared schema/provider/model/adapter normalization in the actual ordinary Worker audit converter",
+  "source_binding": {
+    "bytes": 120028,
+    "sha256": "d2170485183f24438efc184c85a145cbb6cf0e25f21cad5fc3ed85896a6ed752"
+  },
+  "source_files": 600,
+  "source_guards": 73,
+  "status": "PASS",
+  "strict_clippy": {
+    "default": {
+      "command_directory": "074-default-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    },
+    "selfhost": {
+      "command_directory": "144-selfhost-strict-clippy",
+      "exit_code": 0,
+      "status": "PASS",
+      "timed_out": false
+    }
+  },
+  "unit_required_objects": 16,
+  "whole_chain_native": false,
+  "whole_worker_native": false,
+  "wide_raw_field_bytes": 17829889
+}

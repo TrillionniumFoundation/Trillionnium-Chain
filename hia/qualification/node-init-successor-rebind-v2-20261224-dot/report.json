@@ -1,0 +1,496 @@
+{
+  "actual_emitted_inputs": {
+    "directory-static/libtrnm_node_directory_sync_hia.a": {
+      "bytes": 27848,
+      "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+    },
+    "directory-static/node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "directory-static/node_directory_sync_selfhost.manifest.json": {
+      "bytes": 479588,
+      "sha256": "7dd852afabd50fdfc7536774655533753dea0d4feea440304ef825727ddbd47e"
+    },
+    "directory-static/node_directory_sync_step.o": {
+      "bytes": 26336,
+      "sha256": "67c36354e220c9b29a0bb8c9e8fb412ac4119ae44acb459b290946a1bcfdf59f"
+    },
+    "directory-static/node_directory_sync_step.original.o": {
+      "bytes": 26304,
+      "sha256": "0bbcaaaf5fe2811af6c031522e8a6ec53abc5c74ef341d21a3951ff43729a635"
+    },
+    "directory-static/node_directory_sync_step.receipt.json": {
+      "bytes": 1998,
+      "sha256": "504a8ca4be6aea6683905e0c8539a9e145585674469a57746f682d8e1fa513d4"
+    },
+    "directory-static/node_directory_sync_transport.o": {
+      "bytes": 1120,
+      "sha256": "c858109e6dea39a17a0a972c2dc05039831845e83f000c4121629444d1cdbe2e"
+    },
+    "initialization-static/node_init_cleanup_step.o": {
+      "bytes": 24464,
+      "sha256": "ca3010a3056756c16c761631719aff82b157681f474ca28b71402f7b9053dd5e"
+    },
+    "initialization-static/node_init_cleanup_step.original.o": {
+      "bytes": 24432,
+      "sha256": "e8d9670fff1005a8ab732649a2713e8d03c4a19392a62ed6164beed5b9e2c54d"
+    },
+    "initialization-static/node_init_cleanup_step.receipt.json": {
+      "bytes": 1882,
+      "sha256": "e36c1ee2504e4af74f571010bcb076ee46740e43642a16c6d25fea0935803222"
+    },
+    "initialization-static/node_init_cleanup_transport.o": {
+      "bytes": 1120,
+      "sha256": "01eb3f7c9a32d199d18d867cf80bc0953eb532ef480bc9f88dcbf50f1f7a8988"
+    },
+    "initialization-static/node_init_guard_validation.o": {
+      "bytes": 10584,
+      "sha256": "0e6272e0db78ddc1d03f007bdf415806773c64576dc850fb2f805ad599903f5f"
+    },
+    "initialization-static/node_init_guard_validation.original.o": {
+      "bytes": 10552,
+      "sha256": "dc81e5f8ac14f7c9991e4217fe198b6c575b7ffda359e8e7a8cc6690d4114384"
+    },
+    "initialization-static/node_init_guard_validation.receipt.json": {
+      "bytes": 1866,
+      "sha256": "096df469ba886b327f40ac0b78570214261eb0313da98529db8009bed9289e2c"
+    },
+    "initialization-static/node_init_io_step.o": {
+      "bytes": 13488,
+      "sha256": "0167a1e922dbe1c4b5df6af51e55e4fad86925d1b6e7a90d780350f3c68d3730"
+    },
+    "initialization-static/node_init_io_step.original.o": {
+      "bytes": 13464,
+      "sha256": "81084c39ae0e00613df6551bf8e735744400944db49bee99e9a8de03b351a25c"
+    },
+    "initialization-static/node_init_io_step.receipt.json": {
+      "bytes": 1884,
+      "sha256": "627f6ce293521030a6e3c8731cffde97c39b4a0381719286ba6ef55d60cedcce"
+    },
+    "initialization-static/node_init_io_transport.o": {
+      "bytes": 1296,
+      "sha256": "80546e42e700425c608340bf8e0f6e6730c23e9402dc8f9fbd07c23c58ad582d"
+    },
+    "initialization-static/node_init_marker_encode.o": {
+      "bytes": 6240,
+      "sha256": "9ff65d0e250710e9d7043dd640a3ac608ab62abdae27fa9e5e898df09d7a854f"
+    },
+    "initialization-static/node_init_marker_encode.original.o": {
+      "bytes": 6208,
+      "sha256": "8f55c19e8264c08da2b059756266c436537757a582c999825fc3ad083f9c871f"
+    },
+    "initialization-static/node_init_marker_encode.receipt.json": {
+      "bytes": 1906,
+      "sha256": "2abe18ab45a55d321c8efec8eb9672c06fefcb851c9bd2034021c03a256fe0a7"
+    },
+    "initialization-static/node_init_marker_validation.o": {
+      "bytes": 10968,
+      "sha256": "f2372be2e7eea96ee8511b86889537dd881008a567243ee21fe46af536c1265b"
+    },
+    "initialization-static/node_init_marker_validation.original.o": {
+      "bytes": 10936,
+      "sha256": "7cd84219efbff32ce9bf64d94670002d90fcfc43c6ef1231a827e0c815030354"
+    },
+    "initialization-static/node_init_marker_validation.receipt.json": {
+      "bytes": 1890,
+      "sha256": "7b65f50ce68d30fac846ff93cf42ad8d6f39ab295756314246b09c264681d91e"
+    },
+    "initialization-static/node_init_path_validation.o": {
+      "bytes": 7000,
+      "sha256": "b0979922dd426bfb89202be396eb3d4751a707f5627859a870e4b661f958e8d6"
+    },
+    "initialization-static/node_init_path_validation.original.o": {
+      "bytes": 6968,
+      "sha256": "fe6c35564f6086dbdffd91bb0b31cc379728fe1e5d687e36e8dcad7127769b00"
+    },
+    "initialization-static/node_init_path_validation.receipt.json": {
+      "bytes": 1875,
+      "sha256": "32c0a02157b438d0df60cb19425ef5be3e6d7a90115c54fa0951bc2ec30a2efd"
+    },
+    "initialization-static/node_init_schema_validation.o": {
+      "bytes": 20400,
+      "sha256": "c130b60497d534e80ff283304034905b9359935028f2a50096a21c82142bb569"
+    },
+    "initialization-static/node_init_schema_validation.original.o": {
+      "bytes": 20368,
+      "sha256": "e6636c25f51a4cf45213d050426c67deba4ffc73a474e395106bc4f955697c92"
+    },
+    "initialization-static/node_init_schema_validation.receipt.json": {
+      "bytes": 1856,
+      "sha256": "0c56dca050e1a7b9f7b0415c83de75699d0113e6f9a83da65b0d672fce83e5ad"
+    }
+  },
+  "actual_installed_readback_verified": true,
+  "actual_parent": {
+    "commit": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+    "tree": "7a25ab4e7a8b6abed1d656e895089013eee3da32"
+  },
+  "actual_source_count": 2506,
+  "archive": {
+    "directory": {
+      "bytes": 27848,
+      "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+    },
+    "initialization": {
+      "bytes": 96904,
+      "sha256": "05d416499f77babc1d9c8e753cdd470f3ccf15b635a1da9eb0c572fd5db605a3"
+    }
+  },
+  "both_actual_bindings_equal": true,
+  "builder_commands": [
+    {
+      "actual_command_receipt": {
+        "bytes": 249738,
+        "sha256": "591948c37a458b94c354d03405351ef51a8c6ab8fe7489de1010e0d2025c616b"
+      },
+      "builder": "initialization",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 582,
+        "sha256": "777374be234337e096eccc2900e67ba0e903579932a6d6bbab1bbc50edb50bfa"
+      }
+    },
+    {
+      "actual_command_receipt": {
+        "bytes": 249457,
+        "sha256": "4b144bd780228a1e3c8ac560b3438cc51efb53fae9ebd976462770f63b93fa7d"
+      },
+      "builder": "directory",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 265,
+        "sha256": "642f70f941f6bfca08ca9b8af348d7c5f00709c4e444b59821336d336028be9f"
+      }
+    }
+  ],
+  "candidate_source_map_sha256": "90620f83ef573590d607ab7b42e391942875d496442791d6af9e30bbcd5f6037",
+  "cargo_executed": false,
+  "controls": {
+    "historical_source_count_verified": 2485,
+    "passed": 3,
+    "producer_fail_closed_unit_tests": 3
+  },
+  "historical_bytes_are_compilation_sources": false,
+  "machine_archives_identical": true,
+  "native_entry_executed": false,
+  "node_executed": false,
+  "postpublication_native_boundary_validation": {
+    "boundary_tests_executed": true,
+    "cargo_locked": true,
+    "cargo_offline": true,
+    "cross_target_qualified": false,
+    "isolated_target": true,
+    "observations": [
+      {
+        "actual_count": 23,
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-sqlite-io-boundary",
+          "--lib"
+        ],
+        "expected_count": 23,
+        "mode": "default",
+        "profile": null,
+        "returncode": 0,
+        "stderr": {
+          "bytes": 1432,
+          "sha256": "7437f75d2952d17afa2dac713b1b27b6a4618a5762dfcb97c98e76a094168d12"
+        },
+        "stdout": {
+          "bytes": 2517,
+          "sha256": "9a839f35c63e51e5582bda8df29d476cf4bc8a75bdd9892c7f1ae4039f5a383e"
+        },
+        "warning_lines": []
+      },
+      {
+        "actual_count": 37,
+        "argv": [
+          "/home/qian-qi/.cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "trillionnium/Cargo.toml",
+          "-p",
+          "trnm-sqlite-io-boundary",
+          "--lib",
+          "--features",
+          "hia-node-init-io-native"
+        ],
+        "expected_count": 37,
+        "mode": "selected",
+        "profile": "selfhost",
+        "returncode": 0,
+        "stderr": {
+          "bytes": 349,
+          "sha256": "2a5e4b97615e7435f52fc24ed6b6d437f904d76a57d48bf3df7c6c9abc0c62c9"
+        },
+        "stdout": {
+          "bytes": 4003,
+          "sha256": "d8e7f9ba1b806e87fc7e2dc12267aefcba307d27fab7d9ad4578a0180acdaa7c"
+        },
+        "warning_lines": []
+      }
+    ],
+    "production_activation": false,
+    "raw_validation_record": {
+      "bytes": 1308,
+      "sha256": "b413e4b78ef3cf547b215ba4ff7071e0d871df331182483c676bbfdeeca68f60"
+    },
+    "rust_toolchain": "1.95.0",
+    "scope": "Independent x86_64 Linux GNU locked offline boundary libtest after dual installation. Earlier static publication cargo_executed=false refers to the static producer only.",
+    "whole_chain_native": false,
+    "whole_node_qualified": false
+  },
+  "prior_source_count": 2485,
+  "prior_source_map_sha256": "488d3f8fbc811602580504295596fc6c09bad7bab733a27315807aa26664a0e4",
+  "prior_v1_observation": {
+    "bytes": 16390,
+    "path": "hia/qualification/node-init-successor-rebind-20261224-dot/report.json",
+    "sha256": "a3e60863afc01ac2ac3ecfd2b16696904b607a37fac1bb897488b1d812298829",
+    "status": "INSTALLED_NOT_EXECUTED"
+  },
+  "production_activation": false,
+  "publication": {
+    "node_directory_sync_binding.rs": {
+      "bytes": 460915,
+      "sha256": "782d3b300b03cf7a1eb28704e2d5e15f8ee367c0ec4f09f8a680e88f571e0055"
+    },
+    "node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "node_directory_sync_selfhost.manifest.json": {
+      "bytes": 479588,
+      "sha256": "7dd852afabd50fdfc7536774655533753dea0d4feea440304ef825727ddbd47e"
+    },
+    "node_init_io_binding.rs": {
+      "bytes": 460996,
+      "sha256": "9820219b743616992251034db8d2c7c23e44ce159e6e05e2ddab69b4e6c35772"
+    },
+    "node_init_io_selfhost.hex": {
+      "bytes": 193809,
+      "sha256": "bd244df5ac7223c0012bec556a50fcab43e8744465b70657ef125ac0debe2e5b"
+    },
+    "node_init_io_selfhost.manifest.json": {
+      "bytes": 3279833,
+      "sha256": "25f8a751b15fdf01c1f6ac73f9a5443d492b571ee5d641652ce3ac917f6a7997"
+    }
+  },
+  "raw_installation_receipt_observed": {
+    "bytes": 1233498,
+    "sha256": "fa19f81fb1a41b9cd542397b23373462266f73a899d520c1b94990c4c42322cf"
+  },
+  "retained_failed_observations": [
+    {
+      "classification": "isolated sparse checkout missing unrelated component existence inputs; no native emission or publication",
+      "recovery": "hydrated and checked all 811 tracked component inputs against exact actual Git parent; fresh output, no guard change",
+      "result": {
+        "bytes": 6689,
+        "sha256": "8b3efccc983b724145a0a158cfa37d5fc578e5fa76039a2155bffb967a026ee1"
+      },
+      "stderr": {
+        "bytes": 3066,
+        "sha256": "e5f197cee786093d2cf052f44b34bf4ceb4afb0fc128e634e511923a5cb260d0"
+      }
+    }
+  ],
+  "retirement_accepted": false,
+  "review_archive": {
+    "bytes": 5560,
+    "compiler_input": false,
+    "path": "hia/qualification/node-init-successor-rebind-v2-20261224-dot/review.json",
+    "sha256": "81b64993f0c3570fb2d9dcdd0194663dcd835874e8e2e34d12faf8d9c690f6a0"
+  },
+  "review_sha256": "81b64993f0c3570fb2d9dcdd0194663dcd835874e8e2e34d12faf8d9c690f6a0",
+  "reviewed_delta": {
+    "added": {
+      "hia/platform/node_initialization_successor_v2/README.md": {
+        "bytes": 2092,
+        "sha256": "28e2dbb55eb6eba9c8a9930146da821338216a05f99491f663ce2209cc1f38df"
+      },
+      "hia/platform/node_initialization_successor_v2/rebind.py": {
+        "bytes": 24951,
+        "sha256": "f5d7c5a9833b69d73628b38f398d6b238cec9bd37f95f472fba815fdf0ee81d8"
+      },
+      "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+        "bytes": 3844,
+        "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+      },
+      "hia/platform/tcp_frame_io_v1/frame_io.rs": {
+        "bytes": 16880,
+        "sha256": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+      },
+      "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+        "bytes": 2395,
+        "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+      },
+      "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": {
+        "bytes": 777,
+        "sha256": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+      },
+      "hia/platform/tcp_frame_io_v1/linux_x64.S": {
+        "bytes": 693,
+        "sha256": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+      },
+      "hia/platform/tcp_frame_io_v1/qualify.py": {
+        "bytes": 5624,
+        "sha256": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+      },
+      "hia/platform/tcp_frame_io_v1/step.hepta": {
+        "bytes": 13463,
+        "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+      },
+      "hia/qualification/fixed-hash32-text-20261224-dot/report.json": {
+        "bytes": 3075,
+        "sha256": "894b470dd0806033ce33e7a238f94dd98f018d9566cc707780e16d362c7ae0ce"
+      },
+      "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt": {
+        "bytes": 737,
+        "sha256": "3cff8d20728b4d069bd3f40c0ac10b3a97f3504fe041e69a722c3c8fa052feee"
+      },
+      "hia/qualification/tcp-frame-standalone-20261224-dot/report.json": {
+        "bytes": 3241,
+        "sha256": "dec2e186b19930de1d21338d32c408aa905ddde70ee48616bdd196e990a4aca8"
+      },
+      "hia/src/crypto/FIXED_HASH32_TEXT.md": {
+        "bytes": 2193,
+        "sha256": "32c25ef4a749db0fe3e02a051360bc29ab742cb2695eb539edbe13c779bf13ca"
+      },
+      "hia/src/crypto/fixed_hash32_text.hepta": {
+        "bytes": 3599,
+        "sha256": "2f6034435a63b59f96dd6ba979de0c9c1a8b863a97c6b018752d11a7c8e23f2d"
+      },
+      "hia/tests/test_crypto_fixed_hash32_text.py": {
+        "bytes": 3688,
+        "sha256": "f14b0556774dcd4e92cb983db957fac3722d75ee93bd79c8f58dc5e9187d0264"
+      },
+      "hia/tests/test_node_initialization_successor_v2.py": {
+        "bytes": 5102,
+        "sha256": "dde52d02b19ff8f22e095bdf47c5dd0e2982724e80c48c2a6f1fe5536e6594ea"
+      }
+    },
+    "base_commit": "7854f0dbd84a5686aee80c04cf535d1bccc64949",
+    "modified": {
+      ".github/workflows/pon-recent-batch-acceptance.yml": {
+        "after": {
+          "bytes": 39467,
+          "sha256": "4d558e1579c7f3c2437779b3a068d82015c7164c862382700af2841bfb97d865"
+        },
+        "before": {
+          "bytes": 38332,
+          "sha256": "5931c2b70af67fd7f26669366d912e67880e420c5319a442e1ec3b396a52de35"
+        }
+      },
+      ".github/workflows/pon-w1-qrom-closure.yml": {
+        "after": {
+          "bytes": 23709,
+          "sha256": "de107ebca45db3013e237e6784bbeba1120d7aae03c8e2848c023b9352f5e619"
+        },
+        "before": {
+          "bytes": 22579,
+          "sha256": "6e101deb0b31ea1d0b79fcffd3133fbcb0f30efb38edd79a623ed012bbf77921"
+        }
+      },
+      "config/hia-migration-additions-v2.json": {
+        "after": {
+          "bytes": 246597,
+          "sha256": "f12a397bc4fbb65ef9bc0e150e2acffed4e6e8c033356fd2ed6174786591711d"
+        },
+        "before": {
+          "bytes": 244458,
+          "sha256": "0d2a3cd73f04c92038a0b70cb8e83248517d84392de353accadd50f35529ab38"
+        }
+      },
+      "config/pon/pq-cross-branch-corpus-v1.json": {
+        "after": {
+          "bytes": 777391,
+          "sha256": "94997da4a67d8dc1397144fa68ae0f39e8007903c10bbfc425cad512661b6b85"
+        },
+        "before": {
+          "bytes": 773037,
+          "sha256": "c600db8e0839f2f6db9177fe73fb0623f0a68c60ce3076e395d772decf95d566"
+        }
+      },
+      "docs/development/TRNM_AI_NATIVE_BLOCKCHAIN_DEVELOPMENT_PLAN.md": {
+        "after": {
+          "bytes": 1867623,
+          "sha256": "5c330c43e30d572e6618eeba605637773cb0ca653a066088a67a837c18d5488a"
+        },
+        "before": {
+          "bytes": 1866280,
+          "sha256": "1e092d57c6f64d88c7f3464c2b32364001b6bab35b66f45e9ee20fc10433c792"
+        }
+      },
+      "scripts/ci/test_w1_lifetime_current_observation.py": {
+        "after": {
+          "bytes": 13149,
+          "sha256": "bcfb35d5a7a1d602cee6f377248816c7d30a3ea37f046109a6a5a4638fdfd952"
+        },
+        "before": {
+          "bytes": 11496,
+          "sha256": "2b4f4fa2bbc9cd3372042f086a5ea5b3c865e0fe7a9b47c8eb9ef23dfa1068f7"
+        }
+      },
+      "scripts/ci/test_w1_qrom_closure_current_controls.py": {
+        "after": {
+          "bytes": 34367,
+          "sha256": "6591c4003b0356f2e1ff1dd7f6516f6c39d7669cf0a9958bed7239275aceeda3"
+        },
+        "before": {
+          "bytes": 33028,
+          "sha256": "7376d303c352315a38c6133c930bd298e4e8ae2406765cedcd2a36dbb717cc30"
+        }
+      },
+      "scripts/w1_lifetime_current_observation.py": {
+        "after": {
+          "bytes": 11851,
+          "sha256": "fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d"
+        },
+        "before": {
+          "bytes": 9776,
+          "sha256": "88329d4dcbcd5defb5d86466d4354d3170dd7b4b283572dcca48ff3eb805ba02"
+        }
+      }
+    },
+    "schema": "trnm.node-initialization.successor-review.v2"
+  },
+  "schema": "trnm.node-initialization.successor-rebind-observation.v2",
+  "scope": "Static actual-parent source-only dual rebind and staged installation readback. Postpublication report/review are not compiler inputs and cannot be self-referential.",
+  "staged_source_admission": {
+    "all_current_pq_index_pins_verified": 3756,
+    "diff_check_exception_changes_source_bytes": false,
+    "full_diff_check_exit": 2,
+    "project_preflight_staged": "PASS",
+    "remaining_staged_diff_check": "PASS",
+    "sole_diff_check_warning": {
+      "bytes": 737,
+      "line": 21,
+      "path": "hia/qualification/fixed-hash32-text-20261224-dot/rust-original-extract.rs.txt",
+      "scope": "Exact original Rust source extract preserved byte-for-byte; trailing blank line is part of the evidence.",
+      "sha256": "3cff8d20728b4d069bd3f40c0ac10b3a97f3504fe041e69a722c3c8fa052feee",
+      "warning": "new blank line at EOF"
+    },
+    "workspace_packages": 29
+  },
+  "status": "INSTALLED_NOT_EXECUTED",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}

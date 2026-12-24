@@ -1,0 +1,12 @@
+{
+  "schema": "trnm.pq-prepared-owner-component-fragment.v2",
+  "includes": {},
+  "new_hia_sources": [
+    "hia/platform/pq_release_prepared_owner_v2/lifetime_emitter.hepta",
+    "hia/platform/pq_release_prepared_owner_v2/bundle_bridge_emitter.hepta"
+  ],
+  "new_hia_functions": 21,
+  "reused_source_inventory_recounted": false,
+  "requires_components_change": false,
+  "note": "Both generated emitters are standalone Core units. Existing components.json requires no edit; register only the two new sources in migration additions."
+}

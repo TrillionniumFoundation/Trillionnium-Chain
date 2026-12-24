@@ -1,0 +1,82 @@
+{
+  "controls": {
+    "errors": 0,
+    "failures": 0,
+    "original_result_bytes": 32757,
+    "original_result_sha256": "6d2aeab30d1809258e5c1da8de1dc74e6a0247352bf794e4dced592e2a44d6ec",
+    "skips": 0,
+    "source_rows_before_after_identical": 57,
+    "tests_run": 8,
+    "wall_budget_seconds": 120,
+    "whole_process_including_finally_and_exit_wall_seconds": 18.8928983961232
+  },
+  "full_consumer": {
+    "actual_cases": 2,
+    "actual_forward_calls": 16,
+    "actual_generated_tokens": 16,
+    "contract_hash": "0589fbc4ffd5b8e0169bb7b3024569635fdc0a32a6028bbb697840492bb66478",
+    "loaded_state_sha256": "e14d07e840ba45e9d2d093144164fc5c6915ae947b58ef8d7f9c19a9cae5c7a3",
+    "original_observations_bytes": 416332,
+    "original_observations_sha256": "78ef4cf583d858093cd06994857bd29921a14c2d6b43e65f2ea46a08baa9ec68",
+    "original_result_bytes": 37017,
+    "original_result_sha256": "c03317c5cf699f84acc020dd747bad58f7d1362070d21f73391089d4bc00ca97",
+    "prerequisite_controls_result_bound": true,
+    "source_rows_before_after_identical": 65,
+    "wall_budget_seconds": 180,
+    "whole_process_including_finally_and_exit_wall_seconds": 78.1468528159894,
+    "whole_process_usage": {
+      "includes_imports_audit_capture_load_state_hashes_and_decode": true,
+      "maximum_rss_bytes": 1678921728,
+      "not_apportioned_to_individual_phases": true,
+      "scope": "cumulative Linux RUSAGE_SELF for this isolated runner process",
+      "system_cpu_seconds": 2.568548,
+      "user_cpu_seconds": 72.268712
+    }
+  },
+  "independent_record_reviews": [
+    {
+      "bytes": 5636,
+      "role": "root",
+      "sha256": "dc3316cee61b30fe90b71e629b520d7964f2104cc6f5178b26cb4ed034fb6477"
+    },
+    {
+      "bytes": 7428,
+      "role": "integration-reviewer",
+      "sha256": "82aab3f0dd16ef0ead06ee61b0c8e0e2bde396ac0e6aa41f6df3e8200028d725"
+    }
+  ],
+  "input_manifest_sha256": "9fe584ef0bfeadad994fbe68432052717a78a482be64c5ec0ea2e6ea12cc5f07",
+  "original_14_42_82_or_full_pilot_reexecuted": false,
+  "public_archive": {
+    "byte_identical_members": 71,
+    "bytes": 162332,
+    "mapped_original_members": 82,
+    "members": 83,
+    "name": "public-records-v1.tar.gz",
+    "presentation_transformed_members": 11,
+    "sha256": "254e4ecab5de0018f2b5fb27b51a84f398001358f48b7f39e841270c42593ab5"
+  },
+  "published_test_formatting": {
+    "ast_including_locations_identical": true,
+    "gate_unchanged": true,
+    "only_change": "remove_one_final_newline_byte",
+    "original_bytes": 12267,
+    "original_frozen_input_retained": true,
+    "original_sha256": "a7ccdd65e13082809e02a0a89f0e2e8488055f52e49a11b366ba95ae7f01519c",
+    "original_staged_whitespace_gate_returncode": 2,
+    "published_bytes": 12266,
+    "published_sha256": "1dc463ec29ff7a84b2c4e68b30121c19a639db4cf93bf8019c53525018968784",
+    "separately_executed": false
+  },
+  "qualification": {
+    "chain_cell_admission": false,
+    "final_use": false,
+    "model_quality_improvement": false,
+    "ordinary_hepta_consumer": false,
+    "production": false,
+    "whole_system_attestation": false
+  },
+  "record_readback_complete": true,
+  "schema": "trnm-tokenizer-v3-completed-events-public-validation-v1",
+  "source_commit_at_execution": "dc704f9f5c0b6e0a27cf0b82e71293456cb406a8"
+}

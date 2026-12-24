@@ -1,0 +1,60 @@
+{
+  "all_declared_retained_payloads_present": true,
+  "base_e0a9_full_checkout_identity_pass": true,
+  "base_e0a9_markdown_links": 10337,
+  "base_e0a9_repository_tests": 58,
+  "campaign_seconds": 813.5620764861815,
+  "complete_archive": {
+    "bytes": 306485732,
+    "sha256": "07776e76db34960275250bcbff65302eaa138044a1fb4c897b00d853b082f2bb"
+  },
+  "declared_sources": 4774,
+  "errors": 0,
+  "external_ci_groups": 37,
+  "failed_v7": {
+    "attempt": "V7",
+    "complete_archive": {
+      "bytes": 303832424,
+      "sha256": "deaba148000c311e4b2c34d1f98c53d9ff2a2408ebc576d2611b715c0a617328"
+    },
+    "errors": 5,
+    "failed_methods": 4,
+    "failed_modules": 3,
+    "failures": 0,
+    "reason": "Three older owner modules depended on prior serial imports to expose the pinned hepta package. Fresh module processes reached four methods producing five import errors before native builds.",
+    "seconds": 803.8685829308815,
+    "skipped": 0,
+    "source_inputs": 4774,
+    "source_unchanged": true,
+    "status": "FAIL",
+    "tests": 208,
+    "timeout": false
+  },
+  "failures": 0,
+  "global_sources": 4769,
+  "hosted_ci_executed": false,
+  "independent_readback": {
+    "bytes": 570,
+    "sha256": "c79ae6fd19c4d54ea9e52936bbbda7043f370007ed953de2b9b8a37a437b430b"
+  },
+  "maximum_module_processes": 2,
+  "metadata_only_nonrequired_live_fixtures_per_campaign": 4,
+  "original_package_inventory": 26,
+  "original_packages_retired": 0,
+  "original_rust_changed": false,
+  "outer_seconds": 814.5369822611101,
+  "project_level_gates_open": 9,
+  "reviewed_source_paths": 83,
+  "reviewed_v7_to_v8_changes": 3,
+  "rust_retired": false,
+  "same_ubuntu_image_and_compiler": true,
+  "schema": "trnm.fourth-batch.current-source-qualification.v1",
+  "skipped": 0,
+  "source_base_commit": "e0a9ffc2090f96af0496e0bc2dafaf02c228fce9",
+  "source_sha256_maps_unchanged": true,
+  "status": "PASS",
+  "tests": 208,
+  "unchanged_budget_seconds": 1200,
+  "v8_admission_v1_refusal_preserved": true,
+  "whole_chain_native": false
+}

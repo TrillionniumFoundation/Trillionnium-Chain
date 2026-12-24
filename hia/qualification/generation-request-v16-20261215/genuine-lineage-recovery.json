@@ -1,0 +1,31 @@
+{
+  "schema": "trnm.root-genuine-v16-lineage-recovery.v1",
+  "status": "PASS",
+  "archive": {
+    "bytes": 2110744,
+    "sha256": "4984da960d593655dc90cef43c6b2fe1ad8e99c8414a2c66a9a42dabe35cea16"
+  },
+  "verified_original_objects": 5109,
+  "new_loose_objects": 4805,
+  "genuine_anchor": "f26884ed65c3cc80163e36230ae949d92dedd395",
+  "root_tree": "856efb49fd2778e326b72db25d59197dda7840f1",
+  "actual_lineage_snapshot": {
+    "anchor": "f26884ed65c3cc80163e36230ae949d92dedd395",
+    "rust_tree": "590c080d68b458b7cfc574ed368bb7bfc271a63c",
+    "formal_inputs": {
+      "formal/pon-nakamoto-v1/vectors/consensus-arithmetic-v1.json": {
+        "blob": "c3a86442e0b2d0b57fbdd5d0954288b5e92e6dc2",
+        "bytes": 31741,
+        "sha256": "e1146d6a055790c89a8b66f96bc5a9c36bc1b0bf1102d6bf3b4063cc308ab737"
+      },
+      "formal/pon-nakamoto-v1/vectors/consensus-domain-v2.json": {
+        "blob": "97203541ef5d72bda982dfdb9bff2d6d3202e943",
+        "bytes": 34557,
+        "sha256": "2ebfa83522e95b9ce259b18f16905a7fb6b62bd8cf7a71c3419d1c0343e87836"
+      }
+    }
+  },
+  "new_refs_created": false,
+  "git_history_reprojected": false,
+  "original_guard_unchanged": true
+}

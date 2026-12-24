@@ -1,0 +1,152 @@
+{
+  "assembly_result": {
+    "identity": {
+      "bytes": 2537431,
+      "sha256": "577c157777a4bdd24be356faadb23e76e578aab2d61882cf7314c0f76b648009"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/result.json"
+  },
+  "exact_runtime_request": {
+    "identity": {
+      "bytes": 1655,
+      "sha256": "11d1ee8038ce112d1ce1548ed0141f0d4d892def89990c78323567b238c4b2d6"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r4/native-request-r4.json"
+  },
+  "executor_kind": "six-step-fresh-readmitted-journal-parent-native-controller",
+  "failed_native_execution": {
+    "identity": {
+      "bytes": 29022,
+      "sha256": "9e6a8705fcc6e8c08a4fe605a8c2b3c2fd034e4088ec47ed17a55f94ca9d6593"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r3/result.json"
+  },
+  "future_product_scope": {
+    "node_actual_elf": 6,
+    "node_cli": 8,
+    "node_commands": 44,
+    "node_tests_per_mode": 5,
+    "worker_actual_elf": 36,
+    "worker_complete_suites": 27,
+    "worker_profiles": 9
+  },
+  "journal_transition": {
+    "identity": {
+      "bytes": 1155784,
+      "sha256": "ad2857a221f0d61c25bffdd7d7806720d1da7ff4ac6097a20785959cce3c7727"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-source-transition-r1/result.json"
+  },
+  "native_controller": {
+    "identity": {
+      "bytes": 91620,
+      "sha256": "f20ee1739bcfb39bde957e6fc64e90d3b2c0241e13793967f124b1b452682b01"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r4/native_sequence.py"
+  },
+  "native_input_schema": "trnm.remote808.journal-parent-admission-native-generation-input.v2",
+  "native_launched_by_definition": false,
+  "node_adapter": {
+    "identity": {
+      "bytes": 22959,
+      "sha256": "f236a261f24bbb7b7243e94a005d483afdd353b163b44f676d2add2f25f12b54"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r3/node_source_rebind.py"
+  },
+  "node_metadata": {
+    "actual_change_cause": "new complete emission receipts name their actual fresh absolute object outputs",
+    "actual_changed_byte_path_count": 4,
+    "fresh_all_objects_archives_hex_verified": true,
+    "fresh_builders": 2,
+    "hex_byte_and_mode_equality_required": true,
+    "hex_frame_continuity_claimed": false,
+    "installed_file_count": 6,
+    "member_counts": [
+      9,
+      2
+    ],
+    "new_receipt_inverse_or_retention_layer_added": false,
+    "required_actual_changed_files": [
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_binding.rs",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_selfhost.manifest.json",
+      "trillionnium/crates/trnm-sqlite-io-boundary/native/node_directory_sync_binding.rs"
+    ],
+    "unchanged_source_map_does_not_imply_equal_receipt_or_manifest_bytes": true
+  },
+  "node_source_domain": {
+    "added": [],
+    "all_eight_current_metadata_and_both_helpers_outside_domain": true,
+    "changed": [],
+    "count": 2466,
+    "modes_changed": [],
+    "removed": []
+  },
+  "node_source_projection_observation": {
+    "identity": {
+      "bytes": 45618,
+      "sha256": "9f9280293c376503b82125a859e594ac89a3cfce7e936b9fb418f83debe8f7f9"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r3/result.json"
+  },
+  "original_helper_source_manifest": {
+    "identity": {
+      "bytes": 2610139,
+      "sha256": "f6ba83d91a82840d07d20ccedb6df9a6e5fb516d6dc07caa0009ab125d024ee2"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/materialized-sources.json"
+  },
+  "output": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r4",
+  "parent_admission_transition": {
+    "identity": {
+      "bytes": 2537431,
+      "sha256": "577c157777a4bdd24be356faadb23e76e578aab2d61882cf7314c0f76b648009"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-admission-r1/result.json"
+  },
+  "pending_configuration": {
+    "identity": {
+      "bytes": 10041,
+      "sha256": "b89c43a2a580516614f2ccf2250073acba1d9e665b0970b734dc509f828d1fcc"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r4/inputs-pending-r4.json"
+  },
+  "product_execution_performed": false,
+  "publication_partition": {
+    "cumulative_changed": 12,
+    "cumulative_retained": 14,
+    "meaning": "Byte-identity changes, not filesystem write calls or inode continuity",
+    "phase_changed": 4,
+    "total": 26
+  },
+  "review_ready_configuration": {
+    "identity": {
+      "bytes": 10027,
+      "sha256": "d4834211a9e358800b9a557185a3450aa27b60b4d5c40fd96f7d4577539484c8"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/candidate-r4/inputs-ready-r4.json"
+  },
+  "root": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "schema": "trnm.remote808.node-domain-repaired-native.interface.v1",
+  "source_admission": {
+    "identity": {
+      "bytes": 19253,
+      "sha256": "28a874e6092ff90bce0763d02b075007974a69b793d37d066ca3bf4abc3986c7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/source-admission.json"
+  },
+  "source_manifest": {
+    "identity": {
+      "bytes": 2594081,
+      "sha256": "5cd14c7f70d1f14534241c566576c0d63bf3e64c74f4bd7efb55ccfb619e58a7"
+    },
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r2/materialized-sources.json"
+  },
+  "status": "SOURCE_DEFINED_NOT_EXECUTED",
+  "worker_clock_input_selection": "Fresh native output remains unchanged; a separately reviewed preparation explicitly selects retained exact publication bytes. Worker stays blocked until that selection is bound.",
+  "worker_domain": {
+    "already_refreshed_current14_are_fully_verified_with_zero_writes": true,
+    "cumulative_current_metadata_changes": 8,
+    "total_publications": 20
+  }
+}

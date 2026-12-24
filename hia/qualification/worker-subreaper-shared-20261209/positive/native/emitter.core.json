@@ -1,0 +1,7390 @@
+{
+  "functions": [
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [
+                "request"
+              ],
+              "attrs": {},
+              "op": "buffer.len",
+              "out": [
+                {
+                  "name": "n",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 29046
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "required",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "n",
+                "required"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "valid",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "request",
+              "type": "readbuf"
+            },
+            {
+              "name": "image",
+              "type": "mutbuf"
+            },
+            {
+              "name": "scratch",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "cond": "valid",
+            "else": {
+              "args": [],
+              "target": "refuse"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "request",
+                "image"
+              ],
+              "target": "tag"
+            }
+          }
+        },
+        {
+          "id": "tag",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "tag_zero",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "tag_request",
+                "tag_zero"
+              ],
+              "attrs": {
+                "function": "wpio_read64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "tag_value",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3550891808261690199
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "tag_expected",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "tag_value",
+                "tag_expected"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "tag_valid",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "tag_request",
+              "type": "readbuf"
+            },
+            {
+              "name": "tag_image",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "cond": "tag_valid",
+            "else": {
+              "args": [],
+              "target": "refuse"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "tag_request",
+                "tag_image"
+              ],
+              "target": "capacity"
+            }
+          }
+        },
+        {
+          "id": "capacity",
+          "ops": [
+            {
+              "args": [
+                "capacity_image"
+              ],
+              "attrs": {},
+              "op": "buffer.len",
+              "out": [
+                {
+                  "name": "capacity_n",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 40960
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "capacity_required",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "capacity_n",
+                "capacity_required"
+              ],
+              "attrs": {},
+              "op": "compare.ge",
+              "out": [
+                {
+                  "name": "capacity_valid",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "capacity_request",
+              "type": "readbuf"
+            },
+            {
+              "name": "capacity_image",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "cond": "capacity_valid",
+            "else": {
+              "args": [],
+              "target": "refuse"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "capacity_request",
+                "capacity_image"
+              ],
+              "target": "construct"
+            }
+          }
+        },
+        {
+          "id": "construct",
+          "ops": [
+            {
+              "args": [
+                "construct_image"
+              ],
+              "attrs": {
+                "function": "wpio_prefix"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "construct_ignored",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "construct_zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "construct_request",
+              "type": "readbuf"
+            },
+            {
+              "name": "construct_image",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "args": [
+              "construct_request",
+              "construct_image",
+              "construct_zero"
+            ],
+            "op": "jump",
+            "target": "copy"
+          }
+        },
+        {
+          "id": "copy",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 29038
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "copy_total",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "copy_index",
+                "copy_total"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "copy_complete",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "copy_request",
+              "type": "readbuf"
+            },
+            {
+              "name": "copy_image",
+              "type": "mutbuf"
+            },
+            {
+              "name": "copy_index",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "cond": "copy_complete",
+            "else": {
+              "args": [
+                "copy_request",
+                "copy_image",
+                "copy_index"
+              ],
+              "target": "byte"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "copy_image"
+              ],
+              "target": "done"
+            }
+          }
+        },
+        {
+          "id": "byte",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "byte_header",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_index",
+                "byte_header"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "byte_source",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_source"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "byte_source_at",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_request",
+                "byte_source_at"
+              ],
+              "attrs": {},
+              "op": "buffer.load",
+              "out": [
+                {
+                  "name": "byte_value",
+                  "type": "u8"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "byte_prefix",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_index",
+                "byte_prefix"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "byte_target",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_target"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "byte_target_at",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_image",
+                "byte_target_at",
+                "byte_value"
+              ],
+              "attrs": {},
+              "op": "buffer.store",
+              "out": []
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "byte_one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "byte_index",
+                "byte_one"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "byte_next",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "byte_request",
+              "type": "readbuf"
+            },
+            {
+              "name": "byte_image",
+              "type": "mutbuf"
+            },
+            {
+              "name": "byte_index",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "byte_request",
+              "byte_image",
+              "byte_next"
+            ],
+            "op": "jump",
+            "target": "copy"
+          }
+        },
+        {
+          "id": "done",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 6040
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "done_target",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 195
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "done_instruction",
+                  "type": "u8"
+                }
+              ]
+            },
+            {
+              "args": [
+                "done_image",
+                "done_target",
+                "done_instruction"
+              ],
+              "attrs": {},
+              "op": "buffer.store",
+              "out": []
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 40960
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "done_size",
+                  "type": "u32"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "done_image",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_size"
+            ]
+          }
+        },
+        {
+          "id": "refuse",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 4294967294
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "refuse_code",
+                  "type": "u32"
+                }
+              ]
+            }
+          ],
+          "params": [],
+          "term": {
+            "op": "ret",
+            "values": [
+              "refuse_code"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "f0",
+      "params": [
+        {
+          "name": "request",
+          "type": "readbuf"
+        },
+        {
+          "name": "image",
+          "type": "mutbuf"
+        },
+        {
+          "name": "scratch",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u32"
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "raw",
+              "type": "readbuf"
+            },
+            {
+              "name": "at",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "raw",
+              "at",
+              "zero",
+              "zero"
+            ],
+            "op": "jump",
+            "target": "loop"
+          }
+        },
+        {
+          "id": "loop",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "loop_eight",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "loop_i",
+                "loop_eight"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "loop_complete",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "loop_raw",
+              "type": "readbuf"
+            },
+            {
+              "name": "loop_at",
+              "type": "u64"
+            },
+            {
+              "name": "loop_i",
+              "type": "u64"
+            },
+            {
+              "name": "loop_value",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "cond": "loop_complete",
+            "else": {
+              "args": [
+                "loop_raw",
+                "loop_at",
+                "loop_i",
+                "loop_value"
+              ],
+              "target": "read"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "loop_value"
+              ],
+              "target": "done"
+            }
+          }
+        },
+        {
+          "id": "read",
+          "ops": [
+            {
+              "args": [
+                "read_at",
+                "read_i"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "read_offset",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_offset"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "read_index",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_raw",
+                "read_index"
+              ],
+              "attrs": {},
+              "op": "buffer.load",
+              "out": [
+                {
+                  "name": "read_byte",
+                  "type": "u8"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_byte"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "read_wide",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "read_eight",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_i",
+                "read_eight"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "read_shift",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_wide",
+                "read_shift"
+              ],
+              "attrs": {},
+              "op": "int.shl.checked",
+              "out": [
+                {
+                  "name": "read_part",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_value",
+                "read_part"
+              ],
+              "attrs": {},
+              "op": "bit.or",
+              "out": [
+                {
+                  "name": "read_joined",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "read_one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "read_i",
+                "read_one"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "read_next",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "read_raw",
+              "type": "readbuf"
+            },
+            {
+              "name": "read_at",
+              "type": "u64"
+            },
+            {
+              "name": "read_i",
+              "type": "u64"
+            },
+            {
+              "name": "read_value",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "read_raw",
+              "read_at",
+              "read_next",
+              "read_joined"
+            ],
+            "op": "jump",
+            "target": "loop"
+          }
+        },
+        {
+          "id": "done",
+          "ops": [],
+          "params": [
+            {
+              "name": "done_value",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_value"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "read",
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "wpio_read64",
+      "params": [
+        {
+          "name": "raw",
+          "type": "readbuf"
+        },
+        {
+          "name": "at",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "out",
+              "type": "mutbuf"
+            },
+            {
+              "name": "at",
+              "type": "u64"
+            },
+            {
+              "name": "value",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "out",
+              "at",
+              "value",
+              "zero"
+            ],
+            "op": "jump",
+            "target": "loop"
+          }
+        },
+        {
+          "id": "loop",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "loop_eight",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "loop_i",
+                "loop_eight"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "loop_complete",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "loop_out",
+              "type": "mutbuf"
+            },
+            {
+              "name": "loop_at",
+              "type": "u64"
+            },
+            {
+              "name": "loop_value",
+              "type": "u64"
+            },
+            {
+              "name": "loop_i",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "cond": "loop_complete",
+            "else": {
+              "args": [
+                "loop_out",
+                "loop_at",
+                "loop_value",
+                "loop_i"
+              ],
+              "target": "write"
+            },
+            "op": "branch",
+            "then": {
+              "args": [],
+              "target": "done"
+            }
+          }
+        },
+        {
+          "id": "write",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 8
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "write_eight",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_i",
+                "write_eight"
+              ],
+              "attrs": {},
+              "op": "int.mul.wrap",
+              "out": [
+                {
+                  "name": "write_shift",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_value",
+                "write_shift"
+              ],
+              "attrs": {},
+              "op": "int.shr.checked",
+              "out": [
+                {
+                  "name": "write_shifted",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_shifted"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "write_byte",
+                  "type": "u8"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_at",
+                "write_i"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "write_offset",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_offset"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "write_index",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_out",
+                "write_index",
+                "write_byte"
+              ],
+              "attrs": {},
+              "op": "buffer.store",
+              "out": []
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "write_one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "write_i",
+                "write_one"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "write_next",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "write_out",
+              "type": "mutbuf"
+            },
+            {
+              "name": "write_at",
+              "type": "u64"
+            },
+            {
+              "name": "write_value",
+              "type": "u64"
+            },
+            {
+              "name": "write_i",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "write_out",
+              "write_at",
+              "write_value",
+              "write_next"
+            ],
+            "op": "jump",
+            "target": "loop"
+          }
+        },
+        {
+          "id": "done",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "done_zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [],
+          "term": {
+            "op": "ret",
+            "values": [
+              "done_zero"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "wpio_put64",
+      "params": [
+        {
+          "name": "out",
+          "type": "mutbuf"
+        },
+        {
+          "name": "at",
+          "type": "u64"
+        },
+        {
+          "name": "value",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    },
+    {
+      "blocks": [
+        {
+          "id": "entry",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "out",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "args": [
+              "out",
+              "zero"
+            ],
+            "op": "jump",
+            "target": "zero_loop"
+          }
+        },
+        {
+          "id": "zero_loop",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 40960
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero_loop_size",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "zero_loop_i",
+                "zero_loop_size"
+              ],
+              "attrs": {},
+              "op": "compare.eq",
+              "out": [
+                {
+                  "name": "zero_loop_complete",
+                  "type": "bool"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "zero_loop_out",
+              "type": "mutbuf"
+            },
+            {
+              "name": "zero_loop_i",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "cond": "zero_loop_complete",
+            "else": {
+              "args": [
+                "zero_loop_out",
+                "zero_loop_i"
+              ],
+              "target": "zero_byte"
+            },
+            "op": "branch",
+            "then": {
+              "args": [
+                "zero_loop_out"
+              ],
+              "target": "constants"
+            }
+          }
+        },
+        {
+          "id": "zero_byte",
+          "ops": [
+            {
+              "args": [
+                "zero_byte_i"
+              ],
+              "attrs": {
+                "mode": "wrap"
+              },
+              "op": "int.cast",
+              "out": [
+                {
+                  "name": "zero_byte_index",
+                  "type": "usize"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero_byte_zero",
+                  "type": "u8"
+                }
+              ]
+            },
+            {
+              "args": [
+                "zero_byte_out",
+                "zero_byte_index",
+                "zero_byte_zero"
+              ],
+              "attrs": {},
+              "op": "buffer.store",
+              "out": []
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "zero_byte_one",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "zero_byte_i",
+                "zero_byte_one"
+              ],
+              "attrs": {},
+              "op": "int.add.wrap",
+              "out": [
+                {
+                  "name": "zero_byte_next",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "zero_byte_out",
+              "type": "mutbuf"
+            },
+            {
+              "name": "zero_byte_i",
+              "type": "u64"
+            }
+          ],
+          "term": {
+            "args": [
+              "zero_byte_out",
+              "zero_byte_next"
+            ],
+            "op": "jump",
+            "target": "zero_loop"
+          }
+        },
+        {
+          "id": "constants",
+          "ops": [
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 282584257676671
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_0",
+                "constants_value_0"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_0",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 16
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_16",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4299030530
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_16",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_16",
+                "constants_value_16"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_16",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 24
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_24",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4194536
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_24",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_24",
+                "constants_value_24"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_24",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 32
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_32",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 64
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_32",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_32",
+                "constants_value_32"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_32",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 48
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_48",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 15762873573703680
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_48",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_48",
+                "constants_value_48"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_48",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 56
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_56",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_56",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_56",
+                "constants_value_56"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_56",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 64
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_64",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 21474836481
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_64",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_64",
+                "constants_value_64"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_64",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 80
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_80",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4194304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_80",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_80",
+                "constants_value_80"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_80",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 88
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_88",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4194304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_88",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_88",
+                "constants_value_88"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_88",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 96
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_96",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 36864
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_96",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_96",
+                "constants_value_96"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_96",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 104
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 36864
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_104",
+                "constants_value_104"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 112
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_112",
+                "constants_value_112"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 120
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 25769803777
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_120",
+                "constants_value_120"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 128
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_128",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 36864
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_128",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_128",
+                "constants_value_128"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_128",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 136
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_136",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4231168
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_136",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_136",
+                "constants_value_136"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_136",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 144
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_144",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4231168
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_144",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_144",
+                "constants_value_144"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_144",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 152
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_152",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_152",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_152",
+                "constants_value_152"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_152",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 160
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_160",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_160",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_160",
+                "constants_value_160"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_160",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 168
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_168",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_168",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_168",
+                "constants_value_168"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_168",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 176
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_176",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 27455186257
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_176",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_176",
+                "constants_value_176"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_176",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 224
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_224",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 16
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_224",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_224",
+                "constants_value_224"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_224",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 232
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_232",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5222052415699452744
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_232",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_232",
+                "constants_value_232"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_232",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 240
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_240",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 16611888961409838211
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_240",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_240",
+                "constants_value_240"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_240",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 248
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_248",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1134960982167126458
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_248",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_248",
+                "constants_value_248"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_248",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 256
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5254703495084460037
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_256",
+                "constants_value_256"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 264
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4359578397651288197
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_264",
+                "constants_value_264"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 272
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 510071716249892
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_272",
+                "constants_value_272"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 280
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 8358680839700957184
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_280",
+                "constants_value_280"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 288
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 50539364488923213
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_288",
+                "constants_value_288"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 296
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 552876376067
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_296",
+                "constants_value_296"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 483785116221887
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_304",
+                "constants_value_304"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 312
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18228463837127835648
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_312",
+                "constants_value_312"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 320
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5199263660157496948
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_320",
+                "constants_value_320"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 328
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5243880225447071801
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_328",
+                "constants_value_328"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 336
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 16780281682635113001
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_336",
+                "constants_value_336"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 344
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 8484928242250155660
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_344",
+                "constants_value_344"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 352
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13766637642245532429
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_352",
+                "constants_value_352"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 360
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5169857404120072256
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_360",
+                "constants_value_360"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 368
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 995224453120
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_368",
+                "constants_value_368"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 376
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 185533711
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_376",
+                "constants_value_376"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 744
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_744",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 6215342699822797653
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_744",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_744",
+                "constants_value_744"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_744",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 752
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_752",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18388488565438306113
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_752",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_752",
+                "constants_value_752"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_752",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 760
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_760",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1048934378111166
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_760",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_760",
+                "constants_value_760"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_760",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 768
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 149153710080
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_768",
+                "constants_value_768"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 776
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5044031582650812233
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_776",
+                "constants_value_776"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 784
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1080863910732024113
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_784",
+                "constants_value_784"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 792
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1152921435908163589
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_792",
+                "constants_value_792"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 800
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14161930767592140675
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_800",
+                "constants_value_800"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 808
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3472349290617616456
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_808",
+                "constants_value_808"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 816
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 168925137683951920
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_816",
+                "constants_value_816"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 824
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 216212933771329536
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_824",
+                "constants_value_824"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 832
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_832",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 218464734624677888
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_832",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_832",
+                "constants_value_832"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_832",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 840
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_840",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14357757087033917440
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_840",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_840",
+                "constants_value_840"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_840",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 848
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_848",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18446462598786589828
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_848",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_848",
+                "constants_value_848"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_848",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 856
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_856",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 237605033041068031
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_856",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_856",
+                "constants_value_856"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_856",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 864
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14360290361824182272
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_864",
+                "constants_value_864"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 872
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_872",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17293822569158812804
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_872",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_872",
+                "constants_value_872"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_872",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 880
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_880",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 243234532575805439
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_880",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_880",
+                "constants_value_880"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_880",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 888
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_888",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14360290361555812352
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_888",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_888",
+                "constants_value_888"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_888",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 896
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_896",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17293822569159861380
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_896",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_896",
+                "constants_value_896"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_896",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 904
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_904",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 247738132203175935
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_904",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_904",
+                "constants_value_904"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_904",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 912
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_912",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 124130464460963840
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_912",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_912",
+                "constants_value_912"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_912",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 920
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_920",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 414629446633390080
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_920",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_920",
+                "constants_value_920"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_920",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 928
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_928",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1135187790800129140
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_928",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_928",
+                "constants_value_928"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_928",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 936
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_936",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 9550245848676155780
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_936",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_936",
+                "constants_value_936"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_936",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 944
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_944",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 85260529664397348
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_944",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_944",
+                "constants_value_944"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_944",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 952
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_952",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 154223778660352
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_952",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_952",
+                "constants_value_952"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_952",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 960
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_960",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2199635921217
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_960",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_960",
+                "constants_value_960"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_960",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 968
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_968",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 9890186259034932619
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_968",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_968",
+                "constants_value_968"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_968",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 976
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_976",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 10036271769628976260
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_976",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_976",
+                "constants_value_976"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_976",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 984
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_984",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 9550244749173863173
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_984",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_984",
+                "constants_value_984"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_984",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 992
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_992",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17042544579737421860
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_992",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_992",
+                "constants_value_992"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_992",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1000
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1000",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 9459811017530861576
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1000",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1000",
+                "constants_value_1000"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1000",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1008
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1008",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 144155339766433988
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1008",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1008",
+                "constants_value_1008"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1008",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1016
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1016",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 222968333211860992
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1016",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1016",
+                "constants_value_1016"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1016",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1024
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 145281239673274368
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1024",
+                "constants_value_1024"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1032
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 224094233118703616
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1032",
+                "constants_value_1032"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1040
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 148658939394326528
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1040",
+                "constants_value_1040"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1048
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 225220133026070528
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1048",
+                "constants_value_1048"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1056
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 146407139580641280
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1056",
+                "constants_value_1056"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1064
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 227471932839755776
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1064",
+                "constants_value_1064"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1072
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1072",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 150910739207487488
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1072",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1072",
+                "constants_value_1072"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1072",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1080
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1080",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 229723732652916736
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1080",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1080",
+                "constants_value_1080"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1080",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1088
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1088",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 39361440574341120
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1088",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1088",
+                "constants_value_1088"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1088",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1096
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1096",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 976523167877376
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1096",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1096",
+                "constants_value_1096"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1096",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1104
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 631774196766690304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1104",
+                "constants_value_1104"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1104",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1112
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 6647697060311162689
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1112",
+                "constants_value_1112"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1112",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1120
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 12803419
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1120",
+                "constants_value_1120"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1120",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1256
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13872494229517895051
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1256",
+                "constants_value_1256"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1256",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1264
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14017735315183862799
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1264",
+                "constants_value_1264"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1264",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1272
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 7166357281528078979
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1272",
+                "constants_value_1272"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1272",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1280
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18445729795959552643
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1280",
+                "constants_value_1280"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1280",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1288
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1474084453034011135
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1288",
+                "constants_value_1288"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1288",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1296
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 12758680152154572218
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1296",
+                "constants_value_1296"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1296",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13316991266027397909
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1304",
+                "constants_value_1304"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1304",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1312
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1529467442135302149
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1312",
+                "constants_value_1312"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1312",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1320
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5255750745675827924
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1320",
+                "constants_value_1320"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1320",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1328
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 10180386960001598975
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1328",
+                "constants_value_1328"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1328",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1336
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 38770979027731261
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1336",
+                "constants_value_1336"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1336",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1344
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13848927098213040128
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1344",
+                "constants_value_1344"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1344",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1352
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14607706866352896321
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1352",
+                "constants_value_1352"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1352",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1360
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17907235729918918656
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1360",
+                "constants_value_1360"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1360",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1368
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 39018392955090172
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1368",
+                "constants_value_1368"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1368",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1376
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 351988592442862336
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1376",
+                "constants_value_1376"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1376",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1384
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1384",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 10166226415868037763
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1384",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1384",
+                "constants_value_1384"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1384",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1392
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1392",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18446591813075599498
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1392",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1392",
+                "constants_value_1392"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1392",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1400
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1400",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 364510094842902783
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1400",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1400",
+                "constants_value_1400"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1400",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1408
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1408",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3530822108475016841
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1408",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1408",
+                "constants_value_1408"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1408",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1416
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1416",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17347919940580099538
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1416",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1416",
+                "constants_value_1416"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1416",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1424
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1424",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13258597897714663240
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1424",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1424",
+                "constants_value_1424"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1424",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1432
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1432",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 9603931767350231197
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1432",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1432",
+                "constants_value_1432"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1432",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1440
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1440",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 38939229112006848
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1440",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1440",
+                "constants_value_1440"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1440",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1448
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1448",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17803550662181519616
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1448",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1448",
+                "constants_value_1448"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1448",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1456
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1456",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 14339461807612463576
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1456",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1456",
+                "constants_value_1456"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1456",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1464
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1464",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2199032316677
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1464",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1464",
+                "constants_value_1464"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1464",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1472
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1472",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 38904043677954304
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1472",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1472",
+                "constants_value_1472"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1472",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1480
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1480",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2410551700550363392
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1480",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1480",
+                "constants_value_1480"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1480",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1488
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1488",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13690943460603694408
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1488",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1488",
+                "constants_value_1488"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1488",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1496
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1496",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18446743773061841025
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1496",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1496",
+                "constants_value_1496"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1496",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1504
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1504",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5026071360094422399
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1504",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1504",
+                "constants_value_1504"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1504",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1512
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1512",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1080863913970026801
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1512",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1512",
+                "constants_value_1512"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1512",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1520
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1520",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 49925
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1520",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1520",
+                "constants_value_1520"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1520",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1768
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17763683678191322440
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1768",
+                "constants_value_1768"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1768",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1776
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 4848216635083336564
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1776",
+                "constants_value_1776"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1776",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1784
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 6379130379419267120
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1784",
+                "constants_value_1784"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1784",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1792
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17476579098867269634
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1792",
+                "constants_value_1792"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1792",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1800
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 5188146783627742536
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1800",
+                "constants_value_1800"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1800",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1808
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 17509995351497103241
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1808",
+                "constants_value_1808"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1808",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1816
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 13891151581227885896
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1816",
+                "constants_value_1816"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1816",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 1824
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_1824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 841813589994
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_1824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_1824",
+                "constants_value_1824"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_1824",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2024
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18446511544448550216
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2024",
+                "constants_value_2024"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2024",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2032
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3477702860051335423
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2032",
+                "constants_value_2032"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2032",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2040
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 169033666120462384
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2040",
+                "constants_value_2040"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2040",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2048
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 18446743066624589824
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2048",
+                "constants_value_2048"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2048",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2056
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3298535168540862
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2056",
+                "constants_value_2056"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2056",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 2064
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_2064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 837603491840
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_2064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_2064",
+                "constants_value_2064"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_2064",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 36864
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_at_36864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 3
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_value_36864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [
+                "constants_out",
+                "constants_at_36864",
+                "constants_value_36864"
+              ],
+              "attrs": {
+                "function": "wpio_put64"
+              },
+              "op": "call",
+              "out": [
+                {
+                  "name": "constants_ignored_36864",
+                  "type": "u64"
+                }
+              ]
+            },
+            {
+              "args": [],
+              "attrs": {
+                "value": 0
+              },
+              "op": "const",
+              "out": [
+                {
+                  "name": "constants_zero",
+                  "type": "u64"
+                }
+              ]
+            }
+          ],
+          "params": [
+            {
+              "name": "constants_out",
+              "type": "mutbuf"
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "constants_zero"
+            ]
+          }
+        }
+      ],
+      "effects": [
+        "read",
+        "write",
+        "trap"
+      ],
+      "entry": "entry",
+      "name": "wpio_prefix",
+      "params": [
+        {
+          "name": "out",
+          "type": "mutbuf"
+        }
+      ],
+      "returns": [
+        "u64"
+      ]
+    }
+  ],
+  "module": "trnm_worker_subreaper_shared_emitter_v1",
+  "schema": "hepta.hia.program.v8"
+}

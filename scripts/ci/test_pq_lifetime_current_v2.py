@@ -1,9 +1,12 @@
 """Finite current-correspondence controls; no historical or native execution."""
 from copy import deepcopy
 import hashlib
+import gzip
+import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -42,16 +45,57 @@ FALSE_FLAGS = ("whole_chain_pq_qualified", "pq_128_qualified", "production_activ
                "composition_coverage_proved", "theorem_applicability_verified")
 
 
+HISTORICAL_FIXTURE = "config/pon/pq128-v2-historical-event-source-fixture/manifest.json"
+HISTORICAL_FIXTURE_SHA256 = "27c5e85dc787bf36d0dbf6f49a940212da05ccc12d4fd9d42071828e526e5620"
+HISTORICAL_CHANGED_PATHS = frozenset((
+    "trillionnium/crates/trnm-pon-node/src/store.rs",
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+))
+
+
+def historical_source(path, mapping):
+    """Materialize exact old V2 fixture bytes, never silently relabel live source."""
+    expected = mapping["current_source_files_sha256"][path]
+    if path not in HISTORICAL_CHANGED_PATHS:
+        raw = (ROOT / path).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != expected:
+            raise AssertionError("new historical V2 source fixture required: " + path)
+        return raw
+    metadata = (ROOT / HISTORICAL_FIXTURE).read_bytes()
+    if hashlib.sha256(metadata).hexdigest() != HISTORICAL_FIXTURE_SHA256:
+        raise AssertionError("historical V2 fixture manifest differs")
+    m = json.loads(metadata)
+    if (m["prior_map_sha256"] != current.EXPECTED_MAP_SHA256
+            or set(m["sources"]) != HISTORICAL_CHANGED_PATHS):
+        raise AssertionError("historical V2 fixture exact roster differs")
+    row = m["sources"][path]
+    archive = (ROOT / row["archive_path"]).read_bytes()
+    original = row["decoded_original"]
+    def identity(raw):
+        return {"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest(),
+                "git_blob":hashlib.sha1(b"blob "+str(len(raw)).encode("ascii")+b"\0"+raw).hexdigest()}
+    if identity(archive) != row["archive"] or original["sha256"] != expected:
+        raise AssertionError("historical V2 fixture archive identity differs")
+    with gzip.GzipFile(fileobj=io.BytesIO(archive)) as stream:
+        raw = stream.read(original["bytes"] + 1)
+    if identity(raw) != original:
+        raise AssertionError("historical V2 decoded original bytes differ")
+    return raw
+
+
 class CurrentCorrespondenceTests(unittest.TestCase):
     def setUp(self):
         area = tempfile.TemporaryDirectory(prefix="pq-current-v2-")
         self.addCleanup(area.cleanup)
         self.root = Path(area.name)
+        self.mapping = json.loads((ROOT / MAP).read_bytes())
         for path in PATHS | {MAP, legacy.DEFAULT_MANIFEST, legacy.DEFAULT_SOURCE_LOCK}:
             target = self.root / path
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / path, target)
-        self.mapping = json.loads((self.root / MAP).read_bytes())
+            if path in PATHS:
+                target.write_bytes(historical_source(path, self.mapping))
+            else:
+                shutil.copyfile(ROOT / path, target)
         self.source = self.root / "trillionnium/crates/trnm-pon-node/src/store.rs"
 
     def write_map(self, data):
@@ -99,6 +143,14 @@ class CurrentCorrespondenceTests(unittest.TestCase):
                          hashlib.sha256((self.root / MAP).read_bytes()).hexdigest())
         self.assertFalse((self.root / ".git").exists())
         self.unqualified(report)
+
+    def test_historical_v2_command_line_holds_exact_old_fixture(self):
+        completed = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "scripts/ci/pq_lifetime_current_v2.py"),
+             "--root", str(self.root)], capture_output=True, check=True)
+        self.assertEqual(completed.stderr, b"")
+        self.assertEqual(json.loads(completed.stdout), current.inspect(self.root))
+        self.unqualified(json.loads(completed.stdout))
 
     def test_original_v1_reader_does_not_relabel_current_bytes(self):
         with self.assertRaisesRegex(legacy.BudgetError, "source lock hash mismatch"):

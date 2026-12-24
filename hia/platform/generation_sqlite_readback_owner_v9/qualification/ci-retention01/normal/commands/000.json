@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "bash",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/scripts/project-preflight.sh",
+    "--dev"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 0.036875711753964424,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_path": "commands/000.stderr.raw",
+  "stdout": {
+    "bytes": 164,
+    "sha256": "227b4546eb3864a31ba9524f90b4b3be713a43c1c1f45169708de4ac2a0eb9b1"
+  },
+  "stdout_path": "commands/000.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 30
+}

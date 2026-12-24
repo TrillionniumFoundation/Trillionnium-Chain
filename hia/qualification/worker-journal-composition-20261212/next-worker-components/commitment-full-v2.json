@@ -1,0 +1,533 @@
+{
+  "artifacts": {
+    "direct": {
+      "bytes": 113016,
+      "sha256": "6d237c52998de0173790a358a0c15d82f926e52033ddfd4324cc35e650ddb8ff"
+    },
+    "selfhost": {
+      "bytes": 103272,
+      "sha256": "1c32b44d168c114591b1dbeb9878f6d7f4597b435d811e5df11129dd3bcf96b8"
+    }
+  },
+  "counts": [
+    {
+      "backend": "direct",
+      "group": "atomic-refusal",
+      "rows": 96
+    },
+    {
+      "backend": "selfhost",
+      "group": "atomic-refusal",
+      "rows": 96
+    },
+    {
+      "backend": "selfhost",
+      "group": "large-owned",
+      "rows": 9
+    },
+    {
+      "backend": "selfhost",
+      "group": "original-large-owned",
+      "rows": 3
+    },
+    {
+      "backend": "direct",
+      "group": "scalar-full-domain",
+      "rows": 1
+    },
+    {
+      "backend": "selfhost",
+      "group": "scalar-full-domain",
+      "rows": 1
+    },
+    {
+      "backend": "direct",
+      "group": "unchanged-original",
+      "rows": 803
+    },
+    {
+      "backend": "selfhost",
+      "group": "unchanged-original",
+      "rows": 803
+    },
+    {
+      "backend": "direct",
+      "group": "values",
+      "rows": 803
+    },
+    {
+      "backend": "selfhost",
+      "group": "values",
+      "rows": 803
+    }
+  ],
+  "large_observations": [
+    {
+      "backend": "selfhost",
+      "capacity": 63,
+      "case": 0,
+      "commitment": "ab5867fc0c9550d5de0f3eff373850e01fbd4501f88877e732cab590d0832ac9",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 1048617,
+      "input_sha256": "896136c807559309a1bc45e846bab84608960085d86108291a5c9bcb9eed63bb",
+      "output_sha256": "26841693e4f7f5f67a6ce4edeb553e2518fc207f87e160f451eba45aa6045661",
+      "seconds": 0.004856439307332039,
+      "status": 102
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 0,
+      "commitment": "ab5867fc0c9550d5de0f3eff373850e01fbd4501f88877e732cab590d0832ac9",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 1048617,
+      "input_sha256": "896136c807559309a1bc45e846bab84608960085d86108291a5c9bcb9eed63bb",
+      "output_sha256": "57765a023a6e89830c41395efc04f10774cbe24a6fcb6c022c0d8c35cc6f4f7b",
+      "seconds": 0.12133791204541922,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 83,
+      "case": 0,
+      "commitment": "ab5867fc0c9550d5de0f3eff373850e01fbd4501f88877e732cab590d0832ac9",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 1048617,
+      "input_sha256": "896136c807559309a1bc45e846bab84608960085d86108291a5c9bcb9eed63bb",
+      "output_sha256": "3cd547e29b9a601685ee6b4d0378ab0ac460ad3664a54622d83b9c5aeaa54e9b",
+      "seconds": 0.12179314810782671,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 63,
+      "case": 1,
+      "commitment": "646f2a7da5d9af0a622a58c2632df34ea9fc9eb6e368daea241b79441333fb5c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 3145777,
+      "input_sha256": "50581bbf1dc4351d51263cb9a3b864369e3894c8e7175cdd3e18c38a3b0b91df",
+      "output_sha256": "26841693e4f7f5f67a6ce4edeb553e2518fc207f87e160f451eba45aa6045661",
+      "seconds": 0.01603824133053422,
+      "status": 102
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 1,
+      "commitment": "646f2a7da5d9af0a622a58c2632df34ea9fc9eb6e368daea241b79441333fb5c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 3145777,
+      "input_sha256": "50581bbf1dc4351d51263cb9a3b864369e3894c8e7175cdd3e18c38a3b0b91df",
+      "output_sha256": "17ca0e6ee01a2aa0521e6444024b761bb2d3416778b8954a54afd3eb3b52a0b0",
+      "seconds": 0.3656319468282163,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 83,
+      "case": 1,
+      "commitment": "646f2a7da5d9af0a622a58c2632df34ea9fc9eb6e368daea241b79441333fb5c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 3145777,
+      "input_sha256": "50581bbf1dc4351d51263cb9a3b864369e3894c8e7175cdd3e18c38a3b0b91df",
+      "output_sha256": "0cb70de241001a1a3f1d969e7a0bb459939a29f2d24aac6cd619c2ee66f0e1a1",
+      "seconds": 0.36914300732314587,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 63,
+      "case": 2,
+      "commitment": "f249e9d6613af5a2c2f8fb55db6ee490bf32fe714a01c73de3c0ea835dd6b28c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 2400048,
+      "input_sha256": "7724b23d6ba27c8b633205612114c8c0ab912850d4b5e5a4578f6d28a29ba5fb",
+      "output_sha256": "26841693e4f7f5f67a6ce4edeb553e2518fc207f87e160f451eba45aa6045661",
+      "seconds": 0.0204377518966794,
+      "status": 102
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 2,
+      "commitment": "f249e9d6613af5a2c2f8fb55db6ee490bf32fe714a01c73de3c0ea835dd6b28c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 2400048,
+      "input_sha256": "7724b23d6ba27c8b633205612114c8c0ab912850d4b5e5a4578f6d28a29ba5fb",
+      "output_sha256": "6400e8e9e87b970d9f9157e3e68022ea27c57d45f32114381242c5b54585b08f",
+      "seconds": 0.2927681468427181,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 83,
+      "case": 2,
+      "commitment": "f249e9d6613af5a2c2f8fb55db6ee490bf32fe714a01c73de3c0ea835dd6b28c",
+      "group": "large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 2400048,
+      "input_sha256": "7724b23d6ba27c8b633205612114c8c0ab912850d4b5e5a4578f6d28a29ba5fb",
+      "output_sha256": "df20a7ef96864e1339c436768224e43d763d9ae47dccd913cafbddd4f4a763e2",
+      "seconds": 0.28878045408055186,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 0,
+      "commitment": "ab5867fc0c9550d5de0f3eff373850e01fbd4501f88877e732cab590d0832ac9",
+      "group": "original-large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 1048617,
+      "input_sha256": "896136c807559309a1bc45e846bab84608960085d86108291a5c9bcb9eed63bb",
+      "output_sha256": "57765a023a6e89830c41395efc04f10774cbe24a6fcb6c022c0d8c35cc6f4f7b",
+      "seconds": 0.12262243730947375,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 1,
+      "commitment": "646f2a7da5d9af0a622a58c2632df34ea9fc9eb6e368daea241b79441333fb5c",
+      "group": "original-large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 3145777,
+      "input_sha256": "50581bbf1dc4351d51263cb9a3b864369e3894c8e7175cdd3e18c38a3b0b91df",
+      "output_sha256": "17ca0e6ee01a2aa0521e6444024b761bb2d3416778b8954a54afd3eb3b52a0b0",
+      "seconds": 0.36589368199929595,
+      "status": 0
+    },
+    {
+      "backend": "selfhost",
+      "capacity": 64,
+      "case": 2,
+      "commitment": "f249e9d6613af5a2c2f8fb55db6ee490bf32fe714a01c73de3c0ea835dd6b28c",
+      "group": "original-large-owned",
+      "input_and_tails_preserved": true,
+      "input_bytes": 2400048,
+      "input_sha256": "7724b23d6ba27c8b633205612114c8c0ab912850d4b5e5a4578f6d28a29ba5fb",
+      "output_sha256": "6400e8e9e87b970d9f9157e3e68022ea27c57d45f32114381242c5b54585b08f",
+      "seconds": 0.28764583356678486,
+      "status": 0
+    }
+  ],
+  "native_receipts": {
+    "direct": {
+      "bytes": 7155,
+      "sha256": "4d89bb68c25f2766b7539aba9b0af2a5825943f155f6be0b9b27691096c1fdb1"
+    },
+    "selfhost": {
+      "bytes": 2392,
+      "sha256": "8d3f5f0eade1380eefbde00082f2cc5009dcd518b0c2151ee712ff67d870d8cb"
+    }
+  },
+  "observations_identity": {
+    "bytes": 912263,
+    "sha256": "8385ac3bfddfab7fef8cb5113861861ceaae98c1c396793a727ed37d45dc436c"
+  },
+  "original": {
+    "artifact_sha256": "8ce569820fb6bee94f26ec7c4130a0f152ac3489a08becb36bd9006f43c75dfb",
+    "driver_sha256": "c9dca15bc230c15c516337a7bebf3bf34b87026ce8c81e2e0cfb083d1f174631",
+    "environment_guard": {
+      "cargo_configuration": [],
+      "overrides": [],
+      "policy": "reject-unbound-rust-cargo-loader-v1"
+    },
+    "features": {
+      "block-buffer": [],
+      "cc": [],
+      "cfg-if": [],
+      "cpufeatures": [],
+      "crypto-common": [
+        "std"
+      ],
+      "digest": [
+        "alloc",
+        "block-buffer",
+        "core-api",
+        "default",
+        "std"
+      ],
+      "find-msvc-tools": [],
+      "generic-array": [
+        "more_lengths"
+      ],
+      "hex": [
+        "alloc",
+        "default",
+        "std"
+      ],
+      "libc": [],
+      "sha2": [
+        "asm",
+        "default",
+        "sha2-asm",
+        "std"
+      ],
+      "sha2-asm": [],
+      "shlex": [
+        "default",
+        "std"
+      ],
+      "trnm-worker-commitment-original": [],
+      "typenum": [],
+      "version_check": []
+    },
+    "full_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "main_sha256": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d",
+    "original_function_unchanged": true,
+    "projected_lock_sha256": "7df6467e9dcd641c501b035eb5bbf724add5110a6bf41285ad34a075202d9174",
+    "registry": {
+      "block-buffer-0.10.4": {
+        "archive_sha256": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+        "verified_files": 10
+      },
+      "cc-1.2.59": {
+        "archive_sha256": "b7a4d3ec6524d28a329fc53654bbadc9bdd7b0431f5d65f1a56ffb28a1ee5283",
+        "verified_files": 27
+      },
+      "cfg-if-1.0.4": {
+        "archive_sha256": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+        "verified_files": 14
+      },
+      "cpufeatures-0.2.17": {
+        "archive_sha256": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+        "verified_files": 16
+      },
+      "crypto-common-0.1.7": {
+        "archive_sha256": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+        "verified_files": 9
+      },
+      "digest-0.10.7": {
+        "archive_sha256": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+        "verified_files": 21
+      },
+      "find-msvc-tools-0.1.9": {
+        "archive_sha256": "5baebc0774151f905a1a2cc41989300b1e6fbb29aff0ceffa1064fdd3088d582",
+        "verified_files": 18
+      },
+      "generic-array-0.14.7": {
+        "archive_sha256": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+        "verified_files": 16
+      },
+      "hex-0.4.3": {
+        "archive_sha256": "7f24254aa9a54b5c858eaee2f5bccdb46aaf0e486a595ed5fd8f86ba55232a70",
+        "verified_files": 16
+      },
+      "libc-0.2.184": {
+        "archive_sha256": "48f5d2a454e16a5ea0f4ced81bd44e4cfc7bd3a507b61887c99fd3538b28e4af",
+        "verified_files": 360
+      },
+      "sha2-0.10.9": {
+        "archive_sha256": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+        "verified_files": 31
+      },
+      "sha2-asm-0.6.4": {
+        "archive_sha256": "b845214d6175804686b2bd482bcffe96651bb2d1200742b712003504a2dac1ab",
+        "verified_files": 14
+      },
+      "shlex-1.3.0": {
+        "archive_sha256": "0fda2ff0d084019ba4d7c6f371c95d8fd75ce3524c3cb8fb653a3023f6323e64",
+        "verified_files": 12
+      },
+      "typenum-1.20.1": {
+        "archive_sha256": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "verified_files": 26
+      },
+      "version_check-0.9.5": {
+        "archive_sha256": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+        "verified_files": 13
+      }
+    },
+    "schema": "trnm.worker-commitment-original.v1",
+    "status": "PASS",
+    "tool_sha256": {
+      "cargo": "841072d1d92f9e841d9ba5b0814182a0adf064acf4527cd120967b7bc49dcb66",
+      "rustc": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+    },
+    "unchanged_function_bytes": 306,
+    "unchanged_function_sha256": "03260e10be126564c302aa2b046fe11c3b64fe6a0b4bb46c2afe260a8ed887ed",
+    "whole_original_workspace_tested": false
+  },
+  "original_commands": {
+    "build": {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "rustc",
+        "--offline",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/home/qq/work/trnm-hia-a73dad-20261212/commitment-full-v2-evidence/original/project/Cargo.toml",
+        "--",
+        "-Dwarnings"
+      ],
+      "exit_code": 0,
+      "seconds": 1.0486734271980822,
+      "stderr_sha256": "9ea5e3875cdf35b629068cacd897f7b3584a3e7b8d29f70dc4aa5ec790f30878",
+      "stdin_sha256": null,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 120
+    },
+    "large-owned": {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain-commitment/hia/tests/test_worker_commitment_hash.py",
+        "--large-worker"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6712201409973204,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "c098bf5d4e245edc6f6db3228fbf488d28c94e4e92cd1508abe2d262874a953d",
+      "stdout_sha256": "f83f592c8f9d3afb1b4d61f1a7f3a668bb5b92631622a2d38dce83ca74fd6ed9",
+      "timed_out": false,
+      "timeout_seconds": 65
+    },
+    "metadata": {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "metadata",
+        "--offline",
+        "--locked",
+        "--format-version=1",
+        "--manifest-path",
+        "/home/qq/work/trnm-hia-a73dad-20261212/commitment-full-v2-evidence/original/project/Cargo.toml"
+      ],
+      "exit_code": 0,
+      "seconds": 0.03594524320214987,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": null,
+      "stdout_sha256": "44b7ed4eb65b512f07827c6ccb54ea36d33fc50f6fe363983a8e9c135cc9561f",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "original-large-owned": {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "/home/qq/work/trnm-hia-a73dad-20261212/chain-commitment/hia/tests/test_worker_commitment_hash.py",
+        "--large-worker"
+      ],
+      "exit_code": 0,
+      "seconds": 0.8416691343300045,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "b4f59a5ed20d5b4782dae0c42ab3e13ea27007cac9b0b99802f2b2ee669293f7",
+      "stdout_sha256": "35d7105b881ac4190df295044ded48fcca0a87531b7435243a2f7e45a8111e8f",
+      "timed_out": false,
+      "timeout_seconds": 65
+    },
+    "original-values": {
+      "argv": [
+        "/home/qq/work/trnm-hia-a73dad-20261212/commitment-full-v2-evidence/original/project/target/release/trnm-worker-commitment-original"
+      ],
+      "exit_code": 0,
+      "seconds": 0.012092623859643936,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": "b002f3476ef4404bd008cc3df8190586f463847d7deb999efa82d08dfe6902b3",
+      "stdout_sha256": "8ccb9a3d8f88b45e4002a198b4bcb800ec1e5576b23e9c90aa37924ef93c0b4c",
+      "timed_out": false,
+      "timeout_seconds": 60
+    },
+    "rustc-version": {
+      "argv": [
+        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "seconds": 0.013389691710472107,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdin_sha256": null,
+      "stdout_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad",
+      "timed_out": false,
+      "timeout_seconds": 15
+    }
+  },
+  "outer": {
+    "argv": [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "hia.tests.test_worker_commitment_hash"
+    ],
+    "base": "c52fafe1540fc3ac0d788fa0a2ee7c011265f6dd",
+    "cwd": "/home/qq/work/trnm-hia-a73dad-20261212/chain-commitment",
+    "evidence": "/home/qq/work/trnm-hia-a73dad-20261212/commitment-full-v2-evidence",
+    "exit_code": 0,
+    "previous_failure_retained": "commitment-full-v1",
+    "production_activation": false,
+    "schema": "trnm.commitment-isolated-full-suite.v2",
+    "seconds": 10.402467713225633,
+    "source_overlay_unchanged": true,
+    "status": "PASS",
+    "stderr": {
+      "bytes": 993,
+      "sha256": "2de26fca2ec3f3591feec5c97b7e620de79c2c2c719c022d1beeb5adb36b6e60"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "whole_worker_native": false
+  },
+  "schema": "trnm.worker-commitment-complete-readback.v1",
+  "source_after": {
+    "hia/components.json": "531c44e73c0c53b48e0807cffbebb2ef54c9f73f1d64d51e12904d34e503502b",
+    "hia/src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+    "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+    "hia/src/worker_agent/commitment_hash.hepta": "6bb93a6a68d7d63dcff0c49f49a8d2faaa135cb999e6cc6502946c3bf333feda",
+    "hia/src/worker_agent/commitment_hash.md": "b6eee1735bcccb31e85455e8d62213a88dba9b52c56c256ed967b179dea0c976",
+    "hia/src/worker_agent/execute_payload_digest.hepta": "529a982e04523f334c3c05e28af11738b26a0bec3238cc02f2e6f9f7b4a30a66",
+    "hia/src/worker_agent/workflow_templates.hepta": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d",
+    "hia/tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+    "hia/tests/original_locked_graph.py": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e",
+    "hia/tests/test_worker_audit_active_scope.py": "7a6188d989b8e93e2bd7b5bcbc9161bb8c54f6e1861f1c831917e63ce32c4436",
+    "hia/tests/test_worker_commitment_hash.py": "d15acf9e51b6504d15cd1f7d1b25d1b1330a12611051d4959b0a30073fca7b0d",
+    "hia/tools/generate_worker_commitment_hash.py": "8ab21223ad5c7ac1e15ecf252223f707685f242259ea11487991fdc4a651be0c",
+    "hia/tools/ml_dsa_original.py": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992",
+    "hia/tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+    "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+    "trillionnium/Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "trillionnium/Cargo.toml": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": "05b11635ff95a711eb9280e25cb84dacd089be5eaa010ad1c1ab69098945c33e",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+  },
+  "source_before": {
+    "hia/components.json": "531c44e73c0c53b48e0807cffbebb2ef54c9f73f1d64d51e12904d34e503502b",
+    "hia/src/codec/json_primitives.hepta": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f",
+    "hia/src/crypto/sha256_stream.hepta": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+    "hia/src/worker_agent/commitment_hash.hepta": "6bb93a6a68d7d63dcff0c49f49a8d2faaa135cb999e6cc6502946c3bf333feda",
+    "hia/src/worker_agent/commitment_hash.md": "b6eee1735bcccb31e85455e8d62213a88dba9b52c56c256ed967b179dea0c976",
+    "hia/src/worker_agent/execute_payload_digest.hepta": "529a982e04523f334c3c05e28af11738b26a0bec3238cc02f2e6f9f7b4a30a66",
+    "hia/src/worker_agent/workflow_templates.hepta": "b7e5812609637b76323100fb08d9ef509979ef60fbb1cb377f0de68b2090920d",
+    "hia/tests/native_support.py": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b",
+    "hia/tests/original_locked_graph.py": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e",
+    "hia/tests/test_worker_audit_active_scope.py": "7a6188d989b8e93e2bd7b5bcbc9161bb8c54f6e1861f1c831917e63ce32c4436",
+    "hia/tests/test_worker_commitment_hash.py": "d15acf9e51b6504d15cd1f7d1b25d1b1330a12611051d4959b0a30073fca7b0d",
+    "hia/tools/generate_worker_commitment_hash.py": "8ab21223ad5c7ac1e15ecf252223f707685f242259ea11487991fdc4a651be0c",
+    "hia/tools/ml_dsa_original.py": "431f2db8c40a43e9fc66f2910438aba1e013d87f5ba0662ef680838f0571b992",
+    "hia/tools/toolchain.py": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63",
+    "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+    "trillionnium/Cargo.lock": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+    "trillionnium/Cargo.toml": "d8c424cc03628c1a6cbc7b171daa0ed73ee39a6aa62d976e91aa0cb5356241bd",
+    "trillionnium/crates/trnm-worker-agent/Cargo.toml": "05b11635ff95a711eb9280e25cb84dacd089be5eaa010ad1c1ab69098945c33e",
+    "trillionnium/crates/trnm-worker-agent/src/main.rs": "479ab60a325fa99e7eb4d4f3c7355ca5cd9aa4f6342443add1ac1ecedf88349d"
+  },
+  "source_unchanged": true
+}

@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-m",
+    "hia.platform.worker_private_manual_submission.build",
+    "--output",
+    "/tmp/trnm-2e3296-typed-manual-reconstructed-v2"
+  ],
+  "exit_code": 0,
+  "seconds": 12.691713555002934,
+  "output": "/tmp/trnm-2e3296-typed-manual-reconstructed-v2",
+  "archive": "/workspace/scratch/2e3296a9463b/typed-manual-preserved/native-build-v2.tar.xz",
+  "archive_bytes": 3018928,
+  "archive_sha256": "02131b863d4c419b7fac0f0f8b9827991b0008172f72765bb16d769d36ee12b7"
+}

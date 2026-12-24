@@ -1,0 +1,108 @@
+name: Experimental HIA FIONBIO, TCP_NODELAY and peer-address native replay
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - .github/workflows/hia-socket-native-replay.yml
+      - scripts/ci/hia_socket_native_replay.py
+      - scripts/ci/test_hia_socket_native_replay.py
+      - scripts/ci/hia_nds1_m04_native_replay.py
+      - hia/qualification/chain-socket-nonblocking-cross-target-20261224/**
+      - hia/qualification/chain-socket-nodelay-cross-target-20261224/**
+      - hia/qualification/chain-socket-peer-addr-cross-target-20261224/**
+      - hia/qualification/chain-socket-peer-addr-native-20261224/**
+      - hia/platform/socket_nonblocking_v1/**
+      - hia/platform/socket_nodelay_v1/**
+      - hia/platform/socket_peer_addr_v1/**
+      - hia/toolchain.lock.json
+      - hia/tools/toolchain.py
+      - config/hia-migration-v1.json
+      - rust-toolchain.toml
+permissions:
+  contents: read
+concurrency:
+  group: socket-native-replay-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  native-socket-experimental-replay:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/hia-socket-native-replay.yml
+            /scripts/ci/hia_socket_native_replay.py
+            /scripts/ci/test_hia_socket_native_replay.py
+            /scripts/ci/hia_nds1_m04_native_replay.py
+            /hia/qualification/chain-socket-nonblocking-cross-target-20261224/
+            /hia/qualification/chain-socket-nodelay-cross-target-20261224/
+            /hia/qualification/chain-socket-peer-addr-cross-target-20261224/
+            /hia/qualification/chain-socket-peer-addr-native-20261224/
+            /hia/platform/socket_nonblocking_v1/
+            /hia/platform/socket_nodelay_v1/
+            /hia/platform/socket_peer_addr_v1/
+            /hia/toolchain.lock.json
+            /hia/tools/toolchain.py
+            /config/hia-migration-v1.json
+            /rust-toolchain.toml
+          persist-credentials: false
+      - name: Verify native runner and exact historical source inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          export GIT_TERMINAL_PROMPT=0
+          while read -r pin expected; do
+            git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin "$pin"
+            test "$(git rev-parse FETCH_HEAD)" = "$pin"
+            test "$(git -c credential.helper= -c http.extraHeader= show "$pin:trillionnium/crates/trnm-pon-node/src/ingress.rs" | sha256sum | cut -d' ' -f1)" = "$expected"
+          done <<'PINS'
+          30b7b5c5ef52f0721d93d7d4fc81be537d00e1c9 e8a0c96ac18c53f04143559f8ce93a44e6a1b55b5642a76060b6788ff9e5b964
+          231b894dd400b9af36d91995f0051f07fb228567 661e69aeb334ee31089b9191c2f68cc3ea50cdabfc03f6f6f65de856ef15bdf4
+          PINS
+          python3 -B scripts/ci/test_hia_socket_native_replay.py -v
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup component add rust-src --toolchain 1.95.0
+          if ! test -x /usr/bin/strace; then
+            sudo apt-get -o Acquire::Retries=1 update
+            sudo apt-get -o Acquire::Retries=1 install --no-install-recommends -y strace
+          fi
+          test -x /usr/bin/strace
+      - name: Execute exact frozen socket ELF and native syscall trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          sysroot="$(rustup run 1.95.0 rustc --print sysroot)"
+          python3 -B scripts/ci/hia_socket_native_replay.py \
+            --mode hosted --head "$HIA_DIAGNOSTIC_HEAD" \
+            --rust-src "$sysroot/lib/rustlib/src/rust" \
+            --output "$RUNNER_TEMP/hia-socket-native-replay"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-socket-native-replay-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-socket-native-replay/
+          if-no-files-found: error
+          retention-days: 7

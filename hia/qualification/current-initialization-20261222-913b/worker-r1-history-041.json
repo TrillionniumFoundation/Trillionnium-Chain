@@ -1,0 +1,41 @@
+{
+  "argv": [
+    "git",
+    "--no-optional-locks",
+    "rev-parse",
+    "HEAD"
+  ],
+  "cwd": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222",
+  "environment": {
+    "CARGO_HOME": "/home/qian-qi/chain-hia-913b-index-validation-cargo-home-r1",
+    "HIA_NATIVE_COMPILER": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/native-compiler.elf",
+    "HIA_TOOLCHAIN_ROOT": "/home/qian-qi/chain-hia-913b-desktop-toolchain-20261222/Hepta",
+    "PATH": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:/bin",
+    "RUSTC": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc"
+  },
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "parent-head",
+  "process_returncode": 0,
+  "selected_profiles": {},
+  "source_after": {
+    "bytes": 120949,
+    "sha256": "c15293c732e166d165fe4958eb2fe53c904b0f43308efcacf95581362a2098a9"
+  },
+  "source_before": {
+    "bytes": 120949,
+    "sha256": "c15293c732e166d165fe4958eb2fe53c904b0f43308efcacf95581362a2098a9"
+  },
+  "source_unchanged": true,
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 41,
+    "sha256": "ad1eaebe66056438b44160795263bf6c20f793c83f4f77d676b573861180ecea"
+  },
+  "timed_out": false,
+  "timeout_seconds": 900,
+  "wall_seconds": 1.9888905016705394
+}

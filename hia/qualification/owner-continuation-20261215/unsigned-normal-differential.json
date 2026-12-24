@@ -1,0 +1,1001 @@
+{
+  "case_count": 12,
+  "cases": {
+    "artifacts-4096": {
+      "fixture": {
+        "case": {
+          "artifacts": 4096,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "artifacts-4096",
+          "packages": 1,
+          "prior": 0,
+          "required": 1,
+          "reverse": true
+        },
+        "expected_hex": "c16b3394b16b385f675a90883e9f23f48343c0ef45ca82e22094cd2d2a177d807d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d27dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14b31eebbcc34356ebd68da0004dd6da877fe1be226686ca839238e78b81f709950010000001000000",
+        "expected_sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 3596320,
+          "sha256": "2f4b49e900bd0b03b16efce6b493b9ad2e1d8f7d1fbaa96fa15883c6009ca907"
+        },
+        "workspace_bytes": 199840
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "2f4b49e900bd0b03b16efce6b493b9ad2e1d8f7d1fbaa96fa15883c6009ca907",
+          "input_before_sha256": "2f4b49e900bd0b03b16efce6b493b9ad2e1d8f7d1fbaa96fa15883c6009ca907",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "c16b3394b16b385f675a90883e9f23f48343c0ef45ca82e22094cd2d2a177d807d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d27dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14b31eebbcc34356ebd68da0004dd6da877fe1be226686ca839238e78b81f709950010000001000000",
+          "output_sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216",
+          "seconds": 0.35242276600183686,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 199840
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "c16b3394b16b385f675a90883e9f23f48343c0ef45ca82e22094cd2d2a177d807d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d27dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14b31eebbcc34356ebd68da0004dd6da877fe1be226686ca839238e78b81f709950010000001000000",
+        "output_sha256": "5f59b8f232de7a5daeac19448da0c6fc5ff2c81ade20cecd3e05dadf63f8a216",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "combined-max": {
+      "fixture": {
+        "case": {
+          "artifacts": 4096,
+          "inputs": 100000,
+          "long_fields": false,
+          "name": "combined-max",
+          "packages": 100000,
+          "prior": 0,
+          "required": 3,
+          "reverse": true
+        },
+        "expected_hex": "973b424bbe149c4d556ee4c1d49a96a558942b318177f02e3238fa4105505b517d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d271f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d67c70384e3e1cc205dc4a943e5100f14049e302879b011dfcad54c03655ae032000100000a0860100",
+        "expected_sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 196495935,
+          "sha256": "f578d4b65fec0a4b53e928573347a2d6932c0b0bed5bb401b666b0793d269216"
+        },
+        "workspace_bytes": 4803232
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "f578d4b65fec0a4b53e928573347a2d6932c0b0bed5bb401b666b0793d269216",
+          "input_before_sha256": "f578d4b65fec0a4b53e928573347a2d6932c0b0bed5bb401b666b0793d269216",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "973b424bbe149c4d556ee4c1d49a96a558942b318177f02e3238fa4105505b517d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d271f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d67c70384e3e1cc205dc4a943e5100f14049e302879b011dfcad54c03655ae032000100000a0860100",
+          "output_sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385",
+          "seconds": 12.579759832999116,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 4803232
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "973b424bbe149c4d556ee4c1d49a96a558942b318177f02e3238fa4105505b517d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306bba221c6dd7357a1431c6988cf1dec3795c3a1ca9fab7e12be202af3f0365d271f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d67c70384e3e1cc205dc4a943e5100f14049e302879b011dfcad54c03655ae032000100000a0860100",
+        "output_sha256": "dc42adf29489eecf343a0ca12edb2d820e5f48868320978281e32ff711f38385",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "inputs-100000": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 100000,
+          "long_fields": false,
+          "name": "inputs-100000",
+          "packages": 1,
+          "prior": 0,
+          "required": 1,
+          "reverse": true
+        },
+        "expected_hex": "06611d6fe6217597eefb262c607248bf60fb2eb56f848d087c1fd8f2be0126cc7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d141d597162c948fa9a6a2bf28b28e54052289ff0ab1041045ecd19c28d958df2930100000001000000",
+        "expected_sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 57804427,
+          "sha256": "9fe83b9b88d7a1e5b06159e64f966f098d12751abf0515c5431d72c640ba7516"
+        },
+        "workspace_bytes": 4803232
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "9fe83b9b88d7a1e5b06159e64f966f098d12751abf0515c5431d72c640ba7516",
+          "input_before_sha256": "9fe83b9b88d7a1e5b06159e64f966f098d12751abf0515c5431d72c640ba7516",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "06611d6fe6217597eefb262c607248bf60fb2eb56f848d087c1fd8f2be0126cc7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d141d597162c948fa9a6a2bf28b28e54052289ff0ab1041045ecd19c28d958df2930100000001000000",
+          "output_sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a",
+          "seconds": 6.556714081998507,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 4803232
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "06611d6fe6217597eefb262c607248bf60fb2eb56f848d087c1fd8f2be0126cc7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d141d597162c948fa9a6a2bf28b28e54052289ff0ab1041045ecd19c28d958df2930100000001000000",
+        "output_sha256": "6c86fde39a2e1c8438f16205a21beecbd6f4c07d701f46e9f2de91a6589b5f3a",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "inputs-65536": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 65536,
+          "long_fields": false,
+          "name": "inputs-65536",
+          "packages": 1,
+          "prior": 0,
+          "required": 1,
+          "reverse": true
+        },
+        "expected_hex": "6e5d274470257c3f03649c125f577bf06106e0be5090da9c6db4d2070bfd89907d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14f879b4b4a6fe974d6c376364e9a6f3d106fb461d3745b8474debd6ff8624b7640100000001000000",
+        "expected_sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 37884235,
+          "sha256": "bc1bf983a4e40deea302a808ef472565fea866e8a3c32a5d9a84fc09d252526d"
+        },
+        "workspace_bytes": 3148960
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "bc1bf983a4e40deea302a808ef472565fea866e8a3c32a5d9a84fc09d252526d",
+          "input_before_sha256": "bc1bf983a4e40deea302a808ef472565fea866e8a3c32a5d9a84fc09d252526d",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "6e5d274470257c3f03649c125f577bf06106e0be5090da9c6db4d2070bfd89907d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14f879b4b4a6fe974d6c376364e9a6f3d106fb461d3745b8474debd6ff8624b7640100000001000000",
+          "output_sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e",
+          "seconds": 3.802464994998445,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3148960
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "6e5d274470257c3f03649c125f577bf06106e0be5090da9c6db4d2070bfd89907d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14f879b4b4a6fe974d6c376364e9a6f3d106fb461d3745b8474debd6ff8624b7640100000001000000",
+        "output_sha256": "ea1ce579253172217c3ae54a739ead25a5d2d21be92496bfd278fe4b62f8255e",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "no-required": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "no-required",
+          "packages": 1,
+          "prior": 0,
+          "required": 0,
+          "reverse": true
+        },
+        "expected_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "expected_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 4233,
+          "sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4"
+        },
+        "workspace_bytes": 3280
+      },
+      "native": {
+        "direct": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "direct",
+          "business_status": 0,
+          "input_after_sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4",
+          "input_before_sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 193440,
+            "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+          },
+          "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+          "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+          "seconds": 0.0004438519972609356,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3280
+        },
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4",
+          "input_before_sha256": "3ff88cbeebc3d81393eee14fdb3e65184ee13410863249e052f807e0e66960a4",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+          "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+          "seconds": 0.0004584019989124499,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3280
+        }
+      },
+      "not_run": {},
+      "original": {
+        "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "one": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "one",
+          "packages": 1,
+          "prior": 0,
+          "required": 1,
+          "reverse": false
+        },
+        "expected_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "expected_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 5005,
+          "sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e"
+        },
+        "workspace_bytes": 3280
+      },
+      "native": {
+        "direct": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "direct",
+          "business_status": 0,
+          "input_after_sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e",
+          "input_before_sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 193440,
+            "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+          },
+          "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+          "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+          "seconds": 0.0005575940012931824,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3280
+        },
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e",
+          "input_before_sha256": "7e27293a6875a395812a288320cf4b6037674582dd91020380c309abc929e55e",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+          "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+          "seconds": 0.00040226800047094,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3280
+        }
+      },
+      "not_run": {},
+      "original": {
+        "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "packages-100000": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "packages-100000",
+          "packages": 100000,
+          "prior": 0,
+          "required": 3,
+          "reverse": true
+        },
+        "expected_hex": "2dff99b78c01fd0029f6c07f84220042d9a226b103d928803a81a132200529ca7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d71f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d61dca4bc82dec0b7ddaa2ad1a1e7583a8d419b291cf55f1a6ea248194152d09a201000000a0860100",
+        "expected_sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 135105198,
+          "sha256": "589cf51c0f30bfe3a8beef53d4eaea3f60ccece0ca4d93d5c1d740b457a54027"
+        },
+        "workspace_bytes": 4803232
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "589cf51c0f30bfe3a8beef53d4eaea3f60ccece0ca4d93d5c1d740b457a54027",
+          "input_before_sha256": "589cf51c0f30bfe3a8beef53d4eaea3f60ccece0ca4d93d5c1d740b457a54027",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "2dff99b78c01fd0029f6c07f84220042d9a226b103d928803a81a132200529ca7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d71f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d61dca4bc82dec0b7ddaa2ad1a1e7583a8d419b291cf55f1a6ea248194152d09a201000000a0860100",
+          "output_sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff",
+          "seconds": 8.901227916001517,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 4803232
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "2dff99b78c01fd0029f6c07f84220042d9a226b103d928803a81a132200529ca7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d71f634fabdb1837f4eb6d6212c2f79357d0248246e84252fadf94288c9ead14d61dca4bc82dec0b7ddaa2ad1a1e7583a8d419b291cf55f1a6ea248194152d09a201000000a0860100",
+        "output_sha256": "3d8ad3422598f40ee8eb467de6f8cdec975e41666b8629b476051716bf0fcdff",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "packages-65536": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "packages-65536",
+          "packages": 65536,
+          "prior": 0,
+          "required": 3,
+          "reverse": true
+        },
+        "expected_hex": "78927a7c3f5838a8e0e20f47e44d56486d63072d0b6eabcd506913465070480e7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7391b93777936826d49a1651845639e373b3cd8b01a43617b438f5b53b52f32f9136d34c6157f40f270c1854c236e2ed844c3c4f8fd97fd51297973a507a6bd780100000000000100",
+        "expected_sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 88544334,
+          "sha256": "a94395728d413ac76d834eeefd39cc00e8ee9291ef17de5fad2ae05c78824f31"
+        },
+        "workspace_bytes": 3148960
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "a94395728d413ac76d834eeefd39cc00e8ee9291ef17de5fad2ae05c78824f31",
+          "input_before_sha256": "a94395728d413ac76d834eeefd39cc00e8ee9291ef17de5fad2ae05c78824f31",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "78927a7c3f5838a8e0e20f47e44d56486d63072d0b6eabcd506913465070480e7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7391b93777936826d49a1651845639e373b3cd8b01a43617b438f5b53b52f32f9136d34c6157f40f270c1854c236e2ed844c3c4f8fd97fd51297973a507a6bd780100000000000100",
+          "output_sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697",
+          "seconds": 4.176520352000807,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3148960
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "78927a7c3f5838a8e0e20f47e44d56486d63072d0b6eabcd506913465070480e7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7391b93777936826d49a1651845639e373b3cd8b01a43617b438f5b53b52f32f9136d34c6157f40f270c1854c236e2ed844c3c4f8fd97fd51297973a507a6bd780100000000000100",
+        "output_sha256": "38d681cb30f3b22fa49f4924f4c476108ede902699987b764f78377521f6c697",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "required-100001": {
+      "fixture": {
+        "case": {
+          "artifacts": 1,
+          "inputs": 1,
+          "long_fields": false,
+          "name": "required-100001",
+          "packages": 1,
+          "prior": 0,
+          "required": 100001,
+          "reverse": true
+        },
+        "expected_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "expected_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 77205005,
+          "sha256": "2d75d3823d5703e5ccc08430c1b5cde5792e3d72c8bc5c1547c1f0ee31cbf878"
+        },
+        "workspace_bytes": 3280
+      },
+      "native": {
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "2d75d3823d5703e5ccc08430c1b5cde5792e3d72c8bc5c1547c1f0ee31cbf878",
+          "input_before_sha256": "2d75d3823d5703e5ccc08430c1b5cde5792e3d72c8bc5c1547c1f0ee31cbf878",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+          "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+          "seconds": 0.042597267998644384,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3280
+        }
+      },
+      "not_run": {
+        "direct": "exceeds unchanged upstream Direct 1 MiB extent guard"
+      },
+      "original": {
+        "output_hex": "11991cc8e85e43b47e023de66f787d7c0cca65b4c006dc6264647d1e898a138b7d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53066a0518715aa54ed4be1db636dbfddc1c369f9d2691a4a42640075e11e26316d7dc9682861c68bb08393086a8930368fdecacdead27b9cde44ddec28798b18d14bb6f9eceab890a07a2f4139485c3a8ff12ed5006f53b2ff5fac72a697cb69ad50100000001000000",
+        "output_sha256": "af8717d094bdf9a902015f821033fcf317ab346b2a7d67ed394231c537cb83df",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "seventeen-long": {
+      "fixture": {
+        "case": {
+          "artifacts": 17,
+          "inputs": 17,
+          "long_fields": true,
+          "name": "seventeen-long",
+          "packages": 17,
+          "prior": 0,
+          "required": 17,
+          "reverse": true
+        },
+        "expected_hex": "faa429c709c5b4be58f798f1ff653248353e99b556e409db98addbc4c6114dc37d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306e959e3ee054dcb1f1ac76347053afd4c5893b3cf70c96b353efc4b4b43f897788aaf4ddc48dcd87d36f831a97c7d8892c0755affc74deb6132245e4a62006814cb73e0025fc25a29b69adde7dcbb19bf8ea5b5df172f578bc8363cc791c203b01100000011000000",
+        "expected_sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 62253,
+          "sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27"
+        },
+        "workspace_bytes": 4048
+      },
+      "native": {
+        "direct": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "direct",
+          "business_status": 0,
+          "input_after_sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27",
+          "input_before_sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 193440,
+            "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+          },
+          "output_hex": "faa429c709c5b4be58f798f1ff653248353e99b556e409db98addbc4c6114dc37d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306e959e3ee054dcb1f1ac76347053afd4c5893b3cf70c96b353efc4b4b43f897788aaf4ddc48dcd87d36f831a97c7d8892c0755affc74deb6132245e4a62006814cb73e0025fc25a29b69adde7dcbb19bf8ea5b5df172f578bc8363cc791c203b01100000011000000",
+          "output_sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+          "seconds": 0.014685348000057274,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 4048
+        },
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27",
+          "input_before_sha256": "fd89a4b0f316bb40e6978f316fa66ebf6c84c5e0ba5a10defd64e030ef13bc27",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "faa429c709c5b4be58f798f1ff653248353e99b556e409db98addbc4c6114dc37d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306e959e3ee054dcb1f1ac76347053afd4c5893b3cf70c96b353efc4b4b43f897788aaf4ddc48dcd87d36f831a97c7d8892c0755affc74deb6132245e4a62006814cb73e0025fc25a29b69adde7dcbb19bf8ea5b5df172f578bc8363cc791c203b01100000011000000",
+          "output_sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+          "seconds": 0.015376461000414565,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 4048
+        }
+      },
+      "not_run": {},
+      "original": {
+        "output_hex": "faa429c709c5b4be58f798f1ff653248353e99b556e409db98addbc4c6114dc37d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a5306e959e3ee054dcb1f1ac76347053afd4c5893b3cf70c96b353efc4b4b43f897788aaf4ddc48dcd87d36f831a97c7d8892c0755affc74deb6132245e4a62006814cb73e0025fc25a29b69adde7dcbb19bf8ea5b5df172f578bc8363cc791c203b01100000011000000",
+        "output_sha256": "c3145be17f18731b2204ecde7968d96698079055309a58bea66cc2d39339dbb4",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "two": {
+      "fixture": {
+        "case": {
+          "artifacts": 2,
+          "inputs": 2,
+          "long_fields": false,
+          "name": "two",
+          "packages": 2,
+          "prior": 29,
+          "required": 2,
+          "reverse": true
+        },
+        "expected_hex": "4fd71e15c12c4cbc8261ac558d6c94fb1f5a777f35c620e18bd74fa6bb7cf4d17d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53062fbb67bc6ca7bb944e3d8b5cc12c0a4e91e6c8b056ab6963928e78bb1e99c050038fcf65defb03f0a6353cf0184be98cc041714539bc4e196bc90b87184cfa3bc99ba885301cad54d2657b41bea0cb932953e1ac1944f673e4dacfb5684ba4c40200000002000000",
+        "expected_sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 8583,
+          "sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0"
+        },
+        "workspace_bytes": 3328
+      },
+      "native": {
+        "direct": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "direct",
+          "business_status": 0,
+          "input_after_sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0",
+          "input_before_sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 193440,
+            "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+          },
+          "output_hex": "4fd71e15c12c4cbc8261ac558d6c94fb1f5a777f35c620e18bd74fa6bb7cf4d17d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53062fbb67bc6ca7bb944e3d8b5cc12c0a4e91e6c8b056ab6963928e78bb1e99c050038fcf65defb03f0a6353cf0184be98cc041714539bc4e196bc90b87184cfa3bc99ba885301cad54d2657b41bea0cb932953e1ac1944f673e4dacfb5684ba4c40200000002000000",
+          "output_sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+          "seconds": 0.0006102650004322641,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3328
+        },
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0",
+          "input_before_sha256": "0363e9d16a1ef68fb21822bdd05ab595887ff76a346bf9168c750cb9d58e3ac0",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "4fd71e15c12c4cbc8261ac558d6c94fb1f5a777f35c620e18bd74fa6bb7cf4d17d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53062fbb67bc6ca7bb944e3d8b5cc12c0a4e91e6c8b056ab6963928e78bb1e99c050038fcf65defb03f0a6353cf0184be98cc041714539bc4e196bc90b87184cfa3bc99ba885301cad54d2657b41bea0cb932953e1ac1944f673e4dacfb5684ba4c40200000002000000",
+          "output_sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+          "seconds": 0.0005914040011703037,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 3328
+        }
+      },
+      "not_run": {},
+      "original": {
+        "output_hex": "4fd71e15c12c4cbc8261ac558d6c94fb1f5a777f35c620e18bd74fa6bb7cf4d17d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53062fbb67bc6ca7bb944e3d8b5cc12c0a4e91e6c8b056ab6963928e78bb1e99c050038fcf65defb03f0a6353cf0184be98cc041714539bc4e196bc90b87184cfa3bc99ba885301cad54d2657b41bea0cb932953e1ac1944f673e4dacfb5684ba4c40200000002000000",
+        "output_sha256": "a19b3ebb7cb44804d332f37b79680ea8d1ee979d06f15f296df67f1256456776",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    },
+    "two-fifty-seven": {
+      "fixture": {
+        "case": {
+          "artifacts": 257,
+          "inputs": 257,
+          "long_fields": false,
+          "name": "two-fifty-seven",
+          "packages": 257,
+          "prior": 0,
+          "required": 257,
+          "reverse": true
+        },
+        "expected_hex": "0de534fbef074a50172eb27e616a00088e685fd9ec8754e3f9810bc0ce28fe247d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53063b2662daddc41ab049308ba8a4002a5b353d77aa2030738228aaf050af1672f69d0cd8ee409145ce725acb15f08b471eafd3235545ff33b8f5972babf82109d05a6e01f4188854e4bc90ff2cc8672259d5796875e984194b714c02dc6905eadd0101000001010000",
+        "expected_sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+        "signature_approval": false,
+        "synthetic_builder_declarations": true,
+        "wire": {
+          "bytes": 920973,
+          "sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc"
+        },
+        "workspace_bytes": 15568
+      },
+      "native": {
+        "direct": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "direct",
+          "business_status": 0,
+          "input_after_sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc",
+          "input_before_sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 193440,
+            "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+          },
+          "output_hex": "0de534fbef074a50172eb27e616a00088e685fd9ec8754e3f9810bc0ce28fe247d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53063b2662daddc41ab049308ba8a4002a5b353d77aa2030738228aaf050af1672f69d0cd8ee409145ce725acb15f08b471eafd3235545ff33b8f5972babf82109d05a6e01f4188854e4bc90ff2cc8672259d5796875e984194b714c02dc6905eadd0101000001010000",
+          "output_sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+          "seconds": 0.04561967799963895,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 15568
+        },
+        "selfhost": {
+          "abi_status": 0,
+          "allocation_guards_unchanged": [
+            true,
+            true,
+            true
+          ],
+          "allocation_ranges_disjoint": true,
+          "backend": "selfhost",
+          "business_status": 0,
+          "input_after_sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc",
+          "input_before_sha256": "375901f0c69f35162bd8b848fbc9c6e29870174e208a6fccdecdd7e9d5101dcc",
+          "input_unchanged": true,
+          "library": {
+            "bytes": 181096,
+            "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+          },
+          "output_hex": "0de534fbef074a50172eb27e616a00088e685fd9ec8754e3f9810bc0ce28fe247d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53063b2662daddc41ab049308ba8a4002a5b353d77aa2030738228aaf050af1672f69d0cd8ee409145ce725acb15f08b471eafd3235545ff33b8f5972babf82109d05a6e01f4188854e4bc90ff2cc8672259d5796875e984194b714c02dc6905eadd0101000001010000",
+          "output_sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+          "seconds": 0.058218326998030534,
+          "source": {
+            "bytes": 205890,
+            "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+          },
+          "status_word": 0,
+          "workspace_bytes": 15568
+        }
+      },
+      "not_run": {},
+      "original": {
+        "output_hex": "0de534fbef074a50172eb27e616a00088e685fd9ec8754e3f9810bc0ce28fe247d7375137102aeb0ba44659ace8f9c3800d7b9b1d9578db259e39c88003a53063b2662daddc41ab049308ba8a4002a5b353d77aa2030738228aaf050af1672f69d0cd8ee409145ce725acb15f08b471eafd3235545ff33b8f5972babf82109d05a6e01f4188854e4bc90ff2cc8672259d5796875e984194b714c02dc6905eadd0101000001010000",
+        "output_sha256": "8f2c05b639ee6a54fb889b8f4ff48d4472c4c631f16e4a9552896647e7b0e18d",
+        "reached_original_signature_boundary_once": true,
+        "signature_callback_refused": true
+      },
+      "retained_wire": false,
+      "status": "PASS"
+    }
+  },
+  "complete_original_crate_reference": {
+    "adapter": {
+      "bytes": 7825,
+      "path": "/tmp/cv9-source/hia/platform/release_unsigned_full_v1/reference.rs",
+      "sha256": "fb559a59371126fe286542bc8b006659978910e63fbbf27a31fc8e46056e49b1"
+    },
+    "binary": {
+      "bytes": 5039288,
+      "path": "/tmp/cu-reference02/original-reference",
+      "sha256": "21c7fdf8196552b1862831f2429328a7b3835c07ac8969d31ec847099d546c3c"
+    },
+    "genuine_commit": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+    "library": {
+      "bytes": 2038472,
+      "path": "/tmp/cu-reference02/target/debug/libtrnm_release_bundle.rlib",
+      "sha256": "60a0ee43c4ce563c93a06c1b51e04b8c6366d40e1a744a0e949e95273b36d8b1"
+    },
+    "locked_registry_packages": 157,
+    "original_anchor": "017149cc83a910426d39eda5f1e63e515c7e8e2f",
+    "original_guard_sources": {
+      "hia/platform/auth_delta_candidate/run_signed_h1.py": {
+        "bytes": 10544,
+        "sha256": "1f6da3939168883f361ba1e6e7474bc03c74a96b9a32a78c7770bcd4fb59fb4a"
+      },
+      "hia/tests/test_worker_commitment_hash.py": {
+        "bytes": 25491,
+        "sha256": "d15acf9e51b6504d15cd1f7d1b25d1b1330a12611051d4959b0a30073fca7b0d"
+      }
+    },
+    "path": "/tmp/cu-reference02",
+    "result": {
+      "bytes": 2492,
+      "sha256": "95dd72a1eb10fc317095ceeca5c78b3897f7da791dcc2faac306188620419877"
+    },
+    "rust_commit": "59807616e1fa2540724bfbac14d7976d7e4a3860",
+    "source_inventory": {
+      "bytes": 296491,
+      "sha256": "870457e2caee479cf235eaaec96ef10716ee4ee315b3ae58292a75cb95695c62"
+    },
+    "source_trees": {
+      "config/pon": "00f3fa4911d2e27aa759361dc87c4533efd0963e",
+      "trillionnium": "590c080d68b458b7cfc574ed368bb7bfc271a63c"
+    }
+  },
+  "crate_test_suite_executed": false,
+  "direct_full_domain_qualified": false,
+  "execution_host": {
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "python_binary": {
+      "bytes": 13363368,
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    "system": "Linux"
+  },
+  "full_domain_boundary_cases_executed": true,
+  "large_fixture_policy": "stream one case, compare, then remove its wire",
+  "libraries": {
+    "direct": {
+      "backend": "direct",
+      "build": {
+        "bytes": 21794,
+        "path": "/tmp/cu-native-direct01/build.json",
+        "sha256": "01bd7c428dbda5ca94ca432e801151d7e555071e0c380df4fd78df7991be7124"
+      },
+      "core_sha256": "fae80165faf0593c1de98eb7f0e3889c2f2b0ce4d24ed22389b15d5edce33aa5",
+      "hepta_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "library": {
+        "bytes": 193440,
+        "sha256": "cef92626e5604029699c9cef7f704c65a5a7082a85caca770d6182b1b9d936e0"
+      },
+      "path": "/tmp/cu-native-direct01/unsigned.so",
+      "source": {
+        "bytes": 205890,
+        "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+      },
+      "source_path": "/tmp/cu-native-direct01/release_unsigned_full_v1.hepta"
+    },
+    "selfhost": {
+      "backend": "selfhost",
+      "build": {
+        "bytes": 15115,
+        "path": "/tmp/cu-native-selfhost01/build.json",
+        "sha256": "bb065be5f4652b847da84404d3fea5efab6d57298effbc5dca81b7aedd246201"
+      },
+      "core_sha256": "fae80165faf0593c1de98eb7f0e3889c2f2b0ce4d24ed22389b15d5edce33aa5",
+      "hepta_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+      "library": {
+        "bytes": 181096,
+        "sha256": "c2f4b58274f52213208851eb82915717134f18252a24736761b037db02488ea4"
+      },
+      "path": "/tmp/cu-native-selfhost01/unsigned.so",
+      "source": {
+        "bytes": 205890,
+        "sha256": "69c05ac16f4cd3708f392d4815bb4ca1f71e00f8953a9e2bb745c69db0a566b2"
+      },
+      "source_path": "/tmp/cu-native-selfhost01/release_unsigned_full_v1.hepta"
+    }
+  },
+  "normal_cases_only": true,
+  "production_activation": false,
+  "schema": "trnm.release-unsigned-full-normal-differential.v1",
+  "scripts": {
+    "/tmp/cv9-source/hia/platform/release_unsigned_full_v1/fixtures.py": {
+      "bytes": 9444,
+      "sha256": "b479c26bf114c53f86aa258de900474e825d0032a7b2a1c45c45946def456727"
+    },
+    "/tmp/cv9-source/hia/platform/release_unsigned_full_v1/observe.py": {
+      "bytes": 16519,
+      "sha256": "553fe358a522ce821ca82dab7282085ebaff01bbc82108b97dec2ccf673f6fe9"
+    }
+  },
+  "signature_approval": false,
+  "status": "PASS",
+  "whole_crate_qualified": false
+}

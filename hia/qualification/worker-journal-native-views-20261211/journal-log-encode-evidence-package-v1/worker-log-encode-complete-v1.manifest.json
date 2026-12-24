@@ -1,0 +1,71 @@
+{
+  "all_logical_members_independently_read_back": true,
+  "all_parts_reread_and_ordered_stream_sha256_verified": true,
+  "archive": {
+    "bytes": 34386424,
+    "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a"
+  },
+  "bytes": 34386424,
+  "commands": {
+    "compression": [
+      "xz",
+      "-T2",
+      "-6",
+      "-c"
+    ],
+    "integrity": [
+      "xz",
+      "-t",
+      "/home/qq/trnm-chain-c70609a5/journal-log-encode-evidence-package-v1/worker-log-encode-complete-v1.tar.xz.building"
+    ]
+  },
+  "concatenated_bytes_verified": true,
+  "elapsed_seconds": 25.935477923136204,
+  "encoding": "tar internal hardlinks for byte-identical regular files with equal modes; xz -T2 -6",
+  "excluded": [],
+  "hardlink_members": 234,
+  "maximum_part_bytes": 67108864,
+  "members": 1000,
+  "members_manifest": {
+    "bytes": 28660,
+    "path": "worker-log-encode-complete-v1.members.json.xz",
+    "sha256": "3a80723b90b4ea4a989731382f138c817a01f9c70dff776169ce9559eb4cdb31"
+  },
+  "original_inputs_unchanged_after_packaging": true,
+  "production_activation": false,
+  "readback_method": "Forward-only decoding of every stored payload from reread ordered parts; every internal hardlink matched to an earlier verified payload and its independently hashed original logical file. Symbolic/FIFO fixture entries preserved as metadata.",
+  "regular_bytes": 262249287,
+  "rust_retired": false,
+  "schema": "trnm.complete-evidence-archive.v1",
+  "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a",
+  "source_roots": [
+    "bootstrap-driver.py",
+    "bootstrap-v1-pass",
+    "callsite-inventory",
+    "development-differential",
+    "development-differential-driver.py",
+    "formal-v1-pass",
+    "formal-wrapper-v1.py",
+    "handoff-driver.py",
+    "lane-admission",
+    "lane-driver.py",
+    "original-development-driver.py",
+    "original-development-probe",
+    "package-driver.py",
+    "qualified-handoff",
+    "runtime-records",
+    "strict-packager.py"
+  ],
+  "status": "ARCHIVE_EVERY_MEMBER_READ_BACK",
+  "stored_parts": [
+    {
+      "bytes": 34386424,
+      "path": "worker-log-encode-complete-v1.tar.xz.part-00",
+      "sha256": "2f1da369e879855f0191ee04035fb0bc4d3a40691f4d947443d2fd9c6b1d341a"
+    }
+  ],
+  "unique_regular_payloads": 543,
+  "whole_chain_native": false,
+  "xz_integrity_test_passed": true,
+  "xz_version": "xz (XZ Utils) 5.8.3"
+}

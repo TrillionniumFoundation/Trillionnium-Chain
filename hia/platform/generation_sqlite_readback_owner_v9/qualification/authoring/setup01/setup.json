@@ -1,0 +1,99 @@
+{
+  "bound_sources": 76,
+  "head": "889c57071fff1c1a124d4aa51583f34b6496cf4d",
+  "new_files": {
+    "hia/platform/generation_sqlite_readback_owner_v9/README.md": {
+      "bytes": 6152,
+      "sha256": "7f7798e5447d69bd54324c50a07df1103198ba6189789802289381ec4554a595"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/api.h": {
+      "bytes": 887,
+      "sha256": "715f5e78340a01312b2b71626a6f46d746c68454c6b8a3b8e2673ed02aafda2c"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_carrier.py": {
+      "bytes": 4763,
+      "sha256": "63bf94614764579f1a8cf1f8ae7564226c408c4fd79f653af530a055b27f9382"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/authoring/generate_owner.py": {
+      "bytes": 8599,
+      "sha256": "8c3bf06d9f606866667320cd9b21c2f2e0c59ef7d59c2cdec6fb10b2209b331c"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/binding.json": {
+      "bytes": 16549,
+      "sha256": "9d5cd731090fb13b309eff932ac541f0e5cc63e09f69f82a51060c6e02f356ba"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/binding.py": {
+      "bytes": 3003,
+      "sha256": "2205979e6325e256fb51eced05da40dc49355756480034566cce26525f70a3c3"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/build.py": {
+      "bytes": 11443,
+      "sha256": "2a4638811aad66468567404b96b167a6cffcd4d3af2963b1be5ea26f51298191"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/carrier_emitter.hepta": {
+      "bytes": 38165,
+      "sha256": "b564e76edc1f52d6e25717e453e428316cd047088df88e0da8345778c7ec6e9a"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/carrier_linux_x64.S": {
+      "bytes": 7306,
+      "sha256": "720435abc3d006d710d34d315fbb03ce518a30ac3173b7ead3e0cdd03336953f"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/carrier_observed_emitter.hepta": {
+      "bytes": 40947,
+      "sha256": "7d739c6a7b0fd9be7c58632768b52c86a051279d4ed06a7f287325cdf18dbdf0"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/component-fragment.json": {
+      "bytes": 3703,
+      "sha256": "69717b5427570173fad62b9983758227cdfa7c8a5d49914eccdcf46b798e6c93"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/emission.py": {
+      "bytes": 4971,
+      "sha256": "464c65aa568cbb1c892e3f7bf124f7d943661005b443437c40d87c792fd2ebfe"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/emit_host.py": {
+      "bytes": 2553,
+      "sha256": "bfbde9a3e8b7320a4c6fc1999b5a38a09da188186daafffd8e744d9781ea06e7"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/exports.map": {
+      "bytes": 65,
+      "sha256": "6d90686466d724bb597f80c87e441679fa1089a1efd835ac158724140610debe"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/fixture_host.py": {
+      "bytes": 3141,
+      "sha256": "d04e775611b235e6318c1f9f1b5c7c60488da8d0d4caa07e4c7a0d6387a1e6ff"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/layout.json": {
+      "bytes": 971,
+      "sha256": "e8fe1ab5657e5adc722a540e67680fbef9adcc0844ef47131eda64142ef4d452"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/link_readback.py": {
+      "bytes": 4156,
+      "sha256": "4c6c9f09048bc7c1f7ddecc01c51154bcf6ae2fb33173e84277ceac37f8a37e8"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/owner.hepta": {
+      "bytes": 24731,
+      "sha256": "9d2c83073847d40791aef81f204db1643ef87dd3b6bef34c62dff645ceb52cb3"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/qualify.py": {
+      "bytes": 17897,
+      "sha256": "b164da8cc49ca523054071510f1849808edb46beb4aff4f136259fa3a96cd05a"
+    },
+    "hia/platform/generation_sqlite_readback_owner_v9/wire.py": {
+      "bytes": 957,
+      "sha256": "25fd779d6016767c04c66912a5714cdf33031112354352a05e56eeef5366a875"
+    },
+    "hia/tests/test_settlement_generation_sqlite_readback_owner_v9.py": {
+      "bytes": 1122,
+      "sha256": "230678b20e63e69042539e3743485a3b0ca4784e6fcbfbc97300225d20215102"
+    }
+  },
+  "original_sources_git_exact": true,
+  "private_components": {
+    "bytes": 1032922,
+    "sha256": "e188844c23609ad7ad9071b59e965c3c7bdaec118ce64feeec84f752de9b036a"
+  },
+  "public_reference_head_unchanged": true,
+  "root": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "state": "AUTHORING_AND_BINDING_PASS_NOT_NATIVE_VERIFIED",
+  "v8_exact_sealed_sources": true
+}

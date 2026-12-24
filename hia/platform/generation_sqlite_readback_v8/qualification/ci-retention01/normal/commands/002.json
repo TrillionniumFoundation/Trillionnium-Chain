@@ -1,0 +1,36 @@
+{
+  "argv": [
+    "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7/trillionnium/Cargo.toml",
+    "--target-dir",
+    "/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp/trnm-general-c-trnm-service-settlement-babhll7z",
+    "-p",
+    "trnm-service-settlement",
+    "--message-format=json"
+  ],
+  "cwd": "/var/tmp/trnm-hia-8163ac.7orqat23/Trillionnium-Chain-v7",
+  "returncode": 0,
+  "seconds": 10.560603573918343,
+  "selected_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_HOME": "/var/tmp/trnm-hia-8163ac.7orqat23/cargo-home",
+    "RUSTC": "/var/tmp/trnm-hia-8163ac.7orqat23/rust/prefix/bin/rustc",
+    "TMPDIR": "/var/tmp/trnm-hia-8163ac.7orqat23/builds/tmp"
+  },
+  "stderr": {
+    "bytes": 2256,
+    "sha256": "1268ba785b6b92ae6e19277fc2aaba62c013b8260920eb3061554757a71bce16"
+  },
+  "stderr_path": "commands/002.stderr.raw",
+  "stdout": {
+    "bytes": 71202,
+    "sha256": "8242451d5f06c65b14b16cd1324eef7732219393e009b0f8882ea26cff165380"
+  },
+  "stdout_path": "commands/002.stdout.raw",
+  "timed_out": false,
+  "timeout_seconds": 160
+}

@@ -1,0 +1,36 @@
+{
+  "schema": "trnm.remote808.journal-parent-native-failure-observation-runtime-recovery.v1",
+  "job_id": "1a2a44ce157-d253-1517a",
+  "status_request": {
+    "host": "desktop",
+    "job_id": "1a2a44ce157-d253-1517a"
+  },
+  "status_response_text": [
+    "{\n  \"at_unix_ms\": 1798052839474,\n  \"audit_recorded\": true,\n  \"automatic_retry\": false,\n  \"cancelled\": false,\n  \"exit_code\": 0,\n  \"job_id\": \"1a2a44ce157-d253-1517a\",\n  \"launch_nonce\": \"b81f11e17420326426fba070bb5e489f\",\n  \"log_bytes\": {\n    \"stderr\": {\n      \"seen\": 0,\n      \"stored\": 0\n    },\n    \"stdout\": {\n      \"seen\": 236,\n      \"stored\": 236\n    }\n  },\n  \"log_errors\": {\n    \"stderr\": null,\n    \"stdout\": null\n  },\n  \"log_synced\": {\n    \"stderr\": true,\n    \"stdout\": true\n  },\n  \"log_truncated\": {\n    \"stderr\": false,\n    \"stdout\": false\n  },\n  \"output_complete\": true,\n  \"output_durable\": true,\n  \"state\": \"succeeded\",\n  \"terminal_publication_confirmed\": true,\n  \"terminal_publication_protocol\": 1,\n  \"timed_out\": false\n}"
+  ],
+  "read_request": {
+    "host": "desktop",
+    "job_id": "1a2a44ce157-d253-1517a",
+    "limit": 16384
+  },
+  "read_response_text": [
+    "{\n  \"audit_recorded\": true,\n  \"job_id\": \"1a2a44ce157-d253-1517a\",\n  \"stderr\": {\n    \"bytes_hex\": \"\",\n    \"eof\": true,\n    \"next_offset\": 0,\n    \"offset\": 0,\n    \"size\": 0,\n    \"text\": \"\"\n  },\n  \"stdout\": {\n    \"bytes_hex\": \"7b226964656e74697479223a207b226279746573223a2033323931382c2022736861323536223a202236353037633436353733666162623239633138623137313430336633626132616537626630613033303664343631333736663166346135326461356338396166227d2c202270617468223a20222f686f6d652f7169616e2d71692f636861696e2d6869612d393133622d63757272656e742d636f6e76657267656e63652d6a6f75726e616c2d706172656e742d6e61746976652d64657369676e2d72312f6661696c7572652d6f62736572766174696f6e2d72312f726573756c742e6a736f6e227d0a\",\n    \"eof\": true,\n    \"next_offset\": 236,\n    \"offset\": 0,\n    \"size\": 236,\n    \"text\": \"{\\\"identity\\\": {\\\"bytes\\\": 32918, \\\"sha256\\\": \\\"6507c46573fabb29c18b171403f3ba2ae7bf0a0306d461376f1f4a52da5c89af\\\"}, \\\"path\\\": \\\"/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r1/result.json\\\"}\\n\"\n  }\n}"
+  ],
+  "observation": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-design-r1/failure-observation-r1/result.json",
+    "identity": {
+      "bytes": 32918,
+      "sha256": "6507c46573fabb29c18b171403f3ba2ae7bf0a0306d461376f1f4a52da5c89af"
+    }
+  },
+  "original_native_failure": {
+    "path": "/home/qian-qi/chain-hia-913b-current-convergence-journal-parent-native-r1/result.json",
+    "identity": {
+      "bytes": 25211,
+      "sha256": "f2f8926226b8df3956c2a64ef1c387279b7459b79163b1162ecb0cba7a47b4cc"
+    }
+  },
+  "new_execution_performed_during_recovery": false,
+  "recovered_from_immutable_original_job": true,
+  "original_launch_response_reconstructed": false
+}

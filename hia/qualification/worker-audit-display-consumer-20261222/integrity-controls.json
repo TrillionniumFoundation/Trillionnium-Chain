@@ -1,0 +1,1744 @@
+{
+  "baselines": {
+    "default": {
+      "artifact": {
+        "bytes": 5319688,
+        "sha256": "0b625553994d24d9b3cb759cc5fb2753722df623c71427b357caeac22b4a3287"
+      },
+      "artifact_role": "ordinary",
+      "objects": [],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "selected": false
+    },
+    "ordinary": {
+      "artifact": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 2454237,
+            "got_address": 3880840,
+            "plt_address": 3741984,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 2454297,
+            "symbol": "wnow_millis_hia",
+            "target_address": 2454400
+          },
+          {
+            "call_address": 2454341,
+            "got_address": 3880832,
+            "plt_address": 3741968,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 990320,
+              "file_bytes": 2751680,
+              "file_offset": 986224,
+              "flags": "R-X",
+              "memory_bytes": 2751680
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 2454166
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 990320,
+              "file_bytes": 2751680,
+              "file_offset": 986224,
+              "flags": "R-X",
+              "memory_bytes": 2751680
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 2454400
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "objects": [
+        {
+          "code": {
+            "bytes": 15678,
+            "sha256": "f82d2db068ecea273b33e53562fe273ebc32fa7723602622496eaa15392241d3"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_model_output_hia_v1",
+          "text_address": 2217472
+        },
+        {
+          "code": {
+            "bytes": 35601,
+            "sha256": "2ad4b0dffea6c8fba0f301ef6265eb6cf3bc6ab4b1a501fba106b35a50d4465b"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_assigned_eligibility_hia_v1",
+          "text_address": 2233152
+        },
+        {
+          "code": {
+            "bytes": 28283,
+            "sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_workflow_templates_hia_v1",
+          "text_address": 2268768
+        },
+        {
+          "code": {
+            "bytes": 18632,
+            "sha256": "339cdb318bf734e5ff0438ab340eaeda868d3984c023035aa1a7c9a795e0baa5"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_error_truncate_hia_v2",
+          "text_address": 2297056
+        },
+        {
+          "code": {
+            "bytes": 2142,
+            "sha256": "9e5ada532e07fbe4ed62c49c4a173d8d57d99cb8328254e74561aa48b0a8bb00"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_ack_flush_verdict_hia_v1",
+          "text_address": 2315696
+        },
+        {
+          "code": {
+            "bytes": 20048,
+            "sha256": "1177db2c4945c0f70a494c50d8572d2148f8ceb51348de31156a1847074c32dc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_terminal_strip_hia_v1",
+          "text_address": 2317840
+        },
+        {
+          "code": {
+            "bytes": 25111,
+            "sha256": "be9094018c733b8cfdc753a75bd6db6efbdb41c569c5ae405714eec4ebec858a"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_retry_config_hia_v2",
+          "text_address": 2337888
+        },
+        {
+          "code": {
+            "bytes": 6285,
+            "sha256": "910fbf2fe9302db8a11cc87223e93134ae4aff27611078c0a20ceb54b6e355f2"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_attempt_transition_hia_v1",
+          "text_address": 2363008
+        },
+        {
+          "code": {
+            "bytes": 10451,
+            "sha256": "726813eb8b77939d32030e8d4e7d622bad1807d27410e89647835ab2445e6833"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_hia_v1",
+          "text_address": 2369296
+        },
+        {
+          "code": {
+            "bytes": 5195,
+            "sha256": "791894032e96b85765ce8721606d09732404d45762239e5b2f8802fdc9dbca30"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_llm_attempt_transition_hia_v1",
+          "text_address": 2379760
+        },
+        {
+          "code": {
+            "bytes": 13360,
+            "sha256": "0dd61bfe3a7711e9ff915df5fd7bb204c04c6f5a5caf192f01c63b8d9a85ddbc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_table_tokens_hia_v1",
+          "text_address": 2384960
+        },
+        {
+          "code": {
+            "bytes": 5735,
+            "sha256": "89de90d51c00dbc44234c674c45cfd9a9950f33124e12da45ea979002ab2f8a6"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_cell_fragment_hia_v1",
+          "text_address": 2398320
+        },
+        {
+          "code": {
+            "bytes": 9639,
+            "sha256": "48a4066efd3aca42d5bf9b395a4a051e6b57622effea790532938f8a3e240d88"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_fragment_hia_v1",
+          "text_address": 2404064
+        },
+        {
+          "code": {
+            "bytes": 15263,
+            "sha256": "1670966f00bee573a44dad2327517ad1465633d06fe424314dc3ca0e34cc3b4f"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_select_hia_v1",
+          "text_address": 2413712
+        },
+        {
+          "code": {
+            "bytes": 25190,
+            "sha256": "65d6a7384bce66a37422e78acc1d740d6a87776f6e7518e72fe1d10fab649168"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 990320,
+            "file_bytes": 2751680,
+            "file_offset": 986224,
+            "flags": "R-X",
+            "memory_bytes": 2751680
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_display_labels_hia_v1",
+          "text_address": 2428976
+        }
+      ],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "retained_test_only_symbols": [],
+      "selected": true
+    },
+    "retained-policy-fixture": {
+      "artifact": {
+        "bytes": 7140792,
+        "sha256": "b53af90ebcfcb237db0b4b33ec2db6049803b77a9a75a4036e5e58fb1d8c5aa3"
+      },
+      "artifact_role": "ordinary",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 4363309,
+            "got_address": 5173648,
+            "plt_address": 4907152,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 4363369,
+            "symbol": "wnow_millis_hia",
+            "target_address": 4363472
+          },
+          {
+            "call_address": 4363413,
+            "got_address": 5173640,
+            "plt_address": 4907136,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1291424,
+              "file_bytes": 3615744,
+              "file_offset": 1287328,
+              "flags": "R-X",
+              "memory_bytes": 3615744
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 4363238
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1291424,
+              "file_bytes": 3615744,
+              "file_offset": 1287328,
+              "flags": "R-X",
+              "memory_bytes": 3615744
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 4363472
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "objects": [
+        {
+          "code": {
+            "bytes": 15678,
+            "sha256": "f82d2db068ecea273b33e53562fe273ebc32fa7723602622496eaa15392241d3"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_model_output_hia_v1",
+          "text_address": 4122480
+        },
+        {
+          "code": {
+            "bytes": 35601,
+            "sha256": "2ad4b0dffea6c8fba0f301ef6265eb6cf3bc6ab4b1a501fba106b35a50d4465b"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_assigned_eligibility_hia_v1",
+          "text_address": 4138160
+        },
+        {
+          "code": {
+            "bytes": 4051,
+            "sha256": "9f831b6427a91fb3330bc00f768d33feeef4dfd4c061066bddf77569b652d9db"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": false,
+          "symbol": "trnm_worker_adapter_retry_policy_hia_v1",
+          "text_address": 4173776
+        },
+        {
+          "code": {
+            "bytes": 28283,
+            "sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_workflow_templates_hia_v1",
+          "text_address": 4177840
+        },
+        {
+          "code": {
+            "bytes": 18632,
+            "sha256": "339cdb318bf734e5ff0438ab340eaeda868d3984c023035aa1a7c9a795e0baa5"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_error_truncate_hia_v2",
+          "text_address": 4206128
+        },
+        {
+          "code": {
+            "bytes": 2142,
+            "sha256": "9e5ada532e07fbe4ed62c49c4a173d8d57d99cb8328254e74561aa48b0a8bb00"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_ack_flush_verdict_hia_v1",
+          "text_address": 4224768
+        },
+        {
+          "code": {
+            "bytes": 20048,
+            "sha256": "1177db2c4945c0f70a494c50d8572d2148f8ceb51348de31156a1847074c32dc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_terminal_strip_hia_v1",
+          "text_address": 4226912
+        },
+        {
+          "code": {
+            "bytes": 25111,
+            "sha256": "be9094018c733b8cfdc753a75bd6db6efbdb41c569c5ae405714eec4ebec858a"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_retry_config_hia_v2",
+          "text_address": 4246960
+        },
+        {
+          "code": {
+            "bytes": 6285,
+            "sha256": "910fbf2fe9302db8a11cc87223e93134ae4aff27611078c0a20ceb54b6e355f2"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_attempt_transition_hia_v1",
+          "text_address": 4272080
+        },
+        {
+          "code": {
+            "bytes": 10451,
+            "sha256": "726813eb8b77939d32030e8d4e7d622bad1807d27410e89647835ab2445e6833"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_hia_v1",
+          "text_address": 4278368
+        },
+        {
+          "code": {
+            "bytes": 5195,
+            "sha256": "791894032e96b85765ce8721606d09732404d45762239e5b2f8802fdc9dbca30"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_llm_attempt_transition_hia_v1",
+          "text_address": 4288832
+        },
+        {
+          "code": {
+            "bytes": 13360,
+            "sha256": "0dd61bfe3a7711e9ff915df5fd7bb204c04c6f5a5caf192f01c63b8d9a85ddbc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_table_tokens_hia_v1",
+          "text_address": 4294032
+        },
+        {
+          "code": {
+            "bytes": 5735,
+            "sha256": "89de90d51c00dbc44234c674c45cfd9a9950f33124e12da45ea979002ab2f8a6"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_cell_fragment_hia_v1",
+          "text_address": 4307392
+        },
+        {
+          "code": {
+            "bytes": 9639,
+            "sha256": "48a4066efd3aca42d5bf9b395a4a051e6b57622effea790532938f8a3e240d88"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_fragment_hia_v1",
+          "text_address": 4313136
+        },
+        {
+          "code": {
+            "bytes": 15263,
+            "sha256": "1670966f00bee573a44dad2327517ad1465633d06fe424314dc3ca0e34cc3b4f"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_select_hia_v1",
+          "text_address": 4322784
+        },
+        {
+          "code": {
+            "bytes": 25190,
+            "sha256": "65d6a7384bce66a37422e78acc1d740d6a87776f6e7518e72fe1d10fab649168"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_display_labels_hia_v1",
+          "text_address": 4338048
+        }
+      ],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "retained_test_only_symbols": [
+        "trnm_worker_adapter_retry_policy_hia_v1"
+      ],
+      "selected": true
+    },
+    "unit-test": {
+      "artifact": {
+        "bytes": 7140792,
+        "sha256": "b53af90ebcfcb237db0b4b33ec2db6049803b77a9a75a4036e5e58fb1d8c5aa3"
+      },
+      "artifact_role": "unit-test",
+      "clock": {
+        "calls": [
+          {
+            "call_address": 4363309,
+            "got_address": 5173648,
+            "plt_address": 4907152,
+            "relocation_type": 7,
+            "symbol": "clock_gettime"
+          },
+          {
+            "call_address": 4363369,
+            "symbol": "wnow_millis_hia",
+            "target_address": 4363472
+          },
+          {
+            "call_address": 4363413,
+            "got_address": 5173640,
+            "plt_address": 4907136,
+            "relocation_type": 7,
+            "symbol": "__errno_location"
+          }
+        ],
+        "full_genuine_conversion_text": true,
+        "objects": [
+          {
+            "code": {
+              "bytes": 228,
+              "sha256": "8293828098d87b4cb766fb1123929b26e18901b7109bfd2ab8c890c893365dd1"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1291424,
+              "file_bytes": 3615744,
+              "file_offset": 1287328,
+              "flags": "R-X",
+              "memory_bytes": 3615744
+            },
+            "relocation_slots": [
+              {
+                "addend": -4,
+                "offset": 72,
+                "symbol": "clock_gettime",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 132,
+                "symbol": "wnow_millis_hia",
+                "type": 4
+              },
+              {
+                "addend": -4,
+                "offset": 176,
+                "symbol": "__errno_location",
+                "type": 4
+              }
+            ],
+            "role": "clock_platform",
+            "symbol": "trnm_worker_now_ms_v1",
+            "text_address": 4363238
+          },
+          {
+            "code": {
+              "bytes": 6709,
+              "sha256": "691d7d4ea6932b2d0893fb3564095dc712f6f7a80c9ad1fdae299165a4c6f03a"
+            },
+            "complete_native_object": true,
+            "load_segment": {
+              "address": 1291424,
+              "file_bytes": 3615744,
+              "file_offset": 1287328,
+              "flags": "R-X",
+              "memory_bytes": 3615744
+            },
+            "relocation_slots": [],
+            "role": "clock_millis",
+            "symbol": "wnow_millis_hia",
+            "text_address": 4363472
+          }
+        ],
+        "undeclared_instruction_changes": false
+      },
+      "objects": [
+        {
+          "code": {
+            "bytes": 15678,
+            "sha256": "f82d2db068ecea273b33e53562fe273ebc32fa7723602622496eaa15392241d3"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_model_output_hia_v1",
+          "text_address": 4122480
+        },
+        {
+          "code": {
+            "bytes": 35601,
+            "sha256": "2ad4b0dffea6c8fba0f301ef6265eb6cf3bc6ab4b1a501fba106b35a50d4465b"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_assigned_eligibility_hia_v1",
+          "text_address": 4138160
+        },
+        {
+          "code": {
+            "bytes": 4051,
+            "sha256": "9f831b6427a91fb3330bc00f768d33feeef4dfd4c061066bddf77569b652d9db"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_retry_policy_hia_v1",
+          "text_address": 4173776
+        },
+        {
+          "code": {
+            "bytes": 28283,
+            "sha256": "dc9856da142ad9388a9c3ba95917e078fcca4a89b6523786fffe98ee3233ee92"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_workflow_templates_hia_v1",
+          "text_address": 4177840
+        },
+        {
+          "code": {
+            "bytes": 18632,
+            "sha256": "339cdb318bf734e5ff0438ab340eaeda868d3984c023035aa1a7c9a795e0baa5"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_error_truncate_hia_v2",
+          "text_address": 4206128
+        },
+        {
+          "code": {
+            "bytes": 2142,
+            "sha256": "9e5ada532e07fbe4ed62c49c4a173d8d57d99cb8328254e74561aa48b0a8bb00"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_ack_flush_verdict_hia_v1",
+          "text_address": 4224768
+        },
+        {
+          "code": {
+            "bytes": 20048,
+            "sha256": "1177db2c4945c0f70a494c50d8572d2148f8ceb51348de31156a1847074c32dc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_terminal_strip_hia_v1",
+          "text_address": 4226912
+        },
+        {
+          "code": {
+            "bytes": 25111,
+            "sha256": "be9094018c733b8cfdc753a75bd6db6efbdb41c569c5ae405714eec4ebec858a"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_retry_config_hia_v2",
+          "text_address": 4246960
+        },
+        {
+          "code": {
+            "bytes": 6285,
+            "sha256": "910fbf2fe9302db8a11cc87223e93134ae4aff27611078c0a20ceb54b6e355f2"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_adapter_attempt_transition_hia_v1",
+          "text_address": 4272080
+        },
+        {
+          "code": {
+            "bytes": 10451,
+            "sha256": "726813eb8b77939d32030e8d4e7d622bad1807d27410e89647835ab2445e6833"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_hia_v1",
+          "text_address": 4278368
+        },
+        {
+          "code": {
+            "bytes": 5195,
+            "sha256": "791894032e96b85765ce8721606d09732404d45762239e5b2f8802fdc9dbca30"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_llm_attempt_transition_hia_v1",
+          "text_address": 4288832
+        },
+        {
+          "code": {
+            "bytes": 13360,
+            "sha256": "0dd61bfe3a7711e9ff915df5fd7bb204c04c6f5a5caf192f01c63b8d9a85ddbc"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_table_tokens_hia_v1",
+          "text_address": 4294032
+        },
+        {
+          "code": {
+            "bytes": 5735,
+            "sha256": "89de90d51c00dbc44234c674c45cfd9a9950f33124e12da45ea979002ab2f8a6"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_cell_fragment_hia_v1",
+          "text_address": 4307392
+        },
+        {
+          "code": {
+            "bytes": 9639,
+            "sha256": "48a4066efd3aca42d5bf9b395a4a051e6b57622effea790532938f8a3e240d88"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_reputation_fragment_hia_v1",
+          "text_address": 4313136
+        },
+        {
+          "code": {
+            "bytes": 15263,
+            "sha256": "1670966f00bee573a44dad2327517ad1465633d06fe424314dc3ca0e34cc3b4f"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_select_hia_v1",
+          "text_address": 4322784
+        },
+        {
+          "code": {
+            "bytes": 25190,
+            "sha256": "65d6a7384bce66a37422e78acc1d740d6a87776f6e7518e72fe1d10fab649168"
+          },
+          "complete_native_object": true,
+          "load_segment": {
+            "address": 1291424,
+            "file_bytes": 3615744,
+            "file_offset": 1287328,
+            "flags": "R-X",
+            "memory_bytes": 3615744
+          },
+          "required_for_artifact_role": true,
+          "symbol": "trnm_worker_audit_display_labels_hia_v1",
+          "text_address": 4338048
+        }
+      ],
+      "required_symbols": [
+        "trnm_worker_ack_flush_verdict_hia_v1",
+        "trnm_worker_adapter_attempt_transition_hia_v1",
+        "trnm_worker_adapter_error_truncate_hia_v2",
+        "trnm_worker_adapter_retry_config_hia_v2",
+        "trnm_worker_adapter_retry_policy_hia_v1",
+        "trnm_worker_adapter_terminal_strip_hia_v1",
+        "trnm_worker_assigned_eligibility_hia_v1",
+        "trnm_worker_audit_cell_fragment_hia_v1",
+        "trnm_worker_audit_display_labels_hia_v1",
+        "trnm_worker_audit_reputation_fragment_hia_v1",
+        "trnm_worker_audit_reputation_hia_v1",
+        "trnm_worker_audit_select_hia_v1",
+        "trnm_worker_audit_table_tokens_hia_v1",
+        "trnm_worker_llm_attempt_transition_hia_v1",
+        "trnm_worker_model_output_hia_v1",
+        "trnm_worker_workflow_templates_hia_v1"
+      ],
+      "retained_test_only_symbols": [],
+      "selected": true
+    }
+  },
+  "inputs_unchanged": true,
+  "mutated_images_executed": false,
+  "refusals": [
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_ack_flush_verdict_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "24675d178cd7d01a51b3ff47c01a1873f6e037c61a5ed8365bbf6335595194ff"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "4b520c00",
+        "offset": 4163928
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_adapter_attempt_transition_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "a6e28b9c8ceced34b1223ce2b3a40b47a91230177e762ebb0b6ff9f7d39f802f"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "fca50c00",
+        "offset": 4168200
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_adapter_error_truncate_hia_v2",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "c3498bec84e177dc25da58679c21a0090b19a4126eb8ad7ee406d0c683a180ed"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "3ca70c00",
+        "offset": 4168320
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_adapter_retry_config_hia_v2",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "e7e7efd7c65e9228ad31d86d610df897decdfc1ec90ce2462e0b989bf87af2cf"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "8b920c00",
+        "offset": 4167192
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_adapter_terminal_strip_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "5e017d72457b686a5d9a48faef075a4e4a7643990cf7915e20a28e0958e3213b"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "1c1d0c00",
+        "offset": 4161840
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_assigned_eligibility_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "9bb0b325597fa0cf1f46aa65b2c511822b11dc98085fcd3624287532c1dab002"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "f8290c00",
+        "offset": 4162464
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_cell_fragment_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "34cd69780209bac0ab8e7eefd4e22af0c7c32df5106658dd02e6486dcf36b74f"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "ce8d0c00",
+        "offset": 4166784
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_display_labels_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "2f987857ac7f0f93233279b00c44d1e1c1586db4493572fb6079f77b0f2d6ec1"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "58a60c00",
+        "offset": 4168248
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_reputation_fragment_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "f798059e19106eaa0f5efa23c6630e329496bae0e9466ff837945dacdd1a5215"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "33910c00",
+        "offset": 4167048
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_reputation_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "4c295bff74b8ebf4ac67909b6e5e05bc2cb0209084f6ccde28152bcfcbd9b004"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "b3920c00",
+        "offset": 4167216
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_select_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "827730c0dc985e135ef2918d1b9a9b59e6d74c04c798e5dc466d5cf3cd8da38c"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "aa110c00",
+        "offset": 4161240
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_audit_table_tokens_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "cc542f77658ee170bbed2fc80d72dec46e3e74293657d08d41121a600817121f"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "f58d0c00",
+        "offset": 4166808
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_llm_attempt_transition_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "a808f10b8e22b3af7d1d07b8694fccaa3073a404c11b8a7c43ec2921ceefca65"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "a4a50c00",
+        "offset": 4168152
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_model_output_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "eb09027feaf8fe03771a1c6c09ccb33341435ba545e4a073b03565a94e1fe0a1"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "9f230c00",
+        "offset": 4162080
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-missing-trnm_worker_workflow_templates_hia_v1",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "3e0d958c6dd61bc91d21a301693804968381ed4f2bbf02d7c2265ccaeebdb1c2"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "a75b0c00",
+        "offset": 4164432
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "unit-test",
+      "case": "unit-test-missing-retained-policy",
+      "diagnostic": "Worker decisions entry is absent or duplicated",
+      "mutated_identity": {
+        "bytes": 7140792,
+        "sha256": "13cf3cf1a914b4302e1f452e3cecb4c7967bbb2a900c2179f951aa77cebe3558"
+      },
+      "original": "unit-test",
+      "original_identity": {
+        "bytes": 7140792,
+        "sha256": "b53af90ebcfcb237db0b4b33ec2db6049803b77a9a75a4036e5e58fb1d8c5aa3"
+      },
+      "patch": {
+        "after_hex": "00000000",
+        "before_hex": "72881500",
+        "offset": 5602400
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-llm-text-drift",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "2c5736fd2e6bdd14dd472fb3e7b13a5b4c7a4e04e9483cc506978ceb8eda71be"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2380858
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-markdown-text-drift-trnm_worker_audit_table_tokens_hia_v1",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "422e3e74d44b6019a905493cfe925615ab50099cb73bc2377dbf7ce601d346a5"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2394223
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-markdown-text-drift-trnm_worker_audit_cell_fragment_hia_v1",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "d117feb41e37a5280c10630e060c85a2dcbaf2417ddc978baed1c23f4aa04aad"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2399958
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-markdown-text-drift-trnm_worker_audit_reputation_fragment_hia_v1",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "32edc8755b7f390974d13c941ec8335e8eea6a8e02105fc76b7b89ad083b5c52"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2409606
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-selection-text-drift",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "40de5ab08655a0c9485a097a848fd955592d6cd94c0ecc9c54c6b82585935344"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2424878
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-complete-display-text-drift",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "ae5ae8b5954244098f700ba6cd487331ad78967667477e9901acfdc47b8772f1"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 2450069
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "optional-retained-policy-text-drift",
+      "diagnostic": "Worker consumer changed the complete native decision text",
+      "mutated_identity": {
+        "bytes": 7140792,
+        "sha256": "de75d1a06d94b506410ec9a259e17b0d497f07b45e45b5695c5c5b04ef021faf"
+      },
+      "original": "unit-test",
+      "original_identity": {
+        "bytes": 7140792,
+        "sha256": "b53af90ebcfcb237db0b4b33ec2db6049803b77a9a75a4036e5e58fb1d8c5aa3"
+      },
+      "patch": {
+        "after_hex": "c2",
+        "before_hex": "c3",
+        "offset": 4173730
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "ordinary-executable-mapping-drift",
+      "diagnostic": "Native decision text differs from the actual executable segment mapping",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "c86dd7d5195414cc4a99e10bf3a7ac7ae2bacb519c9935cc8e57b683060907e6"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": {
+        "after_hex": "701c0f0000000000",
+        "before_hex": "700c0f0000000000",
+        "offset": 240
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "default-forbids-trnm_worker_adapter_retry_policy_hia_v1",
+      "diagnostic": "Default Worker contains a selected decision or clock owner",
+      "mutated_identity": {
+        "bytes": 5319688,
+        "sha256": "a807cf1721e58a343964b28a1985eb32c4782c67652e315afa3453e2a2fb8f87"
+      },
+      "original": "default",
+      "original_identity": {
+        "bytes": 5319688,
+        "sha256": "0b625553994d24d9b3cb759cc5fb2753722df623c71427b357caeac22b4a3287"
+      },
+      "patch": {
+        "after_hex": "74726e6d5f776f726b65725f616461707465725f72657472795f706f6c6963795f6869615f763100",
+        "before_hex": "74726e6d5f776f726b65725f6167656e742e396236363062396163613162353834322d6367752e30",
+        "offset": 3934914
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "default-forbids-trnm_worker_llm_attempt_transition_hia_v1",
+      "diagnostic": "Default Worker contains a selected decision or clock owner",
+      "mutated_identity": {
+        "bytes": 5319688,
+        "sha256": "ed2fd5a9b9a6272908b3856df82b8cfb1cec1b3536a163b832e3338fecc0211c"
+      },
+      "original": "default",
+      "original_identity": {
+        "bytes": 5319688,
+        "sha256": "0b625553994d24d9b3cb759cc5fb2753722df623c71427b357caeac22b4a3287"
+      },
+      "patch": {
+        "after_hex": "74726e6d5f776f726b65725f6c6c6d5f617474656d70745f7472616e736974696f6e5f6869615f763100",
+        "before_hex": "74726e6d5f776f726b65725f6167656e742e396236363062396163613162353834322d6367752e303000",
+        "offset": 3934914
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "default-forbids-trnm_worker_audit_select_hia_v1",
+      "diagnostic": "Default Worker contains a selected decision or clock owner",
+      "mutated_identity": {
+        "bytes": 5319688,
+        "sha256": "e111f74bdfd8a914068aa6ddaf7495894eb798ff2f47de1cbc15bd442c64a23e"
+      },
+      "original": "default",
+      "original_identity": {
+        "bytes": 5319688,
+        "sha256": "0b625553994d24d9b3cb759cc5fb2753722df623c71427b357caeac22b4a3287"
+      },
+      "patch": {
+        "after_hex": "74726e6d5f776f726b65725f61756469745f73656c6563745f6869615f763100",
+        "before_hex": "5f5f646f5f676c6f62616c5f64746f72735f6175785f66696e695f6172726179",
+        "offset": 3934832
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "ordinary",
+      "case": "default-forbids-trnm_worker_audit_display_labels_hia_v1",
+      "diagnostic": "Default Worker contains a selected decision or clock owner",
+      "mutated_identity": {
+        "bytes": 5319688,
+        "sha256": "c312dfa01696f3f27c674a60730fdd9bd87ec614a45fec13112b01e4a8f3b78f"
+      },
+      "original": "default",
+      "original_identity": {
+        "bytes": 5319688,
+        "sha256": "0b625553994d24d9b3cb759cc5fb2753722df623c71427b357caeac22b4a3287"
+      },
+      "patch": {
+        "after_hex": "74726e6d5f776f726b65725f61756469745f646973706c61795f6c6162656c735f6869615f763100",
+        "before_hex": "74726e6d5f776f726b65725f6167656e742e396236363062396163613162353834322d6367752e30",
+        "offset": 3934914
+      },
+      "status": "PASS"
+    },
+    {
+      "artifact_role": "unknown",
+      "case": "unknown-artifact-role",
+      "diagnostic": "Unknown Worker artifact role",
+      "mutated_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "original": "ordinary",
+      "original_identity": {
+        "bytes": 5710928,
+        "sha256": "868d8f2856e9e0ffddc19e026d89014b13b87b20bfb24382c5381e99df679c57"
+      },
+      "patch": null,
+      "status": "PASS"
+    }
+  ],
+  "schema": "trnm.worker-decisions-entry-roles.v4",
+  "status": "PASS"
+}

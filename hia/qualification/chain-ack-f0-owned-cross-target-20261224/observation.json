@@ -1,0 +1,286 @@
+{
+  "archive": {
+    "members": {
+      "aarch64-actual.bin": {
+        "bytes": 129744,
+        "sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4"
+      },
+      "aarch64-driver.o": {
+        "bytes": 64392,
+        "sha256": "428d3186b9f9f113b3c9485190e97409040565f3148d93d1eae0c05c5a2026c6"
+      },
+      "aarch64.elf": {
+        "bytes": 63488,
+        "sha256": "792aa97cadbcf4cc828449165508b8bab686215de05a586e528d041b1bdaf9f0"
+      },
+      "aarch64.o": {
+        "bytes": 3104,
+        "sha256": "3e22d28d25f8663c110b8a5e5ba3d812184e63a5585175927a4ba83fee9fea88"
+      },
+      "adapter.hepta": {
+        "bytes": 4516,
+        "sha256": "612126a53ce4e7892ff5845a6b3f4911d374f4cfa90402fb00bf6ff9ec6f1bc3"
+      },
+      "cases.json": {
+        "bytes": 362941,
+        "sha256": "340369be0ab31df0d30009ef7b1e40972b40255d308c592732208290e6672c51"
+      },
+      "composed.hepta": {
+        "bytes": 6922,
+        "sha256": "2f3dc7b7a677f4a097fec4bfad5bf4371ff7e19d339eff9df68b71fe71ce5e91"
+      },
+      "driver.c": {
+        "bytes": 70685,
+        "sha256": "a575e2cb760ab217a9d836683cfed83c92a7416400d3c6566e7162098b2c2f9d"
+      },
+      "expected.bin": {
+        "bytes": 129744,
+        "sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4"
+      },
+      "f0-observation.json": {
+        "bytes": 2000,
+        "sha256": "250f82681b8892c6637b62d4bf1e72c2e260bb5266cafbebfe4da18dcbbc2bac"
+      },
+      "oracle-binding.json": {
+        "bytes": 1701,
+        "sha256": "ffa99294bcb914f45fb017e9a57a543a1e88a6f3d23f9a3d2ca8007cf7b89752"
+      },
+      "oracle-input.bin": {
+        "bytes": 3584,
+        "sha256": "801a857b1b1f8364fc6fbb2fe4d42d1f31b40565e2a0a73a7da955754bf59547"
+      },
+      "oracle-stdout.raw": {
+        "bytes": 27584,
+        "sha256": "4dafe05f1a53257e1cb6597959d5b3ed3ea4319b1022c9fd829761c2e4fdb1a2"
+      },
+      "oracle.rs": {
+        "bytes": 3345,
+        "sha256": "91aff483b5d99996557f7abd8e99b9ead38dcb17fe933e20a516564ac40d7c02"
+      },
+      "original.hepta": {
+        "bytes": 2405,
+        "sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c"
+      },
+      "x86_64-actual.bin": {
+        "bytes": 129744,
+        "sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4"
+      },
+      "x86_64-driver.o": {
+        "bytes": 63408,
+        "sha256": "4282c5044def9c016a3e3420f5a2e35d5e8e9606942e386404bc70ddca634216"
+      },
+      "x86_64.elf": {
+        "bytes": 63192,
+        "sha256": "88e57b59d3d63b0b9599f3915421c8994537391fb361063e6a1ec9e2344a6a8f"
+      },
+      "x86_64.o": {
+        "bytes": 2528,
+        "sha256": "7dcfc08286fe43538472ae7bcb60083b6929620b6797d81d48933c4479ccb7df"
+      }
+    },
+    "path": "artifacts.tar.xz",
+    "sha256": "381d093803cdf212ac4d88439450df1eb96e8971ac30ee47a144fc52ec1bb068"
+  },
+  "build_receipts": {
+    "aarch64": {
+      "artifact_bytes": 3104,
+      "artifact_sha256": "3e22d28d25f8663c110b8a5e5ba3d812184e63a5585175927a4ba83fee9fea88",
+      "binary_inventory": {
+        "defined": [
+          "xf_observe"
+        ],
+        "undefined": [
+          "abort",
+          "calloc",
+          "free",
+          "memset"
+        ]
+      },
+      "claims": {
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "cross_target_execution_qualified": false,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "core_sha256": "d27526f340b9387b9229a6a3252af43b6622e4ed38580829ec000d625248db73",
+      "cross_target_compilation": true,
+      "exports": [
+        "xf_observe"
+      ],
+      "external_abi": "scalar-only C functions; resource and multiple-result functions are internal",
+      "implementation_sha256": "8208c16a0edf5521d1eac0e3cbc39adec8ad1c2c9f20f64e7bb80984e97d3655",
+      "llvm_ir_sha256": "1c26a217d714a36e450fb67a2b494312550018de5809b0968bf65a70a0bea52e",
+      "original_report_sha256": "1dff964a878290c377c77b3fce61506d7ee478a5325da473788ff4f92d0d76ab",
+      "profile": "hepta.hia.program.llvm-linux-aarch64-parameter-loan-returns-object.v8",
+      "target": "aarch64-unknown-linux-gnu"
+    },
+    "x86_64": {
+      "artifact_bytes": 2528,
+      "artifact_sha256": "7dcfc08286fe43538472ae7bcb60083b6929620b6797d81d48933c4479ccb7df",
+      "binary_inventory": {
+        "defined": [
+          "xf_observe"
+        ],
+        "undefined": [
+          "abort",
+          "calloc",
+          "free",
+          "memset"
+        ]
+      },
+      "claims": {
+        "backend_refinement_proved": false,
+        "c_codegen_used": false,
+        "cross_target_execution_qualified": false,
+        "fallback_used": false,
+        "foreign_buffer_entrypoints_exposed": false,
+        "native_execution_qualified": false,
+        "rust_codegen_used": false,
+        "rust_reference_required": false,
+        "source_ast_required": false,
+        "standalone_core_reverified": true,
+        "whole_language_soundness_proved": false
+      },
+      "core_sha256": "d27526f340b9387b9229a6a3252af43b6622e4ed38580829ec000d625248db73",
+      "cross_target_compilation": false,
+      "exports": [
+        "xf_observe"
+      ],
+      "external_abi": "scalar-only C functions; resource and multiple-result functions are internal",
+      "implementation_sha256": "8208c16a0edf5521d1eac0e3cbc39adec8ad1c2c9f20f64e7bb80984e97d3655",
+      "llvm_ir_sha256": "9fb1e09f998c7a326a1e91a87723c9dc6cd61596ac7d26508e7e8f402a77afcc",
+      "original_report_sha256": "ebff17547fdc6887bb2e7d6e78ded0a4e1fece93a09c783cd58d934ad69a23b6",
+      "profile": "hepta.hia.program.llvm-linux-x86_64-parameter-loan-returns.v8",
+      "target": "x86_64-unknown-linux-gnu"
+    }
+  },
+  "chain_context_commit": "4e6de45cde63be5df266388683c2470d046eb5bd",
+  "claims": {
+    "actual_original_f0_body_executed": true,
+    "chain_stock_pin_changed": false,
+    "cross_target_gate_closed": false,
+    "original_rust_value_core_oracle_executed": true,
+    "physical_arm_host_qualified": false,
+    "production_activation": false,
+    "stock_external_byte_abi_qualified": false,
+    "whole_worker_qualified": false
+  },
+  "execution": {
+    "actual": {
+      "aarch64": {
+        "actual_bytes": 129744,
+        "actual_sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4",
+        "counter_values": [
+          48609,
+          48609,
+          0,
+          0,
+          3
+        ],
+        "driver_object_sha256": "428d3186b9f9f113b3c9485190e97409040565f3148d93d1eae0c05c5a2026c6",
+        "exit_code": 0,
+        "first_mismatch": null,
+        "linked_elf_sha256": "792aa97cadbcf4cc828449165508b8bab686215de05a586e528d041b1bdaf9f0",
+        "matches": 16218,
+        "object_sha256": "3e22d28d25f8663c110b8a5e5ba3d812184e63a5585175927a4ba83fee9fea88",
+        "stderr": ""
+      },
+      "x86_64": {
+        "actual_bytes": 129744,
+        "actual_sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4",
+        "counter_values": [
+          48609,
+          48609,
+          0,
+          0,
+          3
+        ],
+        "driver_object_sha256": "4282c5044def9c016a3e3420f5a2e35d5e8e9606942e386404bc70ddca634216",
+        "exit_code": 0,
+        "first_mismatch": null,
+        "linked_elf_sha256": "88e57b59d3d63b0b9599f3915421c8994537391fb361063e6a1ec9e2344a6a8f",
+        "matches": 16218,
+        "object_sha256": "7dcfc08286fe43538472ae7bcb60083b6929620b6797d81d48933c4479ccb7df",
+        "stderr": ""
+      }
+    },
+    "adapter_sha256": "612126a53ce4e7892ff5845a6b3f4911d374f4cfa90402fb00bf6ff9ec6f1bc3",
+    "case_count": 1801,
+    "composed_sha256": "2f3dc7b7a677f4a097fec4bfad5bf4371ff7e19d339eff9df68b71fe71ce5e91",
+    "driver_sha256": "a575e2cb760ab217a9d836683cfed83c92a7416400d3c6566e7162098b2c2f9d",
+    "expected_allocator_counts": [
+      48609,
+      48609,
+      0,
+      0,
+      3
+    ],
+    "expected_sha256": "0632947ca5e6c205757741f637b4dad2f7b913fa8c43687814cac4e03bd0add4",
+    "expected_words": 16218,
+    "f0_calls_per_case": 9,
+    "f0_calls_per_target": 16209,
+    "refusal_cases": 1545,
+    "rust_valid_cases": 256,
+    "scope": "actual unmodified f0 body invoked internally with safe HIA-owned inputs/outputs/scratch on both LLVM targets; NOT external byte ABI"
+  },
+  "oracle_binding": {
+    "case_count": 1801,
+    "cases_sha256": "340369be0ab31df0d30009ef7b1e40972b40255d308c592732208290e6672c51",
+    "oracle_binary_sha256": "0bdb654ed5c7b0927192a149c86fea6c2829ce0d2526324deda2fb249053628b",
+    "oracle_input_sha256": "801a857b1b1f8364fc6fbb2fe4d42d1f31b40565e2a0a73a7da955754bf59547",
+    "oracle_source_sha256": "91aff483b5d99996557f7abd8e99b9ead38dcb17fe933e20a516564ac40d7c02",
+    "oracle_stdout_sha256": "4dafe05f1a53257e1cb6597959d5b3ed3ea4319b1022c9fd829761c2e4fdb1a2",
+    "original_core_sha256": "48fcec9583e43971e385507d74ccb20c1b88c06bcf44a7a7e546e684ddf1f4c6",
+    "original_rust_value_core_sha256": "6176b1ff01a4997624a83a7219bcd8f32472e8f57278f071450905b057b14264",
+    "original_stock_llvm_rejections": {
+      "aarch64-unknown-linux-gnu": "E_HIA_PROGRAM_LLVM: native profile requires between 1 and 128 scalar entrypoints",
+      "x86_64-unknown-linux-gnu": "E_HIA_PROGRAM_LLVM: native profile requires between 1 and 128 scalar entrypoints"
+    },
+    "refusal_cases": 1545,
+    "rust_valid_cases": 256,
+    "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "source_bindings": {
+      "flush_submission.rs": "00f6176dcd8578cbcb4fffe732b421a78796173e6ec02c852b5c8744eadae416",
+      "rust-toolchain.toml": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a",
+      "rust_worker_ack_flush_value_observer.rs": "fbaa17c7452fd3ec8c56f53d9272a3b65cf94fea639ef1c1c3dd9beb554c5875",
+      "test_worker_ack_flush_verdict.py": "7ccf8ce3c76a82bd5f8df5563052a458f2da4b8fbe85b2a950b0c44cea6d6b3b",
+      "worker_ack_flush_original.py": "80bb205dc03bf5834b9a77ae4d94d77668324c921632b0f91f214c98253b14be"
+    },
+    "source_sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c"
+  },
+  "oracle_binding_sha256": "ffa99294bcb914f45fb017e9a57a543a1e88a6f3d23f9a3d2ca8007cf7b89752",
+  "oracle_source_blobs": {
+    "hia/tests/rust_worker_ack_flush_value_observer.rs": "16d3ab0f721c0eb221e8a5c9cd41e9b8ad54adb2",
+    "hia/tests/test_worker_ack_flush_verdict.py": "f48aba94d9c73de53ebcc9a6865b00633f437f79",
+    "hia/tests/worker_ack_flush_original.py": "31c4e2d80cf73d668df2b2a001d89b936ade1591",
+    "rust-toolchain.toml": "8770b1d875864c5356dc4abad904b69ec484817f",
+    "trillionnium/crates/trnm-worker-agent/src/flush_submission.rs": "76dc889fe5ee02360fa15a852801b966055b4c62"
+  },
+  "original_rust_binary_omitted_reason": "Original compiler embeds private local paths; exact binary digest retained, exact generated source, input and raw stdout included. Compiler receipts likewise contain local paths; preserve report digests and allowlisted identities.",
+  "raw_execution_report_sha256": "250f82681b8892c6637b62d4bf1e72c2e260bb5266cafbebfe4da18dcbbc2bac",
+  "schema": "trnm.hia.chain-ack-f0-owned-cross-target-observation.v1",
+  "source": {
+    "blob": "b18a1ad02da4fb78769d5f9321215f06fbd85218",
+    "path": "hia/src/worker_agent/ack_flush_verdict.hepta",
+    "sha256": "0e6faac9abbd48f7f32c1baa156ef914418fb69781cc7ca44a6bbb3610cf329c",
+    "unchanged_f0_core_function_in_composition": true
+  },
+  "tools": {
+    "clang_sha256": "b15e7640bf3082f36ef14321711706b265df3058721e3c2caef3a4b83895d07d",
+    "lld_sha256": "7ad9a0e8fe6d0e79b71172d731e33872c0274e49fceb7b516d774876d5a58ade",
+    "qemu_sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e"
+  },
+  "upstream": {
+    "commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "repository": "TrillionniumFoundation/Hepta",
+    "reviewed_runtime_sha256": "c0fa3bbee8f3d792908854bd3cde4428fb3876beff55f729278739b2341fc4a3",
+    "tree": "378bc0dc613befc7006f1514bd2229357ae0d07c"
+  }
+}

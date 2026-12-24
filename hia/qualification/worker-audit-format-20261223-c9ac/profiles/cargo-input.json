@@ -1,0 +1,48 @@
+{
+  "compiler_artifact": {
+    "executable": null,
+    "features": [
+      "decisions-candidate"
+    ],
+    "filenames": [
+      "/home/qq/chain-hia-c9ac-worker-selected-target/debug/build/trnm-worker-task-state-boundary-6390bf5a53263f7b/build-script-build"
+    ],
+    "fresh": false,
+    "manifest_path": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-task-state-boundary/Cargo.toml",
+    "package_id": "path+file:///home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-task-state-boundary#0.1.0",
+    "profile": {
+      "debug_assertions": true,
+      "debuginfo": 0,
+      "opt_level": "0",
+      "overflow_checks": true,
+      "test": false
+    },
+    "reason": "compiler-artifact",
+    "target": {
+      "crate_types": [
+        "bin"
+      ],
+      "doc": false,
+      "doctest": false,
+      "edition": "2021",
+      "kind": [
+        "custom-build"
+      ],
+      "name": "build-script-build",
+      "src_path": "/home/qq/chain-hia-c9ac-20261223/trillionnium/crates/trnm-worker-task-state-boundary/build.rs",
+      "test": false
+    }
+  },
+  "events_path": "/home/qq/chain-hia-c9ac-worker-decisions-qualification-r2/commands/077-selfhost-ordinary-worker-build/stdout.raw",
+  "executable_path": "/home/qq/chain-hia-c9ac-worker-selected-target/debug/build/trnm-worker-task-state-boundary-6390bf5a53263f7b/build-script-build",
+  "identity": {
+    "events": {
+      "bytes": 70726,
+      "sha256": "b75b961aa5f658c5eaf82e82b9c8ce30bb97e92b4687d37fcb1be38a8c817fd5"
+    },
+    "executable": {
+      "bytes": 1069856,
+      "sha256": "fe857d2552629edf8547f5caede9a081e1dc7a1c3617126f4bb2abaa360c32b3"
+    }
+  }
+}

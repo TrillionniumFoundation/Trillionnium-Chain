@@ -1,0 +1,5267 @@
+{
+  "bootstrap_python_and_linker_required": true,
+  "compiler": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/native-compiler",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_source": "examples/hia_bootstrap/selfhost.hepta",
+  "compiler_source_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+  "executable_inspection": {
+    "bytes": 673903,
+    "dynamic_loader": false,
+    "elf_type": "ET_EXEC",
+    "entry": 4194480,
+    "interpreter": null,
+    "libc": false,
+    "machine": "EM_X86_64",
+    "program_headers": [
+      "PT_LOAD_RX",
+      "PT_GNU_STACK_RW"
+    ],
+    "sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54"
+  },
+  "executable_receipt": {
+    "abi_status": 0,
+    "artifact_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+    "case": "native-compiler",
+    "core_u32": 673903,
+    "forbidden_compiler_modules_loaded": [],
+    "format": "flat-x86-64",
+    "image_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+    "input_bytes": 466232,
+    "input_sha256": "8ef2cf19c07439e282e79719577d9613d70379e88f0794861344efc11c37ece0",
+    "limits": {
+      "address_bytes": 268435456,
+      "core_dumpable": false,
+      "cpu_seconds": 10,
+      "output_capacity": 1048576,
+      "stack_bytes": 8388608,
+      "workspace_bytes": 1048576
+    },
+    "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+    "native_elapsed_ns": 748140636,
+    "output_sha256": "16d204cbb7dea37b49075ba80b4c013b0e82ef1115b2722087f75e7a85996d47",
+    "output_unchanged": false,
+    "produced_bytes": 673903,
+    "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/native-compiler",
+    "produced_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "result_u64": 673903,
+    "return_encoding": "zero-extended-u32",
+    "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+    "source_sha256": "8ef2cf19c07439e282e79719577d9613d70379e88f0794861344efc11c37ece0",
+    "source_unchanged": true,
+    "status": "returned",
+    "wall_elapsed_ns": 792253291,
+    "workspace_header": {
+      "0": 466232,
+      "1024": 125,
+      "104": 0,
+      "112": 8136,
+      "16": 0,
+      "224": 3582,
+      "24": 466232,
+      "248": 127034,
+      "40": 0,
+      "48": 2,
+      "56": 673903,
+      "64": 125,
+      "72": 124,
+      "8": 0,
+      "80": 1470,
+      "88": 1469,
+      "96": 27
+    }
+  },
+  "full_upstream_cold_qualification": false,
+  "generations": [
+    {
+      "abi_status": 0,
+      "artifact_sha256": "1ec66146a42a8b51ac9a436e42b524505ada72cfb5385fc73c9da350b232a1e9",
+      "case": "B1",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "seed-shared",
+      "image_sha256": "1ec66146a42a8b51ac9a436e42b524505ada72cfb5385fc73c9da350b232a1e9",
+      "input_bytes": 466227,
+      "input_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 713143553,
+      "output_sha256": "63bc1a9938c419225345407986efcb800e22736fc137d3acc75d69f70a66bf23",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/B1.image.bin",
+      "produced_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "result_u64": 673413,
+      "return_encoding": "packed-ABI-status-and-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 759438310,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    },
+    {
+      "abi_status": 0,
+      "artifact_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "case": "B2",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "input_bytes": 466227,
+      "input_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 749530840,
+      "output_sha256": "63bc1a9938c419225345407986efcb800e22736fc137d3acc75d69f70a66bf23",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/B2.image.bin",
+      "produced_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "result_u64": 673413,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 793115854,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    },
+    {
+      "abi_status": 0,
+      "artifact_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "case": "B3",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "input_bytes": 466227,
+      "input_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 714748312,
+      "output_sha256": "63bc1a9938c419225345407986efcb800e22736fc137d3acc75d69f70a66bf23",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/B3.image.bin",
+      "produced_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "result_u64": 673413,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 764559420,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    }
+  ],
+  "modified_generations": [
+    {
+      "abi_status": 0,
+      "artifact_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "case": "M1",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "bfd603dd2b40974d2083b567b4295fb3975938da8435dd636514fc197c485de0",
+      "input_bytes": 466227,
+      "input_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 715099442,
+      "output_sha256": "8621f07442bf24e3746fde39335d401e5165d2d61a116a5b2c7558a177da86d5",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/M1.image.bin",
+      "produced_sha256": "166b7c524aa7018f7a7e1145dbe68f0df9889f724bafaa6a3efcc642239a9e93",
+      "result_u64": 673413,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 752347425,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    },
+    {
+      "abi_status": 0,
+      "artifact_sha256": "166b7c524aa7018f7a7e1145dbe68f0df9889f724bafaa6a3efcc642239a9e93",
+      "case": "M2",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "166b7c524aa7018f7a7e1145dbe68f0df9889f724bafaa6a3efcc642239a9e93",
+      "input_bytes": 466227,
+      "input_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 671521078,
+      "output_sha256": "f4903cecc3fdead5ff82bc5536dc552b983ce54078b68f910f2c5b20490e4f5c",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/M2.image.bin",
+      "produced_sha256": "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2",
+      "result_u64": 673413,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 708855020,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    },
+    {
+      "abi_status": 0,
+      "artifact_sha256": "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2",
+      "case": "M3",
+      "core_u32": 673413,
+      "forbidden_compiler_modules_loaded": [],
+      "format": "flat-x86-64",
+      "image_sha256": "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2",
+      "input_bytes": 466227,
+      "input_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "limits": {
+        "address_bytes": 268435456,
+        "core_dumpable": false,
+        "cpu_seconds": 10,
+        "output_capacity": 1048576,
+        "stack_bytes": 8388608,
+        "workspace_bytes": 1048576
+      },
+      "loader_operations": "copy; sealed shared loader or RW-to-RX mmap; fixed ABI call",
+      "native_elapsed_ns": 776544874,
+      "output_sha256": "f4903cecc3fdead5ff82bc5536dc552b983ce54078b68f910f2c5b20490e4f5c",
+      "output_unchanged": false,
+      "produced_bytes": 673413,
+      "produced_image": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/M3.image.bin",
+      "produced_sha256": "04ea7e20c64109b3ff3e6f96b4a35283b44d6051cc442d5d11d98e2be1044ed2",
+      "result_u64": 673413,
+      "return_encoding": "zero-extended-u32",
+      "runner_sha256": "1d298396e97b6d362bcd51121eff1d2f411305133fadb1c974477b2dd9052c29",
+      "source_sha256": "bbb1b226991f0c992561486128e03e2e4488797bf2d1423a173f65b123830137",
+      "source_unchanged": true,
+      "status": "returned",
+      "wall_elapsed_ns": 810473843,
+      "workspace_header": {
+        "0": 466227,
+        "1024": 125,
+        "104": 0,
+        "112": 8136,
+        "16": 0,
+        "224": 3582,
+        "24": 466227,
+        "248": 127034,
+        "40": 0,
+        "48": 2,
+        "56": 673413,
+        "64": 125,
+        "72": 124,
+        "8": 0,
+        "80": 1470,
+        "88": 1469,
+        "96": 27
+      }
+    }
+  ],
+  "repository": "TrillionniumFoundation/Hepta",
+  "revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "schema": "trnm.hia.development-bootstrap.v1",
+  "seed_receipt": {
+    "artifact_bytes": 703360,
+    "artifact_sha256": "1ec66146a42a8b51ac9a436e42b524505ada72cfb5385fc73c9da350b232a1e9",
+    "binary_inventory": {
+      "claims": {
+        "backend_refinement_proven": false,
+        "binary_abi_observed": true,
+        "native_execution_proven": false,
+        "whole_language_memory_safety_proven": false
+      },
+      "dynamic_exports": [
+        "f0",
+        "f32",
+        "f66",
+        "f67",
+        "f92",
+        "f96",
+        "f97",
+        "f98",
+        "f99"
+      ],
+      "format": "ELF64",
+      "kind": "ET_DYN",
+      "machine": 62,
+      "schema": "hepta.elf-shared-abi.v1",
+      "source_exports_rechecked": true,
+      "unresolved_imports": [
+        "abort",
+        "memset"
+      ]
+    },
+    "build_host": {
+      "byteorder": "little",
+      "long_bits": 64,
+      "machine": "x86_64",
+      "pointer_bits": 64,
+      "size_t_bits": 64,
+      "system": "Linux"
+    },
+    "claims": {
+      "assembler_used": false,
+      "backend_refinement_proved": false,
+      "c_codegen_used": false,
+      "direct_machine_code": true,
+      "external_linker_used": true,
+      "fallback_used": false,
+      "foreign_buffer_entrypoints_exposed": true,
+      "llvm_codegen_used": false,
+      "llvm_ir_used": false,
+      "native_execution_qualified": false,
+      "rust_codegen_used": false,
+      "rust_reference_required": false,
+      "self_hosted": false,
+      "source_ast_required": false,
+      "standalone_core_reverified": true,
+      "whole_language_soundness_proved": false
+    },
+    "core_sha256": "fec7a4c894c1170fab7f776ae0a15feafdcb2ac3505e53fdb56992e580ac6259",
+    "exports": [
+      "f0",
+      "f32",
+      "f66",
+      "f67",
+      "f92",
+      "f96",
+      "f97",
+      "f98",
+      "f99"
+    ],
+    "external_abi": "SysV AMD64 scalar C functions plus explicit synchronous borrowed-byte pointer/length entrypoints",
+    "flags": [
+      "-m",
+      "elf_x86_64",
+      "-shared",
+      "-z",
+      "defs",
+      "-z",
+      "noexecstack",
+      "-z",
+      "relro",
+      "-z",
+      "now",
+      "--build-id=none",
+      "--hash-style=both"
+    ],
+    "foreign_buffer_exports": [
+      [
+        "f0",
+        1048576
+      ]
+    ],
+    "function_frames": {
+      "f0": 4576,
+      "f1": 4384,
+      "f10": 608,
+      "f100": 1552,
+      "f101": 2128,
+      "f102": 448,
+      "f103": 2272,
+      "f104": 672,
+      "f105": 656,
+      "f106": 640,
+      "f107": 1760,
+      "f108": 368,
+      "f109": 384,
+      "f11": 3888,
+      "f110": 192,
+      "f111": 1344,
+      "f112": 752,
+      "f113": 832,
+      "f114": 1776,
+      "f115": 864,
+      "f116": 1328,
+      "f117": 880,
+      "f118": 1008,
+      "f119": 2768,
+      "f12": 1856,
+      "f120": 1952,
+      "f121": 1904,
+      "f122": 2720,
+      "f123": 3472,
+      "f124": 1664,
+      "f13": 608,
+      "f14": 1536,
+      "f15": 240,
+      "f16": 544,
+      "f17": 320,
+      "f18": 304,
+      "f19": 1232,
+      "f2": 2208,
+      "f20": 304,
+      "f21": 624,
+      "f22": 992,
+      "f23": 192,
+      "f24": 192,
+      "f25": 480,
+      "f26": 336,
+      "f27": 576,
+      "f28": 176,
+      "f29": 176,
+      "f3": 3552,
+      "f30": 4160,
+      "f31": 1088,
+      "f32": 224,
+      "f33": 7296,
+      "f34": 1264,
+      "f35": 256,
+      "f36": 560,
+      "f37": 576,
+      "f38": 336,
+      "f39": 320,
+      "f4": 1456,
+      "f40": 256,
+      "f41": 1168,
+      "f42": 320,
+      "f43": 336,
+      "f44": 240,
+      "f45": 1296,
+      "f46": 2576,
+      "f47": 1104,
+      "f48": 320,
+      "f49": 5904,
+      "f5": 2848,
+      "f50": 544,
+      "f51": 528,
+      "f52": 752,
+      "f53": 528,
+      "f54": 1168,
+      "f55": 352,
+      "f56": 1232,
+      "f57": 336,
+      "f58": 1376,
+      "f59": 3632,
+      "f6": 8512,
+      "f60": 416,
+      "f61": 3088,
+      "f62": 816,
+      "f63": 352,
+      "f64": 512,
+      "f65": 512,
+      "f66": 144,
+      "f67": 144,
+      "f68": 1232,
+      "f69": 576,
+      "f7": 6384,
+      "f70": 368,
+      "f71": 336,
+      "f72": 256,
+      "f73": 512,
+      "f74": 1152,
+      "f75": 272,
+      "f76": 256,
+      "f77": 2816,
+      "f78": 1040,
+      "f79": 1168,
+      "f8": 992,
+      "f80": 272,
+      "f81": 320,
+      "f82": 336,
+      "f83": 3312,
+      "f84": 416,
+      "f85": 416,
+      "f86": 416,
+      "f87": 240,
+      "f88": 224,
+      "f89": 528,
+      "f9": 864,
+      "f90": 1104,
+      "f91": 288,
+      "f92": 560,
+      "f93": 1536,
+      "f94": 3136,
+      "f95": 2256,
+      "f96": 176,
+      "f97": 144,
+      "f98": 160,
+      "f99": 256
+    },
+    "implementation_sha256": "ce622f4e903a9ec410c30d0dd49ff2c32dfc12226b6327c049afe4db60a41a80",
+    "implicit_profitability_optimizer_used": false,
+    "input_sha256": "fec7a4c894c1170fab7f776ae0a15feafdcb2ac3505e53fdb56992e580ac6259",
+    "kind": "shared",
+    "loaded_seed_modules": {
+      "hepta/__init__.py": "43cd8172431b605cf0dde08fded7f88fce808aab7018b2b0158334c114ff7fec",
+      "hepta/artifact_publication.py": "09e17b2982a990706e8ee2ee23d3c009b1d2753261c5da2cf76927529122360d",
+      "hepta/clang_capture.py": "6934e8a2f2dc0c53c135f590dce48811d14482d4c1b9c30cd5083505bd93ea6a",
+      "hepta/elf_shared_abi.py": "f9afbaa95a3aa5a9163546da42b601d3ac98648d8da68e6122008e381177ed02",
+      "hepta/hia_agent_assembly.py": "e37095496bf159ad573a31214d4d73e916648b4f0664edb541014f54681fbc03",
+      "hepta/hia_byte_wrapper_native.py": "a090a59b49296aa5ab94cc90a2e61f01e91d452350c3cb6a08c66480d1dc3368",
+      "hepta/hia_byte_wrapper_selection.py": "b126f85c0d8ffd05fd10754c502efdf341a2f4235754fdc6f1536bd98bdcd29f",
+      "hepta/hia_capability_flow.py": "305b5f747761f72c57dd5ff726ef6ef1350242cbdd5524931b7548eb5d7a5587",
+      "hepta/hia_core_admission_native.py": "6e1d39ce90531645f7e5db1324b7de9e909fdd2f595188d734b2799333dade7c",
+      "hepta/hia_core_emitter_native.py": "7823b44924666a31ddc60fc8fa67da10ac98bc5ea575863dc9b8c53f63bd0a1a",
+      "hepta/hia_core_emitter_selection.py": "de87f0103c4d8f462cb1053e3f2fddfca0c65b787b918549f2e692ab46081644",
+      "hepta/hia_core_lowering_native.py": "1318348b9c435dd8481281f7616ca5f33b498ddcd59f864e8beea1c07d9712d6",
+      "hepta/hia_core_lowering_selection.py": "8684ba2008a44efadf20ec0736b98a0f8848a509bfe5854c7a072de645834c8d",
+      "hepta/hia_function_shape_native.py": "c13520b9aa18f0fb52167e0d35f4cf67e5c57cf5b3156c881847141eb32b3bed",
+      "hepta/hia_host_import.py": "f58b477c044929b8228fc7dc30f66ba33c377654c521098c2f2bdbfe9a93af93",
+      "hepta/hia_instruction_policy_native.py": "73e771f4819199849f2d6148ec9d6e6c1ad9e90c847e6f95c7f32214e5e30e23",
+      "hepta/hia_json_canonical_native.py": "78c595b1cc59f6bb4c9afb371b116264a7afe623debb2d1f8172ee9da16b165d",
+      "hepta/hia_json_decode.py": "7abc295b7a64502f71e410dce8903a917d431527b3fb627958cd08e3b23f43d4",
+      "hepta/hia_json_decode_native.py": "5ed167e86808547e48e0d4cf75b97d678e421dda7f388adb2bdf82b7e7e4dbca",
+      "hepta/hia_json_preflight.py": "a416fd10b755bbc0ae106e57076a940ee9c4732bd6a156ccf6bd50872d7b6f30",
+      "hepta/hia_json_preflight_native.py": "22c2223521276c9654207177c88315d81232e16813bb73a7d9fdfbccdf63c676",
+      "hepta/hia_machine_elf.py": "c577ec1ef6cb1fb1e0bf58db2df66ae1b29c0685d40477c7d6d1a0ff37b09e31",
+      "hepta/hia_machine_object_native.py": "3dbde86e89e1fd3202d209cca9cb0e3c07b9fd0e55c43cf0bfc2178e5d742d59",
+      "hepta/hia_machine_object_selection.py": "25672cb6ea4ca6ecb5615888abf89ee2eb75c729e9e2a0139d6c53cade9497fe",
+      "hepta/hia_machine_plan.py": "663c05402e25e5e2f114b32001240f31d12dd0893f8e3f8e901b2f4adc9cf794",
+      "hepta/hia_machine_x64.py": "545b1f8a1a302cb70d30e6432af2b565c9a787454f5286c467fe1a7f0bbaa121",
+      "hepta/hia_native_byte_abi.py": "65393efd9d0fee950b45e06976f07c917e77843ad6ba151e39f20c763e54be39",
+      "hepta/hia_native_helpers.py": "04f00ded86b3106a4a4843ef16497e2e150c7b0440baeaf6817dd85c08315c2a",
+      "hepta/hia_opcodes.py": "05d09dad1057b9a929389ac80de1fddf533652e63160434ace41818c22f0289b",
+      "hepta/hia_program.py": "76a222745e13fe29825a661be206243f137ada7b57292b07ab7513a40146fb92",
+      "hepta/hia_program_native.py": "84f0ac31384218c0e9f3f0adb41f5551ce3aa6cf84ebec3a5eb70416a021d81a",
+      "hepta/hia_program_shape_native.py": "e69825796cea37b008f585d589f597cd40efa74e42ba4d8ea6dfecb8a1cffb0a",
+      "hepta/hia_program_tools.py": "273106e522628b1218b928a641d86400936c8a11bf98317f5ffc9577671e8b5d",
+      "hepta/hia_schema.py": "b6bd0864fbe2a90e8f2f705da1d81c8b1afae001d8608f54f8f1fca477cdf253",
+      "hepta/hia_sha256_native.py": "0f7fd574dfcc886e559c594eccb8f2aec163154a3c61080aabe9a93332a02013",
+      "hepta/native_tool_identity.py": "0a67117d44d32154c0743a7111fd96170891386d0bd0164ae2955cc793846810",
+      "hepta/object_structure.py": "4fb0b3d962e4b7f6ba508257bf605f4403d402e4f3d7e05cffa084b91651f5a8",
+      "hepta/object_symbols.py": "aff81d724d08ed4a8c3189e3370f75e234daa010ec9e9855aedc1019d55a693f"
+    },
+    "machine_plan_sha256": null,
+    "machine_text_bytes": 687436,
+    "machine_text_sha256": "68d1cc36b9a93faac4499099a276b05cefe23e0639f55dc006782593d6192e34",
+    "object_sha256": "f025aba2f6a05fd4d022fc3cc02ac1fe1c412bb303bf24332a8bc94d0540b4c9",
+    "ok": true,
+    "output": "/workspace/scratch/1e67c7876368/hia-bootstrap-chain/B0.so",
+    "parent_death_guarded_linker": false,
+    "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+    "python": {
+      "isolated": false,
+      "no_site": false,
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+    },
+    "runtime_assumptions": [
+      "Linux x86-64 LP64 runtime and ordinary C scalar ABI",
+      "calloc/malloc return null or fresh nonaliasing allocations; calloc initializes every byte",
+      "free releases a live allocation; libc memory functions implement their standard byte semantics",
+      "abort terminates execution; traps do not promise cleanup",
+      "linker, loader, libc and host hardware are trusted; native execution has no VM step/heap/call quotas",
+      "foreign caller supplies live, correctly sized allocations for the synchronous call",
+      "mutable foreign ranges are exclusive and read-only ranges are not concurrently mutated",
+      "numeric guards do not prove allocation provenance or pointer liveness"
+    ],
+    "schema": "hepta.hia.program.direct-native.v1",
+    "seed_only": true,
+    "source_sha256": "388b182e42675f11435867dd99520e9452a4ff48e23c0766a3952b662acc7627",
+    "source_structure": {
+      "backward_direct_calls": [
+        {
+          "callee": "f2",
+          "caller": "f3"
+        },
+        {
+          "callee": "f4",
+          "caller": "f5"
+        },
+        {
+          "callee": "f4",
+          "caller": "f6"
+        },
+        {
+          "callee": "f3",
+          "caller": "f11"
+        },
+        {
+          "callee": "f15",
+          "caller": "f16"
+        },
+        {
+          "callee": "f15",
+          "caller": "f16"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f23",
+          "caller": "f40"
+        },
+        {
+          "callee": "f37",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f24",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f23",
+          "caller": "f41"
+        },
+        {
+          "callee": "f25",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f41"
+        },
+        {
+          "callee": "f36",
+          "caller": "f41"
+        },
+        {
+          "callee": "f39",
+          "caller": "f42"
+        },
+        {
+          "callee": "f25",
+          "caller": "f42"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f23",
+          "caller": "f43"
+        },
+        {
+          "callee": "f39",
+          "caller": "f44"
+        },
+        {
+          "callee": "f38",
+          "caller": "f44"
+        },
+        {
+          "callee": "f35",
+          "caller": "f44"
+        },
+        {
+          "callee": "f39",
+          "caller": "f45"
+        },
+        {
+          "callee": "f25",
+          "caller": "f45"
+        },
+        {
+          "callee": "f38",
+          "caller": "f45"
+        },
+        {
+          "callee": "f17",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f19",
+          "caller": "f46"
+        },
+        {
+          "callee": "f45",
+          "caller": "f46"
+        },
+        {
+          "callee": "f17",
+          "caller": "f46"
+        },
+        {
+          "callee": "f45",
+          "caller": "f46"
+        },
+        {
+          "callee": "f45",
+          "caller": "f46"
+        },
+        {
+          "callee": "f45",
+          "caller": "f46"
+        },
+        {
+          "callee": "f45",
+          "caller": "f46"
+        },
+        {
+          "callee": "f35",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f19",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f25",
+          "caller": "f46"
+        },
+        {
+          "callee": "f19",
+          "caller": "f46"
+        },
+        {
+          "callee": "f37",
+          "caller": "f47"
+        },
+        {
+          "callee": "f9",
+          "caller": "f47"
+        },
+        {
+          "callee": "f17",
+          "caller": "f47"
+        },
+        {
+          "callee": "f17",
+          "caller": "f47"
+        },
+        {
+          "callee": "f37",
+          "caller": "f47"
+        },
+        {
+          "callee": "f17",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f25",
+          "caller": "f47"
+        },
+        {
+          "callee": "f17",
+          "caller": "f48"
+        },
+        {
+          "callee": "f17",
+          "caller": "f48"
+        },
+        {
+          "callee": "f45",
+          "caller": "f48"
+        },
+        {
+          "callee": "f45",
+          "caller": "f48"
+        },
+        {
+          "callee": "f17",
+          "caller": "f48"
+        },
+        {
+          "callee": "f45",
+          "caller": "f48"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f37",
+          "caller": "f49"
+        },
+        {
+          "callee": "f37",
+          "caller": "f49"
+        },
+        {
+          "callee": "f37",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f48",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f48",
+          "caller": "f49"
+        },
+        {
+          "callee": "f48",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f37",
+          "caller": "f49"
+        },
+        {
+          "callee": "f37",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f9",
+          "caller": "f49"
+        },
+        {
+          "callee": "f35",
+          "caller": "f49"
+        },
+        {
+          "callee": "f48",
+          "caller": "f49"
+        },
+        {
+          "callee": "f48",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f39",
+          "caller": "f49"
+        },
+        {
+          "callee": "f24",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f25",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f17",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f45",
+          "caller": "f49"
+        },
+        {
+          "callee": "f39",
+          "caller": "f49"
+        },
+        {
+          "callee": "f26",
+          "caller": "f49"
+        },
+        {
+          "callee": "f49",
+          "caller": "f50"
+        },
+        {
+          "callee": "f7",
+          "caller": "f50"
+        },
+        {
+          "callee": "f37",
+          "caller": "f51"
+        },
+        {
+          "callee": "f39",
+          "caller": "f51"
+        },
+        {
+          "callee": "f37",
+          "caller": "f52"
+        },
+        {
+          "callee": "f37",
+          "caller": "f52"
+        },
+        {
+          "callee": "f51",
+          "caller": "f52"
+        },
+        {
+          "callee": "f37",
+          "caller": "f52"
+        },
+        {
+          "callee": "f35",
+          "caller": "f52"
+        },
+        {
+          "callee": "f37",
+          "caller": "f53"
+        },
+        {
+          "callee": "f35",
+          "caller": "f54"
+        },
+        {
+          "callee": "f35",
+          "caller": "f54"
+        },
+        {
+          "callee": "f37",
+          "caller": "f54"
+        },
+        {
+          "callee": "f35",
+          "caller": "f54"
+        },
+        {
+          "callee": "f52",
+          "caller": "f54"
+        },
+        {
+          "callee": "f36",
+          "caller": "f54"
+        },
+        {
+          "callee": "f37",
+          "caller": "f54"
+        },
+        {
+          "callee": "f36",
+          "caller": "f54"
+        },
+        {
+          "callee": "f35",
+          "caller": "f54"
+        },
+        {
+          "callee": "f35",
+          "caller": "f54"
+        },
+        {
+          "callee": "f37",
+          "caller": "f55"
+        },
+        {
+          "callee": "f36",
+          "caller": "f55"
+        },
+        {
+          "callee": "f36",
+          "caller": "f55"
+        },
+        {
+          "callee": "f37",
+          "caller": "f55"
+        },
+        {
+          "callee": "f36",
+          "caller": "f55"
+        },
+        {
+          "callee": "f37",
+          "caller": "f56"
+        },
+        {
+          "callee": "f37",
+          "caller": "f56"
+        },
+        {
+          "callee": "f37",
+          "caller": "f56"
+        },
+        {
+          "callee": "f51",
+          "caller": "f56"
+        },
+        {
+          "callee": "f37",
+          "caller": "f56"
+        },
+        {
+          "callee": "f53",
+          "caller": "f56"
+        },
+        {
+          "callee": "f35",
+          "caller": "f56"
+        },
+        {
+          "callee": "f37",
+          "caller": "f57"
+        },
+        {
+          "callee": "f37",
+          "caller": "f57"
+        },
+        {
+          "callee": "f35",
+          "caller": "f57"
+        },
+        {
+          "callee": "f37",
+          "caller": "f58"
+        },
+        {
+          "callee": "f9",
+          "caller": "f58"
+        },
+        {
+          "callee": "f9",
+          "caller": "f58"
+        },
+        {
+          "callee": "f52",
+          "caller": "f58"
+        },
+        {
+          "callee": "f37",
+          "caller": "f58"
+        },
+        {
+          "callee": "f9",
+          "caller": "f58"
+        },
+        {
+          "callee": "f37",
+          "caller": "f58"
+        },
+        {
+          "callee": "f37",
+          "caller": "f58"
+        },
+        {
+          "callee": "f9",
+          "caller": "f58"
+        },
+        {
+          "callee": "f9",
+          "caller": "f58"
+        },
+        {
+          "callee": "f35",
+          "caller": "f58"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f39",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f39",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f39",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f35",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f39",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f35",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f35",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f35",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f35",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f59"
+        },
+        {
+          "callee": "f36",
+          "caller": "f59"
+        },
+        {
+          "callee": "f37",
+          "caller": "f60"
+        },
+        {
+          "callee": "f35",
+          "caller": "f60"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f51",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f60",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f9",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f60",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f60",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f35",
+          "caller": "f61"
+        },
+        {
+          "callee": "f35",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f35",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f36",
+          "caller": "f61"
+        },
+        {
+          "callee": "f37",
+          "caller": "f61"
+        },
+        {
+          "callee": "f36",
+          "caller": "f61"
+        },
+        {
+          "callee": "f9",
+          "caller": "f62"
+        },
+        {
+          "callee": "f35",
+          "caller": "f62"
+        },
+        {
+          "callee": "f37",
+          "caller": "f62"
+        },
+        {
+          "callee": "f51",
+          "caller": "f62"
+        },
+        {
+          "callee": "f37",
+          "caller": "f62"
+        },
+        {
+          "callee": "f35",
+          "caller": "f62"
+        },
+        {
+          "callee": "f9",
+          "caller": "f63"
+        },
+        {
+          "callee": "f35",
+          "caller": "f63"
+        },
+        {
+          "callee": "f36",
+          "caller": "f63"
+        },
+        {
+          "callee": "f36",
+          "caller": "f63"
+        },
+        {
+          "callee": "f36",
+          "caller": "f63"
+        },
+        {
+          "callee": "f37",
+          "caller": "f63"
+        },
+        {
+          "callee": "f36",
+          "caller": "f63"
+        },
+        {
+          "callee": "f9",
+          "caller": "f64"
+        },
+        {
+          "callee": "f37",
+          "caller": "f64"
+        },
+        {
+          "callee": "f35",
+          "caller": "f64"
+        },
+        {
+          "callee": "f36",
+          "caller": "f64"
+        },
+        {
+          "callee": "f37",
+          "caller": "f64"
+        },
+        {
+          "callee": "f36",
+          "caller": "f64"
+        },
+        {
+          "callee": "f37",
+          "caller": "f65"
+        },
+        {
+          "callee": "f9",
+          "caller": "f65"
+        },
+        {
+          "callee": "f64",
+          "caller": "f65"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f68"
+        },
+        {
+          "callee": "f30",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f68"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f35",
+          "caller": "f68"
+        },
+        {
+          "callee": "f27",
+          "caller": "f68"
+        },
+        {
+          "callee": "f27",
+          "caller": "f68"
+        },
+        {
+          "callee": "f10",
+          "caller": "f68"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f36",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f68"
+        },
+        {
+          "callee": "f27",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f68"
+        },
+        {
+          "callee": "f35",
+          "caller": "f68"
+        },
+        {
+          "callee": "f35",
+          "caller": "f68"
+        },
+        {
+          "callee": "f39",
+          "caller": "f69"
+        },
+        {
+          "callee": "f37",
+          "caller": "f69"
+        },
+        {
+          "callee": "f37",
+          "caller": "f69"
+        },
+        {
+          "callee": "f37",
+          "caller": "f69"
+        },
+        {
+          "callee": "f8",
+          "caller": "f69"
+        },
+        {
+          "callee": "f39",
+          "caller": "f69"
+        },
+        {
+          "callee": "f63",
+          "caller": "f69"
+        },
+        {
+          "callee": "f25",
+          "caller": "f70"
+        },
+        {
+          "callee": "f25",
+          "caller": "f70"
+        },
+        {
+          "callee": "f25",
+          "caller": "f70"
+        },
+        {
+          "callee": "f39",
+          "caller": "f70"
+        },
+        {
+          "callee": "f24",
+          "caller": "f70"
+        },
+        {
+          "callee": "f39",
+          "caller": "f71"
+        },
+        {
+          "callee": "f26",
+          "caller": "f71"
+        },
+        {
+          "callee": "f45",
+          "caller": "f72"
+        },
+        {
+          "callee": "f23",
+          "caller": "f72"
+        },
+        {
+          "callee": "f18",
+          "caller": "f72"
+        },
+        {
+          "callee": "f35",
+          "caller": "f73"
+        },
+        {
+          "callee": "f37",
+          "caller": "f73"
+        },
+        {
+          "callee": "f36",
+          "caller": "f73"
+        },
+        {
+          "callee": "f25",
+          "caller": "f73"
+        },
+        {
+          "callee": "f21",
+          "caller": "f73"
+        },
+        {
+          "callee": "f17",
+          "caller": "f74"
+        },
+        {
+          "callee": "f45",
+          "caller": "f74"
+        },
+        {
+          "callee": "f70",
+          "caller": "f74"
+        },
+        {
+          "callee": "f70",
+          "caller": "f74"
+        },
+        {
+          "callee": "f45",
+          "caller": "f74"
+        },
+        {
+          "callee": "f23",
+          "caller": "f74"
+        },
+        {
+          "callee": "f73",
+          "caller": "f74"
+        },
+        {
+          "callee": "f45",
+          "caller": "f74"
+        },
+        {
+          "callee": "f70",
+          "caller": "f74"
+        },
+        {
+          "callee": "f18",
+          "caller": "f74"
+        },
+        {
+          "callee": "f17",
+          "caller": "f74"
+        },
+        {
+          "callee": "f18",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f70",
+          "caller": "f74"
+        },
+        {
+          "callee": "f71",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f70",
+          "caller": "f74"
+        },
+        {
+          "callee": "f71",
+          "caller": "f74"
+        },
+        {
+          "callee": "f71",
+          "caller": "f74"
+        },
+        {
+          "callee": "f45",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f72",
+          "caller": "f74"
+        },
+        {
+          "callee": "f71",
+          "caller": "f74"
+        },
+        {
+          "callee": "f71",
+          "caller": "f74"
+        },
+        {
+          "callee": "f17",
+          "caller": "f75"
+        },
+        {
+          "callee": "f45",
+          "caller": "f75"
+        },
+        {
+          "callee": "f70",
+          "caller": "f75"
+        },
+        {
+          "callee": "f73",
+          "caller": "f75"
+        },
+        {
+          "callee": "f71",
+          "caller": "f75"
+        },
+        {
+          "callee": "f17",
+          "caller": "f76"
+        },
+        {
+          "callee": "f18",
+          "caller": "f76"
+        },
+        {
+          "callee": "f17",
+          "caller": "f76"
+        },
+        {
+          "callee": "f18",
+          "caller": "f76"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f62",
+          "caller": "f77"
+        },
+        {
+          "callee": "f39",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f76",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f75",
+          "caller": "f77"
+        },
+        {
+          "callee": "f64",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f77"
+        },
+        {
+          "callee": "f35",
+          "caller": "f77"
+        },
+        {
+          "callee": "f74",
+          "caller": "f77"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f39",
+          "caller": "f78"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f37",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f23",
+          "caller": "f78"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f42",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f23",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f45",
+          "caller": "f79"
+        },
+        {
+          "callee": "f42",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f78",
+          "caller": "f79"
+        },
+        {
+          "callee": "f39",
+          "caller": "f79"
+        },
+        {
+          "callee": "f36",
+          "caller": "f79"
+        },
+        {
+          "callee": "f26",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f37",
+          "caller": "f79"
+        },
+        {
+          "callee": "f43",
+          "caller": "f79"
+        },
+        {
+          "callee": "f36",
+          "caller": "f80"
+        },
+        {
+          "callee": "f17",
+          "caller": "f80"
+        },
+        {
+          "callee": "f25",
+          "caller": "f80"
+        },
+        {
+          "callee": "f21",
+          "caller": "f80"
+        },
+        {
+          "callee": "f39",
+          "caller": "f81"
+        },
+        {
+          "callee": "f36",
+          "caller": "f81"
+        },
+        {
+          "callee": "f18",
+          "caller": "f82"
+        },
+        {
+          "callee": "f45",
+          "caller": "f82"
+        },
+        {
+          "callee": "f18",
+          "caller": "f82"
+        },
+        {
+          "callee": "f45",
+          "caller": "f82"
+        },
+        {
+          "callee": "f18",
+          "caller": "f82"
+        },
+        {
+          "callee": "f45",
+          "caller": "f82"
+        },
+        {
+          "callee": "f18",
+          "caller": "f82"
+        },
+        {
+          "callee": "f45",
+          "caller": "f82"
+        },
+        {
+          "callee": "f18",
+          "caller": "f82"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f72",
+          "caller": "f83"
+        },
+        {
+          "callee": "f72",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f18",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f56",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f18",
+          "caller": "f83"
+        },
+        {
+          "callee": "f45",
+          "caller": "f83"
+        },
+        {
+          "callee": "f18",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f62",
+          "caller": "f83"
+        },
+        {
+          "callee": "f39",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f9",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f62",
+          "caller": "f83"
+        },
+        {
+          "callee": "f39",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f64",
+          "caller": "f83"
+        },
+        {
+          "callee": "f35",
+          "caller": "f83"
+        },
+        {
+          "callee": "f17",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f37",
+          "caller": "f83"
+        },
+        {
+          "callee": "f82",
+          "caller": "f83"
+        },
+        {
+          "callee": "f64",
+          "caller": "f83"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f73",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f84"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f73",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f85"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f73",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f73",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f86"
+        },
+        {
+          "callee": "f45",
+          "caller": "f87"
+        },
+        {
+          "callee": "f45",
+          "caller": "f87"
+        },
+        {
+          "callee": "f45",
+          "caller": "f87"
+        },
+        {
+          "callee": "f45",
+          "caller": "f87"
+        },
+        {
+          "callee": "f45",
+          "caller": "f88"
+        },
+        {
+          "callee": "f45",
+          "caller": "f88"
+        },
+        {
+          "callee": "f19",
+          "caller": "f89"
+        },
+        {
+          "callee": "f45",
+          "caller": "f89"
+        },
+        {
+          "callee": "f45",
+          "caller": "f89"
+        },
+        {
+          "callee": "f19",
+          "caller": "f89"
+        },
+        {
+          "callee": "f45",
+          "caller": "f89"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f27",
+          "caller": "f90"
+        },
+        {
+          "callee": "f35",
+          "caller": "f90"
+        },
+        {
+          "callee": "f35",
+          "caller": "f90"
+        },
+        {
+          "callee": "f44",
+          "caller": "f90"
+        },
+        {
+          "callee": "f30",
+          "caller": "f90"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f27",
+          "caller": "f90"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f35",
+          "caller": "f90"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f39",
+          "caller": "f90"
+        },
+        {
+          "callee": "f37",
+          "caller": "f91"
+        },
+        {
+          "callee": "f35",
+          "caller": "f91"
+        },
+        {
+          "callee": "f39",
+          "caller": "f93"
+        },
+        {
+          "callee": "f39",
+          "caller": "f93"
+        },
+        {
+          "callee": "f27",
+          "caller": "f93"
+        },
+        {
+          "callee": "f35",
+          "caller": "f93"
+        },
+        {
+          "callee": "f10",
+          "caller": "f93"
+        },
+        {
+          "callee": "f66",
+          "caller": "f93"
+        },
+        {
+          "callee": "f35",
+          "caller": "f93"
+        },
+        {
+          "callee": "f36",
+          "caller": "f93"
+        },
+        {
+          "callee": "f39",
+          "caller": "f93"
+        },
+        {
+          "callee": "f27",
+          "caller": "f93"
+        },
+        {
+          "callee": "f39",
+          "caller": "f93"
+        },
+        {
+          "callee": "f35",
+          "caller": "f93"
+        },
+        {
+          "callee": "f36",
+          "caller": "f93"
+        },
+        {
+          "callee": "f44",
+          "caller": "f93"
+        },
+        {
+          "callee": "f27",
+          "caller": "f94"
+        },
+        {
+          "callee": "f39",
+          "caller": "f94"
+        },
+        {
+          "callee": "f39",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f27",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f35",
+          "caller": "f94"
+        },
+        {
+          "callee": "f27",
+          "caller": "f94"
+        },
+        {
+          "callee": "f9",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f35",
+          "caller": "f94"
+        },
+        {
+          "callee": "f67",
+          "caller": "f94"
+        },
+        {
+          "callee": "f62",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f36",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f17",
+          "caller": "f94"
+        },
+        {
+          "callee": "f20",
+          "caller": "f94"
+        },
+        {
+          "callee": "f20",
+          "caller": "f94"
+        },
+        {
+          "callee": "f66",
+          "caller": "f94"
+        },
+        {
+          "callee": "f35",
+          "caller": "f94"
+        },
+        {
+          "callee": "f17",
+          "caller": "f94"
+        },
+        {
+          "callee": "f20",
+          "caller": "f94"
+        },
+        {
+          "callee": "f39",
+          "caller": "f94"
+        },
+        {
+          "callee": "f27",
+          "caller": "f94"
+        },
+        {
+          "callee": "f39",
+          "caller": "f94"
+        },
+        {
+          "callee": "f35",
+          "caller": "f94"
+        },
+        {
+          "callee": "f35",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f57",
+          "caller": "f94"
+        },
+        {
+          "callee": "f44",
+          "caller": "f94"
+        },
+        {
+          "callee": "f37",
+          "caller": "f94"
+        },
+        {
+          "callee": "f25",
+          "caller": "f94"
+        },
+        {
+          "callee": "f25",
+          "caller": "f94"
+        },
+        {
+          "callee": "f39",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f35",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f66",
+          "caller": "f95"
+        },
+        {
+          "callee": "f35",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f35",
+          "caller": "f95"
+        },
+        {
+          "callee": "f8",
+          "caller": "f95"
+        },
+        {
+          "callee": "f39",
+          "caller": "f95"
+        },
+        {
+          "callee": "f67",
+          "caller": "f95"
+        },
+        {
+          "callee": "f63",
+          "caller": "f95"
+        },
+        {
+          "callee": "f37",
+          "caller": "f95"
+        },
+        {
+          "callee": "f15",
+          "caller": "f95"
+        },
+        {
+          "callee": "f20",
+          "caller": "f95"
+        },
+        {
+          "callee": "f18",
+          "caller": "f95"
+        },
+        {
+          "callee": "f66",
+          "caller": "f95"
+        },
+        {
+          "callee": "f15",
+          "caller": "f95"
+        },
+        {
+          "callee": "f20",
+          "caller": "f95"
+        },
+        {
+          "callee": "f18",
+          "caller": "f95"
+        },
+        {
+          "callee": "f96",
+          "caller": "f98"
+        },
+        {
+          "callee": "f39",
+          "caller": "f100"
+        },
+        {
+          "callee": "f30",
+          "caller": "f100"
+        },
+        {
+          "callee": "f27",
+          "caller": "f100"
+        },
+        {
+          "callee": "f27",
+          "caller": "f100"
+        },
+        {
+          "callee": "f96",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f100"
+        },
+        {
+          "callee": "f99",
+          "caller": "f100"
+        },
+        {
+          "callee": "f39",
+          "caller": "f100"
+        },
+        {
+          "callee": "f30",
+          "caller": "f100"
+        },
+        {
+          "callee": "f28",
+          "caller": "f100"
+        },
+        {
+          "callee": "f27",
+          "caller": "f100"
+        },
+        {
+          "callee": "f97",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f100"
+        },
+        {
+          "callee": "f35",
+          "caller": "f101"
+        },
+        {
+          "callee": "f35",
+          "caller": "f101"
+        },
+        {
+          "callee": "f17",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f19",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f35",
+          "caller": "f101"
+        },
+        {
+          "callee": "f17",
+          "caller": "f101"
+        },
+        {
+          "callee": "f17",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f99",
+          "caller": "f101"
+        },
+        {
+          "callee": "f23",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f35",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f25",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f19",
+          "caller": "f101"
+        },
+        {
+          "callee": "f45",
+          "caller": "f101"
+        },
+        {
+          "callee": "f91",
+          "caller": "f102"
+        },
+        {
+          "callee": "f30",
+          "caller": "f102"
+        },
+        {
+          "callee": "f29",
+          "caller": "f102"
+        },
+        {
+          "callee": "f39",
+          "caller": "f102"
+        },
+        {
+          "callee": "f35",
+          "caller": "f102"
+        },
+        {
+          "callee": "f30",
+          "caller": "f102"
+        },
+        {
+          "callee": "f44",
+          "caller": "f102"
+        },
+        {
+          "callee": "f45",
+          "caller": "f102"
+        },
+        {
+          "callee": "f37",
+          "caller": "f103"
+        },
+        {
+          "callee": "f39",
+          "caller": "f103"
+        },
+        {
+          "callee": "f29",
+          "caller": "f103"
+        },
+        {
+          "callee": "f30",
+          "caller": "f103"
+        },
+        {
+          "callee": "f28",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f39",
+          "caller": "f103"
+        },
+        {
+          "callee": "f37",
+          "caller": "f103"
+        },
+        {
+          "callee": "f39",
+          "caller": "f103"
+        },
+        {
+          "callee": "f30",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f37",
+          "caller": "f103"
+        },
+        {
+          "callee": "f35",
+          "caller": "f103"
+        },
+        {
+          "callee": "f37",
+          "caller": "f103"
+        },
+        {
+          "callee": "f35",
+          "caller": "f103"
+        },
+        {
+          "callee": "f35",
+          "caller": "f103"
+        },
+        {
+          "callee": "f36",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f27",
+          "caller": "f103"
+        },
+        {
+          "callee": "f44",
+          "caller": "f103"
+        },
+        {
+          "callee": "f35",
+          "caller": "f104"
+        },
+        {
+          "callee": "f52",
+          "caller": "f104"
+        },
+        {
+          "callee": "f37",
+          "caller": "f104"
+        },
+        {
+          "callee": "f37",
+          "caller": "f104"
+        },
+        {
+          "callee": "f35",
+          "caller": "f104"
+        },
+        {
+          "callee": "f67",
+          "caller": "f105"
+        },
+        {
+          "callee": "f64",
+          "caller": "f105"
+        },
+        {
+          "callee": "f9",
+          "caller": "f105"
+        },
+        {
+          "callee": "f37",
+          "caller": "f105"
+        },
+        {
+          "callee": "f37",
+          "caller": "f105"
+        },
+        {
+          "callee": "f36",
+          "caller": "f105"
+        },
+        {
+          "callee": "f36",
+          "caller": "f105"
+        },
+        {
+          "callee": "f37",
+          "caller": "f106"
+        },
+        {
+          "callee": "f37",
+          "caller": "f106"
+        },
+        {
+          "callee": "f35",
+          "caller": "f106"
+        },
+        {
+          "callee": "f37",
+          "caller": "f106"
+        },
+        {
+          "callee": "f56",
+          "caller": "f106"
+        },
+        {
+          "callee": "f55",
+          "caller": "f106"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f39",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f39",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f24",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f39",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f37",
+          "caller": "f107"
+        },
+        {
+          "callee": "f71",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f45",
+          "caller": "f107"
+        },
+        {
+          "callee": "f39",
+          "caller": "f107"
+        },
+        {
+          "callee": "f36",
+          "caller": "f107"
+        },
+        {
+          "callee": "f70",
+          "caller": "f108"
+        },
+        {
+          "callee": "f26",
+          "caller": "f108"
+        },
+        {
+          "callee": "f37",
+          "caller": "f109"
+        },
+        {
+          "callee": "f37",
+          "caller": "f109"
+        },
+        {
+          "callee": "f26",
+          "caller": "f109"
+        },
+        {
+          "callee": "f39",
+          "caller": "f109"
+        },
+        {
+          "callee": "f36",
+          "caller": "f109"
+        },
+        {
+          "callee": "f39",
+          "caller": "f109"
+        },
+        {
+          "callee": "f36",
+          "caller": "f109"
+        },
+        {
+          "callee": "f35",
+          "caller": "f110"
+        },
+        {
+          "callee": "f39",
+          "caller": "f111"
+        },
+        {
+          "callee": "f39",
+          "caller": "f111"
+        },
+        {
+          "callee": "f35",
+          "caller": "f111"
+        },
+        {
+          "callee": "f35",
+          "caller": "f111"
+        },
+        {
+          "callee": "f34",
+          "caller": "f111"
+        },
+        {
+          "callee": "f35",
+          "caller": "f111"
+        },
+        {
+          "callee": "f36",
+          "caller": "f111"
+        },
+        {
+          "callee": "f36",
+          "caller": "f111"
+        },
+        {
+          "callee": "f36",
+          "caller": "f111"
+        },
+        {
+          "callee": "f37",
+          "caller": "f112"
+        },
+        {
+          "callee": "f37",
+          "caller": "f112"
+        },
+        {
+          "callee": "f37",
+          "caller": "f113"
+        },
+        {
+          "callee": "f37",
+          "caller": "f113"
+        },
+        {
+          "callee": "f112",
+          "caller": "f113"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f111",
+          "caller": "f114"
+        },
+        {
+          "callee": "f39",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f113",
+          "caller": "f114"
+        },
+        {
+          "callee": "f112",
+          "caller": "f114"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f36",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f36",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f36",
+          "caller": "f114"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f113",
+          "caller": "f114"
+        },
+        {
+          "callee": "f37",
+          "caller": "f114"
+        },
+        {
+          "callee": "f35",
+          "caller": "f114"
+        },
+        {
+          "callee": "f30",
+          "caller": "f114"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f34",
+          "caller": "f115"
+        },
+        {
+          "callee": "f35",
+          "caller": "f116"
+        },
+        {
+          "callee": "f111",
+          "caller": "f116"
+        },
+        {
+          "callee": "f39",
+          "caller": "f116"
+        },
+        {
+          "callee": "f37",
+          "caller": "f116"
+        },
+        {
+          "callee": "f35",
+          "caller": "f116"
+        },
+        {
+          "callee": "f37",
+          "caller": "f116"
+        },
+        {
+          "callee": "f112",
+          "caller": "f116"
+        },
+        {
+          "callee": "f35",
+          "caller": "f116"
+        },
+        {
+          "callee": "f37",
+          "caller": "f116"
+        },
+        {
+          "callee": "f36",
+          "caller": "f116"
+        },
+        {
+          "callee": "f36",
+          "caller": "f116"
+        },
+        {
+          "callee": "f36",
+          "caller": "f116"
+        },
+        {
+          "callee": "f36",
+          "caller": "f116"
+        },
+        {
+          "callee": "f30",
+          "caller": "f116"
+        },
+        {
+          "callee": "f37",
+          "caller": "f116"
+        },
+        {
+          "callee": "f30",
+          "caller": "f116"
+        },
+        {
+          "callee": "f39",
+          "caller": "f117"
+        },
+        {
+          "callee": "f39",
+          "caller": "f117"
+        },
+        {
+          "callee": "f35",
+          "caller": "f118"
+        },
+        {
+          "callee": "f111",
+          "caller": "f118"
+        },
+        {
+          "callee": "f39",
+          "caller": "f118"
+        },
+        {
+          "callee": "f37",
+          "caller": "f118"
+        },
+        {
+          "callee": "f113",
+          "caller": "f118"
+        },
+        {
+          "callee": "f35",
+          "caller": "f118"
+        },
+        {
+          "callee": "f37",
+          "caller": "f118"
+        },
+        {
+          "callee": "f36",
+          "caller": "f118"
+        },
+        {
+          "callee": "f37",
+          "caller": "f118"
+        },
+        {
+          "callee": "f36",
+          "caller": "f118"
+        },
+        {
+          "callee": "f37",
+          "caller": "f118"
+        },
+        {
+          "callee": "f36",
+          "caller": "f118"
+        },
+        {
+          "callee": "f36",
+          "caller": "f118"
+        },
+        {
+          "callee": "f35",
+          "caller": "f118"
+        },
+        {
+          "callee": "f30",
+          "caller": "f118"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f37",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f36",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f117",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f38",
+          "caller": "f119"
+        },
+        {
+          "callee": "f38",
+          "caller": "f119"
+        },
+        {
+          "callee": "f36",
+          "caller": "f119"
+        },
+        {
+          "callee": "f38",
+          "caller": "f119"
+        },
+        {
+          "callee": "f38",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f117",
+          "caller": "f119"
+        },
+        {
+          "callee": "f30",
+          "caller": "f119"
+        },
+        {
+          "callee": "f118",
+          "caller": "f119"
+        },
+        {
+          "callee": "f39",
+          "caller": "f119"
+        },
+        {
+          "callee": "f35",
+          "caller": "f119"
+        },
+        {
+          "callee": "f38",
+          "caller": "f119"
+        },
+        {
+          "callee": "f30",
+          "caller": "f119"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f30",
+          "caller": "f120"
+        },
+        {
+          "callee": "f28",
+          "caller": "f120"
+        },
+        {
+          "callee": "f27",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f27",
+          "caller": "f120"
+        },
+        {
+          "callee": "f27",
+          "caller": "f120"
+        },
+        {
+          "callee": "f35",
+          "caller": "f120"
+        },
+        {
+          "callee": "f111",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f113",
+          "caller": "f120"
+        },
+        {
+          "callee": "f35",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f120"
+        },
+        {
+          "callee": "f35",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f30",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f27",
+          "caller": "f120"
+        },
+        {
+          "callee": "f39",
+          "caller": "f120"
+        },
+        {
+          "callee": "f35",
+          "caller": "f120"
+        },
+        {
+          "callee": "f35",
+          "caller": "f120"
+        },
+        {
+          "callee": "f36",
+          "caller": "f120"
+        },
+        {
+          "callee": "f44",
+          "caller": "f120"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f36",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f36",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f36",
+          "caller": "f121"
+        },
+        {
+          "callee": "f113",
+          "caller": "f121"
+        },
+        {
+          "callee": "f35",
+          "caller": "f121"
+        },
+        {
+          "callee": "f36",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f35",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f98",
+          "caller": "f121"
+        },
+        {
+          "callee": "f35",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f98",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f121"
+        },
+        {
+          "callee": "f35",
+          "caller": "f121"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f39",
+          "caller": "f122"
+        },
+        {
+          "callee": "f36",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f24",
+          "caller": "f122"
+        },
+        {
+          "callee": "f20",
+          "caller": "f122"
+        },
+        {
+          "callee": "f20",
+          "caller": "f122"
+        },
+        {
+          "callee": "f25",
+          "caller": "f122"
+        },
+        {
+          "callee": "f21",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f20",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f19",
+          "caller": "f122"
+        },
+        {
+          "callee": "f20",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f20",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f19",
+          "caller": "f122"
+        },
+        {
+          "callee": "f45",
+          "caller": "f122"
+        },
+        {
+          "callee": "f39",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f122"
+        },
+        {
+          "callee": "f36",
+          "caller": "f122"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f122",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f42",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f23",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f25",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f25",
+          "caller": "f123"
+        },
+        {
+          "callee": "f25",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f45",
+          "caller": "f123"
+        },
+        {
+          "callee": "f42",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f78",
+          "caller": "f123"
+        },
+        {
+          "callee": "f39",
+          "caller": "f123"
+        },
+        {
+          "callee": "f36",
+          "caller": "f123"
+        },
+        {
+          "callee": "f26",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f37",
+          "caller": "f123"
+        },
+        {
+          "callee": "f43",
+          "caller": "f123"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        },
+        {
+          "callee": "f34",
+          "caller": "f124"
+        }
+      ],
+      "blocks": 1470,
+      "direct_tail_self_calls": [
+        {
+          "block": "b10",
+          "caller": "f45"
+        }
+      ],
+      "functions": 125,
+      "instructions": 8136
+    },
+    "status": "native_emitted_not_executed",
+    "support_contract_sha256": "8cbf1595eeaef6280621120dd407066ae4f992ff9f9129f3404f8c36965a304c",
+    "supported_core_schemas": [
+      "hepta.hia.program.v1",
+      "hepta.hia.program.v2",
+      "hepta.hia.program.v3",
+      "hepta.hia.program.v4",
+      "hepta.hia.program.v5",
+      "hepta.hia.program.v6",
+      "hepta.hia.program.v7",
+      "hepta.hia.program.v8"
+    ],
+    "supported_opcodes": [
+      "bit.and",
+      "bit.not",
+      "bit.or",
+      "bit.xor",
+      "bool.and",
+      "bool.not",
+      "bool.or",
+      "borrow.mut",
+      "borrow.read",
+      "buffer.copy",
+      "buffer.copy_range",
+      "buffer.fill",
+      "buffer.fill_range",
+      "buffer.len",
+      "buffer.load",
+      "buffer.move_within",
+      "buffer.new",
+      "buffer.store",
+      "buffer.swap",
+      "buffer.try_new",
+      "call",
+      "chain.empty",
+      "chain.head_mut",
+      "chain.head_read",
+      "chain.is_empty",
+      "chain.pop",
+      "chain.try_push",
+      "compare.eq",
+      "compare.ge",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.checked",
+      "int.add.wrap",
+      "int.cast",
+      "int.div.checked",
+      "int.mul.checked",
+      "int.mul.wrap",
+      "int.neg.checked",
+      "int.rem.checked",
+      "int.shl.checked",
+      "int.shr.checked",
+      "int.sub.checked",
+      "int.sub.wrap",
+      "loan.end",
+      "owner.drop",
+      "owner.move",
+      "select"
+    ],
+    "target": "x86_64-unknown-linux-gnu",
+    "toolchain": {
+      "default_target": "elf_x86_64 (explicit emulation)",
+      "mode": "gnu-ld",
+      "path": "/usr/bin/x86_64-linux-gnu-ld.bfd",
+      "role": "link_generated_object_only",
+      "sha256": "d2766988b6a1b1d1518cdc09242e726d1f24e151e16410ada3092b11ffd9081b",
+      "version": "GNU ld (GNU Binutils for Debian) 2.44"
+    }
+  },
+  "standalone_exec_fixed_point": true,
+  "standalone_runtime_python_or_compiler_dependency": false,
+  "status": "PASS",
+  "wall_seconds": 9.108109244999923,
+  "whole_chain_native": false
+}

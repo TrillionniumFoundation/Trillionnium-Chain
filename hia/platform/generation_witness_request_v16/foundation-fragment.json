@@ -1,0 +1,29 @@
+{
+  "id": "service-settlement/generation-witness-request-v16",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive persistent native HIA Witness Current and advance request owner, exact local validation ordering, inherited min(first actual clock + 250ms, original) deadline, matching authenticated CAS late-receipt retention, and post-transport unavailable latch. The qualification contract requires both native backends and a separate safe original libtest oracle with an explicitly recorded test-only module delta, actual cryptography, UnixStream and DurableWitness, 26 cases per profile, 52 native calls and 48 service exchanges. Constructor/provider custody retirement, all error domains including signed mismatching CAS fault receipts, independent administration, whole-chain retirement and production activation are not qualified by this profile.",
+  "sources": [
+    "hia/platform/generation_witness_request_v16/owner.hepta",
+    "hia/platform/generation_witness_request_v16/carrier_emitter.hepta"
+  ],
+  "tests": [
+    "hia/platform/generation_witness_request_v16/qualify.py",
+    "hia/tests/rust_generation_witness_request_v16_reference.rs",
+    "hia/tests/rust_generation_witness_request_v16_oracle.rs",
+    "hia/tests/test_settlement_generation_witness_request_v16.py",
+    "hia/platform/generation_witness_request_v16/binding.py",
+    "hia/platform/generation_witness_request_v16/frozen-inputs.json",
+    "hia/platform/generation_witness_request_v16/build.py",
+    "hia/platform/generation_witness_request_v16/emission.py",
+    "hia/platform/generation_witness_request_v16/emit_host.py",
+    "hia/platform/generation_witness_request_v16/link_readback.py",
+    "hia/platform/generation_witness_request_v16/api.h",
+    "hia/platform/generation_witness_request_v16/carrier_linux_x64.S",
+    "hia/platform/generation_witness_request_v16/exports.map",
+    "hia/platform/generation_witness_request_v16/component-fragment.json",
+    "hia/platform/generation_witness_request_v16/authoring/request.dsl.py",
+    "hia/platform/generation_witness_request_v16/authoring/generate_owner.py",
+    "hia/platform/generation_witness_request_v16/authoring/generate_carrier.py"
+  ]
+}

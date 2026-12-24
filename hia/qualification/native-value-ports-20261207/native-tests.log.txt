@@ -1,0 +1,36 @@
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cpufeatures v0.2.17
+   Compiling cfg-if v1.0.4
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling trnm-verification-profiles v0.1.0 (/workspace/scratch/77729e81c62e/chain-hia/trillionnium/crates/trnm-verification-profiles)
+    Finished `dev` profile [unoptimized] target(s) in 2.58s
+test_all_ranks_slots_complete_original_and_independent_hashes (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_all_ranks_slots_complete_original_and_independent_hashes) ... ok
+test_budget_context_length_and_compound_error_order (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_budget_context_length_and_compound_error_order) ... ok
+test_canonical_parser_error_priority_and_raw_truncation (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_canonical_parser_error_priority_and_raw_truncation) ... ok
+test_full_coordinate_cancellation_and_factorization_identity (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_full_coordinate_cancellation_and_factorization_identity) ... ok
+test_numeric_boundaries_and_last_coordinate_are_not_shortcuts (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_numeric_boundaries_and_last_coordinate_are_not_shortcuts) ... ok
+test_output_atomicity_capacity_and_input_scratch_guards (hia.tests.test_integer_linear_verify.IntegerLinearVerify.test_output_atomicity_capacity_and_input_scratch_guards) ... ok
+test_all_original_message_kinds_and_exact_case_sensitive_matches (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_all_original_message_kinds_and_exact_case_sensitive_matches) ... ok
+test_complete_framing_unicode_refusal_and_output_atomicity (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_complete_framing_unicode_refusal_and_output_atomicity) ... ok
+test_maximum_profiles_and_real_original_larger_contrast (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_maximum_profiles_and_real_original_larger_contrast) ... ok
+test_original_current_and_legacy_signing_domains_all_integer_widths (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_original_current_and_legacy_signing_domains_all_integer_widths) ... ok
+test_payload_sha256_raw_bytes_and_block_padding_edges (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_payload_sha256_raw_bytes_and_block_padding_edges) ... ok
+test_typed_unicode_delimiters_empty_and_ignored_fields_match_original (hia.tests.test_relay_auth_values.RelayAuthValuesTests.test_typed_unicode_delimiters_empty_and_ignored_fields_match_original) ... ok
+test_all_targets_ranks_masks_and_complete_original_witness_derivation (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_all_targets_ranks_masks_and_complete_original_witness_derivation) ... ok
+test_candidate_bytes_chain_into_existing_native_ilm3_codec (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_candidate_bytes_chain_into_existing_native_ilm3_codec) ... ok
+test_empty_scratch_exact_output_size_and_no_partial_publication (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_empty_scratch_exact_output_size_and_no_partial_publication) ... ok
+test_graph_only_transitions_and_semantic_noop_refusals (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_graph_only_transitions_and_semantic_noop_refusals) ... ok
+test_opaque_authority_fields_do_not_become_numeric_admission_checks (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_opaque_authority_fields_do_not_become_numeric_admission_checks) ... ok
+test_original_wire_and_model_rejections_precede_all_output_writes (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_original_wire_and_model_rejections_precede_all_output_writes) ... ok
+test_signed_delta_model_bounds_late_failures_and_error_order (hia.tests.test_integer_evolution_derive.IntegerEvolutionDerive.test_signed_delta_model_bounds_late_failures_and_error_order) ... ok
+{"cases": 194, "complete_original_m06_build": true, "native": {"direct": "e4809d7bd179d0a0fd05c4d1d34380fee5b6662e1c02f2249556d3a7c923c360", "selfhost": "2334153cb11b30a01f660f12a986a39a61ba268640aa725456525f45d7c4e30a"}, "proof_sha256": "fe8cf097986860b57bf3781f7084bb7637df3707e856c1baff8943a08917f85d", "source_count": 218, "source_overlay": false}
+
+----------------------------------------------------------------------
+Ran 19 tests in 34.294s
+
+OK

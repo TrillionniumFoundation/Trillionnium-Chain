@@ -1,0 +1,313 @@
+{
+  "actual_published_parent": null,
+  "all_inputs_unchanged": true,
+  "candidate": {
+    "bytes": 42158,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+    "sha256": "d21b7835b49726447edbe40295663e40a314fb52ad967ad3f90b1fdf52814c15"
+  },
+  "candidate_manifest": {
+    "bytes": 193,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/candidate-files.json",
+    "sha256": "07cc666834c32072b26eb541b0a65b5b1c8104b851b0d9dd053cebd3f28d3718"
+  },
+  "cargo_executed": false,
+  "commands": [
+    {
+      "bytes": 1314,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/formatting-r1/format/command.json",
+      "sha256": "9e3d41b758f26078ca1ddce9027a1d7d3bd460786e1f7e7f887bd2c378f404d0"
+    },
+    {
+      "bytes": 1327,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/formatting-r1/check/command.json",
+      "sha256": "aff11c38e3948030f2f9617b04ccf7e3f71a0ee146039972137039c3fdb02a35"
+    }
+  ],
+  "controller": {
+    "ctime_ns": 1798042034257921552,
+    "dev": 2050,
+    "identity": {
+      "bytes": 167610,
+      "sha256": "0e729884c400164543196e147efab6c994aac1d81ea39c71259be3c99679871d"
+    },
+    "ino": 49980233,
+    "mode": 384,
+    "mtime_ns": 1798042034241538449,
+    "nlink": 1,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-prepare-r1.py"
+  },
+  "core_executed": false,
+  "finished_unix_ns": 1798042055070559501,
+  "format_diff": {
+    "bytes": 3755,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/format.diff",
+    "sha256": "24cf182e42fb979c412e4d4a882d30df86f153433718c6d67a447b8aa2d59394"
+  },
+  "formatter": {
+    "ctime_ns": 1797653936829940520,
+    "dev": 2050,
+    "identity": {
+      "bytes": 5295560,
+      "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+    },
+    "ino": 54307008,
+    "mode": 493,
+    "mtime_ns": 1780478138384182570,
+    "nlink": 2,
+    "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt"
+  },
+  "input_intervals": {
+    "controller": {
+      "after": {
+        "ctime_ns": 1798042034257921552,
+        "dev": 2050,
+        "identity": {
+          "bytes": 167610,
+          "sha256": "0e729884c400164543196e147efab6c994aac1d81ea39c71259be3c99679871d"
+        },
+        "ino": 49980233,
+        "mode": 384,
+        "mtime_ns": 1798042034241538449,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-prepare-r1.py"
+      },
+      "before": {
+        "ctime_ns": 1798042034257921552,
+        "dev": 2050,
+        "identity": {
+          "bytes": 167610,
+          "sha256": "0e729884c400164543196e147efab6c994aac1d81ea39c71259be3c99679871d"
+        },
+        "ino": 49980233,
+        "mode": 384,
+        "mtime_ns": 1798042034241538449,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-prepare-r1.py"
+      },
+      "unchanged": true
+    },
+    "formatter": {
+      "after": {
+        "ctime_ns": 1797653936829940520,
+        "dev": 2050,
+        "identity": {
+          "bytes": 5295560,
+          "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+        },
+        "ino": 54307008,
+        "mode": 493,
+        "mtime_ns": 1780478138384182570,
+        "nlink": 2,
+        "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt"
+      },
+      "before": {
+        "ctime_ns": 1797653936829940520,
+        "dev": 2050,
+        "identity": {
+          "bytes": 5295560,
+          "sha256": "56b31ad3ec8fe0277a2884a189e243b8f04e9b48e5fd22e547c1516c5f8fd34c"
+        },
+        "ino": 54307008,
+        "mode": 493,
+        "mtime_ns": 1780478138384182570,
+        "nlink": 2,
+        "path": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt"
+      },
+      "unchanged": true
+    },
+    "original_source": {
+      "after": {
+        "ctime_ns": 1798015443803164928,
+        "dev": 2050,
+        "identity": {
+          "bytes": 17316,
+          "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+        },
+        "ino": 7370074,
+        "mode": 420,
+        "mtime_ns": 1798015443803164928,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "before": {
+        "ctime_ns": 1798015443803164928,
+        "dev": 2050,
+        "identity": {
+          "bytes": 17316,
+          "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+        },
+        "ino": 7370074,
+        "mode": 420,
+        "mtime_ns": 1798015443803164928,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      },
+      "unchanged": true
+    },
+    "original_test": {
+      "after": {
+        "ctime_ns": 1798015443802164956,
+        "dev": 2050,
+        "identity": {
+          "bytes": 8041,
+          "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+        },
+        "ino": 7370061,
+        "mode": 420,
+        "mtime_ns": 1798015443802164956,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs"
+      },
+      "before": {
+        "ctime_ns": 1798015443802164956,
+        "dev": 2050,
+        "identity": {
+          "bytes": 8041,
+          "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+        },
+        "ino": 7370061,
+        "mode": 420,
+        "mtime_ns": 1798015443802164956,
+        "nlink": 1,
+        "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs"
+      },
+      "unchanged": true
+    }
+  },
+  "inverse": {
+    "bytes": 35997,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/source-inverse.json",
+    "sha256": "52f3bce260a3b761fd02e272f034d630cd85e0e6fb90255bde573b45c3296f61"
+  },
+  "memory_drafts": [
+    {
+      "bytes": 42109,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/memory-draft-r1/worker_journal.rs",
+      "sha256": "6ffdcaa3c8237554f0cda4d268846a2bffabfe06ab5c08aef9c5b559b9f2d2e1"
+    },
+    {
+      "bytes": 42223,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/unformatted-r1/worker_journal.rs",
+      "sha256": "e7edf430c9a11f16e7c3543f94586fe89c6f800b91895531aefd7e0cf6217301"
+    }
+  ],
+  "native_executed": false,
+  "new_test_names": [
+    "blocked_data_sync_allows_a_later_commit_and_recomputes_the_stale_identity",
+    "failed_data_sync_leaves_absent_or_existing_state_unchanged",
+    "directory_sync_error_retains_the_published_target_and_releases_ownership",
+    "replaced_snapshot_lock_inode_is_refused_before_publication",
+    "state_recheck_requires_exact_bytes_and_the_original_inode",
+    "prepublication_cleanup_does_not_unlink_a_replacement_temporary",
+    "one_wait_budget_spans_acquisitions_rechecks_and_every_conflict_retry"
+  ],
+  "node_executed": false,
+  "original_copies": [
+    {
+      "bytes": 17316,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/original-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs",
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    {
+      "bytes": 8041,
+      "mode": 420,
+      "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/original-r1/trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs",
+      "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+    }
+  ],
+  "original_directory_sync_tests_exact": true,
+  "original_prefix_exact": true,
+  "original_source": {
+    "ctime_ns": 1798015443803164928,
+    "dev": 2050,
+    "identity": {
+      "bytes": 17316,
+      "sha256": "ad9d72872e44e5a04a84581584eed4506f0ddd2429716689c57f7a975385facc"
+    },
+    "ino": 7370074,
+    "mode": 420,
+    "mtime_ns": 1798015443803164928,
+    "nlink": 1,
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+  },
+  "original_test": {
+    "ctime_ns": 1798015443802164956,
+    "dev": 2050,
+    "identity": {
+      "bytes": 8041,
+      "sha256": "86b07c3cac29974ca2b67116ffb68f6145c1d6c59bf45614eb15c640c4ce8cce"
+    },
+    "ino": 7370061,
+    "mode": 420,
+    "mtime_ns": 1798015443802164956,
+    "nlink": 1,
+    "path": "/home/qian-qi/chain-hia-913b-incoming-8089632-ordinary-20261222/trillionnium/crates/trnm-worker-agent/src/tests_journal_security.rs"
+  },
+  "process_audit": [
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      ],
+      "executable": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt"
+    },
+    {
+      "argv": [
+        "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--config",
+        "skip_children=true",
+        "--check",
+        "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/candidate-r1/trillionnium/crates/trnm-worker-agent/src/worker_journal.rs"
+      ],
+      "executable": "/home/qian-qi/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustfmt"
+    }
+  ],
+  "retained_directory_sync_test_names": [
+    "later_identity_finishes_while_prior_directory_sync_is_pending",
+    "prior_directory_sync_error_propagates_after_later_success",
+    "rename_error_keeps_the_original_target_and_releases_the_guard"
+  ],
+  "root": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1",
+  "schema": "trnm.worker-task-identity.optimistic-source-preparation.v1",
+  "scope": "ordinary task-ID source and formatter only; no compiler or product execution",
+  "self_review": {
+    "bytes": 5236,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/self-review.json",
+    "sha256": "30c6090b665cdbe8aa06d92694258bfe6e571f8fbd3a073e6821d9eb0e76970e"
+  },
+  "source_diff": {
+    "bytes": 33388,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/source.diff",
+    "sha256": "90160417aa9178c5f7cada617f8a784b024836520c7d9453bc41e5f1060e302b"
+  },
+  "started_unix_ns": 1798042054642757295,
+  "status": "SOURCE_PREPARED_FORMATTED_NOT_COMPILED_NOT_EXECUTED",
+  "test_roster": {
+    "bytes": 992,
+    "mode": 420,
+    "path": "/home/qian-qi/chain-hia-913b-worker-task-identity-optimistic-commit-design-r1/preparation-r1/test-roster.json",
+    "sha256": "0e6e72344ec8606ce995bf11e5d7dda3745b21efe78b0019908e804e81646750"
+  },
+  "tests_executed": 0,
+  "whole_file_inverse_verified": true,
+  "whole_product_qualified": false,
+  "worker_executed": false
+}

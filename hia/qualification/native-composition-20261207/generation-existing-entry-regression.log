@@ -1,0 +1,15 @@
+test_original_state_apply_with_real_committed_events (hia.tests.test_settlement_generation_replay_prepare_v2.GenerationPrepareReplayTests.test_original_state_apply_with_real_committed_events) ... ok
+test_private_extent_precedes_work_and_output (hia.tests.test_settlement_generation_replay_prepare_v2.GenerationPrepareReplayTests.test_private_extent_precedes_work_and_output) ... ok
+test_real_prepare_intent_bind_history_from_native_projections (hia.tests.test_settlement_generation_replay_prepare_v2.GenerationPrepareReplayTests.test_real_prepare_intent_bind_history_from_native_projections) ... ok
+test_exact_original_apply_and_native_codec_composition (hia.tests.test_settlement_generation_replay_intent_v2.GenerationReplayIntentV2Tests.test_exact_original_apply_and_native_codec_composition) ... ok
+test_local_capacity_and_flag_framing_refuse_without_publication (hia.tests.test_settlement_generation_replay_local_v2.GenerationLocalReplayTests.test_local_capacity_and_flag_framing_refuse_without_publication) ... ok
+test_original_state_apply_and_native_codec_to_reducer (hia.tests.test_settlement_generation_replay_local_v2.GenerationLocalReplayTests.test_original_state_apply_and_native_codec_to_reducer) ... ok
+test_original_verified_apply_and_native_codec_composition (hia.tests.test_settlement_generation_replay_verified_v2.GenerationReplayVerifiedV2Tests.test_original_verified_apply_and_native_codec_composition) ... ok
+test_original_settlement_apply_and_native_codec_composition (hia.tests.test_settlement_generation_replay_settlement_v2.GenerationReplaySettlementV2Tests.test_original_settlement_apply_and_native_codec_composition) ... ok
+test_local_shape_and_capacity_are_atomic (hia.tests.test_settlement_generation_replay_payment_v2.GenerationPaymentReplayTests.test_local_shape_and_capacity_are_atomic) ... ok
+test_locked_original_historical_payment_candidate (hia.tests.test_settlement_generation_replay_payment_v2.GenerationPaymentReplayTests.test_locked_original_historical_payment_candidate) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 55.309s
+
+OK

@@ -1,0 +1,34 @@
+{
+  "schema": "trnm.restored-ack-native-observation.v1",
+  "argv": [
+    "python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "hia.tests.test_worker_journal_ack_append.WorkerJournalAckAppend.test_ordinary_c11_cpp17_complete_owned_calls",
+    "hia.tests.test_worker_journal_ack_append.WorkerJournalAckAppend.test_private_frames_fail_without_files_and_preserve_clock_order",
+    "hia.tests.test_worker_journal_ack_append.WorkerJournalAckAppend.test_retained_sources_and_genuine_linked_products"
+  ],
+  "cwd": "/workspace/scratch/a73dad494e26/Trillionnium-Chain",
+  "exit_code": 0,
+  "seconds": 10.006619491003221,
+  "scope": "Three native-only methods; this observation does not claim the complete seven-method original/native suite.",
+  "original_comparison_rerun": false,
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "bytes": 635,
+    "sha256": "44ad5bd2db8a92150a1f772d7e84dd39fccb6309ea524cb41138215fafec08cb"
+  },
+  "archive": {
+    "bytes": 4566632,
+    "sha256": "5e46f36d05b36b8979e4d5392d9fd0105f2e0642d2e2fe165118471aa4241309"
+  },
+  "native": {
+    "bytes": 297384,
+    "sha256": "d7e9a554e6bff761ed514778e78f51baf393da2c059a299dd18f1b3b799ee6ef"
+  }
+}

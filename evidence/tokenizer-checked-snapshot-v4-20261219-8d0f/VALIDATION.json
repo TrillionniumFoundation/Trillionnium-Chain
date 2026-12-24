@@ -1,0 +1,124 @@
+{
+  "controls": {
+    "errors": 0,
+    "failures": 0,
+    "original_result_bytes": 34181,
+    "original_result_sha256": "7bfa069488af271ed48cc83127f16496a67fe39eda52850b2b4bc72f2d7fd7ad",
+    "skips": 0,
+    "source_rows_before_after_identical": 61,
+    "tests_run": 6,
+    "wall_budget_seconds": 120,
+    "whole_process_through_exit_wall_seconds": 114.47660406678915
+  },
+  "full_consumer": {
+    "actual_cases": 2,
+    "actual_forward_calls": 16,
+    "actual_generated_tokens": 16,
+    "contract_hash": "d0b420cf70cf9aa9c872efe039a00711d47f35048250a5cb2d7969274c649cf4",
+    "loaded_state_sha256": "360cd5c7952fd64664e8e53c003c9b9a0aa97e858b779485267e433680c5a669",
+    "original_observations_bytes": 416762,
+    "original_observations_sha256": "dc680d5ed788720cb3eb3cc71b013ab95a09a3d6546a753c666784ca7608885c",
+    "original_result_bytes": 39041,
+    "original_result_sha256": "7cd2d62cbee2fef862683493a591d5eef91e20526645ea06fb3813d0feea185d",
+    "prerequisite_controls_result_bound": true,
+    "source_rows_before_after_identical": 69,
+    "wall_budget_seconds": 180,
+    "whole_process_through_exit_wall_seconds": 70.64181697694585,
+    "whole_process_usage": {
+      "includes_imports_audit_capture_load_state_hashes_and_decode": true,
+      "maximum_rss_bytes": 1665732608,
+      "not_apportioned_to_individual_phases": true,
+      "scope": "cumulative Linux RUSAGE_SELF for this isolated runner process",
+      "system_cpu_seconds": 2.629931,
+      "user_cpu_seconds": 59.092455
+    }
+  },
+  "independent_record_reviews": [
+    {
+      "bytes": 1140,
+      "role": "root-six-controls",
+      "sha256": "aeea646cf3ab1556bedc517f17158e5979d3aa8f6eb4af6eb0b5b5ee083cc212"
+    },
+    {
+      "bytes": 2833,
+      "role": "root-full-model-records",
+      "sha256": "7985cf7c1fdaddc8f3ab4d083a17e39011eadf08ec55bb2d8c78f1da43fcfe29"
+    }
+  ],
+  "input_manifest_sha256": "915fd4248bb77e4f2bc18bf54cb798ec791593cde9466caaf1af4cf188c8ae06",
+  "original_14_42_82_v3_eight_or_full_pilot_reexecuted": false,
+  "public_archive": {
+    "byte_identical_members": 77,
+    "bytes": 215606,
+    "mapped_original_members": 86,
+    "members": 87,
+    "name": "public-records-v1.tar.gz",
+    "presentation_transformed_members": 9,
+    "sha256": "fa39f397d5d61572d8d2b15520b0d0da8ce214132931190aee37f78f70e66be3"
+  },
+  "qualification": {
+    "chain_cell_admission": false,
+    "final_use": false,
+    "model_quality_improvement": false,
+    "ordinary_hepta_consumer": false,
+    "production": false,
+    "statistical_or_causal_speedup_guarantee": false,
+    "whole_system_attestation": false
+  },
+  "record_readback_complete": true,
+  "reference_comparison": {
+    "all_loaded_semantics_equal_except_explicit_v4_identity": true,
+    "cases": [
+      {
+        "case_id": "raw-prefix",
+        "generated_ids": [
+          7042,
+          30,
+          7042,
+          314,
+          260,
+          3995,
+          2240,
+          281
+        ],
+        "logit_records_equal": 8,
+        "semantic_fields_equal": true
+      },
+      {
+        "case_id": "chat-greeting",
+        "generated_ids": [
+          18,
+          19556,
+          17,
+          1073,
+          416,
+          339,
+          724,
+          346
+        ],
+        "logit_records_equal": 8,
+        "semantic_fields_equal": true
+      }
+    ],
+    "final_use_qualified": false,
+    "full_root_equality_required": false,
+    "generated_tokens_equal": 16,
+    "logit_records_equal": 16,
+    "new_complete_state_sha256": "360cd5c7952fd64664e8e53c003c9b9a0aa97e858b779485267e433680c5a669",
+    "new_contract_sha256": "d0b420cf70cf9aa9c872efe039a00711d47f35048250a5cb2d7969274c649cf4",
+    "new_identity_fields": [
+      "consumer_profile",
+      "tokenizer_snapshot_api_profile"
+    ],
+    "new_model_execution_by_this_comparator": false,
+    "old_complete_state_sha256": "e14d07e840ba45e9d2d093144164fc5c6915ae947b58ef8d7f9c19a9cae5c7a3",
+    "old_contract_sha256": "0589fbc4ffd5b8e0169bb7b3024569635fdc0a32a6028bbb697840492bb66478",
+    "ordinary_hepta_consumer_qualified": false,
+    "production_qualified": false,
+    "schema": "trnm-v3-v4-finite-record-comparison-v1",
+    "state": "PASS_FINITE_RECORDS_ONLY",
+    "statistical_speedup_qualified": false
+  },
+  "schema": "trnm-tokenizer-v4-completed-events-public-validation-v1",
+  "source_commit_at_execution": "868e9f44e5d9894c0d670393d5a91af304cf01f6"
+}

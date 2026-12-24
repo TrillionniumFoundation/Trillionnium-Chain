@@ -14,6 +14,7 @@ import llm_cell_release as release
 import llm_inherited_runtime as inherited
 import llm_initial_trainable_setup_v2 as setup
 import llm_neural_read_worker as neural
+import llm_python_runtime_contract as python_runtime
 import llm_runtime_candidate_observation_v1 as candidate
 import llm_runtime_parent_step as step
 import llm_runtime_parent_step_v2 as v2
@@ -91,26 +92,49 @@ class BaseMaterialSourceClosureTests(unittest.TestCase):
             self.assertFalse(Path(fixture.value['output']).parent.exists())
 
     def test_neural_worker_checks_helper_before_runtime_or_material_access(self):
-        plan = dict(schema=neural.SCHEMA, runtime={'source-gate-fixture': True}, parent=None,
-                    inherited_sources=inherited.source_pins(), worker_source=runtime.file_sha(neural.__file__),
-                    actions=[])
-        args = SimpleNamespace(plan='/not-read/source-fixture', plan_sha256='a' * 64)
-        with patch.object(inherited, 'checked_json', return_value=plan), \
-                patch.object(runtime, 'validate_plan', side_effect=_SourceGatePassed) as gate:
-            with self.assertRaises(_SourceGatePassed):
-                neural.worker(args)
-            gate.assert_called_once_with(plan['runtime'])
-        for change in ('missing', 'wrong-hash'):
-            value = copy.deepcopy(plan)
-            if change == 'missing':
-                value['inherited_sources'].pop(HELPER)
-            else:
-                value['inherited_sources'][HELPER] = 'f' * 64
-            with self.subTest(change=change), patch.object(inherited, 'checked_json', return_value=value), \
-                    patch.object(runtime, 'validate_plan') as gate, \
-                    self.assertRaisesRegex(ValueError, '^NEURAL_READ_SOURCE_CHANGED$'):
-                neural.worker(args)
-            gate.assert_not_called()
+        # This directly calls the private worker, rather than its isolated CLI.
+        # Supply the bootstrap-assigned modules and a real bounded file inventory.
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            prefix, stdlib = root / 'prefix', root / 'stdlib'
+            prefix.mkdir(); stdlib.mkdir()
+            member = prefix / 'pinned-fixture'
+            member.write_bytes(b'fixture runtime bytes')
+            value = dict(prefix=str(prefix), stdlib_root=str(stdlib),
+                         managed_inventory=[str(member)],
+                         files={str(member): runtime.file_sha(member)})
+            snapshot_sha = 'a' * 64
+            args = SimpleNamespace(plan='/not-read/source-fixture', plan_sha256='b' * 64,
+                                   runtime_contract=value, runtime_snapshot_sha256=snapshot_sha)
+            with patch.object(neural, 'python_runtime', python_runtime, create=True), \
+                    patch.object(neural, 'inherited', inherited, create=True), \
+                    patch.object(neural, 'runtime', runtime, create=True):
+                plan = dict(schema=neural.SCHEMA, runtime={'source-gate-fixture': True}, parent=None,
+                            inherited_sources=neural.worker_sources(),
+                            worker_source=runtime.file_sha(neural.__file__), actions=[],
+                            runtime_snapshot_sha256=snapshot_sha)
+                with patch.object(inherited, 'checked_json', return_value=plan), \
+                        patch.object(runtime, 'validate_plan', side_effect=_SourceGatePassed) as gate:
+                    with self.assertRaises(_SourceGatePassed):
+                        neural.worker(args)
+                    gate.assert_called_once_with(plan['runtime'])
+                for change in ('missing', 'wrong-hash'):
+                    changed = copy.deepcopy(plan)
+                    if change == 'missing':
+                        changed['inherited_sources'].pop(HELPER)
+                    else:
+                        changed['inherited_sources'][HELPER] = 'f' * 64
+                    with self.subTest(change=change), patch.object(inherited, 'checked_json', return_value=changed), \
+                            patch.object(runtime, 'validate_plan') as gate, \
+                            self.assertRaisesRegex(ValueError, '^NEURAL_READ_SOURCE_CHANGED$'):
+                        neural.worker(args)
+                    gate.assert_not_called()
+                # The file verifier was executed, not mocked or skipped for source tests.
+                member.write_bytes(b'mutated fixture runtime')
+                with patch.object(inherited, 'checked_json') as plan_read, \
+                        self.assertRaisesRegex(ValueError, '^NEURAL_RUNTIME_BYTE_DRIFT: '):
+                    neural.worker(args)
+                plan_read.assert_not_called()
 
     def test_candidate_observer_inherits_helper_check_before_producer(self):
         training = dict(schema=v2.SCHEMA, initial_setup=dict(profile=v2.PROFILE))
@@ -195,11 +219,16 @@ class BaseMaterialSourceClosureTests(unittest.TestCase):
     def test_host_rejects_missing_wrong_and_changed_helper_before_export(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary); chain = self.checkout(root)
-            args = SimpleNamespace(chain=chain, python=Path(sys.executable), output=root / 'absent-output')
+            snapshot = root / 'runtime-snapshot-fixture.json'
+            snapshot.write_bytes(b'{"test-only":"pinned source closure"}')
+            snapshot.chmod(0o600)
+            args = SimpleNamespace(chain=chain, python=Path(sys.executable), output=root / 'absent-output',
+                                   runtime_snapshot=snapshot, runtime_snapshot_sha256=handoff.checksum(snapshot.read_bytes()))
             pins = {str(chain / relative): handoff.checksum((chain / relative).read_bytes())
                     for relative in handoff.SOURCES.values()}
             worker = dict(source_pins=pins, script=str(chain / handoff.SOURCES['llm_neural_read_worker.py']),
-                          python=str(args.python))
+                          python=str(args.python),
+                          runtime_snapshot=dict(path=str(snapshot), sha256=args.runtime_snapshot_sha256))
             plan = SimpleNamespace(host=dict(owner=dict(worker=worker)), value=dict(context={}, generation=1))
             parent = dict(generation=1, directory=str(root / 'parent'))
             members = [dict(name=name) for name in handoff.NAMES]

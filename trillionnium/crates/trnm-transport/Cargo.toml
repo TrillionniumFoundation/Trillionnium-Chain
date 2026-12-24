@@ -12,7 +12,15 @@ profile = "portable-local-v2"
 production_activation = false
 consensus_authority = false
 
+[features]
+default = []
+hia-tcp-frame-native = ["dep:sha2"]
+hia-socket-nonblocking-native = ["dep:sha2"]
+
 [dependencies]
+
+[build-dependencies]
+sha2 = { version = "=0.10.9", optional = true }
 
 
 [dev-dependencies]

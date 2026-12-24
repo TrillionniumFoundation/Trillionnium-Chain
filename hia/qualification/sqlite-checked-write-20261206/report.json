@@ -1,0 +1,456 @@
+{
+  "schema": "trnm.hia.sqlite-checked-write-development.v1",
+  "status": "PASS",
+  "base_commit": "7b72f072a3f2b58f1178f6017cf15276af9a872b",
+  "execution_scope": "Local x86_64 Linux development overlay; commit CI is a separate result.",
+  "scope": "One native continuation joins original pathname admission and all retained bounded SQLite write fixture profiles before actual provider OPEN. No original Rust algorithm or budget changed.",
+  "sources": {
+    "hia/platform/state_import_sqlite/CHECKED_WRITE.md": {
+      "bytes": 5701,
+      "sha256": "08398f4b95657172c1a239d11211fb0f977c472b91822cd1f7b1929a772bbe62"
+    },
+    "hia/platform/state_import_sqlite/README.md": {
+      "bytes": 24886,
+      "sha256": "547c04c2b1dcd94264074679bbc57d0fc6bf3a7efe8ccb9e782979e4136c4ba8"
+    },
+    "hia/platform/state_import_sqlite/checked_write.hepta": {
+      "bytes": 6415,
+      "sha256": "df0b1f9ae247884b1ecf72c0c1ad035a6c9fbbafa4d4f7c2565f65a2a76e3a08"
+    },
+    "hia/platform/state_import_sqlite/empty_write.hepta": {
+      "bytes": 44109,
+      "sha256": "ae028d0cc516817f69a75034f50082a76039e4787a1d09e732e977f18d7c7ca8"
+    },
+    "hia/platform/state_import_sqlite/qualification_host.py": {
+      "bytes": 14226,
+      "sha256": "12ccf0c7b462275f87080e3e822a96639f4a4367adb7177c48eba95bf4a59bca"
+    },
+    "hia/tests/test_state_import_sqlite_checked_write.py": {
+      "bytes": 21850,
+      "sha256": "d22db6b5b0fe6a8b8b0b4abfa037f687e6a9ff26c0d49e1d6da783309f0b6581"
+    },
+    "hia/components.json": {
+      "bytes": 777682,
+      "sha256": "24bda95045e96336306ce9d23fbeac7a76989eaa2eb6f3594351bdf1dc2956a7"
+    },
+    "config/hia-migration-v1.json": {
+      "bytes": 412463,
+      "sha256": "6749ef70211a4b1aee92ef7d452dd1d7d81d3b7d2121f6032d2d520c095d4f42"
+    }
+  },
+  "native_image": {
+    "bytes": 287592,
+    "sha256": "f4af7d0bae14b19cd17bf7665d9c6bf4b20a33b00bde759da390a176532f4709",
+    "backend": "selfhost",
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "hepta_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+    "runtime_inputs": [
+      {
+        "path": "platform/state_import_sqlite/checked_write.hepta",
+        "sha256": "df0b1f9ae247884b1ecf72c0c1ad035a6c9fbbafa4d4f7c2565f65a2a76e3a08"
+      },
+      {
+        "path": "components.json",
+        "sha256": "24bda95045e96336306ce9d23fbeac7a76989eaa2eb6f3594351bdf1dc2956a7"
+      },
+      {
+        "path": "src/control_plane/core.hepta",
+        "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+      },
+      {
+        "path": "src/crypto/sha256_stream.hepta",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      {
+        "path": "platform/state_import_sqlite/row_commitment.hepta",
+        "sha256": "c77474f4fa78f1f8919b7e5deb3ec801b6c53a5266101509c8427d7656d0886a"
+      },
+      {
+        "path": "platform/state_import_sqlite/cold_read.hepta",
+        "sha256": "d666acf5a825ade242d04a7a384770090ecd3c89d11d1eeb39e064120a5ac535"
+      },
+      {
+        "path": "platform/state_import_sqlite/delete_delta.hepta",
+        "sha256": "e53aef319842c09cc6246e936fab9a92c290a879d6306dd4723fa94f33ac36b7"
+      },
+      {
+        "path": "src/state_import/export_order_step.hepta",
+        "sha256": "886e224763a755ea2d576d905143f06598881cbe4b0ec1fefb9ca5b8a38d7259"
+      },
+      {
+        "path": "src/state_import/reserved_namespace.hepta",
+        "sha256": "2329f97f55c6ee004e5349387c44d182986fde5614ade8f0e9e98c39f7c65554"
+      },
+      {
+        "path": "src/state_import/export_row_validate.hepta",
+        "sha256": "d65780da37f9cec24676f0f458d8c44eb3bfa301c43ce6396589ddc38a9cace8"
+      },
+      {
+        "path": "platform/state_import_sqlite/mixed_batch.hepta",
+        "sha256": "5e293a79bb0932f37094667a8e7634e4dc5b109ec96b84016010244a103d434d"
+      },
+      {
+        "path": "platform/state_import_sqlite/vector_admission.hepta",
+        "sha256": "e2fd0d1ba7ebc519e25a29ab03a39e2709b5b45b64d00643dd5f123c326f569b"
+      },
+      {
+        "path": "src/state_import/incremental_delta_commitment.hepta",
+        "sha256": "ffd36ef3f8715ce5fc61544e724227e899d319a2cdd2e68e8f9b6f265607965c"
+      },
+      {
+        "path": "platform/state_import_sqlite/path_preflight.hepta",
+        "sha256": "d6eaa9810542923e44882a40f9a847d20fde4065f1e03616d5ec0596fc7a936f"
+      },
+      {
+        "path": "platform/state_import_sqlite/empty_write.hepta",
+        "sha256": "ae028d0cc516817f69a75034f50082a76039e4787a1d09e732e977f18d7c7ca8"
+      }
+    ]
+  },
+  "native_final": {
+    "authenticated_application_root": false,
+    "counts": {
+      "accepted": 22,
+      "malformed_paths": 9,
+      "native": 67,
+      "original": 194,
+      "path_boundary_observations": 3,
+      "process_kills": 15,
+      "refused": 30,
+      "short_private_buffers": 3
+    },
+    "elapsed_seconds": 36.999657840000054,
+    "production_activation": false,
+    "status": "PASS",
+    "unittest_methods": 1,
+    "unittest_seconds": 37.011,
+    "skips": 0
+  },
+  "retained_regression": {
+    "status": "PASS",
+    "methods": 3,
+    "seconds": 110.877,
+    "skips": 0,
+    "modules": [
+      "checked_write",
+      "empty_write",
+      "checked_digest"
+    ],
+    "scope": "Earlier combined run; the final added boundary controls then ran as the separate final checked-write test. Native checked writer artifact SHA is unchanged."
+  },
+  "path_boundary": {
+    "actual_original_and_native_success_bytes": 504,
+    "actual_sqlite_open_refusals_bytes": [
+      505,
+      512
+    ],
+    "largest_observed_journal_sidecar_bytes": 520,
+    "native_admission_bound_unchanged_bytes": 512
+  },
+  "failed_observations": [
+    {
+      "run": "checked-write-evidence-v2",
+      "status": "FAIL",
+      "reason": "The initial maximum-path positive fixture assumed original SQLite initialization accepted512bytes. Actual original initialize rejected it. Exact-provider probing established the Unix VFS journal suffix reservation; final tests distinguish pathname admission from actual OPEN."
+    },
+    {
+      "logs": [
+        "inventory-partition-test-v1.log",
+        "workspace-clippy-v1.log",
+        "workspace-clippy-v2.log",
+        "source-negative-v1.log",
+        "source-negative-v2.log",
+        "source-negative-v3.log",
+        "source-negative-v4.log"
+      ],
+      "status": "FAIL",
+      "reason": "Fresh sparse checkout lacked original source, Markdown targets and binary fixtures; interrupted checkout also left one empty historicalJSON. Materialization restores exactHEAD bytes, without changing the gates."
+    },
+    {
+      "log": "workspace-clippy-v3-setup-failure.json",
+      "status": "FAIL",
+      "reason": "The original provider environment guard correctly rejected an ambient RUSTC override before compilation; exact compiler binding was then limited to the child environment."
+    }
+  ],
+  "workspace_validation": {
+    "cargo_graph": {
+      "status": "PASS",
+      "locked": true,
+      "offline": true,
+      "workspace_packages": 28,
+      "resolved_packages": 185,
+      "resolved_edges": 421
+    },
+    "cargo_fmt": {
+      "status": "PASS",
+      "scope": "all original workspace packages"
+    },
+    "strict_clippy": {
+      "command": [
+        "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "trillionnium/Cargo.toml",
+        "--workspace",
+        "--all-targets",
+        "--all-features",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "target": "/tmp/chain-hia-clippy-1e67c7876368",
+      "rustc": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+      "log": "/workspace/scratch/1e67c7876368/workspace-clippy-v3.log",
+      "status": "PASS",
+      "exit_code": 0,
+      "elapsed_seconds": 118.86976138099999
+    },
+    "clippy_scope_note": "The lint pass does not certify native SQLite I/O qualification; its log preserves the canonical loader-directory warning.",
+    "inventory_and_partitions": {
+      "status": "PASS",
+      "methods": 53,
+      "seconds": 45.866
+    },
+    "project_boundary_tests": {
+      "status": "PASS",
+      "methods": 28,
+      "seconds": 23.189
+    },
+    "retained_original_tests": {
+      "status": "PASS",
+      "rustc": "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/rustc",
+      "child_loader_path": "/workspace/scratch/1e67c7876368/rust-1.95.0/lib",
+      "stages": [
+        {
+          "name": "root-state",
+          "command": [
+            "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "--lib",
+            "--all-features",
+            "-p",
+            "trnm-release-bundle",
+            "root_recovery_v3",
+            "--",
+            "--test-threads=2"
+          ],
+          "log": "/workspace/scratch/1e67c7876368/retained-rust-root-state-v1.log",
+          "wall_limit_seconds": 600,
+          "exit_code": 0,
+          "elapsed_seconds": 54.07685126499973,
+          "status": "PASS"
+        },
+        {
+          "name": "state-import",
+          "command": [
+            "/workspace/scratch/1e67c7876368/rust-1.95.0/bin/cargo",
+            "test",
+            "--locked",
+            "--offline",
+            "--manifest-path",
+            "trillionnium/Cargo.toml",
+            "--lib",
+            "--all-features",
+            "-p",
+            "trnm-state-import",
+            "--",
+            "--test-threads=2"
+          ],
+          "log": "/workspace/scratch/1e67c7876368/retained-rust-state-import-v1.log",
+          "wall_limit_seconds": 600,
+          "exit_code": 0,
+          "elapsed_seconds": 4.307482504000291,
+          "status": "PASS"
+        }
+      ],
+      "elapsed_seconds": 58.385633552999934
+    },
+    "repository_source_integrity": {
+      "status": "PASS",
+      "methods": 58,
+      "log": "source-negative-v5.log"
+    }
+  },
+  "registration": {
+    "kernels": 442,
+    "native_foundations": 118,
+    "hia_sources": 772,
+    "original_packages": 26,
+    "retired_original_packages": 0,
+    "open_whole_chain_gates": 9
+  },
+  "original_rust_subtree": "7926d440edfcf865d022da0875d63c4c472d0899",
+  "retained_evidence": {
+    "archive": "observations.tar.xz",
+    "bytes": 51984,
+    "sha256": "1609349fb8c68af903a743c3db847f72f9326d984976fbbeca4f497dec4391b8",
+    "members": {
+      "checked-write-evidence-v1/observations.jsonl": {
+        "bytes": 732835,
+        "sha256": "60520307de0347fcff946f6bcd0c7aa6348686dd8dc21b2384b4edddc6db0f8e"
+      },
+      "checked-write-evidence-v1/report.json": {
+        "bytes": 288,
+        "sha256": "7f41d7c9d9ba00679082829869debc4a17d9a3e8ce6a9c7ed5a27ce2e7500c84"
+      },
+      "checked-write-evidence-v2/observations.jsonl": {
+        "bytes": 732752,
+        "sha256": "d913d3cebf8c1bbebe6954c283ad390ff82908552012851015cfb3e194bc9e56"
+      },
+      "checked-write-evidence-v3/observations.jsonl": {
+        "bytes": 776477,
+        "sha256": "27d10590a60e73159a763ccee45f1d9074adcf3cf8fb46b71c43ffa747afa416"
+      },
+      "checked-write-evidence-v3/report.json": {
+        "bytes": 357,
+        "sha256": "e1b1f6fd998e4f852fb41cb99d75e5277d0335d05072f1f1ead472862f116f66"
+      },
+      "checked-write-final-sources.json": {
+        "bytes": 983,
+        "sha256": "9399872b155a5b847771ee3b4acf55b8f47d6432e81c07a26ae5f9552db5e7b3"
+      },
+      "checked-write-test-v1.log": {
+        "bytes": 796,
+        "sha256": "b79cf908cabd81044f028a3a0a60169117b5d5fbc14291039752207609153bc7"
+      },
+      "checked-write-test-v2.log": {
+        "bytes": 2072,
+        "sha256": "31f8bd4be76a2d235e9820c70801cbb9fdccce79cb7d2634f9f835e81a821b45"
+      },
+      "checked-write-test-v3.log": {
+        "bytes": 336,
+        "sha256": "d3b71ec4d8bf8cfc71c27432cb9923714172c1fab3f718f7f172fff23dff82ce"
+      },
+      "formal-binary-materialization.log": {
+        "bytes": 69,
+        "sha256": "0178951880c401beb15f64fd799305156dc934437d67d5b518e8ec9803e20d43"
+      },
+      "formal-materialization.log": {
+        "bytes": 281,
+        "sha256": "a2b30a2b369f75cbd1c3fb8e7be2336c46787f25ec0d3e4043ecc2e744e11273"
+      },
+      "hia-bootstrap-chain/bootstrap.json": {
+        "bytes": 110580,
+        "sha256": "8d7c8a7d6c44dff4255fb7351377270040aa4672c856ad716ac5084458ca126b"
+      },
+      "inventory-partition-test-v1.log": {
+        "bytes": 13208,
+        "sha256": "b0d2addb434b5fe8102449e65fda643c61d43162853fa54e6b2fd75f56b984fd"
+      },
+      "inventory-partition-test-v2.log": {
+        "bytes": 10234,
+        "sha256": "9ca87e3310bab1fe159da9e4b6b8173a76a52850d072ab009fde450ba2ac59b7"
+      },
+      "linked-materialization.log": {
+        "bytes": 857,
+        "sha256": "166ddc3beb90700e0f25e74211ac0212ed3c554b98e34362453efc8615382da1"
+      },
+      "materialized-content-audit.json": {
+        "bytes": 2786,
+        "sha256": "22a7fa4a222dbb1c4b290b64dd82c8f5bfbad3a8d9eff8efd554809a065c47a0"
+      },
+      "project-boundary-v1.log": {
+        "bytes": 4294,
+        "sha256": "a0ce5b3affbd416434b9af4020c708203b505afdcbfc28fd6989343bd0b3b984"
+      },
+      "repository-check-v1.log": {
+        "bytes": 67,
+        "sha256": "5e8610b346cfa17ef786bfcc81d3c40d8ef14d98804c57b6794de809f0eee970"
+      },
+      "repository-check-v2.log": {
+        "bytes": 72,
+        "sha256": "2eaf28b7a210c6d05210e15c5db0379540891fb259dd8291597ed1a12713e46b"
+      },
+      "repository-check-v3.log": {
+        "bytes": 307,
+        "sha256": "b6201e7e1b0ef7512723f35bf121885c30f94bd380438556d753fe68c501a74b"
+      },
+      "retained-rust-root-state-v1.log": {
+        "bytes": 3268,
+        "sha256": "4cf562171e22d83e20d7e5619828e66082275c7dca2ce4e2631f367e42d629d6"
+      },
+      "retained-rust-state-import-v1.log": {
+        "bytes": 2326,
+        "sha256": "603ea018aab43aa29d39460d7ef096c6e632b8b3123827b92fe37924a72642c7"
+      },
+      "retained-rust-tests-v1.json": {
+        "bytes": 1422,
+        "sha256": "6c5bc797d2bdbe948ff6d6c75f72e070028770782dca0a8a25e0e0cb8a8200c9"
+      },
+      "rust-include-materialization.json": {
+        "bytes": 3004,
+        "sha256": "be83e62864e347275023771ce2ac441a31576e38ab3bddc2b6b235e60cb13c30"
+      },
+      "rust-toolchain-downloads/installation.json": {
+        "bytes": 2082,
+        "sha256": "6bd7cd25194a23219457c80b0311fcfd70e1ec476843e76b8512257470a0388b"
+      },
+      "source-negative-v1.log": {
+        "bytes": 7771,
+        "sha256": "c9c369d2a80411282d399e2f6e1357c5d5a0b3c46c350df869e9327ac55dce3e"
+      },
+      "source-negative-v2.log": {
+        "bytes": 8262,
+        "sha256": "29ff44f1134ceac715d6a138e3bfb48d38a28bb6cb62aff013fec0a7c188e162"
+      },
+      "source-negative-v3.log": {
+        "bytes": 7731,
+        "sha256": "357c5b830330ad37f330eef4c614d21e9c74b4f675184f15dafa703f5ea34316"
+      },
+      "source-negative-v4.log": {
+        "bytes": 8325,
+        "sha256": "586da97038caa4435cf87508f932068bb961d33b0ae8d263d1f6e608d0926ec1"
+      },
+      "source-negative-v5.log": {
+        "bytes": 6520,
+        "sha256": "dbd7d02cf925e091ff6995fed93a998c91863104c159e59bb35ffe07e71c9e05"
+      },
+      "sqlite-path-boundary-probe.json": {
+        "bytes": 4119,
+        "sha256": "9e64c80ed1fda71336dc6da600b13a5fad05e422df98233ea8c0364ea3416805"
+      },
+      "workspace-clippy-v1.log": {
+        "bytes": 8141,
+        "sha256": "2fce470fe9005bd4e8381dc8da716ae461694ef606c06a19f51eefb2d0151bdc"
+      },
+      "workspace-clippy-v2.log": {
+        "bytes": 1689,
+        "sha256": "a54494793d4acbddac02f96178a0d85887e2f1635681c64d3dddfd83223abd7f"
+      },
+      "workspace-clippy-v3-setup-failure.json": {
+        "bytes": 273,
+        "sha256": "acb7faf7a5b30aa693206638d22f53082416e64f473a9040d1a9aa173d6518f0"
+      },
+      "workspace-clippy-v3.json": {
+        "bytes": 547,
+        "sha256": "14fb39144cbc17f4035d163cdc95b8ce2ed1a2741feb3424ace2b04ff2ab553d"
+      },
+      "workspace-clippy-v3.log": {
+        "bytes": 3403,
+        "sha256": "f9d86815f4335e896a3d075acea1f87e5247a1f83e37caa8c37457c58bead8b8"
+      }
+    },
+    "independent_archive_member_readback": "PASS",
+    "temporary_test_executables_retained": false,
+    "scope_note": "The archive retains complete call observations and artifact identities. Test TemporaryDirectory executables were deleted normally; this record does not claim binary retention or a second execution."
+  },
+  "remaining": [
+    "Full snapshot private custody and complete held transaction integration",
+    "Trusted finality and application-root owner",
+    "Production Node unified transaction integration",
+    "Descriptor-relative hostile directory race resistance",
+    "Other whole-chain gates and original package retirement"
+  ],
+  "authenticated_application_root": false,
+  "node_integration_complete": false,
+  "whole_chain_native": false,
+  "old_stack_can_be_removed": false,
+  "production_activation": false,
+  "commit_ci": "NOT_YET_OBSERVED"
+}

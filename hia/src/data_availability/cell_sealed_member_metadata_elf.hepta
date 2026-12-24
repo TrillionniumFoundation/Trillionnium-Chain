@@ -1,0 +1,161 @@
+hia-asm.v1 hepta.hia.program.v8 trnm_cell_sealed_member_metadata_elf_v1
+fn f0(input:readbuf,output:mutbuf,scratch:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(input:readbuf,output:mutbuf,scratch:mutbuf)
+  inlen:usize = buffer.len(input)
+  outlen:usize = buffer.len(output)
+  none:usize = const() {"value":0}
+  amount:usize = const() {"value":328}
+  no_input:bool = compare.eq(inlen,none)
+  room:bool = compare.ge(outlen,amount)
+  safe:bool = bool.and(no_input,room)
+  branch safe emit(output) refuse()
+block emit(out:mutbuf)
+  p0:usize = const() {"value":0}
+  w0:u64 = const() {"value":282584257676671}
+  s0:u64 = call(out,p0,w0) {"function":"put64"}
+  p8:usize = const() {"value":8}
+  w8:u64 = const() {"value":0}
+  s8:u64 = call(out,p8,w8) {"function":"put64"}
+  p16:usize = const() {"value":16}
+  w16:u64 = const() {"value":4299030530}
+  s16:u64 = call(out,p16,w16) {"function":"put64"}
+  p24:usize = const() {"value":24}
+  w24:u64 = const() {"value":4194480}
+  s24:u64 = call(out,p24,w24) {"function":"put64"}
+  p32:usize = const() {"value":32}
+  w32:u64 = const() {"value":64}
+  s32:u64 = call(out,p32,w32) {"function":"put64"}
+  p40:usize = const() {"value":40}
+  w40:u64 = const() {"value":0}
+  s40:u64 = call(out,p40,w40) {"function":"put64"}
+  p48:usize = const() {"value":48}
+  w48:u64 = const() {"value":15762873573703680}
+  s48:u64 = call(out,p48,w48) {"function":"put64"}
+  p56:usize = const() {"value":56}
+  w56:u64 = const() {"value":2}
+  s56:u64 = call(out,p56,w56) {"function":"put64"}
+  p64:usize = const() {"value":64}
+  w64:u64 = const() {"value":21474836481}
+  s64:u64 = call(out,p64,w64) {"function":"put64"}
+  p72:usize = const() {"value":72}
+  w72:u64 = const() {"value":0}
+  s72:u64 = call(out,p72,w72) {"function":"put64"}
+  p80:usize = const() {"value":80}
+  w80:u64 = const() {"value":4194304}
+  s80:u64 = call(out,p80,w80) {"function":"put64"}
+  p88:usize = const() {"value":88}
+  w88:u64 = const() {"value":4194304}
+  s88:u64 = call(out,p88,w88) {"function":"put64"}
+  p96:usize = const() {"value":96}
+  w96:u64 = const() {"value":328}
+  s96:u64 = call(out,p96,w96) {"function":"put64"}
+  p104:usize = const() {"value":104}
+  w104:u64 = const() {"value":328}
+  s104:u64 = call(out,p104,w104) {"function":"put64"}
+  p112:usize = const() {"value":112}
+  w112:u64 = const() {"value":4096}
+  s112:u64 = call(out,p112,w112) {"function":"put64"}
+  p120:usize = const() {"value":120}
+  w120:u64 = const() {"value":27455186257}
+  s120:u64 = call(out,p120,w120) {"function":"put64"}
+  p128:usize = const() {"value":128}
+  w128:u64 = const() {"value":0}
+  s128:u64 = call(out,p128,w128) {"function":"put64"}
+  p136:usize = const() {"value":136}
+  w136:u64 = const() {"value":0}
+  s136:u64 = call(out,p136,w136) {"function":"put64"}
+  p144:usize = const() {"value":144}
+  w144:u64 = const() {"value":0}
+  s144:u64 = call(out,p144,w144) {"function":"put64"}
+  p152:usize = const() {"value":152}
+  w152:u64 = const() {"value":0}
+  s152:u64 = call(out,p152,w152) {"function":"put64"}
+  p160:usize = const() {"value":160}
+  w160:u64 = const() {"value":0}
+  s160:u64 = call(out,p160,w160) {"function":"put64"}
+  p168:usize = const() {"value":168}
+  w168:u64 = const() {"value":16}
+  s168:u64 = call(out,p168,w168) {"function":"put64"}
+  p176:usize = const() {"value":176}
+  w176:u64 = const() {"value":13258597305947029832}
+  s176:u64 = call(out,p176,w176) {"function":"put64"}
+  p184:usize = const() {"value":184}
+  w184:u64 = const() {"value":9892437167437774853}
+  s184:u64 = call(out,p184,w184) {"function":"put64"}
+  p192:usize = const() {"value":192}
+  w192:u64 = const() {"value":8103594783194550246}
+  s192:u64 = call(out,p192,w192) {"function":"put64"}
+  p200:usize = const() {"value":200}
+  w200:u64 = const() {"value":13762772862337304760}
+  s200:u64 = call(out,p200,w200) {"function":"put64"}
+  p208:usize = const() {"value":208}
+  w208:u64 = const() {"value":364741202735531018}
+  s208:u64 = call(out,p208,w208) {"function":"put64"}
+  p216:usize = const() {"value":216}
+  w216:u64 = const() {"value":327439353666110792}
+  s216:u64 = call(out,p216,w216) {"function":"put64"}
+  p224:usize = const() {"value":224}
+  w224:u64 = const() {"value":10037406621498035236}
+  s224:u64 = call(out,p224,w224) {"function":"put64"}
+  p232:usize = const() {"value":232}
+  w232:u64 = const() {"value":5483172457494881364}
+  s232:u64 = call(out,p232,w232) {"function":"put64"}
+  p240:usize = const() {"value":240}
+  w240:u64 = const() {"value":5476377149300835465}
+  s240:u64 = call(out,p240,w240) {"function":"put64"}
+  p248:usize = const() {"value":248}
+  w248:u64 = const() {"value":5476377149435055241}
+  s248:u64 = call(out,p248,w248) {"function":"put64"}
+  p256:usize = const() {"value":256}
+  w256:u64 = const() {"value":9871890385882879113}
+  s256:u64 = call(out,p256,w256) {"function":"put64"}
+  p264:usize = const() {"value":264}
+  w264:u64 = const() {"value":9550164484826866828}
+  s264:u64 = call(out,p264,w264) {"function":"put64"}
+  p272:usize = const() {"value":272}
+  w272:u64 = const() {"value":483785116265508}
+  s272:u64 = call(out,p272,w272) {"function":"put64"}
+  p280:usize = const() {"value":280}
+  w280:u64 = const() {"value":5188146770760105984}
+  s280:u64 = call(out,p280,w280) {"function":"put64"}
+  p288:usize = const() {"value":288}
+  w288:u64 = const() {"value":13402712493472920717}
+  s288:u64 = call(out,p288,w288) {"function":"put64"}
+  p296:usize = const() {"value":296}
+  w296:u64 = const() {"value":9459816579274375200}
+  s296:u64 = call(out,p296,w296) {"function":"put64"}
+  p304:usize = const() {"value":304}
+  w304:u64 = const() {"value":426715175709909240}
+  s304:u64 = call(out,p304,w304) {"function":"put64"}
+  p312:usize = const() {"value":312}
+  w312:u64 = const() {"value":17090808742169279}
+  s312:u64 = call(out,p312,w312) {"function":"put64"}
+  p320:usize = const() {"value":320}
+  w320:u64 = const() {"value":14757182238123556864}
+  s320:u64 = call(out,p320,w320) {"function":"put64"}
+  emitted:u32 = const() {"value":328}
+  ret(emitted)
+block refuse()
+  invalid:u32 = const() {"value":0}
+  ret(invalid)
+end
+
+fn put64(dst:mutbuf,pos:usize,value:u64) -> (u64) effects(write,trap) entry(entry)
+block entry(dst:mutbuf,pos:usize,value:u64)
+  eight:usize = const() {"value":8}
+  jump store(dst,pos,value,eight)
+block store(buf:mutbuf,index:usize,word:u64,left:usize)
+  byte:u8 = int.cast(word) {"mode":"wrap"}
+  _ = buffer.store(buf,index,byte)
+  shift:u64 = const() {"value":8}
+  tail:u64 = int.shr.checked(word,shift)
+  one:usize = const() {"value":1}
+  next:usize = int.add.wrap(index,one)
+  rest:usize = int.sub.wrap(left,one)
+  zero:usize = const() {"value":0}
+  complete:bool = compare.eq(rest,zero)
+  branch complete done() store(buf,next,tail,rest)
+block done()
+  ok:u64 = const() {"value":0}
+  ret(ok)
+end

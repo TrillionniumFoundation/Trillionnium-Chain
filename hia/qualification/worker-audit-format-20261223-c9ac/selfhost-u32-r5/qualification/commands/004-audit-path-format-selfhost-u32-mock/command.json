@@ -1,0 +1,35 @@
+{
+  "argv": [
+    "/usr/bin/python3.14",
+    "-B",
+    "-m",
+    "unittest",
+    "hia.tests.test_worker_audit_path_format_boundary",
+    "-v"
+  ],
+  "cwd": "/home/qq/chain-hia-c9ac-20261223",
+  "directory": "004-audit-path-format-selfhost-u32-mock",
+  "exit_code": 0,
+  "launch_error": null,
+  "name": "audit-path-format-selfhost-u32-mock",
+  "seconds": 0.1141981678083539,
+  "state": "FINISHED",
+  "stderr": {
+    "bytes": 316,
+    "sha256": "66c91c835bba1deea00ddf23cb9445ab57f93219e9ff4ebdcb0e74db4b3de897"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "timed_out": false,
+  "timeout_seconds": 120,
+  "tool_after": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "tool_before": {
+    "bytes": 7477160,
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  }
+}

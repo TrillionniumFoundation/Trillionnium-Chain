@@ -1,0 +1,97 @@
+{
+  "changed_member_names": [
+    "MEMBER_MANIFEST.json",
+    "command-intent.json",
+    "command-terminal.json"
+  ],
+  "conditional_layout_and_denominator_review": [
+    "Arbitrary-vector authentication does not establish legal C4 admission or manifest authorization.",
+    "The 90 valid and two groups of 90 changed-input controls remain one original bounded reference run.",
+    "At g=4096, data plus this layer's worst-selector proof is 37.01171875 percent below the 524288-byte data-only baseline before extra bytes E. Positive advantage requires E below 194048; its fraction is (194048-E)/524288. No WAN or physical I/O claim.",
+    "Under the stated aligned 16 KiB existing-leaf mapping bit0, bit1 and parity need 160g complete-leaf payload, so 80g is not inherited.",
+    "Historical pre-execution contract and v1 design remain exact; the separate v3 is version-bound."
+  ],
+  "decision": "PASS_PUBLIC_REPRESENTATION_ONLY",
+  "declared_transformed_members": 3,
+  "exact_original_members": 12,
+  "files_checked": 12,
+  "new_codec_model_or_network_runs": 0,
+  "new_reference_runs": 0,
+  "only_declared_json_fields_changed": {
+    "MEMBER_MANIFEST.json": [
+      "original_tool_chunk"
+    ],
+    "command-intent.json": [
+      "argv/0",
+      "argv/3",
+      "argv/5",
+      "python_executable",
+      "stderr",
+      "stdout"
+    ],
+    "command-terminal.json": [
+      "actual_tool_result/chunk_id",
+      "command"
+    ]
+  },
+  "original_archive": {
+    "bytes": 28840,
+    "sha256": "3394eb2fdc561a2b93157ec2d1dc0d0d44f01c825faa11bd3d791a11c542a2fd"
+  },
+  "original_failure_or_timing_values_rewritten": false,
+  "original_members": 15,
+  "original_recorded_cases_checked": 90,
+  "original_result_byte_identical": true,
+  "original_roster_and_all_fourteen_original_member_hashes_checked": true,
+  "privacy_scope": "All twelve public files and sixteen inner UTF-8 members checked for declared private prefixes, execution labels, operator metadata, credential-shaped values and signed-URL markers; original private artifacts remain unchanged.",
+  "public_and_original_dual_identities_checked": true,
+  "public_archive": {
+    "bytes": 30088,
+    "sha256": "1e26f16535b914265b2f4d7b09fbc29b59ba0c16a5f10ff6ac5e0c523f10ecdb"
+  },
+  "public_members": 16,
+  "qualification": {
+    "DA": false,
+    "FinalUse": false,
+    "WAN": false,
+    "authorized_manifest": false,
+    "legal_C4_codeword": false,
+    "ordinary_Cell_repair": false,
+    "production": false
+  },
+  "readme_relative_member_links_checked": true,
+  "reference_and_executed_copy_byte_identical": true,
+  "repository_modified": false,
+  "roster": {
+    "bytes": 3290,
+    "sha256": "1d123128b4e1119d2171286e1344c76bf7707c47f2ce2cd5a2e2c8402dce9332"
+  },
+  "schema": "coordinate-authentication-public-independent-byte-review-v1",
+  "sources_after_equal": true,
+  "supplementary_review_presentations": [
+    {
+      "name": "original-independent-review.json",
+      "only_internal_label_changed": true,
+      "original": {
+        "bytes": 3018,
+        "sha256": "db841274f0e9c0fa826b41e206143049caf7a73dc64121458a0cc9bc9bc1e72a"
+      },
+      "public": {
+        "bytes": 3027,
+        "sha256": "a2d4cad8b1e51f38c1dc9d78785fb53c7807182422628a4490451344b24be1d1"
+      }
+    },
+    {
+      "name": "root-readback-review.json",
+      "only_internal_label_changed": true,
+      "original": {
+        "bytes": 824,
+        "sha256": "f1e7c84bac932ab2b7cfb7b301a37dbb18a344f56e5417e64898b83844eea8d5"
+      },
+      "public": {
+        "bytes": 833,
+        "sha256": "1183487f926b4ba3f657c988d725a86ee9aa590fb6c99ca73df71690d1af4f30"
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "crypto/pq-sign-scalar-inline-v28",
+  "node_integration_complete": false,
+  "retirement_accepted": false,
+  "scope": "Additive candidate derived from the immutable V24 ML-DSA-65 authority expands 37 calls to five single-block scalar leaf functions using verified Core data and fresh caller-local names. Every original arithmetic operation, checked trap, control-flow terminator, rejection order, public matrix cache extent and private workspace cleanup remains unchanged. The diagnostic probe is separately registered and never substitutes for the owned API. Original Rust differential signing, full owned lifecycle, whole Witness deadline qualification, default Node integration and whole-chain retirement remain separate requirements.",
+  "sources": [
+    "hia/platform/pq_sign_scalar_inline_v28/auth.hepta",
+    "hia/platform/pq_sign_scalar_inline_v28/cached-probe.hepta"
+  ],
+  "tests": [
+    "hia/platform/pq_sign_scalar_inline_v28/authoring/derive.py",
+    "hia/platform/pq_sign_scalar_inline_v28/source-derivation.json",
+    "hia/platform/pq_sign_scalar_inline_v28/component-fragment.json",
+    "hia/tests/test_pq_sign_scalar_inline_v28.py",
+    "hia/platform/pq_sign_scalar_inline_v28/paired_probe.py",
+    "hia/platform/pq_sign_scalar_inline_v28/diagnostics/pc_observer.c",
+    "hia/platform/pq_sign_scalar_inline_v28/diagnostics/sampled_probe.py",
+    "hia/platform/pq_sign_scalar_inline_v28/diagnostics/loader_controls.py"
+  ]
+}

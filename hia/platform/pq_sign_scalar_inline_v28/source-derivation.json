@@ -1,0 +1,1803 @@
+{
+  "algorithm_changed": false,
+  "baseline_head": "38d70ae2c253fcc42db52f05d316fb16ab99b3b6",
+  "host_crypto_callbacks": false,
+  "matrix_cache_scope_changed": false,
+  "private_work_bytes": 162056,
+  "rejection_sequence_changed": false,
+  "schema": "trnm.pq-sign-scalar-inline.v28.source-derivation",
+  "sources": {
+    "auth.hepta": {
+      "arithmetic_operations_changed": false,
+      "block_terminators_changed": 0,
+      "call_sites_expanded": 37,
+      "changes": [
+        {
+          "arguments": [
+            "v84",
+            "v75"
+          ],
+          "block": "b8",
+          "callee": "mp_sub",
+          "caller": "md_z_decode",
+          "expanded_operations": 4,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v85",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v85"
+          }
+        },
+        {
+          "arguments": [
+            "v85",
+            "v92"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "md_matrix_row",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v93",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v93"
+          }
+        },
+        {
+          "arguments": [
+            "v96",
+            "v93"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "md_matrix_row",
+          "expanded_operations": 3,
+          "index": 17,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v97",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v97"
+          }
+        },
+        {
+          "arguments": [
+            "v2",
+            "v3"
+          ],
+          "block": "b0",
+          "callee": "md_div",
+          "caller": "md_high_bits",
+          "expanded_operations": 1,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v4",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "q": "v4"
+          }
+        },
+        {
+          "arguments": [
+            "v1",
+            "v4"
+          ],
+          "block": "b0",
+          "callee": "mp_sub",
+          "caller": "md_hint_high",
+          "expanded_operations": 4,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v5",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v5"
+          }
+        },
+        {
+          "arguments": [
+            "v72",
+            "v75"
+          ],
+          "block": "b6",
+          "callee": "mp_mul",
+          "caller": "md_reconstruct_row",
+          "expanded_operations": 3,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v76",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v76"
+          }
+        },
+        {
+          "arguments": [
+            "v79",
+            "v76"
+          ],
+          "block": "b6",
+          "callee": "mp_sub",
+          "caller": "md_reconstruct_row",
+          "expanded_operations": 4,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v80",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v80"
+          }
+        },
+        {
+          "arguments": [
+            "v156",
+            "v169"
+          ],
+          "block": "b17",
+          "callee": "md_div",
+          "caller": "mk_sample_secret",
+          "expanded_operations": 1,
+          "index": 1,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v170",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "q": "v170"
+          }
+        },
+        {
+          "arguments": [
+            "v175",
+            "v182"
+          ],
+          "block": "b19",
+          "callee": "mp_sub",
+          "caller": "mk_sample_secret",
+          "expanded_operations": 4,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v186",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v186"
+          }
+        },
+        {
+          "arguments": [
+            "v83",
+            "v89"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "mk_matrix_row",
+          "expanded_operations": 3,
+          "index": 12,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v93",
+            "v90"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "mk_matrix_row",
+          "expanded_operations": 3,
+          "index": 16,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v94",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v94"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v35"
+          ],
+          "block": "b2",
+          "callee": "mp_sub",
+          "caller": "mk_encode_secret",
+          "expanded_operations": 4,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v36",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v36"
+          }
+        },
+        {
+          "arguments": [
+            "v398",
+            "v405"
+          ],
+          "block": "b35",
+          "callee": "mp_add",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 3,
+          "index": 12,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v406",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v406"
+          }
+        },
+        {
+          "arguments": [
+            "v406",
+            "v411"
+          ],
+          "block": "b35",
+          "callee": "mp_sub",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 4,
+          "index": 18,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v412",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v412"
+          }
+        },
+        {
+          "arguments": [
+            "v424",
+            "v412"
+          ],
+          "block": "b35",
+          "callee": "mp_sub",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 4,
+          "index": 31,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v425",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_5",
+            "v1": "v28_inline_6",
+            "v2": "v28_inline_7",
+            "v3": "v425"
+          }
+        },
+        {
+          "arguments": [
+            "pm_base",
+            "pm_value"
+          ],
+          "block": "power_mul",
+          "callee": "mp_mul",
+          "caller": "mp_twiddle",
+          "expanded_operations": 3,
+          "index": 0,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v22",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v22"
+          }
+        },
+        {
+          "arguments": [
+            "pn_base",
+            "pn_base"
+          ],
+          "block": "power_next",
+          "callee": "mp_mul",
+          "caller": "mp_twiddle",
+          "expanded_operations": 3,
+          "index": 2,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "bs_z",
+            "v19"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_mul",
+          "caller": "mp_forward",
+          "expanded_operations": 3,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v20",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v20"
+          }
+        },
+        {
+          "arguments": [
+            "v18",
+            "v20"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_add",
+          "caller": "mp_forward",
+          "expanded_operations": 3,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v21",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v21"
+          }
+        },
+        {
+          "arguments": [
+            "v18",
+            "v20"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_sub",
+          "caller": "mp_forward",
+          "expanded_operations": 4,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v22",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_4",
+            "v1": "v28_inline_5",
+            "v2": "v28_inline_6",
+            "v3": "v22"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v22"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_add",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v23",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v23"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v22"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_sub",
+          "caller": "mp_inverse",
+          "expanded_operations": 4,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v24",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v24"
+          }
+        },
+        {
+          "arguments": [
+            "bs_z",
+            "v24"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_mul",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_5",
+            "v1": "v28_inline_6",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "v40",
+            "v41"
+          ],
+          "block": "scale_step",
+          "callee": "mp_mul",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v42",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_7",
+            "v1": "v28_inline_8",
+            "v2": "v42"
+          }
+        },
+        {
+          "arguments": [
+            "v78",
+            "v82"
+          ],
+          "block": "b8",
+          "callee": "mp_sub",
+          "caller": "ms_decode_secret",
+          "expanded_operations": 4,
+          "index": 6,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v146",
+            "v150"
+          ],
+          "block": "b17",
+          "callee": "mp_sub",
+          "caller": "ms_sample_mask",
+          "expanded_operations": 4,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v151",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v151"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v24"
+          ],
+          "block": "b2",
+          "callee": "mp_mul",
+          "caller": "ms_product",
+          "expanded_operations": 3,
+          "index": 11,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "v389",
+            "v393"
+          ],
+          "block": "b29",
+          "callee": "mp_add",
+          "caller": "ms_attempt",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v394",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v394"
+          }
+        },
+        {
+          "arguments": [
+            "v394"
+          ],
+          "block": "b29",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 20,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v401",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_2",
+            "v2": "v28_inline_3",
+            "v3": "v28_inline_4",
+            "v4": "v28_inline_5",
+            "v5": "v401"
+          }
+        },
+        {
+          "arguments": [
+            "v516",
+            "v520"
+          ],
+          "block": "b37",
+          "callee": "mp_sub",
+          "caller": "ms_attempt",
+          "expanded_operations": 4,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v521",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_6",
+            "v1": "v28_inline_7",
+            "v2": "v28_inline_8",
+            "v3": "v521"
+          }
+        },
+        {
+          "arguments": [
+            "v521",
+            "v530"
+          ],
+          "block": "b37",
+          "callee": "mp_sub",
+          "caller": "ms_attempt",
+          "expanded_operations": 4,
+          "index": 23,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v531",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_9",
+            "v1": "v28_inline_10",
+            "v2": "v28_inline_11",
+            "v3": "v531"
+          }
+        },
+        {
+          "arguments": [
+            "v531"
+          ],
+          "block": "b37",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 24,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v532",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_12",
+            "v2": "v28_inline_13",
+            "v3": "v28_inline_14",
+            "v4": "v28_inline_15",
+            "v5": "v532"
+          }
+        },
+        {
+          "arguments": [
+            "v682",
+            "v675"
+          ],
+          "block": "b47",
+          "callee": "mp_add",
+          "caller": "ms_attempt",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v683",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_16",
+            "v1": "v28_inline_17",
+            "v2": "v683"
+          }
+        },
+        {
+          "arguments": [
+            "v675"
+          ],
+          "block": "b47",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 29,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v698",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_18",
+            "v2": "v28_inline_19",
+            "v3": "v28_inline_20",
+            "v4": "v28_inline_21",
+            "v5": "v698"
+          }
+        },
+        {
+          "arguments": [
+            "v65",
+            "v74"
+          ],
+          "block": "b5",
+          "callee": "mp_sub",
+          "caller": "ms_encode",
+          "expanded_operations": 4,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v75",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v75"
+          }
+        },
+        {
+          "arguments": [
+            "v83",
+            "v89"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "ms24_matrix_row",
+          "expanded_operations": 3,
+          "index": 11,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v93",
+            "v90"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "ms24_matrix_row",
+          "expanded_operations": 3,
+          "index": 15,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v94",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v94"
+          }
+        }
+      ],
+      "checked_traps_preserved": true,
+      "compiler_budget_changed": false,
+      "core_sha256": "343f5ae180e56123fbbfd5777e86d4b04d489f0679b5742ce08cfd075a62945c",
+      "function_definitions_removed": 0,
+      "functions": 127,
+      "input": {
+        "bytes": 442637,
+        "path": "hia/platform/pq_sign_matrix_cache_v24/auth.hepta",
+        "sha256": "dbc11eb4b03f0f099f5ad18b471954898e690b6babbbba3b20a966cd9ff2d624"
+      },
+      "native_operation_budget": 8192,
+      "operations_after": 7525,
+      "operations_before": 7435,
+      "output": {
+        "bytes": 447348,
+        "sha256": "cb12246ddbc46aa8e4f363f5e0081d1f11632364e0f15bec33abf614ea31a1dd"
+      },
+      "selected_leaves": [
+        "md_div",
+        "mp_add",
+        "mp_mul",
+        "mp_sub",
+        "ms_norm"
+      ]
+    },
+    "cached-probe.hepta": {
+      "arithmetic_operations_changed": false,
+      "block_terminators_changed": 0,
+      "call_sites_expanded": 37,
+      "changes": [
+        {
+          "arguments": [
+            "v84",
+            "v75"
+          ],
+          "block": "b8",
+          "callee": "mp_sub",
+          "caller": "md_z_decode",
+          "expanded_operations": 4,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v85",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v85"
+          }
+        },
+        {
+          "arguments": [
+            "v85",
+            "v92"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "md_matrix_row",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v93",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v93"
+          }
+        },
+        {
+          "arguments": [
+            "v96",
+            "v93"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "md_matrix_row",
+          "expanded_operations": 3,
+          "index": 17,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v97",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v97"
+          }
+        },
+        {
+          "arguments": [
+            "v2",
+            "v3"
+          ],
+          "block": "b0",
+          "callee": "md_div",
+          "caller": "md_high_bits",
+          "expanded_operations": 1,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v4",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "q": "v4"
+          }
+        },
+        {
+          "arguments": [
+            "v1",
+            "v4"
+          ],
+          "block": "b0",
+          "callee": "mp_sub",
+          "caller": "md_hint_high",
+          "expanded_operations": 4,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v5",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v5"
+          }
+        },
+        {
+          "arguments": [
+            "v72",
+            "v75"
+          ],
+          "block": "b6",
+          "callee": "mp_mul",
+          "caller": "md_reconstruct_row",
+          "expanded_operations": 3,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v76",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v76"
+          }
+        },
+        {
+          "arguments": [
+            "v79",
+            "v76"
+          ],
+          "block": "b6",
+          "callee": "mp_sub",
+          "caller": "md_reconstruct_row",
+          "expanded_operations": 4,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v80",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v80"
+          }
+        },
+        {
+          "arguments": [
+            "v156",
+            "v169"
+          ],
+          "block": "b17",
+          "callee": "md_div",
+          "caller": "mk_sample_secret",
+          "expanded_operations": 1,
+          "index": 1,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v170",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "q": "v170"
+          }
+        },
+        {
+          "arguments": [
+            "v175",
+            "v182"
+          ],
+          "block": "b19",
+          "callee": "mp_sub",
+          "caller": "mk_sample_secret",
+          "expanded_operations": 4,
+          "index": 3,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v186",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v186"
+          }
+        },
+        {
+          "arguments": [
+            "v83",
+            "v89"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "mk_matrix_row",
+          "expanded_operations": 3,
+          "index": 12,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v93",
+            "v90"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "mk_matrix_row",
+          "expanded_operations": 3,
+          "index": 16,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v94",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v94"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v35"
+          ],
+          "block": "b2",
+          "callee": "mp_sub",
+          "caller": "mk_encode_secret",
+          "expanded_operations": 4,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v36",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v36"
+          }
+        },
+        {
+          "arguments": [
+            "v398",
+            "v405"
+          ],
+          "block": "b35",
+          "callee": "mp_add",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 3,
+          "index": 12,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v406",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v406"
+          }
+        },
+        {
+          "arguments": [
+            "v406",
+            "v411"
+          ],
+          "block": "b35",
+          "callee": "mp_sub",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 4,
+          "index": 18,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v412",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v412"
+          }
+        },
+        {
+          "arguments": [
+            "v424",
+            "v412"
+          ],
+          "block": "b35",
+          "callee": "mp_sub",
+          "caller": "mk_keygen_loaded",
+          "expanded_operations": 4,
+          "index": 31,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v425",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_5",
+            "v1": "v28_inline_6",
+            "v2": "v28_inline_7",
+            "v3": "v425"
+          }
+        },
+        {
+          "arguments": [
+            "pm_base",
+            "pm_value"
+          ],
+          "block": "power_mul",
+          "callee": "mp_mul",
+          "caller": "mp_twiddle",
+          "expanded_operations": 3,
+          "index": 0,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v22",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v22"
+          }
+        },
+        {
+          "arguments": [
+            "pn_base",
+            "pn_base"
+          ],
+          "block": "power_next",
+          "callee": "mp_mul",
+          "caller": "mp_twiddle",
+          "expanded_operations": 3,
+          "index": 2,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "bs_z",
+            "v19"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_mul",
+          "caller": "mp_forward",
+          "expanded_operations": 3,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v20",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v20"
+          }
+        },
+        {
+          "arguments": [
+            "v18",
+            "v20"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_add",
+          "caller": "mp_forward",
+          "expanded_operations": 3,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v21",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v21"
+          }
+        },
+        {
+          "arguments": [
+            "v18",
+            "v20"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_sub",
+          "caller": "mp_forward",
+          "expanded_operations": 4,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v22",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_4",
+            "v1": "v28_inline_5",
+            "v2": "v28_inline_6",
+            "v3": "v22"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v22"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_add",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 8,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v23",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v23"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v22"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_sub",
+          "caller": "mp_inverse",
+          "expanded_operations": 4,
+          "index": 9,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v24",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v28_inline_4",
+            "v3": "v24"
+          }
+        },
+        {
+          "arguments": [
+            "bs_z",
+            "v24"
+          ],
+          "block": "butterfly_step",
+          "callee": "mp_mul",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_5",
+            "v1": "v28_inline_6",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "v40",
+            "v41"
+          ],
+          "block": "scale_step",
+          "callee": "mp_mul",
+          "caller": "mp_inverse",
+          "expanded_operations": 3,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v42",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_7",
+            "v1": "v28_inline_8",
+            "v2": "v42"
+          }
+        },
+        {
+          "arguments": [
+            "v78",
+            "v82"
+          ],
+          "block": "b8",
+          "callee": "mp_sub",
+          "caller": "ms_decode_secret",
+          "expanded_operations": 4,
+          "index": 6,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v146",
+            "v150"
+          ],
+          "block": "b17",
+          "callee": "mp_sub",
+          "caller": "ms_sample_mask",
+          "expanded_operations": 4,
+          "index": 5,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v151",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v151"
+          }
+        },
+        {
+          "arguments": [
+            "v21",
+            "v24"
+          ],
+          "block": "b2",
+          "callee": "mp_mul",
+          "caller": "ms_product",
+          "expanded_operations": 3,
+          "index": 11,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v25",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v25"
+          }
+        },
+        {
+          "arguments": [
+            "v389",
+            "v393"
+          ],
+          "block": "b29",
+          "callee": "mp_add",
+          "caller": "ms_attempt",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v394",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v394"
+          }
+        },
+        {
+          "arguments": [
+            "v394"
+          ],
+          "block": "b29",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 20,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v401",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_2",
+            "v2": "v28_inline_3",
+            "v3": "v28_inline_4",
+            "v4": "v28_inline_5",
+            "v5": "v401"
+          }
+        },
+        {
+          "arguments": [
+            "v516",
+            "v520"
+          ],
+          "block": "b37",
+          "callee": "mp_sub",
+          "caller": "ms_attempt",
+          "expanded_operations": 4,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v521",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_6",
+            "v1": "v28_inline_7",
+            "v2": "v28_inline_8",
+            "v3": "v521"
+          }
+        },
+        {
+          "arguments": [
+            "v521",
+            "v530"
+          ],
+          "block": "b37",
+          "callee": "mp_sub",
+          "caller": "ms_attempt",
+          "expanded_operations": 4,
+          "index": 23,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v531",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_9",
+            "v1": "v28_inline_10",
+            "v2": "v28_inline_11",
+            "v3": "v531"
+          }
+        },
+        {
+          "arguments": [
+            "v531"
+          ],
+          "block": "b37",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 24,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v532",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_12",
+            "v2": "v28_inline_13",
+            "v3": "v28_inline_14",
+            "v4": "v28_inline_15",
+            "v5": "v532"
+          }
+        },
+        {
+          "arguments": [
+            "v682",
+            "v675"
+          ],
+          "block": "b47",
+          "callee": "mp_add",
+          "caller": "ms_attempt",
+          "expanded_operations": 3,
+          "index": 13,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v683",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_16",
+            "v1": "v28_inline_17",
+            "v2": "v683"
+          }
+        },
+        {
+          "arguments": [
+            "v675"
+          ],
+          "block": "b47",
+          "callee": "ms_norm",
+          "caller": "ms_attempt",
+          "expanded_operations": 5,
+          "index": 29,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v698",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v1": "v28_inline_18",
+            "v2": "v28_inline_19",
+            "v3": "v28_inline_20",
+            "v4": "v28_inline_21",
+            "v5": "v698"
+          }
+        },
+        {
+          "arguments": [
+            "v65",
+            "v74"
+          ],
+          "block": "b5",
+          "callee": "mp_sub",
+          "caller": "ms_encode",
+          "expanded_operations": 4,
+          "index": 10,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v75",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v28_inline_2",
+            "v3": "v75"
+          }
+        },
+        {
+          "arguments": [
+            "v83",
+            "v89"
+          ],
+          "block": "b7",
+          "callee": "mp_mul",
+          "caller": "ms24_matrix_row",
+          "expanded_operations": 3,
+          "index": 11,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v90",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_0",
+            "v1": "v28_inline_1",
+            "v2": "v90"
+          }
+        },
+        {
+          "arguments": [
+            "v93",
+            "v90"
+          ],
+          "block": "b7",
+          "callee": "mp_add",
+          "caller": "ms24_matrix_row",
+          "expanded_operations": 3,
+          "index": 15,
+          "original_operations": 1,
+          "output": [
+            {
+              "name": "v94",
+              "type": "u64"
+            }
+          ],
+          "renamed_definitions": {
+            "v0": "v28_inline_2",
+            "v1": "v28_inline_3",
+            "v2": "v94"
+          }
+        }
+      ],
+      "checked_traps_preserved": true,
+      "compiler_budget_changed": false,
+      "core_sha256": "e74cf247653754555ab7eb42192ce8b739b60979f2140ad92dc3dc7e3f739015",
+      "function_definitions_removed": 0,
+      "functions": 84,
+      "input": {
+        "bytes": 328876,
+        "path": "hia/platform/pq_sign_matrix_cache_v24/cached-probe.hepta",
+        "sha256": "9de7536d4263352daa2a58396550e12cc19c68cf36367eb891fffbdd50191584"
+      },
+      "native_operation_budget": 8192,
+      "operations_after": 5478,
+      "operations_before": 5388,
+      "output": {
+        "bytes": 333580,
+        "sha256": "088fe04b40ee1c6d2776f5c698b0b44a573ad513eb488f92875e21314f666d92"
+      },
+      "selected_leaves": [
+        "md_div",
+        "mp_add",
+        "mp_mul",
+        "mp_sub",
+        "ms_norm"
+      ]
+    }
+  },
+  "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_witness_deadline_qualified": false
+}

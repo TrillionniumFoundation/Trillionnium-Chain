@@ -1,0 +1,70 @@
+{
+  "hia/platform/worker_journal_file/contract.py": {
+    "bytes": 3345,
+    "sha256": "b3c9a3dd9da8145c1cdd2201a091ff3f39799ec1bdff15a26f7709c9777576bf"
+  },
+  "hia/platform/worker_journal_next_task/authoring/generate_state_parser.py": {
+    "bytes": 40366,
+    "sha256": "d4780a833f96708a99431be9aca6b7cd4271160d254350aa44021223f377f280"
+  },
+  "hia/platform/worker_journal_next_task/qualification/legacy_string.hepta.txt": {
+    "bytes": 14391,
+    "sha256": "8b5a75e4b2cdf020607de0803bfd224aaa7bd6b4b73c25e1b9dead653238f307"
+  },
+  "hia/platform/worker_journal_next_task/qualification/legacy_utf8.hepta.txt": {
+    "bytes": 6680,
+    "sha256": "42888832b27eaecd3bc0f7749d8aa5687fc83a538a0a0cd30d657ad1e1acec20"
+  },
+  "hia/platform/worker_journal_next_task/qualification/utf8_runs.md": {
+    "bytes": 1903,
+    "sha256": "c97f0136d5cd60c6dfb100c1011a1269c765b2d09f15b557562f5a06989b8e2f"
+  },
+  "hia/platform/worker_journal_next_task/state_parser.py": {
+    "bytes": 11982,
+    "sha256": "15b7bbff92f01cd2b09682db72622d0728c0d89f985403971456731123f24eb2"
+  },
+  "hia/platform/worker_journal_write/contract.py": {
+    "bytes": 10053,
+    "sha256": "bfbd49c1213bb2042da3f0c4aa8f78f4f64265e7ae1063fb868d4e85bbe83d0e"
+  },
+  "hia/src/codec/json_number.hepta": {
+    "bytes": 66485,
+    "sha256": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd"
+  },
+  "hia/src/codec/json_primitives.hepta": {
+    "bytes": 8258,
+    "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+  },
+  "hia/src/crypto/sha256_stream.hepta": {
+    "bytes": 115632,
+    "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+  },
+  "hia/src/math/binary64.hepta": {
+    "bytes": 21416,
+    "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+  },
+  "hia/src/worker_agent/journal_state_parse.hepta": {
+    "bytes": 126609,
+    "sha256": "feeb6d7672c7ab19be299a0362752d695d0009c299569a8bd83f0d531557b53d"
+  },
+  "hia/tests/native_support.py": {
+    "bytes": 11826,
+    "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+  },
+  "hia/tests/test_worker_journal_string_decode_runs.py": {
+    "bytes": 20537,
+    "sha256": "3245de5d8cef114a6f3612093cab3f4e9c589823243bbf3dd7caaede6a5fef96"
+  },
+  "hia/tests/test_worker_journal_utf8_runs.py": {
+    "bytes": 9529,
+    "sha256": "dcd1e094a68b771a67b74c7255418a6002df6983358b5e80b585956231d5dc9f"
+  },
+  "hia/toolchain.lock.json": {
+    "bytes": 221,
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  }
+}

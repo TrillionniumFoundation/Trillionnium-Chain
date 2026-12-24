@@ -1,0 +1,19 @@
+setUpClass (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (hia.tests.test_settlement_generation_sqlite_owner_v4.GenerationSqliteOwnerV4Tests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_settlement_generation_sqlite_owner_v4.py", line 110, in setUpClass
+    cls.original_connection = connection_reference(cls.folder)
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_settlement_generation_sqlite_owner_v4.py", line 84, in connection_reference
+    execute([*args, "-L", native, source, "-o", binary], timeout=60,
+  File "/workspace/scratch/e0aa4b159a46/Trillionnium-Chain/hia/tests/test_task_operation_binding_v2.py", line 46, in execute
+    raise AssertionError((answer.returncode, answer.stderr.decode(errors="replace")))
+AssertionError: (1, 'error[E0433]: cannot find module or crate `serde_json` in this scope\n   --> /tmp/m12-sqlite-owner-wpt9u7ht/original-connection.rs:550:19\n    |\n550 |         .and_then(serde_json::Value::as_str)\n    |                   ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`\n    |\n    = help: you might be missing a crate named `serde_json`\n\nerror[E0433]: cannot find module or crate `serde_json` in this scope\n   --> /tmp/m12-sqlite-owner-wpt9u7ht/original-connection.rs:583:19\n    |\n583 |         .and_then(serde_json::Value::as_str)\n    |                   ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`\n    |\n    = help: you might be missing a crate named `serde_json`\n\nerror[E0433]: cannot find module or crate `serde_json` in this scope\n   --> /tmp/m12-sqlite-owner-wpt9u7ht/original-connection.rs:596:38\n    |\n596 |             v.get("output") == Some(&serde_json::Value::Null),\n    |                                      ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`\n    |\n    = help: you might be missing a crate named `serde_json`\n\nerror[E0433]: cannot find module or crate `serde_json` in this scope\n   --> /tmp/m12-sqlite-owner-wpt9u7ht/original-connection.rs:602:23\n    |\n602 |             .and_then(serde_json::Value::as_u64)\n    |                       ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`\n    |\n    = help: you might be missing a crate named `serde_json`\n\nerror[E0433]: cannot find module or crate `serde_json` in this scope\n   --> /tmp/m12-sqlite-owner-wpt9u7ht/original-connection.rs:547:19\n    |\n547 | fn parse_hash(v: &serde_json::Value, name: &str) -> Result<Hash> {\n    |                   ^^^^^^^^^^ use of unresolved module or unlinked crate `serde_json`\n    |\n    = help: you might be missing a crate named `serde_json`\n\nerror: aborting due to 5 previous errors\n\nFor more information about this error, try `rustc --explain E0433`.\n')
+
+----------------------------------------------------------------------
+Ran 0 tests in 21.219s
+
+FAILED (errors=1)
