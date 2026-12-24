@@ -99,7 +99,10 @@
     "state/integer-training-backward": [
       "hia/tests/cell_original_source_v2.py",
       "hia/tests/test_cell_original_source_v2.py",
-      "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
+      "hia/qualification/cell-historical-current-context-v9-dot/observation.json",
+      "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/README.md",
+      "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/observation.json",
+      "hia/qualification/cell-integer-training-backward-historical-cross-target-20261224/artifacts.tar.xz"
     ],
     "state/integer-training-batch-update": [
       "hia/tests/cell_original_source_v2.py",
@@ -785,6 +788,11 @@
       "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/README.md",
       "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json",
       "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/artifacts.tar.xz"
+    ],
+    "checkpoint/tile_assemble": [
+      "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/README.md",
+      "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/observation.json",
+      "hia/qualification/checkpoint-tile-assemble-cross-target-20261224/artifacts.tar.xz"
     ]
   },
   "native_foundations": [
@@ -3937,6 +3945,22 @@
         "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json"
       ],
       "scope": "Independent alternate in-memory batched staging/counter implementation of existing tensor stream readback (not a new semantic capability). Current original private layout160 actual and full 1247-byte state after each old/new segmented call 416 actual calls/208 comparisons pass; same one-CPU 4MiB paired original Rust benchmark 15 samples each, Direct2.2278x and Selfhost2.3262x improvement over existing candidate, still39.7846x/36.9591x slower than original Rust. Existing source/foundation, complete guards, compression rounds, state, default selection and owner unchanged; performance and production HOLD.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "data-availability/cell-tensor-stream-readback-bulk-v2",
+      "sources": [
+        "hia/src/data_availability/cell_tensor_stream_readback_bulk_v2.hepta"
+      ],
+      "tests": [
+        "hia/tests/benchmark_da_cell_tensor_stream_bulk_v2.py",
+        "hia/tests/fixtures/cell_tensor_stream_readback_bulk_v2_copy.hepta.txt",
+        "hia/tests/tensor_stream_readback_bulk_v2.py",
+        "hia/tests/test_da_cell_tensor_stream_readback_bulk_v2.py",
+        "hia/qualification/chain-m09-tensor-stream-bulk-v2-484ebf/observation.json"
+      ],
+      "scope": "Independent reviewed bulk staging-copy substitution of the exact previous batched v1 readback, not a new semantic capability. Existing disjoint readbuf/mutbuf and all original bounds, counter publication, compression/init/finalization and per-call state unchanged. Actual full 1247-byte batched-to-bulk state parity416 calls/208 comparisons, original private layout160, paired 4MiB/67 updates 15 samples each same Rust reference; incremental native Direct1.2414x/Selfhost1.2612x, still33.7754x/31.8022x slower than paired Rust. Prior v1 and original source/evidence retained; performance, default, owner and chain runtime HOLD.",
       "node_integration_complete": false,
       "retirement_accepted": false
     }

@@ -1,0 +1,3 @@
+# Current Node static successor V13
+
+Exact V12 prior source and artifact proof retained. V13 binds the separately published M09 bulk-v2 standalone, bounded Tile and historical Cell numerical cross-target witnesses, and exact current native source maps of the prior bounded model-owner observations. Generic compiler capability, mixed-export HOLD, and M17 fixedpoint component cost remain diagnostic evidence only. Historical broad Rust context is not reexecuted or relabeled. V54 active graph source remains unchanged. No new default selection, Worker owner or CLI, ordinary full Node, physical PQ, production or retirement qualification.
