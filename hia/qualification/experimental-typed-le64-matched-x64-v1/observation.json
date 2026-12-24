@@ -1,0 +1,317 @@
+{
+  "authority": "HOLD_EXPERIMENTAL_HIA_CAPABILITY",
+  "benchmark": {
+    "actual_all_complete_outputs_exact": true,
+    "bytes_per_input_and_destination": 24,
+    "calls_per_arm": 1048576,
+    "deterministic_cohort": {
+      "destinations": {
+        "bytes": 393216,
+        "sha256": "29778e05be6fa929418dfdd791ea14b939f9c549433519d14fb044e3b13c1eb4"
+      },
+      "offset_and_delta_records_le": {
+        "bytes": 393216,
+        "sha256": "303dfaf2adc787ef16c4e73c65bc43666177dfa2b1e3400fc609a1ece2ac1015"
+      },
+      "scalar_results_le": {
+        "bytes": 131072,
+        "sha256": "e772f0f2497440a30f43b6e79621516f193310b60603981320833d01e43ca0b4"
+      },
+      "sources": {
+        "bytes": 393216,
+        "sha256": "70f0d3e585636bb8b1011a401f760030fea1a974a9944917543c0f26cefb1184"
+      }
+    },
+    "llvm": {
+      "maximum_ns": 8823221,
+      "median_ns": 7673881,
+      "minimum_ns": 7524196,
+      "p95_nearest_rank_ns": 8724952
+    },
+    "llvm_ns_per_call_p50": 7.31838321685791,
+    "median_of_arm_medians_ratio": 0.87037011832635,
+    "paired_order_alternating": true,
+    "paired_ratio_llvm_over_rust": {
+      "maximum_ns": 1.000728041754822,
+      "median_ns": 0.8695046799385469,
+      "minimum_ns": 0.8189336964165016,
+      "p95_nearest_rank_ns": 0.9951443531834073
+    },
+    "passes_per_arm": 64,
+    "raw_timing": {
+      "bytes": 453,
+      "sha256": "df3a603505f37355319a045cd7074eba8910b3af5bd7ded685cd2cdb6f86f36e"
+    },
+    "repeat_pairs": 21,
+    "roles": "identical private scalar entry ABI: full alias/range preflight, one LE64 load, wrap-add, one LE64 destination store, one scalar result store",
+    "rows": 16384,
+    "rust": {
+      "maximum_ns": 9386112,
+      "median_ns": 8816802,
+      "minimum_ns": 8660800,
+      "p95_nearest_rank_ns": 9240858
+    },
+    "rust_ns_per_call_p50": 8.408357620239258,
+    "same_process_single_cpu_affinity": true,
+    "samples": [
+      {
+        "first": "llvm",
+        "llvm_ns": 7816343,
+        "pair": 0,
+        "ratio_llvm_over_rust": 0.8504124253990594,
+        "rust_ns": 9191238
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7800701,
+        "pair": 1,
+        "ratio_llvm_over_rust": 0.8442467857921705,
+        "rust_ns": 9239835
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 8003456,
+        "pair": 2,
+        "ratio_llvm_over_rust": 0.8863402843347865,
+        "rust_ns": 9029778
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7524196,
+        "pair": 3,
+        "ratio_llvm_over_rust": 0.866804909462489,
+        "rust_ns": 8680380
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7548491,
+        "pair": 4,
+        "ratio_llvm_over_rust": 0.8715697164234251,
+        "rust_ns": 8660800
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 8084167,
+        "pair": 5,
+        "ratio_llvm_over_rust": 0.9097368187102125,
+        "rust_ns": 8886270
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7655043,
+        "pair": 6,
+        "ratio_llvm_over_rust": 0.8663911282952246,
+        "rust_ns": 8835551
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7612662,
+        "pair": 7,
+        "ratio_llvm_over_rust": 0.867659867701355,
+        "rust_ns": 8773786
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7624081,
+        "pair": 8,
+        "ratio_llvm_over_rust": 0.848463228401671,
+        "rust_ns": 8985753
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7609938,
+        "pair": 9,
+        "ratio_llvm_over_rust": 0.8695046799385469,
+        "rust_ns": 8752038
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7618119,
+        "pair": 10,
+        "ratio_llvm_over_rust": 0.8621478962301593,
+        "rust_ns": 8836209
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7567650,
+        "pair": 11,
+        "ratio_llvm_over_rust": 0.8189336964165016,
+        "rust_ns": 9240858
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7598349,
+        "pair": 12,
+        "ratio_llvm_over_rust": 0.8650905542439122,
+        "rust_ns": 8783299
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 8823221,
+        "pair": 13,
+        "ratio_llvm_over_rust": 1.000728041754822,
+        "rust_ns": 8816802
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 8724952,
+        "pair": 14,
+        "ratio_llvm_over_rust": 0.9951443531834073,
+        "rust_ns": 8767524
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7673881,
+        "pair": 15,
+        "ratio_llvm_over_rust": 0.8734700804540567,
+        "rust_ns": 8785511
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 8130249,
+        "pair": 16,
+        "ratio_llvm_over_rust": 0.896958905977535,
+        "rust_ns": 9064238
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7663588,
+        "pair": 17,
+        "ratio_llvm_over_rust": 0.8762412990015183,
+        "rust_ns": 8745979
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7725381,
+        "pair": 18,
+        "ratio_llvm_over_rust": 0.8852380175909031,
+        "rust_ns": 8726897
+      },
+      {
+        "first": "rust",
+        "llvm_ns": 7891776,
+        "pair": 19,
+        "ratio_llvm_over_rust": 0.8407928650329337,
+        "rust_ns": 9386112
+      },
+      {
+        "first": "llvm",
+        "llvm_ns": 7900081,
+        "pair": 20,
+        "ratio_llvm_over_rust": 0.9095139595721736,
+        "rust_ns": 8686047
+      }
+    ],
+    "timed_region": "same C noinline function-pointer loop; no allocation, serialization, fixture generation, or comparison inside; complete output and status checked outside every arm",
+    "warmup_passes_each": 4
+  },
+  "compiler_versions": {
+    "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "rust": "rustc 1.95.0 (59807616e 2026-04-14)"
+  },
+  "exact_original_span_helper": {
+    "bytes": 212,
+    "sha256": "62714ca62f77e28e98f6dc009d25fa23832ffb0a7c16f615346dddf3ef935463"
+  },
+  "exact_prior_llvm_ir": {
+    "bytes": 7014,
+    "sha256": "f6ee34d76d06c609f91d1007c69a9751698bcd2a87d085ca20700f65bff05a1a"
+  },
+  "exact_prior_llvm_object": {
+    "bytes": 1304,
+    "sha256": "b77add8ff1ee70b06885d008a09d219e39eff973bc3c7989cd20286487e8cd97"
+  },
+  "matched_executable": {
+    "bytes": 5151288,
+    "sha256": "d5a01f666cc8e73c1e8240ccdf6f325ef61bec57c42df062e75ace6b246e3d42"
+  },
+  "matched_rust_library": {
+    "bytes": 21824756,
+    "sha256": "1e25e7a34d0329a90e54c29d4f2cea7999bcd3dd324e4b50de0c2f336fe58c37"
+  },
+  "native_disassembly": {
+    "rust_transform": {
+      "bytes": 3120,
+      "sha256": "8e0b7478963a9992bcf88a021cffdec272a9a4c3dede9239ab04f943fbd6b70e"
+    },
+    "timed": {
+      "bytes": 8239,
+      "sha256": "e105ec8d406713b0e8501122e31ef7a38ba65d038b5fcb2cdb5013df2ecd4c4f"
+    },
+    "transform": {
+      "bytes": 1499,
+      "sha256": "db6cd2c5aa95a56b748b77ab795988e4ba07619635876f9c0f6bcc7c755e1e76"
+    }
+  },
+  "new_source_identities": {
+    "benchmark_matched.py": {
+      "bytes": 8076,
+      "sha256": "bdca92ec9542b51f6584b1aa0525a50109ab5494077546a6083ed026c2032857"
+    },
+    "matched_fixture.c": {
+      "bytes": 4467,
+      "sha256": "c40f5da730f28b18b3dfc9023ddcd997913e25806ec8efa7950fab5b3da96d35"
+    },
+    "matched_rust.rs": {
+      "bytes": 1395,
+      "sha256": "e82d460cb0a53fb7008da7b80828b993b25352af89c7631a42a26890f2c9f22b"
+    }
+  },
+  "prior_llvm_source_identities": {
+    "native_fixture.c": {
+      "bytes": 3261,
+      "sha256": "18309bb9e049cd56b2979176d3997c6169d7195fd18dc2d7a5edc6c24bd88fe2"
+    },
+    "native_llvm.py": {
+      "bytes": 3682,
+      "sha256": "970b70cdc5d509a60aa4691c8132bed834e972c3c5358dfcd5355f782d508d54"
+    },
+    "test_native_llvm.py": {
+      "bytes": 8942,
+      "sha256": "6e2c737952555945cfdea25359f6dcfa4c2800f719f6e94ce6a42eb23c3f95df"
+    }
+  },
+  "production_activation": false,
+  "retained_reference_v1": {
+    "reference.py": {
+      "bytes": 6001,
+      "sha256": "f2bf919666d680118db84c46c2e7db41c034f8f9915333f5e1f2248f34ad67f2"
+    },
+    "rust_reference.rs": {
+      "bytes": 1949,
+      "sha256": "05359c407bb22ef6b366a99a616f16a1b9b916980f1d21317496df86fb506a68"
+    },
+    "schema.json": {
+      "bytes": 1764,
+      "sha256": "99cbe799d837d161141a7e1295823026c75a642bf98b6a6223445d8a57d34cc4"
+    },
+    "test_reference.py": {
+      "bytes": 10914,
+      "sha256": "c160504b11e2f87a055d4eab6a989a58fc44ab02fcd19f53215642090791017e"
+    }
+  },
+  "schema": "trnm.experimental.numeric-le64.matched-x64-cost.v1",
+  "scope": "separate experimental scalar function cost on one synthetic x64 workload; matched Rust adapter uses exact original span/numeric semantics and caller-owned buffers, not CLI allocation or transport; no stock HIA, Selfhost or Chain cost attribution",
+  "status": "PASS_MATCHED_EXPERIMENTAL_SCALAR_BACKEND_COST_ONLY",
+  "stock_hia_direct_qualified": false,
+  "stock_hia_selfhost_qualified": false,
+  "verification": {
+    "actual_pairs": 3800,
+    "actual_result": {
+      "bytes": 169750,
+      "sha256": "5738d03f8ba07cddd804608b44d75348a1e6694c4c762d76c94c6d2ee98bc25b"
+    },
+    "actual_status_counts": {
+      "ALIAS": 2,
+      "OK": 3151,
+      "READ_BOUNDS": 324,
+      "WRITE_BOUNDS": 323
+    },
+    "complete_outputs_inputs_and_refusal_sentinels_exact": true,
+    "fixture": {
+      "bytes": 332556,
+      "sha256": "4745c9c07935f4abd0b133f256869586277882c5100cf196117060314e4bf66b"
+    }
+  },
+  "whole_chain_native": false
+}

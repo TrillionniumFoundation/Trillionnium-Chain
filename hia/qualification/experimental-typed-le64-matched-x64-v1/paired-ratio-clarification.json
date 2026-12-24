@@ -1,0 +1,16 @@
+{
+  "all_21_original_samples_unchanged": true,
+  "correction": "Only unit labels in descriptive ratio summary; raw elapsed durations and pair values unchanged. No benchmark rerun or new claim.",
+  "original_actual_observation": {
+    "bytes": 9426,
+    "sha256": "e4a9ab5c7288e4c25bc10e87884951e60c65137684515d44b82c5e2aa0662cbe"
+  },
+  "paired_ratio_llvm_over_rust": {
+    "maximum": 1.000728041754822,
+    "median": 0.8695046799385469,
+    "minimum": 0.8189336964165016,
+    "p95_nearest_rank": 0.9951443531834073
+  },
+  "schema": "trnm.experimental.numeric-le64.matched-ratio-clarification.v1",
+  "units": "dimensionless LLVM elapsed / Rust elapsed in each paired arm"
+}
