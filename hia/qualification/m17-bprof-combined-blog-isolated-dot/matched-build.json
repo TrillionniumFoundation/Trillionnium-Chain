@@ -1,0 +1,52 @@
+{
+  "baseline_ln3_profile_object": {
+    "bytes": 101912,
+    "sha256": "062e15562baceecae21ec9983e51c2429355c0a271fc6cd24fab6e83dc33b176"
+  },
+  "binary": {
+    "bytes": 4575464,
+    "sha256": "0fd3d4e53f053bd5fb335c2611d44d999ba9c11aa095f8766746fef59d0bb335"
+  },
+  "candidate_named_object": {
+    "bytes": 104312,
+    "sha256": "d5fd8a80c07517e909e2a8270dcccf186fe87784b603915f60efbf854a858c2a"
+  },
+  "candidate_object": {
+    "bytes": 104280,
+    "sha256": "88a32e35c80514348f811c0838b7013b777bb8f130b231a66e73a7105ee43383"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "driver": {
+    "bytes": 3006,
+    "sha256": "8fba070d56b86306c7bf3515aa896e81f2b2521803f89337ecf878ed66fff8f8"
+  },
+  "measurement_not_run": true,
+  "original_fragments": {
+    "original_grouping_profile.rs": {
+      "bytes": 9966,
+      "sha256": "7a3c4fca7073c7de19b118ff9c41d684f0911b36372730fdd6a54183af4c39ee"
+    },
+    "original_native_bridge.rs": {
+      "bytes": 1789,
+      "sha256": "ca8d5d60a75fc62068d157bee36244b2c00c1be20e3439f6e209d12348b03432"
+    },
+    "original_profile_words.rs": {
+      "bytes": 3566,
+      "sha256": "079027e131d371771ca3edddb068a4d224fa5c4b0770e2a913b928485a99608b"
+    }
+  },
+  "production_activation": false,
+  "published_ln3_archive": {
+    "bytes": 385458,
+    "sha256": "ed0775028d426c73ed57dc79eb6d77557b2865a915dbbe31832bfb2cee4ea6e0"
+  },
+  "published_ln3_archive_hex": {
+    "bytes": 770917,
+    "sha256": "86d7d1c507906047110929ee7594468b28d19e25112f2130a412f8ed10d5b5c1"
+  },
+  "schema": "trnm.m17.bprof-combined-blog-benchmark-build.v1",
+  "source": {
+    "bytes": 99028,
+    "sha256": "a6c50659ca60e898b20fbbfcb084b188576627e3a4d192837fa239e93110702c"
+  }
+}

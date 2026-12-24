@@ -1,0 +1,95 @@
+{
+  "added_functions": {
+    "blog_ln2_exact": {
+      "bytes": 2806,
+      "sha256": "e85bad142e4de0388548d7f7cf5a5a24f2d60ce2d17a5b24f4e21c460f0365a2"
+    }
+  },
+  "base_ln3_source_unchanged": true,
+  "candidate": {
+    "bytes": 99028,
+    "sha256": "a6c50659ca60e898b20fbbfcb084b188576627e3a4d192837fa239e93110702c"
+  },
+  "combined_log": {
+    "bytes": 27159,
+    "sha256": "b47d1a830e5f6071c6ae47ad0a161c15a8e8b4bf0a1f27136e7eccde7dc2b2fc"
+  },
+  "core_functions": 41,
+  "modified_functions": {
+    "blog_fraction": {
+      "after": {
+        "bytes": 1172,
+        "sha256": "77440b4026a8e06079f9b37f0849c4879907bdd981812a52766cdb0ef34a3934"
+      },
+      "before": {
+        "bytes": 1292,
+        "sha256": "05cbbccc00fc6d10beee7a8088394dc080b5cad96dce423d89e6cca2ae1e0fbe"
+      }
+    },
+    "blog_phase": {
+      "after": {
+        "bytes": 3576,
+        "sha256": "7be6d846805f2679d8b5f84be24dafea765c7ea38358b46b36a9fb2d11309ee2"
+      },
+      "before": {
+        "bytes": 3697,
+        "sha256": "6eb8779c284d87a925ea2b121ca488d4ff6d37b91c45dd2822e30b32012ba764"
+      }
+    }
+  },
+  "no_adjacent_share_optimization": true,
+  "original_log_public_f0_not_imported": true,
+  "production_activation": false,
+  "published_ln3_profile": {
+    "bytes": 96456,
+    "sha256": "1f0a46532f4177f6dfcc67ec862a520905f276224ef9010871ec09e74439fb02"
+  },
+  "schema": "trnm.m17.bprof-combined-blog-source.v1",
+  "source_base": "398dd5bc7b793cb4a834e4950500cb2a1d05137e",
+  "source_tree": "c6095fdbfd3f4cab019d7b769b9a78381c43f65d",
+  "stock_log": {
+    "bytes": 24593,
+    "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+  },
+  "stock_source_unchanged": true,
+  "unchanged_profile_functions": [
+    "bench_get",
+    "bench_ln",
+    "bench_put",
+    "bench_read",
+    "blog_atanh",
+    "blog_bits",
+    "blog_combine",
+    "blog_copy",
+    "blog_div_small",
+    "blog_fixed_mul",
+    "blog_getbit",
+    "blog_nonzero",
+    "blog_round",
+    "blog_small_mul",
+    "blog_sticky",
+    "bprof_attributed",
+    "bprof_dominant",
+    "bprof_entropy",
+    "bprof_entropy_term",
+    "bprof_lead",
+    "bprof_ln3_replay",
+    "bprof_sat",
+    "bprof_value",
+    "f0",
+    "fp64_add",
+    "fp64_div",
+    "fp64_exponent",
+    "fp64_from_u64",
+    "fp64_jam",
+    "fp64_mantissa",
+    "fp64_mul",
+    "fp64_pack",
+    "fp64_product_high",
+    "fp64_product_low",
+    "fp64_put",
+    "fp64_ratio",
+    "fp64_read",
+    "fp64_valid"
+  ]
+}
