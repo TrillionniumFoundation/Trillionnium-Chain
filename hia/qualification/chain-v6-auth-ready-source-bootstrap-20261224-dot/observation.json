@@ -1,0 +1,137 @@
+{
+  "actual_bootstrap_controls": {
+    "failed": 0,
+    "passed": 30,
+    "stderr": {
+      "bytes": 5486,
+      "sha256": "07811d001daf3c08b1fac4373bdf28d3ef3a505876802c0fa3d4a2eb0751b185"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_source_controls": {
+    "failed": 0,
+    "passed": 27,
+    "stderr": {
+      "bytes": 4968,
+      "sha256": "773cccf10d64f0e2fde9564aa482540f50b91ef56b29d65b32de03bba0ab3146"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "current_physical_embedded_rosters": {
+    "direct_node_literal_includes": {
+      "actual_references": 2342,
+      "actual_rust_files": 575,
+      "actual_unique_paths": 2255,
+      "actual_zero_missing_at_observation": true,
+      "roster": {
+        "bytes": 173962,
+        "sha256": "331edc2e053ff7980cd214a45c13f8587fc3125410b0653b259a71484c245cc9"
+      },
+      "unresolved": 0
+    },
+    "distributed_inventory": {
+      "actual_unique_paths": 2220,
+      "actual_zero_missing_at_observation": true,
+      "roster": {
+        "bytes": 171468,
+        "sha256": "9dfe9b7bdf8c703250154064d41b00befaeba8d531f29de3a8f20abe65bd45e9"
+      }
+    }
+  },
+  "current_ready_stage": {
+    "actual_bytes_and_permissions_preserved": true,
+    "mandatory_original_default_native_compare_retained": true,
+    "missing_four_each_refused": true,
+    "new_actual_three_producer_runtime_execution_claim": false,
+    "old_and_current_dependency_lock_equality_claim": false,
+    "other_root_file_refused": true,
+    "root_source_copy_four_exact_names": [
+      "AGENTS.md",
+      "PROJECT_BOUNDARY.json",
+      "PROJECT_ID",
+      "rust-toolchain.toml"
+    ],
+    "symlink_refused": true
+  },
+  "eight_source_identities": {
+    ".github/workflows/hia-native-migration.yml": {
+      "bytes": 489997,
+      "sha256": "b17dba60d0c40f648d525467c5a9cb69b45ceec386313e7b8dba01e537d2755c"
+    },
+    "hia/platform/node_authenticated_ingress/ready_ci.py": {
+      "bytes": 23044,
+      "sha256": "bd15975129189bf4e715b97abb13e809f23040f4f3263416af8e36161f6f1521"
+    },
+    "hia/platform/node_authenticated_ingress/ready_current_support.py": {
+      "bytes": 6397,
+      "sha256": "ecca50fb5cfaecd46db0dfa6ae73340ebfc002a7e276ac93ad53791407dbc034"
+    },
+    "hia/tools/qualify.py": {
+      "bytes": 62229,
+      "sha256": "d1ad83cb4539c1900a8bf307652563e08c0c0c91c5ec6b45b686ba6c113492ae"
+    },
+    "scripts/ci/native_all_features_profiles.sh": {
+      "bytes": 5264,
+      "sha256": "59498c97d64012638952d4fa2c851abc6847b272aba38acca32432b46914625c"
+    },
+    "scripts/ci/test_hia_workflow_bootstrap.py": {
+      "bytes": 94637,
+      "sha256": "351c0b7831999ddf0f97d57ecdd4e46e8154cce49df2c123db6b34b2523b203a"
+    },
+    "scripts/ci/test_node_authenticated_ingress_ci.py": {
+      "bytes": 25366,
+      "sha256": "1d137f3b43f075eaaf953579a28783c1aeeb65fadf418bc9d204b108d1d4526c"
+    },
+    "scripts/ci/test_node_authenticated_ingress_ready_ci.py": {
+      "bytes": 11391,
+      "sha256": "726381b2f904ff611003759d33bd70ee5a6ad51c1f85243ac134d3189511753a"
+    }
+  },
+  "exact_scope": "source/CI admission and original bootstrap unit controls, not current staged runtime qualification",
+  "historical_route": {
+    "actual_static_admission": true,
+    "commit": "3c6d6da586a1bad0d72612fc9495b2b8ea934548",
+    "current_route_rejects_historical_mixed_stage": true,
+    "workflow_sha256": "334b197c3e698bcd16a44904bbfafbc54e12c6a1776f37adde80f04df2ac5f43"
+  },
+  "historical_sparse_fixture_setup_refusals_retained": {
+    "final_clean_replay": true,
+    "initial_bootstrap_failure": {
+      "bytes": 17058,
+      "sha256": "ac488c2a10be03c64c9f15596c346c7e381f1aae9ecfc705bda0578074735864"
+    },
+    "second": {
+      "bytes": 12342,
+      "sha256": "776a149d104a9548227bf141513ae074c183e42394a6f810a5113dbfd2c70e7b"
+    },
+    "third": {
+      "bytes": 9688,
+      "sha256": "78180d0287131429be311663e19b60b672b8b09eb1eafbed5985900063a023bb"
+    }
+  },
+  "historical_v0": {
+    "actual_archive": {
+      "bytes": 30351360,
+      "sha256": "29907d018c39171cb57600daaf5904cd1cf74dcfb22aa1e93faf06e4753882ab"
+    },
+    "actual_regular_git_members": 1700,
+    "historical_locked_fetch_controls": "passed",
+    "revision": "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24",
+    "subtree": "563bb7e471b3db278d50feceb3cbac7de4ab281a"
+  },
+  "ordinary_production_qualified": false,
+  "physical_arm_qualified": false,
+  "pre_post_readback_equal": true,
+  "retirement_accepted": false,
+  "schema": "trnm.hia.current-ready-stage-source-bootstrap-observation.v1",
+  "status": "actual_source_and_bootstrap_controls_pass",
+  "whole_chain_native": false,
+  "workflow_bytes": 489997,
+  "workflow_cap": 490000
+}

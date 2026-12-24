@@ -1,0 +1,295 @@
+{
+  "actual_cpu_account": {
+    "accounting_unavailable": false,
+    "finished_workers": 2,
+    "known_workers": 2,
+    "live_paid_cpu_ns": 2768026437,
+    "live_refused": true,
+    "owner_cpu_ns": 2766966969,
+    "residual_cpu_ns": 5086,
+    "schema": "service-owner-scoped-thread-cpu-settlement-v1",
+    "scoped_worker_cpu_ns": 1064554,
+    "spawned_workers": 2,
+    "started_workers": 2,
+    "total_cpu_ns": 2768031523
+  },
+  "actual_exit": 101,
+  "actual_phases": {
+    "measurement_cpu_is_calling_thread_only": true,
+    "measurement_failures": 0,
+    "native_accepted": false,
+    "nested_intervals_are_not_additive": true,
+    "phases": [
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 305857,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "decode",
+        "started": true,
+        "started_ns": 5759,
+        "thread_cpu_ns": 300469,
+        "wall_ns": 300098
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 312427,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "context_owner_wait",
+        "started": true,
+        "started_ns": 307961,
+        "thread_cpu_ns": 4372,
+        "wall_ns": 4466
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 1356818,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "context",
+        "started": true,
+        "started_ns": 313217,
+        "thread_cpu_ns": 1043846,
+        "wall_ns": 1043601
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 4291042,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "work",
+        "started": true,
+        "started_ns": 1359371,
+        "thread_cpu_ns": 2931753,
+        "wall_ns": 2931671
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 4309284,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "admission_owner_wait",
+        "started": true,
+        "started_ns": 4297786,
+        "thread_cpu_ns": 11385,
+        "wall_ns": 11498
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 1569028933,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "admission",
+        "started": true,
+        "started_ns": 4310187,
+        "thread_cpu_ns": 1556656625,
+        "wall_ns": 1564718746
+      },
+      {
+        "accepted": false,
+        "completed": true,
+        "ended_ns": 2775027466,
+        "error_code": "PUBLIC_MUTATION_CPU_BUDGET",
+        "parent_phase": null,
+        "phase": "submit_result",
+        "started": true,
+        "started_ns": 1569031040,
+        "thread_cpu_ns": 1205961078,
+        "wall_ns": 1205996426
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 156149177,
+        "error_code": null,
+        "parent_phase": "admission",
+        "phase": "admission_prepare",
+        "started": true,
+        "started_ns": 4666778,
+        "thread_cpu_ns": 151487556,
+        "wall_ns": 151482399
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 844484315,
+        "error_code": null,
+        "parent_phase": "admission",
+        "phase": "execution",
+        "started": true,
+        "started_ns": 424196683,
+        "thread_cpu_ns": 419530548,
+        "wall_ns": 420287632
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": "admission",
+        "phase": "commit_owner_wait",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 1569024699,
+        "error_code": null,
+        "parent_phase": "admission",
+        "phase": "commit",
+        "started": true,
+        "started_ns": 844485479,
+        "thread_cpu_ns": 717240982,
+        "wall_ns": 724539220
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "cpu_wait",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "body_decode",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "response_encoding",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "history_epoch_open",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "history_epoch_close",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "history_import",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": null,
+        "completed": false,
+        "ended_ns": null,
+        "error_code": null,
+        "parent_phase": null,
+        "phase": "cpu_settle",
+        "started": false,
+        "started_ns": null,
+        "thread_cpu_ns": null,
+        "wall_ns": null
+      },
+      {
+        "accepted": true,
+        "completed": true,
+        "ended_ns": 843635542,
+        "error_code": null,
+        "parent_phase": "execution",
+        "phase": "root_commitment",
+        "started": true,
+        "started_ns": 428792655,
+        "thread_cpu_ns": 414847156,
+        "wall_ns": 414842887
+      }
+    ],
+    "schema": "metered-w1-local-phase-observation-v1"
+  },
+  "actual_receipt": {
+    "bytes": 1154,
+    "sha256": "9eb9f579fde25285a334e032b1dae2c6f03800a796a0cde6cc1565b7587ac7b0"
+  },
+  "actual_status": "FAIL_PUBLIC_MUTATION_CPU_BUDGET",
+  "actual_test": "store::detached_admission::tests::admitted_custom_genesis_over_eight_mib_keeps_original_held_schedule_and_cpu_owner",
+  "actual_test_elf": {
+    "bytes": 668943208,
+    "sha256": "51bc133b853c94ce2b7b44af62701988a7bd92a7b450e31c54536f0a9e443b40"
+  },
+  "diagnostic_only": true,
+  "diagnostic_patch": {
+    "bytes": 2049,
+    "sha256": "966a712ad131a4b1f5a01a89d6a4f469d2a86439bc201722946cbfbd7d0ceeac"
+  },
+  "diagnostic_source": {
+    "bytes": 6195,
+    "path": "trillionnium/crates/trnm-pon-node/src/ingress/metered_work_facts.rs",
+    "sha256": "167a98e602a16521fe7f2e49ec369c960e1404ebc0e50b57d5088e54a49d2540"
+  },
+  "diagnostic_source_interval_unchanged": true,
+  "explicit_opt_in": "TRNM_TEST_METERED_W1_PHASES=1",
+  "original_donor_unchanged": true,
+  "original_source": {
+    "bytes": 5106,
+    "path": "trillionnium/crates/trnm-pon-node/src/ingress/metered_work_facts.rs",
+    "sha256": "d0ade11bcbc3a83e9500e2d92b4d7c0c70061ea89f57516b8cf4a32b3306d020"
+  },
+  "physical_source_before_count": 6742,
+  "physical_source_before_map_hash": "304f469f3cc5f5fb3d9b175880b5bf61d7490a8a8f032ce335f4879f9ce9060b",
+  "raw_stderr": {
+    "bytes": 9042,
+    "sha256": "cd7654c906628a7148541340ff41f5a0cb7548053e4b344d49bdf8e5cadbbfde"
+  },
+  "raw_stdout": {
+    "bytes": 34399,
+    "sha256": "f286aa808ae809e1463fa181fd5c6dd3eb778de235dbf59a98e2109e284ad9e8"
+  },
+  "root_cause_observation": "Work stage negligible; admission commit and final activation submit_result dominate caller-thread CPU. Root commitment is inclusive child of execution; do not sum nested phases. Original mutation refusal and all existing CPU/worker/callback constraints retained. Original full default failure not relabelled. Diagnostic code not claimed as production optimization or complete Node qualification.",
+  "schema": "trnm.node.v3.original-metered-w1-stage-test-observation.v1",
+  "source_parent": "0d688de9eac96a1a43cc4fa487612199d4ce5d45"
+}
