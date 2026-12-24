@@ -1,0 +1,17 @@
+{
+  "actual_error_class": "UnicodeDecodeError",
+  "actual_error_scope": "original ASCII listing decode at first existing layout fixture; non-ASCII tool output encountered",
+  "actual_test_transcript_stderr": {
+    "bytes": 2183,
+    "sha256": "5a3dd3e9003eaf261eb16d02ee6d3d7b244a1da409ab04cbe870eca5fe50ffd7"
+  },
+  "additional_diagnostic_run": false,
+  "distinct_four_named_tests_passed": true,
+  "original_fixture_modified": false,
+  "original_fixture_reexecuted": false,
+  "schema": "trnm.m06.current-sealed-descriptor-original-fixture-hold.v1",
+  "sealed_authority_claim": false,
+  "sealed_original_qualification_executed": false,
+  "status": "HOLD",
+  "test": "hia.tests.test_integer_model_sealed_descriptor.IntegerModelSealedDescriptor.test_pinned_layout_and_seal_refusals"
+}
