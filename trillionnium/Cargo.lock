@@ -1149,6 +1149,7 @@ dependencies = [
  "rustix",
  "serde_json",
  "sha2 0.10.9",
+ "trnm-pq-public-verify-bridge",
  "trnm-protocol",
  "trnm-w1-tile-bridge",
  "zeroize",
@@ -1209,6 +1210,9 @@ dependencies = [
 [[package]]
 name = "trnm-mempool"
 version = "0.1.0"
+dependencies = [
+ "sha2 0.10.9",
+]
 
 [[package]]
 name = "trnm-mvcc-fee"
@@ -1276,6 +1280,13 @@ dependencies = [
  "trnm-sqlite-io-boundary",
  "trnm-transport",
  "zeroize",
+]
+
+[[package]]
+name = "trnm-pq-public-verify-bridge"
+version = "0.1.0"
+dependencies = [
+ "sha2 0.10.9",
 ]
 
 [[package]]

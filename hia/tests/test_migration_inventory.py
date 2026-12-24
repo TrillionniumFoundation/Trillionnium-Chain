@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from hia.tools.check_migration import ROOT, migration_inventory, source_inventory
+from hia.tools.check_migration import ROOT, migration_inventory, source_inventory, original_portable_packages
 
 
 class AdditiveInventory(unittest.TestCase):
@@ -177,6 +177,29 @@ class CompleteSourceInventory(unittest.TestCase):
                 value["native_foundations"][0][field] = claim
                 with self.subTest(field=field, claim=claim), self.assertRaises(ValueError):
                     source_inventory(value, self.root)
+
+
+
+
+class ExactAuxiliaryBoundary(unittest.TestCase):
+    def test_original_set_and_new_auxiliary_are_exact(self):
+        portable = json.loads((ROOT / "config/portability-inventory-v1.json").read_bytes())
+        original = json.loads((ROOT / "config/hia-migration-v1.json").read_bytes())
+        self.assertEqual(set(original_portable_packages(portable)),
+                         {row["package"] for row in original["legacy_packages"]})
+        bridge = next(row for row in portable["packages"]
+                      if row["package"] == "trnm-pq-public-verify-bridge")
+        for field, value in (("migration_auxiliary", False), ("consensus_authority", True),
+                             ("production_activation", True), ("module", "M15"),
+                             ("path", "trillionnium/crates/other")):
+            changed = deepcopy(portable)
+            next(row for row in changed["packages"] if row["package"] == bridge["package"])[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                original_portable_packages(changed)
+        changed = deepcopy(portable)
+        changed["packages"].append(dict(bridge, package="unreviewed-auxiliary"))
+        with self.assertRaisesRegex(ValueError, "Unexpected auxiliary"):
+            original_portable_packages(changed)
 
 
 if __name__ == "__main__":

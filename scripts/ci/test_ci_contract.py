@@ -904,7 +904,8 @@ class EvaluationQuorumLaneTests(unittest.TestCase):
         for file in ('run_pq_root_native_v3.py', 'test_run_pq_root_native_v3.py',
                      'test_pq_root_dependency_register.py', 'test_pq_root_dependency_register_current_v4.py',
                      'test_pq_root_dependency_register_current_v5.py',
-                     'pq_root_dependency_register_current_v5.py',
+                     'test_pq_root_dependency_register_current_v6.py',
+                     'pq_root_dependency_register_current_v6.py',
                      'run_pq_root_continuation_v4.py', 'test_run_pq_root_continuation_v4.py',
                      'run_pq_root_witness_v5.py', 'test_run_pq_root_witness_v5.py',
                      'test_ci_observation_process.py',
@@ -2329,7 +2330,8 @@ class CiContractTests(unittest.TestCase):
                         '    python3 scripts/ci/test_pq_lifetime_current_v2.py\n',
                         '    python3 scripts/ci/test_pq_lifetime_current_v3.py\n',
                         '    python3 scripts/ci/test_pq_lifetime_current_v4.py\n',
-                        '    python3 scripts/ci/pq_lifetime_current_v4.py\n',
+                        '    python3 scripts/ci/test_pq_lifetime_current_v5.py\n',
+                        '    python3 scripts/ci/pq_lifetime_current_v5.py\n',
                         '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
                         '    python3 scripts/ci/pq_authority_effect_register.py\n',
                         "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n"):
@@ -3421,7 +3423,7 @@ class MergedQualificationLaneTests(unittest.TestCase):
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_credit_envelope_contract.py' -v\n",
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_normalized_search_cost.py' -v\n",
         ), '    python3 scripts/ci/test_project_boundary.py\n'),
-        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v4.py\n', (
+        'pq_effect_root': ('repository-truth', '    python3 scripts/ci/pq_lifetime_current_v5.py\n', (
             '    python3 scripts/ci/test_pq_authority_effect_register.py\n',
             '    python3 scripts/ci/pq_authority_effect_register.py\n',
             "    python3 -m unittest discover -s formal/pon-nakamoto-v1 -p 'test_pq_root_recovery_policy_v1.py' -v\n",
@@ -3431,7 +3433,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
             '    python3 scripts/ci/test_pq_root_dependency_register.py\n',
             '    python3 scripts/ci/test_pq_root_dependency_register_current_v4.py\n',
             '    python3 scripts/ci/test_pq_root_dependency_register_current_v5.py\n',
-            '    python3 scripts/ci/pq_root_dependency_register_current_v5.py\n',
+            '    python3 scripts/ci/test_pq_root_dependency_register_current_v6.py\n',
+            '    python3 scripts/ci/pq_root_dependency_register_current_v6.py\n',
             '    python3 scripts/ci/test_run_pq_root_native_v3.py\n',
             '    python3 scripts/ci/test_pq_root_custody_review_v1.py\n',
             '    python3 scripts/ci/pq_root_custody_review_v1.py\n',
@@ -3477,7 +3480,8 @@ class MergedQualificationLaneTests(unittest.TestCase):
         'lifetime_current_source': ('repository-truth', '    python3 scripts/w1_fri_query_replay.py --ideal-sampler-law\n    # Current lifetime source observation is separate from historical positive replay.\n', (
             '    python3 scripts/ci/test_w1_lifetime_current_observation.py\n',
             '    python3 scripts/ci/test_w1_lifetime_current_observation_v3.py\n',
-            '    python3 scripts/w1_lifetime_current_observation_v3.py\n',
+            '    python3 scripts/ci/test_w1_lifetime_current_observation_v4.py\n',
+            '    python3 scripts/w1_lifetime_current_observation_v4.py\n',
             '    python3 scripts/ci/test_w1_qrom_closure_current_controls.py\n',
         ), "    python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v\n"),
         'posterior_policy': ('repository-truth',
@@ -3695,6 +3699,17 @@ class CellCurrentApiReadbackTests(unittest.TestCase):
             (cls.root / cls.CURRENT_OBSERVATION).read_bytes())
         cls.program = cls.root / "scripts/ci/check_cell_current_api_readback.py"
         cls.source = (cls.root / "trillionnium/crates/trnm-data-availability/src/cell/pq.rs").read_text()
+        # DOC944 is an exact historical source/log pair. The current V7 optional
+        # public verifier inserts source above the same unchanged doc boundary.
+        # Use the existing independently hash-bound historical event fixture;
+        # never treat the earlier actual log as execution of current source.
+        from pq_lifetime_v4_historical_fixture import historical_if_exact
+        expected = cls.current_observation["source_file_sha256"]
+        original = historical_if_exact(cls.root,
+            "trillionnium/crates/trnm-data-availability/src/cell/pq.rs", expected)
+        if original is None or hashlib.sha256(original).hexdigest() != expected:
+            raise AssertionError("DOC944 original full source identity absent")
+        cls.doc944_source = original.decode("utf-8")
         start = cls.source.index("/// ```compile_fail,E0308")
         end = cls.source.index("pub struct VerifiedCellPqReleaseV2<'a> {", start)
         # Synthetic source placement for the unchanged historical log, not a
@@ -3839,9 +3854,9 @@ class CellCurrentApiReadbackTests(unittest.TestCase):
                 self.assert_refused(changed)
 
     def test_doc944_original_fixture_current_source_and_stale_v2(self):
-        # These are unchanged downloaded bytes, unlike the explicitly
-        # synthetic historical source placement used by the original controls.
-        status, report = self.observe(self.current_observed, self.source)
+        # Exact untouched historical DOC944 source and downloaded log; the
+        # current V7 source has a different source-bound line identity.
+        status, report = self.observe(self.current_observed, self.doc944_source)
         self.assertEqual(status, 0, report)
         self.assertEqual(report, {
             "contract": "cell-current-view-required",
@@ -3850,6 +3865,8 @@ class CellCurrentApiReadbackTests(unittest.TestCase):
             "result": "PASS",
             "scope": "compile-fail-type-boundary-observation",
         })
+        self.assertEqual(self.observe(self.current_observed, self.source)[0], 1)
+        self.assertEqual(self.observe(self.observed, self.doc944_source)[0], 1)
         stale_status, stale_report = self.observe(self.observed, self.source)
         self.assertEqual(stale_status, 1, stale_report)
         self.assertEqual(stale_report["result"], "FAIL")
@@ -3911,10 +3928,11 @@ class CellCurrentApiReadbackTests(unittest.TestCase):
         ]
         for changed in variants:
             with self.subTest(text=changed):
-                status, report = self.observe(changed, self.source)
-                self.assertEqual(status, 1, report)
-                self.assertEqual(report["result"], "FAIL")
-                self.assertEqual(report["contract"], "cell-current-view-required")
+                for source in (self.doc944_source, self.source):
+                    status, report = self.observe(changed, source)
+                    self.assertEqual(status, 1, report)
+                    self.assertEqual(report["result"], "FAIL")
+                    self.assertEqual(report["contract"], "cell-current-view-required")
 
     def test_fixture_keeps_original_source_and_failed_job_provenance(self):
         self.assertEqual(self.observation["source_commit"],

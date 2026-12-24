@@ -306,3 +306,50 @@ fn retained_release_verifier_rechecks_signature_authority_and_still_live_pin_cha
     assert!(proof.release_at(&next).is_err());
     assert!(auth.verify_at_with_pins(&release, &expected, &keys).is_ok());
 }
+
+#[cfg(feature = "hia-pq-public-verify-native")]
+#[test]
+fn explicit_offline_release_verifier_runs_original_owner_and_native_public_leaf() {
+    let (signer, pin, release, auth) = fixture();
+    let expected = expectation(&pin);
+    let original = auth.verify_at(&release, &expected).unwrap();
+    let selected = auth
+        .verify_at_with_hia_public_observation(&release, &expected)
+        .unwrap();
+    assert_eq!(
+        selected.release_at(&expected).unwrap(),
+        original.release_at(&expected).unwrap()
+    );
+    assert_eq!(selected.expires_at(), original.expires_at());
+    let parity = |a: &CellPqReleaseAuthorizationV2, e: &CellPqReleaseExpectationV2<'_>| {
+        let rust = a.verify_at(&release, e).err().unwrap().to_string();
+        let native = a
+            .verify_at_with_hia_public_observation(&release, e)
+            .err()
+            .unwrap()
+            .to_string();
+        assert_eq!(native, rust);
+    };
+    for i in [0, 47, 48, 1000, 3308] {
+        let mut bad = auth.clone();
+        bad.signature[i] ^= 1;
+        parity(&bad, &expected);
+    }
+    let mut changed = expectation(&pin);
+    changed.sequence += 1;
+    parity(&auth, &changed);
+    let mut changed = expectation(&pin);
+    changed.now = 900;
+    parity(&auth, &changed);
+    let mut changed = expectation(&pin);
+    changed.network[0] ^= 1;
+    parity(&auth, &changed);
+    let mut revoked = pin.clone();
+    revoked.revoked_at = Some(expected.now);
+    parity(&auth, &expectation(&revoked));
+    let mut withdrawn = auth.statement().clone();
+    withdrawn.withdrawn = true;
+    let withdrawn = CellPqReleaseAuthorizationV2::sign(withdrawn, &signer).unwrap();
+    parity(&withdrawn, &expected);
+    assert!(selected.release_at(&expectation(&revoked)).is_err());
+}

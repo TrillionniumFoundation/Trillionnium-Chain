@@ -16,6 +16,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import w1_lifetime_current_observation as current
+import w1_lifetime_historical_store_fixture as historical_store
 
 
 class CurrentLifetimeObservationTests(unittest.TestCase):
@@ -38,7 +39,10 @@ class CurrentLifetimeObservationTests(unittest.TestCase):
         for name in [current.LEGACY, current.CONTRACT, *(row['path'] for row in contract['sources'])]:
             target = cls.fixture / name
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(old if name == lock else ROOT / name, target)
+            if name == historical_store.PATH:
+                target.write_bytes(historical_store.read(ROOT, current.read_regular))
+            else:
+                shutil.copyfile(old if name == lock else ROOT / name, target)
         cls.legacy, cls.contract, cls.sources, cls.pins = current.load(cls.fixture)
 
     def setUp(self):

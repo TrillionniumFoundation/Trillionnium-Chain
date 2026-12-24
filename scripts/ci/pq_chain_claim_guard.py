@@ -19,7 +19,8 @@ from pq_lifetime_budget import (BudgetError, DEFAULT_MANIFEST as LIFETIME_BUDGET
                                 )
 from pq_lifetime_current_v2 import DEFAULT_MAP as LIFETIME_PREVIOUS_MAP
 from pq_lifetime_current_v3 import DEFAULT_MAP as LIFETIME_PRIOR_CURRENT_MAP
-from pq_lifetime_current_v4 import (DEFAULT_MAP as LIFETIME_CURRENT_MAP,
+from pq_lifetime_current_v4 import DEFAULT_MAP as LIFETIME_PREVIOUS_CURRENT_MAP
+from pq_lifetime_current_v5 import (DEFAULT_MAP as LIFETIME_CURRENT_MAP,
                                     inspect as inspect_lifetime_current)
 
 CONFIG = 'config/pon/post-quantum-transition-v1.json'
@@ -114,11 +115,17 @@ GATES = {
         LIFETIME_SOURCE_LOCK,
         LIFETIME_PREVIOUS_MAP,
         LIFETIME_PRIOR_CURRENT_MAP,
+        LIFETIME_PREVIOUS_CURRENT_MAP,
         LIFETIME_CURRENT_MAP,
         "scripts/ci/pq_lifetime_current_v4.py",
         "scripts/ci/test_pq_lifetime_current_v4.py",
         'config/pon/pq128-v3-historical-event-source-fixture/manifest.json',
         'config/pon/pq128-v3-historical-event-source-fixture/store.rs.gz',
+        'config/pon/pq128-v4-historical-event-source-fixture/da-cell-pq.rs.gz',
+        'config/pon/pq128-v4-historical-event-source-fixture/manifest.json',
+        'scripts/ci/pq_lifetime_current_v5.py',
+        'scripts/ci/pq_lifetime_v4_historical_fixture.py',
+        'scripts/ci/test_pq_lifetime_current_v5.py',
         'scripts/ci/pq_lifetime_current_v3.py',
         'scripts/ci/test_pq_lifetime_current_v3.py',
         'config/pon/pq128-v2-historical-event-source-fixture/manifest.json',

@@ -6,6 +6,8 @@ mod cell_closure;
 mod cell_manifest_hash32_native;
 mod cell_model;
 mod cell_pq;
+#[cfg(feature = "hia-pq-public-key-id-native")]
+mod cell_pq_spki_id_native;
 
 use std::{
     collections::BTreeMap,
@@ -68,7 +70,8 @@ fetch-closure --authentication-profile PROFILE --store DB --closure-file OWNER_T
   Explicit content-cache-v1 or cell-pq-v2; owner closure id/context/profile/generation are independent inputs. PQ authenticates the embedded TCR1 only. The TCD1 id must be pinned by the original owner separately. No Hepta install/use authority.
   PQ fetch-release/verify-release: --authentication-profile cell-pq-v2 --pq-authorization CPR2 --pq-signer-spki DER --pq-signer-key-id HEX --pq-generation N --pq-sequence N --pq-network HEX --pq-parameters HEX --pq-key-not-before UNIX --pq-key-expires UNIX [--pq-key-revoked-at UNIX]
   Host key pins/lifetimes and current sequence are independent of peer data. Authentication precedes cache open/dial; its expiry clamps the original aggregate deadline.
-pq-key-public --pq-seed-file PRIVATE_RAW32 --output ABSENT_DER
+pq-key-public --pq-seed-file PRIVATE_RAW32 --output ABSENT_DER [--key-id-profile rust-v1|selfhost-linux-x64-v1]
+  Selfhost requires hia-pq-public-key-id-native; only public SPKI ID observation, mandatory original Rust agreement.
 sign-release --authentication-profile cell-pq-v2 --release-file OWNER_TCR1 --release HEX --output ABSENT_CPR2 --pq-seed-file PRIVATE_RAW32 --pq-signer-key-id HEX --pq-network HEX --pq-parameters HEX --pq-generation N --pq-sequence N --pq-issued UNIX --pq-expires UNIX [--pq-withdrawn true|false]";
 
 fn main() {
@@ -706,10 +709,39 @@ impl ReleaseAuthentication {
 fn pq_key_public(args: &mut Args) -> Result<()> {
     let seed = PathBuf::from(args.take("--pq-seed-file")?);
     let output = PathBuf::from(args.take("--output")?);
+    let profile = args.optional("--key-id-profile", "rust-v1");
     args.finish()?;
+    enum KeyIdProfile {
+        Rust,
+        #[cfg(feature = "hia-pq-public-key-id-native")]
+        Native,
+    }
+    let selected = match profile.as_str() {
+        "rust-v1" => KeyIdProfile::Rust,
+        "selfhost-linux-x64-v1" => {
+            #[cfg(feature = "hia-pq-public-key-id-native")]
+            {
+                KeyIdProfile::Native
+            }
+            #[cfg(not(feature = "hia-pq-public-key-id-native"))]
+            {
+                return Err(
+                    CellErrorV1::Invalid("PQ public key-id native profile unavailable").into(),
+                );
+            }
+        }
+        _ => return Err(CellErrorV1::Invalid("PQ public key-id profile").into()),
+    };
+    // The original seed read, zeroizing key derivation and strict Rust
+    // public-key ID owner always execute. No private bytes reach HIA.
     let spki = cell_pq::public_spki(&seed)?;
-    let id =
+    let original =
         ml_dsa_65_key_id_from_spki(&spki).map_err(|_| CellErrorV1::Invalid("PQ public SPKI"))?;
+    let id = match selected {
+        KeyIdProfile::Rust => original,
+        #[cfg(feature = "hia-pq-public-key-id-native")]
+        KeyIdProfile::Native => cell_pq_spki_id_native::observe_and_match(&spki, original)?,
+    };
     cell_pq::write_new(&output, &spki)?;
     println!(
         "{{\"schema\":\"trnm.cell.pq-key.v2\",\"key_id\":\"{}\",\"spki_bytes\":1974}}",

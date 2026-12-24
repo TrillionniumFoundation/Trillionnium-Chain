@@ -226,17 +226,30 @@ def compiler_qualification(revision):
             "wall_seconds": outer["wall_elapsed_ns"] / 1e9}
 
 
+
+def original_portable_packages(portable):
+    auxiliary = {row["package"] for row in portable["packages"] if row.get("migration_auxiliary") is True}
+    if auxiliary != {"trnm-worker-task-state-boundary", "trnm-w1-tile-bridge",
+                     "trnm-generation-prepare-boundary", "trnm-pq-public-verify-bridge"}:
+        raise ValueError("Unexpected auxiliary migration boundary package")
+    public_verify = [row for row in portable["packages"]
+                     if row["package"] == "trnm-pq-public-verify-bridge"]
+    if (len(public_verify) != 1
+            or public_verify[0]["path"] != "trillionnium/crates/trnm-pq-public-verify-bridge"
+            or public_verify[0]["module"] != "M01"
+            or public_verify[0].get("migration_auxiliary") is not True
+            or public_verify[0].get("consensus_authority") is not False
+            or public_verify[0].get("production_activation") is not False):
+        raise ValueError("Invalid explicit borrowed public verification auxiliary boundary")
+    return {row["package"]: row for row in portable["packages"] if row["package"] not in auxiliary}
+
 def check(require_retirement=False):
     inventory = migration_inventory()
     portable = json.loads((ROOT / "config/portability-inventory-v1.json").read_text())
     lock = json.loads((ROOT / "hia/toolchain.lock.json").read_text())
     if inventory["schema"] != "trnm.hia.migration.v1" or inventory["baseline_toolchain"] != lock["revision"]:
         raise ValueError("Migration schema/toolchain identity differs")
-    auxiliary = {row["package"] for row in portable["packages"] if row.get("migration_auxiliary") is True}
-    if auxiliary != {"trnm-worker-task-state-boundary", "trnm-w1-tile-bridge",
-                     "trnm-generation-prepare-boundary"}:
-        raise ValueError("Unexpected auxiliary migration boundary package")
-    original = {row["package"]: row for row in portable["packages"] if row["package"] not in auxiliary}
+    original = original_portable_packages(portable)
     rows = inventory["legacy_packages"]
     if len(rows) != len(original) or {row["package"] for row in rows} != set(original):
         raise ValueError("Migration inventory omitted or duplicated an original package")

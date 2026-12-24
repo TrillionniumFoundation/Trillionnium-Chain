@@ -1,0 +1,366 @@
+{
+  "cargo_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "current_direct_producer_reemit": {
+    "receipt": {
+      "bytes": 1981,
+      "sha256": "694a0f2c9bf17f07ee13853f7bc97f74945b5a098723658509dc8930e00d961d"
+    },
+    "rows": [
+      {
+        "log_sha256": "087f337ce1c5add00bdff8575ef358f01e30f79bb13d01f074d98fab24b29a34",
+        "name": "precheck",
+        "returncode": 0
+      },
+      {
+        "log_sha256": "99ab165a7b1651b8f4e89605d14533dab2dbbd7dccabe3559bfd630f09bc2fa4",
+        "name": "composed",
+        "returncode": 0
+      },
+      {
+        "log_sha256": "1968935cb6b2f3dc68e66996f6d9d54f6e61001b4770dbae219207db9a5d8105",
+        "name": "ready-auth",
+        "returncode": 0
+      }
+    ]
+  },
+  "current_ingress_exact_unit_pending": false,
+  "current_node_build": {
+    "actual_current_all_target_rows": [
+      {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "check",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--all-targets",
+          "--message-format=json"
+        ],
+        "name": "default-all-targets",
+        "returncode": 0,
+        "seconds": 16.319,
+        "stderr": {
+          "bytes": 192,
+          "sha256": "af59df898bcbbb6e605fa5d17e2612ad904323759c285c2d8c86c8f57d93cc57"
+        },
+        "stdout": {
+          "bytes": 213798,
+          "sha256": "5eae5ec868635b9887ed769c9e1236f40d640c9df8cba40ddd74d8ff03fdff1c"
+        }
+      },
+      {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "check",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--all-targets",
+          "--message-format=json",
+          "--features",
+          "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native,hia-socket-timeout-native,hia-sqlite-reserve-growth-native,hia-mempool-qos-native,hia-classical-auth-native,hia-research-schedule-precheck-native"
+        ],
+        "name": "selected-all-targets",
+        "returncode": 0,
+        "seconds": 14.452,
+        "stderr": {
+          "bytes": 192,
+          "sha256": "4349690c59035f9731900384c919e6d39fad168ef27d9d3d261a22cae58f285c"
+        },
+        "stdout": {
+          "bytes": 252196,
+          "sha256": "061a9159e531f6e2d8ab5b59846faa9681ca4c33bbae93b09ecee2ffeb508bcb"
+        }
+      }
+    ],
+    "actual_current_strict_rows": [
+      {
+        "name": "default-strict",
+        "returncode": 0,
+        "seconds": 98.804,
+        "stderr_sha256": "f020787c3c301b110d14a76baefcccc863751275028bdde43731d2cb7d366cb4",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "selected-strict",
+        "returncode": 0,
+        "seconds": 91.275,
+        "stderr_sha256": "5b6a89cbd0dba5fc1209b4e406307d3844f768fc28c899157db7aec6641163cd",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "exact_restored_original_paths": [
+      "scripts/llm_cell_sealed_worker_v1.py",
+      "scripts/cell_sealed_bootstrap_v1.py"
+    ],
+    "initial_sparse_fixture_failure_rows": [
+      {
+        "name": "default-all-targets",
+        "returncode": 101,
+        "seconds": 130.729,
+        "stderr_sha256": "f0fae99113b2faa6ade096cfd6f312d48a0772e167f5c83dee47545cdcd7882a",
+        "stdout_sha256": "b8948daa496c7a5cfd080b5c5c8888e8a49b7a136c86e6a87024275000f2dccd"
+      },
+      {
+        "name": "selected-all-targets",
+        "returncode": 101,
+        "seconds": 78.296,
+        "stderr_sha256": "a04b464da282ccd5f2d38021d541d9110c7a79efa921d7b5710b05a3908bb1c2",
+        "stdout_sha256": "7b214ae79228fb7b25da1fda6f386ecbc0769de03d3ec6dc91125ca81381bbbf"
+      }
+    ]
+  },
+  "current_runtime_pending": false,
+  "current_schedule_runtime": {
+    "exact_test_binary_image_readback": {
+      "profiles": {
+        "default": {
+          "binary": {
+            "bytes": 276192992,
+            "sha256": "6c33f247e2aa8306d0befbe7e4bab1eded5230e70734eb58d638c29dad2124e1"
+          },
+          "images": [
+            {
+              "complete_image_occurrences": 0,
+              "identity": {
+                "bytes": 17776,
+                "sha256": "6f785f537cf205b64bfb590d84a1a1d6a3816eb80e7d5f23f79b6aa76a907b78"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native/image.elf"
+            },
+            {
+              "complete_image_occurrences": 0,
+              "identity": {
+                "bytes": 21824,
+                "sha256": "eb14520707fe502876ae67c57bf90e256e38007a874e0f1ade7ccc30cbc9177c"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/window.elf"
+            },
+            {
+              "complete_image_occurrences": 0,
+              "identity": {
+                "bytes": 26000,
+                "sha256": "05969cc87d67833a34ad28577239721a71d788fc84747b2bf4d68c5c3a048d73"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/route.elf"
+            },
+            {
+              "complete_image_occurrences": 0,
+              "identity": {
+                "bytes": 22112,
+                "sha256": "b9a50477710da221389f8b623458ef7792a6f97e69fbd16c69440aad71a18fcc"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/anchor.elf"
+            }
+          ]
+        },
+        "selected": {
+          "binary": {
+            "bytes": 282817536,
+            "sha256": "85c284ab7164d70782ac744598bff7166922ff1cd3a9a59ae3006d92b6a124f1"
+          },
+          "images": [
+            {
+              "complete_image_occurrences": 1,
+              "identity": {
+                "bytes": 17776,
+                "sha256": "6f785f537cf205b64bfb590d84a1a1d6a3816eb80e7d5f23f79b6aa76a907b78"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native/image.elf"
+            },
+            {
+              "complete_image_occurrences": 1,
+              "identity": {
+                "bytes": 21824,
+                "sha256": "eb14520707fe502876ae67c57bf90e256e38007a874e0f1ade7ccc30cbc9177c"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/window.elf"
+            },
+            {
+              "complete_image_occurrences": 1,
+              "identity": {
+                "bytes": 26000,
+                "sha256": "05969cc87d67833a34ad28577239721a71d788fc84747b2bf4d68c5c3a048d73"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/route.elf"
+            },
+            {
+              "complete_image_occurrences": 1,
+              "identity": {
+                "bytes": 22112,
+                "sha256": "b9a50477710da221389f8b623458ef7792a6f97e69fbd16c69440aad71a18fcc"
+              },
+              "path": "trillionnium/crates/trnm-pon-node/src/research_work_schedule_native_composed/anchor.elf"
+            }
+          ]
+        }
+      },
+      "receipt": {
+        "bytes": 2808,
+        "sha256": "c3f34142e855d522b887b2bcfd5ebc3ead99576e9f856b225dee69af681d895c"
+      }
+    },
+    "original_default_passed": 15,
+    "original_selected_passed": 21,
+    "receipt": {
+      "bytes": 1580,
+      "sha256": "54a9a1338db90be999de7632d8cb6277f7eeb126924fd22052d998f358807f9c"
+    },
+    "rows": [
+      {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "research_work_schedule"
+        ],
+        "name": "default-schedule",
+        "returncode": 0,
+        "seconds": 293.16,
+        "stderr": {
+          "bytes": 4406,
+          "sha256": "34115f72310aacb384bc39ec1f20c0f277b99ddbc1c8505db43d0d3e91564b26"
+        },
+        "stdout": {
+          "bytes": 1263,
+          "sha256": "108a098edf031a81543fb477763368580de9e82091edddd9145ce16aa3edf083"
+        },
+        "test_terminals": [
+          "ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.72s"
+        ]
+      },
+      {
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "-p",
+          "trnm-pon-node",
+          "--test",
+          "research_work_schedule",
+          "--features",
+          "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native,hia-socket-timeout-native,hia-sqlite-reserve-growth-native,hia-mempool-qos-native,hia-classical-auth-native,hia-research-schedule-precheck-native"
+        ],
+        "name": "selected-schedule",
+        "returncode": 0,
+        "seconds": 249.053,
+        "stderr": {
+          "bytes": 717,
+          "sha256": "467e6f312c80c7e2b00f192214902fd9d7bd358d6b88809c8626aea53cd621ee"
+        },
+        "stdout": {
+          "bytes": 1806,
+          "sha256": "ad849ecbb8aa395cefc1a595d3102f2fa691513a85cf08075112b4427e1dd40c"
+        },
+        "test_terminals": [
+          "ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.25s"
+        ]
+      }
+    ]
+  },
+  "current_selected_ingress_exact_unit": {
+    "actual_ready_binary_readback": {
+      "data": {
+        "binary": {
+          "bytes": 674167736,
+          "sha256": "bc1c55a25a4faaab7ad73a351a1064a7d1004a3a0874b334d889367957737658"
+        },
+        "ready_images": [
+          {
+            "complete_image_occurrences": 1,
+            "identity": {
+              "bytes": 450181,
+              "sha256": "9c46d663559506b15438ca406dcc148315c2c01253f91aaeb75d39641aea765d"
+            },
+            "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/authenticated_request_ready_v1.elf"
+          },
+          {
+            "complete_image_occurrences": 1,
+            "identity": {
+              "bytes": 1252,
+              "sha256": "cb3d0cfe46c63b4df77cd1a166c1f25f2627a265469aad4996c2367f024238ad"
+            },
+            "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/test_only_hang_ready_v1.elf"
+          },
+          {
+            "complete_image_occurrences": 1,
+            "identity": {
+              "bytes": 516,
+              "sha256": "32005b3f9c35e78f72ce08c7e83f287c90cee61f7650db51b51cc3f561798eb8"
+            },
+            "path": "trillionnium/crates/trnm-pon-node/src/ingress/native/test_only_io_ready_v1.elf"
+          }
+        ]
+      },
+      "receipt": {
+        "bytes": 1015,
+        "sha256": "04e1102ea103cd858ffb0b6c8c0a2e59db3c028584c4d59ee3ce866bb17de512"
+      }
+    },
+    "receipt": {
+      "bytes": 975,
+      "sha256": "1c83c2d75c2077da7af9df1942b8df0a469c285b63874771b0a5a889fea97b0a"
+    },
+    "row": {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--lib",
+        "--features",
+        "hia-tcp-frame-native,hia-socket-nonblocking-native,hia-socket-nodelay-native,hia-socket-peer-addr-native,hia-socket-timeout-native,hia-sqlite-reserve-growth-native,hia-mempool-qos-native,hia-classical-auth-native,hia-research-schedule-precheck-native",
+        "ingress::tests::ordinary_reconnect_peer_adapter_retains_borrow_deadline_and_nodelay_order",
+        "--",
+        "--exact"
+      ],
+      "name": "selected-ingress-socket-exact",
+      "returncode": 0,
+      "seconds": 589.027,
+      "stderr": {
+        "bytes": 3497,
+        "sha256": "02d9f23147d635a0afb81ad747630bf63ed7dd8c495b92e1cf7b692a02180830"
+      },
+      "stdout": {
+        "bytes": 217,
+        "sha256": "0cd7d18a6400f8f70cd69a1d68ea37fd788a44a4ee7cab5f213fcc2a05596494"
+      },
+      "test_terminals": [
+        "ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1599 filtered out; finished in 0.00s"
+      ]
+    }
+  },
+  "historical_independent_runtime": {
+    "identity": {
+      "bytes": 47777,
+      "sha256": "6402c8ec0f362dc313f469653cd11930d79bd4625627b0d463b8a09cb4acb312"
+    },
+    "not_current_v7": true,
+    "path": "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json"
+  },
+  "parent_commit": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "parent_tree": "4ec16b1909816c1d2a7708976f5b2e63707eaa03",
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.research-schedule-wave12-combined-c6cc-qualification.v1",
+  "scope": "Actual V7 exact lock: original Node default/selected all-targets and strict profiles, original 15/21 schedule runtime and one exact selected reconnect socket unit, plus four schedule and three ready native image identities physically linked once in selected test binaries. Initial missing original tracked sparse fixture paths corrected with no tracked source change. Earlier V6 independent schedule/auth repeat evidence retained under original source only. No whole-node/production/retirement claim.",
+  "status": "PASS_CURRENT_V7_BOUNDED_SCHEDULE_NODE_BUILD_AND_SELECTED_SOCKET_UNIT",
+  "whole_node_qualified": false
+}

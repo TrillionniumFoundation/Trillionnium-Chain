@@ -56,6 +56,9 @@ HISTORICAL_CHANGED_PATHS = frozenset((
 def historical_source(path, mapping):
     """Materialize exact old V2 fixture bytes, never silently relabel live source."""
     expected = mapping["current_source_files_sha256"][path]
+    from pq_lifetime_v4_historical_fixture import historical_if_exact
+    historical = historical_if_exact(ROOT,path,expected)
+    if historical is not None:return historical
     if path not in HISTORICAL_CHANGED_PATHS:
         raw = (ROOT / path).read_bytes()
         if hashlib.sha256(raw).hexdigest() != expected:

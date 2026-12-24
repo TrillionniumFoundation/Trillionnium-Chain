@@ -1,0 +1,101 @@
+name: HIA exact current Cargo graph V49 metadata
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches: [main]
+    paths:
+      - .github/workflows/hia-current-cargo-graph-v49.yml
+      - scripts/ci/hia_exact_ci_graph_v49.py
+      - scripts/ci/test_hia_exact_ci_graph_v49.py
+      - config/pon/hia-current-cargo-graph-v49.json
+      - hia/qualification/current-cargo-graph-v49/**
+      - trillionnium/Cargo.toml
+      - trillionnium/Cargo.lock
+      - trillionnium/crates/**/Cargo.toml
+      - trillionnium/crates/**/build.rs
+      - trillionnium/crates/**/src/**
+      - trillionnium/crates/**/examples/**
+      - trillionnium/crates/**/tests/**
+      - trillionnium/crates/**/benches/**
+      - rust-toolchain.toml
+      - scripts/ci/hia_exact_ci_graph_v42.py
+      - scripts/ci/test_hia_exact_ci_graph_v42.py
+      - scripts/ci/hia_exact_ci_inputs_v42.py
+      - scripts/ci/hia_current_execution_scope_v48.py
+      - scripts/ci/hia_current_execution_scope_v48.json
+      - scripts/ci/join_generation_current_consumers_v48.py
+permissions:
+  contents: read
+concurrency:
+  group: hia-current-cargo-graph-v49-${{ github.event.pull_request.head.sha }}-${{ github.event.pull_request.base.sha }}-${{ github.sha }}
+  cancel-in-progress: false
+jobs:
+  exact-metadata:
+    if: github.repository == 'TrillionniumFoundation/Trillionnium-Chain' && github.event.pull_request.number == 949 && github.event.pull_request.draft == true && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/chain-hia-native'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            arch: X64
+          - runner: ubuntu-24.04-arm
+            arch: ARM64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      EXPECTED_RUNNER_ARCH: ${{ matrix.arch }}
+      HIA_DIAGNOSTIC_HEAD: ${{ github.event.pull_request.head.sha }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            trillionnium
+            scripts/ci
+            config/pon
+            hia/qualification/current-cargo-graph-v49
+            .github/workflows
+          persist-credentials: false
+      - name: Prepare pinned Rust and complete historic workspace (metadata only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$RUNNER_OS/$RUNNER_ARCH" = "Linux/$EXPECTED_RUNNER_ARCH"
+          case "$RUNNER_ARCH" in
+            X64) test "$(uname -sm)" = "Linux x86_64" ;;
+            ARM64) test "$(uname -sm)" = "Linux aarch64" ;;
+            *) exit 1 ;;
+          esac
+          export GIT_TERMINAL_PROMPT=0
+          pin=c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5
+          git -c credential.helper= -c http.extraHeader= fetch --no-tags --depth=1 --filter=blob:none origin "$pin"
+          test "$(git rev-parse FETCH_HEAD)" = "$pin"
+          test "$(git rev-parse "$pin^{tree}")" = 4ec16b1909816c1d2a7708976f5b2e63707eaa03
+          old="$RUNNER_TEMP/hia-v49-historical"
+          git worktree add --detach --no-checkout "$old" "$pin"
+          git -C "$old" sparse-checkout set --cone trillionnium
+          git -C "$old" -c credential.helper= -c http.extraHeader= checkout --detach "$pin"
+          test "$(git -C "$old" rev-parse HEAD)" = "$pin"
+          rustup toolchain install 1.95.0 --profile minimal
+          mkdir -p "$RUNNER_TEMP/hia-v49-cargo" "$RUNNER_TEMP/hia-v49-results"
+          export CARGO_HOME="$RUNNER_TEMP/hia-v49-cargo"
+          cargo +1.95.0 fetch --locked --manifest-path trillionnium/Cargo.toml
+      - name: Verify exact historic and current locked Cargo graphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CARGO_HOME="$RUNNER_TEMP/hia-v49-cargo" CARGO_NET_OFFLINE=true
+          python3 -B scripts/ci/test_hia_exact_ci_graph_v49.py \
+            --historical-root "$RUNNER_TEMP/hia-v49-historical" --cargo-home "$CARGO_HOME" --head "$HIA_DIAGNOSTIC_HEAD"
+          PYTHONPATH=scripts/ci python3 -B -m unittest test_hia_exact_ci_graph_v42.MetadataIdentityRows -v
+          python3 -B scripts/ci/hia_exact_ci_graph_v49.py --mode hosted \
+            --historical-root "$RUNNER_TEMP/hia-v49-historical" --cargo-home "$CARGO_HOME" \
+            --head "$HIA_DIAGNOSTIC_HEAD" --output "$RUNNER_TEMP/hia-v49-results/observation.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hia-v49-metadata-${{ matrix.arch }}-${{ env.HIA_DIAGNOSTIC_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hia-v49-results/
+          if-no-files-found: error
+          retention-days: 7

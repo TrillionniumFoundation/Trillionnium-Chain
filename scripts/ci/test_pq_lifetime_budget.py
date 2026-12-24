@@ -16,7 +16,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pq_lifetime_budget as budget
-import pq_lifetime_current_v4 as current_budget
+import pq_lifetime_current_v5 as current_budget
 
 
 EVENTS = ('signature', 'commitment', 'proof', 'ledger', 'transport', 'recovery',

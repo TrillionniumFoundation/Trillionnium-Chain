@@ -7,6 +7,14 @@ license.workspace = true
 authors.workspace = true
 
 [features]
+worker-journal-blank-record-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-blank-record-candidate",
+]
+worker-journal-append-line-break-candidate = [
+    "dep:trnm-worker-task-state-boundary",
+    "trnm-worker-task-state-boundary/journal-append-line-break-candidate",
+]
 worker-journal-byte-extent-candidate = [
     "dep:trnm-worker-task-state-boundary",
     "trnm-worker-task-state-boundary/journal-byte-extent-candidate",

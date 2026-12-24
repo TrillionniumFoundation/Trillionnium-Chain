@@ -14,7 +14,12 @@ class CurrentV4Tests(unittest.TestCase):
         self.mapping=json.loads((ROOT/current.DEFAULT_MAP).read_bytes())
         paths=set(self.mapping["current_source_files_sha256"])|{current.DEFAULT_MAP,previous.DEFAULT_MAP,previous.predecessor.DEFAULT_MAP,legacy.DEFAULT_MANIFEST,legacy.DEFAULT_SOURCE_LOCK}
         for path in paths:
-            p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/path,p)
+            p=self.root/path;p.parent.mkdir(parents=True,exist_ok=True)
+            from pq_lifetime_v4_historical_fixture import historical_if_exact
+            expected=self.mapping["current_source_files_sha256"].get(path)
+            historical=historical_if_exact(ROOT,path,expected) if expected else None
+            if historical is not None:p.write_bytes(historical)
+            else:shutil.copyfile(ROOT/path,p)
     def refuses(self):
         with self.assertRaises(current.CurrentBudgetError):current.inspect(self.root)
     def test_actual_current_21_and_exact_reviewed_one_source_transition(self):

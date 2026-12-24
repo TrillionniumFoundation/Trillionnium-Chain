@@ -90,10 +90,10 @@ jobs:
         # The Node initialization feature explicitly selects native x86_64 GNU Selfhost.
         # Limit selection to this all-features step; ARM remains unsupported.
         if [ "$(uname -s)" = Linux ] && [ "$(uname -m)" = x86_64 ]; then
-          export TRNM_NODE_INIT_IO_PROFILE=selfhost TRNM_SQLITE_RESERVE_GROWTH_PROFILE=selfhost
+          export TRNM_NODE_INIT_IO_PROFILE=selfhost TRNM_SQLITE_RESERVE_GROWTH_PROFILE=selfhost TRNM_MEMPOOL_QOS_PROFILE=selfhost TRNM_MARKET_REPUTATION_PROFILE=selfhost
           export TRNM_TCP_FRAME_PROFILE=selfhost TRNM_SOCKET_NONBLOCKING_PROFILE=selfhost TRNM_SOCKET_NODELAY_PROFILE=selfhost TRNM_SOCKET_PEER_ADDR_PROFILE=selfhost TRNM_SOCKET_TIMEOUT_PROFILE=selfhost
           {
-            printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\nnodelay_profile=%s\npeer_addr_profile=%s\ntimeout_profile=%s\nreserve_growth_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE" "$TRNM_SOCKET_NODELAY_PROFILE" "$TRNM_SOCKET_PEER_ADDR_PROFILE" "$TRNM_SOCKET_TIMEOUT_PROFILE" "$TRNM_SQLITE_RESERVE_GROWTH_PROFILE"
+            printf 'selection=requested_not_qualified\nprofile=%s\ntcp_profile=%s\nnonblock_profile=%s\nnodelay_profile=%s\npeer_addr_profile=%s\ntimeout_profile=%s\nreserve_growth_profile=%s\nmempool_qos_profile=%s\nmarket_reputation_profile=%s\n' "$TRNM_NODE_INIT_IO_PROFILE" "$TRNM_TCP_FRAME_PROFILE" "$TRNM_SOCKET_NONBLOCKING_PROFILE" "$TRNM_SOCKET_NODELAY_PROFILE" "$TRNM_SOCKET_PEER_ADDR_PROFILE" "$TRNM_SOCKET_TIMEOUT_PROFILE" "$TRNM_SQLITE_RESERVE_GROWTH_PROFILE" "$TRNM_MEMPOOL_QOS_PROFILE" "${TRNM_MARKET_REPUTATION_PROFILE:-unset}"
             printf 'source='; git rev-parse HEAD
             sha256sum trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.manifest.json \
               trillionnium/crates/trnm-sqlite-io-boundary/native/node_init_io_selfhost.hex \
@@ -110,12 +110,16 @@ jobs:
               trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest \
               trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex \
               trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest \
-              trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex
+              trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex \
+              trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest \
+              trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex \
+              trillionnium/crates/trnm-types/native/market_reputation_selfhost.manifest \
+              trillionnium/crates/trnm-types/native/market_reputation_selfhost.hex
           } > "$TRNM_CI_RECEIPT_DIR/node-init-build-profile.txt"
         else
-          unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE TRNM_SOCKET_NODELAY_PROFILE TRNM_SOCKET_PEER_ADDR_PROFILE TRNM_SOCKET_TIMEOUT_PROFILE TRNM_SQLITE_RESERVE_GROWTH_PROFILE
+          unset TRNM_NODE_INIT_IO_PROFILE TRNM_TCP_FRAME_PROFILE TRNM_SOCKET_NONBLOCKING_PROFILE TRNM_SOCKET_NODELAY_PROFILE TRNM_SOCKET_PEER_ADDR_PROFILE TRNM_SOCKET_TIMEOUT_PROFILE TRNM_SQLITE_RESERVE_GROWTH_PROFILE TRNM_MEMPOOL_QOS_PROFILE TRNM_MARKET_REPUTATION_PROFILE
           {
-            printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\nnodelay_profile=unset\npeer_addr_profile=unset\ntimeout_profile=unset\nreserve_growth_profile=unset\n'
+            printf 'selection=unsupported_not_selected\nprofile=unset\ntcp_profile=unset\nnonblock_profile=unset\nnodelay_profile=unset\npeer_addr_profile=unset\ntimeout_profile=unset\nreserve_growth_profile=unset\nmempool_qos_profile=unset\nmarket_reputation_profile=unset\n'
             printf 'source='; git rev-parse HEAD
             uname -sm
           } > "$TRNM_CI_RECEIPT_DIR/node-init-build-profile.txt"
@@ -140,7 +144,7 @@ jobs:
                      "CARGO_BUILD_RUSTC_WRAPPER", "CARGO_BUILD_RUSTC_WORKSPACE_WRAPPER")
         provider_keys = ("OPENSSL_DIR", "OPENSSL_STATIC", "OPENSSL_CONF", "OPENSSL_MODULES",
                          "TRNM_PQ_OPENSSL", "TRNM_PQ_OPENSSL_SHA256", "TRNM_PQ_OPENSSL_VERSION")
-        native_keys = ("TRNM_NODE_INIT_IO_PROFILE", "TRNM_TCP_FRAME_PROFILE", "TRNM_SOCKET_NONBLOCKING_PROFILE", "TRNM_SOCKET_NODELAY_PROFILE", "TRNM_SOCKET_PEER_ADDR_PROFILE", "TRNM_SOCKET_TIMEOUT_PROFILE", "TRNM_SQLITE_RESERVE_GROWTH_PROFILE")
+        native_keys = ("TRNM_NODE_INIT_IO_PROFILE", "TRNM_TCP_FRAME_PROFILE", "TRNM_SOCKET_NONBLOCKING_PROFILE", "TRNM_SOCKET_NODELAY_PROFILE", "TRNM_SOCKET_PEER_ADDR_PROFILE", "TRNM_SOCKET_TIMEOUT_PROFILE", "TRNM_SQLITE_RESERVE_GROWTH_PROFILE", "TRNM_MEMPOOL_QOS_PROFILE", "TRNM_MARKET_REPUTATION_PROFILE")
         env = {key: os.environ.get(key) for key in common_keys + overrides + provider_keys + native_keys}
         env.update({key: value for key, value in os.environ.items()
                     if key.startswith("CARGO_PROFILE_") or
@@ -168,6 +172,8 @@ jobs:
         assert env["TRNM_SOCKET_PEER_ADDR_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected socket peer-address profile"
         assert env["TRNM_SOCKET_TIMEOUT_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected socket fixed-timeout profile"
         assert env["TRNM_SQLITE_RESERVE_GROWTH_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected sqlite reserve-growth profile"
+        assert env["TRNM_MEMPOOL_QOS_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected mempool QoS profile"
+        assert env["TRNM_MARKET_REPUTATION_PROFILE"] == ("selfhost" if native_x64 else None), "unexpected market reputation profile"
         assert not any(key.startswith("CARGO_PROFILE_") for key in env), "unexpected profile override"
         assert not any(value for key, value in env.items() if key.startswith("CARGO_TARGET_")
                        and key.endswith(("_RUSTFLAGS", "_LINKER", "_RUNNER"))), "unexpected target override"
@@ -204,7 +210,7 @@ jobs:
         finished = [row for row in rows if row.get("reason") == "build-finished"]
         assert len(finished) == 1 and finished[0]["success"] is True
         expected_features = {
-            "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-dispatch-native", "hia-generation-local-mutation-native", "hia-generation-payment-native", "hia-generation-prepare-native", "hia-generation-settlement-native", "hia-generation-verify-native", "hia-node-init-io-native", "hia-research-schedule-precheck-native", "hia-socket-nodelay-native", "hia-socket-nonblocking-native", "hia-socket-peer-addr-native", "hia-socket-timeout-native", "hia-sqlite-reserve-growth-native", "hia-tcp-frame-native", "pq-native-openssl", "pq-root-v3"],
+            "trnm-pon-node": ["default", "hia-classical-auth-native", "hia-generation-checked-bulk-fold-native", "hia-generation-dispatch-native", "hia-generation-local-mutation-native", "hia-generation-payment-native", "hia-generation-prepare-native", "hia-generation-settlement-native", "hia-generation-verify-native", "hia-mempool-qos-native", "hia-node-init-io-native", "hia-research-schedule-precheck-native", "hia-socket-nodelay-native", "hia-socket-nonblocking-native", "hia-socket-peer-addr-native", "hia-socket-timeout-native", "hia-sqlite-reserve-growth-native", "hia-tcp-frame-native", "pq-native-openssl", "pq-root-v3"],
             "trnm-mvcc-fee": ["default", "pq-native-openssl"],
         }
         selected = {}

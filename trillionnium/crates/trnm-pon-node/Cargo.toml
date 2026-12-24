@@ -14,6 +14,8 @@ consensus_authority = false
 
 [features]
 default = []
+# Explicit read-only M05 QoS snapshot; queue, seen and authority stay original.
+hia-mempool-qos-native = ["trnm-mempool/hia-mempool-qos-native"]
 # Explicit Linux x86-64 HIA frame I/O; production remains disabled.
 hia-tcp-frame-native = ["trnm-transport/hia-tcp-frame-native"]
 # Separately selected Linux x86-64 borrowed ordinary socket setup only.

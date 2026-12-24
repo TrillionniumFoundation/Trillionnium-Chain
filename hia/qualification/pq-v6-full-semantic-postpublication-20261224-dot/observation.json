@@ -1,0 +1,132 @@
+{
+  "actual_current_five_guard_receipts": [
+    {
+      "label": "source-corpus",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 558,
+        "sha256": "f37d21fef7419a2944ee8b02f3c9d9a3865a7e1f3f4d6b10127db97f61d585aa"
+      }
+    },
+    {
+      "label": "whole-chain-claim-guard",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 21289,
+        "sha256": "1652a86ef55a0f18b454eda4743103943a860d6738ecdf8124b79b126ef80888"
+      }
+    },
+    {
+      "label": "lifetime-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 16610,
+        "sha256": "b3eb3661a9dcc1c390bca9392d912d625179ae86eb82b8df4af2f4c68fcf536d"
+      }
+    },
+    {
+      "label": "root-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 9435,
+        "sha256": "d3a160554f07521b7c4be1524956a3c5c88725a304b53deaedf23fe1ebc82e15"
+      }
+    },
+    {
+      "label": "composition-current",
+      "returncode": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 27201,
+        "sha256": "c55694ba27a946f40924a9fcbaf5b3ca98917ea56246d3bb2ad321714ffe29b2"
+      }
+    }
+  ],
+  "actual_current_source_identities": {
+    ".github/workflows/pon-recent-batch-acceptance.yml": {
+      "bytes": 40278,
+      "git_blob": "c8fd92502d67a3f989022d1c90d3a409e122c7c2",
+      "sha256": "d304b7edf8fceb377857b66d4ca7578e1531d5f9d3bf2fd68691d410be2d4ce2"
+    },
+    "config/pon/pq-cross-branch-corpus-v1.json": {
+      "bytes": 839393,
+      "git_blob": "cb70b78855c81c9df841bf2a053551adaf6b5d01",
+      "sha256": "039434eb3b091a3b09d54c14bb866f87de552dc045b60d64a2f77f2a241f406d"
+    }
+  },
+  "actual_lifetime_failure_bound": null,
+  "actual_original_unmodified_semantic_suite": {
+    "actual_errors": 0,
+    "actual_failures": 0,
+    "actual_test_count": 119,
+    "actual_test_seconds": 1116.292,
+    "all_physical_pin_identities_checked_before_after": true,
+    "command": [
+      "python3",
+      "-B",
+      "scripts/ci/test_pq_research_integration.py"
+    ],
+    "receipt": {
+      "bytes": 328,
+      "sha256": "544f83e06662dc92072a8d8c9ac1bf53f83e9443cc007050024f4df50d06fded"
+    },
+    "returncode": 0,
+    "stderr": {
+      "bytes": 222,
+      "sha256": "9cfc0b9f0d7078fad16b82eb59f559c3a9fde5e3bfdacdf0abb4c961b7d05c3f"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "actual_v6_publication": {
+    "commit": "a85ac159756611bb0f5fb9fc6de288d08bdaa0b0",
+    "tree": "b5464da4dde6cb658d0cdacb07fcb59cf685fe88"
+  },
+  "cryptographic_acceptance": false,
+  "original_source_corpus_status": "HOLD_NO_GO",
+  "physical_current_guard_receipt": {
+    "bytes": 1573,
+    "sha256": "679857b10ab7a90b83887b46473a51afaf8069368f0967d55d559f4c1941ac21"
+  },
+  "physical_current_source_map": {
+    "bytes": 926734,
+    "sha256": "d56f54db08fbdbcb75361003273c507fc80b2d2a9bfbeddcf35eded2c806e220"
+  },
+  "physical_exact_pin_count": 3784,
+  "production_activation": false,
+  "required_path_count": 3688,
+  "retirement_accepted": false,
+  "reviewed_additive_child": {
+    "commit": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+    "prior_source_identities_unchanged": true,
+    "tree": "4ec16b1909816c1d2a7708976f5b2e63707eaa03"
+  },
+  "schema": "trnm.pq-current-v6-full-semantic-postpublication-observation.v1",
+  "scope": "Actual corrected V6 current physical source corpus and original 119 semantic controls. Exact feature parent and evidence-only child source identities retained. Later V7 lock/source changes require new correspondence; not proof of security, production, retirement, or full native rewrite.",
+  "status": "PASS_CURRENT_V6_PHYSICAL_SOURCE_AND_ORIGINAL_SEMANTIC_CONTROLS_HOLD_NO_GO",
+  "v7_current_source_acceptance": false,
+  "whole_chain_claim_guard_status": "HOLD",
+  "whole_chain_native": false,
+  "whole_chain_pq_qualified": false
+}

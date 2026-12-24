@@ -1,6 +1,12 @@
 use std::collections::{HashSet, VecDeque};
 
 mod typed_admission;
+#[cfg(feature = "hia-mempool-qos-native")]
+mod qos_native;
+#[cfg(all(feature = "hia-mempool-qos-native", not(mempool_qos_hia)))]
+compile_error!("M05 QoS HIA requires the source-qualified selfhost profile");
+#[cfg(all(test, feature = "hia-mempool-qos-native"))]
+mod qos_native_tests;
 
 pub use typed_admission::{
     AdmissionReject, CanonicalSignerId, CanonicalTxDigest, PendingNonceAdmission,
@@ -381,6 +387,7 @@ impl LaneAdmissionGate {
         self.critical_queue_has_headroom() || self.critical_can_borrow_normal_headroom()
     }
 
+    #[cfg(any(not(feature = "hia-mempool-qos-native"), test))]
     fn fresh_admissible(&self, class: IngressClass) -> bool {
         self.lane_has_global_headroom(self.lane_total())
             && !self.lane_backpressure_guard_blocks(class)
@@ -631,6 +638,37 @@ impl LaneAdmissionGate {
     }
 
     pub fn qos_snapshot(&self) -> LaneQosSnapshot {
+        #[cfg(not(feature = "hia-mempool-qos-native"))]
+        {
+            self.qos_snapshot_rust()
+        }
+        #[cfg(feature = "hia-mempool-qos-native")]
+        {
+            // Capacities are fixed by the only constructor; restored queues,
+            // seen metadata and fairness may be skewed, but this read-only
+            // snapshot must neither repair nor mutate them.
+            assert!(
+                self.critical.capacity <= self.total_capacity,
+                "M05_QOS_CAPACITY_INVARIANT"
+            );
+            assert_eq!(
+                self.normal.capacity,
+                self.total_capacity - self.critical.capacity,
+                "M05_QOS_CAPACITY_INVARIANT"
+            );
+            qos_native::snapshot(
+                self.total_capacity,
+                self.critical.capacity,
+                self.normal.queue.len(),
+                self.critical.queue.len(),
+                self.critical_served_streak,
+                self.critical_burst_limit,
+            )
+        }
+    }
+
+    #[cfg(any(not(feature = "hia-mempool-qos-native"), test))]
+    fn qos_snapshot_rust(&self) -> LaneQosSnapshot {
         let normal_queued = self.normal.queue.len();
         let critical_queued = self.critical.queue.len();
         let total_queued = self.lane_total();

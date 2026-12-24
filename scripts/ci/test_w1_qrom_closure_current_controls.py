@@ -267,9 +267,9 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIs(before['tests_executed_by_identity_check'], False)
         # Explicitly synthetic final-consumer inputs, not project evidence.
         (out / 'lifetime-current.json').write_text(json.dumps({
-            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION3',
+            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION4',
             'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
-            'current_source_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
+            'previous_store_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION1',
               'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
               'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
               'previous': {'bytes': 394623,
@@ -279,22 +279,142 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                           'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb',
                           'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8'},
               'prior_observation_is_current_acceptance': False},
-            'current_lock_transition': {'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION3',
-                'path': 'trillionnium/Cargo.lock',
-                'previous_source_contract_sha256': '9631ea99f5685db8b7e2e586f6e0464c678bd41999bc10c7f6863a0bb9a6096a',
-                'previous_reader_sha256': 'fd88e47ca37a97b08e265d4e285f522b564b7831e989ad5aa9f44c83a6a4b57d',
-                'previous': {'bytes': 42586, 'sha256': '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87',
-                  'git_blob': 'b13a73603073e6f97c5f5ec309d967b5e378db6a', 'commit': '4e6de45cde63be5df266388683c2470d046eb5bd',
-                  'fixture': 'tests/fixtures/w1-lifetime-current-v2-lock-4e6de45/Cargo.lock'},
-                'current': {'bytes': 42602, 'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119',
-                  'git_blob': '7dbb4377e74572c566ec9d58f9231aad21f4c3c9', 'first_reviewed_commit': '8edffc81ada275d16c6c0f118f63d83fa84e7daf',
-                  'current_base': 'a148b0c21cc5433bcb06a5e684516be0747b0261'},
-                'exact_dependency_edge': {'package': 'trnm-transport', 'version': '0.1.0', 'added': 'sha2 0.10.9'},
-                'prior_observation_is_current_acceptance': False},
-            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v3.json',
-                                         'sha256': '1e83c77fbfdfbc8332767734396f87212c81ac276166b54118844656b1ed78f6'},
-            'selected_source_survey': {'sources': [{'path': 'trillionnium/Cargo.lock', 'bytes': '42602',
-                    'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119'}]},
+            'current_source_transition': {'current': {'bytes': 403945,
+                         'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
+                         'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
+             'exact_byte_edits': [{'after': '        {\n'
+                                            '            #[cfg(any(\n'
+                                            '                feature = "hia-research-schedule-precheck-native",\n'
+                                            '                feature = "hia-classical-auth-native"\n'
+                                            '            ))]\n'
+                                            '            let _spawn_fence = '
+                                            'crate::native_process_owner_fence::acquire()?;\n'
+                                            '            owner\n'
+                                            '                .try_lock_exclusive()\n'
+                                            '                .map_err(|_| Error::from("WRITER_BUSY"))?;\n'
+                                            '        }\n',
+                                   'before': '        owner\n'
+                                             '            .try_lock_exclusive()\n'
+                                             '            .map_err(|_| Error::from("WRITER_BUSY"))?;\n'}],
+             'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+             'previous': {'bytes': 403675,
+                          'fixture': 'config/pon/pq128-v3-historical-event-source-fixture/store.rs.gz',
+                          'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8',
+                          'manifest': 'config/pon/pq128-v3-historical-event-source-fixture/manifest.json',
+                          'manifest_sha256': '83070f40b953bbeeeecd7738e248d75283039d927cb8a05d1dd025cdab9941e1',
+                          'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'},
+             'prior_observation_is_current_acceptance': False,
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION2'},
+            'current_lock_transition': {'current': {'bytes': 42774,
+                         'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
+                         'previous_published_commit': 'c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5',
+                         'scope': 'V7_CURRENT_LOCK_AND_STORE_SOURCE',
+                         'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
+             'exact_added_packages': [{'index': 138,
+                                       'package': {'dependencies': ['sha2 0.10.9'],
+                                                   'name': 'trnm-pq-public-verify-bridge',
+                                                   'version': '0.1.0'}}],
+             'exact_byte_edits': [{'after': ' "rustix",\n'
+                                            ' "serde_json",\n'
+                                            ' "sha2 0.10.9",\n'
+                                            ' "trnm-pq-public-verify-bridge",\n'
+                                            ' "trnm-protocol",\n'
+                                            ' "trnm-w1-tile-bridge",\n',
+                                   'before': ' "rustix",\n'
+                                             ' "serde_json",\n'
+                                             ' "sha2 0.10.9",\n'
+                                             ' "trnm-protocol",\n'
+                                             ' "trnm-w1-tile-bridge",\n'},
+                                  {'after': 'name = "trnm-mempool"\n'
+                                            'version = "0.1.0"\n'
+                                            'dependencies = [\n'
+                                            ' "sha2 0.10.9",\n'
+                                            ']\n',
+                                   'before': 'name = "trnm-mempool"\nversion = "0.1.0"\n'},
+                                  {'after': '[[package]]\n'
+                                            'name = "trnm-pq-public-verify-bridge"\n'
+                                            'version = "0.1.0"\n'
+                                            'dependencies = [\n'
+                                            ' "sha2 0.10.9",\n'
+                                            ']\n'
+                                            '\n'
+                                            '[[package]]\n'
+                                            'name = "trnm-protocol"\n'
+                                            'version = "0.1.0"\n',
+                                   'before': '[[package]]\nname = "trnm-protocol"\nversion = "0.1.0"\n'}],
+             'exact_dependency_edits': [{'current': ['anyhow',
+                                                     'ed25519-dalek',
+                                                     'hex',
+                                                     'ml-dsa',
+                                                     'openssl',
+                                                     'rustix',
+                                                     'serde_json',
+                                                     'sha2 0.10.9',
+                                                     'trnm-pq-public-verify-bridge',
+                                                     'trnm-protocol',
+                                                     'trnm-w1-tile-bridge',
+                                                     'zeroize'],
+                                         'package': 'trnm-crypto-primitives',
+                                         'previous': ['anyhow',
+                                                      'ed25519-dalek',
+                                                      'hex',
+                                                      'ml-dsa',
+                                                      'openssl',
+                                                      'rustix',
+                                                      'serde_json',
+                                                      'sha2 0.10.9',
+                                                      'trnm-protocol',
+                                                      'trnm-w1-tile-bridge',
+                                                      'zeroize'],
+                                         'version': '0.1.0'},
+                                        {'current': ['sha2 0.10.9'],
+                                         'package': 'trnm-mempool',
+                                         'previous': [],
+                                         'version': '0.1.0'}],
+             'path': 'trillionnium/Cargo.lock',
+             'previous': {'bytes': 42602,
+                          'first_reviewed_commit': '8edffc81ada275d16c6c0f118f63d83fa84e7daf',
+                          'fixture': 'tests/fixtures/w1-lifetime-current-v3-lock-8edffc81/Cargo.lock',
+                          'git_blob': '7dbb4377e74572c566ec9d58f9231aad21f4c3c9',
+                          'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119'},
+             'previous_lock_transition_sha256': '1e83c77fbfdfbc8332767734396f87212c81ac276166b54118844656b1ed78f6',
+             'previous_reader_sha256': '9b8f64306873ca90cc7fb04778df63a9037496f9a9e9f4aae4f716cfa398c1e9',
+             'prior_observation_is_current_acceptance': False,
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION4',
+             'store_transition': {'current': {'bytes': 403945,
+                                              'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
+                                              'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
+                                  'exact_byte_edits': [{'after': '        {\n'
+                                                                 '            #[cfg(any(\n'
+                                                                 '                feature = '
+                                                                 '"hia-research-schedule-precheck-native",\n'
+                                                                 '                feature = "hia-classical-auth-native"\n'
+                                                                 '            ))]\n'
+                                                                 '            let _spawn_fence = '
+                                                                 'crate::native_process_owner_fence::acquire()?;\n'
+                                                                 '            owner\n'
+                                                                 '                .try_lock_exclusive()\n'
+                                                                 '                .map_err(|_| '
+                                                                 'Error::from("WRITER_BUSY"))?;\n'
+                                                                 '        }\n',
+                                                        'before': '        owner\n'
+                                                                  '            .try_lock_exclusive()\n'
+                                                                  '            .map_err(|_| '
+                                                                  'Error::from("WRITER_BUSY"))?;\n'}],
+                                  'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+                                  'previous': {'bytes': 403675,
+                                               'fixture': 'config/pon/pq128-v3-historical-event-source-fixture/store.rs.gz',
+                                               'git_blob': '77726fa5bcb0b260cbe67bce42c47a8459d191a8',
+                                               'manifest': 'config/pon/pq128-v3-historical-event-source-fixture/manifest.json',
+                                               'manifest_sha256': '83070f40b953bbeeeecd7738e248d75283039d927cb8a05d1dd025cdab9941e1',
+                                               'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'},
+                                  'prior_observation_is_current_acceptance': False,
+                                  'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION2'}},
+            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v4.json',
+                                         'sha256': '53ff8937241e02cddfcc31429b95f35cb86dd2d5dd68842985553a602a50e0db'},
+            'selected_source_survey': {'sources': [{'path': 'trillionnium/Cargo.lock', 'bytes': '42774',
+                    'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'}, {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+                    'bytes': '403945', 'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'}]},
             'qualification': {'production_activation': False, 'consensus_admission': False,
                 'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
                 'coverage_exhaustiveness_proved': False, 'composition_theorem_instantiated': False}}))
@@ -472,17 +592,23 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         path.write_text(json.dumps(bad))
         self.assert_failed_completion(self.complete(fixture), fixture)
         self.clear_status(fixture)
-        for key in ('current_lock_transition', 'lock_transition_contract'):
+        for key in ('current_lock_transition', 'lock_transition_contract', 'previous_store_transition'):
             bad = json.loads(json.dumps(value)); del bad[key]
             path.write_text(json.dumps(bad))
             self.assert_failed_completion(self.complete(fixture), fixture)
             self.clear_status(fixture)
         for bad in (
             dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION2'),
+            dict(value, schema='TRNM-W1-LIFETIME-CURRENT-OBSERVATION3'),
             dict(value, selected_source_survey={'sources': []}),
+            dict(value, selected_source_survey={'sources': [value['selected_source_survey']['sources'][0],
+                {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs', 'bytes': '403675', 'sha256': '57c3c0482db08af5af51e037131ef667ed697ad7f320c5c3f99a9254e8f6b5eb'}]}),
             dict(value, selected_source_survey={'sources': [
                 {'path': 'trillionnium/Cargo.lock', 'bytes': '42586',
-                 'sha256': '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87'}]}),
+                 'sha256': '994917d57495373360b5b45769e1dc5993af8ab8e661c5a39a6af91937f9ad87'}, value['selected_source_survey']['sources'][1]]}),
+            dict(value, selected_source_survey={'sources': [
+                {'path': 'trillionnium/Cargo.lock', 'bytes': '42602',
+                 'sha256': '478531ed8f2309b53ca1c2357f7987a43a2ac08d8b32ee0a8e7a976f76cd2119'}, value['selected_source_survey']['sources'][1]]}),
         ):
             path.write_text(json.dumps(bad))
             self.assert_failed_completion(self.complete(fixture), fixture)
@@ -507,7 +633,9 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIn('source: [head, prospective-merge]', current)
         self.assertIn('scripts/ci/w1_qrom_closure_current_controls.py run', current)
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v3.py', current)
-        self.assertIn('python3 scripts/w1_lifetime_current_observation_v3.py --input', current)
+        self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v4.py', current)
+        self.assertIn('python3 scripts/w1_lifetime_current_observation_v4.py --input', current)
+        self.assertNotIn('python3 scripts/w1_lifetime_current_observation_v3.py --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_current_observation.py --input', current)
         self.assertIn('python3 tests/fixtures/w1-lifetime-historical-7150/ledger.py --root . --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_ledger.py --input', current)

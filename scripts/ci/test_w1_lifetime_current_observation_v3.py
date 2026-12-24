@@ -12,12 +12,32 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import w1_lifetime_current_observation_v3 as current
+import w1_lifetime_historical_store_fixture as historical_store
 
 
 class CurrentLockTransitionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.prior, cls.legacy, cls.contract, cls.sources, cls.pins, cls.transition = current.load(ROOT)
+        # V3 is a frozen historical source observation. Do not repin the
+        # reader or its contract when the physical checkout moves to V4.
+        cls.fixture_temporary = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(cls.fixture_temporary.cleanup)
+        cls.fixture = Path(cls.fixture_temporary.name)
+        prior = current.prior_reader(ROOT)
+        contract = json.loads((ROOT / prior.CONTRACT).read_bytes())
+        older = ROOT / 'tests/fixtures/w1-lifetime-current-v3-lock-8edffc81/Cargo.lock'
+        original = older.read_bytes()
+        if current.identity(original) != current.CURRENT_ID:
+            raise ValueError('exact V3 historical lock fixture differs')
+        for relative in [current.PRIOR, current.TRANSITION, current.OLD,
+                         prior.LEGACY, prior.CONTRACT, *(row['path'] for row in contract['sources'])]:
+            target = cls.fixture / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            if relative == historical_store.PATH:
+                target.write_bytes(historical_store.read(ROOT, prior.read_regular))
+            else:
+                shutil.copyfile(older if relative == current.LOCK else ROOT / relative, target)
+        cls.prior, cls.legacy, cls.contract, cls.sources, cls.pins, cls.transition = current.load(cls.fixture)
 
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -27,7 +47,7 @@ class CurrentLockTransitionTests(unittest.TestCase):
                          self.prior.LEGACY, self.prior.CONTRACT, *self.sources]:
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / relative, target)
+            shutil.copyfile(self.fixture / relative, target)
 
     def test_exact_current_source_and_all_unchanged_v2_pins(self):
         result = current.report(self.root)

@@ -2,12 +2,12 @@
 use std::{env, ffi::OsStr, fs, io::Write, path::Path, path::PathBuf};
 
 mod binding {
-    include!("native/current_profiles_v4/worker_decisions_binding.rs");
+    include!("native/current_profiles_v5/worker_decisions_binding.rs");
 }
 
 const PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
-const MANIFEST: &str = "native/current_profiles_v4/worker_decisions_source.json";
-const ARCHIVE: &str = "native/current_profiles_v4/worker_decisions_selfhost.hex";
+const MANIFEST: &str = "native/current_profiles_v5/worker_decisions_source.json";
+const ARCHIVE: &str = "native/current_profiles_v5/worker_decisions_selfhost.hex";
 
 fn closed_path(root: &Path, name: &str) -> PathBuf {
     assert!(
@@ -49,7 +49,7 @@ pub fn configure() {
     println!("cargo::rerun-if-env-changed={PROFILE}");
     for path in [
         "decisions_build.rs",
-        "native/current_profiles_v4/worker_decisions_binding.rs",
+        "native/current_profiles_v5/worker_decisions_binding.rs",
         MANIFEST,
         ARCHIVE,
     ] {

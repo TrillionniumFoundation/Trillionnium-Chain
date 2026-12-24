@@ -165,12 +165,25 @@ pub(crate) fn read_raw(path: &Path) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
+#[cfg(not(worker_journal_blank_record_hia))]
 pub(crate) fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<Vec<T>> {
     std::str::from_utf8(bytes)?
         .lines()
         .filter(|line| !line.trim().is_empty())
         .map(|line| serde_json::from_str(line).context("invalid worker journal record"))
         .collect()
+}
+
+#[cfg(worker_journal_blank_record_hia)]
+pub(crate) fn decode<T: DeserializeOwned>(bytes: &[u8]) -> Result<Vec<T>> {
+    let raw = std::str::from_utf8(bytes)?;
+    let mut records = Vec::new();
+    for line in raw.lines() {
+        if !trnm_worker_task_state_boundary::journal_blank_record::is_blank(line)? {
+            records.push(serde_json::from_str(line).context("invalid worker journal record")?);
+        }
+    }
+    Ok(records)
 }
 
 pub(crate) fn read<T: DeserializeOwned>(path: &Path) -> Result<Vec<T>> {
@@ -184,8 +197,14 @@ fn enforce_journal_byte_extent(left: usize, right: usize) -> Result<()> {
 }
 
 pub(crate) fn append(path: &Path, line: &str) -> Result<()> {
+    #[cfg(not(worker_journal_append_line_break_hia))]
     ensure!(
         !line.contains(['\n', '\r']),
+        "one complete JSON record is required"
+    );
+    #[cfg(worker_journal_append_line_break_hia)]
+    ensure!(
+        !trnm_worker_task_state_boundary::journal_append_line_break::has_break(line)?,
         "one complete JSON record is required"
     );
     let _: serde_json::Value = serde_json::from_str(line)?;
@@ -1322,6 +1341,161 @@ mod journal_byte_extent_candidate_tests {
                     .map(|e| e.to_string());
                 assert_eq!(observed.as_deref(), expected);
             }
+        }
+    }
+}
+
+#[cfg(test)]
+mod journal_append_line_break_candidate_tests {
+    use super::*;
+
+    #[test]
+    fn actual_append_raw_line_break_precedes_json_and_filesystem_without_escaped_false_positive() {
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("not-created").join("records.jsonl");
+        for line in ["\n", "not-json\r", "prefix\ninvalid", "prefix\r\ninvalid"] {
+            assert_eq!(
+                append(&path, line).unwrap_err().to_string(),
+                "one complete JSON record is required"
+            );
+            assert!(
+                !parent(&path).exists(),
+                "raw precondition precedes directory creation"
+            );
+        }
+        let invalid = append(&path, "not-json").unwrap_err().to_string();
+        assert_ne!(invalid, "one complete JSON record is required");
+        assert!(
+            !parent(&path).exists(),
+            "JSON validation still precedes directory creation"
+        );
+
+        let escaped = r#""left\nright\r""#;
+        let unicode = "\"a\u{2028}b\u{2029}c\"";
+        append(&path, escaped).unwrap();
+        append(&path, unicode).unwrap();
+        let expected = format!("{escaped}\n{unicode}\n").into_bytes();
+        assert_eq!(fs::read(&path).unwrap(), expected);
+        assert_eq!(
+            append(&path, "raw\nnewline").unwrap_err().to_string(),
+            "one complete JSON record is required"
+        );
+        assert_eq!(fs::read(&path).unwrap(), expected);
+    }
+
+    #[cfg(worker_journal_append_line_break_hia)]
+    #[test]
+    fn native_raw_cr_lf_classifier_matches_rust_on_every_unicode_scalar() {
+        let mut buf = [0_u8; 4];
+        for scalar in 0..=0x10ffff {
+            let Some(ch) = char::from_u32(scalar) else {
+                continue;
+            };
+            let s = ch.encode_utf8(&mut buf);
+            let actual =
+                trnm_worker_task_state_boundary::journal_append_line_break::has_break(s).unwrap();
+            assert_eq!(actual, s.contains(['\n', '\r']), "scalar {scalar:#x}");
+        }
+        for s in ["", "\\n", "\\r", "\u{2028}\u{2029}", "x\n", "\rx", "x\r\ny"] {
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_append_line_break::has_break(s).unwrap(),
+                s.contains(['\n', '\r'])
+            );
+        }
+        let large = "x".repeat(2 * 1024 * 1024);
+        for line in [
+            format!("\n{large}"),
+            format!("{large}\r"),
+            format!("{large}\u{2028}"),
+        ] {
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_append_line_break::has_break(&line)
+                    .unwrap(),
+                line.contains(['\n', '\r'])
+            );
+        }
+    }
+}
+
+#[cfg(test)]
+mod journal_blank_record_candidate_tests {
+    use super::*;
+
+    #[derive(Debug, serde::Deserialize, PartialEq, Eq)]
+    struct Row {
+        n: u64,
+    }
+
+    #[test]
+    fn actual_typed_decode_and_append_keep_unicode_blank_filter_json_error_and_utf8_precedence() {
+        let raw = "\u{3000}\t\r\n  {\"n\":1} \r\n\u{85}\u{2028}\n{\"n\":2}\n\u{200a}";
+        assert_eq!(
+            decode::<Row>(raw.as_bytes()).unwrap(),
+            [Row { n: 1 }, Row { n: 2 }]
+        );
+        assert!(decode::<Row>(b"").unwrap().is_empty());
+
+        // Invalid UTF-8 anywhere remains an error before the first JSON parse.
+        let mut invalid_utf8 = b"first-invalid-json\n".to_vec();
+        invalid_utf8.push(0xff);
+        let utf8 = std::str::from_utf8(&invalid_utf8).unwrap_err().to_string();
+        assert_eq!(decode::<Row>(&invalid_utf8).unwrap_err().to_string(), utf8);
+
+        let first = r#"  {"n":"bad"}"#;
+        let input = format!("\u{3000}\n{first}\nsecond invalid JSON\n");
+        let expected = serde_json::from_str::<Row>(first).unwrap_err().to_string();
+        let observed = decode::<Row>(input.as_bytes()).unwrap_err();
+        assert_eq!(observed.to_string(), "invalid worker journal record");
+        assert_eq!(observed.root_cause().to_string(), expected);
+
+        // These Unicode fillers are nonblank under the retained Rust trim.
+        for filler in ["\u{feff}", "\u{180e}", "\u{200b}", "\u{200d}", "\0"] {
+            let e = decode::<Row>(filler.as_bytes()).unwrap_err();
+            assert_eq!(e.to_string(), "invalid worker journal record");
+            assert_eq!(
+                e.root_cause().to_string(),
+                serde_json::from_str::<Row>(filler).unwrap_err().to_string()
+            );
+        }
+
+        // Exercise production read/append, not only the isolated predicate.
+        let temp = tempfile::tempdir().unwrap();
+        let path = temp.path().join("typed-journal");
+        let initial = "\u{3000}\n{\"n\":1}\r\n\u{85}\n";
+        fs::write(&path, initial).unwrap();
+        assert_eq!(read::<Row>(&path).unwrap(), [Row { n: 1 }]);
+        append(&path, r#"{"n":2}"#).unwrap();
+        assert_eq!(read::<Row>(&path).unwrap(), [Row { n: 1 }, Row { n: 2 }]);
+        assert_eq!(
+            fs::read_to_string(&path).unwrap(),
+            format!("{initial}{{\"n\":2}}\n")
+        );
+    }
+
+    #[cfg(worker_journal_blank_record_hia)]
+    #[test]
+    fn native_blank_predicate_matches_rust_every_unicode_scalar_and_large_lines() {
+        let mut buf = [0_u8; 4];
+        for scalar in 0..=0x10ffff {
+            let Some(ch) = char::from_u32(scalar) else {
+                continue;
+            };
+            let s = ch.encode_utf8(&mut buf);
+            let observed =
+                trnm_worker_task_state_boundary::journal_blank_record::is_blank(s).unwrap();
+            assert_eq!(observed, s.trim().is_empty(), "scalar {scalar:#x}");
+        }
+        let large = " ".repeat(2 * 1024 * 1024);
+        for line in [
+            large.clone(),
+            format!("x{large}"),
+            format!("{large}x"),
+            "\u{3000}".repeat(700_000),
+        ] {
+            assert_eq!(
+                trnm_worker_task_state_boundary::journal_blank_record::is_blank(&line).unwrap(),
+                line.trim().is_empty()
+            );
         }
     }
 }

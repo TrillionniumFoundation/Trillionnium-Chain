@@ -64,7 +64,12 @@ class CurrentCorrespondenceTests(unittest.TestCase):
                 self.assertIs(manifest["historical_only"], True)
                 target.write_bytes(raw)
             else:
-                shutil.copyfile(ROOT / path, target)
+                from pq_lifetime_v4_historical_fixture import historical_if_exact
+                mapping = json.loads((ROOT / MAP).read_bytes())
+                expected = mapping["current_source_files_sha256"].get(path)
+                historical = historical_if_exact(ROOT,path,expected) if expected else None
+                if historical is not None:target.write_bytes(historical)
+                else:shutil.copyfile(ROOT / path, target)
         self.mapping = json.loads((self.root / MAP).read_bytes())
         self.source = self.root / "trillionnium/crates/trnm-pon-node/src/store.rs"
 

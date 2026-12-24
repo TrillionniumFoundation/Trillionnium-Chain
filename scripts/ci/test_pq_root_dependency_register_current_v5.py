@@ -15,7 +15,14 @@ class CurrentRootV5Tests(unittest.TestCase):
         self.mapping=json.loads((ROOT/current.DEFAULT_MAP).read_bytes())
         paths=set(self.mapping["current_source_files_sha256"])|{current.DEFAULT_MAP,previous.DEFAULT_MAP,frozen.DEFAULT_MANIFEST}
         for n in paths:
-            p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/n,p)
+            p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True)
+            old_fixtures={
+              "trillionnium/Cargo.lock":"tests/fixtures/w1-lifetime-current-v3-lock-8edffc81/Cargo.lock",
+              "trillionnium/crates/trnm-pon-node/Cargo.toml":"tests/fixtures/pq-root-register-current-v5-a85ac/Cargo.toml",**{'trillionnium/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/workspace-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/src/lib.rs': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-lib.rs'}}
+            source=ROOT/old_fixtures[n] if n in old_fixtures else ROOT/n
+            if n in old_fixtures:
+                self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),self.mapping["current_source_files_sha256"][n])
+            shutil.copyfile(source,p)
     def refuses(self):
         with self.assertRaises(frozen.RegisterError):current.inspect(self.root)
     def test_current_46_exact_two_owner_transition(self):

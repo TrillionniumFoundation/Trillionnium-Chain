@@ -16,6 +16,10 @@ consensus_authority = false
 [features]
 default = []
 hia-manifest-hash32-native = []
+# Explicit public SPKI identity observation; original cryptographic owner remains mandatory.
+hia-pq-public-key-id-native = []
+# Explicit offline public signature observation; original owner remains mandatory.
+hia-pq-public-verify-native = ["trnm-crypto-primitives/hia-pq-public-verify-native"]
 
 [dependencies]
 borsh = { version = "1", features = ["derive"] }

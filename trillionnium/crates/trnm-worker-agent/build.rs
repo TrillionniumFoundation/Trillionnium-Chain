@@ -76,6 +76,58 @@ fn main() {
         );
         println!("cargo::rustc-cfg=worker_journal_byte_extent_hia");
     }
+    const JOURNAL_APPEND_LINE_BREAK_PROFILE: &str = "TRNM_WORKER_JOURNAL_APPEND_LINE_BREAK_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_journal_append_line_break_hia)");
+    println!("cargo::rerun-if-env-changed={JOURNAL_APPEND_LINE_BREAK_PROFILE}");
+    if let Some(profile) = std::env::var_os(JOURNAL_APPEND_LINE_BREAK_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_JOURNAL_APPEND_LINE_BREAK_CANDIDATE").is_some(),
+            "Worker journal append-line-break profile requires --features worker-journal-append-line-break-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker journal append-line-break profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker journal append-line-break requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_JOURNAL_APPEND_LINE_BREAK")
+                .as_deref(),
+            Ok("selfhost"),
+            "verified native Worker journal append-line-break metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_journal_append_line_break_hia");
+    }
+    const JOURNAL_BLANK_RECORD_PROFILE: &str = "TRNM_WORKER_JOURNAL_BLANK_RECORD_PROFILE";
+    println!("cargo::rustc-check-cfg=cfg(worker_journal_blank_record_hia)");
+    println!("cargo::rerun-if-env-changed={JOURNAL_BLANK_RECORD_PROFILE}");
+    if let Some(profile) = std::env::var_os(JOURNAL_BLANK_RECORD_PROFILE) {
+        assert!(
+            std::env::var_os("CARGO_FEATURE_WORKER_JOURNAL_BLANK_RECORD_CANDIDATE").is_some(),
+            "Worker journal blank-record profile requires --features worker-journal-blank-record-candidate"
+        );
+        assert_eq!(
+            profile,
+            std::ffi::OsStr::new("selfhost"),
+            "unsupported Worker journal blank-record profile"
+        );
+        assert!(
+            std::env::var("TARGET").as_deref() == Ok("x86_64-unknown-linux-gnu")
+                && std::env::var("HOST").as_deref() == Ok("x86_64-unknown-linux-gnu"),
+            "native Worker journal blank-record requires x86_64-unknown-linux-gnu host and target"
+        );
+        assert_eq!(
+            std::env::var("DEP_TRNM_WORKER_TASK_STATE_BOUNDARY_WORKER_JOURNAL_BLANK_RECORD")
+                .as_deref(),
+            Ok("selfhost"),
+            "verified native Worker journal blank-record metadata is missing"
+        );
+        println!("cargo::rustc-cfg=worker_journal_blank_record_hia");
+    }
     const DECISIONS_PROFILE: &str = "TRNM_WORKER_DECISIONS_PROFILE";
     println!("cargo::rustc-check-cfg=cfg(worker_decisions_hia)");
     println!("cargo::rerun-if-env-changed={DECISIONS_PROFILE}");

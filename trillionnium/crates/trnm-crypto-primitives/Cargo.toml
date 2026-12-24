@@ -18,8 +18,11 @@ w1-selfhost-transcript = ["dep:trnm-w1-tile-bridge"]
 # Optional independent signing adapter and differential verification source.
 # The canonical verifier is always RustCrypto; this never enables fallback.
 pq-native-openssl = ["dep:openssl"]
+# Explicit offline second verification; no change to the canonical verifier.
+hia-pq-public-verify-native = ["dep:trnm-pq-public-verify-bridge", "trnm-pq-public-verify-bridge/selfhost-linux-x64-v1"]
 
 [dependencies]
+trnm-pq-public-verify-bridge = { version = "=0.1.0", path = "../trnm-pq-public-verify-bridge", optional = true }
 trnm-w1-tile-bridge = { version = "=0.1.0", path = "../trnm-w1-tile-bridge", optional = true }
 anyhow = "1"
 sha2 = "0.10"

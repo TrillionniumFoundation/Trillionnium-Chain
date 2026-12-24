@@ -11,6 +11,12 @@ pub mod journal_record_capacity;
 #[cfg(worker_journal_byte_extent_hia)]
 pub mod journal_byte_extent;
 
+#[cfg(worker_journal_append_line_break_hia)]
+pub mod journal_append_line_break;
+
+#[cfg(worker_journal_blank_record_hia)]
+pub mod journal_blank_record;
+
 #[cfg(worker_decisions_hia)]
 pub mod ack_flush_verdict;
 

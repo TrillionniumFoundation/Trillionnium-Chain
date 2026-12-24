@@ -81,8 +81,10 @@ class ReadyIngressSuccessorTests(unittest.TestCase):
                 support.exact_current_copy(repository, work / "unapproved-root", outside)
 
     def test_scoped_native_compile_profiles_and_historical_lock_are_distinct(self):
-        self.assertEqual(len(current.PROFILE_NAMES), 7)
+        self.assertEqual(len(current.PROFILE_NAMES), 8)
         self.assertEqual(set(current.profile_map("native").values()), {"selfhost"})
+        self.assertIn("TRNM_MEMPOOL_QOS_PROFILE", current.NATIVE_PROFILES)
+        self.assertNotIn("TRNM_MARKET_REPUTATION_PROFILE", current.NATIVE_PROFILES)
         self.assertEqual(set(current.profile_map("default").values()), {None})
         self.assertEqual(set(current.profile_map("original").values()), {None})
         self.assertEqual(current.OLD_LOCK, {
@@ -104,6 +106,11 @@ class ReadyIngressSuccessorTests(unittest.TestCase):
         self.assertEqual(observations[1][3], {})
         self.assertEqual(observations[2][3], {})
         q.env[current.PROFILE_NAMES[0]] = "wrong"
+        with mock.patch.object(legacy.Qualification, "compile") as called:
+            with self.assertRaisesRegex(ValueError, "inherited selected"):
+                q.compile("native", "current", ["--all-features"])
+            called.assert_not_called()
+        q.env["TRNM_MARKET_REPUTATION_PROFILE"] = "stale"
         with mock.patch.object(legacy.Qualification, "compile") as called:
             with self.assertRaisesRegex(ValueError, "inherited selected"):
                 q.compile("native", "current", ["--all-features"])

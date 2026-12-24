@@ -12,12 +12,14 @@ import types
 ROOT = Path(__file__).resolve().parents[2]
 CAPSULE = "hia/tests/worker_audit_fourteenth_parent_original.py"
 CAPSULE_IDENTITY = (92921, 'ecf8f70cbbeaae04ed3b54fe74c180c650fb29231e672ebfd9ac0501e5794855')
-ROWS = {'trillionnium/crates/trnm-worker-agent/src/main.rs': ((79113, '367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3'), (78851, '047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c')), 'trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs': ((1271, '1e71661e37996bec208bedf9c538ff657e109295cc326e0a2d19ddf5a9ab018d'), (1009, '53152cd5e0592a07eafb05bde85a2772f0c6ab3172973f865c868ed392b41306')), 'trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs': ((3055, 'e2987844b9f91d8fdd279dc05e5a42111f75ed7abd7adbe82e572c8bf4d9efb1'), (2793, '072f3009ae60be221e19603e2e077f4d804b18560c088acccde1d7f77dddd1d2')), 'trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs': ((5770, '88c080b93d3453dc3e0d5a925f24a7f8910943c885d26cb9beeddda898e9ca48'), (5567, 'c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1'))}
+ROWS = {'trillionnium/crates/trnm-worker-agent/src/main.rs': ((79113, '367f9330ab8e2459a712ef98f978bcb132fe12c4098d2f2768ffa4824b679ee3'), (78851, '047fa77a03660bd33310ccff706a49ded4ad7c66d30d98cd620cecd0e538f27c')), 'trillionnium/crates/trnm-worker-agent/src/command_runtime_parse.rs': ((1271, '1e71661e37996bec208bedf9c538ff657e109295cc326e0a2d19ddf5a9ab018d'), (1009, '53152cd5e0592a07eafb05bde85a2772f0c6ab3172973f865c868ed392b41306')), 'trillionnium/crates/trnm-worker-agent/src/llm_runtime_exec.rs': ((3055, 'e2987844b9f91d8fdd279dc05e5a42111f75ed7abd7adbe82e572c8bf4d9efb1'), (2793, '072f3009ae60be221e19603e2e077f4d804b18560c088acccde1d7f77dddd1d2')), 'trillionnium/crates/trnm-worker-task-state-boundary/src/lib.rs': ((5922, 'cee49e9d1f5b7c3af7e0abf66c7a706aa857d848f19b92d3cb860c722a1d1984'), (5567, 'c1414e769a4c6d2be7d573d78fa4dba4c0915cad08c77ad71329a158364b63c1'))}
 EXTRA = {'trillionnium/crates/trnm-worker-task-state-boundary/src/shell_program.rs': (1678, '60879fcf46953df8448915d2cc421342320e7002af6b99d1eb09ce0ce4c3ac6e'), 'hia/src/worker_agent/shell_program_classification.hepta': (5672, '9d4be2a21b580ff3c386f588719dfb0329c17149007cd70841fd0df88885fd3f'), 'hia/tests/test_worker_shell_program.py': (6633, '9d030a4561f27a9c85fc09623d63f8a558dafe6a61165a758f008ef8a66498ec')}
 
 EXTRA['hia/tests/worker_audit_shell_projection_before_journal.py'] = (6677, '54f7ed134256d7d2adc26dc1d422056373aa384b68aef38beaabd7b7bf1efb26')
 
 EXTRA['hia/tests/worker_audit_shell_projection_before_byte_extent.py'] = (7267, 'cb7e6be4a8e5df72a2d537d34ec9ab0dc09f0157c2837f185399502979b0d598')
+
+EXTRA['hia/tests/worker_audit_shell_projection_before_line_break_and_blank.py'] = (7880, '1248a275e4daf8a732edc460b15dfc5b810391159abe732b558f79727eb882d8')
 
 CFG = b"#[cfg(any(not(worker_shell_program_hia), test))]\n"
 DECLARATION = b"fn is_forbidden_shell_program("
@@ -27,6 +29,11 @@ NEW = (b"    #[cfg(not(worker_shell_program_hia))]\n"
        b"    #[cfg(worker_shell_program_hia)]\n"
        b"    let forbidden = trnm_worker_task_state_boundary::shell_program::is_forbidden(program.as_bytes())?;\n"
        b"    if forbidden {")
+BLANK_RECORD_LIB_ADDITION = b'#[cfg(worker_journal_blank_record_hia)]\npub mod journal_blank_record;\n\n'
+BLANK_RECORD_LIB_PARENT = (5851, 'ad48c96095410ace4cd7072c2395dd16e9971a23395cfc7f4d7fcd9083980758')
+LINE_BREAK_LIB_ADDITION = b'#[cfg(worker_journal_append_line_break_hia)]\npub mod journal_append_line_break;\n\n'
+LINE_BREAK_LIB_PARENT = (5770, '88c080b93d3453dc3e0d5a925f24a7f8910943c885d26cb9beeddda898e9ca48')
+
 BYTE_EXTENT_LIB_ADDITION = b'#[cfg(worker_journal_byte_extent_hia)]\npub mod journal_byte_extent;\n\n'
 BYTE_EXTENT_LIB_PARENT = (5701, 'c1ac54de14ba28092009c92c784ea1224fed83fbdbc6d674795930d5f770992c')
 
@@ -54,6 +61,12 @@ def inverse(name, raw):
     active, parent = ROWS[name]
     require(identity(raw) == active, "active Worker shell source identity differs: " + name)
     if name.endswith("/lib.rs"):
+        require(raw.count(BLANK_RECORD_LIB_ADDITION) == 1, "blank-record module declaration differs")
+        raw = raw.replace(BLANK_RECORD_LIB_ADDITION, b"", 1)
+        require(identity(raw) == BLANK_RECORD_LIB_PARENT, "exact line-break library differs")
+        require(raw.count(LINE_BREAK_LIB_ADDITION) == 1, "line-break module declaration differs")
+        raw = raw.replace(LINE_BREAK_LIB_ADDITION, b"", 1)
+        require(identity(raw) == LINE_BREAK_LIB_PARENT, "exact prior byte-extent library differs")
         require(raw.count(BYTE_EXTENT_LIB_ADDITION) == 1, "byte-extent module declaration differs")
         raw = raw.replace(BYTE_EXTENT_LIB_ADDITION, b"", 1)
         require(identity(raw) == BYTE_EXTENT_LIB_PARENT, "exact preceding journal library differs")

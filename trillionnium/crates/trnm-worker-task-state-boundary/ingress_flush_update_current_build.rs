@@ -10,12 +10,12 @@ use std::{
 };
 
 const PROFILE: &str = "TRNM_WORKER_INGRESS_FLUSH_UPDATE_PROFILE";
-const MANIFEST: &str = "native/current_profiles_v4/ingress_flush_update_source.json";
-const ARCHIVE: &str = "native/current_profiles_v4/ingress_flush_update_selfhost.hex";
+const MANIFEST: &str = "native/current_profiles_v5/ingress_flush_update_source.json";
+const ARCHIVE: &str = "native/current_profiles_v5/ingress_flush_update_selfhost.hex";
 const MAX_BYTES: usize = 64 * 1024 * 1024;
 
 mod binding {
-    include!("native/current_profiles_v4/ingress_flush_update_binding.rs");
+    include!("native/current_profiles_v5/ingress_flush_update_binding.rs");
 }
 
 #[cfg(target_os = "linux")]
@@ -126,7 +126,7 @@ pub fn configure() {
         "ingress_flush_update_current_build.rs",
         MANIFEST,
         ARCHIVE,
-        "native/current_profiles_v4/ingress_flush_update_binding.rs",
+        "native/current_profiles_v5/ingress_flush_update_binding.rs",
     ] {
         println!("cargo::rerun-if-changed={name}");
     }
@@ -135,7 +135,7 @@ pub fn configure() {
     };
     assert_eq!(
         binding::PUBLICATION_NAMESPACE,
-        "trnm.worker-six-profiles-current.v4"
+        "trnm.worker-six-profiles-current.v5"
     );
     assert_eq!(
         profile,

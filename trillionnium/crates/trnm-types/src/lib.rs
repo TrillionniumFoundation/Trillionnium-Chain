@@ -1,5 +1,7 @@
 mod interop_identity;
 mod market_reputation;
+#[cfg(market_reputation_hia)]
+mod market_reputation_selected;
 mod relay;
 mod request_status;
 mod transcript;
@@ -11,9 +13,16 @@ pub use interop_identity::{
     AuditAction, AuditEvent, BridgeRoute, CapabilityScope, CapabilityToken, DidRecord,
     IdentityRegistry, InteropIdentityError, SettlementRecord, SettlementStatus,
 };
-pub use market_reputation::{
-    classify_reputation_tier, compute_reputation_score_bps, MarketReputationInput, ReputationTier,
-};
+#[cfg(not(market_reputation_hia))]
+pub use market_reputation::{classify_reputation_tier, compute_reputation_score_bps};
+pub use market_reputation::{MarketReputationInput, ReputationTier};
+#[cfg(market_reputation_hia)]
+pub use market_reputation_selected::{classify_reputation_tier, compute_reputation_score_bps};
+#[cfg(market_reputation_hia)]
+// Retain and type-check the original value API without a runtime fallback.
+const _: fn(MarketReputationInput) -> u16 = market_reputation::compute_reputation_score_bps;
+#[cfg(market_reputation_hia)]
+const _: fn(u16) -> ReputationTier = market_reputation::classify_reputation_tier;
 pub use relay::{
     RelayAuthEnvelope, RelayAuthError, RelayAuthVerifier, RelayEnvelope, RelaySession,
     RelaySessionStatus,

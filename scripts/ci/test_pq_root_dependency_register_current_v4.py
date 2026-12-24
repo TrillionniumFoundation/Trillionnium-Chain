@@ -29,6 +29,16 @@ class CurrentRootTests(unittest.TestCase):
                 raw = fixture.read_bytes()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), mapping["current_source_files_sha256"][path])
                 target.write_bytes(raw)
+            elif path == "trillionnium/Cargo.lock":
+                fixture = ROOT / "tests/fixtures/w1-lifetime-current-v3-lock-8edffc81/Cargo.lock"
+                raw = fixture.read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), mapping["current_source_files_sha256"][path])
+                target.write_bytes(raw)
+            elif path in {'trillionnium/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/workspace-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/src/lib.rs': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-lib.rs'}:
+                fixture = ROOT / {'trillionnium/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/workspace-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-Cargo.toml', 'trillionnium/crates/trnm-crypto-primitives/src/lib.rs': 'tests/fixtures/pq-root-register-current-v5-a85ac/crypto-primitives-lib.rs'}[path]
+                raw = fixture.read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), mapping["current_source_files_sha256"][path])
+                target.write_bytes(raw)
             else:
                 shutil.copyfile(ROOT / path, target)
 

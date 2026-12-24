@@ -545,6 +545,40 @@
       "hia/platform/worker_decisions/check_profiles.py",
       "hia/tests/worker_workflow_original.py",
       "hia/tests/test_worker_workflow_original.py"
+    ],
+    "types/market-reputation": [
+      "hia/platform/market_reputation_selected_v1/CONTRACT.md",
+      "hia/platform/market_reputation_selected_v1/build_static.py",
+      "hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json",
+      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/README.md",
+      "hia/qualification/chain-m00-market-reputation-cross-target-20261224/observation.json",
+      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
+      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
+    ],
+    "mempool/lane_quota": [
+      "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
+      "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
+      "hia/platform/mempool_qos_consumer_v1/qualification-ordinary-x64.json",
+      "hia/qualification/chain-m05-qos-cross-target-20261224/README.md",
+      "hia/qualification/chain-m05-qos-cross-target-20261224/observation.json",
+      "hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json",
+      "hia/qualification/m05-m00-combined-c6cc-v7-dot/report.json"
+    ],
+    "platform/pq-public-authentication": [
+      "hia/platform/pq_spki_id_caller_v1/build_static.py",
+      "hia/platform/pq_public_verify_caller_v1/build_static.py",
+      "hia/tests/rust_pq_public_spki_id_reference.rs",
+      "hia/tests/test_pq_public_spki_id_differential.py",
+      "hia/tests/test_pq_public_signature_leaf_differential.py",
+      "hia/platform/pq_spki_id_caller_v1/README.md",
+      "hia/platform/pq_spki_id_caller_v1/qualification.json",
+      "hia/platform/pq_spki_id_caller_v1/manifest-source-rebinding-v2.json",
+      "hia/platform/pq_public_verify_caller_v1/README.md",
+      "hia/platform/pq_public_verify_caller_v1/qualification.json",
+      "hia/platform/pq_public_verify_caller_v1/manifest-source-rebinding.json",
+      "hia/platform/pq_combined_caller_v7/README.md",
+      "hia/platform/pq_combined_caller_v7/qualification.json",
+      "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json"
     ]
   },
   "native_foundations": [
@@ -3186,7 +3220,8 @@
         "hia/platform/research_work_schedule_composed/build.py",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json",
-        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3216,7 +3251,8 @@
         "hia/qualification/public-client-write-node-route-20261224-dot/observation.json",
         "hia/qualification/tcp-frame-public-write-combined-231b-20261224-dot/report.json",
         "hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json",
-        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3235,7 +3271,8 @@
         "hia/platform/fixed_hash32_text_caller_v1/README.md",
         "hia/platform/fixed_hash32_text_caller_v1/build_static.py",
         "hia/platform/fixed_hash32_text_caller_v1/observation.json",
-        "hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json"
+        "hia/qualification/fixed-hash32-text-combined-consumer-20261224-dot/report.json",
+        "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3264,7 +3301,8 @@
         "hia/platform/socket_nonblocking_v1/consumer_publish.py",
         "hia/platform/socket_nonblocking_v1/consumer_runtime_evidence_231b.json",
         "hia/qualification/tcp-socket-wave10-combined-a148-dot/report.json",
-        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3293,7 +3331,8 @@
         "hia/platform/socket_nodelay_v1/CONSUMER.md",
         "hia/platform/socket_nodelay_v1/consumer_publish.py",
         "hia/platform/socket_nodelay_v1/consumer_runtime_evidence_wave10.json",
-        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3331,7 +3370,8 @@
         "hia/platform/socket_peer_addr_v1/consumer_publish.py",
         "hia/qualification/chain-socket-peer-addr-consumer-20261224/observation.json",
         "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
-        "hia/qualification/chain-socket-peer-addr-selected-fd-lifetime-wave11/observation.json"
+        "hia/qualification/chain-socket-peer-addr-selected-fd-lifetime-wave11/observation.json",
+        "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3351,7 +3391,8 @@
         "hia/qualification/research-schedule-wave10-combined-a148-dot/report.json",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json",
-        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3371,7 +3412,8 @@
         "hia/qualification/research-schedule-wave10-combined-a148-dot/report.json",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/first-fence-controlled-intervention.json",
-        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3393,7 +3435,8 @@
         "hia/qualification/worker-journal-wave10-combined-a148-dot/report.json",
         "hia/platform/worker_profiles_successor_v4/README.md",
         "hia/tests/test_worker_journal_original_v5.py",
-        "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3411,7 +3454,8 @@
         "hia/qualification/work-schedule-anchor-append-wave11-dot/report.json",
         "hia/platform/research_work_schedule_composed/build.py",
         "hia/qualification/node-owner-spawn-fence-wave11-dot/prior-causal-diagnosis.json",
-        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/research-schedule-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/research-schedule-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3444,14 +3488,15 @@
         "hia/platform/socket_timeout_v1/CONSUMER.md",
         "hia/platform/socket_timeout_v1/consumer_publish.py",
         "hia/platform/socket_timeout_v1/consumer_runtime_evidence_wave11.json",
-        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/socket-platform-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/socket-platform-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
       "id": "platform/sqlite-reserve-growth-v1",
       "node_integration_complete": false,
       "retirement_accepted": false,
-      "scope": "Explicit opt-in Linux x86-64 ordinary M15 VFS reserve-growth decision at the three original xWrite/xTruncate/xShmMap call sites. HIA owns saturating admission counters and exact prior-failure/evidence-margin/extent/slot precedence, ExactV1 and 64 KiB ReservationV2 watermark/event/request plan; actual original Rust ledger remains exact and retains real receipt serialization, peak and post-update error ownership. Real Direct/Selfhost each compare 2480 actual original calls and eight malformed controls, actual selected Rust original full-state/parity and both finite real VFS controllers pass. No default activation, whole ordinary Node, production, physical ARM or retirement qualification.",
+      "scope": "Explicit opt-in Linux x86-64 ordinary M15 VFS reserve-growth decision at the three original xWrite/xTruncate/xShmMap call sites. HIA owns saturating admission counters and exact prior-failure/evidence-margin/extent/slot precedence, ExactV1 and 64 KiB ReservationV2 watermark/event/request plan; actual original Rust ledger remains exact and retains real receipt serialization, peak and post-update error ownership. Real Direct/Selfhost each compare 2480 actual original calls and eight malformed controls, actual selected Rust original full-state/parity and both finite real VFS controllers pass. No default activation, whole ordinary Node, production, physical ARM or retirement qualification. Separate pure-plan Direct/LLVM x64/QEMU AArch64 real original differential and future physical hosted replay entry; no physical ARM or ordinary ARM selected qualification.",
       "sources": [
         "hia/platform/sqlite_reserve_growth_v1/step.hepta"
       ],
@@ -3461,7 +3506,10 @@
         "hia/platform/sqlite_reserve_growth_v1/original_oracle.rs",
         "hia/platform/sqlite_reserve_growth_v1/qualify.py",
         "hia/qualification/sqlite-reserve-growth-wave11-37a-dot/report.json",
-        "hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/sqlite-reserve-growth-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/README.md",
+        "hia/qualification/chain-sqlite-reserve-growth-cross-target-20261224/observation.json",
+        "hia/qualification/sqlite-reserve-growth-wave12-combined-c6cc-dot/report.json"
       ]
     },
     {
@@ -3480,7 +3528,55 @@
         "hia/platform/worker_profiles_successor_v4/README.md",
         "hia/tests/test_worker_audit_journal_extent_current_v3.py",
         "hia/qualification/worker-journal-byte-extent-37a69-20261224-dot/observation.json",
-        "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json"
+        "hia/qualification/worker-journal-wave11-combined-3c6d-dot/report.json",
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-append-line-break-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit ordinary generic journal append raw CR/LF early classification preserving original UTF-8, typed JSON, error ordering, locks, filesystem and publication ownership. Independent actual direct and ordinary selected scope; when specialized native append owners are selected they bypass the generic call, so no forced symbol linkage, all-profile separately scoped.",
+      "sources": [
+        "hia/src/worker_agent/journal_append_line_break.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/journal_append_line_break.md",
+        "hia/tests/test_worker_journal_append_line_break.py",
+        "hia/platform/worker_journal_append_line_break/static_build.py",
+        "hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json",
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+      ]
+    },
+    {
+      "id": "platform/worker-journal-blank-record-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Explicit ordinary generic typed decode blank-line filter using the exact retained Unicode White_Space scalar predicate before original per-line typed Rust JSON parse. Original UTF-8 validation, Rust lines semantics, error contexts, locking, filesystem and publication unchanged; native classification only, no whole Worker claim.",
+      "sources": [
+        "hia/src/worker_agent/journal_blank_record.hepta"
+      ],
+      "tests": [
+        "hia/src/worker_agent/journal_blank_record.md",
+        "hia/tests/test_worker_journal_blank_record.py",
+        "hia/platform/worker_journal_blank_record/static_build.py",
+        "hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json",
+        "hia/qualification/worker-journal-wave12-combined-c6cc-dot/report.json"
+      ]
+    },
+    {
+      "id": "protocol/state-root-partition-projection-v1",
+      "node_integration_complete": false,
+      "retirement_accepted": false,
+      "scope": "Independent HIA pure sorted old/current leaf-tuple partition projection, strict full tuple equality/order/length/empty/scratch and output bounds, actual original linked Rust differential. Native projection remains substantially slower than original warm matching (measured roughly 5ms vs 0.15ms); no ordinary caller or cache/root publication authority, no default or performance acceptance.",
+      "sources": [
+        "hia/src/protocol/state_root_partition_projection.hepta"
+      ],
+      "tests": [
+        "hia/platform/state_root_partition_projection_v1/CONTRACT.md",
+        "hia/platform/state_root_partition_projection_v1/rust_reference_bench.rs",
+        "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/observation.json",
+        "hia/qualification/chain-v3-native-root-partition-projection-standalone-20261224/normalized-observation.json"
       ]
     }
   ],

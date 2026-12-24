@@ -21517,3 +21517,21 @@ M15 原 reserve_growth 的 xWrite/xTruncate/xShmMap 决策新增显式 Linux x86
 实际合体 M04 五套机器归档已重新生成，原 ABI机器字节一致。原 peer-only 并行一次真实18/19失败；同一旧ELF独立20次有5次失败（整数FD跨并行测试重新分配），原始失败保留。原关闭FD两次真实EBADF断言由同一原测试的隔离子进程保留；当前九种普通 profile 实际13/13/16/16/19/19/25/17/29，六个真实 Cargo raw roles 和 default/all-five strict，20次当前并行测试共480真实通过，独立40次并行控制通过。M15 当前原默认23、reserve-only选定26及两 strict真实通过，17来源实际归档和30 rerun rows 保留；选定 init+reserve 联合验收单列。原服务 Host 实际存在于历史 hosted W1 原路径，A405 原/fresh 两例在原业务读回均失败，历史005 ARM通过不代表当前；当前 original W1 PR job 继续使用不变的Host流程，独立 native campaign不作为替代。
 
 当前共识与 classical authenticated ingress 的选定进程入点新增可验证的单字节 readiness，原机器核心完整保留，真实根源码七镜像重新发射通过（4 schedule + 3 原 auth ELF的可逆79字节载体），实际原 auth 停止/绝对deadline 回调及原 post-spawn 时间点保持；历史旧驱动不能把新字节长度伪作旧值。当前源绑定测试与版本化驱动需独立执行。
+
+## 2026-12-24：V7 原值消费者、Worker 两叶与公共 PQ 验证、主线证据边界
+
+已实际发布 V6 a85ac159 及仅六项证据 child c6cc005。V6 root 3,275 物理来源和 3,784 PQ 物理绑定、原 CI 228、四个 M15 profile 23/37/26/40、普通 Node 全目标检查和 strict 以及原选定 schedule21/reconnect1 均真实执行；[当前 V6 原 PQ 119](../../hia/qualification/pq-v6-full-semantic-postpublication-20261224-dot/observation.json) 在最终纠正 workflow 源上全部通过，仍不授予整链接受。
+
+M00 现有 market_reputation 两个纯数值核和 M05 现有 lane_quota 的只读 QoS snapshot 分别选择实际普通静态调用，原 Rust 默认/仅feature原样；不改变 mempool 队列、授权、可变状态或经济策略。先独立 M00 实际283/283/284及两 strict、M05 420/424及两 strict，以及合并前源图实际703/708；原始 HIA 独立跨目标及未来物理 hosted 证据均分开。最终工作区锁新增已锁定sha2构建依赖和独立公共验证 bridge 内部节点，不改变 registry 版本，最终锁/Node/Worker/transport/SQLite 源绑定必须重新真实生成，不使用先前预检替代。见[M00 原独立](../../hia/qualification/m00-market-reputation-selected-3c6d-20261224-dot/observation.json)、[合并预检](../../hia/qualification/m05-m00-combined-preflight-20261224-dot/observation.json)。
+
+普通 Worker 局部 raw CR/LF 早拒绝和 typed decode blank-line filter 新增真实 HIA，保持原 UTF-8及原 JSON、错误次序、文件及权限锁和原写入所有权。实际独立 combined431、两个直接机器对象及原完整 Unicode 对照已保留。全 profile 的 specialized HIA owner 替代了 generic append 的真实路由，CR/LF 独立 profile 必须实际验证，不能为计数强制链接无调用符号；全 profile 与独立 generic profile 各自实测、源绑定和 CLI role 区分。见[CR/LF](../../hia/qualification/worker-journal-append-line-break-20261224-dot/observation.json)与[blank joint](../../hia/qualification/worker-journal-blank-record-joint-20261224-dot/observation.json)。
+
+公共 SPKI identity 与显式公共 signature verification 下一选定路径保留原 Rust owner、原签名/私钥及网络 deadline，两个原库的 forbid unsafe 保留；单独受控 borrowed bridge 仅公共值，旧 artifact/源身份保留为历史。仅实际原 verifier 与同一 HIA 结果一致后记录显式离线观察，不作为生产接受、时间预算改善或全 PQ 替代。最终合并 graph 需分别对旧 manifest、SPKI及新公共签名逻辑实际发行并跑原保持控制。
+
+原默认全量 Node 2,025通过/14失败/74忽略终态与原 Host、CPU 不可用、见证卷 I/O 观测均保留。实测原大 State 中的重复纯状态根计算约1秒，与原已存在 cache arithmetic 纯同输入/同输出约12ms；新 append 路径只在原有严格可复用域中才考虑替代重复纯计算，原 SQL 新读回、提交/取消、错误/完整性及资源门不变；未实际完成的生产候选不记为闭合。独立全 SRV1 native 大样本根正确但实际26–27秒，不作为当前 CPU 预算替代。
+
+独立主线实际660e56dd 向前38提交。完整 feature 对主线三树元数据对照67个原证据 modify/delete 分歧，现行 V6 3,275 源路径与 Worker 1,040 CLI 路径的合体投影无变化，另有显式当前 PQ evidence pin 随主线脱敏变化。保留所有当前主线脱敏版本，不恢复旧原始证据或旧内容别名。最终是否采用经严格复核的双父合体，取决于实际全源门、当前脱敏路径及原有完整 proof/authority 语义；旧哈希/历史记录与当前脱敏内容分域。物理 hosted ARM64 各新增入口仅为实物测试计划，在实际运行之前继续 OPEN；未通过的整链九门及原26 Rust 包继续保留，新增边界工具不算旧包退役。
+
+进一步三树元数据验证：隔离实际合体投影保留当前主线5,083个脱敏/新增路径、67个冲突全部取主线现版本，另外3个旧内容直接对象别名不应进入合体。仍有 feature-only 768 个历史 evidence 路径待内容安全验证，其中316需隔离审查（255个当前PQ必需、4个V6参与源绑定），另452个结构化或未知路径尚未获得发布清晰度。因此本批 V7 **只沿原 c6cc feature 父提交正常推进**；主线合体和 PR 原 Host 资格继续 HOLD，任何现有历史证据删除/脱敏衍生需单独确切权限与来源再绑定，不以旧哈希匹配冒充安全发布。新增本批报告是新实测的脱敏结果，不加入旧原始内容。
+
+原有 SRV1 大样本之外，新增纯 sorted leaf-tuple partition projection HIA 实际 E3/Direct 与原 Rust exact prefix/slice reference 同输出（真实大样本和边界），但 native 含封装约5–6ms，Rust原 projection 约0.15ms；当前 pinned buffer 只有逐字节读取及 bulk copy/fill，尚无已审查范围等价原语。此为独立原性能负结果和后续工具链研究边界，不选择普通 Node 消费者、不改变原 cache/根权威或资源预算。

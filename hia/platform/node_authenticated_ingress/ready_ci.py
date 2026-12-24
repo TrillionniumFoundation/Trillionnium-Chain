@@ -24,8 +24,9 @@ PROFILE_NAMES = (
     "TRNM_NODE_INIT_IO_PROFILE", "TRNM_TCP_FRAME_PROFILE",
     "TRNM_SOCKET_NONBLOCKING_PROFILE", "TRNM_SOCKET_NODELAY_PROFILE",
     "TRNM_SOCKET_PEER_ADDR_PROFILE", "TRNM_SOCKET_TIMEOUT_PROFILE",
-    "TRNM_SQLITE_RESERVE_GROWTH_PROFILE",
+    "TRNM_SQLITE_RESERVE_GROWTH_PROFILE", "TRNM_MEMPOOL_QOS_PROFILE",
 )
+UNSELECTED_MARKET_PROFILE = "TRNM_MARKET_REPUTATION_PROFILE"
 NATIVE_PROFILES = dict.fromkeys(PROFILE_NAMES, "selfhost")
 OLD_LOCK = {"bytes": 42397, "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"}
 PRODUCER_SCHEMA = "trnm.node-ingress-entry-ready-producer.v1"
@@ -49,7 +50,7 @@ class Qualification(legacy.Qualification):
         return raw, receipt
 
     def compile(self, label, tree_label, features):
-        before = {name: self.env.pop(name, None) for name in PROFILE_NAMES}
+        before = {name: self.env.pop(name, None) for name in (*PROFILE_NAMES, UNSELECTED_MARKET_PROFILE)}
         require(not any(value is not None for value in before.values()),
                 "unexpected inherited selected x64 compile profile")
         if label == "native":

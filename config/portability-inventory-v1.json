@@ -186,6 +186,15 @@
       "production_activation": false
     },
     {
+      "package": "trnm-pq-public-verify-bridge",
+      "module": "M01",
+      "path": "trillionnium/crates/trnm-pq-public-verify-bridge",
+      "role": "Optional exact Selfhost public ML-DSA-65 verification bridge; retains original Rust verifier and is not an original Rust package.",
+      "migration_auxiliary": true,
+      "consensus_authority": false,
+      "production_activation": false
+    },
+    {
       "package": "trnm-verification-profiles",
       "module": "M11",
       "path": "trillionnium/crates/trnm-verification-profiles",

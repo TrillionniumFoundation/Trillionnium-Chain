@@ -289,6 +289,12 @@ pub struct CellPqReleaseAuthorizationV2 {
     statement: CellPqReleaseStatementV2,
     signature: [u8; ML_DSA_65_SIGNATURE_BYTES],
 }
+enum ReleaseVerifier<'a> {
+    Original(Option<&'a CellPqKeyPinsV2>),
+    #[cfg(feature = "hia-pq-public-verify-native")]
+    HiaPublicObservation,
+}
+
 impl CellPqReleaseAuthorizationV2 {
     pub fn sign(
         statement: CellPqReleaseStatementV2,
@@ -351,7 +357,7 @@ impl CellPqReleaseAuthorizationV2 {
         release: &'a CellReleaseManifestV1,
         expected: &CellPqReleaseExpectationV2<'_>,
     ) -> CellResultV1<VerifiedCellPqReleaseV2<'a>> {
-        self.verify_with_key_source(release, expected, None)
+        self.verify_with_key_source(release, expected, ReleaseVerifier::Original(None))
     }
     /// Reuses an independently supplied immutable roster's expanded public key.
     /// The complete expected pin must match; current authority and signatures
@@ -362,13 +368,24 @@ impl CellPqReleaseAuthorizationV2 {
         expected: &CellPqReleaseExpectationV2<'_>,
         pins: &CellPqKeyPinsV2,
     ) -> CellResultV1<VerifiedCellPqReleaseV2<'a>> {
-        self.verify_with_key_source(release, expected, Some(pins))
+        self.verify_with_key_source(release, expected, ReleaseVerifier::Original(Some(pins)))
+    }
+    /// Explicit offline development verification of the exact original
+    /// public signature, requiring Rust and HIA agreement. Not a network
+    /// admission, cached verifier, deadline or authority policy.
+    #[cfg(feature = "hia-pq-public-verify-native")]
+    pub fn verify_at_with_hia_public_observation<'a>(
+        &self,
+        release: &'a CellReleaseManifestV1,
+        expected: &CellPqReleaseExpectationV2<'_>,
+    ) -> CellResultV1<VerifiedCellPqReleaseV2<'a>> {
+        self.verify_with_key_source(release, expected, ReleaseVerifier::HiaPublicObservation)
     }
     fn verify_with_key_source<'a>(
         &self,
         release: &'a CellReleaseManifestV1,
         expected: &CellPqReleaseExpectationV2<'_>,
-        pins: Option<&CellPqKeyPinsV2>,
+        verifier: ReleaseVerifier<'_>,
     ) -> CellResultV1<VerifiedCellPqReleaseV2<'a>> {
         release.validate()?;
         expected.key.validate()?;
@@ -389,14 +406,28 @@ impl CellPqReleaseAuthorizationV2 {
             "PQ Cell release expired/future",
         )?;
         let message = release_message(s)?;
-        verify_publisher_message(
-            expected.key,
-            pins,
-            &message,
-            &self.signature,
-            "PQ Cell release key",
-            "PQ Cell release signature",
-        )?;
+        match verifier {
+            ReleaseVerifier::Original(pins) => verify_publisher_message(
+                expected.key,
+                pins,
+                &message,
+                &self.signature,
+                "PQ Cell release key",
+                "PQ Cell release signature",
+            )?,
+            #[cfg(feature = "hia-pq-public-verify-native")]
+            ReleaseVerifier::HiaPublicObservation => {
+                let key =
+                    PqNativeVerifier::from_pinned_spki(&expected.key.spki, expected.key.key_id)
+                        .map_err(|_| CellErrorV1::Invalid("PQ Cell release key"))?;
+                trnm_crypto_primitives::pq_public_verify_observation::verify_exact_message(
+                    &key,
+                    &message,
+                    &self.signature,
+                )
+                .map_err(|_| CellErrorV1::Invalid("PQ Cell release signature"))?;
+            }
+        }
         require(!s.withdrawn, "PQ Cell release withdrawn")?;
         Ok(VerifiedCellPqReleaseV2 {
             release,

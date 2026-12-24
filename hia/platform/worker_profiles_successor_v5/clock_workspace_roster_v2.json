@@ -1,0 +1,168 @@
+{
+  "inventory": "config/portability-inventory-v1.json",
+  "inventory_schema": "trnm-portability-inventory-v1",
+  "packages": [
+    {
+      "name": "trnm-audit-events",
+      "path": "trillionnium/crates/trnm-audit-events",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-bench",
+      "path": "trillionnium/crates/trnm-bench",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-checkpoint-store",
+      "path": "trillionnium/crates/trnm-checkpoint-store",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-checkpoint-types",
+      "path": "trillionnium/crates/trnm-checkpoint-types",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-control-plane",
+      "path": "trillionnium/crates/trnm-control-plane",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-crypto-primitives",
+      "path": "trillionnium/crates/trnm-crypto-primitives",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-data-availability",
+      "path": "trillionnium/crates/trnm-data-availability",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-escrow-vault",
+      "path": "trillionnium/crates/trnm-escrow-vault",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-executor",
+      "path": "trillionnium/crates/trnm-executor",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-generation-prepare-boundary",
+      "path": "trillionnium/crates/trnm-generation-prepare-boundary",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-governance-guard",
+      "path": "trillionnium/crates/trnm-governance-guard",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-mempool",
+      "path": "trillionnium/crates/trnm-mempool",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-mvcc-fee",
+      "path": "trillionnium/crates/trnm-mvcc-fee",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-oracle",
+      "path": "trillionnium/crates/trnm-oracle",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-peer-lease",
+      "path": "trillionnium/crates/trnm-peer-lease",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-pon-node",
+      "path": "trillionnium/crates/trnm-pon-node",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-pq-public-verify-bridge",
+      "path": "trillionnium/crates/trnm-pq-public-verify-bridge",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-protocol",
+      "path": "trillionnium/crates/trnm-protocol",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-release-bundle",
+      "path": "trillionnium/crates/trnm-release-bundle",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-research-protocol",
+      "path": "trillionnium/crates/trnm-research-protocol",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-service-settlement",
+      "path": "trillionnium/crates/trnm-service-settlement",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-sqlite-io-boundary",
+      "path": "trillionnium/crates/trnm-sqlite-io-boundary",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-state-import",
+      "path": "trillionnium/crates/trnm-state-import",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-task-kernel",
+      "path": "trillionnium/crates/trnm-task-kernel",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-transport",
+      "path": "trillionnium/crates/trnm-transport",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-types",
+      "path": "trillionnium/crates/trnm-types",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-verification-profiles",
+      "path": "trillionnium/crates/trnm-verification-profiles",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-w1-tile-bridge",
+      "path": "trillionnium/crates/trnm-w1-tile-bridge",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-worker-agent",
+      "path": "trillionnium/crates/trnm-worker-agent",
+      "version": "0.1.0"
+    },
+    {
+      "name": "trnm-worker-task-state-boundary",
+      "path": "trillionnium/crates/trnm-worker-task-state-boundary",
+      "version": "0.1.0"
+    }
+  ],
+  "predecessor": {
+    "bytes": 4073,
+    "sha256": "02474d29d6d99fc66f632689fab061151b3b4a8e5c3c0899b42631225d18f809"
+  },
+  "reviewed_added_package": {
+    "name": "trnm-pq-public-verify-bridge",
+    "path": "trillionnium/crates/trnm-pq-public-verify-bridge",
+    "version": "0.1.0"
+  },
+  "schema": "trnm.worker-clock-workspace-roster.v2",
+  "source_commit": "c6cc005c9bb30a6051c1392f9c910ea6c5ea10e5",
+  "workspace": "trillionnium/Cargo.toml"
+}
