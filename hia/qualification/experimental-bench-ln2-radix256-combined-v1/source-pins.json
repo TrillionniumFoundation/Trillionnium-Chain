@@ -1,0 +1,57 @@
+{
+  "hia/components.json": {
+    "bytes": 1100655,
+    "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+    "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+  },
+  "hia/src/bench/LOGARITHM.md": {
+    "bytes": 8178,
+    "git_blob": "358966cff6b51860d8112aab419c97a3c5f4b469",
+    "sha256": "c8763dac9f3d2bc18aad11732156a07759f9f0442c217314ef2505102338d303"
+  },
+  "hia/src/bench/logarithm.hepta": {
+    "bytes": 24593,
+    "git_blob": "c2bf61101aa111379f5cf4384fe3fdbee1622434",
+    "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+  },
+  "hia/src/bench/workload.hepta": {
+    "bytes": 20555,
+    "git_blob": "11f8e1864aeebca4a72ed90535e3d0a15a226e00",
+    "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+  },
+  "hia/src/math/binary64.hepta": {
+    "bytes": 21416,
+    "git_blob": "41c31d06178483a4181f07b95426b88b6dc3b43d",
+    "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+  },
+  "hia/tests/native_support.py": {
+    "bytes": 11826,
+    "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+    "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+  },
+  "hia/tests/rust_bench_profile_reference.rs": {
+    "bytes": 4774,
+    "git_blob": "bb00fd22ac7224d1960e99754e4d5cb5cd3d2bbe",
+    "sha256": "efa262045cec9587f6818b242b12b3dc759f11a1c16ca898c5c0d7645dde00d6"
+  },
+  "hia/tests/test_bench_profile.py": {
+    "bytes": 34286,
+    "git_blob": "504b04eb372e51b778b54d7cf31d508310cd799a",
+    "sha256": "ebe549655a654362cf7007b26741ff740be6685348783e59d93d9e673e80e575"
+  },
+  "hia/toolchain.lock.json": {
+    "bytes": 221,
+    "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+    "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+  },
+  "hia/tools/toolchain.py": {
+    "bytes": 14370,
+    "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+    "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+  },
+  "trillionnium/Cargo.lock": {
+    "bytes": 42774,
+    "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  }
+}
