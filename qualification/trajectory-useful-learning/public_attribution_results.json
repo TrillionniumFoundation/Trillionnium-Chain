@@ -1,0 +1,613 @@
+{
+  "adapter": {
+    "duplicate": {
+      "adoption_authorized": false,
+      "attempts": 3,
+      "candidate": "90980b92ebe6cac9fe1a00f361c8e781c821ffdc9bd734f4a85e46c377ffbed9",
+      "charged_prediction_rows": 288,
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "current": {
+        "adoption_authorized": false,
+        "conditional_net": null,
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "external_payment_executed": false,
+        "gross": {
+          "gain_vs_empty": [
+            "1000000",
+            "1000000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "collapsed_aliases": 1,
+              "diagnostic_cap": 9,
+              "distinct_sources": 2,
+              "group": "3f5bd1ad10589aeee6cf1c239140440fb88527690087e2c4a5631bc6af7199a5",
+              "leave_one_out": [
+                "1000000",
+                "1000000"
+              ],
+              "shapley": [
+                "500000",
+                "500000"
+              ]
+            },
+            {
+              "bit": 1,
+              "collapsed_aliases": 0,
+              "diagnostic_cap": 100,
+              "distinct_sources": 1,
+              "group": "9d8072e9588c0e0b1c52e458da1b0997b4339c7d4d2490384d51fc0ef389e68e",
+              "leave_one_out": [
+                "1000000",
+                "1000000"
+              ],
+              "shapley": [
+                "500000",
+                "500000"
+              ]
+            }
+          ],
+          "selected_value": [
+            "1000000",
+            "1000000"
+          ]
+        },
+        "independence_authenticated": false,
+        "mask": 3,
+        "penalty_assumed": false,
+        "production_activation": false,
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-attribution-v1",
+        "source_truth_authenticated": false,
+        "unit": "ppm"
+      },
+      "disclosure_authorized": false,
+      "distinct_verified_tables": 1,
+      "duplicate_verifications": 1,
+      "durable": false,
+      "execution_authenticated": false,
+      "external_payment_executed": false,
+      "independence_authenticated": false,
+      "limit": 288,
+      "mask": 3,
+      "plan": "48778f2fbc5c54164112bc702651f48f8d4cb6ff88e5f1382c2b4fa948bcaa3f",
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-attribution-v1",
+      "source_truth_authenticated": false,
+      "verified_requests": 2,
+      "withdrawn_sources": 0
+    },
+    "negative": {
+      "adoption_authorized": false,
+      "attempts": 1,
+      "candidate": "ae1d209210a989dd904906369bf892727e72d82297180ca33e3d21fd224e4778",
+      "charged_prediction_rows": 96,
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "current": {
+        "adoption_authorized": false,
+        "conditional_net": null,
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "external_payment_executed": false,
+        "gross": {
+          "gain_vs_empty": [
+            "875000",
+            "875000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "collapsed_aliases": 0,
+              "diagnostic_cap": 100,
+              "distinct_sources": 1,
+              "group": "0f20f3fc2d46b659e73479439785c4460244090258624d4a67f895c25206397e",
+              "leave_one_out": [
+                "-125000",
+                "-125000"
+              ],
+              "shapley": [
+                "-62500",
+                "-62500"
+              ]
+            },
+            {
+              "bit": 1,
+              "collapsed_aliases": 0,
+              "diagnostic_cap": 100,
+              "distinct_sources": 1,
+              "group": "d2b184773b53c9a33336d099698d42190c8eef96d8d351becf6484162e4951f8",
+              "leave_one_out": [
+                "875000",
+                "875000"
+              ],
+              "shapley": [
+                "937500",
+                "937500"
+              ]
+            }
+          ],
+          "selected_value": [
+            "875000",
+            "875000"
+          ]
+        },
+        "independence_authenticated": false,
+        "mask": 3,
+        "penalty_assumed": false,
+        "production_activation": false,
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-attribution-v1",
+        "source_truth_authenticated": false,
+        "unit": "ppm"
+      },
+      "disclosure_authorized": false,
+      "distinct_verified_tables": 1,
+      "duplicate_verifications": 0,
+      "durable": false,
+      "execution_authenticated": false,
+      "external_payment_executed": false,
+      "independence_authenticated": false,
+      "limit": 96,
+      "mask": 3,
+      "plan": "de052c6ed9b5a898c357d5d41cadef2a193c0ef42dfe36ff9a874c89f87a0960",
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-attribution-v1",
+      "source_truth_authenticated": false,
+      "verified_requests": 1,
+      "withdrawn_sources": 0
+    },
+    "withdrawn": {
+      "adoption_authorized": false,
+      "attempts": 3,
+      "candidate": "90980b92ebe6cac9fe1a00f361c8e781c821ffdc9bd734f4a85e46c377ffbed9",
+      "charged_prediction_rows": 288,
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "current": null,
+      "disclosure_authorized": false,
+      "distinct_verified_tables": 1,
+      "duplicate_verifications": 1,
+      "durable": false,
+      "execution_authenticated": false,
+      "external_payment_executed": false,
+      "independence_authenticated": false,
+      "limit": 288,
+      "mask": 3,
+      "plan": "48778f2fbc5c54164112bc702651f48f8d4cb6ff88e5f1382c2b4fa948bcaa3f",
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-attribution-v1",
+      "source_truth_authenticated": false,
+      "verified_requests": 2,
+      "withdrawn_sources": 1
+    }
+  },
+  "adoption_authorized": false,
+  "ambiguity": {
+    "completions": [
+      {
+        "adoption_authorized": false,
+        "conditional_net": {
+          "gain_vs_empty": [
+            "200000",
+            "200000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "leave_one_out": [
+                "475000",
+                "475000"
+              ],
+              "shapley": [
+                "225000",
+                "225000"
+              ]
+            },
+            {
+              "bit": 1,
+              "leave_one_out": [
+                "225000",
+                "225000"
+              ],
+              "shapley": [
+                "-25000",
+                "-25000"
+              ]
+            }
+          ],
+          "selected_value": [
+            "200000",
+            "200000"
+          ]
+        },
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "external_payment_executed": false,
+        "gross": {
+          "gain_vs_empty": [
+            "250000",
+            "250000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "leave_one_out": [
+                "500000",
+                "500000"
+              ],
+              "shapley": [
+                "250000",
+                "250000"
+              ]
+            },
+            {
+              "bit": 1,
+              "leave_one_out": [
+                "250000",
+                "250000"
+              ],
+              "shapley": [
+                "0",
+                "0"
+              ]
+            }
+          ],
+          "selected_value": [
+            "250000",
+            "250000"
+          ]
+        },
+        "independence_authenticated": false,
+        "mask": 3,
+        "penalty_assumed": true,
+        "production_activation": false,
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-attribution-v1",
+        "source_truth_authenticated": false,
+        "unit": "ppm"
+      },
+      {
+        "adoption_authorized": false,
+        "conditional_net": {
+          "gain_vs_empty": [
+            "200000",
+            "200000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "leave_one_out": [
+                "-275000",
+                "-275000"
+              ],
+              "shapley": [
+                "-150000",
+                "-150000"
+              ]
+            },
+            {
+              "bit": 1,
+              "leave_one_out": [
+                "225000",
+                "225000"
+              ],
+              "shapley": [
+                "350000",
+                "350000"
+              ]
+            }
+          ],
+          "selected_value": [
+            "200000",
+            "200000"
+          ]
+        },
+        "consensus_work_admitted": false,
+        "costs_measured": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "external_payment_executed": false,
+        "gross": {
+          "gain_vs_empty": [
+            "250000",
+            "250000"
+          ],
+          "groups": [
+            {
+              "bit": 0,
+              "leave_one_out": [
+                "-250000",
+                "-250000"
+              ],
+              "shapley": [
+                "-125000",
+                "-125000"
+              ]
+            },
+            {
+              "bit": 1,
+              "leave_one_out": [
+                "250000",
+                "250000"
+              ],
+              "shapley": [
+                "375000",
+                "375000"
+              ]
+            }
+          ],
+          "selected_value": [
+            "250000",
+            "250000"
+          ]
+        },
+        "independence_authenticated": false,
+        "mask": 3,
+        "penalty_assumed": true,
+        "production_activation": false,
+        "replay_only": true,
+        "reward_authorized": false,
+        "schema": "trajectory-useful-learning/public-attribution-v1",
+        "source_truth_authenticated": false,
+        "unit": "ppm"
+      }
+    ],
+    "description": "synthetic four-group strata, assumed 25000 ppm per included group",
+    "hidden": {
+      "adoption_authorized": false,
+      "conditional_net": {
+        "gain_vs_empty": [
+          "200000",
+          "200000"
+        ],
+        "groups": [
+          {
+            "bit": 0,
+            "leave_one_out": [
+              "-275000",
+              "725000"
+            ],
+            "shapley": [
+              "-150000",
+              "350000"
+            ]
+          },
+          {
+            "bit": 1,
+            "leave_one_out": [
+              "225000",
+              "225000"
+            ],
+            "shapley": [
+              "-150000",
+              "350000"
+            ]
+          }
+        ],
+        "selected_value": [
+          "200000",
+          "200000"
+        ]
+      },
+      "consensus_work_admitted": false,
+      "costs_measured": false,
+      "credit_authorized": false,
+      "disclosure_authorized": false,
+      "execution_authenticated": false,
+      "external_payment_executed": false,
+      "gross": {
+        "gain_vs_empty": [
+          "250000",
+          "250000"
+        ],
+        "groups": [
+          {
+            "bit": 0,
+            "leave_one_out": [
+              "-250000",
+              "750000"
+            ],
+            "shapley": [
+              "-125000",
+              "375000"
+            ]
+          },
+          {
+            "bit": 1,
+            "leave_one_out": [
+              "250000",
+              "250000"
+            ],
+            "shapley": [
+              "-125000",
+              "375000"
+            ]
+          }
+        ],
+        "selected_value": [
+          "250000",
+          "250000"
+        ]
+      },
+      "independence_authenticated": false,
+      "mask": 3,
+      "penalty_assumed": true,
+      "production_activation": false,
+      "replay_only": true,
+      "reward_authorized": false,
+      "schema": "trajectory-useful-learning/public-attribution-v1",
+      "source_truth_authenticated": false,
+      "unit": "ppm"
+    }
+  },
+  "census": {
+    "adoption_authorized": false,
+    "consensus_work_admitted": false,
+    "controls": [
+      {
+        "checkpoint": "116347c814d22e129db52d624dd14de92a3f1c90b368cbddbc0c5728b6995a46",
+        "conditional_net": null,
+        "conditional_removal_ppm": [
+          "-1000000",
+          "1000000"
+        ],
+        "decision": "ruled_out",
+        "individual_values": null,
+        "joint_margin_ppm": [
+          "0",
+          "0"
+        ],
+        "observed_removal_models": 0
+      },
+      {
+        "checkpoint": "93d3f32f0d7f8f7f41854d11a24ced66f19674284b12188d2c055885faeb0f44",
+        "conditional_net": null,
+        "conditional_removal_ppm": [
+          "-1000000",
+          "1000000"
+        ],
+        "decision": "ruled_out",
+        "individual_values": null,
+        "joint_margin_ppm": [
+          "0",
+          "0"
+        ],
+        "observed_removal_models": 0
+      },
+      {
+        "checkpoint": "f8069ac59ef534025ae189165dafc8c3fcb229c7828b52453315c9ec510e3ccf",
+        "conditional_net": null,
+        "conditional_removal_ppm": [
+          "-1000000",
+          "1000000"
+        ],
+        "decision": "unresolved",
+        "individual_values": null,
+        "joint_margin_ppm": [
+          "-125000",
+          "1000000"
+        ],
+        "observed_removal_models": 0
+      },
+      {
+        "checkpoint": "bd129a71c933221770c31c571420cc6434751c430d84a55b4a0555cf0322bebc",
+        "conditional_net": null,
+        "conditional_removal_ppm": [
+          "-950000",
+          "1000000"
+        ],
+        "decision": "certified",
+        "individual_values": null,
+        "joint_margin_ppm": [
+          "50000",
+          "1000000"
+        ],
+        "observed_removal_models": 0
+      }
+    ],
+    "costs_measured": false,
+    "credit_authorized": false,
+    "disclosure_authorized": false,
+    "execution_authenticated": false,
+    "external_payment_executed": false,
+    "independence_authenticated": false,
+    "input_sha256": "96cec947e674321a2456c418020a7535e2fd2c4b5698d172b90e686ad92483e0",
+    "production_activation": false,
+    "replay_only": true,
+    "reward_authorized": false,
+    "schema": "trajectory-useful-learning/public-attribution-v1",
+    "source_truth_authenticated": false,
+    "withdrawn": "refused"
+  },
+  "consensus_work_admitted": false,
+  "costs_measured": false,
+  "credit_authorized": false,
+  "disclosure_authorized": false,
+  "execution_authenticated": false,
+  "external_payment_executed": false,
+  "independence_authenticated": false,
+  "oracle": {
+    "corners": 256,
+    "player_corner_checks": 3072,
+    "players": 3,
+    "selected_masks": 7
+  },
+  "production_activation": false,
+  "public_history": {
+    "adoption_authorized": false,
+    "conditional_net": null,
+    "conditional_removal_ppm": [
+      "-590504090562500/1490842353",
+      "900338262437500/1490842353"
+    ],
+    "consensus_work_admitted": false,
+    "cost_fields_missing": 6,
+    "costs_measured": false,
+    "credit_authorized": false,
+    "disclosure_authorized": false,
+    "execution_authenticated": false,
+    "external_payment_executed": false,
+    "historical_gate": "Aborted",
+    "independence_authenticated": false,
+    "individual_values": null,
+    "joint_margin_ppm": "25601862500/4441437",
+    "known_sources": 109,
+    "mean_accuracy_ppm": {
+      "gain": {
+        "candidate": "900338262437500/1490842353",
+        "parent": "2615492200943750/4472527059",
+        "reference": "2675233711775000/4472527059"
+      },
+      "retain": {
+        "candidate": "277759438127125948153750/424223526238056909",
+        "parent": "5726494468707990617106875/9332917577237251998",
+        "reference": "2907497204135858523992500/4666458788618625999"
+      }
+    },
+    "new_groups_observed": 0,
+    "observed_removal_models": 0,
+    "production_activation": false,
+    "replay_only": true,
+    "reward_authorized": false,
+    "schema": "trajectory-useful-learning/public-attribution-v1",
+    "scope": "historical-aggregate-only",
+    "source_panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128",
+    "source_truth_authenticated": false,
+    "task_groups": 55,
+    "unknown_model_margin_ppm": [
+      "-2675233711775000/4472527059",
+      "1797293347225000/4472527059"
+    ],
+    "verified_participants": null
+  },
+  "replay_only": true,
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/public-attribution-v1",
+  "source_truth_authenticated": false
+}
