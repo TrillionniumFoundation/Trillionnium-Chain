@@ -21568,3 +21568,24 @@ V50 当前 graph 仅三处真实新增 Cargo feature 声明，当前 V8 锁保�
 - M09 self-contained Tensor Stream readback and M04 self-contained status projection are independently qualified diagnostic/pure foundations. Their deterministic compositions preserve the original shared HIA base registry. M09 current 160 native calls preserve the original >4 MiB layout and digest semantics but remains approximately 85--87 times slower than the original Rust in the measured paired workload. M04 current nine original rows and 30 observations per backend preserve exact status values; the ordinary shared socket/recovery owner is unchanged.
 - Current Worker owner-facing pure Value role has 28 public fixtures and 56 actual Direct/Selfhost comparisons with the current Rust dependency. Existing ACK/Log owner/CLI aggregate authority is still separately held; earlier task-lock static refusal is not converted into success. No historical guard or owner semantics is relaxed.
 - The exact V9 current selected supplementary original Node test subsequently passed with 2,243,373,777 ns paid CPU, 399,936,950 ns remaining and unchanged original guard, and current complete selected runtime remains a separate actual qualification. That observed V9 runtime is not relabelled as V10 execution. Complete Node owner/runtime, full physical PQ corpus, service budgets, research qualification, cross-target and retirement gates remain open.
+
+
+## 2026-12-24：V11 普通原值独立投影与跨目标实测边界
+
+沿已真实发布 V10 2065232e 与独立证据/源 child 43217df4、3646651b、0e98fd7f、59ee6e3f 正常继续，保留 V10 3,798 物理源及精确模式、两原生静态产物、四个 M15 profile 23/37/26/40 和两 strict、原始当前 CI 228/228 及精确源回读的独立事实。新合体必须重新实际绑定最终源图，不能将此前 V10 静态安装或先前实际运行重标为 V11 整链执行。
+
+M05 现有普通构造器纯配置投影独立 HIA：原实际可行完整构造器及全宽 exact Rust scalar 每后端1,353+1,220组，两后端5,146正向及14个格式/容量拒绝原输出完整性控制通过。[实际观察](../../hia/qualification/m05-lane-configuration-projection-current-20261224-dot/observation.json)。不替代原构造器、队列/准入、旧 lane_quota 待资格记录及选定 QoS snapshot；新增独立 foundation，不改变 base 包退役或生产权威。
+
+M12 原已验证历史付款观察的七字段只读 JSON projection 独立 HIA：原 Rust3/3，15原始 typed rows，Direct/Selfhost 各30正向、16容量拒绝和4坏格式，总100实测；[原实际对照](../../hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json)。原 journal/evidence 验证、支付与所有权、包退役和 Node 原完整报告路径均不改变；只有新增 additive foundation，实际全报告消费者另行资格。
+
+原 RequestStatus 当前冻结纯 scalar 声明实际 x64 和 QEMU ARM64 各7/7 原 Rust 测试、49原 enum pairs，另69,696独立 scalar contract rows 三个后端精确逐字节匹配。[实际源与产物](../../hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json)。混合 scalar/borrowed f0 原 LLVM 拒绝保留，非物理 ARM、不声称整 parser 或整包跨目标；只扩展原 caller 的明确观察，不激活生产。
+
+全选定 V9 原 Node 实际 strict 与全测试产物编译成功，但原 roster retention 拒绝：单一 Linux all-feature profile 中 feature-off 专属原 integration case 静态 cfg 不存在；原拒绝不移除，不为全运行合格。原选定 supplemental 原预算实际通过是独立结论。互补原始 profile 的完整运行、全物理 PQ、当前 Worker selected owner/CLI、全模型训练闭环、M17 full report 性能与九项整链门及26个原 Rust 包均继续 OPEN；不合并主线或恢复此前 evidence HOLD。
+
+独立当前 M12 原完整已验证 immutable evidence 报告增加显式 development-only typed callback；实际原始选定 unit + 2原保留测试、Direct/Selfhost 完整序列化逐字节一致、null 不调用候选、7拒绝及原 evidence checkpoint 不变。不重新 reconcile，不进入 Node 普通默认，不增加支付/资金/owner 权威，报错不回退冒充通过。
+
+Checkpoint tile quantize 冻结原纯量化组成实际 x64 LLVM、QEMU ARM64 LLVM 及独立 stock Direct x64 三后端均匹配原 Rust 65,536 BF16 + 4,364 F32 共69,900记录，原18批及6拒绝控制通过；[实际原源和产物](../../hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json)。仅普通量化值、非物理 ARM或完整 checkpoint owner。现有 HeptaRuntime Linux 5台均实测 x86_64；此前不同 ABR1 GitHub 物理 ARM lane 不转移为新组件资格，当前物理目标仍 OPEN。
+
+M17 full report R1 原纯 fixed4 标准舍入路径采用严格有限 u64 分段缩放、精确余数及 ties-even；保留原 BigInt fallback、符号/填充、原 Rust 完整报告比较及原拒绝门。真实两后端各2,026个 Rust formatter 及5拒绝、原 fixedpoint、三个普通 profile 15/18/19及三 strict 全通过；全原 generic source fence 缺少未准入历史 archive 仍保留 setup 拒绝，不恢复旧 raw。实际相同42 workloads、126平衡 triplets、378进程及原 persisted fixed point一致；原V10全报告 CPU median12.1433×，本独立 R1 1.37363×，p95 21.1003→1.77004，wall median11.1511→1.33647，相同RSS。仍约37.36% CPU 开销，性能门及默认生产不变。保留原V10 measurement 和 source/old machine identities，当前 R1 带真实新 source/emit/static archive/locked release 绑定，不能重标旧证据。[R1实测](../../hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json)。
+
+V53 当前 Cargo graph successor 只改变 M17 R1 已实际资格的 custom build.rs 目标字节（12,542B，old9ee6bb28…/currentc062ca58…）；其余 V52 预先绑定544源角色无漂移，34 Cargo manifest/lock 文档与八组 old/current workspace/fuzz default/all graph 全部实际重取逐结构一致。当前3,580目标字节检查、165 public registry archive union、550 exact source identities、8 strict controls均实际通过。[V53实际观察](../../hia/qualification/current-cargo-graph-v53/observation.json)。原V52 workflow 原字节移入历史路径，原V52 graph/authority/report不覆盖；V53仅当前源身份和图验证，不代表实际 native/runtime、物理ARM、fuzz执行或生产资格。当前 V9 独立互补 default 原3项 feature-off 测试全实际通过；原 all-feature 单独 roster 拒绝保留，完整原选定互补运行仍 PENDING，未削减任何原测试断言。

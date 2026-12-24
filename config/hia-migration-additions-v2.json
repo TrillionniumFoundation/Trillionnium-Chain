@@ -29,7 +29,9 @@
       "hia/tests/measure_bench_profile_report_three_profiles_v2.py",
       "hia/tests/fixtures/bench_report_fixed_point_successor_full_report_v1.json",
       "hia/artifacts/bench-profile-three-cost-v1/observation.json",
-      "hia/artifacts/bench-profile-three-cost-v1/cost.json"
+      "hia/artifacts/bench-profile-three-cost-v1/cost.json",
+      "hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json",
+      "hia/tests/test_bench_fixed4_fast_scalar_current_v1.py"
     ],
     "worker-agent/journal-stream-validate": [
       "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json"
@@ -746,7 +748,10 @@
       "hia/platform/request_status_selected_v1/CONTRACT.md",
       "hia/platform/request_status_selected_v1/build_static.py",
       "hia/platform/request_status_selected_v1/qualification-ordinary-x64.json",
-      "hia/qualification/chain-m00-request-status-selected-20261224/README.md"
+      "hia/qualification/chain-m00-request-status-selected-20261224/README.md",
+      "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/README.md",
+      "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/observation.json",
+      "hia/qualification/chain-m00-request-status-scalar-cross-target-20261224/artifacts.tar.xz"
     ],
     "mempool/lane_quota": [
       "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
@@ -773,6 +778,11 @@
       "hia/platform/pq_combined_caller_v7/qualification.json",
       "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json",
       "hia/qualification/da-public-crypto-current-serde157-v9-dot/observation.json"
+    ],
+    "checkpoint/tile_quantize": [
+      "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/README.md",
+      "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/observation.json",
+      "hia/qualification/checkpoint-tile-quantize-cross-target-20261224/artifacts.tar.xz"
     ]
   },
   "native_foundations": [
@@ -3850,6 +3860,37 @@
         "hia/qualification/m04-peer-lease-recovery-projection-encoder-current-selfcontained-v2-20261224/observation.json"
       ],
       "scope": "Versioned self-contained candidate-only typed status projection encoder: exact canonical four-status framing, target/namespace binding, existing domain-separated SHA-256 and truth flags [1,0,0]. Current published original private constructor and real guarded Rust owner differential; retained ordinary original status tests. No global include registration, ordinary socket caller selection, recovery publication, lease/endpoint/WAL authority, Core authentication, production activation or retirement. Original Rust status and shared response serialization remain authoritative.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "mempool/lane-configuration-projection-v1",
+      "sources": [
+        "hia/src/mempool/lane_configuration_projection.hepta"
+      ],
+      "tests": [
+        "hia/src/mempool/lane_configuration_projection.md",
+        "hia/tests/test_mempool_lane_configuration_projection.py",
+        "hia/qualification/m05-lane-configuration-projection-current-20261224-dot/observation.json"
+      ],
+      "scope": "Independent pure constructor configuration projection of total capacity, clamped reserve, saturated normal capacity, fairness burst limit and dedicated-normal flag. Actual original bounded constructor and full-width scalar comparison: 5146 native positives plus 14 format/short-output atomic refusals across Direct/Selfhost. Original constructor and all mutable queue/admission ownership, default selection and existing lane_quota candidate remain unchanged.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "service-settlement/native-budget-payment-report-v1",
+      "sources": [
+        "hia/src/service_settlement/payment_report_v1.hepta"
+      ],
+      "tests": [
+        "hia/tests/rust_native_budget_payment_report_v1_reference.rs",
+        "hia/tests/test_native_budget_payment_report_v1.py",
+        "hia/qualification/m12-native-budget-payment-report-current-v1-20261224/observation.json",
+        "hia/tests/rust_m12_development_payment_projection_v1_reference.rs",
+        "hia/tests/test_m12_development_payment_projection_v1.py",
+        "hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json"
+      ],
+      "scope": "Exact pure read-only seven-field historical payment report JSON serialization from original typed observation, current locked Rust original direct witness and 100 Direct/Selfhost comparisons. No inverse decoder, payment or authority, no actual owner/default selection, original checked journal and enclosing Node demand evidence report unchanged. Explicit development-only typed callback on an already validated immutable evidence value preserves original complete report and null absence; direct and selfhost selected byte projection is accepted only when exactly matching original compact serde JSON, with seven refusal controls and unchanged original report/evidence checkpoint. No fallback, Node outer/default switch, settlement mutation or new authority.",
       "node_integration_complete": false,
       "retirement_accepted": false
     }

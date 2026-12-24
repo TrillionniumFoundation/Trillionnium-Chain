@@ -191,7 +191,7 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     (
         "hia/platform/bench_profile_report_v1/build_static.py",
         3623,
-        "393aabcb26332899544748d1498a1e8c9a26b8cbb5c7f78abd386ef8c4084d7b",
+        "767458595a6a06a4605be331ff51ef36ce4326e154b0dcaf03c809f37542c1d2",
     ),
     (
         "hia/toolchain.lock.json",
@@ -225,8 +225,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
-        733269,
-        "1d270ff1712a623a1685e70fa374533ecd868bcfe8e9777b3a24444a28aa8637",
+        740933,
+        "8fac32072a9314bb26ac6c9d6f6dd37441a67c60bcc3bcc3a17aa0da300acb5a",
     ),
     (
         "trillionnium/crates/trnm-executor/src/lib.rs",
@@ -245,8 +245,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/src/bench/format_fixed.hepta",
-        10208,
-        "603e463c6058b65225263f05ff914032b09283fc4481ee4002447233ef2f6b98",
+        14338,
+        "e02f1ec0b328c6c9f38154f405d51e524f8312df3fc66bcd0f26904daa3dbd99",
     ),
     (
         "hia/src/bench/format_value.hepta",
@@ -290,8 +290,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
 ];
 const REPORT_ARCHIVE: &str = "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex";
-const REPORT_ARCHIVE_BYTES: usize = 366634;
-const REPORT_ARCHIVE_SHA: &str = "f7eb7219f00ce89f0d5e787c8e5f91c447da5a99c3ef688d61fc28fb67e4e7af";
+const REPORT_ARCHIVE_BYTES: usize = 370466;
+const REPORT_ARCHIVE_SHA: &str = "59d1b555a94d8ef6afa4d6b35ca3eceee8a592051550d862e97c2c2f50fdd62d";
 fn report_main() {
     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_HIA_PROFILE_REPORT_NATIVE");
     if env::var_os("CARGO_FEATURE_HIA_PROFILE_REPORT_NATIVE").is_none() {

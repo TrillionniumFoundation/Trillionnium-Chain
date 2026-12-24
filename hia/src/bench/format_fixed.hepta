@@ -55,20 +55,110 @@ block capacity()
 end
 fn bench_fixed4(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(entry)
 block entry(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
+  fx_52:u64 = const() {"value":52}
+  fx_exp_shift:u64 = int.shr.checked(v3,fx_52)
+  fx_exp_mask:u64 = const() {"value":2047}
+  fx_exp:u64 = bit.and(fx_exp_shift,fx_exp_mask)
+  fx_min:u64 = const() {"value":1012}
+  fx_max:u64 = const() {"value":1070}
+  fx_lo:bool = compare.ge(fx_exp,fx_min)
+  fx_hi:bool = compare.le(fx_exp,fx_max)
+  fx_can:bool = bool.and(fx_lo,fx_hi)
+  branch fx_can fast_scaled(v0,v1,v2,v3,fx_exp) fast_tiny_check(v0,v1,v2,v3,fx_exp)
+block fast_tiny_check(t_o:mutbuf,t_s:mutbuf,t_at:u64,t_bits:u64,t_exp:u64)
+  t_bound:u64 = const() {"value":1007}
+  t_tiny:bool = compare.le(t_exp,t_bound)
+  branch t_tiny fast_zero(t_o,t_s,t_at,t_bits) slow_entry(t_o,t_s,t_at,t_bits)
+block fast_zero(z_o:mutbuf,z_s:mutbuf,z_at:u64,z_bits:u64)
+  z_63:u64 = const() {"value":63}
+  z_sign:u64 = int.shr.checked(z_bits,z_63)
+  z_base:u64 = const() {"value":1024}
+  z_usize:usize = int.cast(z_base) {"mode":"wrap"}
+  z_byte:u8 = const() {"value":0}
+  _ = buffer.fill_range(z_s,z_usize,z_usize,z_byte)
+  z_n:u64 = const() {"value":0}
+  jump padding(z_o,z_s,z_at,z_sign,z_n)
+block fast_scaled(fo:mutbuf,fs:mutbuf,fa:u64,fb:u64,fe:u64)
+  f_frac_mask:u64 = const() {"value":4503599627370495}
+  f_frac:u64 = bit.and(fb,f_frac_mask)
+  f_hidden:u64 = const() {"value":4503599627370496}
+  f_m:u64 = bit.or(f_frac,f_hidden)
+  f_mask32:u64 = const() {"value":4294967295}
+  f_shift32:u64 = const() {"value":32}
+  f_low32:u64 = bit.and(f_m,f_mask32)
+  f_high32:u64 = int.shr.checked(f_m,f_shift32)
+  f_scale:u64 = const() {"value":10000}
+  f_lprod:u64 = int.mul.wrap(f_low32,f_scale)
+  f_hprod:u64 = int.mul.wrap(f_high32,f_scale)
+  f_carry:u64 = int.shr.checked(f_lprod,f_shift32)
+  f_mid:u64 = int.add.wrap(f_hprod,f_carry)
+  f_midlo:u64 = bit.and(f_mid,f_mask32)
+  f_midshift:u64 = int.shl.checked(f_midlo,f_shift32)
+  f_lprodlo:u64 = bit.and(f_lprod,f_mask32)
+  f_lo:u64 = bit.or(f_midshift,f_lprodlo)
+  f_hi:u64 = int.shr.checked(f_mid,f_shift32)
+  f_bias:u64 = const() {"value":1075}
+  f_s:u64 = int.sub.wrap(f_bias,fe)
+  f_64:u64 = const() {"value":64}
+  f_inv:u64 = int.sub.wrap(f_64,f_s)
+  f_qlo:u64 = int.shr.checked(f_lo,f_s)
+  f_qhi:u64 = int.shl.checked(f_hi,f_inv)
+  f_q:u64 = bit.or(f_qlo,f_qhi)
+  f_one:u64 = const() {"value":1}
+  f_threshold:u64 = int.shl.checked(f_one,f_s)
+  f_mask:u64 = int.sub.wrap(f_threshold,f_one)
+  f_rem:u64 = bit.and(f_lo,f_mask)
+  f_halfshift:u64 = int.sub.wrap(f_s,f_one)
+  f_half:u64 = int.shl.checked(f_one,f_halfshift)
+  f_over:bool = compare.gt(f_rem,f_half)
+  f_tie:bool = compare.eq(f_rem,f_half)
+  f_qbit:u64 = bit.and(f_q,f_one)
+  f_odd:bool = compare.eq(f_qbit,f_one)
+  f_tieodd:bool = bool.and(f_tie,f_odd)
+  f_round:bool = bool.or(f_over,f_tieodd)
+  f_zero:u64 = const() {"value":0}
+  f_add:u64 = select(f_round,f_one,f_zero)
+  f_n:u64 = int.add.wrap(f_q,f_add)
+  f_signshift:u64 = const() {"value":63}
+  f_sign:u64 = int.shr.checked(fb,f_signshift)
+  f_base:u64 = const() {"value":1024}
+  f_base_usize:usize = int.cast(f_base) {"mode":"wrap"}
+  f_zero8:u8 = const() {"value":0}
+  _ = buffer.fill_range(fs,f_base_usize,f_base_usize,f_zero8)
+  jump fast_digits(fo,fs,fa,f_sign,f_n,f_zero)
+block fast_digits(fd_o:mutbuf,fd_s:mutbuf,fd_at:u64,fd_sign:u64,fd_v:u64,fd_n:u64)
+  fd_zero:u64 = const() {"value":0}
+  fd_more:bool = compare.gt(fd_v,fd_zero)
+  branch fd_more fast_digit(fd_o,fd_s,fd_at,fd_sign,fd_v,fd_n) padding(fd_o,fd_s,fd_at,fd_sign,fd_n)
+block fast_digit(fg_o:mutbuf,fg_s:mutbuf,fg_at:u64,fg_sign:u64,fg_v:u64,fg_n:u64)
+  fg_ten:u64 = const() {"value":10}
+  fg_q:u64 = int.div.checked(fg_v,fg_ten)
+  fg_r:u64 = int.rem.checked(fg_v,fg_ten)
+  fg_ascii:u64 = const() {"value":48}
+  fg_char:u64 = int.add.wrap(fg_r,fg_ascii)
+  fg_ch:u8 = int.cast(fg_char) {"mode":"wrap"}
+  fg_base:u64 = const() {"value":4096}
+  fg_pos:u64 = int.add.wrap(fg_base,fg_n)
+  fg_idx:usize = int.cast(fg_pos) {"mode":"wrap"}
+  _ = buffer.store(fg_s,fg_idx,fg_ch)
+  fg_one:u64 = const() {"value":1}
+  fg_next:u64 = int.add.wrap(fg_n,fg_one)
+  jump fast_digits(fg_o,fg_s,fg_at,fg_sign,fg_q,fg_next)
+block slow_entry(sl_o:mutbuf,sl_s:mutbuf,sl_at:u64,sl_bits:u64)
   v4:u64 = const() {"value":1024}
   v5:usize = int.cast(v4) {"mode":"wrap"}
   v6:u64 = const() {"value":1024}
   v7:usize = int.cast(v6) {"mode":"wrap"}
   v8:u8 = const() {"value":0}
-  _ = buffer.fill_range(v1,v5,v7,v8)
+  _ = buffer.fill_range(sl_s,v5,v7,v8)
   v9:u64 = const() {"value":63}
-  v10:u64 = int.shr.checked(v3,v9)
+  v10:u64 = int.shr.checked(sl_bits,v9)
   v11:u64 = const() {"value":52}
-  v12:u64 = int.shr.checked(v3,v11)
+  v12:u64 = int.shr.checked(sl_bits,v11)
   v13:u64 = const() {"value":2047}
   v14:u64 = bit.and(v12,v13)
   v15:u64 = const() {"value":4503599627370495}
-  v16:u64 = bit.and(v3,v15)
+  v16:u64 = bit.and(sl_bits,v15)
   v17:u64 = const() {"value":0}
   v18:bool = compare.ne(v14,v17)
   v19:u64 = const() {"value":4503599627370496}
@@ -77,15 +167,15 @@ block entry(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
   v22:u64 = const() {"value":4294967295}
   v23:u64 = bit.and(v21,v22)
   v24:u64 = const() {"value":1024}
-  v25:u64 = call(v1,v24,v23) {"function":"bench_put"}
+  v25:u64 = call(sl_s,v24,v23) {"function":"bench_put"}
   v26:u64 = const() {"value":32}
   v27:u64 = int.shr.checked(v21,v26)
   v28:u64 = const() {"value":1032}
-  v29:u64 = call(v1,v28,v27) {"function":"bench_put"}
+  v29:u64 = call(sl_s,v28,v27) {"function":"bench_put"}
   v30:u64 = const() {"value":1024}
   v31:u64 = const() {"value":10000}
   v32:u64 = const() {"value":0}
-  v33:u64 = call(v1,v30,v31,v32) {"function":"benv_big_mul"}
+  v33:u64 = call(sl_s,v30,v31,v32) {"function":"benv_big_mul"}
   v34:i64 = int.cast(v14) {"mode":"wrap"}
   v35:i64 = const() {"value":1075}
   v36:i64 = int.sub.wrap(v34,v35)
@@ -97,7 +187,7 @@ block entry(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)
   v42:i64 = const() {"value":0}
   v43:i64 = int.sub.wrap(v42,v38)
   v44:u64 = int.cast(v43) {"mode":"wrap"}
-  branch v40 left(v0,v1,v2,v10,v41) right(v0,v1,v2,v10,v44)
+  branch v40 left(sl_o,sl_s,sl_at,v10,v41) right(sl_o,sl_s,sl_at,v10,v44)
 block left(v45:mutbuf,v46:mutbuf,v47:u64,v48:u64,v49:u64)
   v50:u64 = const() {"value":1024}
   v51:u64 = call(v46,v50,v49) {"function":"benv_big_left"}

@@ -113,6 +113,30 @@ impl NativeBudgetClaimEvidenceV1 {
         let bytes = encoded(&(&self.checkpoint, &self.budget, &self.claim))?;
         Ok(digest(b"pon-native-budget-claim-evidence-v1", &bytes))
     }
+    /// Explicit development-only display projection on this already checked,
+    /// immutable evidence. The supplied formatter cannot grant authority or
+    /// change journal state. The original full report and exact compact JSON
+    /// remain the independent oracle. A selected formatter refusal or any
+    /// byte difference is surfaced, never replaced with the original field.
+    pub fn report_development_payment_projection_v1(
+        &self,
+        project: impl FnOnce(&NativePaymentObservationV1) -> NativeBudgetResultV1<Vec<u8>>,
+    ) -> NativeBudgetResultV1<Value> {
+        let mut report = self.report()?;
+        let Some(payment) = self.historical_payment() else {
+            // Absence is the checked original statement; no projection needed.
+            return Ok(report);
+        };
+        let candidate = project(payment)?;
+        require(candidate.len() <= 383, "BUDGET_EVIDENCE_PAYMENT_PROJECTION")?;
+        let expected = serde_json::to_vec(&report["historical_payment"])
+            .map_err(|_| NativeBudgetErrorV1::Invalid("BUDGET_EVIDENCE_PAYMENT_PROJECTION"))?;
+        require(candidate == expected, "BUDGET_EVIDENCE_PAYMENT_PROJECTION")?;
+        report["historical_payment"] = serde_json::from_slice(&candidate)
+            .map_err(|_| NativeBudgetErrorV1::Invalid("BUDGET_EVIDENCE_PAYMENT_PROJECTION"))?;
+        Ok(report)
+    }
+
     /// A display/export format only. There is deliberately no inverse decoder.
     pub fn report(&self) -> NativeBudgetResultV1<Value> {
         let effect = self.effect().map(|effect| {

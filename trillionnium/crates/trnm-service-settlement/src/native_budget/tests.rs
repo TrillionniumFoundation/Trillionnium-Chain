@@ -2221,3 +2221,95 @@ fn completed_effect_readback_rejects_same_generation_append_from_second_connecti
 fn completed_effect_readback_rejects_new_generation_append_and_preserves_unknown() {
     native_readback_during_append(false, true);
 }
+
+// Diagnostic selection over an already validated immutable claim; the only
+// setup writes are existing synthetic journal operations in a temporary store.
+#[test]
+fn development_payment_report_projection_is_exact_and_non_authorizing() {
+    let (_directory, mut store, mut owner, policy, claim) = setup(NativeBudgetLaneV1::Serving);
+    store.reserve(&mut owner, claim.clone()).unwrap();
+    let absent = store.claim_evidence_v1(claim.claim).unwrap();
+    let original_absent = absent.report().unwrap();
+    assert_eq!(original_absent["historical_payment"], Value::Null);
+    assert_eq!(
+        absent
+            .report_development_payment_projection_v1(|_| panic!("absent projection"))
+            .unwrap(),
+        original_absent
+    );
+    store
+        .record_resources(
+            claim.claim,
+            NativeResourceOutcomeV1::Positive,
+            Some(resources(NativeBudgetLaneV1::Serving, 2)),
+        )
+        .unwrap();
+    owner.payment = Some(NativePaymentObservationV1 {
+        anchor: owner.anchor,
+        source: policy.source,
+        subject: claim.subject,
+        beneficiary: claim.beneficiary,
+        operation: [90; 32],
+        gross_escrow_debit: 20,
+        beneficiary_credit: 18,
+    });
+    store
+        .record_native_payment(&mut owner, claim.claim, [90; 32])
+        .unwrap();
+    let evidence = store.claim_evidence_v1(claim.claim).unwrap();
+    let original = evidence.report().unwrap();
+    let payment = evidence.historical_payment().unwrap();
+    assert_eq!(original["execution_authority"], false);
+    assert_eq!(original["historical_payment"]["gross_escrow_debit"], 20);
+    assert_eq!(original["historical_payment"]["beneficiary_credit"], 18);
+    let full = serde_json::to_vec(&original).unwrap();
+    let checkpoint = store.evidence_checkpoint_v1().unwrap();
+    let before = store.report().unwrap();
+    let expected = serde_json::to_vec(&original["historical_payment"]).unwrap();
+    let mut calls = 0;
+    let selected = evidence
+        .report_development_payment_projection_v1(|typed| {
+            calls += 1;
+            assert_eq!(typed, payment);
+            Ok(expected.clone())
+        })
+        .unwrap();
+    assert_eq!(calls, 1);
+    assert_eq!(selected, original);
+    assert_eq!(serde_json::to_vec(&selected).unwrap(), full);
+    let refusal = evidence.report_development_payment_projection_v1(|_| {
+        Err(NativeBudgetErrorV1::Invalid(
+            "DEVELOPMENT_NATIVE_SELECTED_REFUSED",
+        ))
+    });
+    assert!(matches!(
+        refusal,
+        Err(NativeBudgetErrorV1::Invalid(
+            "DEVELOPMENT_NATIVE_SELECTED_REFUSED"
+        ))
+    ));
+    let mut whitespace = expected.clone();
+    whitespace.push(b' ');
+    let mut changed = original["historical_payment"].clone();
+    changed["beneficiary_credit"] = json!(19);
+    let mut extra = original["historical_payment"].clone();
+    extra["extra"] = json!(0);
+    for bad in [
+        vec![],
+        vec![0xff],
+        vec![0; 384],
+        whitespace,
+        serde_json::to_vec(&changed).unwrap(),
+        serde_json::to_vec(&extra).unwrap(),
+    ] {
+        assert!(matches!(
+            evidence.report_development_payment_projection_v1(|_| Ok(bad)),
+            Err(NativeBudgetErrorV1::Invalid(
+                "BUDGET_EVIDENCE_PAYMENT_PROJECTION"
+            ))
+        ));
+    }
+    assert_eq!(evidence.report().unwrap(), original);
+    assert_eq!(store.evidence_checkpoint_v1().unwrap(), checkpoint);
+    assert_eq!(store.report().unwrap(), before);
+}

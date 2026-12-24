@@ -1,0 +1,3 @@
+# V11 current static Node source binding
+
+Exact historical published V10 core 2065232 and immutable 484ebf source/evidence successor, prior 3798 source and six machine files. Current V53 metadata graph exact successor, current M17 R1 scalar fast path and both original explicit Bench machine roles; old V10 M17 report/source proofs retained historically, current residual slowdown HOLD. New independent M05 scalar projection and M12 immutable typed read-only callback, finite RequestStatus prior-source-context and tile cross-target witnesses only. No current selected Worker owner/CLI, complete physical PQ or ordinary Node runtime qualification; no production/default/retirement. Genuine identical two static Node archives and privacy-safe public receipt projection required.

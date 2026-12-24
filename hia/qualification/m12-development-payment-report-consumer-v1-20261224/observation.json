@@ -1,0 +1,69 @@
+{
+  "actual": {
+    "checked_original_absent_rows": 1,
+    "checked_original_payment_rows": 1,
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "complete_original_capture_test_passed": 1,
+    "direct_artifact_sha256": "79b30e5530d43979819f4ab2a19cfe8287bbd044cbe1aab89ed7bb02c468e42f",
+    "explicit_selection_refusals": 7,
+    "full_report_sha256": "20f1fa4f5a9d3f4bcdf446a428d44326e9049ef374d1a8c904987548e16489f0",
+    "new_unit_passed": 1,
+    "no_real_financial_mutation": true,
+    "original_journal_report_checkpoint_unchanged": true,
+    "result": "PASS",
+    "retained_original_tests_passed": 2,
+    "rust_binary_sha256": "134ca9d5f806f6442adc73531dd6c20fe54baf406cc3e35fc69e51581b593498",
+    "selected_native_callback_tests_passed": 2,
+    "selected_native_dataflow": "capture exact typed projection from already checked synthetic fixture, actual pinned native machine output, pass output back through explicit Rust typed callback, compare complete report and exact original capture on both backends",
+    "selected_payment_field_sha256": "d2c562f5c7dd1443d6bed14f31627df6e0119c62676916cc45a4102ecea33e8e",
+    "selfhost_artifact_sha256": "171606e10172023690bb8c25ec52edcc884275a0d169a06b24d67487bb60cb32",
+    "synthetic_capture_sha256": "1ba04a56fe90852f03b083a3797c1067640a8765b65d02a02b01e02432834bec"
+  },
+  "dependency": {
+    "native_candidate_source_sha256": "13036827a678794c05fcf4a4785eb2f6cf6f9a62631aea6c728b452207342cbc",
+    "prior_native_boundary_qualification": "15 typed rows, 100 native observations including complete decimal u64 and hash boundaries; not claims about accepted maximum-value journal payments",
+    "reference_source_files_verified": 2263,
+    "serde_json": "1.0.157",
+    "workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "method": {
+    "absence": "original null with no callback invocation",
+    "checked_input": "borrowed NativePaymentObservationV1 from already validated immutable evidence, no store or reconciliation entry",
+    "default_preserved": "reference evidence.rs byte-for-byte recovered by removing only 24 inserted lines; reference tests.rs exact prefix; all other source unchanged",
+    "explicit_selection": "NativeBudgetClaimEvidenceV1::report_development_payment_projection_v1",
+    "oracle": "complete unchanged original report and compact serde_json field bytes; exact byte equality, <=383-byte candidate extent, no selected refusal fallback",
+    "output": "same complete Value with exact selected native field; no new authority or canonical payment parser"
+  },
+  "public_data": "synthetic test fixture and aggregate digests only; no raw historical observations or payment data",
+  "reference_commit": "1b25848bf5db26fa990039872fc076c0617745c1",
+  "reference_tree": "cc15fbbbc9b38b5fe6868cbe42338299b97f486b",
+  "remaining": {
+    "default_selected": false,
+    "global_components_changed": false,
+    "node_integration_complete": false,
+    "ordinary_service_development_api_selected": true,
+    "outer_node_facade_selected": false,
+    "owner_authority": false,
+    "production_activation": false,
+    "retirement_accepted": false,
+    "scope": "explicit immutable report-only development callback, no live payment/settlement/authority or default selection. The existing Node NativeTaskEvidenceV1::report uses unchanged original report; a future explicit facade must consume already checked immutable evidence, not invoke reconciliation."
+  },
+  "schema": "trnm.hia.m12-development-payment-report-consumer-v1",
+  "source_patch_sha256": "c26e5d7a4a5df16ccc3d7125596dd54a98f70a9b6ea76e7c8f5fb7c95979ac3f",
+  "source_pins": {
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/evidence.rs": {
+      "candidate_sha256": "e59f5c88ba43dfb4cf9156d103611c4dbcb71cce2a1342ccab8c57448febf150",
+      "reference_git_blob": "e3a81fb1b7a14f6428802e7ba99287a3610383d5",
+      "reference_sha256": "70f4e6622d2e1d1277f1adf7a09009a032060078831edd315d21c04b2fa94d78"
+    },
+    "trillionnium/crates/trnm-service-settlement/src/native_budget/tests.rs": {
+      "candidate_sha256": "39acfb25a857b8a96806bb8abec2292b1180766ac1094f783917a1c4da89cd6f",
+      "reference_git_blob": "fda3fd2e03f0b72ab0fb99f8d5728c0a0bc49d5f",
+      "reference_sha256": "8974f47fb34c9d0cb69e81f14cac750ebf35de6749c5f853ebaf18c11f150ede"
+    }
+  },
+  "test_pins": {
+    "hia/tests/rust_m12_development_payment_projection_v1_reference.rs": "c09c9129997bd7c74ca9856d66c9c09e269bc13a0bc754278aeb715c261467c8",
+    "hia/tests/test_m12_development_payment_projection_v1.py": "ce690e5d452a8e876626791f7e44242b3d4afc9f3df6d203f92c0ff330a4edd3"
+  }
+}

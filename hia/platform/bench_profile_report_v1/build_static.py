@@ -11,9 +11,9 @@ COMPILER_SHA = "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54
 PINS = {
     "profile.original.o": (93576, "758eeb1666f824fa4e444b6a080bc11f3693541d2545e0e0f5699b712c3b5748"),
     "profile_profile_native.o": (93608, "1df29340e1f9b87687e4b3cdaf917e9888f082b6d22bc439c638ba2cae5ffe8d"),
-    "report.original.o": (272608, "114a5b6f67fdeedbbcef9c33add5b59089628bb9a99d0b390ffbe47d95751719"),
-    "profile_report_native.o": (272640, "2346ec50335f9ab8b367178d106968800c7aa6512f5f3dd43152b5248d040df8"),
-    "libtrnm_bench_profile_report_hia.a": (366634, "f7eb7219f00ce89f0d5e787c8e5f91c447da5a99c3ef688d61fc28fb67e4e7af"),
+    "report.original.o": (276440, "89b26a75b3ff2d8e99683ad15a74c526dc2fd55878ff49acf1e30fed62f4eac7"),
+    "profile_report_native.o": (276472, "265c59165ff3338daea9e1794522ce39b11a5ceab425ef535311083c7e65c909"),
+    "libtrnm_bench_profile_report_hia.a": (370466, "59d1b555a94d8ef6afa4d6b35ca3eceee8a592051550d862e97c2c2f50fdd62d"),
 }
 def identity(data):
     return len(data), hashlib.sha256(data).hexdigest()
