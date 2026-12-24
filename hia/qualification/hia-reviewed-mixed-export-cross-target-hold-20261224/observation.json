@@ -1,0 +1,253 @@
+{
+  "activation": null,
+  "authority": "HOLD",
+  "batch_raw_hold_identity": {
+    "bytes": 4569,
+    "sha256": "61f95f9c7b8866066d9db3a80e2b952bf326f2d2c30294090f9fd8a177f3f5f3"
+  },
+  "batch_update": {
+    "activation": null,
+    "alternate_modified_source_attempted": false,
+    "attempts": {
+      "aarch64": {
+        "artifact_emitted": false,
+        "exception_type": "HIAProgramLLVMRejected",
+        "message": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract"
+      },
+      "x86_64": {
+        "artifact_emitted": false,
+        "exception_type": "HIAProgramLLVMRejected",
+        "message": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract"
+      }
+    },
+    "authority": "HOLD",
+    "composition": {
+      "bytes": 24864,
+      "sha256": "a800246263f3f4273d02d89f5b6cd69b6568f6edb1361de380620814030f1662"
+    },
+    "full_current_training_qualified": false,
+    "guard_relaxed": false,
+    "native_cross_target_execution_qualified": false,
+    "physical_arm64_qualified": false,
+    "production_activation": false,
+    "scalar_entrypoints": [
+      "opt_signed",
+      "opt_add",
+      "opt_abs"
+    ],
+    "schema": "TRNM-HIA-HISTORICAL-CELL-INTEGER-BATCH-UPDATE-CROSS-TARGET-HOLD-v1",
+    "source_commit": "a08b82b2cd78fb24d382dafec9b5a8ca51afb580",
+    "source_identities": {
+      "hia/components.json": {
+        "bytes": 1100655,
+        "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/src/consensus/work.hepta": {
+        "bytes": 56560,
+        "git_blob": "7e93e5df13277510345522b1cb8b73524189d09a",
+        "sha256": "07f40ed6dc1a24a2d5593e6c727b1ddbf18a6a630211ce3c0d502a849298f8aa"
+      },
+      "hia/src/control_plane/core.hepta": {
+        "bytes": 109130,
+        "git_blob": "269ef614f1f7f02737d6dbf8087b6da1424e9834",
+        "sha256": "4a40a35d8720da13763b3285dc42eea292b99ebe23e680b6ec411ff1ad6cd6d8"
+      },
+      "hia/src/crypto/sha256_stream.hepta": {
+        "bytes": 115632,
+        "git_blob": "94b234b26a3a094f496829ef8bafdeb4ea7c8732",
+        "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+      },
+      "hia/src/model/cell_training_coordinate.hepta": {
+        "bytes": 9736,
+        "git_blob": "8c25b9b38baee8036f3c921e769a9483e57f5b5f",
+        "sha256": "87dcbe2416a98a263d3749cb7ec72b43347f4897bce807890a2498f3a4968a5a"
+      },
+      "hia/src/state/integer_training_backward.hepta": {
+        "bytes": 12803,
+        "git_blob": "cb728cbf6ba5381369f4e593c138ef193db6268b",
+        "sha256": "4f14389112b7b5d4ead08e2e5cbbe934f4d04641178e818fe83c70db5fe08e42"
+      },
+      "hia/src/state/integer_training_batch_update.hepta": {
+        "bytes": 12789,
+        "git_blob": "18edcd209e9287d2574442ff737eaab97fb812d2",
+        "sha256": "f30857928ed01ff8671c4d9ec5eb8c4cec68f7dd2d76b683609227d84f7c47a2"
+      },
+      "hia/tests/cell_original_source_v2.py": {
+        "bytes": 3950,
+        "git_blob": "3e5d1fc2b42a24207510bb8e3ff3577e08d301f7",
+        "sha256": "1b2a460ca0a49742e42892e7205de5bb9a0cf6d0015917b79493f7d85e03f33f"
+      },
+      "hia/tests/original_locked_graph.py": {
+        "bytes": 6238,
+        "git_blob": "dee1891078edb61cd4edfdc558a681fc6563dbf8",
+        "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+      },
+      "hia/tests/test_integer_training_backward.py": {
+        "bytes": 18831,
+        "git_blob": "cec601f3e653c7194212577e73c3feb1e83b736f",
+        "sha256": "77cc3e2313a14db0de7da6b43786ed693c7d9b6512cc9b6a23836eba0246ca57"
+      },
+      "hia/tests/test_integer_training_batch_update.py": {
+        "bytes": 17784,
+        "git_blob": "c8307705428da58f61203656b5753db107e39cae",
+        "sha256": "5d9ba4cd89467f4201cfd941cb45cf83393b1b0409c2819c5ac9fcac7d2d5c3a"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      }
+    },
+    "source_tree": "35ff95cba11b17287df4a299d2d9729a6aea2944",
+    "status": "HOLD_REVIEWED_BYTE_ABI_REFUSES_EXISTING_MIXED_EXPORT_CONTRACT",
+    "structured_bytes_present": false,
+    "verified_schema": "hepta.hia.program.v8"
+  },
+  "compiler_source_sha256": "6263250d9d0f021e31a56761fbd3a1cacecf34ae5f03ccd13a2d7b9a400f75c8",
+  "future_requirement": "A reviewed source-preserving mixed scalar and borrowed f0 ABI admission, with independent lowering verification, exact export roster, explicit target architecture, buffer-loan and trap/refusal equivalence, before qualifying either real mixed module. No guard removal, export stripping, or production activation.",
+  "guard_relaxed": false,
+  "independent_public_scalar_witness_census": {
+    "direct_helper_reference_matches": [],
+    "independent_original_scalar_reference_found": false,
+    "original_projected_rust_helper_names_present": false,
+    "original_projected_rust_source": {
+      "bytes": 25266,
+      "sha256": "eed46ffa5375559a2681e4a4fff841d7f80202045f36d4896024323737632269"
+    },
+    "reason": "These helpers are internal signed-magnitude implementation details of the larger optimizer calculation; existing Rust fixture qualifies whole numerical outputs, not separately named helper contracts.",
+    "scalar_execution_not_attempted": true,
+    "test_files_read_count": 1655
+  },
+  "physical_arm64_qualified": false,
+  "request_status_existing_hold": {
+    "actual_f0_call_closure": [
+      "f0",
+      "or_char_size",
+      "or_character",
+      "or_space",
+      "or_trim_end",
+      "or_trim_start",
+      "rs_can",
+      "rs_copy",
+      "rs_emit",
+      "rs_flags",
+      "rs_header",
+      "rs_literal_byte",
+      "rs_literal_len",
+      "rs_matches",
+      "rs_normal_byte",
+      "rs_parse",
+      "rs_read64",
+      "rs_terminal",
+      "rs_write64",
+      "rs_write_state",
+      "rs_write_transition_error",
+      "rs_write_unknown",
+      "value_utf8"
+    ],
+    "actual_full_composed_entrypoints": [
+      "or_space",
+      "rs_can",
+      "rs_flags",
+      "rs_literal_byte",
+      "rs_literal_len",
+      "rs_normal_byte",
+      "rs_terminal"
+    ],
+    "actual_rs_parse_call_closure": [
+      "or_char_size",
+      "or_character",
+      "or_space",
+      "or_trim_end",
+      "or_trim_start",
+      "rs_copy",
+      "rs_emit",
+      "rs_flags",
+      "rs_header",
+      "rs_literal_byte",
+      "rs_literal_len",
+      "rs_matches",
+      "rs_normal_byte",
+      "rs_parse",
+      "rs_terminal",
+      "rs_write64",
+      "rs_write_state",
+      "rs_write_unknown",
+      "value_utf8"
+    ],
+    "exact_source_preserving_independent_three_loan_byte_only_f0_available": false,
+    "full_composed_probe_refusal": {
+      "actual_refusals": {
+        "aarch64-unknown-linux-gnu": {
+          "error": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract",
+          "result": "REFUSED"
+        },
+        "x86_64-unknown-linux-gnu": {
+          "error": "E_HIA_LLVM_BYTE_PROBE: probe cannot extend a scalar or nominal export contract",
+          "result": "REFUSED"
+        }
+      },
+      "composed_scalar_entrypoints": [
+        "or_space",
+        "rs_can",
+        "rs_flags",
+        "rs_literal_byte",
+        "rs_literal_len",
+        "rs_normal_byte",
+        "rs_terminal"
+      ],
+      "full_request_status_byte_abi_qualified": false,
+      "stock_guard_unchanged": true
+    },
+    "guard_changed": false,
+    "intrinsic_parse_scalar_entrypoints": [
+      "or_space",
+      "rs_flags",
+      "rs_literal_byte",
+      "rs_literal_len",
+      "rs_normal_byte",
+      "rs_terminal"
+    ],
+    "rs_parse_original_function_signature": "input:readbuf,output:mutbuf,begin:u64,size:u64) -> (u32) effects(read,write,trap) entry(entry)",
+    "status": "HOLD_MIXED_CONTRACT_INTRINSIC"
+  },
+  "request_status_existing_hold_identity": {
+    "bytes": 2198,
+    "sha256": "aa9abda738d7b5865cd229e00d251b8e27eacd08b84ccfe2d10847e595f2ae4b"
+  },
+  "scalar_helper_declarations": {
+    "opt_abs": {
+      "bytes": 304,
+      "sha256": "e2a7eb891e09d64eeac32624c2101b061e3507a9f2c84a5229409124ff843066"
+    },
+    "opt_add": {
+      "bytes": 537,
+      "sha256": "edcd7d568309d4962319627a3569b77ce6d305dcf21f9c85bf01c35ebd3acca1"
+    },
+    "opt_signed": {
+      "bytes": 222,
+      "sha256": "22547400b7d432f51a8aef8f55dd29eb2d045220f38d8a1cc8305b6c087a887a"
+    }
+  },
+  "schema": "TRNM-HIA-SCALAR-BORROWED-MIXED-EXPORT-COMPILER-BLOCKER-v1",
+  "status": "HOLD_NO_REVIEWED_MIXED_SCALAR_BORROWED_BYTE_ABI",
+  "upstream_changed": false,
+  "upstream_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "whole_current_optimizer_qualified": false
+}
