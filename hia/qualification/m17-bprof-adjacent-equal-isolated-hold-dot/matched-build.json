@@ -1,0 +1,48 @@
+{
+  "baseline_ln3_object": {
+    "bytes": 101912,
+    "sha256": "8a1a5623ccb935ac10b8330fb33fd87a7cb6643c80228d9c33e3870de64caa1c"
+  },
+  "binary": {
+    "bytes": 4573672,
+    "sha256": "d18f2abe629d807889f52adb5a91508a008370cc005a98221578b7951a223cca"
+  },
+  "candidate_named_object": {
+    "bytes": 102480,
+    "sha256": "8a9bdabac330357df0d3a348eb1a046c7f1bbc468f24584da69f6c793bf6a27e"
+  },
+  "candidate_object": {
+    "bytes": 102448,
+    "sha256": "581000a910d61f39aa867f3db770bfdd0c493c36f2e04cf136bc4a2ac4d3dba6"
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "driver": {
+    "bytes": 3006,
+    "sha256": "3da83f6cb6992da95d27541bfe12638766b1107ef55a8f3236afd8971726fdc0"
+  },
+  "measurement_not_run": true,
+  "original_fragments": {
+    "original_grouping_profile.rs": {
+      "bytes": 9966,
+      "sha256": "7a3c4fca7073c7de19b118ff9c41d684f0911b36372730fdd6a54183af4c39ee"
+    },
+    "original_native_bridge.rs": {
+      "bytes": 1789,
+      "sha256": "ca8d5d60a75fc62068d157bee36244b2c00c1be20e3439f6e209d12348b03432"
+    },
+    "original_profile_words.rs": {
+      "bytes": 3566,
+      "sha256": "079027e131d371771ca3edddb068a4d224fa5c4b0770e2a913b928485a99608b"
+    }
+  },
+  "prior_driver": {
+    "bytes": 3006,
+    "sha256": "8fba070d56b86306c7bf3515aa896e81f2b2521803f89337ecf878ed66fff8f8"
+  },
+  "production_activation": false,
+  "schema": "trnm.m17.bprof-adjacent-equal-benchmark-build.v1",
+  "source": {
+    "bytes": 96975,
+    "sha256": "96036ba65beda98599ab642b98e81b94a8393659dc8559d2e4728456caf520fc"
+  }
+}

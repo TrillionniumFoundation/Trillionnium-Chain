@@ -1,0 +1,52 @@
+{
+  "additional_generic_boundary_rows": 71,
+  "expected_raw_and_formatted_reference": {
+    "bytes": 642741,
+    "sha256": "9f5746e0ce2faab78c93ab2449e502837446e04f5127b1ce63d2c303fc3f9bc6"
+  },
+  "full_input_bytes": 144,
+  "full_output_bytes": 433,
+  "full_scratch_bytes": 2065,
+  "original_public_rows": 233,
+  "production_activation": false,
+  "roles": {
+    "direct": {
+      "all_full_buffers_sha256": "c8eb1777ec3610a154c4b68aa6fa4c57a4083b211bf761da11e700fbacbffbb8",
+      "candidate_artifact_sha256": "13ab4947cfed38116f034a5c47a3c74f17c6748c86bb474f27aca77a463bea8f",
+      "complete_three_role_rows": 1216,
+      "original_artifact_sha256": "8115fb58e846d33285f7897ab242e888ebecd92d28bf6c86f4432ba855d460ae",
+      "prior_ln3_artifact_sha256": "47777fa87032b51e58492b443c5bc14c84cb3783e5dbbbee6606b49ae0ebbfe0",
+      "refusals": 154
+    },
+    "selfhost": {
+      "all_full_buffers_sha256": "c8eb1777ec3610a154c4b68aa6fa4c57a4083b211bf761da11e700fbacbffbb8",
+      "candidate_artifact_sha256": "700f8cb054c53941342ed4ea1a0dfa716eab2c0e507e4b11c1e9800269d1f6fc",
+      "complete_three_role_rows": 1216,
+      "original_artifact_sha256": "d84515c12e8c6f6fcebf60a6be0df405d5417f2dd85bdde63efcc16b45df6387",
+      "prior_ln3_artifact_sha256": "af687aaf3270aab14389e7fdb2a22b7a0dea7746dccfa8ac546cb28c6bf2b8db",
+      "refusals": 154
+    }
+  },
+  "same_count_positive_adjacent_histogram": {
+    "0": 189,
+    "1": 18,
+    "2": 26
+  },
+  "schema": "trnm.m17.bprof-adjacent-equal-complete-parity.v1",
+  "scratch_patterns": 4,
+  "source": {
+    "adjacent": {
+      "bytes": 96975,
+      "sha256": "96036ba65beda98599ab642b98e81b94a8393659dc8559d2e4728456caf520fc"
+    },
+    "ln3": {
+      "bytes": 96456,
+      "sha256": "1f0a46532f4177f6dfcc67ec862a520905f276224ef9010871ec09e74439fb02"
+    },
+    "original": {
+      "bytes": 41715,
+      "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+    }
+  },
+  "status": "PASS_THREE_ROLE_COMPLETE_OUTPUT_SCRATCH_AND_REFUSALS"
+}

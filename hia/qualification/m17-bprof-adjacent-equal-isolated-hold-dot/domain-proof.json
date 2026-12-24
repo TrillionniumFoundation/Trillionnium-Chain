@@ -1,0 +1,46 @@
+{
+  "affected_rows": 44,
+  "all_rows": 233,
+  "approximation": false,
+  "binary64_source": {
+    "bytes": 21416,
+    "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+  },
+  "exact_source_argument": [
+    "Original attributed checked addition is performed before any term; no change to admission or overflows.",
+    "Branch requires identical adjacent supplied positive u64 weights, same checked attributed denominator. The rational share bit result is identical and positive; repeated positive weights imply denominator at least twice either weight. No rounded approximate-equality predicate is used.",
+    "First term computes same fp64_ratio, same deterministic bench_ln and fp64_mul and returns. The intervening fp64_add is numerical only, with no scratch argument.",
+    "For a fixed share, the logarithm contract and blog_atanh/blog_phase initialize all read digits; deterministic 128-bit phase and if necessary 256-bit phase produce the same initialized write values and same resolved flags. Untouched bytes remain untouched. Thus applying the same returned call twice is idempotent on the complete scratch state. If first term traps, it still traps before reuse; if it returns with initialized scratch then repeating the same input cannot introduce a new mathematical trap.",
+    "Reuse only immediately previous term; do not reuse a nonadjacent term because another share can change scratch. Equal zero terms follow original branch and return negative zero, unchanged. Ordered fp64_add chain and final ln(3) replay/division are unchanged."
+  ],
+  "fixture_specific_lookup": false,
+  "logarithm_contract": {
+    "bytes": 8178,
+    "sha256": "c8763dac9f3d2bc18aad11732156a07759f9f0442c217314ef2505102338d303"
+  },
+  "logarithm_source": {
+    "bytes": 24593,
+    "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+  },
+  "nonadjacent_equal_positive_distinct_middle_excluded_rows": 8,
+  "positive_adjacent_equal_pair_histogram": {
+    "0": 189,
+    "1": 18,
+    "2": 26
+  },
+  "positive_attributed_rows": 228,
+  "potential_positive_terms_reused": 70,
+  "production_activation": false,
+  "profile_source": {
+    "bytes": 41715,
+    "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+  },
+  "public_corpus": {
+    "bytes": 67337,
+    "sha256": "04ea5c7bf5a558101f6a989f85ce2867f63e4d82f03dd89761737334ea864974"
+  },
+  "schema": "trnm.m17.bprof-adjacent-equal-domain-proof.v1",
+  "source_base": "69dea2dcd84fc07c7f7316e4290b0d293ed87306",
+  "total_variable_positive_terms": 628,
+  "unaffected_rows": 189
+}

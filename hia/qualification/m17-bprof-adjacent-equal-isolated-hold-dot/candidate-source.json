@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "bytes": 96456,
+    "sha256": "1f0a46532f4177f6dfcc67ec862a520905f276224ef9010871ec09e74439fb02"
+  },
+  "candidate": {
+    "bytes": 96975,
+    "sha256": "96036ba65beda98599ab642b98e81b94a8393659dc8559d2e4728456caf520fc"
+  },
+  "core_functions": 41,
+  "production_activation": false,
+  "schema": "trnm.m17.bprof-adjacent-equal-source.v1",
+  "source_base": "69dea2dcd84fc07c7f7316e4290b0d293ed87306",
+  "source_scope": "only two immediate term calls and new exact positive adjacent weight helper, unchanged addition order and original ln3 replay"
+}
