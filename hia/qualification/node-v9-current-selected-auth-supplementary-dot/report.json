@@ -1,0 +1,988 @@
+{
+  "actual_all_declared_node_features": [
+    "default",
+    "hia-classical-auth-native",
+    "hia-generation-checked-bulk-fold-native",
+    "hia-generation-dispatch-native",
+    "hia-generation-local-mutation-native",
+    "hia-generation-payment-native",
+    "hia-generation-prepare-native",
+    "hia-generation-settlement-native",
+    "hia-generation-verify-native",
+    "hia-mempool-qos-native",
+    "hia-node-init-io-native",
+    "hia-research-schedule-precheck-native",
+    "hia-socket-nodelay-native",
+    "hia-socket-nonblocking-native",
+    "hia-socket-peer-addr-native",
+    "hia-socket-timeout-native",
+    "hia-sqlite-reserve-growth-native",
+    "hia-tcp-frame-native",
+    "pq-native-openssl",
+    "pq-root-v3"
+  ],
+  "actual_combined_native_archives_readback": {
+    "actual_copy_admission": {
+      "bytes": 3522,
+      "sha256": "fcc6ee3af061f6f5619c03b41fe5cb68a4ad78d70cc8c3b9039f7a2a072e383f"
+    },
+    "actual_dependency_roles": {
+      "trnm-generation-prepare-boundary": {
+        "actual_archives": {
+          "libtrnm_generation_bulk_prepare_v37.a": {
+            "identity": {
+              "bytes": 865202,
+              "sha256": "0e201cb7e4ce69fc6e80406de35009840c6b8615d76e072d5d6282360359fea3"
+            },
+            "ordered_members": [
+              {
+                "bytes": 383488,
+                "name": "g34-fold.o",
+                "sha256": "0b4b272ba6595f995369fda83eaac25645af428895875402fdca04d27bb59e8a"
+              },
+              {
+                "bytes": 481472,
+                "name": "g32-prepare.o",
+                "sha256": "a56ff1fe4ace10ba2314b3162212160a9905f2c867c0c30c042525078d7bcf2b"
+              }
+            ]
+          },
+          "libtrnm_generation_checkpoint_v45.a": {
+            "identity": {
+              "bytes": 236650,
+              "sha256": "21310f67ddc0d519890807c159485723afd229822f13b0edc10afa2c3072f41e"
+            },
+            "ordered_members": [
+              {
+                "bytes": 236488,
+                "name": "checkpoint.o",
+                "sha256": "85cc84ba05c68b388458744f11040836eb165e973303e8443c03e9d3b6991b48"
+              }
+            ]
+          },
+          "libtrnm_generation_dispatch_v40.a": {
+            "identity": {
+              "bytes": 453368,
+              "sha256": "16dcbfc377c03cb97f67f43becaa111e02e423787bdcaa69c9d482dfd79d9f12"
+            },
+            "ordered_members": [
+              {
+                "bytes": 453208,
+                "name": "dispatch.o",
+                "sha256": "9fe0a1a47ee5be5ee49c6f6e6c51d0a32b15fb27f29cb038c1459d5d030183ac"
+              }
+            ]
+          },
+          "libtrnm_generation_local_mutation_v33.a": {
+            "identity": {
+              "bytes": 438854,
+              "sha256": "6405b9a6773db7d3b19c06357c7aa8fcb3a1acb9dc11c654a4aa60a25415ce01"
+            },
+            "ordered_members": [
+              {
+                "bytes": 438696,
+                "name": "mutation.o",
+                "sha256": "c2efe6ceaf4d6a55c6301d202a3e1198b7fb29f0bbda31165dff1918928b34eb"
+              }
+            ]
+          },
+          "libtrnm_generation_payment_v41.a": {
+            "identity": {
+              "bytes": 403430,
+              "sha256": "c2c81251d9596ca79ec3c032d5fee62554bce08168db4d8902f343d185f21d4d"
+            },
+            "ordered_members": [
+              {
+                "bytes": 403272,
+                "name": "payment.o",
+                "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+              }
+            ]
+          },
+          "libtrnm_generation_readback_v44.a": {
+            "identity": {
+              "bytes": 277968,
+              "sha256": "1e5569b13adf987a42b50feb5cbe52acae6613812d1c23c964cb5b4e33fc4a93"
+            },
+            "ordered_members": [
+              {
+                "bytes": 277808,
+                "name": "readback.o",
+                "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+              }
+            ]
+          },
+          "libtrnm_generation_recovery_checkpoint_v47.a": {
+            "identity": {
+              "bytes": 35230,
+              "sha256": "cb52d7012e6df6c7d52730ff9ec3b249aaabefb80ef44e3c140a474a115e9c02"
+            },
+            "ordered_members": [
+              {
+                "bytes": 35064,
+                "name": "checkpoint.o",
+                "sha256": "3b0ea81fce4c8a07fba0b2a85d73dfe33a548ed531fca336177c698ce846e9a7"
+              }
+            ]
+          },
+          "libtrnm_generation_recovery_context_v47.a": {
+            "identity": {
+              "bytes": 31442,
+              "sha256": "8e4332c229a151c17f5fefeddcc47c1115341fc93b0aba9986851b86288e6f44"
+            },
+            "ordered_members": [
+              {
+                "bytes": 31280,
+                "name": "context.o",
+                "sha256": "a905f440b260708d0ca0faa6299a1fc61c755f33afb39155856035e8f22db32a"
+              }
+            ]
+          },
+          "libtrnm_generation_reobserve_v43.a": {
+            "identity": {
+              "bytes": 269488,
+              "sha256": "07706b05f13d2c00f4f6251da514da8950de0b74702fd5abfb28970f0c013964"
+            },
+            "ordered_members": [
+              {
+                "bytes": 269328,
+                "name": "reobserve.o",
+                "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+              }
+            ]
+          },
+          "libtrnm_generation_settlement_v42.a": {
+            "identity": {
+              "bytes": 471370,
+              "sha256": "6abb4225c2eaa671be2103f8753ffbf7f38d9de7d11695e06f8b2fea39cb117b"
+            },
+            "ordered_members": [
+              {
+                "bytes": 471208,
+                "name": "settlement.o",
+                "sha256": "f3ce46ec53f7e1fa06b7a8152055751a89ecb498d125bd199d07a506e202504b"
+              }
+            ]
+          },
+          "libtrnm_generation_verify_v39.a": {
+            "identity": {
+              "bytes": 532790,
+              "sha256": "e2cd75a22ab38c276c048de71ae10be2bd75f36ebefc7be292cf8736d8c51e95"
+            },
+            "ordered_members": [
+              {
+                "bytes": 532632,
+                "name": "verify.o",
+                "sha256": "ab3bd866ca3b09b5dbe01c6ca7382d2658b2604a4a472b20619487f82be48f42"
+              }
+            ]
+          }
+        },
+        "actual_build_output": {
+          "bytes": 2947,
+          "sha256": "eb0f2a4964915fd721be565abaa8549da19d24d7573132b635c745a3468ad131"
+        },
+        "cfgs": [],
+        "linked_libs": [
+          "c",
+          "static=trnm_generation_bulk_prepare_v37",
+          "static=trnm_generation_checkpoint_v45",
+          "static=trnm_generation_dispatch_v40",
+          "static=trnm_generation_local_mutation_v33",
+          "static=trnm_generation_payment_v41",
+          "static=trnm_generation_readback_v44",
+          "static=trnm_generation_recovery_checkpoint_v47",
+          "static=trnm_generation_recovery_context_v47",
+          "static=trnm_generation_reobserve_v43",
+          "static=trnm_generation_settlement_v42",
+          "static=trnm_generation_verify_v39"
+        ],
+        "same_physical_link_path_directive_counts": {
+          "libtrnm_generation_bulk_prepare_v37.a": 1,
+          "libtrnm_generation_checkpoint_v45.a": 1,
+          "libtrnm_generation_dispatch_v40.a": 1,
+          "libtrnm_generation_local_mutation_v33.a": 1,
+          "libtrnm_generation_payment_v41.a": 1,
+          "libtrnm_generation_readback_v44.a": 1,
+          "libtrnm_generation_recovery_checkpoint_v47.a": 1,
+          "libtrnm_generation_recovery_context_v47.a": 1,
+          "libtrnm_generation_reobserve_v43.a": 1,
+          "libtrnm_generation_settlement_v42.a": 1,
+          "libtrnm_generation_verify_v39.a": 1
+        }
+      },
+      "trnm-mempool": {
+        "actual_archives": {
+          "libtrnm_mempool_qos_selfhost.a": {
+            "identity": {
+              "bytes": 17390,
+              "sha256": "ace3e82a8b553b340c131fdcbebed8165ec0d8730c21ede3fe46cfcf42b6a58e"
+            },
+            "ordered_members": [
+              {
+                "bytes": 17144,
+                "name": "mempool_qos_step.o",
+                "sha256": "d6fc934308fc8f01f8a0c48dda688a936ea725e81e1ae38e7b43bcc9d6e41653"
+              }
+            ]
+          }
+        },
+        "actual_build_output": {
+          "bytes": 2855,
+          "sha256": "47215512ca503d5aa976e40eb7f3b1f19e6d76a0433568b343d0fa569d43e5ea"
+        },
+        "cfgs": [
+          "mempool_qos_hia"
+        ],
+        "linked_libs": [
+          "static=trnm_mempool_qos_selfhost"
+        ],
+        "same_physical_link_path_directive_counts": {
+          "libtrnm_mempool_qos_selfhost.a": 1
+        }
+      },
+      "trnm-sqlite-io-boundary": {
+        "actual_archives": {
+          "libtrnm_node_directory_sync_hia_e8b4436305432406.a": {
+            "identity": {
+              "bytes": 27848,
+              "sha256": "e8b4436305432406932158d7934452f50ac3aad9f03df060f729420370289365"
+            },
+            "ordered_members": [
+              {
+                "bytes": 26336,
+                "name": "node_directory_sync_step.o",
+                "sha256": "67c36354e220c9b29a0bb8c9e8fb412ac4119ae44acb459b290946a1bcfdf59f"
+              },
+              {
+                "bytes": 1120,
+                "name": "node_directory_sync_transport.o",
+                "sha256": "c858109e6dea39a17a0a972c2dc05039831845e83f000c4121629444d1cdbe2e"
+              }
+            ]
+          },
+          "libtrnm_node_init_io_hia_05d416499f77babc.a": {
+            "identity": {
+              "bytes": 96904,
+              "sha256": "05d416499f77babc1d9c8e753cdd470f3ccf15b635a1da9eb0c572fd5db605a3"
+            },
+            "ordered_members": [
+              {
+                "bytes": 13488,
+                "name": "node_init_io_step.o",
+                "sha256": "0167a1e922dbe1c4b5df6af51e55e4fad86925d1b6e7a90d780350f3c68d3730"
+              },
+              {
+                "bytes": 6240,
+                "name": "node_init_marker_encode.o",
+                "sha256": "9ff65d0e250710e9d7043dd640a3ac608ab62abdae27fa9e5e898df09d7a854f"
+              },
+              {
+                "bytes": 1296,
+                "name": "node_init_io_transport.o",
+                "sha256": "80546e42e700425c608340bf8e0f6e6730c23e9402dc8f9fbd07c23c58ad582d"
+              },
+              {
+                "bytes": 24464,
+                "name": "node_init_cleanup_step.o",
+                "sha256": "ca3010a3056756c16c761631719aff82b157681f474ca28b71402f7b9053dd5e"
+              },
+              {
+                "bytes": 1120,
+                "name": "node_init_cleanup_transport.o",
+                "sha256": "01eb3f7c9a32d199d18d867cf80bc0953eb532ef480bc9f88dcbf50f1f7a8988"
+              },
+              {
+                "bytes": 10968,
+                "name": "node_init_marker_validation.o",
+                "sha256": "f2372be2e7eea96ee8511b86889537dd881008a567243ee21fe46af536c1265b"
+              },
+              {
+                "bytes": 7000,
+                "name": "node_init_path_validation.o",
+                "sha256": "b0979922dd426bfb89202be396eb3d4751a707f5627859a870e4b661f958e8d6"
+              },
+              {
+                "bytes": 10584,
+                "name": "node_init_guard_validation.o",
+                "sha256": "0e6272e0db78ddc1d03f007bdf415806773c64576dc850fb2f805ad599903f5f"
+              },
+              {
+                "bytes": 20400,
+                "name": "node_init_schema_validation.o",
+                "sha256": "c130b60497d534e80ff283304034905b9359935028f2a50096a21c82142bb569"
+              }
+            ]
+          },
+          "libtrnm_sqlite_layout_witness.a": {
+            "identity": {
+              "bytes": 151920,
+              "sha256": "263ba642e995362fc637bd3d6e3b441b8815dd03a0d7c3dc3c10bfce8c47c674"
+            },
+            "ordered_members": [
+              {
+                "bytes": 151568,
+                "name": "db3b6bfb95261072-unix_layout_witness.o",
+                "sha256": "36b1065d45558a78ba862a11c5fa0cd6912ae6632c5249c7cbe5ce6cc6c4fbfc"
+              }
+            ]
+          },
+          "libtrnm_sqlite_reserve_growth_selfhost.a": {
+            "identity": {
+              "bytes": 9400,
+              "sha256": "5a590c281c0100b886245ecaca124d7ef35be67ebfd54013c5578f3c3c141503"
+            },
+            "ordered_members": [
+              {
+                "bytes": 9152,
+                "name": "reserve_growth.o",
+                "sha256": "2061bc3c3d82f9cd6da17c8ef257dabaca2e0331cca5281058aaee6f0a0dc171"
+              }
+            ]
+          }
+        },
+        "actual_build_output": {
+          "bytes": 2281457,
+          "sha256": "9b9c0f6e2c58a79021419c8387ce34596e3d915561b9e6aa6289e1955cd6e51b"
+        },
+        "cfgs": [
+          "node_init_io_hia",
+          "sqlite_reserve_growth_hia",
+          "trnm_sqlite_layout_witness"
+        ],
+        "linked_libs": [
+          "static=trnm_node_directory_sync_hia_e8b4436305432406",
+          "static=trnm_node_init_io_hia_05d416499f77babc",
+          "static=trnm_sqlite_layout_witness",
+          "static=trnm_sqlite_reserve_growth_selfhost"
+        ],
+        "same_physical_link_path_directive_counts": {
+          "libtrnm_node_directory_sync_hia_e8b4436305432406.a": 3,
+          "libtrnm_node_init_io_hia_05d416499f77babc.a": 3,
+          "libtrnm_sqlite_layout_witness.a": 3,
+          "libtrnm_sqlite_reserve_growth_selfhost.a": 3
+        }
+      },
+      "trnm-transport": {
+        "actual_archives": {
+          "libtrnm_socket_nodelay_selfhost.a": {
+            "identity": {
+              "bytes": 7582,
+              "sha256": "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+            },
+            "ordered_members": [
+              {
+                "bytes": 6408,
+                "name": "socket_nodelay_step.o",
+                "sha256": "a3cdec5f8d121d8aef5b89b049ab1202d3185471d1731ddb987a4272649364c7"
+              },
+              {
+                "bytes": 792,
+                "name": "socket_nodelay_transport.o",
+                "sha256": "496d3a70d9ab24a8371ce7bd6d00b7fb68c87b6773e2adbfe7182d86159612d2"
+              }
+            ]
+          },
+          "libtrnm_socket_nonblocking_selfhost.a": {
+            "identity": {
+              "bytes": 7018,
+              "sha256": "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+            },
+            "ordered_members": [
+              {
+                "bytes": 5872,
+                "name": "socket_nonblocking_step.o",
+                "sha256": "71be330392aac70371ded5ad2bf38801f39582b522dd11382b94cd910da65b3b"
+              },
+              {
+                "bytes": 752,
+                "name": "socket_nonblocking_transport.o",
+                "sha256": "4986cce5bf35f760d4706e808208c7957be128975f201b99bcde311b6a47dbcb"
+              }
+            ]
+          },
+          "libtrnm_socket_peer_addr_selfhost.a": {
+            "identity": {
+              "bytes": 10800,
+              "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+            },
+            "ordered_members": [
+              {
+                "bytes": 9656,
+                "name": "socket_peer_addr_step.o",
+                "sha256": "99ec6acbd25dbf7e5d50df36be5ec1e922bd21029040df8565d4f6b113614ade"
+              },
+              {
+                "bytes": 752,
+                "name": "socket_peer_addr_transport.o",
+                "sha256": "a7d16a5c9b2f446ef088cd3ddc706c632d07488a198103ba2426a589cda08360"
+              }
+            ]
+          },
+          "libtrnm_socket_timeout_selfhost.a": {
+            "identity": {
+              "bytes": 12406,
+              "sha256": "ab3739b8d2128d32bc7fe08d071c03c9f8be3b50fb7b5ce710649bcef219514a"
+            },
+            "ordered_members": [
+              {
+                "bytes": 11208,
+                "name": "socket_timeout_step.o",
+                "sha256": "3a8c678300bdbbce84e2d448b6900280b6cbbe2421ff0611ab56bd943d6fe541"
+              },
+              {
+                "bytes": 816,
+                "name": "socket_timeout_transport.o",
+                "sha256": "7a510e0dca3c9b5dda3b0b6ab76a439a167fb7384d3396d207fc72441624bae4"
+              }
+            ]
+          },
+          "libtrnm_tcp_frame_selfhost.a": {
+            "identity": {
+              "bytes": 17182,
+              "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+            },
+            "ordered_members": [
+              {
+                "bytes": 15856,
+                "name": "tcp_frame_step.o",
+                "sha256": "8147ffc60b5f1544fe09adcdcea5b0c6405224f9b37b5214cd2c644e2a1a2226"
+              },
+              {
+                "bytes": 904,
+                "name": "tcp_frame_transport.o",
+                "sha256": "d82914bfbd11d767abb5477c9d05ce72e57a6722f5acd26df86bacb85c59bc66"
+              }
+            ]
+          }
+        },
+        "actual_build_output": {
+          "bytes": 19964,
+          "sha256": "ac0c4b698b42b22cbf4c7654b5a4bd6ef082be98b5d92004c9acd4246fefc05b"
+        },
+        "cfgs": [
+          "socket_nodelay_hia",
+          "socket_nonblocking_hia",
+          "socket_peer_addr_hia",
+          "socket_timeout_hia",
+          "tcp_frame_hia"
+        ],
+        "linked_libs": [
+          "static=trnm_socket_nodelay_selfhost",
+          "static=trnm_socket_nonblocking_selfhost",
+          "static=trnm_socket_peer_addr_selfhost",
+          "static=trnm_socket_timeout_selfhost",
+          "static=trnm_tcp_frame_selfhost"
+        ],
+        "same_physical_link_path_directive_counts": {
+          "libtrnm_socket_nodelay_selfhost.a": 5,
+          "libtrnm_socket_nonblocking_selfhost.a": 5,
+          "libtrnm_socket_peer_addr_selfhost.a": 5,
+          "libtrnm_socket_timeout_selfhost.a": 5,
+          "libtrnm_tcp_frame_selfhost.a": 5
+        }
+      }
+    },
+    "actual_serde157_artifact_event_kinds": [
+      [
+        "custom-build"
+      ],
+      [
+        "lib"
+      ]
+    ],
+    "actual_serde157_package_count": 1,
+    "actual_static_pq_provider": {
+      "actual_build_output": {
+        "bytes": 5269,
+        "sha256": "c8b61a9361ba78dae2a5def971423ebd326fd91e694a8cbd98749b8aa1bacc98"
+      },
+      "linked_libs": [
+        "static=crypto",
+        "static=ssl"
+      ]
+    },
+    "production_activation": false,
+    "schema": "trnm.node.v9.current-selected-combined-build-progress.v1",
+    "source_map_sha256": "130c3d26f947d55573b60491ab3dd8ea7cd67d64155ba2c351221f6fc6a1510e",
+    "status": "PASS_ALL_REVIEWED_CURRENT_NATIVE_BUILD_ROLES_NODE_UNIT_PENDING",
+    "whole_node_qualified": false
+  },
+  "actual_combined_native_archives_readback_receipt": {
+    "bytes": 17074,
+    "sha256": "c8f3ace440b5366a6cc219a21fa23af7824f54b5b81de4830f8f52e749adefa6"
+  },
+  "actual_commands": {
+    "actual_original_supplementary": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--lib",
+        "store::detached_admission::tests::authenticated_large_parent_original_schedule_supplementary_denominator",
+        "--",
+        "--exact",
+        "--test-threads=1",
+        "--show-output"
+      ],
+      "label": "current-exact-selected-auth-supplementary",
+      "returncode": 0,
+      "seconds": 37.61792701995,
+      "stderr": {
+        "bytes": 213,
+        "sha256": "49fb795743da10581dae4140a5333eded943a05fe452f964469b33e38746d325"
+      },
+      "stdout": {
+        "bytes": 36735,
+        "sha256": "dcb4f7e394a92f682629861dc8eb3c673f3e47b2642001a3ac1db6b1feecc651"
+      },
+      "timed_out": false
+    },
+    "build": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "label": "current-selected-auth-unit-build",
+      "returncode": 0,
+      "seconds": 966.4471304006875,
+      "stderr": {
+        "bytes": 4760,
+        "sha256": "564a5a7c1b6e59b5a0a352d8c9ca02fc03de9e4a271d3cb6c5cf7069186823ac"
+      },
+      "stdout": {
+        "bytes": 138777,
+        "sha256": "72d0d3d1512a320d4f3e778c260f135d033c7fd4c624570e2e8ffaef5febf2fd"
+      },
+      "timed_out": false
+    },
+    "preflight": {
+      "argv": [
+        "bash",
+        "scripts/project-preflight.sh",
+        "--dev"
+      ],
+      "label": "original-project-preflight",
+      "returncode": 0,
+      "seconds": 0.11452269507572055,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 173,
+        "sha256": "d3a54a6ed0313d409fd2f3a5cbe04968c0e5227aa9bcd650738e12ae5e07bdfe"
+      },
+      "timed_out": false
+    }
+  },
+  "actual_current_selected_dependency_profiles": {
+    "trnm-generation-prepare-boundary": {
+      "actual_features": [
+        "checked-bulk-fold",
+        "default",
+        "dispatch",
+        "local-mutation",
+        "native",
+        "payment",
+        "settlement",
+        "verify"
+      ],
+      "actual_generation_archives": {
+        "libtrnm_generation_bulk_prepare_v37.a": {
+          "identity": {
+            "bytes": 865202,
+            "sha256": "0e201cb7e4ce69fc6e80406de35009840c6b8615d76e072d5d6282360359fea3"
+          },
+          "ordered_members": [
+            {
+              "bytes": 383488,
+              "name": "g34-fold.o",
+              "sha256": "0b4b272ba6595f995369fda83eaac25645af428895875402fdca04d27bb59e8a"
+            },
+            {
+              "bytes": 481472,
+              "name": "g32-prepare.o",
+              "sha256": "a56ff1fe4ace10ba2314b3162212160a9905f2c867c0c30c042525078d7bcf2b"
+            }
+          ]
+        },
+        "libtrnm_generation_checkpoint_v45.a": {
+          "identity": {
+            "bytes": 236650,
+            "sha256": "21310f67ddc0d519890807c159485723afd229822f13b0edc10afa2c3072f41e"
+          },
+          "ordered_members": [
+            {
+              "bytes": 236488,
+              "name": "checkpoint.o",
+              "sha256": "85cc84ba05c68b388458744f11040836eb165e973303e8443c03e9d3b6991b48"
+            }
+          ]
+        },
+        "libtrnm_generation_dispatch_v40.a": {
+          "identity": {
+            "bytes": 453368,
+            "sha256": "16dcbfc377c03cb97f67f43becaa111e02e423787bdcaa69c9d482dfd79d9f12"
+          },
+          "ordered_members": [
+            {
+              "bytes": 453208,
+              "name": "dispatch.o",
+              "sha256": "9fe0a1a47ee5be5ee49c6f6e6c51d0a32b15fb27f29cb038c1459d5d030183ac"
+            }
+          ]
+        },
+        "libtrnm_generation_local_mutation_v33.a": {
+          "identity": {
+            "bytes": 438854,
+            "sha256": "6405b9a6773db7d3b19c06357c7aa8fcb3a1acb9dc11c654a4aa60a25415ce01"
+          },
+          "ordered_members": [
+            {
+              "bytes": 438696,
+              "name": "mutation.o",
+              "sha256": "c2efe6ceaf4d6a55c6301d202a3e1198b7fb29f0bbda31165dff1918928b34eb"
+            }
+          ]
+        },
+        "libtrnm_generation_payment_v41.a": {
+          "identity": {
+            "bytes": 403430,
+            "sha256": "c2c81251d9596ca79ec3c032d5fee62554bce08168db4d8902f343d185f21d4d"
+          },
+          "ordered_members": [
+            {
+              "bytes": 403272,
+              "name": "payment.o",
+              "sha256": "6b6a76a606ae13b00414daa353bfe11d9a7f2f7ad7b02194967b9ed77b10f3c0"
+            }
+          ]
+        },
+        "libtrnm_generation_readback_v44.a": {
+          "identity": {
+            "bytes": 277968,
+            "sha256": "1e5569b13adf987a42b50feb5cbe52acae6613812d1c23c964cb5b4e33fc4a93"
+          },
+          "ordered_members": [
+            {
+              "bytes": 277808,
+              "name": "readback.o",
+              "sha256": "abbf0b170d10d2d35e9e3c905d23d35b8e75ebf66e849f78883064dc86f20f21"
+            }
+          ]
+        },
+        "libtrnm_generation_recovery_checkpoint_v47.a": {
+          "identity": {
+            "bytes": 35230,
+            "sha256": "cb52d7012e6df6c7d52730ff9ec3b249aaabefb80ef44e3c140a474a115e9c02"
+          },
+          "ordered_members": [
+            {
+              "bytes": 35064,
+              "name": "checkpoint.o",
+              "sha256": "3b0ea81fce4c8a07fba0b2a85d73dfe33a548ed531fca336177c698ce846e9a7"
+            }
+          ]
+        },
+        "libtrnm_generation_recovery_context_v47.a": {
+          "identity": {
+            "bytes": 31442,
+            "sha256": "8e4332c229a151c17f5fefeddcc47c1115341fc93b0aba9986851b86288e6f44"
+          },
+          "ordered_members": [
+            {
+              "bytes": 31280,
+              "name": "context.o",
+              "sha256": "a905f440b260708d0ca0faa6299a1fc61c755f33afb39155856035e8f22db32a"
+            }
+          ]
+        },
+        "libtrnm_generation_reobserve_v43.a": {
+          "identity": {
+            "bytes": 269488,
+            "sha256": "07706b05f13d2c00f4f6251da514da8950de0b74702fd5abfb28970f0c013964"
+          },
+          "ordered_members": [
+            {
+              "bytes": 269328,
+              "name": "reobserve.o",
+              "sha256": "dea3890e87698da51c4f275dc57374a6b1a013256ff9a6d213e1d6e6295c2de2"
+            }
+          ]
+        },
+        "libtrnm_generation_settlement_v42.a": {
+          "identity": {
+            "bytes": 471370,
+            "sha256": "6abb4225c2eaa671be2103f8753ffbf7f38d9de7d11695e06f8b2fea39cb117b"
+          },
+          "ordered_members": [
+            {
+              "bytes": 471208,
+              "name": "settlement.o",
+              "sha256": "f3ce46ec53f7e1fa06b7a8152055751a89ecb498d125bd199d07a506e202504b"
+            }
+          ]
+        },
+        "libtrnm_generation_verify_v39.a": {
+          "identity": {
+            "bytes": 532790,
+            "sha256": "e2cd75a22ab38c276c048de71ae10be2bd75f36ebefc7be292cf8736d8c51e95"
+          },
+          "ordered_members": [
+            {
+              "bytes": 532632,
+              "name": "verify.o",
+              "sha256": "ab3bd866ca3b09b5dbe01c6ca7382d2658b2604a4a472b20619487f82be48f42"
+            }
+          ]
+        }
+      },
+      "cfgs": [],
+      "linked_libs": [
+        "c",
+        "static=trnm_generation_bulk_prepare_v37",
+        "static=trnm_generation_checkpoint_v45",
+        "static=trnm_generation_dispatch_v40",
+        "static=trnm_generation_local_mutation_v33",
+        "static=trnm_generation_payment_v41",
+        "static=trnm_generation_readback_v44",
+        "static=trnm_generation_recovery_checkpoint_v47",
+        "static=trnm_generation_recovery_context_v47",
+        "static=trnm_generation_reobserve_v43",
+        "static=trnm_generation_settlement_v42",
+        "static=trnm_generation_verify_v39"
+      ],
+      "raw_output": {
+        "bytes": 2947,
+        "sha256": "eb0f2a4964915fd721be565abaa8549da19d24d7573132b635c745a3468ad131"
+      }
+    },
+    "trnm-mempool": {
+      "cfgs": [
+        "mempool_qos_hia"
+      ],
+      "linked_libs": [
+        "static=trnm_mempool_qos_selfhost"
+      ],
+      "raw_output": {
+        "bytes": 2855,
+        "sha256": "47215512ca503d5aa976e40eb7f3b1f19e6d76a0433568b343d0fa569d43e5ea"
+      }
+    },
+    "trnm-sqlite-io-boundary": {
+      "cfgs": [
+        "node_init_io_hia",
+        "sqlite_reserve_growth_hia",
+        "trnm_sqlite_layout_witness"
+      ],
+      "linked_libs": [
+        "static=trnm_node_directory_sync_hia_e8b4436305432406",
+        "static=trnm_node_init_io_hia_05d416499f77babc",
+        "static=trnm_sqlite_layout_witness",
+        "static=trnm_sqlite_reserve_growth_selfhost"
+      ],
+      "raw_output": {
+        "bytes": 2281457,
+        "sha256": "9b9c0f6e2c58a79021419c8387ce34596e3d915561b9e6aa6289e1955cd6e51b"
+      }
+    },
+    "trnm-transport": {
+      "cfgs": [
+        "socket_nodelay_hia",
+        "socket_nonblocking_hia",
+        "socket_peer_addr_hia",
+        "socket_timeout_hia",
+        "tcp_frame_hia"
+      ],
+      "linked_libs": [
+        "static=trnm_socket_nodelay_selfhost",
+        "static=trnm_socket_nonblocking_selfhost",
+        "static=trnm_socket_peer_addr_selfhost",
+        "static=trnm_socket_timeout_selfhost",
+        "static=trnm_tcp_frame_selfhost"
+      ],
+      "raw_output": {
+        "bytes": 19964,
+        "sha256": "ac0c4b698b42b22cbf4c7654b5a4bd6ef082be98b5d92004c9acd4246fefc05b"
+      }
+    }
+  },
+  "actual_focused_unit_elf": {
+    "bytes": 721555624,
+    "sha256": "0ebabfa1d06bc17ce02121e1f40318de83cc754b20babf4b153988b4eaa6fb4e"
+  },
+  "actual_installation_receipt": {
+    "bytes": 1852692,
+    "sha256": "c772a0018294a6acc842e3894b08af17869a2a865b10d1c6f3fe90cc89d3eb19"
+  },
+  "actual_original_cpu_diagnostics": [
+    {
+      "active_state_unchanged_on_refusal": null,
+      "actual_cpu_flow_after": {
+        "balance_identity_verified": true,
+        "booked_reservation_ns": 0,
+        "credited_refill_ns": 643310727,
+        "discarded_refill_ns": 16632182,
+        "initial_credit_ns": 2000000000,
+        "live_debited_cpu_ns": 2243364789,
+        "live_owners": 0,
+        "paid_cpu_debit_ns": 2243373777,
+        "remaining_paid_credit_ns": 399936950,
+        "schema": "public-v3-local-actual-cpu-flow-v1",
+        "settled_full_cpu_ns": 2243373777,
+        "settlement_discard_ns": 0,
+        "settlement_residual_cpu_ns": 8988,
+        "stored_credit_ns": 399936950,
+        "unsettled_known_live_cpu_ns": 0
+      },
+      "authenticated_backend": true,
+      "cpu_budget_after": {
+        "accounting_unavailable": false,
+        "burst_ns": 2000000000,
+        "in_flight": 0,
+        "refill_ns_per_second": 250000000,
+        "schema": "public-v3-local-stored-cpu-budget-v1",
+        "start_reserve_ns": 100000000,
+        "stored_credit_ns": 399936950,
+        "worker_limit": 2
+      },
+      "cpu_budget_before": {
+        "accounting_unavailable": false,
+        "burst_ns": 2000000000,
+        "in_flight": 0,
+        "refill_ns_per_second": 250000000,
+        "schema": "public-v3-local-stored-cpu-budget-v1",
+        "start_reserve_ns": 100000000,
+        "stored_credit_ns": 2000000000,
+        "worker_limit": 2
+      },
+      "dispatch_elapsed_ns": "2639424486",
+      "original_dispatch_result": {
+        "Ok": "ok"
+      },
+      "original_native_result": {
+        "Ok": "ok"
+      },
+      "refusal_readback_error": null
+    }
+  ],
+  "actual_original_test_summaries": [
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "1728"
+    ]
+  ],
+  "actual_profile_contract": {
+    "bytes": 2185,
+    "sha256": "807e6a6525ec91fefe368c21cb86420794aa2e6b1456e2232bd21bb33a6f916d"
+  },
+  "actual_provider_receipt_identity": {
+    "bytes": 2996,
+    "sha256": "019b5c539bf7b0a1d3036c9bedd0377b04d4b363fad6d3a23c03aa7b52503295"
+  },
+  "actual_six_publication": {
+    "node_directory_sync_binding.rs": {
+      "bytes": 678213,
+      "sha256": "73d2f460481af58c6cccc52b748111d1551a56286a46798b92e82aad161aa4c3"
+    },
+    "node_directory_sync_selfhost.hex": {
+      "bytes": 55697,
+      "sha256": "1b1b65eaf5433eb12bc1065d7e64c72137fa47f72c73867ee78d12c87ff1acfa"
+    },
+    "node_directory_sync_selfhost.manifest.json": {
+      "bytes": 704091,
+      "sha256": "195847d91d98ee8267d93c5e3182715da221bdcbde6894a8e725d59581deb54c"
+    },
+    "node_init_io_binding.rs": {
+      "bytes": 678294,
+      "sha256": "f1e29d4ebd8d147b5cf4fe1d531d4cbcc83ff3c52d92c09ebb49a8f183c55ddd"
+    },
+    "node_init_io_selfhost.hex": {
+      "bytes": 193809,
+      "sha256": "bd244df5ac7223c0012bec556a50fcab43e8744465b70657ef125ac0debe2e5b"
+    },
+    "node_init_io_selfhost.manifest.json": {
+      "bytes": 4770737,
+      "sha256": "b4f99354721e2c0f21b47a58f45e401f04ea7518960b18c74055e7fdc5da333d"
+    }
+  },
+  "actual_source_elf_provider_interval_unchanged": true,
+  "actual_source_map_sha256": "130c3d26f947d55573b60491ab3dd8ea7cd67d64155ba2c351221f6fc6a1510e",
+  "actual_static_pq_provider": {
+    "actual_raw_output": {
+      "bytes": 5269,
+      "sha256": "c8b61a9361ba78dae2a5def971423ebd326fd91e694a8cbd98749b8aa1bacc98"
+    },
+    "linked_libs": [
+      "static=crypto",
+      "static=ssl"
+    ]
+  },
+  "actual_terminal_focused_receipt": {
+    "bytes": 15474,
+    "sha256": "50cdfd8d4f3328f964404b61e737738a899a35aa433c52137eb8fb83222de824"
+  },
+  "current_independent_source": {
+    "bytes": 290541890,
+    "canonical_map_sha256": "783faca6dde1b6cd002855757094702dd1ca3fcc2f284ff84b5719c02ff77746",
+    "files": 11570,
+    "mode_counts": {
+      "0600": 11379,
+      "0644": 180,
+      "0700": 11
+    }
+  },
+  "held_fixture_restore_count": 0,
+  "held_literal_concat_not_retrieved_count": 2,
+  "historical_failure_preserved": {
+    "prior_historical_R3_selected_supplementary_actual_result": "CPU_BUDGET_REFUSAL",
+    "remaining_paid_credit_ns": -67382677,
+    "scope": "Prior separate original feature and source interval; not the same current combined role or a paired causal performance trial. Original failure evidence remains unchanged.",
+    "settled_full_cpu_ns": 2729275677
+  },
+  "production_activation": false,
+  "schema": "trnm.node.v9.current-selected-auth-supplementary-qualification.v1",
+  "scope": "Actual exact current V9 installed source plus one exact tracked public generation authoring source, all declared Node features, actual original selected supplementary test with unchanged paid CPU/scheduling authority. One targeted test passed, paid CPU balance verified and nonnegative remaining credit. Whole ordinary selected and default original rosters, independent History availability failures, W1 integrity test and hosted/production qualification remain separate. No broad CPU performance/causal claim or whole-chain migration claim.",
+  "source_bound_current_inputs": {
+    "hia/platform/model_state_owner/authoring/structured_ssa.py": {
+      "bytes": 12447,
+      "sha256": "5cb44fcfe32421d6e1946bdd8938c71d0fb265e4f2d70df8e9b30c411160194e"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs": {
+      "bytes": 117001,
+      "sha256": "06aad9bee19fee2eb5d1f69f76c6481a43c2ec2a74e2fe174aed9be2396f7537"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/detached_admission/tests.rs": {
+      "bytes": 59614,
+      "sha256": "81c75a187a135f38ed0f04fa03a8be79866baff0f6ded45f364cd8434857dbcb"
+    }
+  },
+  "status": "PASS_CURRENT_EXACT_SELECTED_AUTH_SUPPLEMENTARY",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}
