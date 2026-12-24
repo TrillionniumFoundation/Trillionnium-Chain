@@ -1,0 +1,177 @@
+{
+  "altered_export_control": {
+    "catalogue": {
+      "after": {
+        "confirmed": 0,
+        "exports": 0,
+        "intents": 1,
+        "native_log_bytes": 0
+      },
+      "before": {
+        "confirmed": 0,
+        "exports": 0,
+        "intents": 1,
+        "native_log_bytes": 0
+      },
+      "files_unchanged": true,
+      "refused": "ValueError"
+    },
+    "original": {
+      "after": {
+        "confirmed": 0,
+        "exports": 1,
+        "intents": 1,
+        "native_log_bytes": 1461
+      },
+      "before": {
+        "confirmed": 0,
+        "exports": 0,
+        "intents": 1,
+        "native_log_bytes": 0
+      },
+      "files_unchanged": false,
+      "refused": "NativeRefusal"
+    }
+  },
+  "conflicts": {
+    "changed_precommitment": "wrong precommitted export",
+    "legacy_enrollment": "wrong witness catalogue or profile",
+    "newer_export": "ordinary head not allowed by witness",
+    "old_export": "neither journal verified",
+    "restored": "original-retried"
+  },
+  "inventory": "c1372f7ae5689aeae4ce79c812f078456ba6a1b4fa43131f7f25a37c54481e8e",
+  "runs": [
+    {
+      "after_unknown": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 3,
+        "native_log_bytes": 4383
+      },
+      "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+      "checkpoint": "116347c814d22e129db52d624dd14de92a3f1c90b368cbddbc0c5728b6995a46",
+      "concurrent_routes": [
+        "already-confirmed",
+        "target-verified"
+      ],
+      "exposed": 423,
+      "final": {
+        "confirmed": 7,
+        "exports": 7,
+        "intents": 7,
+        "native_log_bytes": 10227
+      },
+      "first_joint_group": null,
+      "mode": "fixed-order",
+      "recovered": [
+        [
+          "after-intent",
+          "original-retried"
+        ],
+        [
+          "exit-after-export",
+          "target-verified"
+        ]
+      ],
+      "rights": {
+        "adoption_authorized": false,
+        "consensus_work_admitted": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "independence_authenticated": false,
+        "production_activation": false,
+        "reward_authorized": false,
+        "source_truth_authenticated": false
+      },
+      "spent": 1,
+      "terminal": "ruled_out",
+      "unchanged_refusals": {
+        "alias": "alias or contradictory lineage",
+        "archive": "exposed origin",
+        "group": "exposed origin",
+        "legacy": "witness enrollment",
+        "missing_state": "FileNotFoundError",
+        "new_pin": "wrong witness catalogue or profile",
+        "nonce": "outcome or draw mismatch",
+        "old_head": "stale witness request",
+        "pending_exposed_origin": "exposed origin",
+        "pending_id": "exact pending request required",
+        "pending_order": "exact pending request required",
+        "reused_id": "request ID reused with different content",
+        "telecom": "exposed origin",
+        "unregistered_manifest": "source not registered",
+        "unregistered_training": "source not registered",
+        "wrong_rows": "different issuer catalogue"
+      }
+    },
+    {
+      "after_unknown": {
+        "confirmed": 2,
+        "exports": 2,
+        "intents": 3,
+        "native_log_bytes": 4383
+      },
+      "catalogue": "5899b8ff4708d53deddb91174bba9a903f2723b42a6fa9d6be8331e200d240b1",
+      "checkpoint": "93d3f32f0d7f8f7f41854d11a24ced66f19674284b12188d2c055885faeb0f44",
+      "concurrent_routes": [
+        "already-confirmed",
+        "target-verified"
+      ],
+      "exposed": 423,
+      "final": {
+        "confirmed": 7,
+        "exports": 7,
+        "intents": 7,
+        "native_log_bytes": 10227
+      },
+      "first_joint_group": 14,
+      "mode": "uniform-without-replacement",
+      "recovered": [
+        [
+          "after-intent",
+          "original-retried"
+        ],
+        [
+          "exit-after-export",
+          "target-verified"
+        ]
+      ],
+      "rights": {
+        "adoption_authorized": false,
+        "consensus_work_admitted": false,
+        "credit_authorized": false,
+        "disclosure_authorized": false,
+        "execution_authenticated": false,
+        "independence_authenticated": false,
+        "production_activation": false,
+        "reward_authorized": false,
+        "source_truth_authenticated": false
+      },
+      "spent": 1,
+      "terminal": "ruled_out",
+      "unchanged_refusals": {
+        "alias": "alias or contradictory lineage",
+        "archive": "exposed origin",
+        "group": "exposed origin",
+        "legacy": "witness enrollment",
+        "missing_state": "FileNotFoundError",
+        "new_pin": "wrong witness catalogue or profile",
+        "next_draw": "independent draw head required",
+        "no_draw": "independent draw head required",
+        "nonce": "outcome or draw mismatch",
+        "old_head": "stale witness request",
+        "pending_exposed_origin": "exposed origin",
+        "pending_id": "exact pending request required",
+        "pending_order": "exact pending request required",
+        "reused_id": "request ID reused with different content",
+        "telecom": "exposed origin",
+        "unregistered_manifest": "source not registered",
+        "unregistered_training": "source not registered",
+        "wrong_rows": "different issuer catalogue"
+      }
+    }
+  ],
+  "schema": "trajectory-useful-learning/finite-research-origin-witness-v1"
+}
