@@ -1,0 +1,5 @@
+  ext_read_index:usize = int.cast(ext_read_at) {"mode":"wrap"}
+  ext_write_index:usize = int.cast(ext_write_at) {"mode":"wrap"}
+  ext_copy_count:usize = int.cast(ext_take) {"mode":"wrap"}
+  _ = buffer.copy_range(ext_state,ext_input,ext_write_index,ext_read_index,ext_copy_count)
+  jump batch_publish(ext_input,ext_start,ext_length,ext_state,ext_done,ext_total,ext_pending,ext_take)

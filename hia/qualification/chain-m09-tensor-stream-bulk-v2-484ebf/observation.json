@@ -1,0 +1,240 @@
+{
+  "current_additive_source_files": {
+    "hia/src/data_availability/cell_tensor_stream_readback_bulk_v2.hepta": {
+      "bytes": 116071,
+      "sha256": "0fcaaf2d97238178d86fa9e37cae18a4ef8857c6eefc20793598a618e4461c52"
+    },
+    "hia/tests/benchmark_da_cell_tensor_stream_bulk_v2.py": {
+      "bytes": 4404,
+      "sha256": "30fc2d876efeb60e14f751062acacef3cfbf88b6525f338f0967c5e3cf997530"
+    },
+    "hia/tests/fixtures/cell_tensor_stream_readback_bulk_v2_copy.hepta.txt": {
+      "bytes": 382,
+      "sha256": "ed62dd9962d6b8c9ccaafb31b73f06a7aa6d3aa65fdf80c33f0d92136112940e"
+    },
+    "hia/tests/tensor_stream_readback_bulk_v2.py": {
+      "bytes": 2769,
+      "sha256": "c40af074d21cc32d4b3b51884a1ab98320444ac9928c287938fd443f7695a077"
+    },
+    "hia/tests/test_da_cell_tensor_stream_readback_bulk_v2.py": {
+      "bytes": 7833,
+      "sha256": "4e6ce482c288d676007d6058c9fc9143f85813386cad57b68557bdeb295e6c4f"
+    }
+  },
+  "evidence_identities": {
+    "batched_current_benchmark_stdout": {
+      "bytes": 3104,
+      "sha256": "a68c7b292754bb59bdb1112be71f7e8d28ead744c4c7add64545a1b3c9670551"
+    },
+    "bulk_current_benchmark_stdout": {
+      "bytes": 3838,
+      "sha256": "207fe1b60078b32404428b93802195850c597df43786c4aea6dc5d9fc6616965"
+    },
+    "final_actual_result": {
+      "bytes": 12667,
+      "sha256": "43b308f8c82ae127bb523b40add283713de472e041303af191e4fcec2a3ef0a6"
+    },
+    "original_layout_raw_stderr": {
+      "bytes": 560,
+      "sha256": "22a55ea182eab0c334db14dd58a3d6f597b51fb5eaac2f02cd124537c7c12289"
+    },
+    "prepare": {
+      "bytes": 570660,
+      "sha256": "96b5561ab0592d68006a8426d976c5fce0bcb8083b7ffee3ee5d397b0df86a46"
+    },
+    "state_parity_raw_stderr": {
+      "bytes": 320,
+      "sha256": "fcd454db31a5b3f89737959475ac69033228d68eba644d9edbeed362e32cc982"
+    }
+  },
+  "full64GiB_read_qualified": false,
+  "functional": {
+    "complete_private_state_parity": {
+      "actual_calls": 416,
+      "actual_test_pass": true,
+      "old_new_full_byte_comparisons": 208,
+      "segmentation_cases_per_backend": 10,
+      "state_bytes": 1247,
+      "wall_seconds": 44.726
+    },
+    "original_private_layout": {
+      "actual_native_calls": 160,
+      "actual_test_pass": true,
+      "calls_per_backend": 80,
+      "original_good_layout_and_altered_payload_refusal_preserved": true,
+      "retained_native_source_readback_guards_pass": true,
+      "retained_nonfatal_checkout_metadata_warning": "Two local Git alternate-object nesting warnings were emitted during original source readback; exact tracked source-copy checks and actual original private fixture completed, test exit zero. Raw log identity retained without host paths.",
+      "wall_seconds": 153.573
+    }
+  },
+  "native_tensor_owner_qualified": false,
+  "ordinary_caller_added": false,
+  "paired_cost": {
+    "actual_bulk_v2_artifact_sha256": {
+      "direct": "7ceda55a8422d9856c2b68bbf81e2b2f30ef558939b534cec5394b7a7850aad2",
+      "selfhost": "4d54a36a6f678da08eb0a084131a108fd6f9155d9cef5d04cb9e825c14e5636f"
+    },
+    "actual_full_digest_match": true,
+    "actual_previously_qualified_batched_artifact_sha256": {
+      "direct": "e94827a5a452c9affb2f547d4233b90512a6dbb8943fdc1f1f5454a9dc9d1ec9",
+      "selfhost": "c53df2e457b676198b91ddae13df89f2e7f4939227756a136980dddad866f961"
+    },
+    "bulk_v2_core_sha256": "078176e011183c423e9ce002dee7314366ddb8e87f9ecb730760b2da0c1cad38",
+    "bulk_v2_p50_speedup_vs_previous_batched": {
+      "direct_native": 1.2413721601250483,
+      "selfhost_native": 1.2612129689536948
+    },
+    "current_same_cohort_batched_cost": {
+      "direct_native": {
+        "max_ns": 1074025469,
+        "min_ns": 892354475,
+        "p50_ns": 969575548,
+        "p50_ratio_vs_original": 38.082285026147865,
+        "p95_ns": 1074025469
+      },
+      "rust_sha2_asm": {
+        "max_ns": 26244540,
+        "min_ns": 23516321,
+        "p50_ns": 25460015,
+        "p50_ratio_vs_original": 1.0,
+        "p95_ns": 26244540
+      },
+      "selfhost_native": {
+        "max_ns": 1016456004,
+        "min_ns": 865344590,
+        "p50_ns": 927521171,
+        "p50_ratio_vs_original": 36.430503713371735,
+        "p95_ns": 1016456004
+      }
+    },
+    "current_same_cohort_bulk_cost": {
+      "direct_native": {
+        "max_ns": 791505225,
+        "min_ns": 776312803,
+        "p50_ns": 781051468,
+        "p50_ratio_vs_original": 33.775443990252555,
+        "p95_ns": 791505225
+      },
+      "rust_sha2_asm": {
+        "max_ns": 23524252,
+        "min_ns": 22960032,
+        "p50_ns": 23124832,
+        "p50_ratio_vs_original": 1.0,
+        "p95_ns": 23524252
+      },
+      "selfhost_native": {
+        "max_ns": 739632196,
+        "min_ns": 729518895,
+        "p50_ns": 735419944,
+        "p50_ratio_vs_original": 31.80217456282493,
+        "p95_ns": 739632196
+      }
+    },
+    "header_bytes": 118,
+    "interpretation": "Only the staging copy loop changed; observed additional median speedup 1.24x/1.26x relative to the preceding batched candidate. Current Direct/Selfhost still about 33.8x/31.8x slower than paired original Rust. Compression-only time cannot be separately identified from these whole-path measurements.",
+    "old_batched_core_sha256": "f4a285fae8f1477ddca56a4fd8e6b646a1251718451ef93360a92569df7e903b",
+    "one_cpu_affinity_both_benchmarks": true,
+    "repetitions_per_arm": 15,
+    "same_original_rust_binary_sha256": "38ea0571ababa248bf8a08ae92df825395ba72e6fcb783f4e3217ca7bf27ccb6",
+    "same_original_rust_source_sha256": "849f04552d5b3df192719b5106882d937edd985a00f1d13724f762f2ba32acfe",
+    "same_projected_dependency_lock_sha256": "ecf8d0fa7038133cdf2df9aa6c069126b9303d1e54975c495661f8ea50bab9b5",
+    "same_public_payload": {
+      "bytes": 4194446,
+      "sha256": "217ab45e36e594f62be37b105972cc2ea0c8f29646eed637f23efafaaf022ed6"
+    },
+    "update_calls": 67
+  },
+  "performance_acceptance": false,
+  "production_activation": false,
+  "published_original_source_parent": "484ebfcd1767c15a9bea4c03603d589003f7e8c9",
+  "required_retained_batched_v1": {
+    "actual_prior_qualification": {
+      "bytes": 10461,
+      "sha256": "16b40a7c0448e54563c702be09a39d42e8a7cfe62324177b6849818180153fca"
+    },
+    "observation": {
+      "bytes": 8107,
+      "path": "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json",
+      "sha256": "3faea49eee68bc81579c7fe4135e835391610279406d59177b8fbb87f44edc71"
+    },
+    "retained_full_source": {
+      "bytes": 117080,
+      "sha256": "aaa61590b4a2265c89b17a641c1c2816cdeddb8b722518eed99a5453c5c9c5c7"
+    },
+    "source_files": {
+      "hia/src/data_availability/cell_tensor_stream_readback_batched_v1.hepta": {
+        "bytes": 117080,
+        "sha256": "aaa61590b4a2265c89b17a641c1c2816cdeddb8b722518eed99a5453c5c9c5c7"
+      },
+      "hia/tests/benchmark_da_cell_tensor_stream_batched_v1.py": {
+        "bytes": 4413,
+        "sha256": "06a008d3d8f1e1fd7bf9e853b50a4d5ceb458ba36fbcb1ae93aa1be1917664c0"
+      },
+      "hia/tests/fixtures/cell_tensor_stream_readback_batched_v1_tail.hepta.txt": {
+        "bytes": 4383,
+        "sha256": "4ef5489c33259a93d376ab725c79d840f521fde24245fda428c489c58853c5ef"
+      },
+      "hia/tests/tensor_stream_readback_batched_v1.py": {
+        "bytes": 2684,
+        "sha256": "319c8fcfe9bb4f45a36970f514e4adbefe9a25de702e9f93d3ee625b6bfe0c2e"
+      },
+      "hia/tests/test_da_cell_tensor_stream_readback_batched_v1.py": {
+        "bytes": 7831,
+        "sha256": "60d02bd9917ffc6da2d64870a85df5e98150427c47b5ec6500990b436294ec24"
+      }
+    }
+  },
+  "retirement_accepted": false,
+  "reviewed_primitive_generic_public_witness": {
+    "actual_generic_calls": 132,
+    "actual_proof": {
+      "bytes": 6608,
+      "sha256": "825d50883d7c3dc6284c12cb637a322132b95955d5bc2bef022058dcdceff297"
+    },
+    "direct_generic_lowering": "standard memcpy relocation",
+    "exact_current_pinned_compiler": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "no_generic_transfer_timing_claim": true,
+    "sanitized_capability_observation": {
+      "bytes": 6785,
+      "sha256": "164e7570776df5d39d05b3a2ba9155ae3a04efe583162f9090c565d9c36fa0d5"
+    },
+    "selfhost_generic_lowering": "rep movsb, no undefined symbols or relocations"
+  },
+  "schema": "trnm.hia.m09.tensor-stream-bulk-v2-standalone-qualification.v1",
+  "selected_default_activation": false,
+  "source_transformation": {
+    "all_2993_retained_input_and_new_source_identities_before_after_exact": true,
+    "current_full_source": {
+      "bytes": 116071,
+      "sha256": "0fcaaf2d97238178d86fa9e37cae18a4ef8857c6eefc20793598a618e4461c52"
+    },
+    "current_reviewed_copy_fragment": {
+      "bytes": 382,
+      "sha256": "ed62dd9962d6b8c9ccaafb31b73f06a7aa6d3aa65fdf80c33f0d92136112940e"
+    },
+    "existing_original_preflight_and_compression_rounds_init_final_counter_publication_byte_identical": true,
+    "global_components_unchanged": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "previous_copy_loop": {
+      "bytes": 1388,
+      "sha256": "ee16a51972eff48c93a69aefd21802da894bc14dd77e7d59df80bc2217e7e88b"
+    },
+    "proof": "Each admitted update already establishes its full input extent, cumulative byte bound, pending count and active state. The prior batch chooses take=min(remaining,64-pending), so source_start+done+take lies within the admitted read buffer and 1104+pending+take is at most 1168 within the admitted state buffer. The readbuf and mutbuf are distinct capability roots and the existing borrowed ABI supplies live disjoint buffers. The reviewed checked offset copy substitutes exactly the prior scalar copy loop, then enters the same batch_publish block.",
+    "shared_sha_source_unchanged": {
+      "bytes": 115632,
+      "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+    },
+    "unchanged_counter_and_compression_suffix": {
+      "bytes": 1706,
+      "sha256": "f64374993b2a8353c39cc45df4227e4c0e759f7d7d40ca04309ba9cebdb5b962"
+    },
+    "workspace_lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "status": "STANDALONE_FUNCTIONAL_PASS_PERFORMANCE_HOLD",
+  "whole_chain_native": false
+}
