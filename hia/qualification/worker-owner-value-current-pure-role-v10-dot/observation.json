@@ -1,0 +1,274 @@
+{
+  "actual_pure_current_role": {
+    "current_rust_oracle_receipt": {
+      "bytes": 1055,
+      "sha256": "acb5915917c98421bbe391da2770edf5e5fb713e398e30d6f3065d606948a78e"
+    },
+    "fixture_count": 28,
+    "invalid_fixture_count": 15,
+    "native_backend_comparisons": 56,
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 1772,
+      "sha256": "fc16c27c8ccce6d4adf5c50d290de2754e33e53b2d45a17923098fcfa60f5821"
+    },
+    "valid_fixture_count": 13
+  },
+  "actual_roles": {
+    "history_line_value": {
+      "actual_rust_results_identity": {
+        "bytes": 109,
+        "sha256": "3a6861f83757f647635f4a9aa614acd53318e412f2f56671d20068aafeb53a9f"
+      },
+      "backends": {
+        "direct": {
+          "actual_native_library": {
+            "bytes": 179632,
+            "sha256": "4c220278181da9e7ff24ef195b1e24e243a7d0fd336faf030eafc4e277645a02"
+          },
+          "passed": 10,
+          "result_identity": {
+            "bytes": 387,
+            "sha256": "b936806408fc7810425db4cce692e0997c7c13bb5acf3a8f87ad703db238d34a"
+          }
+        },
+        "selfhost": {
+          "actual_native_library": {
+            "bytes": 168808,
+            "sha256": "153081fff0eb6f2b01bf7f816ff4bc793a542d666d536ae873cc4022bcf6507c"
+          },
+          "passed": 10,
+          "result_identity": {
+            "bytes": 387,
+            "sha256": "b936806408fc7810425db4cce692e0997c7c13bb5acf3a8f87ad703db238d34a"
+          }
+        }
+      },
+      "fixture_count": 10,
+      "fixture_identity": {
+        "bytes": 335,
+        "sha256": "affec8b9ecb02d300455f2a3e5fd65dc1fd88be337adb207de2398862cde7030"
+      },
+      "invalid": 5,
+      "valid": 5
+    },
+    "proposed_line_value": {
+      "actual_rust_results_identity": {
+        "bytes": 199,
+        "sha256": "3620e8fcb77c246d3ea4a504e8925a9f01893a6c39d7682e31201268c35f6281"
+      },
+      "backends": {
+        "direct": {
+          "actual_native_library": {
+            "bytes": 179632,
+            "sha256": "4c220278181da9e7ff24ef195b1e24e243a7d0fd336faf030eafc4e277645a02"
+          },
+          "passed": 18,
+          "result_identity": {
+            "bytes": 701,
+            "sha256": "635e14d7414171357bce7edb2bd44045cbd1aa12944f22ff881e57681e024229"
+          }
+        },
+        "selfhost": {
+          "actual_native_library": {
+            "bytes": 168808,
+            "sha256": "153081fff0eb6f2b01bf7f816ff4bc793a542d666d536ae873cc4022bcf6507c"
+          },
+          "passed": 18,
+          "result_identity": {
+            "bytes": 701,
+            "sha256": "635e14d7414171357bce7edb2bd44045cbd1aa12944f22ff881e57681e024229"
+          }
+        }
+      },
+      "fixture_count": 18,
+      "fixture_identity": {
+        "bytes": 453,
+        "sha256": "48eb55afa4015fb271bbb76b6bf8516c34e834f09987cae6008aa084b82e1313"
+      },
+      "invalid": 10,
+      "valid": 8
+    }
+  },
+  "actual_source_controls": {
+    "passed": 2,
+    "stderr": {
+      "bytes": 100,
+      "sha256": "7a717fbf2d91c1fa83bcaa8465c603f249a8d2ca4322ffd532f03819ca3130fe"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "authority": "HOLD_SELECTED_OWNER_AND_CLI",
+  "current_scope_identity": {
+    "bytes": 11751,
+    "sha256": "795356712df923702aff5ebf48ace65f5cf5206bdc9168d69b792c5da01e3d54"
+  },
+  "current_source_patch": {
+    "bytes": 26079,
+    "sha256": "57005491e03477c5e9f892c948571bb25884012c3254e320b2c5cddabe73baac"
+  },
+  "current_source_scope": {
+    "authority": "HOLD_SELECTED_OWNER_AND_CLI",
+    "exact_source_pins": {
+      "hia/components.json": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/platform/node_initialization_successor_v8/scope.json": {
+        "bytes": 144855,
+        "sha256": "1a33b86861f39b43aa36c06a4f4f7df561007f406613703c10457e9c8660c832"
+      },
+      "hia/platform/worker_decisions/audit_journal_framing_current_v5_binding.json": {
+        "bytes": 197,
+        "sha256": "6786347cec532d95efe69015cbfb0236da7f682d75880f4d2ca1f0064d2a7e63"
+      },
+      "hia/platform/worker_decisions/audit_journal_framing_current_v5_sources.json": {
+        "bytes": 373396,
+        "sha256": "61b82eccbbd59f94130cf6058de48e2beb647622a69686803a23263284fa6e66"
+      },
+      "hia/platform/worker_journal_append/abi.json": {
+        "bytes": 2537,
+        "sha256": "31e56084d768b91916ccdd8904be4ee6b0acbb9300760951ebc6c3fde5d99f72"
+      },
+      "hia/platform/worker_journal_value_validate_current_v2/compose.py": {
+        "bytes": 2404,
+        "sha256": "3f1333d6558dec00e2ee2b13cf6fbf23901f57694a7dfca2b6b5719f407adf0b"
+      },
+      "hia/platform/worker_journal_value_validate_current_v2/composed.hepta": {
+        "bytes": 134344,
+        "sha256": "b1d82eb7d47ef86f9cc4f18121ee9e2f8ea18e86c5e39d64ac61a1ac58a7a19a"
+      },
+      "hia/qualification/node-init-successor-rebind-v9-20261224-dot/report.json": {
+        "bytes": 11490,
+        "sha256": "ab959adf89c1918d4a8408663193f0e15f95bcd578aaaf5a23d1f217e0e25675"
+      },
+      "hia/qualification/worker-current-external-static-eight-roles-v9-dot/observation.json": {
+        "bytes": 203185,
+        "sha256": "106523baeeed1be40e59ec1f38733530203d67c8a272b7630057c2c24987c8ef"
+      },
+      "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json": {
+        "bytes": 1426,
+        "sha256": "5525b141c8e6945a1c22aee2a7ac20fcf38090d00d2c5243325de62453a3dfae"
+      },
+      "hia/qualification/worker-journal-value-serde157-current-v2/observation.json": {
+        "bytes": 5081,
+        "sha256": "2104a2588a6697a61d24d558b5767a5c0e64f154026f9e2e2d3a4fec8d5cf641"
+      },
+      "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json": {
+        "bytes": 75687,
+        "sha256": "e9e683cd62263cb03e2e3d35a22f67645274ccdfc591e2e3c368fc6a1724a94c"
+      },
+      "hia/src/worker_agent/journal_value_validate.hepta": {
+        "bytes": 40368,
+        "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+      },
+      "hia/src/worker_agent/journal_value_validate_current_v2.hepta": {
+        "bytes": 48227,
+        "sha256": "6ff335f5cf2a05499d550d0ebed612127500b51dfd5fbdbf505cc06a87ebacab"
+      },
+      "hia/tests/native_support.py": {
+        "bytes": 11826,
+        "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+      },
+      "hia/tests/test_worker_journal_value_validate.py": {
+        "bytes": 18898,
+        "sha256": "5f84722637d7ac0ea3c1057bbb5c04dffecb84e0e3a2d1d37069473dd247336d"
+      },
+      "hia/tests/test_worker_journal_value_validate_current_v2.py": {
+        "bytes": 7664,
+        "sha256": "a61231a0bee0e7b517939f8c72b1c0991d77cb4c06eeaad221624e3b6e1f1ced"
+      },
+      "hia/toolchain.lock.json": {
+        "bytes": 221,
+        "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+      },
+      "hia/tools/toolchain.py": {
+        "bytes": 14370,
+        "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+      },
+      "rust-toolchain.toml": {
+        "bytes": 86,
+        "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      },
+      "trillionnium/crates/trnm-worker-agent/src/worker_journal.rs": {
+        "bytes": 58857,
+        "sha256": "2295c6cc277365b04a67c67642097c532dd547b579a615fbe75f96c5c9bf7621"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_binding.rs": {
+        "bytes": 78780,
+        "sha256": "e41b89fa86131a4758a09b4e774580eac3ba7eaa5a9990fc1e89f85230a29c53"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_selfhost.hex": {
+        "bytes": 594695,
+        "sha256": "f8e28d4fbd25ac3179643ff3ce16b4c182d5b632332b6ee1f21a2be0ad8ae99c"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/ack_append_source.json": {
+        "bytes": 104108,
+        "sha256": "4331a8af9e0611300a2ddfd53089e5df2a9ea845ba7274b8155f4f7935dad9e2"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_binding.rs": {
+        "bytes": 83155,
+        "sha256": "7805c5beae5bc8e133c06a6874fa6ab33420d2bc243fb3fc93f1e65a034b730c"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_selfhost.hex": {
+        "bytes": 177248,
+        "sha256": "342b4fff55b339f2e65db6ecc67f7ce5c06ccb2d2ffd4a51897316806552b7c9"
+      },
+      "trillionnium/crates/trnm-worker-task-state-boundary/native/current_profiles_v6/log_append_source.json": {
+        "bytes": 105473,
+        "sha256": "d142f5607d1a39f5f892982962675e7222727369abc9713455651ea8f14b13bb"
+      }
+    },
+    "historical_cli_current_drift": {
+      "trillionnium/Cargo.lock": {
+        "current": {
+          "bytes": 42774,
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        "historical": {
+          "bytes": 42774,
+          "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+        }
+      }
+    },
+    "historical_cli_source_count": 1197,
+    "ordinary_cli_current_qualified": false,
+    "selected_owner_qualified": false,
+    "status": "PASS_CURRENT_PURE_VALUE_SOURCE_SCOPE_ONLY"
+  },
+  "ordinary_cli_current_qualified": false,
+  "production_activation": false,
+  "retained_standard_four_static_refusal": {
+    "actual_result": {
+      "bytes": 379,
+      "sha256": "8c6414068051212cada7c1823372b362e20844be3120d325d111179ae1a78bb5"
+    },
+    "scope": "Prior canonical fd0842 standard external static attempt refused before first role publication; no selected owner/guard/locking change or diagnostic reroute",
+    "status": "HOLD_NO_FOUR_ROLE_PUBLICATION",
+    "stderr": {
+      "bytes": 1969,
+      "sha256": "fec8e176747e25aef81d4f3100486505961370b6baf40a5f940e9c49e3c2916f"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "retirement_accepted": false,
+  "schema": "trnm.worker-owner-value-current-pure-leaf-observation.v1",
+  "selected_owner_executed": false,
+  "selected_owner_qualified": false,
+  "source_readback": true,
+  "status": "PASS_CURRENT_PURE_OWNER_FACING_VALUE_LEAF_ONLY",
+  "transaction_or_ownership_semantics_changed": false
+}
