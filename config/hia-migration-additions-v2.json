@@ -31,7 +31,9 @@
       "hia/artifacts/bench-profile-three-cost-v1/observation.json",
       "hia/artifacts/bench-profile-three-cost-v1/cost.json",
       "hia/qualification/m17-fixed4-fast-scalar-v11-dot/observation.json",
-      "hia/tests/test_bench_fixed4_fast_scalar_current_v1.py"
+      "hia/tests/test_bench_fixed4_fast_scalar_current_v1.py",
+      "hia/qualification/m17-report-bridge-copy-elision-r2-dot/observation.json",
+      "hia/qualification/m17-report-copy-loop-r3-direct-matched-dot/observation.json"
     ],
     "worker-agent/journal-stream-validate": [
       "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json"
@@ -3891,6 +3893,50 @@
         "hia/qualification/m12-development-payment-report-consumer-v1-20261224/observation.json"
       ],
       "scope": "Exact pure read-only seven-field historical payment report JSON serialization from original typed observation, current locked Rust original direct witness and 100 Direct/Selfhost comparisons. No inverse decoder, payment or authority, no actual owner/default selection, original checked journal and enclosing Node demand evidence report unchanged. Explicit development-only typed callback on an already validated immutable evidence value preserves original complete report and null absence; direct and selfhost selected byte projection is accepted only when exactly matching original compact serde JSON, with seven refusal controls and unchanged original report/evidence checkpoint. No fallback, Node outer/default switch, settlement mutation or new authority.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "types/task-metadata-compatibility-report-v1",
+      "sources": [
+        "hia/src/types/task_metadata_compatibility_report_v1.hepta"
+      ],
+      "tests": [
+        "hia/tests/rust_task_metadata_compatibility_report_v1_reference.rs",
+        "hia/tests/test_task_metadata_compatibility_report_v1.py",
+        "hia/qualification/m00-task-metadata-compatibility-report-current-v1-20261224/observation.json"
+      ],
+      "scope": "Native typed per-atom state/presence report classification computes legacy payload shape, canonical core, independent metering and inline/fallback settlement completeness, runtime and governance-upgrade diagnostics and exact ordered findings. Actual original public metadata report 326 typed rows / 2054 Direct-Selfhost observations. Original typed atom canonicality remains, no external caller/default/governance authority.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "consensus/growth-mandatory-capacity-report-v1",
+      "sources": [
+        "hia/src/consensus/growth_mandatory_capacity_report_v1.hepta"
+      ],
+      "tests": [
+        "hia/tests/rust_growth_mandatory_capacity_report_v1_reference.rs",
+        "hia/tests/test_growth_mandatory_capacity_report_v1.py",
+        "hia/qualification/growth-mandatory-capacity-report-current-v1-20261224/observation.json"
+      ],
+      "scope": "Pure read-only growth-status report counts/intersection/due-height projection from original guarded typed owner indexes and rows. Exact current original mandatory_capacity body with projected height/State type and actual original mandatory_owners; 65 original reports and 418 Direct/Selfhost observations, full typed extent synthetic. No actual Node CLI, checked snapshot, owner selection, custody, monetary operation, admission authority or default selection.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "data-availability/cell-tensor-stream-readback-batched-v1",
+      "sources": [
+        "hia/src/data_availability/cell_tensor_stream_readback_batched_v1.hepta"
+      ],
+      "tests": [
+        "hia/tests/benchmark_da_cell_tensor_stream_batched_v1.py",
+        "hia/tests/fixtures/cell_tensor_stream_readback_batched_v1_tail.hepta.txt",
+        "hia/tests/tensor_stream_readback_batched_v1.py",
+        "hia/tests/test_da_cell_tensor_stream_readback_batched_v1.py",
+        "hia/qualification/chain-m09-tensor-stream-batched-v1-484ebf/observation.json"
+      ],
+      "scope": "Independent alternate in-memory batched staging/counter implementation of existing tensor stream readback (not a new semantic capability). Current original private layout160 actual and full 1247-byte state after each old/new segmented call 416 actual calls/208 comparisons pass; same one-CPU 4MiB paired original Rust benchmark 15 samples each, Direct2.2278x and Selfhost2.3262x improvement over existing candidate, still39.7846x/36.9591x slower than original Rust. Existing source/foundation, complete guards, compression rounds, state, default selection and owner unchanged; performance and production HOLD.",
       "node_integration_complete": false,
       "retirement_accepted": false
     }

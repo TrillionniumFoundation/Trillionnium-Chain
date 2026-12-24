@@ -346,12 +346,90 @@ class PilotRunAdmissionTests(unittest.TestCase):
             trial_ledger=str(self.path), trial_policy=self.init['policy_id'],
             trial_checkpoint=self.init['checkpoint'], trial_id='1' * 64, related_identity='related-key')
 
+    @staticmethod
+    def fixture_config():
+        # Explicit synthetic architecture for the already mocked material loader;
+        # the new original contract/config source preflight itself stays real.
+        return dict(rope_theta=100000, rms_norm_eps=1e-5, hidden_act='silu',
+                    attention_dropout=0, rope_scaling=None, attention_bias=False,
+                    mlp_bias=False, tie_word_embeddings=True, num_hidden_layers=30,
+                    hidden_size=576, intermediate_size=1536, num_attention_heads=9,
+                    num_key_value_heads=3, vocab_size=49152, max_position_embeddings=8192)
+
     def invoke(self, supervisor):
-        with patch.object(runtime, 'verify_materials', return_value=({'fixture': 'public-control-flow'}, {})), \
+        with patch.object(runtime, 'verify_materials', return_value=(
+                {'fixture': 'public-control-flow'}, self.fixture_config())), \
              patch.object(runtime, 'verify_family', side_effect=lambda value: value), \
              patch.object(runtime, 'supervise', side_effect=supervisor), \
              contextlib.redirect_stdout(io.StringIO()):
             runtime.run(self.args)
+
+    def test_missing_public_source_refuses_before_durable_reserve_or_child(self):
+        from llm_runtime_registered_preflight import SOURCES
+        isolated = self.root / 'missing-source'
+        missing = 'config/pon/ledger-v1.json'
+        for name in SOURCES:
+            if name == missing:
+                continue
+            target = isolated / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((runtime.REPOSITORY / name).read_bytes())
+        with patch.object(runtime, 'REPOSITORY', isolated), \
+             patch.object(runtime, 'FAMILY_PATH', isolated / 'config/pon/model-family-smollm2-135m-v1.json'), \
+             patch.object(runtime, 'supervise') as child:
+            with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_SOURCE_MISSING:config/pon/ledger-v1.json'):
+                self.invoke(child)
+            child.assert_not_called()
+        state = self.owner.inspect()
+        self.assertEqual(state['spent'], 0)
+        self.assertEqual(state['checkpoint'], self.init['checkpoint'])
+        self.assertEqual(state['attempts'], {})
+        self.assertFalse((Path(self.args.output) / 'experiment-plan.json').exists())
+        self.assertFalse((Path(self.args.output) / 'experiment-freeze.json').exists())
+
+    def test_registered_child_binding_refuses_plan_material_or_missing_preflight(self):
+        from llm_runtime_registered_preflight import capture, verify_child, FIELD
+        manifest = {'fixture': 'public-control-flow'}
+        config = self.fixture_config()
+        value = plan(self.init['policy_id'])
+        row = capture(runtime, value, manifest, config)
+        value[FIELD] = row
+        verify_child(runtime, value, manifest, config, 'train', 'candidate')
+        one = dict(value, threads=1)
+        verify_child(runtime, one, manifest, config, 'loader', 'current-backbone')
+        with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_CHILD_PLAN'):
+            verify_child(runtime, one, manifest, config, 'train', 'candidate')
+        with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_CHILD_PLAN'):
+            verify_child(runtime, dict(value, training_steps=11), manifest, config, 'train', 'candidate')
+        with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_MATERIAL_PLAN'):
+            verify_child(runtime, value, {'fixture': 'changed'}, config, 'train', 'candidate')
+        with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_REQUIRED'):
+            verify_child(runtime, {k: v for k, v in value.items() if k != FIELD},
+                         manifest, config, 'train', 'candidate')
+        changed = copy.deepcopy(value)
+        changed[FIELD]['root_identity'] = 'f' * 64
+        with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_CHILD_BINDING'):
+            verify_child(runtime, changed, manifest, config, 'train', 'candidate')
+        self.assertEqual(self.owner.inspect()['spent'], 0)
+
+    def test_registered_child_rejects_full_plan_pin_before_model_or_observer(self):
+        from llm_runtime_registered_preflight import capture, FIELD
+        manifest = {'fixture': 'public-control-flow'}
+        value = plan(self.init['policy_id'])
+        value[FIELD] = capture(runtime, value, manifest, self.fixture_config())
+        pin = runtime.identity(value)
+        changed = copy.deepcopy(value)
+        changed[FIELD]['root_identity'] = 'f' * 64
+        path = self.root / 'changed-plan.json'
+        runtime.save(path, changed)
+        args = SimpleNamespace(phase='loader', role='current-backbone', plan=str(path),
+            output=str(self.root / 'child'), materials=str(self.root / 'materials'),
+            expected_registered_plan=pin)
+        with patch.object(runtime, 'Observer') as observer, patch.object(runtime, 'runtime_import') as model:
+            with self.assertRaisesRegex(ValueError, 'RUNTIME_PREFLIGHT_CHILD_PLAN_PIN'):
+                runtime.child(args)
+            observer.assert_not_called(); model.assert_not_called()
+        self.assertEqual(self.owner.inspect()['spent'], 0)
 
     def test_debit_is_committed_before_plan_or_first_child_and_failure_is_retained(self):
         def failed(*args, **kwargs):
@@ -378,6 +456,8 @@ class PilotRunAdmissionTests(unittest.TestCase):
         def run_child(command, directory, budget, **kwargs):
             directory.mkdir()
             value = runtime.read_json(command[command.index('--plan') + 1])
+            self.assertEqual(command[command.index('--expected-registered-plan') + 1],
+                             runtime.identity(value))
             receipt = copy.deepcopy(receipts['loader-1thread'])
             receipt.update(experiment=runtime.identity(value), runtime_source=value['runtime_source'])
             receipt['process_peak_rss_bytes'] = None

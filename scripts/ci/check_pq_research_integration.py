@@ -1261,11 +1261,16 @@ NATIVE_REQUIRED_PATHS |= frozenset(('config/pon/pq128-lifetime-composition-v2.js
  'hia/qualification/current-cargo-graph-v52/normalized-graphs.json.gz',
  'scripts/ci/hia_exact_ci_graph_v52.py',
  'scripts/ci/test_hia_exact_ci_graph_v52.py',
- '.github/workflows/hia-current-cargo-graph-v53.yml',
+ 'hia/qualification/current-cargo-graph-v53/historical-workflow.yml',
  'config/pon/hia-current-cargo-graph-v53.json',
  'hia/qualification/current-cargo-graph-v53/normalized-graphs.json.gz',
  'scripts/ci/hia_exact_ci_graph_v53.py',
  'scripts/ci/test_hia_exact_ci_graph_v53.py',
+ '.github/workflows/hia-current-cargo-graph-v54.yml',
+ 'config/pon/hia-current-cargo-graph-v54.json',
+ 'hia/qualification/current-cargo-graph-v54/normalized-graphs.json.gz',
+ 'scripts/ci/hia_exact_ci_graph_v54.py',
+ 'scripts/ci/test_hia_exact_ci_graph_v54.py',
  'trillionnium/crates/trnm-data-availability/build.rs',
  'config/pon/da-public-crypto-lock-transition-v2.json',
  'scripts/ci/test_da_public_crypto_lock_transition_v2.py',
@@ -1796,6 +1801,16 @@ TYPED_PENDING_WORKER_REQUIRED_PATHS = frozenset((
     "scripts/test_llm_runtime_pilot.py",
 ))
 NATIVE_REQUIRED_PATHS |= TYPED_PENDING_WORKER_REQUIRED_PATHS
+
+# Current public-source pre-reservation pilot dependency and immutable original
+# source reader are source provenance only; no real registration, expenditure,
+# model execution, or adoption authority follows from these exact pins.
+REGISTERED_MODEL_PREFLIGHT_CURRENT_REQUIRED_PATHS = frozenset((
+    "scripts/llm_runtime_registered_preflight.py",
+    "scripts/test_llm_runtime_pilot_source_history.py",
+    "scripts/fixtures/llm_runtime_pilot_13e4c11d.py.txt",
+))
+NATIVE_REQUIRED_PATHS |= REGISTERED_MODEL_PREFLIGHT_CURRENT_REQUIRED_PATHS
 
 # Selected read-only cost coverage includes its bounded, duplicate-refusing input reader.
 # Exact source identity provides no execution authority or throughput qualification.

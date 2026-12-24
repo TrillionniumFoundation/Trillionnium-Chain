@@ -564,11 +564,13 @@ class InitialTerminalPendingTests(unittest.TestCase):
                     runtime._RSS_OWNER_CONTEXT.reset(context)
 
     def test_frozen_original_model_and_v2_v3_bytes_and_old_v4_profile_refusal(self):
-        # The consolidated pilot retains the read-only trial-reconcile CLI.
-        # Its thirteen exit/default/owner lifecycle definitions are unchanged;
-        # bind that reviewed body while retaining the original V2/V3 pins.
+        # The original reviewed pilot bytes remain frozen in an explicit
+        # historical fixture. The registered-source-preflight successor has
+        # its own exact source identity and unchanged other definitions;
+        # retain the original V2/V3 pins and historical V4 receipt refusal.
+        from test_llm_runtime_pilot_source_history import assert_current_pilot_successor
+        assert_current_pilot_successor(self)
         expected = {
-            "llm_runtime_pilot.py": "13e4c11d51931d902483372a9a05c7180333893202ecb1d663d57a83111eccc7",
             "llm_runtime_exit_observation.py": "c1aa0ab8889e2cbe2efd8cc80ae4f9bbb52b464aebc756a51cc5bd872c3dd086",
             "llm_runtime_exit_subset_observation.py": "c24af5385011acdf898a9b899f73f64c660c30dae0fadcda6e6957f80f501aff",
         }

@@ -191,7 +191,7 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     (
         "hia/platform/bench_profile_report_v1/build_static.py",
         3623,
-        "767458595a6a06a4605be331ff51ef36ce4326e154b0dcaf03c809f37542c1d2",
+        "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2",
     ),
     (
         "hia/toolchain.lock.json",
@@ -220,13 +220,13 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs",
-        11235,
-        "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6",
+        12332,
+        "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3",
     ),
     (
         "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
-        740933,
-        "8fac32072a9314bb26ac6c9d6f6dd37441a67c60bcc3bcc3a17aa0da300acb5a",
+        754309,
+        "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834",
     ),
     (
         "trillionnium/crates/trnm-executor/src/lib.rs",
@@ -265,8 +265,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
     (
         "hia/src/bench/report.hepta",
-        190088,
-        "eab580538b0d731e1067a5d8fdead1804a7bc8c5d7c6406c1f4a6faeae34b965",
+        200554,
+        "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3",
     ),
     (
         "hia/src/bench/text.hepta",
@@ -290,8 +290,8 @@ const REPORT_PINS: &[(&str, usize, &str)] = &[
     ),
 ];
 const REPORT_ARCHIVE: &str = "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex";
-const REPORT_ARCHIVE_BYTES: usize = 370466;
-const REPORT_ARCHIVE_SHA: &str = "59d1b555a94d8ef6afa4d6b35ca3eceee8a592051550d862e97c2c2f50fdd62d";
+const REPORT_ARCHIVE_BYTES: usize = 377154;
+const REPORT_ARCHIVE_SHA: &str = "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f";
 fn report_main() {
     println!("cargo:rerun-if-env-changed=CARGO_FEATURE_HIA_PROFILE_REPORT_NATIVE");
     if env::var_os("CARGO_FEATURE_HIA_PROFILE_REPORT_NATIVE").is_none() {

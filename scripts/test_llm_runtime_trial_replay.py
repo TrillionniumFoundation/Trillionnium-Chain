@@ -21,6 +21,7 @@ import unittest
 FILES = (
     'llm_runtime_pilot.py', 'llm_runtime_trial_ledger.py',
     'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py',
+    'llm_runtime_registered_preflight.py',
     'test_llm_runtime_assessment.py', 'test_llm_runtime_trial_replay.py',
 )
 FAMILY = 'config/pon/model-family-smollm2-135m-v1.json'

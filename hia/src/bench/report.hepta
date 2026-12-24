@@ -265,68 +265,281 @@ block short()
   v305:u32 = const() {"value":100}
   ret(v305)
 end
-fn br_copy_input(v0:readbuf,v1:mutbuf,v2:u64) -> (u64) effects(read,write,trap) entry(entry)
-block entry(v0:readbuf,v1:mutbuf,v2:u64)
-  v3:u64 = const() {"value":0}
-  jump loop(v0,v1,v2,v3)
-block loop(v4:readbuf,v5:mutbuf,v6:u64,v7:u64)
-  v8:bool = compare.lt(v7,v6)
-  branch v8 byte(v4,v5,v6,v7) done()
-block byte(v9:readbuf,v10:mutbuf,v11:u64,v12:u64)
-  v13:u64 = const() {"value":8192}
-  v14:u64 = int.add.wrap(v12,v13)
-  v15:usize = int.cast(v12) {"mode":"wrap"}
-  v16:u8 = buffer.load(v9,v15)
-  v17:usize = int.cast(v14) {"mode":"wrap"}
-  _ = buffer.store(v10,v17,v16)
-  v18:u64 = const() {"value":1}
-  v19:u64 = int.add.wrap(v12,v18)
-  jump loop(v9,v10,v11,v19)
+fn br_copy_input(e_src:readbuf,e_dst:mutbuf,e_n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(e_src:readbuf,e_dst:mutbuf,e_n:u64)
+  e_zero:u64 = const() {"value":0}
+  jump loop(e_src,e_dst,e_n,e_zero)
+block loop(l_src:readbuf,l_dst:mutbuf,l_n:u64,l_i:u64)
+  l_rem:u64 = int.sub.wrap(l_n,l_i)
+  l_8:u64 = const() {"value":8}
+  l_bulk:bool = compare.ge(l_rem,l_8)
+  branch l_bulk bulk(l_src,l_dst,l_n,l_i) tail(l_src,l_dst,l_n,l_i)
+block bulk(b_src:readbuf,b_dst:mutbuf,b_n:u64,b_i:u64)
+  b_0_base:u64 = const() {"value":8192}
+  b_0_dest:u64 = int.add.wrap(b_0_base,b_i)
+  b_0_si:usize = int.cast(b_i) {"mode":"wrap"}
+  b_0_b:u8 = buffer.load(b_src,b_0_si)
+  b_0_di:usize = int.cast(b_0_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_0_di,b_0_b)
+  b_1_step:u64 = const() {"value":1}
+  b_1_offset:u64 = int.add.wrap(b_i,b_1_step)
+  b_1_base:u64 = const() {"value":8192}
+  b_1_dest:u64 = int.add.wrap(b_1_base,b_1_offset)
+  b_1_si:usize = int.cast(b_1_offset) {"mode":"wrap"}
+  b_1_b:u8 = buffer.load(b_src,b_1_si)
+  b_1_di:usize = int.cast(b_1_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_1_di,b_1_b)
+  b_2_step:u64 = const() {"value":2}
+  b_2_offset:u64 = int.add.wrap(b_i,b_2_step)
+  b_2_base:u64 = const() {"value":8192}
+  b_2_dest:u64 = int.add.wrap(b_2_base,b_2_offset)
+  b_2_si:usize = int.cast(b_2_offset) {"mode":"wrap"}
+  b_2_b:u8 = buffer.load(b_src,b_2_si)
+  b_2_di:usize = int.cast(b_2_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_2_di,b_2_b)
+  b_3_step:u64 = const() {"value":3}
+  b_3_offset:u64 = int.add.wrap(b_i,b_3_step)
+  b_3_base:u64 = const() {"value":8192}
+  b_3_dest:u64 = int.add.wrap(b_3_base,b_3_offset)
+  b_3_si:usize = int.cast(b_3_offset) {"mode":"wrap"}
+  b_3_b:u8 = buffer.load(b_src,b_3_si)
+  b_3_di:usize = int.cast(b_3_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_3_di,b_3_b)
+  b_4_step:u64 = const() {"value":4}
+  b_4_offset:u64 = int.add.wrap(b_i,b_4_step)
+  b_4_base:u64 = const() {"value":8192}
+  b_4_dest:u64 = int.add.wrap(b_4_base,b_4_offset)
+  b_4_si:usize = int.cast(b_4_offset) {"mode":"wrap"}
+  b_4_b:u8 = buffer.load(b_src,b_4_si)
+  b_4_di:usize = int.cast(b_4_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_4_di,b_4_b)
+  b_5_step:u64 = const() {"value":5}
+  b_5_offset:u64 = int.add.wrap(b_i,b_5_step)
+  b_5_base:u64 = const() {"value":8192}
+  b_5_dest:u64 = int.add.wrap(b_5_base,b_5_offset)
+  b_5_si:usize = int.cast(b_5_offset) {"mode":"wrap"}
+  b_5_b:u8 = buffer.load(b_src,b_5_si)
+  b_5_di:usize = int.cast(b_5_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_5_di,b_5_b)
+  b_6_step:u64 = const() {"value":6}
+  b_6_offset:u64 = int.add.wrap(b_i,b_6_step)
+  b_6_base:u64 = const() {"value":8192}
+  b_6_dest:u64 = int.add.wrap(b_6_base,b_6_offset)
+  b_6_si:usize = int.cast(b_6_offset) {"mode":"wrap"}
+  b_6_b:u8 = buffer.load(b_src,b_6_si)
+  b_6_di:usize = int.cast(b_6_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_6_di,b_6_b)
+  b_7_step:u64 = const() {"value":7}
+  b_7_offset:u64 = int.add.wrap(b_i,b_7_step)
+  b_7_base:u64 = const() {"value":8192}
+  b_7_dest:u64 = int.add.wrap(b_7_base,b_7_offset)
+  b_7_si:usize = int.cast(b_7_offset) {"mode":"wrap"}
+  b_7_b:u8 = buffer.load(b_src,b_7_si)
+  b_7_di:usize = int.cast(b_7_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_7_di,b_7_b)
+  b_8:u64 = const() {"value":8}
+  b_next:u64 = int.add.wrap(b_i,b_8)
+  jump loop(b_src,b_dst,b_n,b_next)
+block tail(t_src:readbuf,t_dst:mutbuf,t_n:u64,t_i:u64)
+  t_more:bool = compare.lt(t_i,t_n)
+  branch t_more byte(t_src,t_dst,t_n,t_i) done()
+block byte(x_src:readbuf,x_dst:mutbuf,x_n:u64,x_i:u64)
+  x_0_base:u64 = const() {"value":8192}
+  x_0_dest:u64 = int.add.wrap(x_0_base,x_i)
+  x_0_si:usize = int.cast(x_i) {"mode":"wrap"}
+  x_0_b:u8 = buffer.load(x_src,x_0_si)
+  x_0_di:usize = int.cast(x_0_dest) {"mode":"wrap"}
+  _ = buffer.store(x_dst,x_0_di,x_0_b)
+  x_one:u64 = const() {"value":1}
+  x_next:u64 = int.add.wrap(x_i,x_one)
+  jump tail(x_src,x_dst,x_n,x_next)
 block done()
-  v20:u64 = const() {"value":0}
-  ret(v20)
+  d_zero:u64 = const() {"value":0}
+  ret(d_zero)
 end
-fn br_copy(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64,v4:u64) -> (u64) effects(read,write,trap) entry(entry)
-block entry(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64,v4:u64)
-  v5:u64 = const() {"value":0}
-  jump loop(v0,v1,v2,v3,v4,v5)
-block loop(v6:mutbuf,v7:mutbuf,v8:u64,v9:u64,v10:u64,v11:u64)
-  v12:bool = compare.lt(v11,v10)
-  branch v12 byte(v6,v7,v8,v9,v10,v11) done(v9,v10)
-block byte(v13:mutbuf,v14:mutbuf,v15:u64,v16:u64,v17:u64,v18:u64)
-  v19:u64 = int.add.wrap(v16,v18)
-  v20:u64 = int.add.wrap(v15,v18)
-  v21:usize = int.cast(v20) {"mode":"wrap"}
-  v22:u8 = buffer.load(v13,v21)
-  v23:usize = int.cast(v19) {"mode":"wrap"}
-  _ = buffer.store(v14,v23,v22)
-  v24:u64 = const() {"value":1}
-  v25:u64 = int.add.wrap(v18,v24)
-  jump loop(v13,v14,v15,v16,v17,v25)
-block done(v26:u64,v27:u64)
-  v28:u64 = int.add.wrap(v26,v27)
-  ret(v28)
+fn br_copy(e_src:mutbuf,e_dst:mutbuf,e_srcbase:u64,e_dstbase:u64,e_n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(e_src:mutbuf,e_dst:mutbuf,e_srcbase:u64,e_dstbase:u64,e_n:u64)
+  e_zero:u64 = const() {"value":0}
+  jump loop(e_src,e_dst,e_srcbase,e_dstbase,e_n,e_zero)
+block loop(l_src:mutbuf,l_dst:mutbuf,l_srcbase:u64,l_dstbase:u64,l_n:u64,l_i:u64)
+  l_rem:u64 = int.sub.wrap(l_n,l_i)
+  l_8:u64 = const() {"value":8}
+  l_bulk:bool = compare.ge(l_rem,l_8)
+  branch l_bulk bulk(l_src,l_dst,l_srcbase,l_dstbase,l_n,l_i) tail(l_src,l_dst,l_srcbase,l_dstbase,l_n,l_i)
+block bulk(b_src:mutbuf,b_dst:mutbuf,b_srcbase:u64,b_dstbase:u64,b_n:u64,b_i:u64)
+  b_0_source:u64 = int.add.wrap(b_srcbase,b_i)
+  b_0_dest:u64 = int.add.wrap(b_dstbase,b_i)
+  b_0_si:usize = int.cast(b_0_source) {"mode":"wrap"}
+  b_0_b:u8 = buffer.load(b_src,b_0_si)
+  b_0_di:usize = int.cast(b_0_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_0_di,b_0_b)
+  b_1_step:u64 = const() {"value":1}
+  b_1_offset:u64 = int.add.wrap(b_i,b_1_step)
+  b_1_source:u64 = int.add.wrap(b_srcbase,b_1_offset)
+  b_1_dest:u64 = int.add.wrap(b_dstbase,b_1_offset)
+  b_1_si:usize = int.cast(b_1_source) {"mode":"wrap"}
+  b_1_b:u8 = buffer.load(b_src,b_1_si)
+  b_1_di:usize = int.cast(b_1_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_1_di,b_1_b)
+  b_2_step:u64 = const() {"value":2}
+  b_2_offset:u64 = int.add.wrap(b_i,b_2_step)
+  b_2_source:u64 = int.add.wrap(b_srcbase,b_2_offset)
+  b_2_dest:u64 = int.add.wrap(b_dstbase,b_2_offset)
+  b_2_si:usize = int.cast(b_2_source) {"mode":"wrap"}
+  b_2_b:u8 = buffer.load(b_src,b_2_si)
+  b_2_di:usize = int.cast(b_2_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_2_di,b_2_b)
+  b_3_step:u64 = const() {"value":3}
+  b_3_offset:u64 = int.add.wrap(b_i,b_3_step)
+  b_3_source:u64 = int.add.wrap(b_srcbase,b_3_offset)
+  b_3_dest:u64 = int.add.wrap(b_dstbase,b_3_offset)
+  b_3_si:usize = int.cast(b_3_source) {"mode":"wrap"}
+  b_3_b:u8 = buffer.load(b_src,b_3_si)
+  b_3_di:usize = int.cast(b_3_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_3_di,b_3_b)
+  b_4_step:u64 = const() {"value":4}
+  b_4_offset:u64 = int.add.wrap(b_i,b_4_step)
+  b_4_source:u64 = int.add.wrap(b_srcbase,b_4_offset)
+  b_4_dest:u64 = int.add.wrap(b_dstbase,b_4_offset)
+  b_4_si:usize = int.cast(b_4_source) {"mode":"wrap"}
+  b_4_b:u8 = buffer.load(b_src,b_4_si)
+  b_4_di:usize = int.cast(b_4_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_4_di,b_4_b)
+  b_5_step:u64 = const() {"value":5}
+  b_5_offset:u64 = int.add.wrap(b_i,b_5_step)
+  b_5_source:u64 = int.add.wrap(b_srcbase,b_5_offset)
+  b_5_dest:u64 = int.add.wrap(b_dstbase,b_5_offset)
+  b_5_si:usize = int.cast(b_5_source) {"mode":"wrap"}
+  b_5_b:u8 = buffer.load(b_src,b_5_si)
+  b_5_di:usize = int.cast(b_5_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_5_di,b_5_b)
+  b_6_step:u64 = const() {"value":6}
+  b_6_offset:u64 = int.add.wrap(b_i,b_6_step)
+  b_6_source:u64 = int.add.wrap(b_srcbase,b_6_offset)
+  b_6_dest:u64 = int.add.wrap(b_dstbase,b_6_offset)
+  b_6_si:usize = int.cast(b_6_source) {"mode":"wrap"}
+  b_6_b:u8 = buffer.load(b_src,b_6_si)
+  b_6_di:usize = int.cast(b_6_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_6_di,b_6_b)
+  b_7_step:u64 = const() {"value":7}
+  b_7_offset:u64 = int.add.wrap(b_i,b_7_step)
+  b_7_source:u64 = int.add.wrap(b_srcbase,b_7_offset)
+  b_7_dest:u64 = int.add.wrap(b_dstbase,b_7_offset)
+  b_7_si:usize = int.cast(b_7_source) {"mode":"wrap"}
+  b_7_b:u8 = buffer.load(b_src,b_7_si)
+  b_7_di:usize = int.cast(b_7_dest) {"mode":"wrap"}
+  _ = buffer.store(b_dst,b_7_di,b_7_b)
+  b_8:u64 = const() {"value":8}
+  b_next:u64 = int.add.wrap(b_i,b_8)
+  jump loop(b_src,b_dst,b_srcbase,b_dstbase,b_n,b_next)
+block tail(t_src:mutbuf,t_dst:mutbuf,t_srcbase:u64,t_dstbase:u64,t_n:u64,t_i:u64)
+  t_more:bool = compare.lt(t_i,t_n)
+  branch t_more byte(t_src,t_dst,t_srcbase,t_dstbase,t_n,t_i) done(t_dstbase,t_n)
+block byte(x_src:mutbuf,x_dst:mutbuf,x_srcbase:u64,x_dstbase:u64,x_n:u64,x_i:u64)
+  x_0_source:u64 = int.add.wrap(x_srcbase,x_i)
+  x_0_dest:u64 = int.add.wrap(x_dstbase,x_i)
+  x_0_si:usize = int.cast(x_0_source) {"mode":"wrap"}
+  x_0_b:u8 = buffer.load(x_src,x_0_si)
+  x_0_di:usize = int.cast(x_0_dest) {"mode":"wrap"}
+  _ = buffer.store(x_dst,x_0_di,x_0_b)
+  x_one:u64 = const() {"value":1}
+  x_next:u64 = int.add.wrap(x_i,x_one)
+  jump tail(x_src,x_dst,x_srcbase,x_dstbase,x_n,x_next)
+block done(d_base:u64,d_n:u64)
+  d_end:u64 = int.add.wrap(d_base,d_n)
+  ret(d_end)
 end
-fn br_move(v0:mutbuf,v1:u64,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(entry)
-block entry(v0:mutbuf,v1:u64,v2:u64,v3:u64)
-  v4:u64 = const() {"value":0}
-  jump loop(v0,v1,v2,v3,v4)
-block loop(v5:mutbuf,v6:u64,v7:u64,v8:u64,v9:u64)
-  v10:bool = compare.lt(v9,v8)
-  branch v10 byte(v5,v6,v7,v8,v9) done(v7,v8)
-block byte(v11:mutbuf,v12:u64,v13:u64,v14:u64,v15:u64)
-  v16:u64 = int.add.wrap(v13,v15)
-  v17:u64 = int.add.wrap(v12,v15)
-  v18:usize = int.cast(v17) {"mode":"wrap"}
-  v19:u8 = buffer.load(v11,v18)
-  v20:usize = int.cast(v16) {"mode":"wrap"}
-  _ = buffer.store(v11,v20,v19)
-  v21:u64 = const() {"value":1}
-  v22:u64 = int.add.wrap(v15,v21)
-  jump loop(v11,v12,v13,v14,v22)
-block done(v23:u64,v24:u64)
-  v25:u64 = int.add.wrap(v23,v24)
-  ret(v25)
+fn br_move(e_buf:mutbuf,e_srcbase:u64,e_dstbase:u64,e_n:u64) -> (u64) effects(read,write,trap) entry(entry)
+block entry(e_buf:mutbuf,e_srcbase:u64,e_dstbase:u64,e_n:u64)
+  e_zero:u64 = const() {"value":0}
+  jump loop(e_buf,e_srcbase,e_dstbase,e_n,e_zero)
+block loop(l_buf:mutbuf,l_srcbase:u64,l_dstbase:u64,l_n:u64,l_i:u64)
+  l_rem:u64 = int.sub.wrap(l_n,l_i)
+  l_8:u64 = const() {"value":8}
+  l_bulk:bool = compare.ge(l_rem,l_8)
+  branch l_bulk bulk(l_buf,l_srcbase,l_dstbase,l_n,l_i) tail(l_buf,l_srcbase,l_dstbase,l_n,l_i)
+block bulk(b_buf:mutbuf,b_srcbase:u64,b_dstbase:u64,b_n:u64,b_i:u64)
+  b_0_source:u64 = int.add.wrap(b_srcbase,b_i)
+  b_0_dest:u64 = int.add.wrap(b_dstbase,b_i)
+  b_0_si:usize = int.cast(b_0_source) {"mode":"wrap"}
+  b_0_b:u8 = buffer.load(b_buf,b_0_si)
+  b_0_di:usize = int.cast(b_0_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_0_di,b_0_b)
+  b_1_step:u64 = const() {"value":1}
+  b_1_offset:u64 = int.add.wrap(b_i,b_1_step)
+  b_1_source:u64 = int.add.wrap(b_srcbase,b_1_offset)
+  b_1_dest:u64 = int.add.wrap(b_dstbase,b_1_offset)
+  b_1_si:usize = int.cast(b_1_source) {"mode":"wrap"}
+  b_1_b:u8 = buffer.load(b_buf,b_1_si)
+  b_1_di:usize = int.cast(b_1_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_1_di,b_1_b)
+  b_2_step:u64 = const() {"value":2}
+  b_2_offset:u64 = int.add.wrap(b_i,b_2_step)
+  b_2_source:u64 = int.add.wrap(b_srcbase,b_2_offset)
+  b_2_dest:u64 = int.add.wrap(b_dstbase,b_2_offset)
+  b_2_si:usize = int.cast(b_2_source) {"mode":"wrap"}
+  b_2_b:u8 = buffer.load(b_buf,b_2_si)
+  b_2_di:usize = int.cast(b_2_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_2_di,b_2_b)
+  b_3_step:u64 = const() {"value":3}
+  b_3_offset:u64 = int.add.wrap(b_i,b_3_step)
+  b_3_source:u64 = int.add.wrap(b_srcbase,b_3_offset)
+  b_3_dest:u64 = int.add.wrap(b_dstbase,b_3_offset)
+  b_3_si:usize = int.cast(b_3_source) {"mode":"wrap"}
+  b_3_b:u8 = buffer.load(b_buf,b_3_si)
+  b_3_di:usize = int.cast(b_3_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_3_di,b_3_b)
+  b_4_step:u64 = const() {"value":4}
+  b_4_offset:u64 = int.add.wrap(b_i,b_4_step)
+  b_4_source:u64 = int.add.wrap(b_srcbase,b_4_offset)
+  b_4_dest:u64 = int.add.wrap(b_dstbase,b_4_offset)
+  b_4_si:usize = int.cast(b_4_source) {"mode":"wrap"}
+  b_4_b:u8 = buffer.load(b_buf,b_4_si)
+  b_4_di:usize = int.cast(b_4_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_4_di,b_4_b)
+  b_5_step:u64 = const() {"value":5}
+  b_5_offset:u64 = int.add.wrap(b_i,b_5_step)
+  b_5_source:u64 = int.add.wrap(b_srcbase,b_5_offset)
+  b_5_dest:u64 = int.add.wrap(b_dstbase,b_5_offset)
+  b_5_si:usize = int.cast(b_5_source) {"mode":"wrap"}
+  b_5_b:u8 = buffer.load(b_buf,b_5_si)
+  b_5_di:usize = int.cast(b_5_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_5_di,b_5_b)
+  b_6_step:u64 = const() {"value":6}
+  b_6_offset:u64 = int.add.wrap(b_i,b_6_step)
+  b_6_source:u64 = int.add.wrap(b_srcbase,b_6_offset)
+  b_6_dest:u64 = int.add.wrap(b_dstbase,b_6_offset)
+  b_6_si:usize = int.cast(b_6_source) {"mode":"wrap"}
+  b_6_b:u8 = buffer.load(b_buf,b_6_si)
+  b_6_di:usize = int.cast(b_6_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_6_di,b_6_b)
+  b_7_step:u64 = const() {"value":7}
+  b_7_offset:u64 = int.add.wrap(b_i,b_7_step)
+  b_7_source:u64 = int.add.wrap(b_srcbase,b_7_offset)
+  b_7_dest:u64 = int.add.wrap(b_dstbase,b_7_offset)
+  b_7_si:usize = int.cast(b_7_source) {"mode":"wrap"}
+  b_7_b:u8 = buffer.load(b_buf,b_7_si)
+  b_7_di:usize = int.cast(b_7_dest) {"mode":"wrap"}
+  _ = buffer.store(b_buf,b_7_di,b_7_b)
+  b_8:u64 = const() {"value":8}
+  b_next:u64 = int.add.wrap(b_i,b_8)
+  jump loop(b_buf,b_srcbase,b_dstbase,b_n,b_next)
+block tail(t_buf:mutbuf,t_srcbase:u64,t_dstbase:u64,t_n:u64,t_i:u64)
+  t_more:bool = compare.lt(t_i,t_n)
+  branch t_more byte(t_buf,t_srcbase,t_dstbase,t_n,t_i) done(t_dstbase,t_n)
+block byte(x_buf:mutbuf,x_srcbase:u64,x_dstbase:u64,x_n:u64,x_i:u64)
+  x_0_source:u64 = int.add.wrap(x_srcbase,x_i)
+  x_0_dest:u64 = int.add.wrap(x_dstbase,x_i)
+  x_0_si:usize = int.cast(x_0_source) {"mode":"wrap"}
+  x_0_b:u8 = buffer.load(x_buf,x_0_si)
+  x_0_di:usize = int.cast(x_0_dest) {"mode":"wrap"}
+  _ = buffer.store(x_buf,x_0_di,x_0_b)
+  x_one:u64 = const() {"value":1}
+  x_next:u64 = int.add.wrap(x_i,x_one)
+  jump tail(x_buf,x_srcbase,x_dstbase,x_n,x_next)
+block done(d_base:u64,d_n:u64)
+  d_end:u64 = int.add.wrap(d_base,d_n)
+  ret(d_end)
 end
 fn br_float(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(entry)
 block entry(v0:mutbuf,v1:mutbuf,v2:u64,v3:u64)

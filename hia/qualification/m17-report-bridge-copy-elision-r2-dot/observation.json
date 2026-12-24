@@ -1,0 +1,266 @@
+{
+  "actual_balanced_cost": {
+    "actual_processes": 378,
+    "balanced_triplets": 126,
+    "direct_r1_vs_r2_paired_significance_measured": false,
+    "distinct_workloads": 42,
+    "full_report_cost_blocker_closed": false,
+    "order_counts": {
+      "epoch_only,full_report,original": 21,
+      "epoch_only,original,full_report": 21,
+      "full_report,epoch_only,original": 21,
+      "full_report,original,epoch_only": 21,
+      "original,epoch_only,full_report": 21,
+      "original,full_report,epoch_only": 21
+    },
+    "persisted_each_exact_original_fixed_point": true,
+    "r1_full_report": {
+      "cpu_ns": {
+        "equal": 0,
+        "greater": 125,
+        "less": 1,
+        "paired_ratio": {
+          "max": 1.8916256157635467,
+          "min": 0.65522035312109,
+          "p50": 1.3736264909284839,
+          "p95": 1.7700386954118297
+        }
+      },
+      "max_rss_kib": {
+        "equal": 126,
+        "greater": 0,
+        "less": 0,
+        "paired_ratio": {
+          "max": 1.0,
+          "min": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        }
+      },
+      "wall_ns": {
+        "equal": 0,
+        "greater": 123,
+        "less": 3,
+        "paired_ratio": {
+          "max": 1.8732095909931463,
+          "min": 0.131511957629636,
+          "p50": 1.336468753273186,
+          "p95": 1.728296637939824
+        }
+      }
+    },
+    "r2_full_report": {
+      "cpu_ns": {
+        "equal": 0,
+        "greater": 126,
+        "less": 0,
+        "paired_ratio": {
+          "max": 1.7649301143583227,
+          "min": 1.0150666409117248,
+          "p50": 1.3487791446239008,
+          "p95": 1.6061946902654867
+        }
+      },
+      "max_rss_kib": {
+        "equal": 126,
+        "greater": 0,
+        "less": 0,
+        "paired_ratio": {
+          "max": 1.0,
+          "min": 1.0,
+          "p50": 1.0,
+          "p95": 1.0
+        }
+      },
+      "wall_ns": {
+        "equal": 0,
+        "greater": 122,
+        "less": 4,
+        "paired_ratio": {
+          "max": 1.9501553217842733,
+          "min": 0.073249954636981,
+          "p50": 1.308982471524338,
+          "p95": 1.5791425628275144
+        }
+      }
+    },
+    "raw_identity": {
+      "bytes": 197285,
+      "sha256": "cc76c51bfd3c8fc0d8f0ba2b0e75489c2b04b6e12e2119eaa705086b558c2f85"
+    },
+    "stable_fields_match": true
+  },
+  "actual_locked_release": {
+    "actual_archives": {
+      "libtrnm_bench_profile_epoch_text_hia.a": {
+        "bytes": 19448,
+        "sha256": "5276c2a7ac7faffa0178d33ace3bc601c5c373bd2bbabef80e748083164867a0"
+      },
+      "libtrnm_bench_profile_report_hia.a": {
+        "bytes": 370466,
+        "sha256": "59d1b555a94d8ef6afa4d6b35ca3eceee8a592051550d862e97c2c2f50fdd62d"
+      }
+    },
+    "actual_build_output": {
+      "bytes": 4112,
+      "sha256": "f6afe103879426dc161b00268abfa4a7689ec01d0d09538d648b42c654a2ac8f"
+    },
+    "binary": {
+      "bytes": 1785832,
+      "sha256": "ab117465d5497a8a52e748c9709711f0702f4a740dc666001cdecb7973f2e9b9"
+    },
+    "cargo_jsonl": {
+      "bytes": 62297,
+      "sha256": "58eb2c2430a6d9747abc5a2b82b5fbcd71e9b764222f3b2a08a812629eea22ca"
+    },
+    "ordered_rerun_paths": [
+      "hia/platform/bench_profile_epoch_text_v1/build_static.py",
+      "hia/components.json",
+      "hia/toolchain.lock.json",
+      "hia/tools/toolchain.py",
+      "hia/src/bench/text.hepta",
+      "hia/src/bench/workload.hepta",
+      "trillionnium/Cargo.lock",
+      "trillionnium/crates/trnm-bench/Cargo.toml",
+      "trillionnium/crates/trnm-bench/src/main.rs",
+      "trillionnium/crates/trnm-bench/src/profile_epoch_text_native/mod.rs",
+      "trillionnium/crates/trnm-bench/native/profile_epoch_text_selfhost.hex",
+      "hia/platform/bench_profile_report_v1/build_static.py",
+      "hia/toolchain.lock.json",
+      "hia/tools/toolchain.py",
+      "trillionnium/Cargo.lock",
+      "trillionnium/crates/trnm-bench/Cargo.toml",
+      "trillionnium/crates/trnm-bench/src/main.rs",
+      "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs",
+      "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex",
+      "trillionnium/crates/trnm-executor/src/lib.rs",
+      "hia/components.json",
+      "hia/src/bench/decimal.hepta",
+      "hia/src/bench/format_fixed.hepta",
+      "hia/src/bench/format_value.hepta",
+      "hia/src/bench/logarithm.hepta",
+      "hia/src/bench/profile.hepta",
+      "hia/src/bench/report.hepta",
+      "hia/src/bench/text.hepta",
+      "hia/src/bench/workload.hepta",
+      "hia/src/codec/json_primitives.hepta",
+      "hia/src/math/binary64.hepta"
+    ],
+    "stderr": {
+      "bytes": 1858,
+      "sha256": "692d263528e7ef965f7eea1c2b4b500de96fc09cfc9c4d774f02fed60538697a"
+    },
+    "terminal_success": true
+  },
+  "actual_ordinary_packages": {
+    "default": {
+      "actual_tests_passed": 15,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 1490,
+        "sha256": "6ed483ec55c816664f7d6eca59425b37a2d8d62d2ed1dce6a9a0236bbd6831d4"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 2322,
+        "sha256": "062a071a4aee67fcfa66be7366a3bc4d0fc5af785eca715c4d5aefc0af8489c0"
+      },
+      "test_stdout": {
+        "bytes": 1578,
+        "sha256": "bb211626a11f3826c2a401669623c7f8caafcaa0ba5f41c426b4b7c3370bfbf9"
+      }
+    },
+    "epoch": {
+      "actual_tests_passed": 18,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 193,
+        "sha256": "32f4fa9d4d5b42f7daaa991f2b3f7cab1f062ced930109942a02837c8e02032d"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 647,
+        "sha256": "e7afd8c97671abd9dade6380f2ff5c09939deb37e51846b3668d5ef9332c8eac"
+      },
+      "test_stdout": {
+        "bytes": 1875,
+        "sha256": "e71472d48e20aaa1b44148d6a847bdab7a459a0f6d96a5d6a696c35602640ee1"
+      }
+    },
+    "full": {
+      "actual_tests_passed": 19,
+      "failed": 0,
+      "strict_exit": 0,
+      "strict_stderr": {
+        "bytes": 193,
+        "sha256": "b974d07a0465e0bd12d1564d93de1bb759fd5612bd4e2d6168f473b3923f0426"
+      },
+      "strict_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "test_stderr": {
+        "bytes": 647,
+        "sha256": "8433a22e0b6f0d7c680ac97b36840360ded5f8467af9592374269fc5781a2af2"
+      },
+      "test_stdout": {
+        "bytes": 1967,
+        "sha256": "405ba376d50d7bf43f18dd746be92819d726ec56a09d5c3c2c7721aaddaf701a"
+      }
+    }
+  },
+  "authority": "HOLD",
+  "current_exact_two_source_transition": {
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "after": {
+        "bytes": 12542,
+        "sha256": "087436503dfddd27f677848cfb655bd74268a14bafacc5970ff8f6987e4698ba"
+      },
+      "before": {
+        "bytes": 12542,
+        "sha256": "c062ca58306728ee892c202557cf7b4e60029aaa6efd20f9cfccc5fe95b83f38"
+      }
+    },
+    "trillionnium/crates/trnm-bench/src/profile_report_native/mod.rs": {
+      "after": {
+        "bytes": 12332,
+        "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+      },
+      "before": {
+        "bytes": 11235,
+        "sha256": "75c3fd69701adea7957a7bfc1ed3793eafa6e25a3db096095b096874bfe919f6"
+      }
+    }
+  },
+  "default_activation_changed": false,
+  "full_report_cost_blocker_closed": false,
+  "machine_archives_byte_identical_to_r1": true,
+  "node_integration_complete": false,
+  "original_comparison_and_canary_checks_preserved": true,
+  "prior_r1_cost": {
+    "bytes": 197275,
+    "sha256": "ebbf62a616c71cadd97cbf4deee49f271de3b5dfc7000f4874ec4bacb919de05"
+  },
+  "prior_r1_observation": {
+    "bytes": 16247,
+    "sha256": "7ef7649af5543bc38e08501eeb10d5d26a96ce781f153465f02680749b304ba7"
+  },
+  "production_activation": false,
+  "pure_bridge_changes": [
+    "retain validated output allocation and expose only exact advertised byte slice; no second whole-output allocation/copy",
+    "reserve exact typed frame capacity",
+    "construct original comparison text once without joined-string and formatted-string double allocation; exact same bytes including empty original case"
+  ],
+  "retirement_accepted": false,
+  "schema": "trnm.m17.pure-guarded-output-copy-elision-r2-observation.v1",
+  "status": "PASS_EXACT_BYTE_PARITY_DIRECTIONAL_ONLY_COST_RESIDUAL_HOLD",
+  "whole_chain_native": false
+}

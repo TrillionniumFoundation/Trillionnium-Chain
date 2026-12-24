@@ -122,12 +122,25 @@ fn hash(out: &mut Vec<u8>, s: &str) -> io::Result<()> {
     }
     Ok(())
 }
+// Keep the validated owned allocation alive; expose only its exact advertised
+// extent. Guard checks below still run before any caller can dereference it.
+struct NativeOutput {
+    guarded: Vec<u8>,
+    output_size: usize,
+}
+impl std::ops::Deref for NativeOutput {
+    type Target = [u8];
+    fn deref(&self) -> &[u8] {
+        &self.guarded[G..G + self.output_size]
+    }
+}
+
 fn native(
     entry: Entry,
     input: &[u8],
     output_size: usize,
     scratch_size: usize,
-) -> io::Result<Vec<u8>> {
+) -> io::Result<NativeOutput> {
     let mut i = vec![CANARY; G + input.len() + G];
     i[G..G + input.len()].copy_from_slice(input);
     // One sentinel beyond each exact advertised extent plus external guards.
@@ -163,7 +176,10 @@ fn native(
     {
         return Err(rejected());
     }
-    Ok(o[G..G + output_size].to_vec())
+    Ok(NativeOutput {
+        guarded: o,
+        output_size,
+    })
 }
 
 fn frame(context: &ReportInput<'_>, path: &str, name: &str) -> io::Result<Vec<u8>> {
@@ -177,7 +193,8 @@ fn frame(context: &ReportInput<'_>, path: &str, name: &str) -> io::Result<Vec<u8
     }
     let args = context.args;
     let raw = raw(context.profile);
-    let mut p = b"BPRO0001".to_vec();
+    let mut p = Vec::with_capacity(8 + 17 * 8);
+    p.extend_from_slice(b"BPRO0001");
     for value in raw {
         word(&mut p, value);
     }
@@ -205,7 +222,8 @@ fn frame(context: &ReportInput<'_>, path: &str, name: &str) -> io::Result<Vec<u8
         StrategyArg::AutoAdaptive => 5,
         StrategyArg::AggressiveGreedy => 6,
     };
-    let mut result = b"BRPT0001".to_vec();
+    let mut result = Vec::with_capacity(HEADER + path.len() + name.len());
+    result.extend_from_slice(b"BRPT0001");
     for value in [
         workload,
         strategy,
@@ -312,7 +330,25 @@ pub(super) fn render(
         40 + 2 * b,
         8192 + input.len() + 2 * b,
     )?;
-    decode(&output, &format!("{}\n", lines.join("\n")))
+    // The exact original comparison is retained. Build its text once, without
+    // allocating a joined string and then a second formatted string.
+    let capacity = lines
+        .iter()
+        .try_fold(0usize, |size, line| {
+            size.checked_add(line.len())?.checked_add(1)
+        })
+        .ok_or_else(rejected)?
+        .max(1);
+    let mut original = String::with_capacity(capacity);
+    if lines.is_empty() {
+        original.push('\n');
+    } else {
+        for line in lines {
+            original.push_str(line);
+            original.push('\n');
+        }
+    }
+    decode(&output, &original)
 }
 
 #[cfg(test)]

@@ -269,7 +269,8 @@ def run_components():
     # These are the changed runner dependencies, not a full release closure.
     return {name: file_sha(REPOSITORY / 'scripts' / name) for name in (
         'llm_runtime_pilot.py', 'llm_runtime_trial_ledger.py',
-        'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py')}
+        'llm_runtime_assessment.py', 'llm_parent_material.py', 'llm_base_material.py',
+        'llm_runtime_registered_preflight.py')}
 
 
 def validate_plan(plan):
@@ -896,6 +897,11 @@ def child(args):
     plan = validate_plan(read_json(args.plan))
     require(plan['runtime_source'] == file_sha(__file__), 'RUNTIME_SOURCE_CHANGED')
     require(plan['model_family_configuration_sha256'] == file_sha(FAMILY_PATH), 'RUNTIME_FAMILY_CHANGED')
+    expected_registered = getattr(args, 'expected_registered_plan', None)
+    if plan['schema'] == 'llm-runtime-registered-public-pilot-plan-v1':
+        require(expected_registered == identity(plan), 'RUNTIME_PREFLIGHT_CHILD_PLAN_PIN')
+    else:
+        require(expected_registered is None, 'RUNTIME_PREFLIGHT_UNREGISTERED_PIN')
     observer = Observer(directory, plan['backend'])
     begin, cpu_begin = time.monotonic_ns(), time.process_time_ns()
     report = dict(schema='llm-runtime-actual-child-v1', phase=args.phase, role=args.role,
@@ -905,6 +911,9 @@ def child(args):
         manifest, config = observer.stage('material-verification', lambda: verify_materials(materials))
         observer.stage('declared-family-check', lambda: verify_family(read_json(FAMILY_PATH)))
         require(identity(manifest) == plan['snapshot'], 'RUNTIME_SNAPSHOT_CHANGED')
+        if plan['schema'] == 'llm-runtime-registered-public-pilot-plan-v1':
+            from llm_runtime_registered_preflight import verify_child
+            verify_child(sys.modules[__name__], plan, manifest, config, args.phase, args.role)
         imports = observer.stage('runtime-import', lambda: runtime_import(plan))
         torch, device, _, _, _, save_file, _ = imports
         model, tokenizer, shapes, inventory = observer.stage('model-load', lambda: load_model(materials, plan, imports))
@@ -2049,11 +2058,16 @@ def run(args):
     # Open-existing and pin validation precede material access or any child.
     ledger.inspect()
     directory.mkdir(mode=0o700, parents=False, exist_ok=False)
-    manifest, _ = verify_materials(args.materials)
+    manifest, config = verify_materials(args.materials)
     verify_family(read_json(FAMILY_PATH))
     plan = validate_plan(registered_plan(experiment_plan(manifest, backend=args.backend,
         threads=args.threads, steps=args.steps, exit_observation=args.exit_observation_profile),
         args.trial_policy, args.trial_id))
+    # A missing source/config dependency is a preparation refusal, not a spent
+    # model trial. Bind the exact original import/material/shape and local root
+    # before debit; disclose the plan only after durable reserve as before.
+    from llm_runtime_registered_preflight import FIELD, capture
+    plan[FIELD] = capture(sys.modules[__name__], plan, manifest, config)
     # An uncertain debit cannot be retried through a fresh output directory.
     reservation = ledger.reserve(plan, args.trial_id, args.trial_checkpoint, args.related_identity)
     records, receipts = [], {}
@@ -2062,7 +2076,8 @@ def run(args):
         path = directory/name; path_plan = directory/'experiment-plan.json'
         if phase_plan is not None:
             path_plan = directory/(name+'-plan.json'); save(path_plan, phase_plan)
-        command = base+['--plan', str(path_plan), '--output', str(path), '--phase', phase_name, '--role', role]
+        command = base+['--plan', str(path_plan), '--output', str(path), '--phase', phase_name, '--role', role,
+                        '--expected-registered-plan', identity(phase_plan or plan)]
         if artifact is not None: command += ['--artifact', str(artifact)]
         result = supervise(command, path, plan['training_budget' if phase_name=='train' else 'inference_budget'],
                            exit_observation=plan.get('exit_observation'))
@@ -2170,6 +2185,7 @@ def main():
     worker = commands.add_parser('_child')
     for name in ('materials','output','plan','phase','role'): worker.add_argument('--'+name, required=True)
     worker.add_argument('--artifact')
+    worker.add_argument('--expected-registered-plan')
     worker.add_argument('--parent-step-input')
     worker.add_argument('--expected-parent-step-input')
     # Existing ledger-only commands need no parent-step or model module graph.

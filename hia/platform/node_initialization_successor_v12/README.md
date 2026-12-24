@@ -1,0 +1,3 @@
+# Current Node static successor V12
+
+Exact reviewed source transition from V11 and its additive historical parent. The two Node native archive emissions retain independent current source and machine proof. V12 adds bounded R3 benchmark, standalone report foundations, and public model preflight source roles without promoting their unresolved owner, performance, or production gates. Historical source records remain historical. The active V54 metadata workflow replaces the byte-exact archived V53 workflow. No whole Node runtime, Worker selected owner or CLI, full physical PQ, production activation, or retirement is qualified. Public manifests carry privacy-safe relative artifact receipts; raw actual compiler receipts remain separate.
