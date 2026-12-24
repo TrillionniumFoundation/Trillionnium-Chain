@@ -1,0 +1,38 @@
+{
+  "actual_BRPT_frame_matches_historical_prefix_and_existing_synthetic_display": true,
+  "actual_active_R3_render_output_complete_matches_original_rust": true,
+  "actual_original_formatting_body_matches_historical_capture": true,
+  "actual_persisted_file": {
+    "bytes": 4382,
+    "sha256": "63905b67d2339da4961ba3e4bb40429035d746d06c0c2148404d71e16d15d29e"
+  },
+  "actual_stdout": {
+    "bytes": 4312,
+    "sha256": "e44c4ab68bbdc882d94bcc54b64a8806a657aa0c9e15f43a4b1166beb6a75614"
+  },
+  "fixture_body": {
+    "bytes": 4216,
+    "sha256": "159f5cf28d66481ff45232bffc53ebda3327ad3a9a7a5a5fe5385c5bdf17fc7d"
+  },
+  "measurement_not_run": true,
+  "no_live_clock_scheduler_BPRO_or_persistence": true,
+  "original_fixedpoint_and_native_guard_retained": true,
+  "persisted_lines": 123,
+  "production_activation": false,
+  "schema": "trnm.m17.complete-renderer-one-frame-actual-parity.v1",
+  "status": "PASS_EXACT_ORIGINAL_BODY_TYPED_FRAME_AND_COMPLETE_STDOUT_FILE",
+  "stdout_lines": 121,
+  "typed_state2_frame": {
+    "bytes": 889,
+    "sha256": "7a904fb35962212dde2ea1e7fa8681aa0b68f0a5fd8cfba799be9efef4109892"
+  },
+  "verify_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "verify_stdout": {
+    "bytes": 8775,
+    "sha256": "3137a2363d5a85db1d2e42162cebf809f431354de960185e3cc0640f4153dc5f"
+  },
+  "whole_original_rust_main_source_included": true
+}

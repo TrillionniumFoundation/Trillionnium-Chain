@@ -1,0 +1,298 @@
+{
+  "already_derived_bindings": {
+    "bytes": 3598,
+    "sha256": "832bce3b6af1cacb8a5f6b7b6ae27332ca64714a2c078d887699926b930c50f7"
+  },
+  "derived_word_bindings": [
+    [
+      "hit_rate",
+      50
+    ],
+    [
+      "conflict_checks_per_tx",
+      0
+    ],
+    [
+      "conflict_hits_per_tx",
+      1
+    ],
+    [
+      "candidate_groups_per_tx",
+      2
+    ],
+    [
+      "reused_group_placements",
+      8
+    ],
+    [
+      "reused_group_share",
+      9
+    ],
+    [
+      "new_group_share",
+      10
+    ],
+    [
+      "retry_pressure",
+      7
+    ],
+    [
+      "retry_fallback_new_group_share",
+      3
+    ],
+    [
+      "retry_fallback_share_of_new_groups",
+      4
+    ],
+    [
+      "retry_fallback_share_of_retry_hits",
+      5
+    ],
+    [
+      "retry_fallback_scan_share",
+      6
+    ],
+    [
+      "candidate_groups_per_retry_hit",
+      11
+    ],
+    [
+      "candidate_groups_per_reused_placement",
+      12
+    ],
+    [
+      "retry_scan_reuse_rate",
+      13
+    ],
+    [
+      "retry_reuse_salvage_rate",
+      14
+    ],
+    [
+      "retry_scan_hit_rate",
+      15
+    ],
+    [
+      "retry_scan_misses",
+      16
+    ],
+    [
+      "retry_scan_miss_rate",
+      17
+    ],
+    [
+      "retry_scan_misses_per_tx",
+      18
+    ],
+    [
+      "retry_scan_misses_per_group",
+      19
+    ],
+    [
+      "retry_scan_overhang_per_hit",
+      20
+    ],
+    [
+      "retry_scan_overhang_per_reused_placement",
+      21
+    ],
+    [
+      "retry_fallback_share_of_retry_misses",
+      22
+    ],
+    [
+      "stage_ww_hit_rate",
+      23
+    ],
+    [
+      "stage_wr_hit_rate",
+      24
+    ],
+    [
+      "stage_rw_hit_rate",
+      25
+    ],
+    [
+      "stage_ww_hits_per_tx",
+      26
+    ],
+    [
+      "stage_wr_hits_per_tx",
+      27
+    ],
+    [
+      "stage_rw_hits_per_tx",
+      28
+    ],
+    [
+      "stage_ww_retry_share",
+      29
+    ],
+    [
+      "stage_wr_retry_share",
+      30
+    ],
+    [
+      "stage_rw_retry_share",
+      31
+    ],
+    [
+      "dominant_retry_stage",
+      32
+    ],
+    [
+      "dominant_retry_share",
+      33
+    ],
+    [
+      "dominant_attributed_retry_share",
+      34
+    ],
+    [
+      "dominant_retry_lead_hits",
+      35
+    ],
+    [
+      "dominant_retry_lead_share",
+      36
+    ],
+    [
+      "dominant_attributed_retry_lead_share",
+      37
+    ],
+    [
+      "attributed_retry_hits",
+      38
+    ],
+    [
+      "unattributed_retry_hits",
+      39
+    ],
+    [
+      "unattributed_retry_share",
+      40
+    ],
+    [
+      "retry_attribution_coverage",
+      41
+    ],
+    [
+      "retry_stage_overlap_hits",
+      42
+    ],
+    [
+      "retry_stage_overlap_share",
+      43
+    ],
+    [
+      "retry_stage_overlap_share_of_attributed",
+      44
+    ],
+    [
+      "singly_attributed_retry_hits",
+      45
+    ],
+    [
+      "singly_attributed_retry_share",
+      46
+    ],
+    [
+      "singly_attributed_retry_share_of_attributed",
+      47
+    ],
+    [
+      "retry_stage_concentration",
+      48
+    ],
+    [
+      "retry_stage_mix_entropy",
+      49
+    ]
+  ],
+  "existing_synthetic_path_and_basename_source": {
+    "bytes": 14963,
+    "sha256": "0a9be0e9db4c1b1da23971d4b67a8ae40dc59d724cf2e263b084e0944c167891"
+  },
+  "historical_fixture": {
+    "bytes": 14587,
+    "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+  },
+  "literal_original_initial_formatting": {
+    "bytes": 5862,
+    "sha256": "5b3b2c7c5cadaffb4eca5e681ac5e57628289a47e76325c1dfb0d56ab3545986"
+  },
+  "native_bpro_marshaling_excluded": {
+    "bytes": 366,
+    "sha256": "077a92f3fda1e76e78bbbe56cdceed2321d724e4f24a591a97b3118ca23c9431"
+  },
+  "native_original_bridge_fixture": {
+    "bytes": 10534,
+    "sha256": "135b6996d5d9f0b1123a1a2519fc724e6ef0742a5b5090e1f6ab53c43ebcdc4c"
+  },
+  "omitted_unreachable_replay_failure_for_admitted_fixture": {
+    "bytes": 225,
+    "sha256": "27083814762dfc04bb566a0d9e4e68bd631a6bb90a03bf400276158fd37a63bc"
+  },
+  "original_adaptive_formatting": {
+    "bytes": 950,
+    "sha256": "8b1ba52c7bf50c272b590eef42bf23ad81f8bd44f1001fb298dfd1da5dceeda6"
+  },
+  "original_bridge": {
+    "bytes": 12332,
+    "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+  },
+  "original_captured_body": {
+    "bytes": 4216,
+    "sha256": "159f5cf28d66481ff45232bffc53ebda3327ad3a9a7a5a5fe5385c5bdf17fc7d"
+  },
+  "original_derived_formatting": {
+    "bytes": 6898,
+    "sha256": "ef00e4bc562a9fa9a93d5b668224104feb879a8b2f412055a07db4197b07816e"
+  },
+  "original_derived_method_block_excluded": {
+    "bytes": 3920,
+    "sha256": "1fc119dca07b4ca495e8ce7667308876e4c8df4ec7076b4220f199d0ba0f2423"
+  },
+  "original_fixedpoint_arithmetic": {
+    "bytes": 869,
+    "sha256": "a96786ef7e648c17e78917b560e5f805f6341ffe189c44263a1717f25a4c6109"
+  },
+  "original_main": {
+    "bytes": 54918,
+    "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+  },
+  "original_path_formatting": {
+    "bytes": 148,
+    "sha256": "50c33d054c4e5adc09180aaa69f5675957b48f7e41696bddf18d60fa7f0a8240"
+  },
+  "original_typed_prefix": {
+    "bytes": 848,
+    "sha256": "dbe4ab868ce1dac6159cb1637464851a8b160a9bbaf8c96c805e4a8b10fd4dec"
+  },
+  "production_activation": false,
+  "schema": "trnm.m17.complete-renderer-source-extraction.v1",
+  "scope": "one preexisting original_rust_cli BRPT0001 state2 historical fixture, no live clock, scheduler, BPRO, filesystem owner, report process startup or state mutation",
+  "source_fragment_files": {
+    "native-render-bridge-fixture.rs": {
+      "bytes": 10534,
+      "sha256": "135b6996d5d9f0b1123a1a2519fc724e6ef0742a5b5090e1f6ab53c43ebcdc4c"
+    },
+    "original-fixedpoint-fragment.rs": {
+      "bytes": 869,
+      "sha256": "a96786ef7e648c17e78917b560e5f805f6341ffe189c44263a1717f25a4c6109"
+    },
+    "original-path-fragment.rs": {
+      "bytes": 148,
+      "sha256": "50c33d054c4e5adc09180aaa69f5675957b48f7e41696bddf18d60fa7f0a8240"
+    },
+    "original-render-fragment.rs": {
+      "bytes": 17212,
+      "sha256": "9d24ef8c93e60a8e6f78a8654e5a14053d6441aebb9014c79e21d91a307a69bf"
+    }
+  },
+  "source_parent": "0a8a71c6ca83ae9622876da42326723b3413ad00",
+  "state2_typed_frame": {
+    "bytes": 889,
+    "sha256": "7a904fb35962212dde2ea1e7fa8681aa0b68f0a5fd8cfba799be9efef4109892"
+  }
+}

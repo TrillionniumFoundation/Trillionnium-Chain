@@ -1,0 +1,62 @@
+{
+  "active_R3_archive": {
+    "bytes": 377154,
+    "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+  },
+  "active_R3_report_object": {
+    "bytes": 283160,
+    "sha256": "557cc76fd4d06fded8eb747bd4d42d86a209d696edaa05c75ebab0cc6d2e561d"
+  },
+  "binary": {
+    "bytes": 4743144,
+    "sha256": "a0aaedb521ca0729d7a758d5266740b7f576fbce8f7d0204b2de6acfeb2c6912"
+  },
+  "cargo_jsonl": {
+    "bytes": 66601,
+    "sha256": "bba4e3afbc4f3f4884c55748243d511ba19c476de1d2d66601d9dfae708d7537"
+  },
+  "compile_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first_setup_refusal": {
+    "reason": "E0753 inner doc comments in include fragment",
+    "stderr": {
+      "bytes": 1534,
+      "sha256": "5102e26fe921050a6c8a8bf6fb3af96ef601d6ef283f5f0bb3b29187f860472b"
+    }
+  },
+  "measurement_not_run": true,
+  "native_bridge_fixture": {
+    "bytes": 10534,
+    "sha256": "38e87ebb93fafe1e21db95cbbd39ef0e698922460987b791142d672e589adfa7"
+  },
+  "original_harness": {
+    "bytes": 1906,
+    "sha256": "e847e4ab5ec88cc53c4aefbc9a11c6e90b8a36e18e3e8a5bc3bb58902211e3e9"
+  },
+  "original_target_dependencies": {
+    "clap": {
+      "bytes": 14186,
+      "sha256": "5bf72390470619cc78dbd5e98a50fe155293a8d1f3f44c489bc89d8267fa8d38"
+    },
+    "sha2": {
+      "bytes": 708224,
+      "sha256": "5f7cbdf6a5b07271f02ad7d263a94a9ad4b64a48b5eec67ab381517df945f830"
+    },
+    "trnm_executor": {
+      "bytes": 449106,
+      "sha256": "5ca0caa346d077d5ef71314716c531188a9086bd65e4efe7f369485c2d870717"
+    },
+    "trnm_types": {
+      "bytes": 2988838,
+      "sha256": "0453ebc9d93ffb75b189890284e16befef4678705e23008e7578455d3d93c78e"
+    }
+  },
+  "r2_change": "two documentation comment prefixes only plus isolated include filenames",
+  "renderer_glue": {
+    "bytes": 24175,
+    "sha256": "ec947d0ce4c1cfc578c0d6cd6319a95725eced78bb9924b702bb387eb5d3818b"
+  },
+  "schema": "trnm.m17.complete-renderer-actual-harness-build.v1"
+}

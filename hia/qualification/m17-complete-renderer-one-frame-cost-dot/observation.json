@@ -1,0 +1,192 @@
+{
+  "active_R3_archive": {
+    "bytes": 377154,
+    "sha256": "3bff00d8f941f32a2f3de60e79dd0eb0703e722ed1891531f1280d65d09b846f"
+  },
+  "active_R3_report_member": {
+    "bytes": 283160,
+    "sha256": "557cc76fd4d06fded8eb747bd4d42d86a209d696edaa05c75ebab0cc6d2e561d"
+  },
+  "active_source_changed": false,
+  "actual_parity": {
+    "actual_BRPT_frame_matches_historical_prefix_and_existing_synthetic_display": true,
+    "actual_active_R3_render_output_complete_matches_original_rust": true,
+    "actual_original_formatting_body_matches_historical_capture": true,
+    "actual_persisted_file": {
+      "bytes": 4382,
+      "sha256": "63905b67d2339da4961ba3e4bb40429035d746d06c0c2148404d71e16d15d29e"
+    },
+    "actual_stdout": {
+      "bytes": 4312,
+      "sha256": "e44c4ab68bbdc882d94bcc54b64a8806a657aa0c9e15f43a4b1166beb6a75614"
+    },
+    "fixture_body": {
+      "bytes": 4216,
+      "sha256": "159f5cf28d66481ff45232bffc53ebda3327ad3a9a7a5a5fe5385c5bdf17fc7d"
+    },
+    "measurement_not_run": true,
+    "no_live_clock_scheduler_BPRO_or_persistence": true,
+    "original_fixedpoint_and_native_guard_retained": true,
+    "persisted_lines": 123,
+    "production_activation": false,
+    "schema": "trnm.m17.complete-renderer-one-frame-actual-parity.v1",
+    "status": "PASS_EXACT_ORIGINAL_BODY_TYPED_FRAME_AND_COMPLETE_STDOUT_FILE",
+    "stdout_lines": 121,
+    "typed_state2_frame": {
+      "bytes": 889,
+      "sha256": "7a904fb35962212dde2ea1e7fa8681aa0b68f0a5fd8cfba799be9efef4109892"
+    },
+    "verify_stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verify_stdout": {
+      "bytes": 8775,
+      "sha256": "3137a2363d5a85db1d2e42162cebf809f431354de960185e3cc0640f4153dc5f"
+    },
+    "whole_original_rust_main_source_included": true
+  },
+  "actual_same_work_cost": {
+    "calls_per_arm": 808,
+    "cpu": {
+      "native_equal_pairs": 0,
+      "native_ns_per_call": {
+        "max": 537097.0,
+        "min": 462098.5,
+        "p50": 476766.875,
+        "p95": 508520.25,
+        "p99": 535599.125
+      },
+      "native_slower_pairs": 101,
+      "original_ns_per_call": {
+        "max": 73068.875,
+        "min": 53669.75,
+        "p50": 61072.75,
+        "p95": 68318.375,
+        "p99": 72824.625
+      },
+      "paired_native_minus_original_ns_per_call": {
+        "max": 475081.625,
+        "min": 399430.125,
+        "p50": 416195.75,
+        "p95": 441867.25,
+        "p99": 472923.25
+      },
+      "paired_native_over_original": {
+        "max": 8.86556440080306,
+        "min": 6.626704222644469,
+        "p50": 7.833300467235183,
+        "p95": 8.600337714434449,
+        "p99": 8.766178054233105
+      }
+    },
+    "fixture_count": 1,
+    "matched_report": {
+      "bytes": 26109,
+      "sha256": "787aafa274a2722e58a5c823883a66aba897e1a39de768cb6b6a6c914c6cb29a"
+    },
+    "native_role": "same typed supplied fields to exact original BRPT marshal excluding only BPRO call, actual active R3 guarded renderer and mandatory comparison/decoder; comparison reference lines supplied outside timing",
+    "original_role": "typed supplied fields to exact original complete report body and persisted fixedpoint bytes",
+    "pairs": 101,
+    "wall": {
+      "native_equal_pairs": 0,
+      "native_ns_per_call": {
+        "max": 537268.5,
+        "min": 462912.0,
+        "p50": 478059.875,
+        "p95": 508763.625,
+        "p99": 535952.875
+      },
+      "native_slower_pairs": 101,
+      "original_ns_per_call": {
+        "max": 77665.375,
+        "min": 53806.875,
+        "p50": 61712.75,
+        "p95": 68457.5,
+        "p99": 73993.75
+      },
+      "paired_native_minus_original_ns_per_call": {
+        "max": 475110.0,
+        "min": 396847.125,
+        "p50": 416312.125,
+        "p95": 442973.0,
+        "p99": 472967.625
+      },
+      "paired_native_over_original": {
+        "max": 8.87151502479934,
+        "min": 6.250805136780708,
+        "p50": 7.741557492936018,
+        "p95": 8.539909383046247,
+        "p99": 8.643524216317962
+      }
+    }
+  },
+  "already_derived_BPRO_excluded": true,
+  "current_active_R3_bridge": {
+    "bytes": 12332,
+    "sha256": "233b2413d0f26d79b47b1fe1ce474b88566067f5b12e125de623224a6f3219f3"
+  },
+  "current_original_main": {
+    "bytes": 54918,
+    "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+  },
+  "default_changed": false,
+  "files": {
+    "actual-parity.json": {
+      "bytes": 1420,
+      "sha256": "d72cbccaf9080f2cde8a6b424397ae42e9750e36634afef80429edc2e75d8c24"
+    },
+    "exact-source-capsule.json": {
+      "bytes": 96486,
+      "sha256": "5a7d63ee4c8dac940203eda2607400d62d711c2b91f1b90c824527482a7e08c7"
+    },
+    "harness-build.json": {
+      "bytes": 2005,
+      "sha256": "26d815f255a8ff8a0376d9a8c0044c2f574878bf4d79a8d7058654bbf88432f8"
+    },
+    "matched-stage-cost.json": {
+      "bytes": 26109,
+      "sha256": "787aafa274a2722e58a5c823883a66aba897e1a39de768cb6b6a6c914c6cb29a"
+    },
+    "observe_renderer_cost.py": {
+      "bytes": 3208,
+      "sha256": "27df24a95307bb2bfa83c13b62474b5c756076eebed65e3455c001af6ff4439f"
+    },
+    "restore_fixture.py": {
+      "bytes": 2092,
+      "sha256": "48b2b1110a4b765938f1bb3c07aec159e5b09aa8368cbf141a749b3fa3df346c"
+    },
+    "source-extraction.json": {
+      "bytes": 6260,
+      "sha256": "c192c34626048a5cf84ddde0fb4cbf316141d5b6b75128e5bce48fdd52187a06"
+    }
+  },
+  "first_compile_setup_refusal": {
+    "reason": "E0753 inner doc comments in include fragment",
+    "stderr": {
+      "bytes": 1534,
+      "sha256": "5102e26fe921050a6c8a8bf6fb3af96ef601d6ef283f5f0bb3b29187f860472b"
+    }
+  },
+  "full_current_42_workload_attribution": false,
+  "full_report_performance_blocker_closed": false,
+  "historical_preexisting_fixture": {
+    "bytes": 14587,
+    "sha256": "b87fa673a5f888700d74e62a4f5ecbfba81c93ad45e0c7ab1371647f59a190c3"
+  },
+  "historical_single_frame_scope": true,
+  "new_HIA_source": false,
+  "no_guard_change": true,
+  "no_scheduler_live_clock_process_startup_path_resolution_or_persistence": true,
+  "production_activation": false,
+  "r2_nonsemantic_comment_only_fix": "two documentation comment prefixes only plus isolated include filenames",
+  "schema": "trnm.m17.complete-renderer-one-historical-frame-observation.v1",
+  "selected_owner_also_performs_original_body_work": true,
+  "source_extraction": {
+    "bytes": 6260,
+    "sha256": "c192c34626048a5cf84ddde0fb4cbf316141d5b6b75128e5bce48fdd52187a06"
+  },
+  "source_parent": "0a8a71c6ca83ae9622876da42326723b3413ad00",
+  "source_parent_tree": "cc0866de718af8c49d96533f66541f2d704bcdb5",
+  "status": "PASS_COMPLETE_RENDERER_SAME_OUTPUT_COST_RESIDUAL_HOLD"
+}
