@@ -1,0 +1,80 @@
+{
+  "actual": {
+    "absent_null_callbacks_not_invoked": 3,
+    "actual_tests": [
+      "complete_contract_real_arbitration_reconciles_after_restart_reorg_and_epoch",
+      "ordinary_growth_task_keeps_native_evidence_without_claiming_full_contract"
+    ],
+    "cargo_exit": 0,
+    "command": "cargo test --locked --offline -p trnm-pon-node --test native_demand_evidence -- --test-threads=1",
+    "compile_duration_seconds": 347,
+    "compiler_errors": 0,
+    "current_source_files_verified": 2299,
+    "fixture_backend_scenarios": [
+      "LegacyContract",
+      "AuthenticatedContract",
+      "GrowthOrdinaryTask"
+    ],
+    "fresh_artifact": true,
+    "full_original_report_byte_comparisons": 9,
+    "ignored": 0,
+    "immutable_identity_checks": 9,
+    "missing_workspace_production_rust_files": 0,
+    "original_test_duration_seconds": 29.37,
+    "prior_setup_interruption": "relative RUSTC produced SQLite I/O boundary UNQUALIFIED warning, stopped that own build before heavy Node compile. Final actual run pinned absolute RUSTC/RUSTDOC, no repeated warning; final result only is qualified. No guard change.",
+    "result": "PASS",
+    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "selected_present_typed_callbacks": 6,
+    "selected_refusal_checks": 12,
+    "staged_source_path_git_blob_digest": "783cad183830d85ba3fc944a1bafe832db261c3423a02c6a465d9276e58e49fe",
+    "test_elf_bytes": 260798168,
+    "test_elf_sha256": "36a299d420a68e97ebb21784440160cc1fa875a7b34c5b2aa5d30e76259ba5eb",
+    "test_failed": 0,
+    "test_passed": 2
+  },
+  "dependencies": {
+    "actual_prior_service_native_direct_artifact_sha256": "79b30e5530d43979819f4ab2a19cfe8287bbd044cbe1aab89ed7bb02c468e42f",
+    "actual_prior_service_native_selfhost_artifact_sha256": "171606e10172023690bb8c25ec52edcc884275a0d169a06b24d67487bb60cb32",
+    "current_service_typed_callback_sha256": "e59f5c88ba43dfb4cf9156d103611c4dbcb71cce2a1342ccab8c57448febf150",
+    "current_workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    "serde_json": "1.0.157",
+    "service_native_selected_callback_qualification": "actual Direct/Selfhost previously qualified on checked immutable claim, complete Rust report parity; outer Node fixture selected callback uses exact typed original display bytes, not a new native artifact process invocation"
+  },
+  "proof_scope": {
+    "existing_consumer": "actual existing NativeTaskEvidenceV1 immutable observation from original synthetic fixture, no new Node read/reconciliation/store operation. Explicit selected callback delegates checked typed report to previously qualified M12 immutable method; preserves outer observation report, reason/status/current-payment truth and exact selected refusal propagation.",
+    "method": "NativeTaskEvidenceV1::report_development_payment_projection_v1",
+    "no_default_selection": true,
+    "original_fixture_operations_unchanged": true,
+    "original_outer_report_unchanged": true,
+    "source_proof": "19-line facade and 64-line test additions, zero deleted original lines; independently reverse applied full patch and verified exact original V12 bytes, then reapplied and verified exact candidate bytes."
+  },
+  "public_data": "aggregate observations and source/ELF identities only; no actual user/payment data or raw retained evidence",
+  "reference_commit": "24e83faea5a9e1de20e1fd7b8bdae31d284ec06a",
+  "reference_tree": "c45608b941e31f2cce87b08cc96a135898841f5d",
+  "remaining": {
+    "global_components_changed": false,
+    "node_integration_complete": false,
+    "ordinary_default_native_selected": false,
+    "outer_development_facade_qualified": true,
+    "owner_authority": false,
+    "production_activation": false,
+    "retirement_accepted": false,
+    "scope": "Explicit development-only display projection. Actual fixture remains original synthetic Node operations and no new transaction/payment/reconciliation or financial authority. Default report remains original Rust; no live selection, whole-node owner replacement or production deployment."
+  },
+  "schema": "trnm.hia.m12-native-task-evidence-development-report-facade-current-v1",
+  "source_patch_sha256": "edb9a33b7bacdf0c1481e3cc77aca839acc89ea9e5cf3ffc36b3df0eb3a4545e",
+  "source_pins": {
+    "trillionnium/crates/trnm-pon-node/src/store/demand_evidence.rs": {
+      "candidate_git_blob": "10dc1d4df1b2ceab223396d7ba2129f5d41cbf0c",
+      "candidate_sha256": "bbd22e2964ed8d5fc8f128e5c6b63d2883f50c62fd5f2ba0a6eff478fc5fb77b",
+      "original_git_blob": "0d05d7cb955092467e67f5dce368ee4ec73b9f87",
+      "original_sha256": "dcdb348bab08bc75f39cdf3c86ce9c0b5ab00530cddf09f572f5544d5e680a92"
+    },
+    "trillionnium/crates/trnm-pon-node/tests/native_demand_evidence.rs": {
+      "candidate_git_blob": "b9d04206c31f3a0d921b17d727b8b2cbe2c0919d",
+      "candidate_sha256": "e2d9441a635d5fc393d0051f53455d5c92a99c2573c1757bdfe94c46b4125ac3",
+      "original_git_blob": "61ad67e3b20080b4d2fdaa7386ebbac4c5f57f0c",
+      "original_sha256": "35943ab69cd524bee84afb09527b9b5a020aa0bbdc172b87cbb845ba07913259"
+    }
+  }
+}
