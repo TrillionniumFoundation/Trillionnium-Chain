@@ -1,0 +1,150 @@
+{
+  "additional_alpha_ppm": 0,
+  "adoption_authorized": false,
+  "aggregate_only": true,
+  "consensus_work_admitted": false,
+  "costs_measured": false,
+  "credit_authorized": false,
+  "disclosure_authorized": false,
+  "execution_authenticated": false,
+  "external_payment_executed": false,
+  "files": {
+    "attribution/PROTOCOL.md": "69bf7f4f89140d26ea1f77f39a2205f718b06d0eb8cf72bd987bbcb11af34bf3",
+    "attribution/results.json": "5be0dc5fc34aeca87882b7da74bc9040d6825e5ed6ed7e699cb7d346a952ac0e",
+    "chain_replay.json": "ea58daec779bb3b04d69780a29ebefdf7d59fd8f236d1e1184834065c8248a4d"
+  },
+  "historical_decision": "Aborted",
+  "independence_authenticated": false,
+  "individual_values": null,
+  "known_excluded": 358,
+  "models": {
+    "candidate": {
+      "arbitrary_removal_ppm": [
+        "-590504090562500/1490842353",
+        "900338262437500/1490842353"
+      ],
+      "by_training_domain": {
+        "airline": {
+          "anonymous_outer_ppm": [
+            "-62663073/2000",
+            "45092776384441/634491000"
+          ],
+          "joint_positive_zero_negative": [
+            17,
+            5,
+            11
+          ],
+          "masked": 0,
+          "reported_joint_mean_ppm": "1213453/500",
+          "single_domain_prior_ppm": [
+            "-6004755842023072463750/79092521840993661",
+            "900338262437500/1490842353"
+          ],
+          "total_hit_difference": 79
+        },
+        "retail": {
+          "anonymous_outer_ppm": [
+            "0",
+            "0"
+          ],
+          "joint_positive_zero_negative": [
+            0,
+            76,
+            0
+          ],
+          "masked": 74,
+          "reported_joint_mean_ppm": "0",
+          "single_domain_prior_ppm": [
+            "0",
+            "2701073224719024154330000/4666458788618625999"
+          ],
+          "total_hit_difference": 287
+        }
+      },
+      "full_margin_ppm": "25601862500/4441437",
+      "joint_positive_zero_negative": [
+        17,
+        81,
+        11
+      ],
+      "legacy_candidate_baseline_applicable": true,
+      "reported_joint_mean_band_ppm": [
+        "1469501/2000",
+        "1469503/2000"
+      ],
+      "total_hit_difference": 366
+    },
+    "reference": {
+      "arbitrary_removal_ppm": [
+        "-1797293347225000/4472527059",
+        "2675233711775000/4472527059"
+      ],
+      "by_training_domain": {
+        "airline": {
+          "anonymous_outer_ppm": [
+            "-50000",
+            "2629077/200"
+          ],
+          "joint_positive_zero_negative": [
+            8,
+            6,
+            19
+          ],
+          "masked": 0,
+          "reported_joint_mean_ppm": "-2097329/1000",
+          "single_domain_prior_ppm": [
+            "-50000",
+            "2675233711775000/4472527059"
+          ],
+          "total_hit_difference": -47
+        },
+        "retail": {
+          "anonymous_outer_ppm": [
+            "0",
+            "0"
+          ],
+          "joint_positive_zero_negative": [
+            0,
+            76,
+            0
+          ],
+          "masked": 73,
+          "reported_joint_mean_ppm": "0",
+          "single_domain_prior_ppm": [
+            "0",
+            "2674174264704927224042500/4666458788618625999"
+          ],
+          "total_hit_difference": -87
+        }
+      },
+      "full_margin_ppm": "0",
+      "joint_positive_zero_negative": [
+        8,
+        82,
+        19
+      ],
+      "legacy_candidate_baseline_applicable": false,
+      "reported_joint_mean_band_ppm": [
+        "-1269943/2000",
+        "-1269941/2000"
+      ],
+      "total_hit_difference": -134
+    }
+  },
+  "net_value": null,
+  "new_groups_observed": 0,
+  "new_trial_attempts": 0,
+  "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128",
+  "per_task_verified": false,
+  "prior_result": "d11f332191d5a3f3183eef43966cd123cac21320ea7632a5bf88ecda49447769",
+  "production_activation": false,
+  "protocol_revision": "30729cc5a18b5ea0ce8111680d40c12f855d832d",
+  "replay_only": true,
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/public-observed-deletions-v1",
+  "shapley": null,
+  "source_truth_authenticated": false,
+  "unit": "ppm",
+  "upstream": "835bddb18d66eaad8da9b495942c698816129f13",
+  "verified_users": null
+}
