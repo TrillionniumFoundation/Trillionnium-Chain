@@ -1,0 +1,230 @@
+{
+  "actual_benefit_verified": false,
+  "adoption_authorized": false,
+  "committed": false,
+  "consensus_work_admitted": false,
+  "contracts": {
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8",
+    "trillionnium/crates/trnm-data-availability/src/cell/version.rs": "e0d11e7cddbb670af8411bed97612e738edf9a7c89b161e1ee4cdd9178cda832",
+    "trillionnium/crates/trnm-pon-node/src/cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+    "trillionnium/crates/trnm-research-protocol/src/hepta_handoff.rs": "921349f9d07f8c4a904ec7eb8bc9b091275a7c7d3da345d25e9e241e12155973"
+  },
+  "costs_measured": false,
+  "credit_authorized": false,
+  "dependency_lock": "a502db1b61b7318ed9619890be2acae2b53aedd4539a7e9770d9849bb5921d4e",
+  "deployed": false,
+  "disclosure_authorized": false,
+  "disposition": "Refused",
+  "execution_authenticated": false,
+  "external_payment_executed": false,
+  "final_use_granted": false,
+  "final_use_source": "760d6745e47b3bc6ee50b40b389e61cc6709feebc0ba622acdcb42711021fa60",
+  "gate_decision": null,
+  "hepta": "b1fc655aa2f0371196f6ce69c39ca9456bae032e",
+  "hidden_user_data_collected": false,
+  "historical_decision": "Aborted",
+  "host_controls": {
+    "airline": {
+      "duplicate_single_result": true,
+      "empty_after_withdrawal": true,
+      "expired_refused": true,
+      "local_tie_first": true,
+      "native_tie_refused": true,
+      "reader_retry_refused": true,
+      "restored_old_version_refused": true,
+      "stale_retry_refused": true,
+      "training_withdrawal_refused": true,
+      "unique_native_match": true,
+      "withdrawn_during_replay_refused": true
+    },
+    "retail": {
+      "duplicate_single_result": true,
+      "empty_after_withdrawal": true,
+      "expired_refused": true,
+      "local_tie_first": true,
+      "native_tie_refused": true,
+      "reader_retry_refused": true,
+      "restored_old_version_refused": true,
+      "stale_retry_refused": true,
+      "training_withdrawal_refused": true,
+      "unique_native_match": true,
+      "withdrawn_during_replay_refused": true
+    }
+  },
+  "host_files": {
+    "host/__init__.py": "9f7e8582428ec1563d23214e3d0283580601e107446d6ec0367da07f8b8dcfcb",
+    "host/adapter/__init__.py": "88061772e68bdf869e6256ef1194f0e5e0964240439d84891036cc5df8f5e0d6",
+    "host/adapter/demo.py": "f15ac3c9a192f721b5420d0206673cfd22978265c05002614642a84255277516",
+    "host/adapter/projection.py": "7eab0dfdcc40248f8d2b36acc8bfc52dc3679176476a7b592d6a5890086a08ee",
+    "host/adapter/receiver.py": "71876590307bbffab9dd7d7ed6af038243c5b8803dde285426fd1fbb7195a8cc",
+    "host/adapter/replay.py": "59dfae566e4ea775bfba6108087d73e22051ad7f1159fd528465141ee8b6f0f0",
+    "host/adapter/results.json": "47b6593a768d5531104ec07548d2299f5f3775a31e2e7b08702272da442bf8f3",
+    "host/controller.py": "6a9e0b230c1a873921dbc0e0371ff0421d7ac90e362d05b3ef188aa99f35e13a",
+    "host/replay.py": "931894e51eb14827c9e663d5f1c9ccb5855f94786e6ff8f66edcf42d20f45874",
+    "host/replay_results.json": "68ad0be72a41bd9a5b56416335468f13e45a57516a5c7143203741c8bf995ccb",
+    "replay.rs": "23d03541c029289eb1db5405069f614c567c051bd4dc967660517a2d40cae3ea"
+  },
+  "independence_authenticated": false,
+  "independent_consumer_verified": false,
+  "installed": false,
+  "missing_struct_fields": {
+    "FinalUseBinding": [
+      "subject_id",
+      "destination_id",
+      "request_sha256",
+      "scope_sha256",
+      "payload_sha256"
+    ],
+    "FinalUseGrant": [
+      "schema_version",
+      "signer_id",
+      "authority_epoch",
+      "grant_id",
+      "nonce",
+      "binding",
+      "not_before_unix_ms",
+      "expires_at_unix_ms"
+    ],
+    "HeptaArtifactAdmissionV1": [
+      "operation_id",
+      "artifact_digest",
+      "owner_admission_digest",
+      "family_digest",
+      "source_digest_profile_digest",
+      "parent_artifact_digest",
+      "generation",
+      "withdrawal_scope_digest",
+      "withdrawal_head_digest",
+      "registry_head_digest",
+      "evaluation_plan_digest",
+      "task_scope_digest",
+      "export_permission_digest",
+      "payload_digest",
+      "payload_len",
+      "created_at_unix_s",
+      "expires_at_unix_s"
+    ],
+    "OwnerAdmission": [
+      "schema",
+      "input_profile",
+      "consumer",
+      "allowed_use",
+      "request_id",
+      "issued_at_unix_seconds",
+      "deadline_unix_seconds",
+      "work_target",
+      "model",
+      "inputs",
+      "before",
+      "policy"
+    ]
+  },
+  "model_conversion": false,
+  "native_controls": {
+    "admission_refusals": 16,
+    "ascii_version_refusals": 4,
+    "classes": [
+      "M00",
+      "M04",
+      "M10"
+    ],
+    "fixture_admitted": true,
+    "handoff_refusals": 16,
+    "heads_with_out_of_range_values": 8,
+    "matrix_refusals": 8,
+    "model_refusals": 16,
+    "native_profile": "pon-cell-stateful-native-int257-v1",
+    "tensor_refusals": 16,
+    "version_fixture_parsed": true,
+    "version_refusals": 16,
+    "width": 257,
+    "wrong_loader_commitment_refused": true,
+    "wrong_pin_refused": true,
+    "wrong_profile_refused": true,
+    "wrong_version_refused": true
+  },
+  "native_executables": {
+    "head_contract_merge": "1f5098568cffbb3c0de96063686229b9d1fd921517a3d015c1584b7f943e84fe",
+    "native_route": "1d1f75b7f22a2d3803104dc6d5ad85cd743cf9edb0f9ef79fcc4e5b6bca2b1fe",
+    "replay": "08938b55fdc4cd150ac7282fdc2bee10c6bd20c74a0484af0afcdd3072855b35"
+  },
+  "new_independent_groups": 0,
+  "original_lock": false,
+  "plan": "601dfe371e58339a9b7f591de9576dd10e54c216",
+  "probe_binary": "27e6fbac4fb7ca666819d5e0d24af450bad336de02f82638caa144c5f89e9e90",
+  "probe_source": "f9850e7b64d28db5d8d9a0ea5e90b2049a03c4f40a6c637c6d02cb49b1e5cae9",
+  "production_activation": false,
+  "protocol_sha256": "04af7c71413b31697b1fffe74f5b3f3a61791c43172d7a1518418082d27132f9",
+  "reason": "incompatible_model_and_missing_external_owners",
+  "replay_only": true,
+  "resource_failures": null,
+  "reward_authorized": false,
+  "schema": "trajectory-useful-learning/public-native-consumer-v1",
+  "second_sample": "tied",
+  "signatures_created": 0,
+  "simulation": {
+    "domains": {
+      "airline": {
+        "all_events_matched": true,
+        "counts": {
+          "bytes": 805382,
+          "episodes": 332,
+          "failed": 124,
+          "frames": 8814,
+          "learned": 140,
+          "matched": 649,
+          "max_bytes": 103,
+          "observed": 68,
+          "parallel": 138,
+          "reopens": 8,
+          "suggestions": 717,
+          "training_steps": 1583
+        },
+        "excluded": 0,
+        "final_zero": true,
+        "parent_restored": true,
+        "receipt_count": 3
+      },
+      "retail": {
+        "all_events_matched": true,
+        "counts": {
+          "bytes": 1948360,
+          "episodes": 760,
+          "failed": 117,
+          "frames": 21323,
+          "learned": 491,
+          "matched": 1881,
+          "max_bytes": 103,
+          "observed": 152,
+          "parallel": 323,
+          "reopens": 19,
+          "suggestions": 2033,
+          "training_steps": 6142
+        },
+        "excluded": 0,
+        "final_zero": true,
+        "parent_restored": true,
+        "receipt_count": 3
+      }
+    },
+    "external_requests": 0,
+    "inputs": "c0049ef0c9e8fe642d6bb9201d1dec87acbecdc1a7eea4b90c934f0cdd4584da",
+    "model": "ec5b241dd7014e63ede94402e15501a33eb94ef732fc3599317bbd9d1891785d",
+    "new_real_users": 0,
+    "panel": "06c71ef75ca75dd7593a7263d5c3db45caa6656e292266ab6dffaed77cbe8128",
+    "sdk_runtime_invoked": false,
+    "tools_executed": 0
+  },
+  "source_truth_authenticated": false,
+  "suggestion_fields": [
+    "label",
+    "after_seq",
+    "version"
+  ],
+  "supplemental_recheck": false,
+  "tree": "3854755a404e966fd20cb74f3993aa2122d23724",
+  "vectors": {
+    "formal/pon-nakamoto-v1/vectors/cell-complete-version-v1.json": "12be018a805506efc4f8dc9ba47186f7c95a67565e29d1f611429d6b199e0bc1",
+    "trillionnium/crates/trnm-pon-node/tests/data/cell_native_v1_oracle.json": "adbae626bb6d7ca0581ce31ea4438e2abe8c2dd711a2d6cc8da140cdd87ca438"
+  }
+}
