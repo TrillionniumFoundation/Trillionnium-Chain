@@ -1,0 +1,109 @@
+{
+  "branch_predicate": "n < 10^mid selects lower exact digit-count interval, otherwise upper",
+  "intervals_contiguous_cover_u64": true,
+  "partition": [
+    {
+      "digits": 1,
+      "maximum": 9,
+      "minimum": 0
+    },
+    {
+      "digits": 2,
+      "maximum": 99,
+      "minimum": 10
+    },
+    {
+      "digits": 3,
+      "maximum": 999,
+      "minimum": 100
+    },
+    {
+      "digits": 4,
+      "maximum": 9999,
+      "minimum": 1000
+    },
+    {
+      "digits": 5,
+      "maximum": 99999,
+      "minimum": 10000
+    },
+    {
+      "digits": 6,
+      "maximum": 999999,
+      "minimum": 100000
+    },
+    {
+      "digits": 7,
+      "maximum": 9999999,
+      "minimum": 1000000
+    },
+    {
+      "digits": 8,
+      "maximum": 99999999,
+      "minimum": 10000000
+    },
+    {
+      "digits": 9,
+      "maximum": 999999999,
+      "minimum": 100000000
+    },
+    {
+      "digits": 10,
+      "maximum": 9999999999,
+      "minimum": 1000000000
+    },
+    {
+      "digits": 11,
+      "maximum": 99999999999,
+      "minimum": 10000000000
+    },
+    {
+      "digits": 12,
+      "maximum": 999999999999,
+      "minimum": 100000000000
+    },
+    {
+      "digits": 13,
+      "maximum": 9999999999999,
+      "minimum": 1000000000000
+    },
+    {
+      "digits": 14,
+      "maximum": 99999999999999,
+      "minimum": 10000000000000
+    },
+    {
+      "digits": 15,
+      "maximum": 999999999999999,
+      "minimum": 100000000000000
+    },
+    {
+      "digits": 16,
+      "maximum": 9999999999999999,
+      "minimum": 1000000000000000
+    },
+    {
+      "digits": 17,
+      "maximum": 99999999999999999,
+      "minimum": 10000000000000000
+    },
+    {
+      "digits": 18,
+      "maximum": 999999999999999999,
+      "minimum": 100000000000000000
+    },
+    {
+      "digits": 19,
+      "maximum": 9999999999999999999,
+      "minimum": 1000000000000000000
+    },
+    {
+      "digits": 20,
+      "maximum": 18446744073709551615,
+      "minimum": 10000000000000000000
+    }
+  ],
+  "schema": "trnm.m17.btxt-u64-decimal-threshold-domain.v1",
+  "u128_high_zero": "integer value=(high<<64)|low=low, same width and canonical unsigned decimal output; high nonzero original count/write retained",
+  "width_rule": "max(decimal digits, width) unchanged; original digit write and padding retained"
+}

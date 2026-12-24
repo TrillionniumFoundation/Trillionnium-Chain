@@ -1,0 +1,174 @@
+--- a/hia/src/bench/text.hepta
++++ b/hia/src/bench/text.hepta
+@@ -93,18 +93,141 @@
+ end
+ fn bt_u64(v0:mutbuf,v1:u64,v2:u64,v3:u64) -> (u64) effects(read,write,trap) entry(entry)
+ block entry(v0:mutbuf,v1:u64,v2:u64,v3:u64)
+-  v4:u64 = const() {"value":1}
+-  jump count(v0,v1,v2,v3,v2,v4)
+-block count(v5:mutbuf,v6:u64,v7:u64,v8:u64,v9:u64,v10:u64)
+-  v11:u64 = const() {"value":10}
+-  v12:bool = compare.ge(v9,v11)
+-  branch v12 more(v5,v6,v7,v8,v9,v10) digits(v5,v6,v7,v8,v10)
+-block more(v13:mutbuf,v14:u64,v15:u64,v16:u64,v17:u64,v18:u64)
+-  v19:u64 = const() {"value":10}
+-  v20:u64 = int.div.checked(v17,v19)
+-  v21:u64 = const() {"value":1}
+-  v22:u64 = int.add.wrap(v18,v21)
+-  jump count(v13,v14,v15,v16,v20,v22)
++  small_t:u64 = const() {"value":10}
++  small_z:bool = compare.lt(v2,small_t)
++  branch small_z digit_1_1(v0,v1,v2,v3) digit_2_20(v0,v1,v2,v3)
++block digit_1_1(a_1_1:mutbuf,b_1_1:u64,c_1_1:u64,d_1_1:u64)
++  k_1_1:u64 = const() {"value":1}
++  jump digits(a_1_1,b_1_1,c_1_1,d_1_1,k_1_1)
++block digit_2_2(a_2_2:mutbuf,b_2_2:u64,c_2_2:u64,d_2_2:u64)
++  k_2_2:u64 = const() {"value":2}
++  jump digits(a_2_2,b_2_2,c_2_2,d_2_2,k_2_2)
++block digit_3_3(a_3_3:mutbuf,b_3_3:u64,c_3_3:u64,d_3_3:u64)
++  k_3_3:u64 = const() {"value":3}
++  jump digits(a_3_3,b_3_3,c_3_3,d_3_3,k_3_3)
++block digit_2_3(a_2_3:mutbuf,b_2_3:u64,c_2_3:u64,d_2_3:u64)
++  t_2_3:u64 = const() {"value":100}
++  z_2_3:bool = compare.lt(c_2_3,t_2_3)
++  branch z_2_3 digit_2_2(a_2_3,b_2_3,c_2_3,d_2_3) digit_3_3(a_2_3,b_2_3,c_2_3,d_2_3)
++block digit_4_4(a_4_4:mutbuf,b_4_4:u64,c_4_4:u64,d_4_4:u64)
++  k_4_4:u64 = const() {"value":4}
++  jump digits(a_4_4,b_4_4,c_4_4,d_4_4,k_4_4)
++block digit_2_4(a_2_4:mutbuf,b_2_4:u64,c_2_4:u64,d_2_4:u64)
++  t_2_4:u64 = const() {"value":1000}
++  z_2_4:bool = compare.lt(c_2_4,t_2_4)
++  branch z_2_4 digit_2_3(a_2_4,b_2_4,c_2_4,d_2_4) digit_4_4(a_2_4,b_2_4,c_2_4,d_2_4)
++block digit_5_5(a_5_5:mutbuf,b_5_5:u64,c_5_5:u64,d_5_5:u64)
++  k_5_5:u64 = const() {"value":5}
++  jump digits(a_5_5,b_5_5,c_5_5,d_5_5,k_5_5)
++block digit_6_6(a_6_6:mutbuf,b_6_6:u64,c_6_6:u64,d_6_6:u64)
++  k_6_6:u64 = const() {"value":6}
++  jump digits(a_6_6,b_6_6,c_6_6,d_6_6,k_6_6)
++block digit_5_6(a_5_6:mutbuf,b_5_6:u64,c_5_6:u64,d_5_6:u64)
++  t_5_6:u64 = const() {"value":100000}
++  z_5_6:bool = compare.lt(c_5_6,t_5_6)
++  branch z_5_6 digit_5_5(a_5_6,b_5_6,c_5_6,d_5_6) digit_6_6(a_5_6,b_5_6,c_5_6,d_5_6)
++block digit_2_6(a_2_6:mutbuf,b_2_6:u64,c_2_6:u64,d_2_6:u64)
++  t_2_6:u64 = const() {"value":10000}
++  z_2_6:bool = compare.lt(c_2_6,t_2_6)
++  branch z_2_6 digit_2_4(a_2_6,b_2_6,c_2_6,d_2_6) digit_5_6(a_2_6,b_2_6,c_2_6,d_2_6)
++block digit_7_7(a_7_7:mutbuf,b_7_7:u64,c_7_7:u64,d_7_7:u64)
++  k_7_7:u64 = const() {"value":7}
++  jump digits(a_7_7,b_7_7,c_7_7,d_7_7,k_7_7)
++block digit_8_8(a_8_8:mutbuf,b_8_8:u64,c_8_8:u64,d_8_8:u64)
++  k_8_8:u64 = const() {"value":8}
++  jump digits(a_8_8,b_8_8,c_8_8,d_8_8,k_8_8)
++block digit_7_8(a_7_8:mutbuf,b_7_8:u64,c_7_8:u64,d_7_8:u64)
++  t_7_8:u64 = const() {"value":10000000}
++  z_7_8:bool = compare.lt(c_7_8,t_7_8)
++  branch z_7_8 digit_7_7(a_7_8,b_7_8,c_7_8,d_7_8) digit_8_8(a_7_8,b_7_8,c_7_8,d_7_8)
++block digit_9_9(a_9_9:mutbuf,b_9_9:u64,c_9_9:u64,d_9_9:u64)
++  k_9_9:u64 = const() {"value":9}
++  jump digits(a_9_9,b_9_9,c_9_9,d_9_9,k_9_9)
++block digit_7_9(a_7_9:mutbuf,b_7_9:u64,c_7_9:u64,d_7_9:u64)
++  t_7_9:u64 = const() {"value":100000000}
++  z_7_9:bool = compare.lt(c_7_9,t_7_9)
++  branch z_7_9 digit_7_8(a_7_9,b_7_9,c_7_9,d_7_9) digit_9_9(a_7_9,b_7_9,c_7_9,d_7_9)
++block digit_10_10(a_10_10:mutbuf,b_10_10:u64,c_10_10:u64,d_10_10:u64)
++  k_10_10:u64 = const() {"value":10}
++  jump digits(a_10_10,b_10_10,c_10_10,d_10_10,k_10_10)
++block digit_11_11(a_11_11:mutbuf,b_11_11:u64,c_11_11:u64,d_11_11:u64)
++  k_11_11:u64 = const() {"value":11}
++  jump digits(a_11_11,b_11_11,c_11_11,d_11_11,k_11_11)
++block digit_10_11(a_10_11:mutbuf,b_10_11:u64,c_10_11:u64,d_10_11:u64)
++  t_10_11:u64 = const() {"value":10000000000}
++  z_10_11:bool = compare.lt(c_10_11,t_10_11)
++  branch z_10_11 digit_10_10(a_10_11,b_10_11,c_10_11,d_10_11) digit_11_11(a_10_11,b_10_11,c_10_11,d_10_11)
++block digit_7_11(a_7_11:mutbuf,b_7_11:u64,c_7_11:u64,d_7_11:u64)
++  t_7_11:u64 = const() {"value":1000000000}
++  z_7_11:bool = compare.lt(c_7_11,t_7_11)
++  branch z_7_11 digit_7_9(a_7_11,b_7_11,c_7_11,d_7_11) digit_10_11(a_7_11,b_7_11,c_7_11,d_7_11)
++block digit_2_11(a_2_11:mutbuf,b_2_11:u64,c_2_11:u64,d_2_11:u64)
++  t_2_11:u64 = const() {"value":1000000}
++  z_2_11:bool = compare.lt(c_2_11,t_2_11)
++  branch z_2_11 digit_2_6(a_2_11,b_2_11,c_2_11,d_2_11) digit_7_11(a_2_11,b_2_11,c_2_11,d_2_11)
++block digit_12_12(a_12_12:mutbuf,b_12_12:u64,c_12_12:u64,d_12_12:u64)
++  k_12_12:u64 = const() {"value":12}
++  jump digits(a_12_12,b_12_12,c_12_12,d_12_12,k_12_12)
++block digit_13_13(a_13_13:mutbuf,b_13_13:u64,c_13_13:u64,d_13_13:u64)
++  k_13_13:u64 = const() {"value":13}
++  jump digits(a_13_13,b_13_13,c_13_13,d_13_13,k_13_13)
++block digit_12_13(a_12_13:mutbuf,b_12_13:u64,c_12_13:u64,d_12_13:u64)
++  t_12_13:u64 = const() {"value":1000000000000}
++  z_12_13:bool = compare.lt(c_12_13,t_12_13)
++  branch z_12_13 digit_12_12(a_12_13,b_12_13,c_12_13,d_12_13) digit_13_13(a_12_13,b_12_13,c_12_13,d_12_13)
++block digit_14_14(a_14_14:mutbuf,b_14_14:u64,c_14_14:u64,d_14_14:u64)
++  k_14_14:u64 = const() {"value":14}
++  jump digits(a_14_14,b_14_14,c_14_14,d_14_14,k_14_14)
++block digit_12_14(a_12_14:mutbuf,b_12_14:u64,c_12_14:u64,d_12_14:u64)
++  t_12_14:u64 = const() {"value":10000000000000}
++  z_12_14:bool = compare.lt(c_12_14,t_12_14)
++  branch z_12_14 digit_12_13(a_12_14,b_12_14,c_12_14,d_12_14) digit_14_14(a_12_14,b_12_14,c_12_14,d_12_14)
++block digit_15_15(a_15_15:mutbuf,b_15_15:u64,c_15_15:u64,d_15_15:u64)
++  k_15_15:u64 = const() {"value":15}
++  jump digits(a_15_15,b_15_15,c_15_15,d_15_15,k_15_15)
++block digit_16_16(a_16_16:mutbuf,b_16_16:u64,c_16_16:u64,d_16_16:u64)
++  k_16_16:u64 = const() {"value":16}
++  jump digits(a_16_16,b_16_16,c_16_16,d_16_16,k_16_16)
++block digit_15_16(a_15_16:mutbuf,b_15_16:u64,c_15_16:u64,d_15_16:u64)
++  t_15_16:u64 = const() {"value":1000000000000000}
++  z_15_16:bool = compare.lt(c_15_16,t_15_16)
++  branch z_15_16 digit_15_15(a_15_16,b_15_16,c_15_16,d_15_16) digit_16_16(a_15_16,b_15_16,c_15_16,d_15_16)
++block digit_12_16(a_12_16:mutbuf,b_12_16:u64,c_12_16:u64,d_12_16:u64)
++  t_12_16:u64 = const() {"value":100000000000000}
++  z_12_16:bool = compare.lt(c_12_16,t_12_16)
++  branch z_12_16 digit_12_14(a_12_16,b_12_16,c_12_16,d_12_16) digit_15_16(a_12_16,b_12_16,c_12_16,d_12_16)
++block digit_17_17(a_17_17:mutbuf,b_17_17:u64,c_17_17:u64,d_17_17:u64)
++  k_17_17:u64 = const() {"value":17}
++  jump digits(a_17_17,b_17_17,c_17_17,d_17_17,k_17_17)
++block digit_18_18(a_18_18:mutbuf,b_18_18:u64,c_18_18:u64,d_18_18:u64)
++  k_18_18:u64 = const() {"value":18}
++  jump digits(a_18_18,b_18_18,c_18_18,d_18_18,k_18_18)
++block digit_17_18(a_17_18:mutbuf,b_17_18:u64,c_17_18:u64,d_17_18:u64)
++  t_17_18:u64 = const() {"value":100000000000000000}
++  z_17_18:bool = compare.lt(c_17_18,t_17_18)
++  branch z_17_18 digit_17_17(a_17_18,b_17_18,c_17_18,d_17_18) digit_18_18(a_17_18,b_17_18,c_17_18,d_17_18)
++block digit_19_19(a_19_19:mutbuf,b_19_19:u64,c_19_19:u64,d_19_19:u64)
++  k_19_19:u64 = const() {"value":19}
++  jump digits(a_19_19,b_19_19,c_19_19,d_19_19,k_19_19)
++block digit_20_20(a_20_20:mutbuf,b_20_20:u64,c_20_20:u64,d_20_20:u64)
++  k_20_20:u64 = const() {"value":20}
++  jump digits(a_20_20,b_20_20,c_20_20,d_20_20,k_20_20)
++block digit_19_20(a_19_20:mutbuf,b_19_20:u64,c_19_20:u64,d_19_20:u64)
++  t_19_20:u64 = const() {"value":10000000000000000000}
++  z_19_20:bool = compare.lt(c_19_20,t_19_20)
++  branch z_19_20 digit_19_19(a_19_20,b_19_20,c_19_20,d_19_20) digit_20_20(a_19_20,b_19_20,c_19_20,d_19_20)
++block digit_17_20(a_17_20:mutbuf,b_17_20:u64,c_17_20:u64,d_17_20:u64)
++  t_17_20:u64 = const() {"value":1000000000000000000}
++  z_17_20:bool = compare.lt(c_17_20,t_17_20)
++  branch z_17_20 digit_17_18(a_17_20,b_17_20,c_17_20,d_17_20) digit_19_20(a_17_20,b_17_20,c_17_20,d_17_20)
++block digit_12_20(a_12_20:mutbuf,b_12_20:u64,c_12_20:u64,d_12_20:u64)
++  t_12_20:u64 = const() {"value":10000000000000000}
++  z_12_20:bool = compare.lt(c_12_20,t_12_20)
++  branch z_12_20 digit_12_16(a_12_20,b_12_20,c_12_20,d_12_20) digit_17_20(a_12_20,b_12_20,c_12_20,d_12_20)
++block digit_2_20(a_2_20:mutbuf,b_2_20:u64,c_2_20:u64,d_2_20:u64)
++  t_2_20:u64 = const() {"value":100000000000}
++  z_2_20:bool = compare.lt(c_2_20,t_2_20)
++  branch z_2_20 digit_2_11(a_2_20,b_2_20,c_2_20,d_2_20) digit_12_20(a_2_20,b_2_20,c_2_20,d_2_20)
+ block digits(v23:mutbuf,v24:u64,v25:u64,v26:u64,v27:u64)
+   v28:bool = compare.ge(v26,v27)
+   v29:u64 = select(v28,v26,v27)
+@@ -167,8 +290,15 @@
+ end
+ fn bt_u128(v0:mutbuf,v1:u64,v2:u64,v3:u64,v4:u64) -> (u64) effects(read,write,trap) entry(entry)
+ block entry(v0:mutbuf,v1:u64,v2:u64,v3:u64,v4:u64)
+-  v5:u64 = const() {"value":0}
+-  jump count(v0,v1,v2,v3,v4,v2,v3,v5)
++  hi_zero:u64 = const() {"value":0}
++  hi_small:bool = compare.eq(v3,hi_zero)
++  branch hi_small low_only(v0,v1,v2,v4) full(v0,v1,v2,v3,v4)
++block low_only(lo_o:mutbuf,lo_at:u64,lo_n:u64,lo_width:u64)
++  lo_result:u64 = call(lo_o,lo_at,lo_n,lo_width) {"function":"bt_u64"}
++  ret(lo_result)
++block full(w_o:mutbuf,w_at:u64,w_lo:u64,w_hi:u64,w_width:u64)
++  w_zero:u64 = const() {"value":0}
++  jump count(w_o,w_at,w_lo,w_hi,w_width,w_lo,w_hi,w_zero)
+ block count(v6:mutbuf,v7:u64,v8:u64,v9:u64,v10:u64,v11:u64,v12:u64,v13:u64)
+   v14:u64 = const() {"value":10}
+   v15:u64 = int.div.checked(v12,v14)
