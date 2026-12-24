@@ -16,7 +16,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "metadata",
         "--locked",
         "--format-version",
@@ -30,7 +30,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--locked",
         "--manifest-path",
@@ -52,7 +52,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--locked",
         "--manifest-path",
@@ -72,7 +72,7 @@
     },
     {
       "argv": [
-        "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo",
+        "/redacted/host-path-00034955",
         "test",
         "--locked",
         "--manifest-path",
@@ -107,11 +107,11 @@
     {
       "argv": [
         "/usr/bin/python3",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/helpers/verify_incentive_split_receipt.py",
+        "/redacted/host-path-00035743",
         "--repo",
-        "/home/qq/chain-system-security-20261112-306929",
+        "/redacted/host-path-00035731",
         "--receipt",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/native-split.json"
+        "/redacted/host-path-00035744"
       ],
       "duration_seconds": 0.2587527120485902,
       "exit_code": 0,
@@ -120,11 +120,11 @@
     {
       "argv": [
         "/usr/bin/python3",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/helpers/check_receipt_mutations.py",
+        "/redacted/host-path-00035742",
         "--repo",
-        "/home/qq/chain-system-security-20261112-306929",
+        "/redacted/host-path-00035731",
         "--receipt",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/native-split.json"
+        "/redacted/host-path-00035744"
       ],
       "duration_seconds": 1.043280638055876,
       "exit_code": 0,
@@ -132,7 +132,7 @@
     },
     {
       "argv": [
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
+        "/redacted/host-path-00035745",
         "-c",
         "import json,sys,numpy,cryptography;assert numpy.__version__==\"1.26.4\";assert cryptography.__version__==\"50.0.2\";print(json.dumps({\"python\":sys.version,\"executable\":sys.executable,\"numpy\":numpy.__version__,\"cryptography\":cryptography.__version__},sort_keys=True))"
       ],
@@ -142,7 +142,7 @@
     },
     {
       "argv": [
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
+        "/redacted/host-path-00035745",
         "formal/pon-nakamoto-v1/test_model_composition_oracle.py",
         "-v"
       ],
@@ -152,7 +152,7 @@
     },
     {
       "argv": [
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
+        "/redacted/host-path-00035745",
         "formal/pon-nakamoto-v1/test_model_composition.py",
         "-v"
       ],
@@ -162,12 +162,12 @@
     },
     {
       "argv": [
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/helpers/verify_incentive_split_receipt.py",
+        "/redacted/host-path-00035745",
+        "/redacted/host-path-00035743",
         "--repo",
-        "/home/qq/chain-system-security-20261112-306929",
+        "/redacted/host-path-00035731",
         "--receipt",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/native-split.json"
+        "/redacted/host-path-00035744"
       ],
       "duration_seconds": 0.32906079408712685,
       "exit_code": 0,
@@ -175,12 +175,12 @@
     },
     {
       "argv": [
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/helpers/check_receipt_mutations.py",
+        "/redacted/host-path-00035745",
+        "/redacted/host-path-00035742",
         "--repo",
-        "/home/qq/chain-system-security-20261112-306929",
+        "/redacted/host-path-00035731",
         "--receipt",
-        "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/native-split.json"
+        "/redacted/host-path-00035744"
       ],
       "duration_seconds": 1.4482541258912534,
       "exit_code": 0,
@@ -242,7 +242,7 @@
   "pinned_python_pure_tests": 8,
   "pinned_python_versions": {
     "cryptography": "50.0.2",
-    "executable": "/home/qq/chain-system-security-20261112-306929/trillionnium/target/chain-system-security-receipts/incentives-bac6b7659bd7-20261112-v1/python-pinned/environment/bin/python",
+    "executable": "/redacted/host-path-00035745",
     "numpy": "1.26.4",
     "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
   },
