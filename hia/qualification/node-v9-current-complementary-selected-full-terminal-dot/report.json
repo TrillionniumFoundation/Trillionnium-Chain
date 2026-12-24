@@ -1,0 +1,1092 @@
+{
+  "actual_complementary_roster_union_admission": {
+    "bytes": 204406,
+    "sha256": "f283ba86b005358036e7137ce2967091ea5e724802a71d5c5ddfd46def7bd252"
+  },
+  "actual_current_default_elfs": {
+    "pq_application_local_feature_off": {
+      "exact_original_test_names": [
+        "ordinary_npq6_explicit_configuration_has_no_feature_or_platform_fallback"
+      ],
+      "features": [],
+      "identity": {
+        "bytes": 10201368,
+        "sha256": "6423e888a87bc2b003f432fbbacf52f86fb99f79b6d97d1a661c75d13892e8f9"
+      },
+      "roster_sha256": "96a309e169ac85b9dc32245edba6c67a33a8fe904b7b5235da7e85e2c78b7ba6"
+    },
+    "pq_parent_cli_feature_required": {
+      "exact_original_test_names": [
+        "parent_recovery_commands_require_linux_and_native_pq_feature_before_files_or_network"
+      ],
+      "features": [],
+      "identity": {
+        "bytes": 7139760,
+        "sha256": "930fc05a3c19bcee80a13ecd61a30d3007f48a0e55b9bbfcf65512e688156abe"
+      },
+      "roster_sha256": "360c8c1a9470301777013bc33321b2bf9223fb52dc698220e5d61183b5656b66"
+    },
+    "pq_tls_feature_gate": {
+      "exact_original_test_names": [
+        "ordinary_binary_without_tls_feature_refuses_without_classical_fallback"
+      ],
+      "features": [],
+      "identity": {
+        "bytes": 7158600,
+        "sha256": "eeb0ad67ad15a0351e851b471880346b102acac036ef6144e84ecdb8ea0d3cac"
+      },
+      "roster_sha256": "e96f4417c60760c729d027fd0746ec37aadd9283150cfad84c5737b4e03a84cf"
+    },
+    "trnm-pon-node": {
+      "features": [],
+      "identity": {
+        "bytes": 284220344,
+        "sha256": "9d5cfc3c2dcf0f4d4b76db7a71dcb8ad8d399e28a2264cfa538c43f0ce9db21f"
+      }
+    }
+  },
+  "actual_current_default_three_positive_receipt": {
+    "bytes": 5077,
+    "sha256": "c37bbba0a1c0fe0899b3888abf82b43a141084e2007b3d23632f71aae55b9486"
+  },
+  "actual_current_default_three_status": "PASS_CURRENT_EXACT_DEFAULT_THREE_COMPLEMENTARY_FEATURE_OFF_ORIGINAL_TESTS",
+  "actual_current_installation_receipt": {
+    "bytes": 1852692,
+    "sha256": "c772a0018294a6acc842e3894b08af17869a2a865b10d1c6f3fe90cc89d3eb19"
+  },
+  "actual_current_physical_source": {
+    "bytes": 290541890,
+    "canonical_map_sha256": "783faca6dde1b6cd002855757094702dd1ca3fcc2f284ff84b5719c02ff77746",
+    "files": 11570,
+    "mode_counts": {
+      "0600": 11379,
+      "0644": 180,
+      "0700": 11
+    }
+  },
+  "actual_current_selected_focused_positive_receipt": {
+    "bytes": 15474,
+    "sha256": "50cdfd8d4f3328f964404b61e737738a899a35aa433c52137eb8fb83222de824"
+  },
+  "actual_current_source_map_sha256": "130c3d26f947d55573b60491ab3dd8ea7cd67d64155ba2c351221f6fc6a1510e",
+  "actual_existing_selected_artifact_roster": {
+    "actual_ordinary_cli_elf": {
+      "features": [
+        "default",
+        "hia-classical-auth-native",
+        "hia-generation-checked-bulk-fold-native",
+        "hia-generation-dispatch-native",
+        "hia-generation-local-mutation-native",
+        "hia-generation-payment-native",
+        "hia-generation-prepare-native",
+        "hia-generation-settlement-native",
+        "hia-generation-verify-native",
+        "hia-mempool-qos-native",
+        "hia-node-init-io-native",
+        "hia-research-schedule-precheck-native",
+        "hia-socket-nodelay-native",
+        "hia-socket-nonblocking-native",
+        "hia-socket-peer-addr-native",
+        "hia-socket-timeout-native",
+        "hia-sqlite-reserve-growth-native",
+        "hia-tcp-frame-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "identity": {
+        "bytes": 311057040,
+        "sha256": "5d0cc77515973ebe24c61ae8f179a5742db1113b5e54e1ab8ad632afc8c4e955"
+      },
+      "kind": [
+        "bin"
+      ],
+      "target": "trnm-pon-node",
+      "test": false
+    },
+    "actual_unit_elf": {
+      "features": [
+        "default",
+        "hia-classical-auth-native",
+        "hia-generation-checked-bulk-fold-native",
+        "hia-generation-dispatch-native",
+        "hia-generation-local-mutation-native",
+        "hia-generation-payment-native",
+        "hia-generation-prepare-native",
+        "hia-generation-settlement-native",
+        "hia-generation-verify-native",
+        "hia-mempool-qos-native",
+        "hia-node-init-io-native",
+        "hia-research-schedule-precheck-native",
+        "hia-socket-nodelay-native",
+        "hia-socket-nonblocking-native",
+        "hia-socket-peer-addr-native",
+        "hia-socket-timeout-native",
+        "hia-sqlite-reserve-growth-native",
+        "hia-tcp-frame-native",
+        "pq-native-openssl",
+        "pq-root-v3"
+      ],
+      "identity": {
+        "bytes": 721555624,
+        "sha256": "0ebabfa1d06bc17ce02121e1f40318de83cc754b20babf4b153988b4eaa6fb4e"
+      },
+      "kind": [
+        "lib"
+      ],
+      "target": "trnm_pon_node",
+      "test": true
+    },
+    "artifact_count": 136,
+    "canonical_sanitized_artifact_roster_sha256": "8056a7c65f9bb6c6c6554fc97b80f389e0a21971d739ea5c9d288b0db63eb75d",
+    "integration_elf_count": 105
+  },
+  "actual_existing_selected_strict_and_full_build": [
+    {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "label": "strict-clippy",
+      "returncode": 0,
+      "seconds": 200.07773703383282,
+      "stderr": {
+        "bytes": 3841,
+        "sha256": "b9c05c3b557a4cec4a63f61d7c54248f84f97ddf0dd6a6e11baad22d3ecca1c7"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    },
+    {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-pon-node",
+        "--all-features",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "label": "complete-test-artifact-build",
+      "returncode": 0,
+      "seconds": 1217.8707714057527,
+      "stderr": {
+        "bytes": 207,
+        "sha256": "b69747b7ceacb5e224af5c5bd6bd27826c4ed2a7d9acf743b3017ec3a401efc3"
+      },
+      "stdout": {
+        "bytes": 346313,
+        "sha256": "68f600c262ea032ce862728ac779b18a9bfddea963b71c433654d1c3d1f3ba1c"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_original_integration_union_retained_before_execution": true,
+  "actual_original_selected_full_command": {
+    "argv": [
+      "cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "-p",
+      "trnm-pon-node",
+      "--all-features",
+      "--no-fail-fast",
+      "--",
+      "--test-threads=1"
+    ],
+    "label": "complete-existing-selected-original-unfiltered-roster",
+    "returncode": -15,
+    "seconds": 14400.016910495237,
+    "stderr": {
+      "bytes": 35567,
+      "sha256": "fb3d78e43dbc0307be08369a6da5996711c0940b95f848310204f49c0edd875c"
+    },
+    "stdout": {
+      "bytes": 312718,
+      "sha256": "4bc1ac797c8d326ea296f18d1648ac4a6a40e6226e65bb5435f963ee58f1e796"
+    },
+    "timed_out": true
+  },
+  "actual_original_unit_terminal_summary": {
+    "failed": 6,
+    "filtered": 0,
+    "ignored": 43,
+    "measured": 0,
+    "passed": 1680,
+    "status": "FAILED"
+  },
+  "actual_outward_emitted_failure_class_counts": {
+    "EXPECTED_ERROR_TAG_ASSERTION": 1,
+    "FRAME_EOF": 1,
+    "OTHER_ORIGINAL_EMITTED_ASSERTION_OR_ERROR": 15,
+    "PQ_WITNESS_DEADLINE": 1,
+    "PUBLIC_HOST_KERNEL_PARENT": 8,
+    "PUBLIC_MUTATION_CPU_UNAVAILABLE": 1
+  },
+  "actual_selected_full_command_receipt": {
+    "bytes": 639,
+    "sha256": "4a43311b492567f4a86ca99fced4cdf975e554fb07bb3c8b19f659e6c4c1262c"
+  },
+  "actual_selected_original_ignore_class_retained": true,
+  "actual_selected_unit_ignored_count": 43,
+  "actual_selected_unit_roster_count": 1729,
+  "actual_source_selected_default_elf_provider_interval_unchanged": true,
+  "actual_summaries": [
+    {
+      "failed": 0,
+      "filtered": 1728,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 1728,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 1728,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 6,
+      "filtered": 0,
+      "ignored": 43,
+      "measured": 0,
+      "passed": 1680,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 22,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 12,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 11,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 1,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 12,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 7,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 12,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 3,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 5,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 4,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 1,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 14,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 18,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 14,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 1,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 5,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 6,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 7,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 5,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 7,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 2,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 29,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 2,
+      "measured": 0,
+      "passed": 15,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 10,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 15,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 2,
+      "measured": 0,
+      "passed": 12,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 12,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 10,
+      "status": "ok"
+    },
+    {
+      "failed": 11,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 0,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 3,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 5,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 6,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 3,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 0,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 5,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 1,
+      "measured": 0,
+      "passed": 12,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 1,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 8,
+      "status": "ok"
+    },
+    {
+      "failed": 2,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 0,
+      "status": "FAILED"
+    },
+    {
+      "failed": 2,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 3,
+      "status": "FAILED"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 3,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 25,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 3,
+      "measured": 0,
+      "passed": 9,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 8,
+      "measured": 0,
+      "passed": 17,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 6,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 1,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 4,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 9,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 2,
+      "measured": 0,
+      "passed": 2,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 21,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 6,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 14,
+      "status": "ok"
+    },
+    {
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "measured": 0,
+      "passed": 20,
+      "status": "ok"
+    }
+  ],
+  "actual_terminal_driver_receipt": {
+    "bytes": 218607,
+    "sha256": "d42d4425b10f47c5f77ecbf4778dde9e05ac99cae87fe534690ba5aa8f73c875"
+  },
+  "actual_total_completed_summaries": 99,
+  "actual_totals_all_completed_summaries": {
+    "failed": 27,
+    "ignored": 74,
+    "passed": 2228
+  },
+  "actual_totals_unfiltered_completed_summaries": {
+    "failed": 27,
+    "ignored": 74,
+    "passed": 2225
+  },
+  "actual_unfiltered_completed_summaries": 96,
+  "exact_original_four_hour_guard_unchanged": true,
+  "git_metadata_before_after_readback": {
+    "all_metadata_keys_equal": true,
+    "all_status": {
+      "bytes": 4552751,
+      "sha256": "0964d2df3c93c343035aecaa8865894a66a7759973ce3d74d74b3d9df60636cf"
+    },
+    "head": "838730c7859569cd116378aeee9060f521efb1ac",
+    "logical_index": {
+      "bytes": 8057606,
+      "sha256": "3e7b7fc1ee9bba48d14860968c0d33a5c3b1cdd4af81587456f26a5ec1a575e3"
+    },
+    "raw_index": {
+      "bytes": 8930664,
+      "sha256": "1fcf5d87f74529b6f16d879f772477a71f3e135b279d4fb4f8006d5a354bb3b4"
+    },
+    "tracked_status": {
+      "bytes": 4546271,
+      "sha256": "451c2ceb0b46c1d1f1b8c85349363a964c48dbe7e52eaea201638062b4d2d339"
+    },
+    "tree": "23d62ca166649b2f8dcf620f60e2a98d3eeafc0f"
+  },
+  "noncompleted_original_full_roster_not_qualified": true,
+  "original_single_profile_refusal": {
+    "bytes": 15600,
+    "sha256": "4a0e962f5316aa6897afc83d8494193c754e6dae51e0a64a16325154ed6aee79"
+  },
+  "original_single_profile_status": "FAIL_CURRENT_SELECTED_ORIGINAL_ROSTER_RETENTION",
+  "production_activation": false,
+  "schema": "trnm.node.v9.current-complementary-selected-full-original-terminal-negative.v1",
+  "scope": "Exact current historical V9 same-source complementary profile original roster admission succeeded with independent genuine three feature-off default cases and all-feature selected artifact roster. Actual original complete selected command stopped at unchanged 4-hour guard -15, timed_out; 96 completed unfiltered summaries 2225/27/74, not complete. Actual source, both profile ELF intervals, provider and physical/logical Git metadata unchanged. Original single-profile refusal remains. No current newer graph or whole Node qualification, no restart, no security-specific diagnostic. Outward Host/resource availability classes not relabeled functional successes.",
+  "status": "FAIL_ACTUAL_COMPLEMENTARY_SELECTED_FULL_ORIGINAL_FOUR_HOUR_GUARD",
+  "whole_chain_native": false,
+  "whole_node_qualified": false
+}
