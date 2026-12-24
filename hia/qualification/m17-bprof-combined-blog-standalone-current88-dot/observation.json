@@ -1,0 +1,455 @@
+{
+  "active_default_changed": false,
+  "active_registry_selection_changed": false,
+  "active_rust_build_rs_changed": false,
+  "actual_static_producer": {
+    "active_old_build_rs_unchanged": true,
+    "actual_independent_standalone_matches_isolated_selected_static_bytes": true,
+    "artifact_pins": {
+      "libtrnm_bench_profile_report_hia.a": [
+        387858,
+        "d0494658d91ca4027494f5ea5442d41f4728d93eee22af37de13b5f6e8d13daf"
+      ],
+      "profile.original.o": [
+        104280,
+        "88a32e35c80514348f811c0838b7013b777bb8f130b231a66e73a7105ee43383"
+      ],
+      "profile_profile_native.o": [
+        104312,
+        "6bd1c9cd8979c52e442d38af0c4e5979b07ea1f9e24147811c2bd9e189e0d0d5"
+      ],
+      "profile_report_native.o": [
+        283160,
+        "557cc76fd4d06fded8eb747bd4d42d86a209d696edaa05c75ebab0cc6d2e561d"
+      ],
+      "report.original.o": [
+        283128,
+        "cc22b2ae0f374fc8e9cd16c9bd7aa75e5ddf3fdc13217eebcf007a3c608f8c7f"
+      ]
+    },
+    "new_archive_selected_by_current_owner": false,
+    "prior_R3_report_member_byte_identical": true,
+    "receipt": {
+      "bytes": 4416,
+      "sha256": "b180235ff973dea135a0669310dbc403defefbefa707a673af6cda86049e5353"
+    },
+    "source_map": {
+      "hia/components.json": {
+        "bytes": 1100655,
+        "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+      },
+      "hia/src/bench/decimal.hepta": {
+        "bytes": 30272,
+        "sha256": "61b35f2fa696d7910577a9e16f4849eca4c6d32327a07069c9cb2dcca6ce9c23"
+      },
+      "hia/src/bench/format_fixed.hepta": {
+        "bytes": 14338,
+        "sha256": "e02f1ec0b328c6c9f38154f405d51e524f8312df3fc66bcd0f26904daa3dbd99"
+      },
+      "hia/src/bench/format_value.hepta": {
+        "bytes": 4024,
+        "sha256": "e5465ba1869d2e80c258af7b14d665fe34d69eaaba30d0c6b7ea82ac5ac64b07"
+      },
+      "hia/src/bench/report.hepta": {
+        "bytes": 200554,
+        "sha256": "f5716b3868209e8a47552f6dffaa35cb2603dd435c5d1b0a5c4044adc9521ae3"
+      },
+      "hia/src/bench/text.hepta": {
+        "bytes": 15039,
+        "sha256": "70ece596e813feb515afe8c3abd08122fe6c44ef85bc80f47d17bc071ec5350d"
+      },
+      "hia/src/bench/workload.hepta": {
+        "bytes": 20555,
+        "sha256": "8f5a2b5c819521a4e4a53336e547f6648f278d95a561cef68470b387083f76a3"
+      },
+      "hia/src/codec/json_primitives.hepta": {
+        "bytes": 8258,
+        "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+      },
+      "hia/src/experimental/bench_profile_ln3_combined_blog_v1.hepta": {
+        "bytes": 99028,
+        "sha256": "a6c50659ca60e898b20fbbfcb084b188576627e3a4d192837fa239e93110702c"
+      },
+      "hia/src/math/binary64.hepta": {
+        "bytes": 21416,
+        "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+      }
+    },
+    "strict_project_preflight_pass": true
+  },
+  "files": {
+    "actual-release-results.json": {
+      "bytes": 1498,
+      "sha256": "83446ec3422e16d9928217edda67bb689af589331c7fdd2ef1cff83ac074bffb"
+    },
+    "full-report-matched-original-r3-combined-blog.json": {
+      "bytes": 358638,
+      "sha256": "2b6ca32bcee09d56745b2fe5153b8e2e237a59a8c6aefab0714bceba30e16b84"
+    },
+    "full_report_matched_combined_blog.py": {
+      "bytes": 6950,
+      "sha256": "31acfc91437b5fb6fb4ea8e3c17472535ceed460d31e372e434141dd7e639f0c"
+    },
+    "selected-ordinary-cargo-results.json": {
+      "bytes": 2868,
+      "sha256": "b8c1ba1db7738d5c78b5a064df88685874a9db1ca22b6786272fcf586bf7276c"
+    },
+    "selected-source-handoff.json": {
+      "bytes": 1699,
+      "sha256": "8e1711260bf6a4d226cf7bb36a7bc5e8dfd4a3d9c1de1abb966193d862af6a0f"
+    },
+    "standalone-four-source-handoff.json": {
+      "bytes": 3975,
+      "sha256": "5ee097fce6a040a6e871cfbc163fda6ad9b5c581db027e5a2afc642c43cd95ad"
+    },
+    "standalone-static-receipt.json": {
+      "bytes": 4416,
+      "sha256": "b180235ff973dea135a0669310dbc403defefbefa707a673af6cda86049e5353"
+    }
+  },
+  "independent_profile_stage": {
+    "actual_full_three_role_rows_per_backend": 1216,
+    "affected_two_or_three_positive_pairs_all_faster": 636,
+    "atomic_refusals_per_backend": 154,
+    "calls_per_arm": 2796,
+    "report": {
+      "bytes": 14147,
+      "sha256": "11a06233c8ac525e2261944021de3640535bf3e0cba6053aa8edcf788d42a5c3"
+    },
+    "report_path": "hia/qualification/m17-bprof-combined-blog-isolated-dot/observation.json",
+    "retained_entropy_bit_differences": 0,
+    "retained_original_fixture_tests_per_backend": 3,
+    "retained_profile_fields_per_backend": 16167,
+    "same_work_pairs": 699,
+    "stage_cpu_paired_median_ratio": 0.4359139326839575,
+    "stage_cpu_paired_p95_ratio": 0.9827774771071323
+  },
+  "isolated_selected_trial_ordinary_packages": {
+    "all_three_strict_clippy_exit_zero": true,
+    "candidate_selected_only_inside_isolated_proof": true,
+    "default": 15,
+    "epoch_only": 18,
+    "full_selected": 19
+  },
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.m17.bprof-combined-blog-standalone-current88.v1",
+  "source_parent": "398dd5bc7b793cb4a834e4950500cb2a1d05137e",
+  "source_parent_tree": "c6095fdbfd3f4cab019d7b769b9a78381c43f65d",
+  "standalone_candidate_only": true,
+  "standalone_paths": {
+    "hia/platform/bench_profile_report_combined_blog_v3/README.md": {
+      "bytes": 948,
+      "git_blob": "1ecb09cdaf899a41a868b38f20116dcef5dbe597",
+      "sha256": "d9a1c87c43282425ada6dfe357c587350dd048eef4750981aa3d10de0c46c4ac"
+    },
+    "hia/platform/bench_profile_report_combined_blog_v3/build_static.py": {
+      "bytes": 3767,
+      "git_blob": "9e3eb3dd6ae413da1bee8f603073c61141e51351",
+      "sha256": "b3e51d5a8b902badc637c7f5001e222544c5bbf612ed2b742481356ac072c1b8"
+    },
+    "hia/src/experimental/bench_profile_ln3_combined_blog_v1.hepta": {
+      "bytes": 99028,
+      "git_blob": "955eee873d529cdf981d4ae9989db58e89331bb7",
+      "sha256": "a6c50659ca60e898b20fbbfcb084b188576627e3a4d192837fa239e93110702c"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_combined_blog_v3_selfhost.hex": {
+      "bytes": 775717,
+      "git_blob": "dee1d2c61a83fc7cafcfb44ae5264f131da75a60",
+      "sha256": "ed96ba32f1c14e1c950bb719fa3b2a018efafdd6cac1acd8bdb170e9c1260f4e"
+    }
+  },
+  "standalone_source_patch": {
+    "bytes": 883363,
+    "git_blob": "56f652275e96a104651211db699edcdcb47de0b6",
+    "sha256": "0c4c3695987e6cd7a00b4243e755c0464ce1572e8e1b47806c1906482c2a6ecf"
+  },
+  "status": "PASS_STANDALONE_COMBINED_PROFILE_EXACT_FULL_SELECTED_ZERO_HIT_PERFORMANCE_HOLD",
+  "unchanged_current_active_and_V16_roles": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/bench_profile_report_ln3_v2/build_static.py": {
+      "bytes": 3749,
+      "git_blob": "a22a1bd1a0d91813a00edcd66ce40875b8ca2a8a",
+      "sha256": "2168715cb0ac4964844d86c64fcd7ab912ea5e8b637755fcc091fec33666a4f7"
+    },
+    "hia/platform/bench_profile_report_v1/build_static.py": {
+      "bytes": 3623,
+      "git_blob": "bdae0e4ef2ac18c8771ab6c0845cf61f4914d67c",
+      "sha256": "f0c4eb9f415715bab323f87faa013fe21dfe68761928cde5ccc9065505ac5ef2"
+    },
+    "hia/src/bench/logarithm.hepta": {
+      "bytes": 24593,
+      "git_blob": "c2bf61101aa111379f5cf4384fe3fdbee1622434",
+      "sha256": "91c1a032912e2ab39defdfd0c35b7c5a2ace3d8f2e667a4cddbaca231f77a73c"
+    },
+    "hia/src/bench/profile.hepta": {
+      "bytes": 41715,
+      "git_blob": "d698bc2a2f01b4250d137f8510af5e3190b5b317",
+      "sha256": "62cda29ed7fa450f19098f6ec07a0c6b9013a676b6c18df5e08d67163b01060f"
+    },
+    "hia/src/experimental/bench_profile_ln3_replay_v1.hepta": {
+      "bytes": 96456,
+      "git_blob": "c7c919ff6bfd73dfbeea8b073687fea922dc1a1d",
+      "sha256": "1f0a46532f4177f6dfcc67ec862a520905f276224ef9010871ec09e74439fb02"
+    },
+    "trillionnium/crates/trnm-bench/Cargo.toml": {
+      "bytes": 568,
+      "git_blob": "3e440e35c4c170933bbcd9e5bd2cbcb388ad78ac",
+      "sha256": "b3f083cc9dc160f20422a730947c3b0cf50862593389493293b4953e68cc1827"
+    },
+    "trillionnium/crates/trnm-bench/build.rs": {
+      "bytes": 12542,
+      "git_blob": "9ec0127f35af42e75d233df087ae6e34b4f2ba8b",
+      "sha256": "0d5adc70d3e673ef4879a61f58c95af14f981b4a1201b0c38721eb0887aaf089"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_ln3_v2_selfhost.hex": {
+      "bytes": 770917,
+      "git_blob": "58394041f6b0039110959e25b8ce5dfab62844c6",
+      "sha256": "86d7d1c507906047110929ee7594468b28d19e25112f2130a412f8ed10d5b5c1"
+    },
+    "trillionnium/crates/trnm-bench/native/profile_report_selfhost.hex": {
+      "bytes": 754309,
+      "git_blob": "dc76ad4a378fd909aa34be7e60da11c523ea0937",
+      "sha256": "0b238694fe9c1620940742c7f7175159f2ede8f2ca439a61b162b9d8568cb834"
+    },
+    "trillionnium/crates/trnm-bench/src/main.rs": {
+      "bytes": 54918,
+      "git_blob": "eaa94cbe664605e8ed31d02e535b5c8917a42985",
+      "sha256": "1e9673b90d90c06b4ec72860961f63a65b07000847017946dfd205fa68ec4cf7"
+    }
+  },
+  "whole_chain_native": false,
+  "whole_report": {
+    "actual_processes": 378,
+    "actual_stage_weight_strata": {
+      "0": {
+        "candidate_vs_R3": {
+          "cpu_ns": {
+            "baseline": {
+              "max": 5265000,
+              "min": 2143000,
+              "p50": 2982000.0,
+              "p95": 4504000.0,
+              "p99": 4893750.0
+            },
+            "candidate": {
+              "max": 6090000,
+              "min": 2157000,
+              "p50": 3018500.0,
+              "p95": 4581500.0,
+              "p99": 5483000.0
+            },
+            "candidate_over_baseline": {
+              "max": 1.653171820210392,
+              "min": 0.8786909448818898,
+              "p50": 1.0063906353131955,
+              "p95": 1.1033337480480494,
+              "p99": 1.5395211691126158
+            },
+            "equal": 0,
+            "paired_delta": {
+              "max": 2292000,
+              "min": -493000,
+              "p50": 19500.0,
+              "p95": 251000.0,
+              "p99": 1896750.0
+            },
+            "slower": 76
+          },
+          "wall_ns": {
+            "baseline": {
+              "max": 44222005,
+              "min": 3666326,
+              "p50": 4583281.5,
+              "p95": 6123755.0,
+              "p99": 6874897.25
+            },
+            "candidate": {
+              "max": 49103859,
+              "min": 3627460,
+              "p50": 4703366.0,
+              "p95": 6604132.75,
+              "p99": 14589816.0
+            },
+            "candidate_over_baseline": {
+              "max": 3.891843477438799,
+              "min": 0.8788337203767788,
+              "p50": 1.0025284751836345,
+              "p95": 1.0998535879794986,
+              "p99": 1.4783742763859757
+            },
+            "equal": 0,
+            "paired_delta": {
+              "max": 12419204,
+              "min": -715333,
+              "p50": 10647.0,
+              "p95": 526231.5,
+              "p99": 4336342.75
+            },
+            "slower": 69
+          }
+        },
+        "triplets": 126
+      }
+    },
+    "actual_triplets": 126,
+    "all_126_attributed_retry_hits_zero": true,
+    "all_126_triplets_actual_stage_weights_zero": true,
+    "all_original_persisted_fixedpoints_exact": true,
+    "all_stable_fields_equal": true,
+    "all_zero_exit_empty_stderr": true,
+    "candidate_vs_R3": {
+      "cpu_ns": {
+        "baseline": {
+          "max": 5265000,
+          "min": 2143000,
+          "p50": 2982000.0,
+          "p95": 4504000.0,
+          "p99": 4893750.0
+        },
+        "candidate": {
+          "max": 6090000,
+          "min": 2157000,
+          "p50": 3018500.0,
+          "p95": 4581500.0,
+          "p99": 5483000.0
+        },
+        "candidate_over_baseline": {
+          "max": 1.653171820210392,
+          "min": 0.8786909448818898,
+          "p50": 1.0063906353131955,
+          "p95": 1.1033337480480494,
+          "p99": 1.5395211691126158
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 2292000,
+          "min": -493000,
+          "p50": 19500.0,
+          "p95": 251000.0,
+          "p99": 1896750.0
+        },
+        "slower": 76
+      },
+      "wall_ns": {
+        "baseline": {
+          "max": 44222005,
+          "min": 3666326,
+          "p50": 4583281.5,
+          "p95": 6123755.0,
+          "p99": 6874897.25
+        },
+        "candidate": {
+          "max": 49103859,
+          "min": 3627460,
+          "p50": 4703366.0,
+          "p95": 6604132.75,
+          "p99": 14589816.0
+        },
+        "candidate_over_baseline": {
+          "max": 3.891843477438799,
+          "min": 0.8788337203767788,
+          "p50": 1.0025284751836345,
+          "p95": 1.0998535879794986,
+          "p99": 1.4783742763859757
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 12419204,
+          "min": -715333,
+          "p50": 10647.0,
+          "p95": 526231.5,
+          "p99": 4336342.75
+        },
+        "slower": 69
+      }
+    },
+    "candidate_vs_original": {
+      "cpu_ns": {
+        "baseline": {
+          "max": 6557000,
+          "min": 1547000,
+          "p50": 2369000.0,
+          "p95": 3922750.0,
+          "p99": 4353500.0
+        },
+        "candidate": {
+          "max": 6090000,
+          "min": 2157000,
+          "p50": 3018500.0,
+          "p95": 4581500.0,
+          "p99": 5483000.0
+        },
+        "candidate_over_baseline": {
+          "max": 2.1572379367720464,
+          "min": 0.6926948299527222,
+          "p50": 1.3136116832053921,
+          "p95": 1.5051365099969656,
+          "p99": 1.8548887864672468
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 2968000,
+          "min": -2015000,
+          "p50": 635000.0,
+          "p95": 900500.0,
+          "p99": 2591750.0
+        },
+        "slower": 125
+      },
+      "wall_ns": {
+        "baseline": {
+          "max": 75231976,
+          "min": 3137927,
+          "p50": 3927584.0,
+          "p95": 5600921.75,
+          "p99": 13258015.0
+        },
+        "candidate": {
+          "max": 49103859,
+          "min": 3627460,
+          "p50": 4703366.0,
+          "p95": 6604132.75,
+          "p99": 14589816.0
+        },
+        "candidate_over_baseline": {
+          "max": 1.740935916424004,
+          "min": 0.6526993123243233,
+          "p50": 1.1663202031544868,
+          "p95": 1.274547332637053,
+          "p99": 1.6498678949816932
+        },
+        "equal": 0,
+        "paired_delta": {
+          "max": 3438614,
+          "min": -26128117,
+          "p50": 653237.5,
+          "p95": 962234.25,
+          "p99": 2748719.0
+        },
+        "slower": 125
+      }
+    },
+    "decision": "HOLD_KEEP_ACTIVE_R3",
+    "full_report_performance_blocker_closed": false,
+    "generic_positive_logarithm_workload_observed": false,
+    "no_extrapolation": true,
+    "no_new_handpicked_workload_or_repeat": true,
+    "report": {
+      "bytes": 358638,
+      "sha256": "2b6ca32bcee09d56745b2fe5153b8e2e237a59a8c6aefab0714bceba30e16b84"
+    },
+    "same_root_path_byte_extent": true,
+    "source_stdout_fields": [
+      "profile.stage_ww_hits",
+      "profile.stage_wr_hits",
+      "profile.stage_rw_hits",
+      "profile.attributed_retry_hits"
+    ],
+    "workloads": 42
+  }
+}
