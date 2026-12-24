@@ -37,7 +37,7 @@
     "conclusion": "success"
   },
   "assembly_provenance": {
-    "range_receipt_path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-range-v3/receipt.json",
+    "range_receipt_path": "/redacted/host-path-00015028",
     "range_receipt_sha256": "18023ffb3ab684ccb1ea3a3af89b296b52843c6917a2ed918b1b440aa4029c4b",
     "complete_original_zip_bytes_verified": true,
     "new_full_zip_get_used": false
@@ -619,7 +619,7 @@
   },
   "manifests": [
     {
-      "path": "/home/qian-qi/throughput-final-ci-observation-20261107/w1-range-v3/13586509176/members/w1-legal-strategy-v3/manifest.json",
+      "path": "/redacted/host-path-00015018",
       "member": "w1-legal-strategy-v3/manifest.json",
       "schema": "trnm-w1-legal-strategy-execution-v3",
       "result": "PASS",

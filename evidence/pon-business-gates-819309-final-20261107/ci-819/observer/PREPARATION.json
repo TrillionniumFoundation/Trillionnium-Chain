@@ -32,7 +32,7 @@
     {
       "argv": [
         "/usr/bin/python3",
-        "/home/qian-qi/throughput-final-ci-observation-20261107/read_ci_metadata.py",
+        "/redacted/host-path-00013833",
         "--self-test"
       ],
       "exit_code": 0,
@@ -45,7 +45,7 @@
     {
       "argv": [
         "/usr/bin/python3",
-        "/home/qian-qi/throughput-final-ci-observation-20261107/observer_controls.py"
+        "/redacted/host-path-00013754"
       ],
       "exit_code": 0,
       "name": "pagination-negative-controls",
@@ -57,7 +57,7 @@
   ],
   "native_gate_validated": false,
   "repository_edits": 0,
-  "root": "/home/qian-qi/throughput-final-ci-observation-20261107",
+  "root": "/redacted/host-path-00012151",
   "schema": "trnm-final-ci-observer-preparation-v1",
   "source_script_hashes": {
     "observer_controls.py": "9e59cd25444c7ef5725227f961d25c6b156a470cac20b647d4e0f873954ee1a4",
