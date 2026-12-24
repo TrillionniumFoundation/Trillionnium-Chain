@@ -138,13 +138,13 @@
       "text": "{\n  \"before_worktree_add\": true,\n  \"control_files_written_and_fsynced\": true,\n  \"device\": 2067,\n  \"free_bytes\": 193621327872,\n  \"old_source_and_failed_preparation_not_deleted\": true,\n  \"required_free_bytes\": 3670773944,\n  \"storage_root\": \"/data\",\n  \"total_bytes\": 983023263744,\n  \"tracked_bytes\": 2597032120,\n  \"tracked_entries\": 28777\n}\n"
     },
     {
-      "path": "/home/qian-qi/work/chain-root-owner-source-20261112-df05-v3/FAILED.json",
+      "path": "/redacted/host-path-00023316",
       "bytes": 498,
       "sha256": "b24fb6fb6b5a8a2796da5257c406b163264ebb17adac1e908fb4be93e1c0025c",
       "text": "{\n  \"error\": \"insufficient retained space for full source materialization\",\n  \"error_type\": \"RuntimeError\",\n  \"no_success_inferred\": true,\n  \"operation_key\": \"chain-root-owned-runner-source-prep-df05-v3\",\n  \"stage\": \"create-isolated-worktree\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"<string>\\\", line 364, in <module>\\n  File \\\"<string>\\\", line 259, in main\\n  File \\\"<string>\\\", line 59, in need\\nRuntimeError: insufficient retained space for full source materialization\\n\"\n}\n"
     },
     {
-      "path": "/home/qian-qi/work/chain-root-owner-source-20261112-df05-v3/prior-v4-late-write/PREFIX_CHECK.json",
+      "path": "/redacted/host-path-00023317",
       "bytes": 475,
       "sha256": "e0e050e7271b7a4e2d2f4ee8a8f02e5ad93cea7eb537760289ba69da3e1849ed",
       "text": "{\n  \"additional_bytes\": 86,\n  \"final_bytes\": 1798,\n  \"final_sha256\": \"07aaeed74218f6e156096d7fc8e096fc0d26941ecd7ccdfcdd415c47d1c3f5ce\",\n  \"original_exit_code\": 124,\n  \"original_receipt_rewritten\": false,\n  \"prefix_bytes\": 1712,\n  \"prefix_matches_original_receipt\": true,\n  \"prefix_sha256\": \"adff49e4073515834c7dbf94a952eea72141d0eba200cc6fecc5abc41db69e2f\",\n  \"recorded_bytes\": 1712,\n  \"recorded_sha256\": \"adff49e4073515834c7dbf94a952eea72141d0eba200cc6fecc5abc41db69e2f\"\n}\n"
