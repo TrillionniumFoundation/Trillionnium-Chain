@@ -428,5 +428,17 @@ class ExecutionEvidenceBoundaries(unittest.TestCase):
                 check(records, 1, None)
 
 
+def load_tests(loader, tests, pattern):
+    # Explicit hosted evidence invocations include the exact current/old
+    # dependency profile controls without increasing the capped workflow.
+    # Full component discovery already finds their owning modules, so do not
+    # duplicate or rename any test identities in that discovery route.
+    if pattern is None:
+        for name in ("hia.tests.test_execution_serde_lock_profiles",
+                     "hia.tests.test_genesis_node_serde_lock_profiles"):
+            tests.addTests(loader.loadTestsFromName(name))
+    return tests
+
+
 if __name__ == "__main__":
     unittest.main()

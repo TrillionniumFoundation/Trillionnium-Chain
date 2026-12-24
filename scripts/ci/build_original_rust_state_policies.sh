@@ -7,16 +7,9 @@ cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p
 python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
 import json, pathlib, subprocess, sys
 events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
+from scripts.ci.current_rust_policy_dependency_v2 import admit_serde_artifact, admit_default_types
 serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-if len(serde) != 1:
-    raise SystemExit('one actual locked serde_json artifact required')
-if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-if set(serde[0]['features']) != {'default', 'std'}:
-    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-if len(rlibs) != 1:
-    raise SystemExit('one original serde_json rlib required')
+rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]
 target = pathlib.Path(sys.argv[2]) / 'original-rust-values/debug'
 subprocess.run(['rustc', '--edition=2021', '-O', 'hia/tests/rust_state_reference.rs', '--extern', 'trnm_mvcc_fee=' + str(target / 'libtrnm_mvcc_fee.rlib'), '--extern', 'serde_json=' + rlibs[0], '-L', 'dependency=' + str(target / 'deps'), '-o', str(pathlib.Path(sys.argv[2]) / 'trnm-rust-state')], check=True)
 PYCODE

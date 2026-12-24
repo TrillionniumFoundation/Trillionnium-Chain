@@ -1,0 +1,194 @@
+{
+  "actual_dynamic_role_receipt": {
+    "bytes": 6284,
+    "sha256": "5996f9e41f84691ca9cf054691b9e6e8bdffdb1bfdd610df6500b875d74236fa"
+  },
+  "actual_static_receipt": {
+    "bytes": 3982,
+    "sha256": "e1981b508dad322d17672db012930b24f77dc2c6d158617d753186a7eb1c5bdc"
+  },
+  "actual_terminal_receipt": {
+    "bytes": 8027,
+    "sha256": "31c2fe86d7eb4f70047fa54b04df70878ee2d103a156ba59fba0fa260c1fe979"
+  },
+  "actual_unit_elf_post_execution_readback": {
+    "default": {
+      "bytes": 15414424,
+      "sha256": "dca077a79e666e18839760846b6b570d61297de1007618f02a45f362720be46f"
+    },
+    "reserve": {
+      "bytes": 16036800,
+      "sha256": "c06d7deadaea5dd44b768ab7467543d6cf1f7db07537b3a87599f2de366efabd"
+    }
+  },
+  "command_results": [
+    {
+      "elapsed_s": 0.6661031092517078,
+      "exit": 0,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 3647,
+        "sha256": "125f0a58bce0b9457bea989cf9106467973e4e9fe4dc47043199486ad8068c13"
+      },
+      "tag": "static"
+    },
+    {
+      "elapsed_s": 22.92504662880674,
+      "exit": 0,
+      "stderr": {
+        "bytes": 1313,
+        "sha256": "50e4f5ff0c373bafcc3fc03a076e0d7a53e6908801e81fefeb541849724c88c0"
+      },
+      "stdout": {
+        "bytes": 45896,
+        "sha256": "9a5c0dd07d4bcc11c493ff692052fb0f6969358471d32d8aa96430035dc2d3bd"
+      },
+      "tag": "reserve-check"
+    },
+    {
+      "elapsed_s": 26.131781961303204,
+      "exit": 0,
+      "stderr": {
+        "bytes": 1476,
+        "sha256": "7dd4084b845e91b3fe963b1c400611d80c6d527cff22a7ba09ba51dc92de4d33"
+      },
+      "stdout": {
+        "bytes": 2517,
+        "sha256": "0d1109c1ff11191a5d209977f7340ea30f090f7542aa30261c54c86ba5b56818"
+      },
+      "tag": "default-tests"
+    },
+    {
+      "elapsed_s": 9.840782807208598,
+      "exit": 0,
+      "stderr": {
+        "bytes": 758,
+        "sha256": "c2256340db705f7381364119c03f4f33bf7552fed43bdb9a11abd95c494da0bd"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tag": "default-strict"
+    },
+    {
+      "elapsed_s": 13.298438670113683,
+      "exit": 0,
+      "stderr": {
+        "bytes": 393,
+        "sha256": "aab699aae548b1a682ca3c7af6b86e6fee4d0e069a6aa612b7315bdf1cd25784"
+      },
+      "stdout": {
+        "bytes": 2824,
+        "sha256": "06595c0be59bf59005c5ea8221369a1e49c80b74799f1ab45a6d602ea83dc230"
+      },
+      "tag": "reserve-tests"
+    },
+    {
+      "elapsed_s": 6.280481589958072,
+      "exit": 0,
+      "stderr": {
+        "bytes": 230,
+        "sha256": "3305c2b43fd26904cb7a55818cf9bd9d442276d5c09e976a78c92f67193aac2b"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tag": "reserve-strict"
+    }
+  ],
+  "current_source_17": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/sqlite_reserve_growth_v1/CONTRACT.md": {
+      "bytes": 2422,
+      "sha256": "fb08c5d98bdd66cb6ae2c25c6c9f94191ea539e391a3ce54586e30d40f5f3006"
+    },
+    "hia/platform/sqlite_reserve_growth_v1/build_static.py": {
+      "bytes": 5130,
+      "sha256": "7064c32160d55372afacf6f28a1e028142755ac6d6584ecde4aae15b54536ce9"
+    },
+    "hia/platform/sqlite_reserve_growth_v1/original_oracle.rs": {
+      "bytes": 2756,
+      "sha256": "dd93d74332635659f0493dd9ac44eef9454721eff9eb150e2e2d822f0622d10e"
+    },
+    "hia/platform/sqlite_reserve_growth_v1/qualify.py": {
+      "bytes": 5176,
+      "sha256": "012edb49a97594af6ba8117848f09626d9037fa09552a1b3669997d798231ed9"
+    },
+    "hia/platform/sqlite_reserve_growth_v1/step.hepta": {
+      "bytes": 7251,
+      "sha256": "efe52b3b71ade3057165cab951e3609471e1c2be1033178cb7c750684dc6a9f1"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/Cargo.toml": {
+      "bytes": 686,
+      "sha256": "04db258a376c4aaafc80e06489ec767f42a1535126ce0245922e1be7b64a67b8"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build.rs": {
+      "bytes": 21333,
+      "sha256": "b029eea08f5e062c09e1e257dc1773e8e7ed95098919a7f6c5e46bb149c098ce"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/build_reserve_growth.rs": {
+      "bytes": 4914,
+      "sha256": "e502f79e1ff01efb73fe9a5ec94289b91f73419aff981fc75402b16105c7cb08"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger.rs": {
+      "bytes": 18721,
+      "sha256": "ccfd0dd5fbc5f18067da5450d94cfca70bfef51be43632856668c4981761afe7"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger_selected.rs": {
+      "bytes": 5649,
+      "sha256": "7be3c8c98cf27c6b1dbbd7aae8184fa40f641bd70234db0248a414557d39d1c4"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/ledger_selected_tests.rs": {
+      "bytes": 5756,
+      "sha256": "8482af9d09ca0a5410f23a155504503300a11cb698da881d6c86337d99daed14"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/lib.rs": {
+      "bytes": 3884,
+      "sha256": "5edf4911a0dc902c166376c649654e390f5aa6c0d357e242d4d02c5b6a1b96ae"
+    },
+    "trillionnium/crates/trnm-sqlite-io-boundary/src/vfs.rs": {
+      "bytes": 50729,
+      "sha256": "bfad3d623a945f05a4937b9693a5d6e343e05cb1b899a2efb61a9f3f6f7a762d"
+    }
+  },
+  "exact_pre_post_source_17_verified": true,
+  "original_test_results": {
+    "default": [
+      "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+    ],
+    "reserve": [
+      "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.59s"
+    ]
+  },
+  "parent": {
+    "commit": "838730c7859569cd116378aeee9060f521efb1ac",
+    "tree": "23d62ca166649b2f8dcf620f60e2a98d3eeafc0f"
+  },
+  "production_activation": false,
+  "retained_refusals_not_relabelled": true,
+  "rust_retirement_authorized": false,
+  "schema": "trnm.sqlite-reserve-growth-v9-serde157-original-tests-qualification.v1",
+  "scope": "Actual ordinary crate original 23 default and 26 explicitly selected reserve lib tests with separate real strict all-targets. Exact static and dynamic selected role is raw pinned separately. Post-execution ELF identities are readback only; not a claim of pre/post executable interval. No combined node-init role, full ordinary Node, production activation, authority change, or Rust retirement.",
+  "status": "PASS_RESERVE_ONLY_NOT_WHOLE_NODE",
+  "whole_node_qualified": false
+}

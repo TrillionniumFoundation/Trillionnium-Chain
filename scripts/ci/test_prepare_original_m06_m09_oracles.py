@@ -3,7 +3,8 @@ import json
 import tomllib
 import unittest
 
-from scripts.ci.prepare_original_m06_m09_oracles import LOCK, SHA_LOCK, cargo_artifacts, locked_projection
+from scripts.ci.prepare_original_m06_m09_oracles import (LOCK, M06, SHA_LOCK, cargo_artifacts,
+                                                        locked_projection, m06_roster)
 
 
 class OriginalOracleProvisioning(unittest.TestCase):
@@ -33,3 +34,20 @@ class OriginalOracleProvisioning(unittest.TestCase):
         for s in (raw(msg),raw(msg,failed),raw(msg,good,good),raw(good,msg),b"--fake"):
             with self.subTest(s=s),self.assertRaises(ValueError):
                 cargo_artifacts(s)
+
+    def test_exact_current_m06_roster_preserves_historical_semantic_profile(self):
+        old = LOCK.parent.parent / "tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock"
+        old_bytes = old.read_bytes()
+        label, historical = m06_roster(old_bytes)
+        self.assertEqual((label, historical), ("historical-serde149", M06))
+        current_bytes = LOCK.read_bytes()
+        label, current = m06_roster(current_bytes)
+        if current_bytes == old_bytes:
+            self.assertEqual((label, current), ("historical-serde149", M06))
+        else:
+            self.assertEqual(label, "current-serde157")
+            self.assertEqual(current, {**M06, "serde_json": ("1.0.157", ("default", "std"))})
+        for changed in (current_bytes + b"\n", old_bytes + b"\n",
+                        old_bytes.replace(b'1.0.149', b'1.0.157', 1)):
+            with self.subTest(changed=changed[:12]), self.assertRaisesRegex(ValueError, "unknown M06"):
+                m06_roster(changed)

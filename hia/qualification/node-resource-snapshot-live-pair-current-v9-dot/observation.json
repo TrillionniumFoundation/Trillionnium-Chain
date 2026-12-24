@@ -1,0 +1,99 @@
+{
+  "actual_focused_tests": 3,
+  "authority": "HOLD",
+  "current_actual_pair_source_parent": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+  "current_pair": {
+    "head": "b5fc3ec443d594196605d2455ed396f55c750200",
+    "historical_projection_qualified_by_this_admission": false,
+    "locks": {
+      "tests/fuzz/Cargo.lock": {
+        "bytes": 35547,
+        "git_blob": "75619594d0075273dd729af693800e43efec2bee",
+        "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+      },
+      "trillionnium/Cargo.lock": {
+        "bytes": 42774,
+        "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+        "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+      }
+    },
+    "node_authority_changed": false,
+    "production_activation": false
+  },
+  "current_source": {
+    "hia/tests/node_resource_snapshot_live_pair_current_v2.py": {
+      "bytes": 5464,
+      "git_blob": "dd25de109da411cbaa103ebc2ea193c112ff5eb7",
+      "sha256": "666c3dcc782958119df2d917168c95bd52c8466341050d6bf4ea767242f9e0dd"
+    },
+    "hia/tests/test_node_resource_snapshot_fold_live_pair_current_v2.py": {
+      "bytes": 5213,
+      "git_blob": "6df6e1c3c0b95773320ff2cbdb4d2a3983c6401e",
+      "sha256": "c2189fe6a98c6aa207cca3791c76de8a21c07ba5e3465aa050d668b183a22df0"
+    }
+  },
+  "historical_original_locked_packages": 188,
+  "historical_original_public_git_source": "f7dc1ba73ad1354af5aa776a4a715b1ac343eb24",
+  "historical_original_public_source_identities": {
+    "trillionnium/Cargo.lock": {
+      "bytes": 42127,
+      "git_blob": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+      "sha256": "86aa87b12d7299990b368a0c07b1236bce99b1f43c5f58482c2adf0266f9a25e"
+    },
+    "trillionnium/crates/trnm-pon-node/src/error.rs": {
+      "bytes": 37309,
+      "git_blob": "0ed566ee09af1666fedebc62e296680fbc0cccb4",
+      "sha256": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc"
+    },
+    "trillionnium/crates/trnm-pon-node/src/lib.rs": {
+      "bytes": 37947,
+      "git_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
+      "sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+    },
+    "trillionnium/crates/trnm-pon-node/src/resource_owner_v1.rs": {
+      "bytes": 30854,
+      "git_blob": "f4c0784ead57f8c5b60d7df42ebc11381d39cb61",
+      "sha256": "8a764d6398e38f36b699b9e036761c755a5ea41472a6488957cc2429243315f1"
+    },
+    "trillionnium/crates/trnm-protocol/src/pon_wire.rs": {
+      "bytes": 32654,
+      "git_blob": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+      "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    }
+  },
+  "historical_projected_closure_packages": 22,
+  "historical_projected_dependency_subset_exact": true,
+  "historical_projected_oracle": {
+    "hia/tests/fixtures/node_resource_snapshot_fold_v1.Cargo.lock": {
+      "bytes": 4902,
+      "git_blob": "9fdf1f15a201eccb730b5533828e409a33b7fa99",
+      "sha256": "fc28f9732dd90051d8588d73439987a24fe9a695047b8e1c70d6ab01933898f5"
+    },
+    "hia/tests/test_node_resource_snapshot_fold.py": {
+      "bytes": 18552,
+      "git_blob": "9b071cbd552bcd17cabffa6e27a777487105f51a",
+      "sha256": "59c2d3afce5039d3f5bb4ff65531246f790825c9132b1788b5628ae2b75e3e0e"
+    }
+  },
+  "historical_projection_runtime_executed": false,
+  "local_current_tracked_fixture_not_published": true,
+  "native_execution_qualified": false,
+  "node_authority_changed": false,
+  "old_fuzz_git_source": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+  "old_workspace_fixture_reused": "tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock",
+  "physical_arm64_qualified": false,
+  "production_activation": false,
+  "production_authority": null,
+  "schema": "trnm.node-resource-snapshot-live-pair-current-v2-observation.v1",
+  "status": "ACTUAL_CURRENT_V9_TRACKED_PAIR_ADMISSION_PASS_NOT_NATIVE_QUALIFICATION",
+  "test_stderr": {
+    "bytes": 829,
+    "git_blob": "93e0eafb2f677346619a2a5b0ddd1e83a18714d5",
+    "sha256": "1f9af62cb88ae093015c7008e275c2d7c093d670f97dfd79c4e4ded5e74257cc"
+  },
+  "test_stdout": {
+    "bytes": 0,
+    "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

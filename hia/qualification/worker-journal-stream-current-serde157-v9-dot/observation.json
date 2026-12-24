@@ -1,0 +1,43 @@
+{
+  "actual_tests": {
+    "elapsed_s": 35.336,
+    "failed": 0,
+    "passed": 5
+  },
+  "authority": "HOLD",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "exit": 0,
+  "production_activation": false,
+  "raw_receipt": {
+    "bytes": 1162,
+    "sha256": "8c514d366c5dfd821f55ba9d9e2aa2025ec498691a9591e94bd87be83d91e763"
+  },
+  "scope": "Existing ordinary stream admission only (UTF-8, line/record framing and capacity), no JSON decoding or owner qualification.",
+  "selected_owner_qualified": false,
+  "source": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/worker_agent/journal_stream_validate.hepta": {
+      "bytes": 28810,
+      "sha256": "a362756aa832dfee6ec8d09f3fbf4d432c72caba720b13087348f075fd47a72f"
+    },
+    "hia/tests/test_worker_journal_stream_validate.py": {
+      "bytes": 14639,
+      "sha256": "f5b8dba09e90dffbee293e914551f882a71f0ee7c473defa023ee5205a8f402e"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "stderr": {
+    "bytes": 104,
+    "sha256": "76aa9d88409d9f3709b1d2423cdedb5f392c0c67a40e9c5cc8301a6347e4b378"
+  },
+  "stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

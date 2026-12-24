@@ -115,6 +115,10 @@ def sources():
               ROOT / "hia/src/types/RELAY_AUTH_HISTORY.md"]
     paths += [ROOT / "hia/tools/WORKER_SUITE_PROCESSES.md"]
     paths += [ROOT / "hia/tests/fixtures/sqlite_owner_stat_original.tar.xz",
+              ROOT / "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz",
+              ROOT / "hia/tests/fixtures/node_resource_snapshot_fold_v1.Cargo.lock",
+              ROOT / "tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock",
+              ROOT / "tests/fuzz/Cargo.lock",
               ROOT / "hia/tests/fixtures/ORIGINAL_REFERENCE_REPAIR.md"]
     paths += [ROOT / "hia/src/worker_agent/workflow_templates.md",
               ROOT / "hia/src/worker_agent/commitment_hash.md",
@@ -188,6 +192,8 @@ def sources():
               ROOT / "scripts/ci/bootstrap_native_hia_pool_compiler.sh",
               ROOT / "scripts/ci/install_original_linux_rust_1_95.sh",
               ROOT / "scripts/ci/bind_native_component_source.sh",
+              ROOT / "scripts/ci/current_rust_policy_dependency_v2.py",
+              ROOT / "scripts/ci/build_original_rust_component_policies.sh",
               ROOT / "scripts/ci/build_original_rust_core_policies.sh",
               ROOT / "scripts/ci/build_original_rust_state_policies.sh",
               ROOT / "scripts/ci/prepare_original_m06_m09_components.sh",
@@ -933,6 +939,8 @@ def main():
     def execute():
         suite = unittest.defaultTestLoader.discover(str(ROOT / "hia/tests"),
                                                    pattern="test_*.py", top_level_dir=str(ROOT))
+        from hia.tools.oracle_current_scope_v2 import route as route_oracle
+        suite = route_oracle(suite, ROOT)
         suite, selected_partition = select_suite(suite, args.shard, plan)
         if args.shard == "general-worker":
             from hia.tools.worker_suite import run_parallel_suite

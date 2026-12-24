@@ -1,0 +1,39 @@
+{
+  "actual_compiler_event_stream_sha256": "b570ca14a8f03925206bd6c2e81de7c65270854d7c79c6dd61ffc82ef683c2d6",
+  "actual_dependency_reader": {
+    "continuity_store": "PASS",
+    "genesis_registry_capture_matches_actual_node_library": true,
+    "node_pool": "PASS",
+    "transport_request": "PASS",
+    "typed_store": "PASS"
+  },
+  "actual_node_test_binary_sha256": "38ee8561500da6fb6d51235a9399c693519ae8493a697354bfb4fae0492ce72d",
+  "build_profile": "default debug, no profile override, Rust1.95.0",
+  "cargo": "test --locked --offline -p trnm-pon-node --lib --no-run --message-format=json",
+  "historical_artifacts_changed": false,
+  "native_feature_tests_executed": false,
+  "original_exact_tests_passed": [
+    "store::init_marker_tests::initialization_marker_recovery_and_cold_reopen_preserve_state",
+    "store::bounded_active_state_tests::live_state_reads_exact_wire_edges_without_normalizing_sql_types",
+    "store::continuity_tests::capacity_observation_distinguishes_reserved_and_retained_accounts",
+    "ingress::account_scope_tests::valid_development_scope_retains_classical_signature_and_socket_path"
+  ],
+  "original_rust_source_commit": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "original_source_mirror_additional_exact_git_blob_attachments": 126,
+  "prior_compile_interruption": "800-second harness build timeout, no test executed, later unchanged source/default-profile build completed",
+  "related_existing_ci_fixture_tests_passed": 21,
+  "schema": "trnm.hia.current-serde-profile.original-node-ordinary-qualification.v1",
+  "serde_json": {
+    "actual_node_linked_library_sha256": "f0d0989dd4de3aedba8729f559de11bff057ee928b47f9fabe2a177d27151330",
+    "features": [
+      "default",
+      "std"
+    ],
+    "registry_archive_sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+    "version": "1.0.157"
+  },
+  "source_and_test_assertions_changed": false,
+  "test_deadlines_changed": false,
+  "whole_node_or_hosted_qualification_claimed": false,
+  "workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+}

@@ -1,0 +1,276 @@
+{
+  "actual_commands": [
+    {
+      "label": "actual-production-candidate-unit-build",
+      "returncode": 0,
+      "seconds": 235.9027311168611,
+      "stderr": {
+        "bytes": 3429,
+        "sha256": "43ae8f877ee5791e5ad64702fb2460dc3e2b757bc0d7f3cbe676f2ccc38c9e34"
+      },
+      "stdout": {
+        "bytes": 111191,
+        "sha256": "ea2f5857a33da34220f888d495c9fcb9655673b41e2dc5a08ec34c7ecdca0c1d"
+      },
+      "timed_out": false
+    },
+    {
+      "label": "actual-production-helper-exact-differential",
+      "returncode": 0,
+      "seconds": 1.5190998557955027,
+      "stderr": {
+        "bytes": 235,
+        "sha256": "99c4378dd985eb72e9b9753f7c2bb86cc0ddfa25604d4c8a0f98049b7df7b733"
+      },
+      "stdout": {
+        "bytes": 550,
+        "sha256": "31624e5d2b6e5be471a6300e4429382672a633e5a49434eb97072042dcd5b817"
+      },
+      "timed_out": false
+    },
+    {
+      "label": "actual-original-mvcc-full-roster",
+      "returncode": 0,
+      "seconds": 792.0346638369374,
+      "stderr": {
+        "bytes": 3647,
+        "sha256": "70deaf56023dbcca3f47ff9eb5a1caf3278f036f88af78efc6eac02164672875"
+      },
+      "stdout": {
+        "bytes": 37362,
+        "sha256": "4082143881839d5dfcc794a9853adc19d346d6044394ea9ab2802de3aa5cb51f"
+      },
+      "timed_out": false
+    },
+    {
+      "label": "actual-strict-clippy",
+      "returncode": 0,
+      "seconds": 73.85082552116364,
+      "stderr": {
+        "bytes": 2546,
+        "sha256": "251c901719cd63d542864aa707d7f35dab460431baee9b8090388af95c89ac45"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_focused_summaries": [
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "205"
+    ]
+  ],
+  "actual_full_summaries": [
+    [
+      "ok",
+      "196",
+      "0",
+      "10",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "16",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "17",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "3",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "actual_full_total": {
+    "failed": 0,
+    "ignored": 10,
+    "passed": 319,
+    "summaries": 20
+  },
+  "actual_source_delta": {
+    "after": {
+      "bytes": 117001,
+      "sha256": "06aad9bee19fee2eb5d1f69f76c6481a43c2ec2a74e2fe174aed9be2396f7537"
+    },
+    "before": {
+      "bytes": 111392,
+      "sha256": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6"
+    },
+    "only_private_checked_parent_fallback_uses_new_helper": true,
+    "original_independent_encode_unchanged": true,
+    "patch": {
+      "bytes": 6997,
+      "sha256": "bbcae1f0afde028c3ba7a628f3214b7c17433e640b867eb83f5fbb978dc67371"
+    },
+    "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs"
+  },
+  "actual_source_elf_interval_unchanged": true,
+  "actual_test_elf": {
+    "bytes": 92407408,
+    "sha256": "2599497937bd01b80554d23d92c83541fdf44a61005071d04c3fb83eec4359bc"
+  },
+  "focused_exact_helper_differential_controls": 9,
+  "new_serde157_lock_successor_and_actual_selected_supplementary": "separate pending current graph; this evidence does not close either",
+  "prior_actual_auth_supplementary_unclosed": "hia/qualification/chain-v3-r3-selected-auth-supplementary-failed-actual-20261224/observation.json",
+  "prior_actual_test_only_paired_evidence": "hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/observation.json",
+  "production_activation": false,
+  "raw_actual_result": {
+    "bytes": 7193,
+    "sha256": "68f50b1f88f2283df801b6ff528b328ec4c64e35c3d5d0f10f1fcdba1a56a4e1"
+  },
+  "schema": "trnm.auth-parent-adjacent-encoding.narrow-production-candidate-actual-observation.v1",
+  "scope": "Narrow source candidate on exact current installed b4d12 source and its lock: only private checked-execution-parent no-snapshot canonical encode fallback uses operation-local adjacent exact-equal String bytes already in the output map. Original independent encode untouched, no state/root/owner/authority/guard/time/activation changes. Actual ordinary crate full/focused/strict gates only, not current combined V9 lock/Node supplementary/full qualification.",
+  "source_parent": {
+    "commit": "b4d12adcfa597690113671e8f98801c07704645f",
+    "tree": "d9743d50be87aa06b8e4609e66c207fecc7deb04"
+  },
+  "whole_node_qualified": false
+}

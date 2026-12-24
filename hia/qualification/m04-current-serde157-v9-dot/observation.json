@@ -1,0 +1,1246 @@
+{
+  "activation": null,
+  "actual_cargo_roles": {
+    "all-five": {
+      "actual_build_script_output": {
+        "bytes": 16748,
+        "sha256": "fdf2e2d5e0088c760767970b043835928378be0ef80e370cdba7ef68104c7c13"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 12056,
+        "sha256": "b7ed0d51d78dc112f6e49ccdff1eb59cd219aa5cbcffe3981c37d08128fca10a"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "aafcf4a66db234b301497bfdf4c06cb5d1caad63299af7acc98a2b694437aafe"
+      },
+      "archives": {
+        "libtrnm_socket_nodelay_selfhost.a": {
+          "bytes": 7582,
+          "members": [
+            "socket_nodelay_step.o",
+            "socket_nodelay_transport.o"
+          ],
+          "sha256": "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+        },
+        "libtrnm_socket_nonblocking_selfhost.a": {
+          "bytes": 7018,
+          "members": [
+            "socket_nonblocking_step.o",
+            "socket_nonblocking_transport.o"
+          ],
+          "sha256": "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+        },
+        "libtrnm_socket_peer_addr_selfhost.a": {
+          "bytes": 10800,
+          "members": [
+            "socket_peer_addr_step.o",
+            "socket_peer_addr_transport.o"
+          ],
+          "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+        },
+        "libtrnm_socket_timeout_selfhost.a": {
+          "bytes": 12406,
+          "members": [
+            "socket_timeout_step.o",
+            "socket_timeout_transport.o"
+          ],
+          "sha256": "ab3739b8d2128d32bc7fe08d071c03c9f8be3b50fb7b5ce710649bcef219514a"
+        },
+        "libtrnm_tcp_frame_selfhost.a": {
+          "bytes": 17182,
+          "members": [
+            "tcp_frame_step.o",
+            "tcp_frame_transport.o"
+          ],
+          "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_tcp_frame_selfhost",
+        "static=trnm_socket_nonblocking_selfhost",
+        "static=trnm_socket_nodelay_selfhost",
+        "static=trnm_socket_peer_addr_selfhost",
+        "static=trnm_socket_timeout_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/tcp_frame_io_v1/CONTRACT.md",
+        "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md",
+        "hia/platform/tcp_frame_io_v1/consumer_publish.py",
+        "hia/platform/tcp_frame_io_v1/frame_io.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/linux_x64.S",
+        "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs",
+        "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/qualify.py",
+        "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py",
+        "hia/platform/tcp_frame_io_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/tcp_frame.rs",
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nonblocking_v1/CONSUMER.md",
+        "hia/platform/socket_nonblocking_v1/CONTRACT.md",
+        "hia/platform/socket_nonblocking_v1/abi_check.c",
+        "hia/platform/socket_nonblocking_v1/consumer_publish.py",
+        "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nonblocking_v1/linux_x64.S",
+        "hia/platform/socket_nonblocking_v1/qualify.py",
+        "hia/platform/socket_nonblocking_v1/rust-std-set-nonblocking-exact.rs",
+        "hia/platform/socket_nonblocking_v1/socket_nonblocking.rs",
+        "hia/platform/socket_nonblocking_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nonblocking.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nonblocking.rs",
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nodelay_v1/CONSUMER.md",
+        "hia/platform/socket_nodelay_v1/CONTRACT.md",
+        "hia/platform/socket_nodelay_v1/abi_check.c",
+        "hia/platform/socket_nodelay_v1/consumer_publish.py",
+        "hia/platform/socket_nodelay_v1/guards.rs",
+        "hia/platform/socket_nodelay_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nodelay_v1/linux_x64.S",
+        "hia/platform/socket_nodelay_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-nodelay-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-setsockopt-exact.rs",
+        "hia/platform/socket_nodelay_v1/socket_nodelay.rs",
+        "hia/platform/socket_nodelay_v1/std-source-identities.json",
+        "hia/platform/socket_nodelay_v1/step.hepta",
+        "hia/platform/socket_nodelay_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nodelay.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nodelay.rs",
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_peer_addr_v1/CONSUMER.md",
+        "hia/platform/socket_peer_addr_v1/CONTRACT.md",
+        "hia/platform/socket_peer_addr_v1/abi_check.c",
+        "hia/platform/socket_peer_addr_v1/consumer_publish.py",
+        "hia/platform/socket_peer_addr_v1/external_guards.rs",
+        "hia/platform/socket_peer_addr_v1/ingress-caller-original.txt",
+        "hia/platform/socket_peer_addr_v1/linux_x64.S",
+        "hia/platform/socket_peer_addr_v1/original-binding.json",
+        "hia/platform/socket_peer_addr_v1/replay.rs",
+        "hia/platform/socket_peer_addr_v1/socket_peer_addr.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-conversion-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-cvt-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv6-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-peer-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-sockname-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v6-original.rs",
+        "hia/platform/socket_peer_addr_v1/step.hepta",
+        "hia/platform/socket_peer_addr_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_peer_addr.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs",
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_timeout_v1/CONSUMER.md",
+        "hia/platform/socket_timeout_v1/CONTRACT.md",
+        "hia/platform/socket_timeout_v1/abi_check.c",
+        "hia/platform/socket_timeout_v1/consumer_publish.py",
+        "hia/platform/socket_timeout_v1/ingress-callers-original.txt",
+        "hia/platform/socket_timeout_v1/linux_x64.S",
+        "hia/platform/socket_timeout_v1/qualify.py",
+        "hia/platform/socket_timeout_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-forwarding-and-setsockopt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-zero-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/socket_timeout.rs",
+        "hia/platform/socket_timeout_v1/std-source-identities.json",
+        "hia/platform/socket_timeout_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_timeout.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_timeout.rs"
+      ],
+      "profiles": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost",
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost",
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost",
+        "TRNM_SOCKET_TIMEOUT_PROFILE": "selfhost",
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 137
+    },
+    "nodelay": {
+      "actual_build_script_output": {
+        "bytes": 3675,
+        "sha256": "434ab938d431b0d5c5950c7b9cb602971cd0f3a897543a88d29170a538d60163"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 11144,
+        "sha256": "e173122cbb94c72860c635bfdc7272f544fd6fc6f895360147650c764cf47a5b"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "fd59ee73e260f3d09b7b41723fef93ff604960a1e9f0f94906cd6b6d60655c4b"
+      },
+      "archives": {
+        "libtrnm_socket_nodelay_selfhost.a": {
+          "bytes": 7582,
+          "members": [
+            "socket_nodelay_step.o",
+            "socket_nodelay_transport.o"
+          ],
+          "sha256": "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_socket_nodelay_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nodelay_v1/CONSUMER.md",
+        "hia/platform/socket_nodelay_v1/CONTRACT.md",
+        "hia/platform/socket_nodelay_v1/abi_check.c",
+        "hia/platform/socket_nodelay_v1/consumer_publish.py",
+        "hia/platform/socket_nodelay_v1/guards.rs",
+        "hia/platform/socket_nodelay_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nodelay_v1/linux_x64.S",
+        "hia/platform/socket_nodelay_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-nodelay-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-setsockopt-exact.rs",
+        "hia/platform/socket_nodelay_v1/socket_nodelay.rs",
+        "hia/platform/socket_nodelay_v1/std-source-identities.json",
+        "hia/platform/socket_nodelay_v1/step.hepta",
+        "hia/platform/socket_nodelay_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nodelay.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nodelay.rs"
+      ],
+      "profiles": {
+        "TRNM_SOCKET_NODELAY_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 27
+    },
+    "nonblock": {
+      "actual_build_script_output": {
+        "bytes": 3284,
+        "sha256": "a7c8995ccff57f1474ee9f2fc74b2907b26ce9fb58885f730a45446b967668a5"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 11184,
+        "sha256": "84f20ed7eb937eb39a545441b5357325afba07e277445c886ec767f4d4ec37d4"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "b03ca110490661deb1dd60c23ddc8beaf5cc4652916e91715dfada9e34b74eb2"
+      },
+      "archives": {
+        "libtrnm_socket_nonblocking_selfhost.a": {
+          "bytes": 7018,
+          "members": [
+            "socket_nonblocking_step.o",
+            "socket_nonblocking_transport.o"
+          ],
+          "sha256": "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_socket_nonblocking_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nonblocking_v1/CONSUMER.md",
+        "hia/platform/socket_nonblocking_v1/CONTRACT.md",
+        "hia/platform/socket_nonblocking_v1/abi_check.c",
+        "hia/platform/socket_nonblocking_v1/consumer_publish.py",
+        "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nonblocking_v1/linux_x64.S",
+        "hia/platform/socket_nonblocking_v1/qualify.py",
+        "hia/platform/socket_nonblocking_v1/rust-std-set-nonblocking-exact.rs",
+        "hia/platform/socket_nonblocking_v1/socket_nonblocking.rs",
+        "hia/platform/socket_nonblocking_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nonblocking.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nonblocking.rs"
+      ],
+      "profiles": {
+        "TRNM_SOCKET_NONBLOCKING_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 23
+    },
+    "peer": {
+      "actual_build_script_output": {
+        "bytes": 4417,
+        "sha256": "b904f8da3eea1486778f5624f46bab0d47b08e220edf0e89741e14a41868e4d0"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 11080,
+        "sha256": "c6d5f8cbabadd0f2131b702a2e7931d397b6457791e7415669383ddafe1a6f28"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "bf42cd50ff1d9071aacfb7053bf19b040da12e6082642c68be0fc13c0ea9e266"
+      },
+      "archives": {
+        "libtrnm_socket_peer_addr_selfhost.a": {
+          "bytes": 10800,
+          "members": [
+            "socket_peer_addr_step.o",
+            "socket_peer_addr_transport.o"
+          ],
+          "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_socket_peer_addr_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_peer_addr_v1/CONSUMER.md",
+        "hia/platform/socket_peer_addr_v1/CONTRACT.md",
+        "hia/platform/socket_peer_addr_v1/abi_check.c",
+        "hia/platform/socket_peer_addr_v1/consumer_publish.py",
+        "hia/platform/socket_peer_addr_v1/external_guards.rs",
+        "hia/platform/socket_peer_addr_v1/ingress-caller-original.txt",
+        "hia/platform/socket_peer_addr_v1/linux_x64.S",
+        "hia/platform/socket_peer_addr_v1/original-binding.json",
+        "hia/platform/socket_peer_addr_v1/replay.rs",
+        "hia/platform/socket_peer_addr_v1/socket_peer_addr.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-conversion-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-cvt-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv6-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-peer-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-sockname-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v6-original.rs",
+        "hia/platform/socket_peer_addr_v1/step.hepta",
+        "hia/platform/socket_peer_addr_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_peer_addr.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs"
+      ],
+      "profiles": {
+        "TRNM_SOCKET_PEER_ADDR_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 33
+    },
+    "tcp": {
+      "actual_build_script_output": {
+        "bytes": 3678,
+        "sha256": "6e8cf02cecf7d1e42806033b1bd0aad6149f73e68cbbe9311c8fa9dc4aeab12c"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 11028,
+        "sha256": "778eaf6b3a30d8d7ddec5b44de8e0f3df659cfadb35b9c95bd7c3f0419b7edf2"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "ca581d6519fb1a90881ba4d1c97b7ee1d65cbd6cd26e4b69a577150fbf32d02e"
+      },
+      "archives": {
+        "libtrnm_tcp_frame_selfhost.a": {
+          "bytes": 17182,
+          "members": [
+            "tcp_frame_step.o",
+            "tcp_frame_transport.o"
+          ],
+          "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_tcp_frame_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/tcp_frame_io_v1/CONTRACT.md",
+        "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md",
+        "hia/platform/tcp_frame_io_v1/consumer_publish.py",
+        "hia/platform/tcp_frame_io_v1/frame_io.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/linux_x64.S",
+        "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs",
+        "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/qualify.py",
+        "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py",
+        "hia/platform/tcp_frame_io_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/tcp_frame.rs"
+      ],
+      "profiles": {
+        "TRNM_TCP_FRAME_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 27
+    },
+    "timeout": {
+      "actual_build_script_output": {
+        "bytes": 3711,
+        "sha256": "1cc07d373694e70d9b18dba89a22799c49d04e73ba13cf490702d2ebcf583d70"
+      },
+      "actual_cargo_raw_jsonl": {
+        "bytes": 11144,
+        "sha256": "1afaf40f7d480d3607b3955d44246f169a37a0c963a608d2084238b449aa70db"
+      },
+      "actual_cargo_stderr": {
+        "bytes": 463,
+        "sha256": "a9c0cf3f40942b494bcdeb99fb5b2e05d62548fb1479c46a9f30a5794fedc2fb"
+      },
+      "archives": {
+        "libtrnm_socket_timeout_selfhost.a": {
+          "bytes": 12406,
+          "members": [
+            "socket_timeout_step.o",
+            "socket_timeout_transport.o"
+          ],
+          "sha256": "ab3739b8d2128d32bc7fe08d071c03c9f8be3b50fb7b5ce710649bcef219514a"
+        }
+      },
+      "linked_libs": [
+        "static=trnm_socket_timeout_selfhost"
+      ],
+      "ordered_rerun_sources": [
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_timeout_v1/CONSUMER.md",
+        "hia/platform/socket_timeout_v1/CONTRACT.md",
+        "hia/platform/socket_timeout_v1/abi_check.c",
+        "hia/platform/socket_timeout_v1/consumer_publish.py",
+        "hia/platform/socket_timeout_v1/ingress-callers-original.txt",
+        "hia/platform/socket_timeout_v1/linux_x64.S",
+        "hia/platform/socket_timeout_v1/qualify.py",
+        "hia/platform/socket_timeout_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-forwarding-and-setsockopt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-zero-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/socket_timeout.rs",
+        "hia/platform/socket_timeout_v1/std-source-identities.json",
+        "hia/platform/socket_timeout_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_timeout.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_timeout.rs"
+      ],
+      "profiles": {
+        "TRNM_SOCKET_TIMEOUT_PROFILE": "selfhost"
+      },
+      "rerun_source_count": 27
+    }
+  },
+  "authority": "HOLD",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_source_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "current_root_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "current_runtime_behavior_tested_by_this_report": false,
+  "physical_arm_qualified": false,
+  "previous_machine_archives_exactly_equal": true,
+  "producers": {
+    "nodelay": {
+      "archive_hex": {
+        "bytes": 15164,
+        "sha256": "d36b2e4a442420510139b3da8573917bbcaccd95bbb285b6308a12d53e70f573"
+      },
+      "archive_path": "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.hex",
+      "expected_ordered_rerun_paths": [
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nodelay_v1/CONSUMER.md",
+        "hia/platform/socket_nodelay_v1/CONTRACT.md",
+        "hia/platform/socket_nodelay_v1/abi_check.c",
+        "hia/platform/socket_nodelay_v1/consumer_publish.py",
+        "hia/platform/socket_nodelay_v1/guards.rs",
+        "hia/platform/socket_nodelay_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nodelay_v1/linux_x64.S",
+        "hia/platform/socket_nodelay_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-nodelay-exact.rs",
+        "hia/platform/socket_nodelay_v1/rust-std-setsockopt-exact.rs",
+        "hia/platform/socket_nodelay_v1/socket_nodelay.rs",
+        "hia/platform/socket_nodelay_v1/std-source-identities.json",
+        "hia/platform/socket_nodelay_v1/step.hepta",
+        "hia/platform/socket_nodelay_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nodelay.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nodelay.rs"
+      ],
+      "machine": {
+        "bytes": 7582,
+        "sha256": "21e2454b87dbd2d3061d3ec8491ac7a0f089b6087d6ad8f07ec34558101cae66"
+      },
+      "manifest": {
+        "bytes": 3239,
+        "sha256": "6860ed0cea37e70c03c94024ebb41ae9c8cdb1d355d9078c817c21a186fe6be6"
+      },
+      "manifest_path": "trillionnium/crates/trnm-transport/native/socket_nodelay_selfhost.manifest",
+      "platform": "socket_nodelay_v1",
+      "receipt": {
+        "bytes": 53050,
+        "sha256": "2afeed9e0db595a3d0bd3b07150290de4c4559b712cd096ea55c44a37100b465"
+      }
+    },
+    "nonblock": {
+      "archive_hex": {
+        "bytes": 14036,
+        "sha256": "ba05e9460fb47333847acbfbdd32394e2095ca44383130631a966530218ff3e7"
+      },
+      "archive_path": "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex",
+      "expected_ordered_rerun_paths": [
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_nonblocking_v1/CONSUMER.md",
+        "hia/platform/socket_nonblocking_v1/CONTRACT.md",
+        "hia/platform/socket_nonblocking_v1/abi_check.c",
+        "hia/platform/socket_nonblocking_v1/consumer_publish.py",
+        "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt",
+        "hia/platform/socket_nonblocking_v1/linux_x64.S",
+        "hia/platform/socket_nonblocking_v1/qualify.py",
+        "hia/platform/socket_nonblocking_v1/rust-std-set-nonblocking-exact.rs",
+        "hia/platform/socket_nonblocking_v1/socket_nonblocking.rs",
+        "hia/platform/socket_nonblocking_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_nonblocking.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_nonblocking.rs"
+      ],
+      "machine": {
+        "bytes": 7018,
+        "sha256": "47a3f1e326faea3ba7b029baf8eae4010afaa444ecc9538ca7ef3f6e9f505150"
+      },
+      "manifest": {
+        "bytes": 2777,
+        "sha256": "250c6739daa8150d08e2c1684ac5dd0271b9c5fbf2883f4defc7f43b0317814a"
+      },
+      "manifest_path": "trillionnium/crates/trnm-transport/native/socket_nonblocking_selfhost.manifest",
+      "platform": "socket_nonblocking_v1",
+      "receipt": {
+        "bytes": 48541,
+        "sha256": "979c8b5295062b34c4f1c862f80645c072c1da298f2e659d5cbbb87ef0155c99"
+      }
+    },
+    "peer": {
+      "archive_hex": {
+        "bytes": 21600,
+        "sha256": "a12988f7b0daf2325c1e4bf0cd42a34e99e273462e06e82ec0ccc26a57ee9191"
+      },
+      "archive_path": "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex",
+      "expected_ordered_rerun_paths": [
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_peer_addr_v1/CONSUMER.md",
+        "hia/platform/socket_peer_addr_v1/CONTRACT.md",
+        "hia/platform/socket_peer_addr_v1/abi_check.c",
+        "hia/platform/socket_peer_addr_v1/consumer_publish.py",
+        "hia/platform/socket_peer_addr_v1/external_guards.rs",
+        "hia/platform/socket_peer_addr_v1/ingress-caller-original.txt",
+        "hia/platform/socket_peer_addr_v1/linux_x64.S",
+        "hia/platform/socket_peer_addr_v1/original-binding.json",
+        "hia/platform/socket_peer_addr_v1/replay.rs",
+        "hia/platform/socket_peer_addr_v1/socket_peer_addr.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-conversion-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-cvt-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-ipv6-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-peer-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-sockname-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v4-original.rs",
+        "hia/platform/socket_peer_addr_v1/stdlib-v6-original.rs",
+        "hia/platform/socket_peer_addr_v1/step.hepta",
+        "hia/platform/socket_peer_addr_v1/verify_original.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_peer_addr.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs"
+      ],
+      "machine": {
+        "bytes": 10800,
+        "sha256": "efe5dd29debb87f19237fb17de45b67304213ac5471a2d9d6990e8a70cce0a59"
+      },
+      "manifest": {
+        "bytes": 4065,
+        "sha256": "872e1e294d407d8387f8b092230b044f64035dc519ebb9819ff3da275fb9a454"
+      },
+      "manifest_path": "trillionnium/crates/trnm-transport/native/socket_peer_addr_selfhost.manifest",
+      "platform": "socket_peer_addr_v1",
+      "receipt": {
+        "bytes": 76380,
+        "sha256": "1bc86ee94dc42916902bf28d1cbffebf6253dd14b3c52ebd7612c794525dae26"
+      }
+    },
+    "tcp": {
+      "archive_hex": {
+        "bytes": 34364,
+        "sha256": "94e6bf01c8ae2cbfad86d258ee4d5e50003406564e0b7321dfd7af34852d1d47"
+      },
+      "archive_path": "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex",
+      "expected_ordered_rerun_paths": [
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/tcp_frame_io_v1/CONTRACT.md",
+        "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md",
+        "hia/platform/tcp_frame_io_v1/consumer_publish.py",
+        "hia/platform/tcp_frame_io_v1/frame_io.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs",
+        "hia/platform/tcp_frame_io_v1/linux_x64.S",
+        "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs",
+        "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs",
+        "hia/platform/tcp_frame_io_v1/qualify.py",
+        "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py",
+        "hia/platform/tcp_frame_io_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs",
+        "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/tcp_frame.rs"
+      ],
+      "machine": {
+        "bytes": 17182,
+        "sha256": "b16f1edf019c8d53f203ceb0ba26bc57c62a64db973241ac5fe856eed641f676"
+      },
+      "manifest": {
+        "bytes": 3271,
+        "sha256": "58a1207a2151eb53da6e31307b9fa318abba22854c54e4dd2093b0f12a6496a7"
+      },
+      "manifest_path": "trillionnium/crates/trnm-transport/native/tcp_frame_selfhost.manifest",
+      "platform": "tcp_frame_io_v1",
+      "receipt": {
+        "bytes": 120472,
+        "sha256": "1fad2d5d08a2cc271a3d9496481184de34d8dcd008fbdee97f3006208f3360f9"
+      }
+    },
+    "timeout": {
+      "archive_hex": {
+        "bytes": 24812,
+        "sha256": "074795d0c8c8bdfe166e67635cff840225c3e9775c30ca1d8783c9175d52a419"
+      },
+      "archive_path": "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex",
+      "expected_ordered_rerun_paths": [
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest",
+        "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/socket_timeout_v1/CONSUMER.md",
+        "hia/platform/socket_timeout_v1/CONTRACT.md",
+        "hia/platform/socket_timeout_v1/abi_check.c",
+        "hia/platform/socket_timeout_v1/consumer_publish.py",
+        "hia/platform/socket_timeout_v1/ingress-callers-original.txt",
+        "hia/platform/socket_timeout_v1/linux_x64.S",
+        "hia/platform/socket_timeout_v1/qualify.py",
+        "hia/platform/socket_timeout_v1/rust-std-cvt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-timeout-forwarding-and-setsockopt-exact.rs",
+        "hia/platform/socket_timeout_v1/rust-std-zero-timeout-exact.rs",
+        "hia/platform/socket_timeout_v1/socket_timeout.rs",
+        "hia/platform/socket_timeout_v1/std-source-identities.json",
+        "hia/platform/socket_timeout_v1/step.hepta",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml",
+        "trillionnium/crates/trnm-pon-node/src/ingress.rs",
+        "trillionnium/crates/trnm-transport/Cargo.toml",
+        "trillionnium/crates/trnm-transport/build.rs",
+        "trillionnium/crates/trnm-transport/build_socket_timeout.rs",
+        "trillionnium/crates/trnm-transport/src/lib.rs",
+        "trillionnium/crates/trnm-transport/src/socket_timeout.rs"
+      ],
+      "machine": {
+        "bytes": 12406,
+        "sha256": "ab3739b8d2128d32bc7fe08d071c03c9f8be3b50fb7b5ce710649bcef219514a"
+      },
+      "manifest": {
+        "bytes": 3277,
+        "sha256": "6cbde50a1c2a63bec53b8c9be653b389c6504c132c97f35edefbf7fc24e03b3c"
+      },
+      "manifest_path": "trillionnium/crates/trnm-transport/native/socket_timeout_selfhost.manifest",
+      "platform": "socket_timeout_v1",
+      "receipt": {
+        "bytes": 84140,
+        "sha256": "8f88fb98735e1100aa16ad66636dc74e1e78b107ca78575dc32eba58d63110e8"
+      }
+    }
+  },
+  "production_activation": false,
+  "rust": "1.95.0",
+  "schema": "TRNM-M04-TRANSPORT-CURRENT-LOCK-RAW-ROLE-OBSERVATION-v1",
+  "source_identities": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/platform/socket_nodelay_v1/CONSUMER.md": {
+      "bytes": 1605,
+      "git_blob": "a301a42e0a5e017155a5fd204c4e3cb1501e5498",
+      "sha256": "0141308f7b6a8fdd51813c5e39e9e99ca7b840a4a6659d052a61c11019796ff6"
+    },
+    "hia/platform/socket_nodelay_v1/CONTRACT.md": {
+      "bytes": 3042,
+      "git_blob": "fb52e0f10f20d05cdb9eb4f27b9d4bb3728ef4cb",
+      "sha256": "49f2053a6e8c2636b2f12f604f3d92e4e8ccfcafe6ad30e73a3fda32b0e8a870"
+    },
+    "hia/platform/socket_nodelay_v1/abi_check.c": {
+      "bytes": 461,
+      "git_blob": "6d6028fa9fcdfab3f656f36d10f2b846803c003f",
+      "sha256": "e52664aa097d5fb666e48ca22eea7f1efea1e8febf2c73b3bfe8d19d2609a089"
+    },
+    "hia/platform/socket_nodelay_v1/consumer_publish.py": {
+      "bytes": 5090,
+      "git_blob": "34b7e1fef64e771c8c5ff1864e85983e094bd0b3",
+      "sha256": "c748cd45db49fa9cbac1232c478a8ff95955ae0ba741e8bb6dbdc6615a470e5c"
+    },
+    "hia/platform/socket_nodelay_v1/guards.rs": {
+      "bytes": 2672,
+      "git_blob": "5cf97f431441ad9e9eea794554239f4f0df1b321",
+      "sha256": "65ee7db53ec14910a8cb1e0bbf096e7680541a7be13c42513361e67e4765e897"
+    },
+    "hia/platform/socket_nodelay_v1/ingress-callers-original.txt": {
+      "bytes": 1933,
+      "git_blob": "d18fd9469ec6077d21c01db9e2089364bcf3d391",
+      "sha256": "850e83f605ca8e32c6af0cb0429f9d1540d75ce9e5ec7216ff3bb4d17e7d989f"
+    },
+    "hia/platform/socket_nodelay_v1/linux_x64.S": {
+      "bytes": 569,
+      "git_blob": "4f6af10313a73f4a87f35d5d128f594ca945eb7e",
+      "sha256": "cce7f82ab42c3152310190f8dc8a0d3fec3b6d54e38997da18e33bde9aaaa244"
+    },
+    "hia/platform/socket_nodelay_v1/rust-std-cvt-exact.rs": {
+      "bytes": 128,
+      "git_blob": "5fab3c969de21305ea5173c74cb808294e958642",
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "hia/platform/socket_nodelay_v1/rust-std-nodelay-exact.rs": {
+      "bytes": 163,
+      "git_blob": "dffbd5de327f65c91fdb22b4b23f0a37edc646aa",
+      "sha256": "054a05f60464754e03f1392eaf380e70335cb451c2045391017833ecca281c17"
+    },
+    "hia/platform/socket_nodelay_v1/rust-std-setsockopt-exact.rs": {
+      "bytes": 712,
+      "git_blob": "87eef8a6fc2c8560139019bd2a5652951502fb29",
+      "sha256": "e4694390352a26bb3c20ccd3a0a6b343973fe976a885ec55e107f05283a10f53"
+    },
+    "hia/platform/socket_nodelay_v1/socket_nodelay.rs": {
+      "bytes": 6718,
+      "git_blob": "722c0093f4efb85812fdc99cce5bf21a3ba5f422",
+      "sha256": "8cd55737424f6b41179509b470e35f4333deaf381b6c153b118d0e78c73a8b2d"
+    },
+    "hia/platform/socket_nodelay_v1/std-source-identities.json": {
+      "bytes": 477,
+      "git_blob": "d8c105b7de19e49817202c35a4a80dcec564d544",
+      "sha256": "769ab2d3811cf43d66c99bd24e754bb8297597273ee60429962f98526c0da92b"
+    },
+    "hia/platform/socket_nodelay_v1/step.hepta": {
+      "bytes": 5998,
+      "git_blob": "6cd394e31c6f81c39be691f84e626b0fd9021683",
+      "sha256": "f5ef67b0ac897bd78a6f3c46e6bcd3e96b77e547dd3460efbea393521e2401e2"
+    },
+    "hia/platform/socket_nodelay_v1/verify_original.py": {
+      "bytes": 2487,
+      "git_blob": "c22a7f888a53f4beeba2dcf1941d59546d2ee616",
+      "sha256": "1111215afabf44a25f6c5492a57faacd413a5c3de5257b777df9c5fc6a43c570"
+    },
+    "hia/platform/socket_nonblocking_v1/CONSUMER.md": {
+      "bytes": 2377,
+      "git_blob": "50683dc3d92f4488c1f748106b419a139dd4d888",
+      "sha256": "b1e122dca94676aa8b68048f8426ba1389bf91caf259cf52b577359de55f148f"
+    },
+    "hia/platform/socket_nonblocking_v1/CONTRACT.md": {
+      "bytes": 2851,
+      "git_blob": "3f44879dac1e5fc76083d9dda682c06951aa8a01",
+      "sha256": "041f9043d1d50c859bd2648d634eae0d7edf1c41b1be04e8046595dfff88ac51"
+    },
+    "hia/platform/socket_nonblocking_v1/abi_check.c": {
+      "bytes": 203,
+      "git_blob": "999e3adf19d4bd3506bb48bd49607068597c4366",
+      "sha256": "3ebcdcdd0a2705f40c27df84a7b9455c7c7880972b03c1797c9d3a42587ae0a1"
+    },
+    "hia/platform/socket_nonblocking_v1/consumer_publish.py": {
+      "bytes": 4940,
+      "git_blob": "2c9aba908ade5b0c40d276becb98f27ebe3826c6",
+      "sha256": "324d95785586028e03a814eafdf373ac48fa8071e9d86914f4618b120ba49121"
+    },
+    "hia/platform/socket_nonblocking_v1/ingress-callers-original.txt": {
+      "bytes": 650,
+      "git_blob": "b52697d815d46582c8d34e2b47911139f9729d1a",
+      "sha256": "558560b21de14d6c23782601c4c258a740feb17a94377b540b81d22d080f145c"
+    },
+    "hia/platform/socket_nonblocking_v1/linux_x64.S": {
+      "bytes": 311,
+      "git_blob": "9c2b9615219b61524813020f7e00375b7efd91d8",
+      "sha256": "3aba8a1529f38d76dfe4302821bf6d87b99b654d4abb0b53b1adffb4d382080c"
+    },
+    "hia/platform/socket_nonblocking_v1/qualify.py": {
+      "bytes": 5404,
+      "git_blob": "1b6b5e75bc7877d70fa68d50707077186aa0c782",
+      "sha256": "5677ca85ad71a5ae9634ae196738673aca5d4601b74addf63e1fc31a6449afbb"
+    },
+    "hia/platform/socket_nonblocking_v1/rust-std-set-nonblocking-exact.rs": {
+      "bytes": 230,
+      "git_blob": "917660b477cf64182de367937c8f982139112fa5",
+      "sha256": "28d69d9cf5dd3ac2986a080317084814d4c707e76ff336c4c2b23a9ee33c99de"
+    },
+    "hia/platform/socket_nonblocking_v1/socket_nonblocking.rs": {
+      "bytes": 9691,
+      "git_blob": "49b1f48d80e6702cc42ede3fc71adcc5e744ebd1",
+      "sha256": "6d7c86c94cd0778c6bee7c65b235754b7597a9e37cc5b6f5099ffefb177b09f2"
+    },
+    "hia/platform/socket_nonblocking_v1/step.hepta": {
+      "bytes": 5523,
+      "git_blob": "f861b1ea6ef96c7c0842332d72b1fe46f1c426de",
+      "sha256": "bbbcbbb11cf46e49c4b98d73753afb981077461383e9d609056f35bd0c0faba8"
+    },
+    "hia/platform/socket_peer_addr_v1/CONSUMER.md": {
+      "bytes": 2137,
+      "git_blob": "2e24813f65f0227e6fd0d2473eeafda0f784a6a4",
+      "sha256": "3697b79016a766dfd9fedfe146e022071efd2fd473e91ee9908a61358f152996"
+    },
+    "hia/platform/socket_peer_addr_v1/CONTRACT.md": {
+      "bytes": 3685,
+      "git_blob": "2cf1c300dd71341b3eb7a34d1acee27b2e0c2e43",
+      "sha256": "80c4afb4c91e5805b4d1f550cfee4d5c032079837e1313c8ac3a0fec5a8a96fa"
+    },
+    "hia/platform/socket_peer_addr_v1/abi_check.c": {
+      "bytes": 794,
+      "git_blob": "2d826ad2cc65a27124f4831b5f9a1ad95daf9eae",
+      "sha256": "2eabeb3473e2f235143b08c9b6134a8d421f9533967bece8a848e6216d2ede8f"
+    },
+    "hia/platform/socket_peer_addr_v1/consumer_publish.py": {
+      "bytes": 5525,
+      "git_blob": "eae8bba33808dfd2ae136ff4be6df7b1b06bf97e",
+      "sha256": "cf1c2bc85c15722080167d100ee87f606cac41b36bf47ad608af9c141fbd39fb"
+    },
+    "hia/platform/socket_peer_addr_v1/external_guards.rs": {
+      "bytes": 1054,
+      "git_blob": "4cb231ad1d639e8c03e9ef2b25cb49f4e029bd11",
+      "sha256": "cc647648f9b63676b918ab00a6ea9b577fc14ae13274a142a5e5cdd18ac38d79"
+    },
+    "hia/platform/socket_peer_addr_v1/ingress-caller-original.txt": {
+      "bytes": 446,
+      "git_blob": "fbf0c554101aa3ea0ac1fadbb0b03d031585908e",
+      "sha256": "2c2353bc8e98de3476924a2dd369e73b1380a8d5e406c06d7d21a4f7686572ee"
+    },
+    "hia/platform/socket_peer_addr_v1/linux_x64.S": {
+      "bytes": 373,
+      "git_blob": "ee71cbab44043ba10e934120155d6d9d9c2e9d07",
+      "sha256": "98e30fd1f0a889d980e940f51e7e7ca43e27caba46ac3f2fe16257e37cf9b036"
+    },
+    "hia/platform/socket_peer_addr_v1/original-binding.json": {
+      "bytes": 1985,
+      "git_blob": "506c11c9aa709f52518e9d2055a3a7465272bcbf",
+      "sha256": "0fecc7a0dfad4ac797c5e57d17a54008d9ed49f9bf6345a47b9b279274cc2c19"
+    },
+    "hia/platform/socket_peer_addr_v1/replay.rs": {
+      "bytes": 3094,
+      "git_blob": "c0bd1f9da6e55e52bf1ad36f316a435d4c58f810",
+      "sha256": "a1a0e38e286e711d9055a13b913e1e3db6caadc8a12bc0f93640fa72f5970036"
+    },
+    "hia/platform/socket_peer_addr_v1/socket_peer_addr.rs": {
+      "bytes": 10254,
+      "git_blob": "5764b31d0f0d952ee62dbebea64fc87833ad43c2",
+      "sha256": "9d18669c98203cfb1bb317ab240efb307de88aa157be6f5647459dca7f3c2309"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-conversion-original.rs": {
+      "bytes": 717,
+      "git_blob": "5b3dcbeebe32a027c6a441ed753c61270dd2ee55",
+      "sha256": "34432e955025a7bc9b377ecead97ed70db23dcfe7a0c2d1cab85c1adb6847d93"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-cvt-original.rs": {
+      "bytes": 128,
+      "git_blob": "5fab3c969de21305ea5173c74cb808294e958642",
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-ipv4-original.rs": {
+      "bytes": 101,
+      "git_blob": "c44842e54d6759e9ed53411ff4c4b9a3babf4eec",
+      "sha256": "eb2b14c473418f4dd91f4f842acf490efd3c5f57dfddd2c1fd35aef0d474f011"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-ipv6-original.rs": {
+      "bytes": 89,
+      "git_blob": "fffccb0948950cea4081ff8c55a92b230b920308",
+      "sha256": "40f1a59e0ecc697968e1c34af5d2062c90b10fcfd0860a985d2ff02e13a29df0"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-peer-original.rs": {
+      "bytes": 148,
+      "git_blob": "787afcdf36586cddc5803b2457cd77f71d37eb8a",
+      "sha256": "46bab444564df69a9742b750f189e0a69a080aef50669118baa7e56b70f2bb57"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-sockname-original.rs": {
+      "bytes": 537,
+      "git_blob": "00c35042db47f17fc3c215f231276e37e441d626",
+      "sha256": "8f136d18b339fe80e9ef2f2d06e0cb6ba03535532f1a03ef9afe50f6cf0b25b5"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-v4-original.rs": {
+      "bytes": 152,
+      "git_blob": "b17bf330751a3e9ac637ddd66e91f36ff728be6e",
+      "sha256": "6ffd43cccb557fdb29bd7580b79d6b47caab2bbb3f53ae01aa4379167cbc26ed"
+    },
+    "hia/platform/socket_peer_addr_v1/stdlib-v6-original.rs": {
+      "bytes": 234,
+      "git_blob": "b0f0d6edc040625991033522d042f4907a147835",
+      "sha256": "8da36f2b965e522a85c5da82a4329cb0de1d790557974c4c971c28f7a3a43e49"
+    },
+    "hia/platform/socket_peer_addr_v1/step.hepta": {
+      "bytes": 8245,
+      "git_blob": "6e188bce40eb35bc656380c4959ad44c429666bd",
+      "sha256": "5bebcd32ce123db696281bdffd4e6fb4518d20f67318acb5592948dd5d04c29e"
+    },
+    "hia/platform/socket_peer_addr_v1/verify_original.py": {
+      "bytes": 2670,
+      "git_blob": "179301e00df49c3aba66f0f37dbf85c1abf6fca3",
+      "sha256": "3e48074c7f20bf42207c117176647fb57ea853e01286bbe9736880a0645e4014"
+    },
+    "hia/platform/socket_timeout_v1/CONSUMER.md": {
+      "bytes": 1578,
+      "git_blob": "abdb4faae600c87f3461f939a101acb9a797363c",
+      "sha256": "d339fcef3efdbe621b94b0d14bbf73c7dabfc61d298d83813a786f65ca5353e3"
+    },
+    "hia/platform/socket_timeout_v1/CONTRACT.md": {
+      "bytes": 3211,
+      "git_blob": "e81801bb66c376a7affb5d5e2f838906bc351a82",
+      "sha256": "d269fff9b16ee950cc9a996660ff3c7e002615195e5dfe4db50879c86c5fe0cd"
+    },
+    "hia/platform/socket_timeout_v1/abi_check.c": {
+      "bytes": 605,
+      "git_blob": "97e41a906fe6f260a2334bf11c9a155f72070781",
+      "sha256": "4f9108fdf7dcc37b89ad4a66c65b6fe2aa63d4bb11ed83debc9f17aa4ab2ac87"
+    },
+    "hia/platform/socket_timeout_v1/consumer_publish.py": {
+      "bytes": 5128,
+      "git_blob": "4ee2a9d71c099ac3f4e7949267b411559f8d58a8",
+      "sha256": "635f0645389fc0d9ed69e6c11d2ad97a81511ba4ec98b2e3004256622bdf12de"
+    },
+    "hia/platform/socket_timeout_v1/ingress-callers-original.txt": {
+      "bytes": 4216,
+      "git_blob": "3245fa79956feeb1249e95d2fbf484749d379d51",
+      "sha256": "7474c76a8970fa37e3e5da777fb41dd664a6fcbebbcb78e627635481ba85978b"
+    },
+    "hia/platform/socket_timeout_v1/linux_x64.S": {
+      "bytes": 669,
+      "git_blob": "17b9125fb128ac2c4a8a5c4e76112c7aa5274e0e",
+      "sha256": "a5922ea6dc2126195614e1149e3be8f4c74a012741a131128697c34b9d3e2bb3"
+    },
+    "hia/platform/socket_timeout_v1/qualify.py": {
+      "bytes": 8231,
+      "git_blob": "d060539a436411ef9d39f144cdc618d2f0ed4365",
+      "sha256": "c2b6edfd26f44fdaf669957d1ee8ce0e6036ff711569c8e16fb844b16fd4f2ef"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-cvt-exact.rs": {
+      "bytes": 128,
+      "git_blob": "5fab3c969de21305ea5173c74cb808294e958642",
+      "sha256": "507c913ceed240d3cdaa85fcc188577fcda0045a880cb248924956379b3ba66f"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-timeout-exact.rs": {
+      "bytes": 980,
+      "git_blob": "023fcdbbba46d9640f344475296347efedf832f8",
+      "sha256": "ff0df5964231ea032a7b4fc82c7ba978d1b04d5af744e6fd4a18552ed180937d"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-timeout-forwarding-and-setsockopt-exact.rs": {
+      "bytes": 979,
+      "git_blob": "0bd6437cd12747e6e8cf8bbf9ce31c35ffdf513e",
+      "sha256": "2b5f4bf4d0dd6f08b12ee71eb90af09f30ca5601da2a455078aa6a9e1581c661"
+    },
+    "hia/platform/socket_timeout_v1/rust-std-zero-timeout-exact.rs": {
+      "bytes": 120,
+      "git_blob": "83e04584ddd36179d54758ca6dd9030b7b215a69",
+      "sha256": "1d469fb04633aff8c7ed2235e0afbcfbf7f0ab3e1158473cb2ee3a905c6d7669"
+    },
+    "hia/platform/socket_timeout_v1/socket_timeout.rs": {
+      "bytes": 15156,
+      "git_blob": "9761246f3b447406e31f8db4fe7bf22201fd794a",
+      "sha256": "a71ee2fa35da42af8326613ae6abf95c6191c5965ae48c961d2eb48649d1cfc1"
+    },
+    "hia/platform/socket_timeout_v1/std-source-identities.json": {
+      "bytes": 618,
+      "git_blob": "cbca60caeb705a3561e6f3c76a5fe72488f7e6b6",
+      "sha256": "803be944db656da461edaff4d7430154b7a3e38b65d45a133653aafc8ff30462"
+    },
+    "hia/platform/socket_timeout_v1/step.hepta": {
+      "bytes": 9498,
+      "git_blob": "9431d59926e6200b8b0dd70be4aacd9158b0e52b",
+      "sha256": "04299bb0af02203056cd36a5465a285a015de0a2d328daabc4164bbe275107d2"
+    },
+    "hia/platform/tcp_frame_io_v1/CONTRACT.md": {
+      "bytes": 3844,
+      "git_blob": "e1c5d284fff407098afdb0cf9d79d7d24ef01dcd",
+      "sha256": "da52eb5568b723ede8a5e2f2c859e38fdd3e70df09012c5287101eb1c6d739aa"
+    },
+    "hia/platform/tcp_frame_io_v1/PUBLIC_CLIENT_WRITE.md": {
+      "bytes": 2929,
+      "git_blob": "3df5061458ce08148f2c74a5f0617bdcfe0854e4",
+      "sha256": "e0c7d81b07b330903b27ae0d9ef12ec9e55b1c502a7de621e6765b3b074bf6d5"
+    },
+    "hia/platform/tcp_frame_io_v1/consumer_publish.py": {
+      "bytes": 4891,
+      "git_blob": "6081ace8c9b0f254b08dd91cb2cc6196320762ff",
+      "sha256": "55d9a0c5b71827e6473db764f8162c145766d510c11ac758fd8088af3570a486"
+    },
+    "hia/platform/tcp_frame_io_v1/frame_io.rs": {
+      "bytes": 16880,
+      "git_blob": "0413c5b09196989b97cd33871c5ae232eecf1bf7",
+      "sha256": "f04cae6df28a952c12b8bba993334669b6280d4556e2916ca79933fb599e5947"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-original-exact.rs": {
+      "bytes": 2395,
+      "git_blob": "95b7902b5be76df83b684a3e43aaa48fb7f6d229",
+      "sha256": "f8086a181a335b4c1b76ae9738d88b396367601a165150ed1378cfa3d6cc1275"
+    },
+    "hia/platform/tcp_frame_io_v1/ingress-slow-original-exact.rs": {
+      "bytes": 777,
+      "git_blob": "7383afe1b3cc5d01654f02591951f9f66fcb9454",
+      "sha256": "23a6ed3b2fcd7f1f8e96f4db6fdb9b435cbe60f7c07e2f878f92648108ae1f5d"
+    },
+    "hia/platform/tcp_frame_io_v1/linux_x64.S": {
+      "bytes": 693,
+      "git_blob": "e649ccb56c321a655d50c3302c7aeb6bc7e9610a",
+      "sha256": "fa6b60fafef17dd21b587b07906d5fae1b47b2e6deff43b4963b4336557044c0"
+    },
+    "hia/platform/tcp_frame_io_v1/public-client-write-actual.rs": {
+      "bytes": 10392,
+      "git_blob": "2eb7fdf64f4f7cb04e4cd30abd48061b27296b9b",
+      "sha256": "bb140cc3864dbd2196af0e61a5811cc842b91361102180228bb89739f792f37d"
+    },
+    "hia/platform/tcp_frame_io_v1/public_v2-client-write-original.rs": {
+      "bytes": 682,
+      "git_blob": "bce61ee49465301e9ed7e345ed1a2fe37291ee00",
+      "sha256": "cfc87fc4e3b4beb9cf7260614b6523bebb5aa9a36cf691ff00d00d60a013c163"
+    },
+    "hia/platform/tcp_frame_io_v1/public_v3-client-write-original.rs": {
+      "bytes": 682,
+      "git_blob": "bce61ee49465301e9ed7e345ed1a2fe37291ee00",
+      "sha256": "cfc87fc4e3b4beb9cf7260614b6523bebb5aa9a36cf691ff00d00d60a013c163"
+    },
+    "hia/platform/tcp_frame_io_v1/qualify.py": {
+      "bytes": 5624,
+      "git_blob": "a1961a9f323f0f0eab402fd4a19ab107c7210303",
+      "sha256": "cc30b3bd912e53d221ddc1142b00b2a33a7f9f41e3694bcb0ed7ac2586ce66ad"
+    },
+    "hia/platform/tcp_frame_io_v1/qualify_public_client_write.py": {
+      "bytes": 5846,
+      "git_blob": "4c80bdb8a375e00ce4b02f46de656ba13607a3c0",
+      "sha256": "37536ff4c235837a81a2582685c7754c8383d47252bf1449589c56fbb4883a6f"
+    },
+    "hia/platform/tcp_frame_io_v1/step.hepta": {
+      "bytes": 13463,
+      "git_blob": "12347f785f9711cf67bd100a1470f5f60e1691c4",
+      "sha256": "4473adf01143b4bbb620631bad8db669369e5821e4a74b8b26ea8976d134510a"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "trillionnium/crates/trnm-pon-node/Cargo.toml": {
+      "bytes": 5038,
+      "git_blob": "c263399fa239735622802270181077497a1607f8",
+      "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "bytes": 243186,
+      "git_blob": "d58175efe8c20a12ad5daca33016826f478d936f",
+      "sha256": "25fc500bc8f7f4b14af2582b30c404a71ed7949e8b8ed4e74192ea12c89b2053"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v2.rs": {
+      "bytes": 114075,
+      "git_blob": "546c8813123c497add5e5467c2ef55758b6d0348",
+      "sha256": "505a4f5038a3b63268c1a620cc98957bea3c9b943a0af74bebc7c12618eac502"
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "bytes": 446803,
+      "git_blob": "f15f8a3f6339d39bca9135b6aec1c9230f4fa317",
+      "sha256": "826c7bb820388a5819769745924e5a58a5b14b0f1e1594d8d5b56603e52f80ab"
+    },
+    "trillionnium/crates/trnm-transport/Cargo.toml": {
+      "bytes": 696,
+      "git_blob": "e3c68378771a42cc61b4cb30b728b69ef4f7f8f4",
+      "sha256": "405c72add7e079e07ee09f563d6176bf76bde6407e609459858534d043d24b00"
+    },
+    "trillionnium/crates/trnm-transport/build.rs": {
+      "bytes": 8686,
+      "git_blob": "3f20021b94b99f84d429aa03fc4175cbd1a3a5d3",
+      "sha256": "c01190eee60101d4d24c291bc77b5fc34a9646d9ffeeb9ffedc0e2a29b476452"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_nodelay.rs": {
+      "bytes": 4249,
+      "git_blob": "72fc549e31ae525c2c6aa2954180d8784a647b97",
+      "sha256": "a14d6a42aa0b820332dc63d8c27b05d7c81abea659c8c8e1ff5ac663a08ddfc3"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_nonblocking.rs": {
+      "bytes": 4089,
+      "git_blob": "1f7b862a505773d1dd12f278c131e741e755cfe2",
+      "sha256": "86a2178f1b10e716742d011f603cf8713d0b9ba9ee0317872f2821e37d6b27d3"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_peer_addr.rs": {
+      "bytes": 4673,
+      "git_blob": "c37de283f1694f5fc77aa323cad38b71334085a2",
+      "sha256": "c2bf887ea4bb26ffc0916f1283b27b90bf59b20351123c2e8ebe0f7ca12c1013"
+    },
+    "trillionnium/crates/trnm-transport/build_socket_timeout.rs": {
+      "bytes": 4287,
+      "git_blob": "df684bb0d0791f418ac514e57708b252728987ca",
+      "sha256": "04c60d647ed7e8d7906d176c154b522f2401534a5d8826afccd56e6b4675679b"
+    },
+    "trillionnium/crates/trnm-transport/src/lib.rs": {
+      "bytes": 21721,
+      "git_blob": "cabe3e1922d475fde757e0325fc3486ec181340a",
+      "sha256": "6dfde8f632e6920865a80fb238df1307f4832af3e1b59dfff486f55e50efb8f5"
+    },
+    "trillionnium/crates/trnm-transport/src/socket_nodelay.rs": {
+      "bytes": 8264,
+      "git_blob": "cd4c46fb7f1fc347364cd7e656853f8ac6fd3176",
+      "sha256": "37e3deaf8ad650a57d01a094a182c6c85decded7240a025f1a63bb09deee8daa"
+    },
+    "trillionnium/crates/trnm-transport/src/socket_nonblocking.rs": {
+      "bytes": 9638,
+      "git_blob": "eaa6098b3cf6a91e57dcf04bcaf110b682b1d72e",
+      "sha256": "a2d4065b303d016554f37156cf72184484b38f55cd13179843fa47fc518fcfd6"
+    },
+    "trillionnium/crates/trnm-transport/src/socket_peer_addr.rs": {
+      "bytes": 17539,
+      "git_blob": "13bac4d8ad635f361b0039f53b37b5c0074c5623",
+      "sha256": "b9b27ca05a28fe565b7ba403d3c2d9671b985001d283e34d24b3e8a56cc04d04"
+    },
+    "trillionnium/crates/trnm-transport/src/socket_timeout.rs": {
+      "bytes": 12935,
+      "git_blob": "7c4ab21874dbeee2dcd4d7c296e845f4ca9988cb",
+      "sha256": "fd26bb1b7789978393aaa8ec8c04177094e583dac94271566d89f4be41ff055b"
+    },
+    "trillionnium/crates/trnm-transport/src/tcp_frame.rs": {
+      "bytes": 6491,
+      "git_blob": "8c757e8f3d45d3c48e3dcb41408b7f6e13051985",
+      "sha256": "86e28974e7e10ac468b54461491cd5252bba74370e74dc248a26943961180e04"
+    }
+  },
+  "status": "PASS_ACTUAL_FIVE_STATIC_REEMITS_SIX_SELECTED_LOCKED_CARGO_ROLES",
+  "target": "x86_64-unknown-linux-gnu",
+  "total_actual_archive_roles": 10,
+  "whole_chain_qualified": false,
+  "workspace_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  }
+}

@@ -9,6 +9,7 @@ import tomllib
 
 from hia.tests.cell_training_coordinate_original import PINS as TRAIN_PINS
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.cell_original_source_v2 import read_frozen_cell, read_original_cell_lock, original_cell_binding
 
 ROOT=Path(__file__).resolve().parents[2]
 NODE=ROOT/"trillionnium/crates/trnm-pon-node/src"
@@ -33,7 +34,7 @@ def exactly(pattern,src):
 
 
 def execute_source(harness=None):
-    sources={p:p.read_bytes() for p in PINS}
+    sources={p:read_frozen_cell(p,expected) for p,expected in PINS.items()}
     if {p:sha(b) for p,b in sources.items()}!=PINS:
         raise ValueError("Frozen Cell execution source/root lock changed")
     owner=sources[NODE/"cell_native_v1.rs"]
@@ -91,7 +92,7 @@ serde_json = "=1.0.149"
 hex = "=0.4.3"
 sha2 = "=0.10.9"
 """)
-    original_lock=ORIGINAL_LOCK.read_bytes()
+    original_lock=read_original_cell_lock()
     locked=tomllib.loads(original_lock.decode())["package"]
     allowed={(x["name"],x["version"],x.get("source"),x.get("checksum")) for x in locked}
     requested_rustc=os.environ.get("TRNM_HIA_RUSTC","rustc")

@@ -1,0 +1,514 @@
+{
+  "activation": null,
+  "authority": "HOLD",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "compiler_source_commit": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "coordinate_original_rows": 89,
+  "current_exact_source_identities": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "git_blob": "c90fc158da92ac97bf57b749a66a949882e62005",
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/qualification/compiler-binding.json": {
+      "bytes": 878,
+      "git_blob": "1139c7228b26dd75cef247134fc4e0aec2ded5d2",
+      "sha256": "06d76a266bfe06b9cbef4bc4d58cc956e1e9fb94d1ae992e2338834572a67636"
+    },
+    "hia/src/model/cell_training_coordinate.hepta": {
+      "bytes": 9736,
+      "git_blob": "8c25b9b38baee8036f3c921e769a9483e57f5b5f",
+      "sha256": "87dcbe2416a98a263d3749cb7ec72b43347f4897bce807890a2498f3a4968a5a"
+    },
+    "hia/src/state/cell_held_rows.hepta": {
+      "bytes": 11803,
+      "git_blob": "b58b7441b281c614fc7480fa9c1842a74dca9aff",
+      "sha256": "e42611779f0646e377a0c8c1acd4604cad0de41b43dec29ebb8f0bded34def97"
+    },
+    "hia/src/state/integer_training_backward.hepta": {
+      "bytes": 12803,
+      "git_blob": "cb728cbf6ba5381369f4e593c138ef193db6268b",
+      "sha256": "4f14389112b7b5d4ead08e2e5cbbe934f4d04641178e818fe83c70db5fe08e42"
+    },
+    "hia/src/state/integer_training_batch_update.hepta": {
+      "bytes": 12789,
+      "git_blob": "18edcd209e9287d2574442ff737eaab97fb812d2",
+      "sha256": "f30857928ed01ff8671c4d9ec5eb8c4cec68f7dd2d76b683609227d84f7c47a2"
+    },
+    "hia/tests/cell_held_rows_original.py": {
+      "bytes": 8847,
+      "git_blob": "505df51bcff6cffcad378ccdb988bdbc59f14dc5",
+      "sha256": "38eb7b5a82a030f8f64729e2f29c2d406edbe7e34e4c915ea281cce98d0a83d5"
+    },
+    "hia/tests/cell_original_source_v2.py": {
+      "bytes": 3950,
+      "git_blob": "3e5d1fc2b42a24207510bb8e3ff3577e08d301f7",
+      "sha256": "1b2a460ca0a49742e42892e7205de5bb9a0cf6d0015917b79493f7d85e03f33f"
+    },
+    "hia/tests/cell_training_coordinate_original.py": {
+      "bytes": 5896,
+      "git_blob": "0bb3b19922be9c36b80d7a040fb37f9775c143df",
+      "sha256": "72c527f166131d98e8ca6e3951233fc8bc0da9e37e31835acb99ab7a91f459a3"
+    },
+    "hia/tests/native_support.py": {
+      "bytes": 11826,
+      "git_blob": "bcb626e1705c99db0ce98c0f19d1cb9fb0b158e0",
+      "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+    },
+    "hia/tests/original_locked_graph.py": {
+      "bytes": 6238,
+      "git_blob": "dee1891078edb61cd4edfdc558a681fc6563dbf8",
+      "sha256": "a5562e8fc8f9f7fdb430f45d4849cc40f664c5020eb72892721cf8edd9361c0e"
+    },
+    "hia/tests/rust_cell_held_rows_reference.rs": {
+      "bytes": 5244,
+      "git_blob": "d7ac7dfb241e66271078800356242619f54922c2",
+      "sha256": "9e23a02f1d42c652999d5fddb33d0851c2a13d2b9fef1201412ff1894fa6c163"
+    },
+    "hia/tests/rust_cell_training_coordinate_reference.rs": {
+      "bytes": 4093,
+      "git_blob": "afeb4ffc024e4dc89da1d3f2086df148657cc3cc",
+      "sha256": "17e14780b0231d4373815ce5fa21a2e4bd60bda518e6a3a7bf127a6aa06334f4"
+    },
+    "hia/tests/test_cell_held_rows.py": {
+      "bytes": 7851,
+      "git_blob": "4b54794806f8de68de7dae21f8518fc7c477b2c6",
+      "sha256": "8f7be0296e387353b771a7399c73c5852934afb189efa61e38c02006e78a5eb0"
+    },
+    "hia/tests/test_cell_original_source_v2.py": {
+      "bytes": 1532,
+      "git_blob": "eff28689142808a47056a46861ca538dda6a0ef0",
+      "sha256": "6291df73ee93ef5e4789152e3e13f8029a445a246c435cf523c16e64bdf81d27"
+    },
+    "hia/tests/test_cell_training_coordinate.py": {
+      "bytes": 6437,
+      "git_blob": "8ebf4a912794cef83fbf059ae8845adae79fae2b",
+      "sha256": "06b75a6e8af00d10e03973769d494f9ab0c391ca9abe982d212718566f2d1daa"
+    },
+    "hia/tests/test_integer_training_backward.py": {
+      "bytes": 18831,
+      "git_blob": "cec601f3e653c7194212577e73c3feb1e83b736f",
+      "sha256": "77cc3e2313a14db0de7da6b43786ed693c7d9b6512cc9b6a23836eba0246ca57"
+    },
+    "hia/tests/test_integer_training_batch_update.py": {
+      "bytes": 17784,
+      "git_blob": "c8307705428da58f61203656b5753db107e39cae",
+      "sha256": "5d9ba4cd89467f4201cfd941cb45cf83393b1b0409c2819c5ac9fcac7d2d5c3a"
+    },
+    "hia/toolchain.lock.json": {
+      "bytes": 221,
+      "git_blob": "72455394a26b79b134218b1f3a6d010ac9f7c0f6",
+      "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+    },
+    "hia/tools/toolchain.py": {
+      "bytes": 14370,
+      "git_blob": "fcb35ce207397b5b0bf78dec5ba8b2a38a3424e8",
+      "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "git_blob": "8770b1d875864c5356dc4abad904b69ec484817f",
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "git_blob": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "current_serde157_graph_used_for_historical_reference": false,
+  "held_raw_evidence_accessed": false,
+  "held_rows_original_cases": 22,
+  "historical_binding": {
+    "active_graph_substituted": false,
+    "active_lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    },
+    "frozen_lock": {
+      "bytes": 42397,
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "frozen_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+    "historical_source_role": true
+  },
+  "historical_public_source_identities": {
+    "Cargo.lock": {
+      "bytes": 42397,
+      "git_blob": "349d058fdff780c83c90bf4c2f1fda38cf4dc13c",
+      "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+    },
+    "crates/trnm-pon-node/src/cell_native_v1.rs": {
+      "bytes": 23208,
+      "git_blob": "8b11e42cc07f31cf98846696119a7f62792b89f5",
+      "sha256": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26"
+    },
+    "crates/trnm-pon-node/src/cell_native_v1/execution.rs": {
+      "bytes": 17460,
+      "git_blob": "6af5e37e84d6601b43a861b4634684a9db163c2e",
+      "sha256": "cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d"
+    },
+    "crates/trnm-pon-node/src/cell_native_v1/source.rs": {
+      "bytes": 4131,
+      "git_blob": "0d27a16d858ca90b1388b4680171c4abe44d5136",
+      "sha256": "8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e"
+    },
+    "crates/trnm-pon-node/src/error.rs": {
+      "bytes": 37309,
+      "git_blob": "0ed566ee09af1666fedebc62e296680fbc0cccb4",
+      "sha256": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc"
+    },
+    "crates/trnm-pon-node/src/lib.rs": {
+      "bytes": 37947,
+      "git_blob": "594d06db78ce4d3b3d5c417f6abe3a0a93b3df6b",
+      "sha256": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+    },
+    "crates/trnm-protocol/src/pon_wire.rs": {
+      "bytes": 32654,
+      "git_blob": "a92d02b7e1edd316aba52cb1b2ff8b546e65c03d",
+      "sha256": "ee443e739da946fc023f119e7f3b882f373b3787820295b29b182ef0ee3ef83b"
+    }
+  },
+  "native_backends": [
+    "direct",
+    "selfhost"
+  ],
+  "original_public_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "owner_invoked": false,
+  "physical_arm_qualified": false,
+  "production_dispatch": false,
+  "retained_training_proofs": {
+    "training-backward": {
+      "proof": {
+        "dep_closure": [
+          {
+            "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+            "name": "itoa",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.18"
+          },
+          {
+            "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+            "name": "memchr",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "2.8.0"
+          },
+          {
+            "checksum": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+            "dependencies": [
+              "unicode-ident"
+            ],
+            "name": "proc-macro2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.106"
+          },
+          {
+            "checksum": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+            "dependencies": [
+              "proc-macro2"
+            ],
+            "name": "quote",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.45"
+          },
+          {
+            "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+            "dependencies": [
+              "serde_core",
+              "serde_derive"
+            ],
+            "name": "serde",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+            "dependencies": [
+              "serde_derive"
+            ],
+            "name": "serde_core",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+            "dependencies": [
+              "proc-macro2",
+              "quote",
+              "syn"
+            ],
+            "name": "serde_derive",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+            "dependencies": [
+              "itoa",
+              "memchr",
+              "serde",
+              "serde_core",
+              "zmij"
+            ],
+            "name": "serde_json",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.149"
+          },
+          {
+            "checksum": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+            "dependencies": [
+              "proc-macro2",
+              "quote",
+              "unicode-ident"
+            ],
+            "name": "syn",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "3.0.9"
+          },
+          {
+            "dependencies": [
+              "serde",
+              "serde_json"
+            ],
+            "name": "trnm-hia-training-original",
+            "version": "0.0.0"
+          },
+          {
+            "checksum": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+            "name": "unicode-ident",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.24"
+          },
+          {
+            "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+            "name": "zmij",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.21"
+          }
+        ],
+        "max_active_rows": 64,
+        "maximum_output_bytes": 35968,
+        "native_artifacts": {
+          "direct": "4bc98a81470557cd2308b8371f1f608b0e49a3110097b8abc741fd5a889d4097",
+          "selfhost": "767c11b4cd4340c3681941a662c3e7f2de18ffa79d1f8d81637ca266475e3607"
+        },
+        "native_cases_each": 60,
+        "original_active_rows": 380,
+        "original_artifact_sha256": "63445333833e66604b9d5a0502f464c37698405beefd3d50b392853f2464fc22",
+        "original_batches": 44,
+        "original_cargo_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+        "original_cell_binding": {
+          "active_graph_substituted": false,
+          "active_lock": {
+            "bytes": 42774,
+            "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+          },
+          "frozen_lock": {
+            "bytes": 42397,
+            "sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f"
+          },
+          "frozen_rust_tree": "738781c06b435f19267409b39bbda6eefcc90ca3",
+          "historical_source_role": true
+        },
+        "original_registered_source_pins": {
+          "cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+          "cell_native_v1/execution.rs": "cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d",
+          "cell_native_v1/source.rs": "8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e",
+          "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
+          "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+        },
+        "original_source_sha256": "eed46ffa5375559a2681e4a4fff841d7f80202045f36d4896024323737632269",
+        "original_stdout_sha256": "d02b136a426005a82e2a9849d81fce0e048f3db2568712f5abc22a0c21739843",
+        "original_train_body_sha256": "ec1f8081aa79cfa3a5d8147e13d52bf44521c31f62d20b53f9a72f40d2c6346f",
+        "owner_invoked": false,
+        "projected_cargo_lock_sha256": "580ab076cb0019605662f61829038a1f4e053decf5236a84b0dca2d109d80981"
+      },
+      "raw": {
+        "bytes": 5092,
+        "sha256": "fc8e218b10eb29ee4f5dbf305069dc30095a4932dece3df741803836e7c997e8"
+      }
+    },
+    "training-batch": {
+      "proof": {
+        "actual_original_batches": 37,
+        "body_sha256": "ec1f8081aa79cfa3a5d8147e13d52bf44521c31f62d20b53f9a72f40d2c6346f",
+        "dep_closure": [
+          {
+            "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+            "name": "itoa",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.18"
+          },
+          {
+            "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+            "name": "memchr",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "2.8.0"
+          },
+          {
+            "checksum": "8fd00f0bb2e90d81d1044c2b32617f68fcb9fa3bb7640c23e9c748e53fb30934",
+            "dependencies": [
+              "unicode-ident"
+            ],
+            "name": "proc-macro2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.106"
+          },
+          {
+            "checksum": "41f2619966050689382d2b44f664f4bc593e129785a36d6ee376ddf37259b924",
+            "dependencies": [
+              "proc-macro2"
+            ],
+            "name": "quote",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.45"
+          },
+          {
+            "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+            "dependencies": [
+              "serde_core",
+              "serde_derive"
+            ],
+            "name": "serde",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+            "dependencies": [
+              "serde_derive"
+            ],
+            "name": "serde_core",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+            "dependencies": [
+              "proc-macro2",
+              "quote",
+              "syn"
+            ],
+            "name": "serde_derive",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.229"
+          },
+          {
+            "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+            "dependencies": [
+              "itoa",
+              "memchr",
+              "serde",
+              "serde_core",
+              "zmij"
+            ],
+            "name": "serde_json",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.149"
+          },
+          {
+            "checksum": "d78c8dee4c7bf0e14673097256fed6142ce9d3b85a408189d07482442145823b",
+            "dependencies": [
+              "proc-macro2",
+              "quote",
+              "unicode-ident"
+            ],
+            "name": "syn",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "3.0.9"
+          },
+          {
+            "dependencies": [
+              "serde",
+              "serde_json"
+            ],
+            "name": "trnm-hia-cell-batch-oracle",
+            "version": "0.0.0"
+          },
+          {
+            "checksum": "e6e4313cd5fcd3dad5cafa179702e2b244f760991f45397d14d4ebf38247da75",
+            "name": "unicode-ident",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.24"
+          },
+          {
+            "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+            "name": "zmij",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "version": "1.0.21"
+          }
+        ],
+        "input_sha256": "2ab77029e4507d874c0afe6b276f4c1b9f21fdd2edf2da3267df4f78ab3b615b",
+        "native_artifacts": {
+          "direct": {
+            "backward": "4bc98a81470557cd2308b8371f1f608b0e49a3110097b8abc741fd5a889d4097",
+            "batch": "d589c188bdfba971f85d90668ef9e45eba60edb85356994e2590c1bb71a744f7"
+          },
+          "selfhost": {
+            "backward": "767c11b4cd4340c3681941a662c3e7f2de18ffa79d1f8d81637ca266475e3607",
+            "batch": "3e838459fbb586f51b6a10c1e380a565e42f92badaa6217b199205b53cb28210"
+          }
+        },
+        "native_cases_each": 60,
+        "oracle_src_sha256": "6a20d6f3da687702d734bbabd2e476caf69421bf7180a7423667d1a12eaa1c51",
+        "original_lock_sha256": "6d4625b498d1233b3ee65b8788b51bbf09ccd3cb2e40fb8609ad05ca5534c72f",
+        "owner_invoked": false,
+        "projected_lock_sha256": "e138bef9d21412afce8fe715ec3371561d769c77ac2258ddc93a0e00b1bd3bbd",
+        "raw_pins": {
+          "cell_native_v1.rs": "d807c924d7e9657d4126d9092d32585427fccba8144133066deb3ea7db54fe26",
+          "cell_native_v1/execution.rs": "cbe589c07dfe2fef0c900676e74300946ae00e424359d43f11002989db5eb20d",
+          "cell_native_v1/source.rs": "8c27cdadece9f1f9c26bd20869a74318bb7490aea436e6dc0140684c20cf6c3e",
+          "error.rs": "0f7952a02aca0dfc9d6da3f38e6a1883b7943ad5b9ab94cfef9b4036dd1395fc",
+          "lib.rs": "baafb16f125fda88b09d2342a0b6badb253497742c9a106921e8416e930f108d"
+        },
+        "real_active_rows": 245,
+        "statuses": {
+          "0": 34,
+          "201": 1,
+          "203": 2
+        },
+        "stdout_sha256": "8c28cadc2e5fb4fb667f2489b2842a90d96d356aba509cbb76900fdc34b76880"
+      },
+      "raw": {
+        "bytes": 4798,
+        "sha256": "8c0a6c52899320974cf71d0bffd5632d6587529770aece9cba46269aa1b37d5d"
+      }
+    }
+  },
+  "rust": "1.95.0",
+  "schema": "TRNM-CELL-HISTORICAL-REFERENCE-CURRENT-CONTEXT-OBSERVATION-v1",
+  "status": "PASS_BOUNDED_HISTORICAL_NATIVE_TESTS",
+  "target": "x86_64-unknown-linux-gnu",
+  "test_run": {
+    "elapsed_seconds": 156.628,
+    "errors": 0,
+    "failures": 0,
+    "methods": [
+      "hia.tests.test_cell_original_source_v2.HistoricalCellSourceV2.test_exact_original_git_sources_and_current_lock_distinct",
+      "hia.tests.test_cell_original_source_v2.HistoricalCellSourceV2.test_unknown_or_wrong_original_source_identity_refuses",
+      "hia.tests.test_cell_training_coordinate.CellTrainingCoordinateTests.test_original_frozen_training_update_on_both_stock_backends",
+      "hia.tests.test_cell_training_coordinate.CellTrainingCoordinateTests.test_typed_domains_precedence_canaries_and_no_scratch",
+      "hia.tests.test_cell_held_rows.CellHeldRowsTests.test_original_full_execute_recurrence_and_trainer_projection",
+      "hia.tests.test_cell_held_rows.CellHeldRowsTests.test_private_domains_and_physical_capacity_are_atomic",
+      "hia.tests.test_cell_held_rows.CellOriginalLockTests.test_default_sha2_features_keep_exact_original_registry_versions",
+      "hia.tests.test_integer_training_backward.IntegerTrainingBackward.test_frozen_original_complete_train_projection_and_atomic_outputs",
+      "hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_ambiguous_and_missing_transitive_dependencies_refuse",
+      "hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_duplicate_names_keep_both_revisions_and_exact_edge_targets",
+      "hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_exact_original_graph_preserves_both_fixture_roots",
+      "hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_lock_mutations_and_unpinned_direct_dependencies_refuse",
+      "hia.tests.test_integer_training_backward.LockedTrainingGraphTests.test_nonregistry_checksum_and_unsupported_graph_forms_refuse",
+      "hia.tests.test_integer_training_batch_update.IntegerTrainingBatchUpdate.test_frozen_original_full_batch_outputs_and_shared_helper"
+    ],
+    "skipped": 0,
+    "stderr": {
+      "bytes": 2760,
+      "sha256": "d3728cc985f35f8973a01e8002610134ae6bd81d7d436d93350f4944291561c0"
+    },
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests": 14
+  },
+  "whole_chain_qualified": false
+}

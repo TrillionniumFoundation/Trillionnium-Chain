@@ -7,7 +7,8 @@ import re
 import subprocess
 import tomllib
 
-from hia.tests.test_worker_audit_jsonl_row import locked_dependencies
+from hia.tests.cell_original_source_v2 import (read_frozen_cell, frozen_cell_lock_dependencies as locked_dependencies,
+                                                original_cell_binding)
 
 ROOT=Path(__file__).resolve().parents[2]
 NODE=ROOT/"trillionnium/crates/trnm-pon-node/src"
@@ -27,7 +28,7 @@ def sha(b):
 
 
 def extract():
-    files={p:p.read_bytes() for p in PINS}
+    files={p:read_frozen_cell(p,expected) for p,expected in PINS.items()}
     if {p:sha(b) for p,b in files.items()}!=PINS:
         raise ValueError("Frozen Cell coordinate source changed")
     owner=files[NODE/"cell_native_v1.rs"]
@@ -109,4 +110,5 @@ serde_json = "={deps['serde_json']['version']}"
     if (directory/"Cargo.lock").read_bytes()!=lock or extract()!=(source,train) or f.read_bytes()!=source:
         raise ValueError("Exact original source or lock changed")
     return output,{"original_train_sha256":train,"assembled_source_sha256":sha(source),
-                   "projected_lock_sha256":sha(lock),"tools":tools,"packages":sorted(deps)}
+                   "projected_lock_sha256":sha(lock),"tools":tools,"packages":sorted(deps),
+                    "original_cell_binding":original_cell_binding()}

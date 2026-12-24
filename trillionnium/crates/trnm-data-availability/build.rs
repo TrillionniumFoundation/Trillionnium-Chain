@@ -127,7 +127,17 @@ const PQ_PINS: &[(&str, usize, &str)] = &[
     (
         "trillionnium/Cargo.lock",
         42774,
+        "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    ),
+    (
+        "tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock",
+        42774,
         "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2",
+    ),
+    (
+        "config/pon/da-public-crypto-lock-transition-v2.json",
+        2255,
+        "9011a774731b32b45f69ae0f89eae24915cd10561a81b1e16ecd23b958381da6",
     ),
     (
         "trillionnium/crates/trnm-protocol/src/pq_frame.rs",

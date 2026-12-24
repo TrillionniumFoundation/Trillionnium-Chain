@@ -1,0 +1,71 @@
+{
+  "actual_compiled_dependency_readback": {
+    "current": [
+      "execution_state",
+      "execution_prepare",
+      "batch",
+      "node_pool"
+    ],
+    "historical": [
+      "execution_state",
+      "execution_prepare",
+      "batch",
+      "node_pool"
+    ]
+  },
+  "actual_current_original_mvc_fee": {
+    "binary_sha256": "104e5e178a6bf6a9d3b073d581a16d97d65f5ed6032f1d141441dd47093d0515",
+    "domains": [
+      "state prefix exact order",
+      "state prefix overlay snapshot",
+      "prepare canonical wire",
+      "complete signed batch",
+      "ordinary disjoint account scheduling",
+      "arithmetic prefix rollback"
+    ],
+    "passed": 6
+  },
+  "actual_registry_archive_independent_acceptance": [
+    "batch historical/current",
+    "node_pool historical/current"
+  ],
+  "actual_shared_registry_capture_profiles": [
+    "execution_state historical/current",
+    "execution_prepare historical/current"
+  ],
+  "baseline_commit": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "compiler_rust": "1.95.0",
+  "cross_profile_archive_refusals": 4,
+  "current_v2": {
+    "actual_library_sha256": "f0d0989dd4de3aedba8729f559de11bff057ee928b47f9fabe2a177d27151330",
+    "archive_sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+    "build_scope": "exact patched workspace lock actual trnm-mvcc-fee lib-test dependency",
+    "lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+    "registry_source_files": 92,
+    "serde_json": "1.0.157"
+  },
+  "full_oracle_corpus_run": false,
+  "historical_artifact_bytes_changed": false,
+  "historical_v1": {
+    "actual_library_sha256": "3acdf5511ee6069fba3b2c08f505c534942470bea1d44990120f033afce9fe9e",
+    "archive_sha256": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+    "build_scope": "exact historical workspace lock targeted dependency library only",
+    "lock_sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2",
+    "registry_source_files": 89,
+    "serde_json": "1.0.149"
+  },
+  "hosted_qualification_claimed": false,
+  "node_application_original_test_scope": "Not included in this dependency routing receipt",
+  "persistent_role_test_count": 4,
+  "production_authority_changed": false,
+  "schema": "trnm.hia.execution-batch-node-pool.serde-profile-qualification.v1",
+  "source_sha256": {
+    "hia/platform/execution_prepare/rust_oracle.py": "a59de5b471fd7359b915159f385474848e62128f2693e6ba4ff8a1e7254ed517",
+    "hia/platform/execution_state/rust_oracle.py": "6ab52a8e5b382b81103727e226debe6419d72e2dc4c8ea9b62b16dfc80e30eaf",
+    "hia/tests/test_execution_serde_lock_profiles.py": "9c3a659b909c6fad2b9b484a803dab2d10ec64a0a3ae9d8decd25a4bb18ab74d",
+    "hia/tools/qualify_batch_ci.py": "f696db14640424894e33fa6602e1f2ea7d7b6b545b95819fcdfe9038a4e11479",
+    "hia/tools/qualify_execution_ci.py": "84a08e83b4f93006f7bda8f9a8ca0611655ab43853b2252600121429e3045b8e",
+    "hia/tools/qualify_node_pool_ci.py": "f392312c28e0f0b3c851f3e199a6e0e9220ba3b0f6f6a8664f37da647352f1d6",
+    "hia/tools/test_batch_ci.py": "f6e09125f5e42f4c7f83ddc6191bb9ef338e4fa8381715bda2e08c692b5fb107"
+  }
+}

@@ -18,6 +18,7 @@ import unittest
 # The existing mandatory source job discovers this module only. Keep the
 # current successor's exact admission controls in the same executable roster.
 from test_node_authenticated_ingress_ready_ci import ReadyIngressSuccessorTests
+from test_node_authenticated_ingress_ready_v2 import ReadyIngressSerde157SuccessorTests
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKFLOW = ROOT / ".github/workflows/hia-native-migration.yml"
@@ -33,7 +34,10 @@ SOURCE = "source scripts/ci/bind_native_component_source.sh"
 SETUP = "source scripts/ci/prepare_node_authenticated_ingress.sh"
 BOOTSTRAP = "source scripts/ci/bootstrap_native_hia_compiler.sh"
 HISTORICAL_COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.qualify"
-COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.ready_ci"
+PREVIOUS_COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.ready_ci"
+COMMAND = "python3 -B -m hia.platform.node_authenticated_ingress.ready_v2"
+PREVIOUS_WORKFLOW = 'b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41'
+PREVIOUS_WORKFLOW_SHA = 'b17dba60d0c40f648d525467c5a9cb69b45ceec386313e7b8dba01e537d2755c'
 HISTORICAL_WORKFLOW = "3c6d6da586a1bad0d72612fc9495b2b8ea934548"
 HISTORICAL_WORKFLOW_SHA = "334b197c3e698bcd16a44904bbfafbc54e12c6a1776f37adde80f04df2ac5f43"
 SOURCE_TEST = "python3 -B -m unittest discover -s scripts/ci -p 'test_node_authenticated_ingress_ci.py' -v"
@@ -62,8 +66,8 @@ def jobs(text):
 
 
 def validate_workflow(text, *, command=COMMAND):
-    require(command in (COMMAND, HISTORICAL_COMMAND), "unknown exact Node route")
-    other_command = HISTORICAL_COMMAND if command == COMMAND else COMMAND
+    require(command in (COMMAND, PREVIOUS_COMMAND, HISTORICAL_COMMAND), "unknown exact Node route")
+    other_commands = {COMMAND, PREVIOUS_COMMAND, HISTORICAL_COMMAND} - {command}
     roster = jobs(text)
     expected = {PREFIX + stage for stage in STAGES}
     require({name for name in roster if name.startswith(PREFIX)} == expected, "mandatory Node stage roster")
@@ -95,7 +99,7 @@ def validate_workflow(text, *, command=COMMAND):
         for item in (SOURCE, SETUP, BOOTSTRAP):
             require(body.count("        run: " + item + "\n") == 1, "mandatory preparation step")
         entry = command + " --stage " + stage
-        require(body.count(entry + " \\\n") == 1 and body.count(command) == 1 and other_command not in body,
+        require(body.count(entry + " \\\n") == 1 and body.count(command) == 1 and all(other not in body for other in other_commands),
                 "exact actual qualifier entry")
         require(body.index(SOURCE) < body.index(SETUP) < body.index(BOOTSTRAP) < body.index(entry),
                 "source admission before preparation and execution")
@@ -180,13 +184,23 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
             validate_workflow(raw.decode())
 
+    def test_immutable_previous_V8_ready_workflow_remains_historical(self):
+        raw = subprocess.check_output(["git", "-C", str(ROOT), "show",
+            PREVIOUS_WORKFLOW + ":.github/workflows/hia-native-migration.yml"], timeout=15)
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), PREVIOUS_WORKFLOW_SHA)
+        self.assertEqual(set(validate_workflow(raw.decode(), command=PREVIOUS_COMMAND))
+                         & {PREFIX + stage for stage in STAGES}, {PREFIX + stage for stage in STAGES})
+        with self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
+            validate_workflow(raw.decode())
+
     def test_current_route_refuses_legacy_or_mixed_stage(self):
         for stage in STAGES:
             body = jobs(self.text)[PREFIX + stage]
-            altered = body.replace(COMMAND + " --stage " + stage,
-                                   HISTORICAL_COMMAND + " --stage " + stage, 1)
-            with self.subTest(stage=stage), self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
-                validate_workflow(self.text.replace(body, altered, 1))
+            for prior in (HISTORICAL_COMMAND, PREVIOUS_COMMAND):
+                altered = body.replace(COMMAND + " --stage " + stage,
+                                       prior + " --stage " + stage, 1)
+                with self.subTest(stage=stage, prior=prior), self.assertRaisesRegex(ValueError, "exact actual qualifier entry"):
+                    validate_workflow(self.text.replace(body, altered, 1))
 
     def test_exact_hosted_byte_cap_and_overflow_refused(self):
         remaining = 490_000 - len(self.text.encode())
@@ -200,7 +214,7 @@ class NodeIngressWorkflowGuards(unittest.TestCase):
 
     def test_current_driver_has_exact_staged_cli(self):
         import sys
-        argv = [sys.executable, "-B", "-m", "hia.platform.node_authenticated_ingress.ready_ci"]
+        argv = [sys.executable, "-B", "-m", "hia.platform.node_authenticated_ingress.ready_v2"]
         help = subprocess.run(argv + ["--help"], cwd=ROOT, capture_output=True, timeout=15, check=True)
         text = help.stdout.decode()
         self.assertIn("{original,default,native,compare}", text)

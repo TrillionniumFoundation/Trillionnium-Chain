@@ -293,8 +293,13 @@ def check_original_results(report, directory, parent, native):
     require(same(comparison.get("controls"), expected_controls), "Original comparison does not equal actual stdout")
     serde = report.get("serde_json_source")
     artifact = report.get("serde_json_artifact")
+    _, selected_lock = oracle.locked_serde_profile(base.regular(ROOT / "trillionnium/Cargo.lock").read_bytes())
     require(type(serde) is dict and type(artifact) is dict and
-            serde["package"]["version"] == "1.0.149" and artifact["package_id"] == serde["package"]["id"]
+            serde["locked_package"] == selected_lock
+            and serde["package"]["version"] == selected_lock["version"]
+            and serde["package"]["source"] == selected_lock["source"]
+            and artifact["package_id"] == serde["package"]["id"]
+            and artifact["target"]["kind"] == ["lib"]
             and set(artifact["features"]) == {"default", "std"}
             and serde["registry_archive"]["sha256"] == serde["locked_package"]["checksum"]
             and serde.get("vendor_checksum_file_required") is False,

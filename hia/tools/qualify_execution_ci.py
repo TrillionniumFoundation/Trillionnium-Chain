@@ -254,10 +254,14 @@ def serde_binding(directory, report, rows, repository, component, *, capture):
     require(artifacts[0]["target"].get("src_path") ==
             str(Path(serde["crate_directory"]) / "src/lib.rs"),
             "Actual compiled serde source path differs")
-    import tomllib
-    lock = tomllib.loads(base.regular(repository / "trillionnium/Cargo.lock").read_text())
-    locked = [row for row in lock["package"] if row.get("name") == "serde_json"]
-    require(locked == [serde["locked_package"]] and locked[0]["version"] == "1.0.149"
+    if component == "state":
+        from hia.platform.execution_state import rust_oracle as dependency_oracle
+    else:
+        from hia.platform.execution_prepare import rust_oracle as dependency_oracle
+    _, selected_lock = dependency_oracle.locked_serde_profile(
+        base.regular(repository / "trillionnium/Cargo.lock").read_bytes())
+    locked = [selected_lock]
+    require(locked == [serde["locked_package"]] and locked[0]["version"] == package.get("version")
             and locked[0]["source"] == package["source"],
             "Actual serde package differs from the committed Cargo lock")
     archive = serde["registry_archive"]

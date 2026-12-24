@@ -21,6 +21,14 @@ M06 = {
     "memchr": ("2.8.0", ("alloc", "std")),
     "zmij": ("1.0.21", ()),
 }
+# The historical roster remains byte-for-byte unchanged; the current dependency
+# transition is a separate, exact workspace-lock role and never a report choice.
+M06_LOCK_ROLES = {
+    "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2":
+        ("historical-serde149", "1.0.149", "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"),
+    "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae":
+        ("current-serde157", "1.0.157", "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"),
+}
 # Actual ordinary Rust module edges. The original lock may cover optional
 # features not active in this General artifact.
 M06_LINKS = {
@@ -86,6 +94,19 @@ def lock_entry(rows,name,version):
     need(entry.get("source")==REGISTRY and re.fullmatch(r"[a-f0-9]{64}",entry.get("checksum","")),
          "expected original public lock identity: "+name)
     return entry
+
+
+def m06_roster(lock_bytes):
+    """Admit only the exact reviewed historical/current workspace lock bytes."""
+    role = M06_LOCK_ROLES.get(digest(lock_bytes))
+    need(role is not None, "unknown M06 workspace lock identity")
+    label, version, checksum = role
+    rows = tomllib.loads(lock_bytes.decode())["package"]
+    entry = lock_entry(rows, "serde_json", version)
+    need(entry["checksum"] == checksum
+         and sum(row["name"] == "serde_json" for row in rows) == 1,
+         "changed exact M06 serde_json lock identity")
+    return label, {**M06, "serde_json": (version, M06["serde_json"][1])}
 
 
 def locked_projection(rows):
@@ -247,7 +268,8 @@ def main():
     rust=toolchain()
     need(os.environ.get("HIA_M06_LOCKED_CARGO_ORACLE")!="1", "conflicting M06 oracle mode")
     events=regular(args.general_cargo_events.absolute())
-    paths,m06=exact_artifacts(events,args.general_target,M06,rows,rust)
+    lock_role, roster = m06_roster(lock_bytes)
+    paths,m06=exact_artifacts(events,args.general_target,roster,rows,rust)
     m06_links=m06_fingerprints(paths)
     sha2,m09=prepare_sha2(output,rows,rust)
     need(regular(LOCK)==lock_bytes,"original workspace lock changed")
@@ -255,10 +277,13 @@ def main():
                  for line in regular(out_env).splitlines()),"original oracle environment is already assigned")
     updates=f"HIA_M06_ORACLE_PREBUILT={args.general_target.absolute()}\nHIA_M09_SHA2_RLIB={sha2}\n"
     need("\r" not in updates and updates.count("\n")==2,"unsafe environment path")
-    proof={"schema":"trnm.ci.original-m06-m09-oracles.v1","status":"PASS","rustc":rust,
+    proof={"schema":("trnm.ci.original-m06-m09-oracles.v1" if lock_role=="historical-serde149" else
+                     "trnm.ci.original-m06-m09-oracles.v2"),"status":"PASS","rustc":rust,
            "prep_source_sha256":digest(regular(Path(__file__).resolve())),
            "workspace_lock_sha256":digest(lock_bytes),"general_cargo_events_sha256":digest(events),
            "m06_actual_artifacts":m06,"m06_link_graph":m06_links,"m09":m09}
+    if lock_role == "current-serde157":
+        proof["m06_lock_role"] = lock_role
     receipt=output/"report.json"
     receipt.write_text(json.dumps(proof,indent=2,sort_keys=True)+"\n")
     with out_env.open("a",encoding="utf-8") as out:

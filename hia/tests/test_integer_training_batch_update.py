@@ -13,6 +13,7 @@ from hia.tests.test_integer_training_backward import (original,ROOT,LOCK_SHA,LOG
     PINS,frame,projection,ORACLE_DEPS)
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.cell_original_source_v2 import read_original_cell_lock, original_cell_binding
 
 ORACLE_MAIN = br"""
 fn main() {
@@ -158,7 +159,7 @@ def cases():
 def run(cases):
     existing,body_sha=original()
     src=existing[:existing.rindex(b"fn main()")]+ORACLE_MAIN
-    lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+    lock=read_original_cell_lock()
     assert sha256(lock).hexdigest()==LOCK_SHA
     allowed={(r["name"],r["version"],r.get("checksum")) for r in tomllib.loads(lock.decode())["package"]}
     assert subprocess.check_output(["rustc","--version"]).startswith(b"rustc 1.95.0 (59807616e ")

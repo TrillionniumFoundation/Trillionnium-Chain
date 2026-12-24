@@ -109,6 +109,10 @@ def source_pair(repository, observations, expected):
 
 
 def check_captured_registry(capture_dir, serde):
+    _, selected_lock = oracle.utility.locked_serde_profile(read(REPOSITORY, "trillionnium/Cargo.lock"))
+    need(same(selected_lock, serde["locked_package"]) and
+         selected_lock["checksum"] == serde["registry_archive"]["sha256"],
+         "Captured registry differs from trusted lock profile")
     raw = safe.read(capture_dir, "serde_json.crate", 16 << 20)
     need(same(identity(raw), {k: serde["registry_archive"][k] for k in ("bytes", "sha256")}),
          "Captured registry archive differs")
@@ -118,7 +122,7 @@ def check_captured_registry(capture_dir, serde):
         for member in packed:
             parts = relative(member.name).parts
             need(member.isfile() and len(parts) >= 2 and
-                 parts[0] == "serde_json-1.0.149" and
+                 parts[0] == "serde_json-" + selected_lock["version"] and
                  member.linkname == "" and 0 <= member.size <= 8 << 20,
                  "Unsafe registry archive member")
             name = "/".join(parts[1:])
@@ -417,9 +421,9 @@ def actual_serde(directory,report,rows,library_row,target):
     need(same(packages,[serde["package"]]),"Actual unique registry package")
     package=serde["package"];nodes=[n for n in metadata["resolve"]["nodes"] if n.get("id")==package["id"]]
     need(same(nodes,[serde["resolve_node"]]) and {"default","std"}<=set(nodes[0]["features"]),"Actual metadata feature union")
-    lock=tomllib.loads(read(REPOSITORY,"trillionnium/Cargo.lock").decode())
-    locked=[p for p in lock["package"] if p.get("name")=="serde_json"]
-    need(same(locked,[serde["locked_package"]]) and locked[0]["version"]=="1.0.149" and locked[0]["source"]==package["source"]
+    _, selected_lock=oracle.utility.locked_serde_profile(read(REPOSITORY,"trillionnium/Cargo.lock"))
+    locked=[selected_lock]
+    need(same(locked,[serde["locked_package"]]) and locked[0]["version"]==package.get("version") and locked[0]["source"]==package["source"]
          and package["source"].startswith("registry+"),"Actual locked registry source")
     crate=absolute(serde["crate_directory"])
     need(package["manifest_path"]==str(crate/"Cargo.toml") and library_row["target"]["src_path"]==str(crate/"src/lib.rs")

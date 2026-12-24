@@ -1,0 +1,580 @@
+{
+  "actual_cargo_terminal_success": true,
+  "actual_native_static_producers": {
+    "m05": {
+      "archive_bytes_unchanged": true,
+      "artifact_identities": {
+        "libtrnm_mempool_qos_selfhost.a": {
+          "bytes": 17390,
+          "sha256": "ace3e82a8b553b340c131fdcbebed8165ec0d8730c21ede3fe46cfcf42b6a58e"
+        },
+        "mempool_qos_step.o": {
+          "bytes": 17144,
+          "sha256": "d6fc934308fc8f01f8a0c48dda688a936ea725e81e1ae38e7b43bcc9d6e41653"
+        },
+        "step.o": {
+          "bytes": 17120,
+          "sha256": "e170ee6eb70835cc0fe904c3abaa4f61d9e4c1cb174ed384f2ac431a89477502"
+        }
+      },
+      "hex_identity": {
+        "bytes": 34780,
+        "sha256": "2d8ca674199500592bfad62f85b12c588ff670fad1efdf396b41b318db20fc2e"
+      },
+      "hex_path": "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex",
+      "machine_compiler_receipt": {
+        "chain_migration": {
+          "backend": "selfhost",
+          "composed_source_sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a",
+          "core_sha256": "d986e22813dc50e32d4f8abb0e7f702b158468210abcaadc95980bf7674161e4",
+          "hosted_build_driver": true,
+          "inputs": [
+            {
+              "path": "src/mempool/lane_quota.hepta",
+              "sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a"
+            },
+            {
+              "path": "components.json",
+              "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+            }
+          ],
+          "source_sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a",
+          "toolchain_repository": "TrillionniumFoundation/Hepta",
+          "toolchain_revision": "f33d8da316de8fdf27b504371f1a5310997ff548",
+          "whole_chain_native": false
+        },
+        "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+        "compiler_wire_sha256": "01e999edefc6a09ea283c952c7e071231b9ec2c707b04a265b12e91d8b99f196",
+        "object_sha256": "e170ee6eb70835cc0fe904c3abaa4f61d9e4c1cb174ed384f2ac431a89477502"
+      },
+      "manifest_identity": {
+        "bytes": 2276,
+        "sha256": "d6f13528317de2756593a46252577127a6069c56d431c175c6fe455cfc0fc571"
+      },
+      "manifest_path": "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest",
+      "ordered_source_rows": [
+        {
+          "bytes": 1100655,
+          "path": "hia/components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        {
+          "bytes": 2072,
+          "path": "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
+          "sha256": "0d37aa5e18ca626b570423b4381ab93fe252d3dccdfa1ab8949ca093754812b6"
+        },
+        {
+          "bytes": 4007,
+          "path": "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
+          "sha256": "45922c1994121bf3e030b0bce1394fd7e7c2c107bf7ef05002fb6fe161430de8"
+        },
+        {
+          "bytes": 19850,
+          "path": "hia/src/mempool/lane_quota.hepta",
+          "sha256": "8f53ea9a7799568382372fa70fd0b4ad89485204866ff7668e42be923919de6a"
+        },
+        {
+          "bytes": 11826,
+          "path": "hia/tests/native_support.py",
+          "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+        },
+        {
+          "bytes": 3159,
+          "path": "hia/tests/rust_mempool_pop_reference.rs",
+          "sha256": "2464bf658e846dd2d9b8323d8606fd7359f32f511476e042c06e66f472c6a2cd"
+        },
+        {
+          "bytes": 5891,
+          "path": "hia/tests/rust_mempool_quota_reference.rs",
+          "sha256": "0df287fa2992bf44f67b967b25ca32f8bfa1e54c499f4ecae7d0e66bfdb65548"
+        },
+        {
+          "bytes": 1778,
+          "path": "hia/tests/rust_mempool_snapshot_reference.rs",
+          "sha256": "2aba249e9efe69849207a7c147b860a47d9f67c569b08f059908b7c5999d4455"
+        },
+        {
+          "bytes": 23267,
+          "path": "hia/tests/test_mempool_quota.py",
+          "sha256": "02c70693e5d770f77e985284ed0388fd0f03bcea5826838c4e3d30100c57ed82"
+        },
+        {
+          "bytes": 221,
+          "path": "hia/toolchain.lock.json",
+          "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+        },
+        {
+          "bytes": 14370,
+          "path": "hia/tools/toolchain.py",
+          "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+        },
+        {
+          "bytes": 42774,
+          "path": "trillionnium/Cargo.lock",
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        {
+          "bytes": 290,
+          "path": "trillionnium/crates/trnm-mempool/Cargo.toml",
+          "sha256": "bb428dc88e25ec394b366b7adc2d9decd5238ab85890358d4ec31315111655d0"
+        },
+        {
+          "bytes": 4872,
+          "path": "trillionnium/crates/trnm-mempool/build.rs",
+          "sha256": "b1d53ef9d14deb7a173ac13b267d156b02240115a891936ac5e95f61e31cf5a0"
+        },
+        {
+          "bytes": 190508,
+          "path": "trillionnium/crates/trnm-mempool/src/lib.rs",
+          "sha256": "5f345690dbb4d4bd0c3cb62e4aa87ba6433b5f92e0a834fe5c03b589b049bd55"
+        },
+        {
+          "bytes": 5194,
+          "path": "trillionnium/crates/trnm-mempool/src/qos_native.rs",
+          "sha256": "72c57e817a6e07839bb8d793b305e371fc3c412ca9bc88a185d67b0f94455be6"
+        },
+        {
+          "bytes": 3489,
+          "path": "trillionnium/crates/trnm-mempool/src/qos_native_tests.rs",
+          "sha256": "63f717abddbc806c69dc14f0c1dd8f3fa070beb399cc16fd652d38068b6a7b13"
+        },
+        {
+          "bytes": 5038,
+          "path": "trillionnium/crates/trnm-pon-node/Cargo.toml",
+          "sha256": "33a3241bc927e096a1437a5ef56e9d5d3ceadb24706861e10e53292f7fa49328"
+        }
+      ],
+      "previous_hex_identity": {
+        "bytes": 34780,
+        "sha256": "2d8ca674199500592bfad62f85b12c588ff670fad1efdf396b41b318db20fc2e"
+      },
+      "previous_manifest_identity": {
+        "bytes": 2276,
+        "sha256": "be3f48aec536e60aa31eb4bbeece52bd187d1b68869249315abad1753b0b9304"
+      },
+      "raw_receipt_identity": {
+        "bytes": 177639,
+        "sha256": "96352b45e18095d8645d04273bd34c1205bc462db281793310529805cfb02951"
+      },
+      "status": "INSTALLED_NOT_EXECUTED"
+    },
+    "market": {
+      "archive_bytes_unchanged": true,
+      "artifact_identities": {
+        "libtrnm_market_reputation_selfhost.a": {
+          "bytes": 2374,
+          "sha256": "8edf74ed0cc76a6cc455dfe598eb7b3010140c33e1ef5b8aa007829ff4b71718"
+        },
+        "market_reputation.o": {
+          "bytes": 2080,
+          "sha256": "da4c4b8ad4f07492161d648a60518d63954326d8f22d3404001ce94937d0d29c"
+        },
+        "market_reputation.original.o": {
+          "bytes": 2120,
+          "sha256": "f4115442b40f7996defb7c63645a551267c5fe810edc11fd68c31539bafe91ff"
+        }
+      },
+      "hex_identity": {
+        "bytes": 4749,
+        "sha256": "835891345a4c48596de65adc0cac0313a0a2409f1735498eccd501c3c5c41b28"
+      },
+      "hex_path": "trillionnium/crates/trnm-types/native/market_reputation_selfhost.hex",
+      "manifest_identity": {
+        "bytes": 1715,
+        "sha256": "90aab9a3aca9a843d226d22ca56b93c66fa23c72f4af327b78c419381f4f9fec"
+      },
+      "manifest_path": "trillionnium/crates/trnm-types/native/market_reputation_selfhost.manifest",
+      "ordered_source_rows": [
+        {
+          "bytes": 1100655,
+          "path": "hia/components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        {
+          "bytes": 819,
+          "path": "hia/platform/market_reputation_selected_v1/CONTRACT.md",
+          "sha256": "1f4513a70adbe7ed1f62ba8fccda7753b8993ef83fe17805d9af7de12e64b866"
+        },
+        {
+          "bytes": 4214,
+          "path": "hia/platform/market_reputation_selected_v1/build_static.py",
+          "sha256": "cb1703b4b8ae92b5acf72060e39a29f8888024fd4b5e0c2e398203c9a2ded08d"
+        },
+        {
+          "bytes": 2184,
+          "path": "hia/src/types/market_reputation.hepta",
+          "sha256": "859d3842adf2305ffa71ebbab575ec26d3660ca682f9d4403fd326a19755caba"
+        },
+        {
+          "bytes": 5669,
+          "path": "hia/tests/test_market_reputation.py",
+          "sha256": "cf47482afa8b38b94e9e5db502da9b0e8cf8b6ebd35d84c7fbd169718c10313a"
+        },
+        {
+          "bytes": 221,
+          "path": "hia/toolchain.lock.json",
+          "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+        },
+        {
+          "bytes": 14370,
+          "path": "hia/tools/toolchain.py",
+          "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+        },
+        {
+          "bytes": 42774,
+          "path": "trillionnium/Cargo.lock",
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        {
+          "bytes": 434,
+          "path": "trillionnium/crates/trnm-types/Cargo.toml",
+          "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+        },
+        {
+          "bytes": 8552,
+          "path": "trillionnium/crates/trnm-types/build.rs",
+          "sha256": "87a7375d033890f01ccd1a0fd94a9b0df045c41949068cd8272a8b5c9d18f4f9"
+        },
+        {
+          "bytes": 71974,
+          "path": "trillionnium/crates/trnm-types/src/lib.rs",
+          "sha256": "02a267a189cec97bf421c2841368281d0491a246fccfb4df2c083c4edb7e7cc6"
+        },
+        {
+          "bytes": 3858,
+          "path": "trillionnium/crates/trnm-types/src/market_reputation.rs",
+          "sha256": "e27ce377793f6230d97fed3cc05a1337fd19cff64aca5859bea5be0f8c269b0a"
+        },
+        {
+          "bytes": 3087,
+          "path": "trillionnium/crates/trnm-types/src/market_reputation_selected.rs",
+          "sha256": "7a7b89fdf41a79e3d6ed8fbe4b0f5ff366267d1d85a2815fe81c084e9ef87d2e"
+        }
+      ],
+      "previous_hex_identity": {
+        "bytes": 4749,
+        "sha256": "835891345a4c48596de65adc0cac0313a0a2409f1735498eccd501c3c5c41b28"
+      },
+      "previous_manifest_identity": {
+        "bytes": 1715,
+        "sha256": "33dd9f02212fd95fa3426698e4d423519e20ed43d72f4db5fd3b392012ad9289"
+      },
+      "raw_receipt_identity": {
+        "bytes": 2399,
+        "sha256": "e38329703787039a6e4337bd254636464f7c305b28e33743a883245cfd85f5d5"
+      },
+      "status": "EMITTED_NOT_RUNTIME_QUALIFIED"
+    },
+    "request": {
+      "archive_bytes_unchanged": true,
+      "artifact_identities": {
+        "libtrnm_request_status_selfhost.a": {
+          "bytes": 44884,
+          "sha256": "a9467595c6111d74107de948dcd9e5fd7ef96b2ff12a37f1d231afb8514e4f22"
+        },
+        "request_status.original.o": {
+          "bytes": 44600,
+          "sha256": "96e85ead2520906f86fb40ae1069061a965ae8e6f6b16d9812dd58fc23bddbfc"
+        },
+        "request_status_step.o": {
+          "bytes": 44632,
+          "sha256": "c349102f4607ea0cfefaa4f88e0e2c046e0e74b6b245ee4bfc26782905f4b8c2"
+        }
+      },
+      "hex_identity": {
+        "bytes": 89769,
+        "sha256": "916e2427b318b00bf77122dbd15b9010c99a3b051c5d3f64611653404332c7ea"
+      },
+      "hex_path": "trillionnium/crates/trnm-types/native/request_status_selfhost.hex",
+      "manifest_identity": {
+        "bytes": 2571,
+        "sha256": "32c6e2ca891ad23cd4ad481cf5640a90d7ec64e3e9290e706b23d5067b0492db"
+      },
+      "manifest_path": "trillionnium/crates/trnm-types/native/request_status_selfhost.manifest",
+      "ordered_source_rows": [
+        {
+          "bytes": 1100655,
+          "path": "hia/components.json",
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        {
+          "bytes": 1636,
+          "path": "hia/platform/request_status_selected_v1/CONTRACT.md",
+          "sha256": "f0aa92d2c95678daad3f0f602d6e5117098f2ab15907c90e82f2b05eb986d5ed"
+        },
+        {
+          "bytes": 4603,
+          "path": "hia/platform/request_status_selected_v1/build_static.py",
+          "sha256": "68c18f32db7272e3e84f546e0c0838727faf123be79578e58778a42ace8287c5"
+        },
+        {
+          "bytes": 33847,
+          "path": "hia/src/types/request_status.hepta",
+          "sha256": "360d41dbb16870e3a8ff6dcee5a5a638987ee2a785a5294938dc3e956db91f16"
+        },
+        {
+          "bytes": 11826,
+          "path": "hia/tests/native_support.py",
+          "sha256": "dd811b4b314d5e7420fba1e1e33a789345c4de92e28ba3c38f8e92418be3345b"
+        },
+        {
+          "bytes": 3789,
+          "path": "hia/tests/rust_request_status_reference.rs",
+          "sha256": "bb6ce9fba6523ad9c873bb659bb8cf6ad7d2c284c0cf8918ab2f00c7fe2232c8"
+        },
+        {
+          "bytes": 13528,
+          "path": "hia/tests/test_request_status.py",
+          "sha256": "74f1b9e2bbc8e17eb5496b23ca38e324cb2423b4bfe1724426dd7af5fb40bd39"
+        },
+        {
+          "bytes": 221,
+          "path": "hia/toolchain.lock.json",
+          "sha256": "8aaacde67240008f4a241bdde99683dd360d648fa68ac84ab5b04461a16adc71"
+        },
+        {
+          "bytes": 14370,
+          "path": "hia/tools/toolchain.py",
+          "sha256": "c4495158e68ac88d8625886f55722d6ea0f288c70061996ff853c970fc44fa63"
+        },
+        {
+          "bytes": 86,
+          "path": "rust-toolchain.toml",
+          "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+        },
+        {
+          "bytes": 42774,
+          "path": "trillionnium/Cargo.lock",
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        {
+          "bytes": 434,
+          "path": "trillionnium/crates/trnm-types/Cargo.toml",
+          "sha256": "6d50da1b6f871cdcbab96ff60e07f80aad7cba09a307c176717097bc72b640e0"
+        },
+        {
+          "bytes": 8552,
+          "path": "trillionnium/crates/trnm-types/build.rs",
+          "sha256": "87a7375d033890f01ccd1a0fd94a9b0df045c41949068cd8272a8b5c9d18f4f9"
+        },
+        {
+          "bytes": 6825,
+          "path": "trillionnium/crates/trnm-types/build_request_status.rs",
+          "sha256": "8d6637581c65d7653c8667e1178481cd8fd8fe346331ba4032f5f78da59ed74f"
+        },
+        {
+          "bytes": 71974,
+          "path": "trillionnium/crates/trnm-types/src/lib.rs",
+          "sha256": "02a267a189cec97bf421c2841368281d0491a246fccfb4df2c083c4edb7e7cc6"
+        },
+        {
+          "bytes": 5459,
+          "path": "trillionnium/crates/trnm-types/src/request_status/mod.rs",
+          "sha256": "6a7c533ac80bc312768d05985f57b5f55fed1c909f6c0f051006da0e8a8a2695"
+        },
+        {
+          "bytes": 859,
+          "path": "trillionnium/crates/trnm-types/src/request_status/models.rs",
+          "sha256": "b6edaa492be5f74533955f11ba02d67ca1f3fbca2da7e92de5ede7e9fe845312"
+        },
+        {
+          "bytes": 3152,
+          "path": "trillionnium/crates/trnm-types/src/request_status/parsing.rs",
+          "sha256": "c10c87fb6b5ee5409017bad70fad63ea08a820a0738874ba986359847fe916d2"
+        },
+        {
+          "bytes": 9665,
+          "path": "trillionnium/crates/trnm-types/src/request_status/selected.rs",
+          "sha256": "9ba4924f59c5bf0f7e2321c8a3e0d06afeb1004bce41408b34a6961b295c36a0"
+        },
+        {
+          "bytes": 1356,
+          "path": "trillionnium/crates/trnm-types/src/request_status/transitions.rs",
+          "sha256": "48067606ba9612669f198b20541d82ce312bb99f34b866d3fd4d69ed22d1aa7f"
+        }
+      ],
+      "previous_hex_identity": {
+        "bytes": 89769,
+        "sha256": "916e2427b318b00bf77122dbd15b9010c99a3b051c5d3f64611653404332c7ea"
+      },
+      "previous_manifest_identity": {
+        "bytes": 2571,
+        "sha256": "fdf398525ee56cf46592632d7d90b09c4cc85b9a4c19586968dcc9dcc9528610"
+      },
+      "raw_receipt_identity": {
+        "bytes": 3421,
+        "sha256": "a9b6db660e69bf5350a82e12bde785faf05cce3a063af5ae7180ff002e1edabc"
+      },
+      "status": "EMITTED_NOT_RUNTIME_QUALIFIED"
+    }
+  },
+  "actual_selected_raw_roles": {
+    "trnm-mempool": {
+      "actual_artifact_features": [
+        "default",
+        "hia-mempool-qos-native"
+      ],
+      "actual_build_output_relative": "debug/build/trnm-mempool-fe7aae894698c390/output",
+      "archive_identities": {
+        "libtrnm_mempool_qos_selfhost.a": {
+          "bytes": 17390,
+          "sha256": "ace3e82a8b553b340c131fdcbebed8165ec0d8730c21ede3fe46cfcf42b6a58e"
+        }
+      },
+      "cfgs": [
+        "mempool_qos_hia"
+      ],
+      "linked_libs": [
+        "static=trnm_mempool_qos_selfhost"
+      ],
+      "linked_search_count": 1,
+      "normalized_link_search": "OUT_DIR",
+      "ordered_rerun_source_paths": [
+        "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.manifest",
+        "trillionnium/crates/trnm-mempool/native/mempool_qos_selfhost.hex",
+        "hia/components.json",
+        "hia/platform/mempool_qos_consumer_v1/CONTRACT.md",
+        "hia/platform/mempool_qos_consumer_v1/consumer_publish.py",
+        "hia/src/mempool/lane_quota.hepta",
+        "hia/tests/native_support.py",
+        "hia/tests/rust_mempool_pop_reference.rs",
+        "hia/tests/rust_mempool_quota_reference.rs",
+        "hia/tests/rust_mempool_snapshot_reference.rs",
+        "hia/tests/test_mempool_quota.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-mempool/Cargo.toml",
+        "trillionnium/crates/trnm-mempool/build.rs",
+        "trillionnium/crates/trnm-mempool/src/lib.rs",
+        "trillionnium/crates/trnm-mempool/src/qos_native.rs",
+        "trillionnium/crates/trnm-mempool/src/qos_native_tests.rs",
+        "trillionnium/crates/trnm-pon-node/Cargo.toml"
+      ],
+      "package": "trnm-mempool",
+      "raw_cargo_build_event_sha256": "db1b724a863f378c82a7ffa5869007caa2add2536a930b4cb3e3928a922860ce",
+      "raw_output_identity": {
+        "bytes": 2802,
+        "sha256": "335696e0b756b85301606daf556991ed1eb6eb71409dbd0b2d7b1e6e638df86c"
+      },
+      "source_path_count": 20
+    },
+    "trnm-types": {
+      "actual_artifact_features": [
+        "default",
+        "hia-market-reputation-native",
+        "hia-request-status-native"
+      ],
+      "actual_build_output_relative": "debug/build/trnm-types-99bb26173608639a/output",
+      "archive_identities": {
+        "libtrnm_market_reputation_selfhost.a": {
+          "bytes": 2374,
+          "sha256": "8edf74ed0cc76a6cc455dfe598eb7b3010140c33e1ef5b8aa007829ff4b71718"
+        },
+        "libtrnm_request_status_selfhost.a": {
+          "bytes": 44884,
+          "sha256": "a9467595c6111d74107de948dcd9e5fd7ef96b2ff12a37f1d231afb8514e4f22"
+        }
+      },
+      "cfgs": [
+        "market_reputation_hia",
+        "request_status_hia"
+      ],
+      "linked_libs": [
+        "static=trnm_market_reputation_selfhost",
+        "static=trnm_request_status_selfhost"
+      ],
+      "linked_search_count": 2,
+      "normalized_link_search": "OUT_DIR",
+      "ordered_rerun_source_paths": [
+        "trillionnium/crates/trnm-types/native/market_reputation_selfhost.manifest",
+        "hia/components.json",
+        "hia/platform/market_reputation_selected_v1/CONTRACT.md",
+        "hia/platform/market_reputation_selected_v1/build_static.py",
+        "hia/src/types/market_reputation.hepta",
+        "hia/tests/test_market_reputation.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-types/Cargo.toml",
+        "trillionnium/crates/trnm-types/build.rs",
+        "trillionnium/crates/trnm-types/src/lib.rs",
+        "trillionnium/crates/trnm-types/src/market_reputation.rs",
+        "trillionnium/crates/trnm-types/src/market_reputation_selected.rs",
+        "trillionnium/crates/trnm-types/native/market_reputation_selfhost.hex",
+        "trillionnium/crates/trnm-types/native/request_status_selfhost.manifest",
+        "hia/components.json",
+        "hia/platform/request_status_selected_v1/CONTRACT.md",
+        "hia/platform/request_status_selected_v1/build_static.py",
+        "hia/src/types/request_status.hepta",
+        "hia/tests/native_support.py",
+        "hia/tests/rust_request_status_reference.rs",
+        "hia/tests/test_request_status.py",
+        "hia/toolchain.lock.json",
+        "hia/tools/toolchain.py",
+        "rust-toolchain.toml",
+        "trillionnium/Cargo.lock",
+        "trillionnium/crates/trnm-types/Cargo.toml",
+        "trillionnium/crates/trnm-types/build.rs",
+        "trillionnium/crates/trnm-types/build_request_status.rs",
+        "trillionnium/crates/trnm-types/src/lib.rs",
+        "trillionnium/crates/trnm-types/src/request_status/mod.rs",
+        "trillionnium/crates/trnm-types/src/request_status/models.rs",
+        "trillionnium/crates/trnm-types/src/request_status/parsing.rs",
+        "trillionnium/crates/trnm-types/src/request_status/selected.rs",
+        "trillionnium/crates/trnm-types/src/request_status/transitions.rs",
+        "trillionnium/crates/trnm-types/native/request_status_selfhost.hex"
+      ],
+      "package": "trnm-types",
+      "raw_cargo_build_event_sha256": "e69fc38831d791d355aab6f92b66eccf537bdb18b7ce76dfd402b51179c22297",
+      "raw_output_identity": {
+        "bytes": 5366,
+        "sha256": "0f6f310afe8b7014cdccea22f845d1fa178f75f8afee63140268d02b40eec489"
+      },
+      "source_path_count": 37
+    }
+  },
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "current_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "initial_harness_controls": [
+    "initial source inventory type error before any producer",
+    "post-build raw parser syntax error and package ID format assertion; actual Cargo terminal succeeded and retained raw was parsed without rerun"
+  ],
+  "parent_commit": "838730c7859569cd116378aeee9060f521efb1ac",
+  "physical_out_dir_archive_bytes_match_producers": true,
+  "pinned_hia_toolchain": "f33d8da316de8fdf27b504371f1a5310997ff548",
+  "preliminary_delta_identity": {
+    "bytes": 42618,
+    "sha256": "5b0a990a9023b8f992304270ef205704c93bd898ed61196466bd20f980936c21"
+  },
+  "production_activation": false,
+  "raw_cargo_check": {
+    "bytes": 48896,
+    "sha256": "14266466db2eea67655a581b51651d9b5a2a9cb5c308240112e50ec997eb7704"
+  },
+  "raw_cargo_stderr": {
+    "bytes": 1347,
+    "sha256": "301d7bbe22ec196303c5c3d911cec70d7e1ff9e3408cbbab78c6f0d5cbdf0b30"
+  },
+  "schema": "trnm.m05-m00-current-serde157-v9-qualification.v1",
+  "selected_env": {
+    "TRNM_MARKET_REPUTATION_PROFILE": "selfhost",
+    "TRNM_MEMPOOL_QOS_PROFILE": "selfhost",
+    "TRNM_REQUEST_STATUS_PROFILE": "selfhost"
+  },
+  "selected_features": [
+    "trnm-types/hia-market-reputation-native",
+    "trnm-types/hia-request-status-native",
+    "trnm-mempool/hia-mempool-qos-native"
+  ],
+  "source_manifest_patch": {
+    "bytes": 3967,
+    "sha256": "cf639c1823865af1c089c5ee3391e25b39ea8687323ecf1940e91fac2ba953e5"
+  },
+  "source_metadata_only_lock_row_changed": true,
+  "standalone_diagnostic_performance_or_authority_qualified": false,
+  "whole_chain_native": false
+}

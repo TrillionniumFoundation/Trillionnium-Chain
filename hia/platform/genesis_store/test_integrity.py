@@ -14,6 +14,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+import tomllib
 
 SOURCE = Path(__file__).with_name("rust_oracle.py")
 spec = importlib.util.spec_from_file_location("_genesis_admission_under_test", SOURCE)
@@ -159,7 +161,17 @@ class RegistryFixture:
 
     def capture(self):
         output = Path(tempfile.mkdtemp(prefix="capture-", dir=self.root))
-        return oracle.capture_serde_graph(self.metadata, self.isolated, output)
+        # Existing miniature archive tests exercise the exact archive/source
+        # verification primitives, not admission of an actual workspace lock.
+        # This test-only patch supplies the fixture package; the real public
+        # oracle rejects the synthetic workspace lock before touching sources.
+        raw = (self.isolated / "trillionnium/Cargo.lock").read_bytes()
+        def fixture_profile(observed):
+            if observed != raw:
+                raise ValueError("Synthetic fixture lock changed")
+            return "fixture-only", tomllib.loads(raw.decode())["package"][0]
+        with patch.object(oracle, "locked_serde_profile", side_effect=fixture_profile):
+            return oracle.capture_serde_graph(self.metadata, self.isolated, output)
 
 
 
@@ -484,6 +496,12 @@ class AdmissionTests(unittest.TestCase):
                 "original_stage_count": 0, "stdout": oracle.identity(result.stdout),
                 "stderr": oracle.identity(result.stderr)})
 
+
+    def test_public_registry_oracle_rejects_unqualified_fixture_lock(self):
+        with tempfile.TemporaryDirectory(prefix="trnm-genesis-profile-fixture-") as directory:
+            fixture = RegistryFixture(Path(directory))
+            with self.assertRaisesRegex(ValueError, "Unqualified workspace dependency lock"):
+                oracle.capture_serde_graph(fixture.metadata, fixture.isolated, fixture.root / "unused")
 
     def test_real_registry_archive_provenance_controls(self):
         def scenario(label, mutate, *, message=None, accept=False):

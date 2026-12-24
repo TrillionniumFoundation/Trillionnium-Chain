@@ -405,7 +405,8 @@ ROOT_RECOVERY_STRUCTURE_BLOCK = """    python3 -m unittest discover -s formal/po
     python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_pq_root_dependency_register_current_v5.py
     python3 scripts/ci/test_pq_root_dependency_register_current_v6.py
-    python3 scripts/ci/pq_root_dependency_register_current_v6.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v7.py
+    python3 scripts/ci/pq_root_dependency_register_current_v7.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -464,6 +465,7 @@ ROOT_RECOVERY_TEST_FILES = (
     'scripts/ci/test_pq_root_dependency_register_current_v4.py',
     'scripts/ci/test_pq_root_dependency_register_current_v5.py',
     'scripts/ci/test_pq_root_dependency_register_current_v6.py',
+    'scripts/ci/test_pq_root_dependency_register_current_v7.py',
     'scripts/ci/run_pq_root_continuation_v4.py',
     'scripts/ci/test_run_pq_root_continuation_v4.py',
     'scripts/ci/run_pq_root_witness_v5.py',
@@ -833,7 +835,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/test_pq_root_dependency_register_current_v4.py
     python3 scripts/ci/test_pq_root_dependency_register_current_v5.py
     python3 scripts/ci/test_pq_root_dependency_register_current_v6.py
-    python3 scripts/ci/pq_root_dependency_register_current_v6.py
+    python3 scripts/ci/test_pq_root_dependency_register_current_v7.py
+    python3 scripts/ci/pq_root_dependency_register_current_v7.py
     python3 scripts/ci/test_run_pq_root_native_v3.py
     python3 scripts/ci/test_pq_root_custody_review_v1.py
     python3 scripts/ci/pq_root_custody_review_v1.py
@@ -868,7 +871,8 @@ REPOSITORY_TRUTH_BLOCK = r'''    bash scripts/project-preflight.sh --audit
     python3 scripts/ci/test_w1_lifetime_current_observation_v3.py
     python3 scripts/ci/test_w1_lifetime_current_observation_v4.py
     python3 scripts/ci/test_w1_lifetime_current_observation_v5.py
-    python3 scripts/w1_lifetime_current_observation_v5.py
+    python3 scripts/ci/test_w1_lifetime_current_observation_v6.py
+    python3 scripts/w1_lifetime_current_observation_v6.py
     python3 scripts/ci/test_w1_qrom_closure_current_controls.py
     python3 -m unittest discover -s scripts/ci -p 'test_pq_authority_surface_scan.py' -v
     python3 scripts/ci/pq_authority_surface_scan.py --summary-only
@@ -1735,7 +1739,8 @@ def check_independent_conformance(script: str, required: set[str]) -> None:
                     'python3 scripts/ci/test_w1_lifetime_current_observation_v3.py',
                     'python3 scripts/ci/test_w1_lifetime_current_observation_v4.py',
                     'python3 scripts/ci/test_w1_lifetime_current_observation_v5.py',
-                    'python3 scripts/w1_lifetime_current_observation_v5.py',
+                    'python3 scripts/ci/test_w1_lifetime_current_observation_v6.py',
+                    'python3 scripts/w1_lifetime_current_observation_v6.py',
                     'python3 scripts/ci/test_w1_qrom_closure_current_controls.py'):
         require(code_lines(lanes['repository-truth']).count(command) == 1
                 and code_lines(script).count(command) == 1,

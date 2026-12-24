@@ -1,0 +1,155 @@
+{
+  "actual_commands": [
+    {
+      "label": "actual-probe-unit-build",
+      "returncode": 0,
+      "seconds": 244.2320416108705,
+      "stderr": {
+        "bytes": 3369,
+        "sha256": "9f5500d6d9fbfcee9bcdc8e03640d277075f1967540529c569f9de0ddd2aaf08"
+      },
+      "stdout": {
+        "bytes": 107756,
+        "sha256": "b081920ecfc68a40f8fc52928d8dccf87d5aa54f052c2ad748f8f2a111d0f5ed"
+      },
+      "timed_out": false
+    },
+    {
+      "label": "actual-exact-differential-paired-probe",
+      "returncode": 0,
+      "seconds": 4.480255500879139,
+      "stderr": {
+        "bytes": 220,
+        "sha256": "5b8df2fc8fbcb0b5aa8bd8aa7376cee5c3f398c38166891ecb0c978338103b94"
+      },
+      "stdout": {
+        "bytes": 1561,
+        "sha256": "74f7551c87b1ad0bcccedddafe6de26f759a0500c858fc7d467c5d662ce76466"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_paired_cost": {
+    "candidate_median_wall_ns": 16493922,
+    "measurement_scope": "operation-local exact encode only, alternating order, bytes and capacities checked after timing, monotonic wall not paid Node CPU, no production selection",
+    "original_median_wall_ns": 142412130,
+    "pairs_wall_ns": [
+      [
+        157579843,
+        21551578
+      ],
+      [
+        132703450,
+        10505556
+      ],
+      [
+        152340101,
+        28588339
+      ],
+      [
+        132943638,
+        12988278
+      ],
+      [
+        127294494,
+        28615122
+      ],
+      [
+        146844269,
+        13374753
+      ],
+      [
+        161414102,
+        27048445
+      ],
+      [
+        213722177,
+        14557540
+      ],
+      [
+        167539513,
+        22924492
+      ],
+      [
+        150458468,
+        12748419
+      ],
+      [
+        141511056,
+        18430305
+      ],
+      [
+        135802909,
+        10149125
+      ],
+      [
+        124223536,
+        19369466
+      ],
+      [
+        133941265,
+        8819150
+      ],
+      [
+        125363648,
+        18805612
+      ],
+      [
+        143313204,
+        9760779
+      ]
+    ],
+    "rows": 2100,
+    "schema": "trnm.auth-parent-adjacent-encoding-test-only-paired-cost.v1",
+    "value_string_bytes": 4080
+  },
+  "actual_source_elf_interval_unchanged": true,
+  "actual_test_elf": {
+    "bytes": 92605224,
+    "sha256": "6bd04e9e56e4fcc5c0fb5f2c5c07022a7dc437fb60016a334d650fced3116547"
+  },
+  "actual_test_only_modified_source": {
+    "bytes": 117917,
+    "sha256": "4fdd8bb961317d3fcf3722d3ed826a8a32ddd6b016dea18da2d966a9d4979001"
+  },
+  "actual_test_summary": [
+    [
+      "ok",
+      "2",
+      "0",
+      "0",
+      "0",
+      "205"
+    ]
+  ],
+  "all_pairs_candidate_faster": true,
+  "current_source_parent": {
+    "commit": "b4d12adcfa597690113671e8f98801c07704645f",
+    "tree": "d9743d50be87aa06b8e4609e66c207fecc7deb04"
+  },
+  "exact_differential_controls": 9,
+  "exact_test_only_append": {
+    "bytes": 6525,
+    "path": "hia/qualification/chain-v9-auth-adjacent-parent-encoding-test-only-probe-actual-20261224/probe_append.rs",
+    "sha256": "6160fbb5e28a6b83b63af43c6dfd7ac399b88ed996a4e0acf33ce3257833fca2"
+  },
+  "original_canonical_encoder_source": {
+    "bytes": 161926,
+    "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_executor.rs",
+    "sha256": "86365541647e8ded120c87c43959074578ad78c933baeab4e4b0b9387b2c5059"
+  },
+  "original_source": {
+    "bytes": 111392,
+    "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+    "sha256": "624b2fb4bb9bd511999ff94883dc4e76891565d2c9beaf43a735b8ae1fea0fe6"
+  },
+  "paired_median_wall_saved_ns": 125387949,
+  "production_activation": false,
+  "raw_actual_result": {
+    "bytes": 5491,
+    "sha256": "7f217aa21c419909510d98441ddbcf141d414ed5f62b919c0396b3f88da82aea"
+  },
+  "schema": "trnm.auth-parent-adjacent-encoding.test-only-probe-actual-observation.v1",
+  "scope": "Pure operation-local canonical encoding differential on exact current b4d12 code. Exact 2100 x 4080 added fixture rows, not full native genesis; alternating monotonic wall timing only, not paid Node CPU or authority. No production selection, no Node closure.",
+  "whole_node_qualified": false
+}

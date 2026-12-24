@@ -1,0 +1,135 @@
+{
+  "actual_ordinary_rust_and_native": {
+    "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+    "direct": {
+      "abi_controls": 5,
+      "rows": 272
+    },
+    "duration_seconds": 86.586,
+    "passed": 1,
+    "receipt": {
+      "exit.json": {
+        "bytes": 503,
+        "sha256": "ee1d798e754b3c80cdfbc2ad2e8285b63c2cae949fcdac8a36c0fb33d275db7e"
+      },
+      "stderr.log": {
+        "bytes": 293,
+        "sha256": "ce37babad661d075240c97d6a730c69b6a1e73073cf9446619a4d5e2191687dc"
+      },
+      "stdout.log": {
+        "bytes": 154,
+        "sha256": "08afd55a4c39b6483b15b1a719250c25e9229f6b906bed707b2653b4774031ca"
+      }
+    },
+    "selfhost": {
+      "abi_controls": 5,
+      "rows": 272
+    },
+    "test_count": 1
+  },
+  "current_source_scope": {
+    "bytes": 4691,
+    "sha256": "8e4a074d63d89ca23e4aee1a8ac8ffadeecbff8debc7431750c47be489d3327f"
+  },
+  "current_workspace_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "discovery_patch": {
+    "bytes": 5194,
+    "sha256": "56ca0a682cb304944e1950d88debe5e54667326db20c7d109c9e0f2909b1dbc4"
+  },
+  "historical_original_requalified": false,
+  "node_history_current_source_extraction": {
+    "actual_native_execution": false,
+    "bytes": 4155,
+    "sha256": "3a543ccccb37b4e049c77e534498d514840e7c45340cebdd0d1d6ea86f9ec5fb",
+    "status": "EXACT_SOURCE_ONLY_NATIVE_PENDING"
+  },
+  "production_activation": false,
+  "published_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "retained_initial_refusals": [
+    {
+      "receipt": {
+        "exit.json": {
+          "bytes": 501,
+          "sha256": "c2e7bb3b1407efcd0607988eccf17d16cd788d64f7d2bff15f842119507a9b74"
+        },
+        "stderr.log": {
+          "bytes": 1380,
+          "sha256": "b954829e632d1031b20ac029fd5264bc9142715db03aaa860a43bc92d42771c1"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scope": "isolated source import closure omitted"
+    },
+    {
+      "receipt": {
+        "exit.json": {
+          "bytes": 501,
+          "sha256": "dede16a423207e22e8aae3962c4dd31a828f278b3db618de410c559abf35cf85"
+        },
+        "stderr.log": {
+          "bytes": 3313,
+          "sha256": "8001cec553da56d144aa7c10e92dc9ca30263e8aef5ca5bae4e0214ac3d1a825"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scope": "isolated ordinary public protocol config omitted"
+    },
+    {
+      "receipt": {
+        "exit.json": {
+          "bytes": 501,
+          "sha256": "4b210aba70ba6e0ad8d783cbfaba98af4193cfe8b298ae092042885425da4bfb"
+        },
+        "stderr.log": {
+          "bytes": 2111,
+          "sha256": "ddfb6c3cf3a85401d093ce11a1cf39e138b0c7a86d2c64ca5767da706607a6c1"
+        },
+        "stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scope": "isolated literal HIA manifest source closure omitted; Rust oracle reached native step"
+    },
+    {
+      "receipt": {
+        "exit.json": {
+          "bytes": 505,
+          "sha256": "b2d67ca1f670d1dd11a95f1116ea259b8425c8bf3b6f525dd932849600700cdd"
+        },
+        "stderr.log": {
+          "bytes": 1574,
+          "sha256": "8758137b43167673028cdbcfcebb740314248a56771c57bc38a5cdf9325a90e4"
+        },
+        "stdout.log": {
+          "bytes": 118,
+          "sha256": "48c1a0bd7a1085e1da6b9689048e9e231d7e6628ef8c8065e245bc50b049990a"
+        }
+      },
+      "scope": "direct 272+5 passed, explicit selfhost SHA absent; no selfhost success claimed"
+    }
+  ],
+  "retirement_accepted": false,
+  "schema": "trnm.m15-public-binding-current-serde157-ordinary-observation.v1",
+  "source_controls": {
+    "actual_discovery_test_passed": 1,
+    "actual_mutation_refusals": 4,
+    "actual_passed": 2
+  },
+  "source_patch": {
+    "bytes": 37756,
+    "sha256": "c90b1a9de4fdaa9e30a1d5a0ca0cd08a93194de0ff609579040ce48ebab61b50"
+  },
+  "status": "PASS_CURRENT_ORDINARY_FINITE_DIFFERENTIAL_ONLY",
+  "whole_chain_qualified": false,
+  "whole_node_qualified": false
+}

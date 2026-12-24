@@ -11,6 +11,7 @@ from hia.tests.cell_held_rows_original import (locked_original,INACTIVE_EDGES,LO
                                               ORIGINAL_LOCK,PINS,PKG)
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.cell_original_source_v2 import read_original_cell_lock, active_lock
 
 SOURCE=Path(__file__).parents[1]/"src/state/cell_held_rows.hepta"
 PRODUCT=67368952
@@ -91,7 +92,8 @@ def original_cases():
 
 class CellOriginalLockTests(unittest.TestCase):
     def test_default_sha2_features_keep_exact_original_registry_versions(self):
-        original=ORIGINAL_LOCK.read_bytes()
+        active_before=active_lock()
+        original=read_original_cell_lock()
         full=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS).decode())
         projected=tomllib.loads(project_original_lock(original,PINS[ORIGINAL_LOCK],PKG,LOCKED_DEPS,
                                                      inactive_edges=INACTIVE_EDGES).decode())
@@ -108,7 +110,8 @@ class CellOriginalLockTests(unittest.TestCase):
             self.assertEqual(row,expected)
         self.assertEqual(after["serde"]["version"],"1.0.229")
         self.assertEqual(after["serde_json"]["version"],"1.0.149")
-        self.assertEqual(ORIGINAL_LOCK.read_bytes(),original)
+        self.assertEqual(read_original_cell_lock(),original)
+        self.assertEqual(active_lock(),active_before)
 
 
 class CellHeldRowsTests(unittest.TestCase):

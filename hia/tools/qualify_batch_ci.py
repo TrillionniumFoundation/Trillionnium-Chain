@@ -368,9 +368,9 @@ def actual_serde(directory, report, rows, repository, library_row, target, captu
     need(same(node, [serde["resolve_node"]]) and
          {"default", "std"} <= set(node[0]["features"]),
          "Actual resolved serde features differ")
-    lock = tomllib.loads(safe.read(repository, "trillionnium/Cargo.lock").decode())
-    locked = [row for row in lock["package"] if row.get("name") == "serde_json"]
-    need(same(locked, [serde["locked_package"]]) and locked[0]["version"] == "1.0.149" and
+    _, selected_lock = oracle.utility.locked_serde_profile(safe.read(repository, "trillionnium/Cargo.lock"))
+    locked = [selected_lock]
+    need(same(locked, [serde["locked_package"]]) and locked[0]["version"] == package.get("version") and
          locked[0]["source"] == package["source"] and
          package["source"].startswith("registry+"),
          "Actual registry source differs from locked original")
@@ -403,7 +403,11 @@ def actual_serde(directory, report, rows, repository, library_row, target, captu
     return serde, library
 
 
-def check_captured_registry(capture_dir, serde):
+def check_captured_registry(capture_dir, serde, repository=REPOSITORY):
+    _, selected_lock = oracle.utility.locked_serde_profile(safe.read(repository, "trillionnium/Cargo.lock"))
+    need(same(selected_lock, serde["locked_package"]) and
+         selected_lock["checksum"] == serde["registry_archive"]["sha256"],
+         "Captured registry differs from trusted lock profile")
     raw = safe.read(capture_dir, "serde_json.crate", 16 << 20)
     need(same(identity(raw), {k: serde["registry_archive"][k] for k in ("bytes", "sha256")}),
          "Captured registry archive differs")
@@ -413,7 +417,7 @@ def check_captured_registry(capture_dir, serde):
         for member in packed:
             parts = relative(member.name).parts
             need(member.isfile() and len(parts) >= 2 and
-                 parts[0] == "serde_json-1.0.149" and
+                 parts[0] == "serde_json-" + selected_lock["version"] and
                  member.linkname == "" and 0 <= member.size <= 8 << 20,
                  "Unsafe registry archive member")
             name = "/".join(parts[1:])
@@ -475,7 +479,7 @@ def original_result(repository, directory, bundles, profile, capture=False):
     serde, library = actual_serde(directory, report, rows, repository, serde_row, target, capture)
     capture_dir, isolated_map = source_capture(
         directory, repository, profile, admitted["original_sources"], isolated, serde, capture)
-    check_captured_registry(capture_dir, serde)
+    check_captured_registry(capture_dir, serde, repository)
     definition = oracle.PROFILES[profile]
     required = list(definition["tests"])
     need(same(report["original_tests"], required) and

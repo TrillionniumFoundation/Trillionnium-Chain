@@ -1,0 +1,132 @@
+{
+  "actual_tests": {
+    "backends": [
+      "direct",
+      "selfhost"
+    ],
+    "count": 7,
+    "passed": 7
+  },
+  "node_integration_complete": false,
+  "observations": {
+    "actual_observations": {
+      "bytes": 2114409,
+      "sha256": "eb35dde64a217bb4a17bfd54761fb63afbcaa08be1181cd582b08212e70a8e63"
+    },
+    "actual_rust_reference": {
+      "bytes": 1055,
+      "receipt": {
+        "actual_reference_dependency_count": 11,
+        "current_workspace_lock": {
+          "bytes": 42774,
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        "exact_rust_error_oracle": {
+          "bytes": 2592,
+          "sha256": "bbf8b21581dda0c614ca4a31268b0f996e9d836cc98bbce481848e54ed497e8d"
+        },
+        "features": [
+          "default",
+          "std"
+        ],
+        "historical_1_0_149_receipt_relabelled": false,
+        "ordinary_append_source": {
+          "bytes": 58857,
+          "sha256": "2295c6cc277365b04a67c67642097c532dd547b579a615fbe75f96c5c9bf7621"
+        },
+        "reference_cargo_lock": {
+          "bytes": 2666,
+          "sha256": "6cad63066aab1bc529eff9464a62ce9049444bd5f8497e3f1443af9fab5731af"
+        },
+        "retained_historical_test": {
+          "bytes": 18898,
+          "sha256": "5f84722637d7ac0ea3c1057bbb5c04dffecb84e0e3a2d1d37069473dd247336d"
+        },
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "schema": "trnm.worker-journal-value-current-rust-oracle.v2",
+        "serde_json": "1.0.157",
+        "serde_json_checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "sha256": "acb5915917c98421bbe391da2770edf5e5fb713e398e30d6f3065d606948a78e"
+    },
+    "actual_test_log": {
+      "bytes": 106,
+      "sha256": "8e16958b1114653cfffa0de06c3bfd3217559adfc581126dd16d870d2d2d4778"
+    },
+    "composition": {
+      "bytes": 1651,
+      "receipt": {
+        "actual_current_composed": {
+          "bytes": 134344,
+          "sha256": "b1d82eb7d47ef86f9cc4f18121ee9e2f8ea18e86c5e39d64ac61a1ac58a7a19a"
+        },
+        "base": {
+          "bytes": 1100655,
+          "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+        },
+        "current_authored": {
+          "bytes": 48227,
+          "sha256": "6ff335f5cf2a05499d550d0ebed612127500b51dfd5fbdbf505cc06a87ebacab"
+        },
+        "equal_prior_actual_composed": true,
+        "exact_old_import_suffix": {
+          "bytes": 86117,
+          "sha256": "74038bc29a4cabf5a94eeed083c1ebb936e2c8c5ce95f8a4c11c7779895fde56"
+        },
+        "old_import_inputs": {
+          "hia/components.json": {
+            "bytes": 1100655,
+            "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+          },
+          "hia/src/codec/json_number.hepta": {
+            "bytes": 66485,
+            "sha256": "c02560bebfabee74def99d26b2308f044b0598c9a3e07ac85c9a709e5cd3e0dd"
+          },
+          "hia/src/codec/json_primitives.hepta": {
+            "bytes": 8258,
+            "sha256": "63d136da127f7b2dd619535712c2eeb43bf0dbfb4e69be245a626d5bdecf915f"
+          },
+          "hia/src/crypto/sha256_stream.hepta": {
+            "bytes": 115632,
+            "sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe"
+          },
+          "hia/src/math/binary64.hepta": {
+            "bytes": 21416,
+            "sha256": "c88559a356bf721ed4a124d9c88f232ef11a12d1a9669f0eb77b6f83022dd8e0"
+          },
+          "hia/src/worker_agent/journal_value_validate.hepta": {
+            "bytes": 40368,
+            "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+          }
+        },
+        "retained_old": {
+          "bytes": 40368,
+          "sha256": "6d7f53095b3b467ce36cd2f3d4ac1fddb73b7dc706772a3b1dffd149f326c61f"
+        }
+      },
+      "sha256": "f7b469507e01b2d6afbf279245add7cca91f13c64ff78872bdb11033d66d987a"
+    }
+  },
+  "production_activation": false,
+  "retirement_accepted": false,
+  "schema": "trnm.worker-journal-value-serde157-current-dot.v1",
+  "scope": "Pure journal Value parser compatibility only; selected owner integration not established. Historical serde_json1.0.149 source and component registry remain unchanged. Raw observations retained separately; hashes recorded.",
+  "source_identities": {
+    "hia/platform/worker_journal_value_validate_current_v2/compose.py": {
+      "bytes": 2404,
+      "sha256": "3f1333d6558dec00e2ee2b13cf6fbf23901f57694a7dfca2b6b5719f407adf0b"
+    },
+    "hia/platform/worker_journal_value_validate_current_v2/composed.hepta": {
+      "bytes": 134344,
+      "sha256": "b1d82eb7d47ef86f9cc4f18121ee9e2f8ea18e86c5e39d64ac61a1ac58a7a19a"
+    },
+    "hia/src/worker_agent/journal_value_validate_current_v2.hepta": {
+      "bytes": 48227,
+      "sha256": "6ff335f5cf2a05499d550d0ebed612127500b51dfd5fbdbf505cc06a87ebacab"
+    },
+    "hia/tests/test_worker_journal_value_validate_current_v2.py": {
+      "bytes": 7664,
+      "sha256": "a61231a0bee0e7b517939f8c72b1c0991d77cb4c06eeaad221624e3b6e1f1ced"
+    }
+  }
+}

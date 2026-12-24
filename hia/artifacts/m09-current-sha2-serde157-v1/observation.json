@@ -1,0 +1,49 @@
+{
+  "actual_native_artifacts": 10,
+  "actual_native_calls": 1516,
+  "actual_original_sha2": {
+    "bytes": 881070,
+    "sha256": "857a5766d7e0eb85ecdc020908d07ebf433eedf34404b10176547cad5e6b6f9b"
+  },
+  "current_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "failed": 0,
+  "files": {
+    "current-sha2-projection.json": {
+      "bytes": 13714,
+      "sha256": "87f42459f39a2d56784c102f072361ca51dd9c1a692efb5c504a7ba60123999c"
+    },
+    "streaming-current-native.json": {
+      "bytes": 44034,
+      "sha256": "a75f38bdc145c032a22f42e46d7724514e871b7373ddebd2539c2d052c0d1974"
+    }
+  },
+  "historical_large_qualification_relabelled": false,
+  "native_sha256_stream_source_sha256": "a9963eb3bf233d699b8739999a8b3740e4fef755ef7e3a679ae31788987f13fe",
+  "old_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "passed": 13,
+  "production_activation": false,
+  "schema": "trnm.m09.current-sha2-serde157.unchanged-native-streaming-observation.v1",
+  "sha_batch_candidate_activated": false,
+  "skipped": 0,
+  "source_anchor": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "source_unchanged": true,
+  "standalone_v10_candidate_activated": false,
+  "tests": [
+    "test_cell_manifest",
+    "test_cell_tensor_contract",
+    "test_cell_tensor_model_manifest",
+    "test_release_raw_artifact_sha256"
+  ],
+  "tests_run": 13,
+  "unchanged_original_sha2_projection": {
+    "bytes": 2313,
+    "sha256": "5ca0e68b27a7b306534635a87b6d509eb264f83f3a92b85021429d6543c61890"
+  },
+  "wall_seconds": 233.622
+}

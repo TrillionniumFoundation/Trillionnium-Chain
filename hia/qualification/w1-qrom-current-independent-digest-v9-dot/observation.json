@@ -1,0 +1,31 @@
+{
+  "audit_source_sha256": "91b8bc2bac87d24a84df1c4c7345d5cd6765433da01c4a79f6367e36bc72e9b4",
+  "current_actual": {
+    "bytes": 76729,
+    "sha256": "c545981749188901d0c6d2972e16d2252654b2d6d38158c7daafb044bece2b14"
+  },
+  "digest_equal": true,
+  "historical_archive_body_accessed": false,
+  "historical_archive_restored": false,
+  "historical_archive_tests": "7 blocked by unavailable frozen report fixture; not claimed passed",
+  "independent_normalized_digest": "66e017dfb3d58206c6372e6ba059ea7991ed7606dcd91e52dd63c73007d0f221",
+  "published_expected_historical_sha256": "66e017dfb3d58206c6372e6ba059ea7991ed7606dcd91e52dd63c73007d0f221",
+  "qualification": "HOLD",
+  "reviewed_correspondence_source_sha256": "bbf9c88e3f1564e5f46702a73a43ae321d709707de8852bd851bd1c7c2176131",
+  "reviewed_lock_hash_normalizations": [
+    {
+      "current_sha256": "93a68edce98e5c61e0cba33ebfbe392ff52df24633347da5a214ac8eb6eae24b",
+      "historical_sha256": "9756a0d8cb88c4f0e67f722dad933d30dcbe93d5bb2b6ca2be15f23fd0a3f2ef",
+      "index": 0,
+      "path": "formal/pon-nakamoto-v1/w1_v2_verifier/Cargo.lock"
+    },
+    {
+      "current_sha256": "a28ee6d2cc13b66e381a9dab32e056e5650ccd93b05fcff1d1fbb56473ac0853",
+      "historical_sha256": "af7ee60b8f9f95c200d3dddac41b70c037e2bb3395122fe67ab20885140f247f",
+      "index": 2,
+      "path": "formal/pon-nakamoto-v1/w1_zkvm/Cargo.lock"
+    }
+  ],
+  "schema": "trnm.w1-current-independent-public-semantics-digest.v9-dot",
+  "scope": "Fresh public-source semantics subprocess and cryptographic comparison of independently normalized current observation only. No reconstruction or publication of historical report body, no new semantic authority, no production/whole-chain qualification."
+}

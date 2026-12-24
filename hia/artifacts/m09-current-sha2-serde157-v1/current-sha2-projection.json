@@ -1,0 +1,281 @@
+{
+  "actual_current_sha2": {
+    "bytes": 881070,
+    "sha256": "857a5766d7e0eb85ecdc020908d07ebf433eedf34404b10176547cad5e6b6f9b"
+  },
+  "actual_proof": {
+    "actual_artifacts": {
+      "block-buffer": {
+        "artifact_sha256": "fca98c95b87da7bebed2cfc7c877e8b57395477c633e17927146b8dbf1617243",
+        "dep_info_sha256": "75bd42da9b66c922bb92ec70cd64e69d72a68d517f71a5913f7b85e4ff477ad4",
+        "features": [],
+        "fingerprint_sha256": "f52f6aa1b6a6b0302a80149de79752d794280a421c2dd967ba76ff9ca609a2b7",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#block-buffer@0.10.4",
+        "registry_checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+        "registry_lib_sha256": "b437252d389042d894b1ef17859b043e827d2bd2a1bca4b5311c67dff565274d",
+        "rlib_basename": "libblock_buffer-b0dd18262e45391e.rlib"
+      },
+      "cfg-if": {
+        "artifact_sha256": "77d5b6a88c2ce7c3baf21c84fd4a5cc059c597fb3ed9cab38841a055f4c5dbae",
+        "dep_info_sha256": "04b3ad0998e05d0af32bffa997519ae8d4a2d4fd55203593693bbc185094ae23",
+        "features": [],
+        "fingerprint_sha256": "67ab2c2a5e43f86a28464f2e5e9d2f8dd642ba856d08d7ef601a5ca48a0e61ff",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#cfg-if@1.0.4",
+        "registry_checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+        "registry_lib_sha256": "c09723e0890d15810374009e96b20bf0eb2f65f383006516f34db36240835c85",
+        "rlib_basename": "libcfg_if-cc3921fbd46ed034.rlib"
+      },
+      "cpufeatures": {
+        "artifact_sha256": "5e46adcf248935c2ef0235594fd6f2d3f1c1cb4698a52f144495ce5ffa4c43bb",
+        "dep_info_sha256": "dad3c1d9a8d6f007239becff2912a5e2bcf810fb7cf1129e62f85ad3015b5cc7",
+        "features": [],
+        "fingerprint_sha256": "3a7f97036e1b9a143eea056f641477b3f44413cd4e2d3dc12ab9cd24471716c2",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#cpufeatures@0.2.17",
+        "registry_checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+        "registry_lib_sha256": "3d633614ff24afdba603e4f2d3e36bdb7b190fff9e7f0d2b385c1f9d5d8144d1",
+        "rlib_basename": "libcpufeatures-bb94c12fd6ffc57b.rlib"
+      },
+      "crypto-common": {
+        "artifact_sha256": "9adac92cb9196949984895e07bef19873460898510e267fb28c75f600036e407",
+        "dep_info_sha256": "d97d07b8af4e7cdb55fb8e617e19d843ed1daeb0dfe0c2a6aaf61032c86406ba",
+        "features": [
+          "std"
+        ],
+        "fingerprint_sha256": "7f25f64252e570c52b31964f818f5f32f17e8ab781faaaa655c480e6f5de7d16",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#crypto-common@0.1.7",
+        "registry_checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+        "registry_lib_sha256": "5dd00d7ea362d1e4fc06141aae07a0f15166a0b8836ac8e8713f7d7f31d26a1e",
+        "rlib_basename": "libcrypto_common-ee66619d90797d04.rlib"
+      },
+      "digest": {
+        "artifact_sha256": "305e0babfec779b5f651f5f3be2236795aec68c603e3673943c6645c426ccc6c",
+        "dep_info_sha256": "fef738506c706e3a339061e63bd362ecca700e8732f7425f0aa895ac60813211",
+        "features": [
+          "alloc",
+          "block-buffer",
+          "core-api",
+          "default",
+          "std"
+        ],
+        "fingerprint_sha256": "6c8c6cd92fcff7476126c4d92ef5a5b58680a9d426f4ad7e979272cf827ea7c8",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#digest@0.10.7",
+        "registry_checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+        "registry_lib_sha256": "5128199102bf0f7638fba0bbcf42b23822e31065841fb0c4304b64f681fde961",
+        "rlib_basename": "libdigest-7a2f65af16b2c68a.rlib"
+      },
+      "generic-array": {
+        "artifact_sha256": "d6a160c4ea874fa7028590ce6ea7bd29aaae19433f29e2600021231ae19c0952",
+        "dep_info_sha256": "14c4aefd87f6e0bc14529f67d31bbcc55910384a933c04a215910ce54999d461",
+        "features": [
+          "more_lengths"
+        ],
+        "fingerprint_sha256": "164cbc6e65df3f1af158895d40ed93a4ae86512938e39d903361febf4a451e9d",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7",
+        "registry_checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+        "registry_lib_sha256": "20b64b4359b0e82a3523fd536ad06de25e174cead734cffd3fa5f7c48f659247",
+        "rlib_basename": "libgeneric_array-58f7f65f9d3c4dae.rlib"
+      },
+      "sha2": {
+        "artifact_sha256": "857a5766d7e0eb85ecdc020908d07ebf433eedf34404b10176547cad5e6b6f9b",
+        "dep_info_sha256": "4e0964c666ebd2caa84656d181313413257b6bb528284834765ecec8a3a82f09",
+        "features": [
+          "default",
+          "std"
+        ],
+        "fingerprint_sha256": "42081932181a45073c652c875c6c4bd6c3519d5406d87159e1ac907aaa296a83",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#sha2@0.10.9",
+        "registry_checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+        "registry_lib_sha256": "b519427535b1855bbe8c3d0517b2f3d04a607cf0cb4327cc716cd5d90da5dbf1",
+        "rlib_basename": "libsha2-c796968df0a9f9dc.rlib"
+      },
+      "typenum": {
+        "artifact_sha256": "e561772b4173b90dd92236d601a9729d5ce259c3f33b9ea10c8a55a66dbf87fa",
+        "dep_info_sha256": "19083848cab954edce7ee05b78ea0e47e61f3dae2fa93a515aa0fd388f86f15b",
+        "features": [],
+        "fingerprint_sha256": "9fa2c3d4f4004262de4a5a54f47f604c1e2775b62fd2bfbd5adc7040cf9e905f",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#typenum@1.20.1",
+        "registry_checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "registry_lib_sha256": "0cf99cbd6f5597dd42618d603e1f453f6484e01e8f6e72d328ca5206191bc9f3",
+        "rlib_basename": "libtypenum-1ca9fbd7b3f58327.rlib"
+      },
+      "version_check": {
+        "artifact_sha256": "a2f895dc0401dfcc6a30f24e50da22e61e5336c9ef374838bfbd77a8b6908711",
+        "dep_info_sha256": "1f99ca25febdc645b4b88e96cd7373037ce7d50df6abc3e112b163e431c27b19",
+        "features": [],
+        "fingerprint_sha256": "0f755b9ba6ef4d8516cb83cc29d7f86b8686e4bbd7d8df0cbeae15a85046c6e0",
+        "package_id": "registry+https://github.com/rust-lang/crates.io-index#version_check@0.9.5",
+        "registry_checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+        "registry_lib_sha256": "01bb86088ba281d511ae002aa939bb30b747f47ace5ea13a46de554a3117806e",
+        "rlib_basename": "libversion_check-b134c9fa90cd7f7d.rlib"
+      }
+    },
+    "actual_link_graph": {
+      "libblock_buffer-b0dd18262e45391e": {
+        "artifact_sha256": "fca98c95b87da7bebed2cfc7c877e8b57395477c633e17927146b8dbf1617243",
+        "dep_info_sha256": "75bd42da9b66c922bb92ec70cd64e69d72a68d517f71a5913f7b85e4ff477ad4",
+        "edges": [
+          {
+            "cargo_fingerprint": "a96c15091e60382d",
+            "package": "generic-array",
+            "version": "0.14.7"
+          }
+        ],
+        "features": [],
+        "fingerprint_sha256": "f52f6aa1b6a6b0302a80149de79752d794280a421c2dd967ba76ff9ca609a2b7",
+        "package": "block-buffer",
+        "registry_checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+        "version": "0.10.4"
+      },
+      "libcfg_if-cc3921fbd46ed034": {
+        "artifact_sha256": "77d5b6a88c2ce7c3baf21c84fd4a5cc059c597fb3ed9cab38841a055f4c5dbae",
+        "dep_info_sha256": "04b3ad0998e05d0af32bffa997519ae8d4a2d4fd55203593693bbc185094ae23",
+        "edges": [],
+        "features": [],
+        "fingerprint_sha256": "67ab2c2a5e43f86a28464f2e5e9d2f8dd642ba856d08d7ef601a5ca48a0e61ff",
+        "package": "cfg-if",
+        "registry_checksum": "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801",
+        "version": "1.0.4"
+      },
+      "libcpufeatures-bb94c12fd6ffc57b": {
+        "artifact_sha256": "5e46adcf248935c2ef0235594fd6f2d3f1c1cb4698a52f144495ce5ffa4c43bb",
+        "dep_info_sha256": "dad3c1d9a8d6f007239becff2912a5e2bcf810fb7cf1129e62f85ad3015b5cc7",
+        "edges": [],
+        "features": [],
+        "fingerprint_sha256": "3a7f97036e1b9a143eea056f641477b3f44413cd4e2d3dc12ab9cd24471716c2",
+        "package": "cpufeatures",
+        "registry_checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+        "version": "0.2.17"
+      },
+      "libcrypto_common-ee66619d90797d04": {
+        "artifact_sha256": "9adac92cb9196949984895e07bef19873460898510e267fb28c75f600036e407",
+        "dep_info_sha256": "d97d07b8af4e7cdb55fb8e617e19d843ed1daeb0dfe0c2a6aaf61032c86406ba",
+        "edges": [
+          {
+            "cargo_fingerprint": "049af468419417f9",
+            "package": "typenum",
+            "version": "1.20.1"
+          },
+          {
+            "cargo_fingerprint": "a96c15091e60382d",
+            "package": "generic-array",
+            "version": "0.14.7"
+          }
+        ],
+        "features": [
+          "std"
+        ],
+        "fingerprint_sha256": "7f25f64252e570c52b31964f818f5f32f17e8ab781faaaa655c480e6f5de7d16",
+        "package": "crypto-common",
+        "registry_checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+        "version": "0.1.7"
+      },
+      "libdigest-7a2f65af16b2c68a": {
+        "artifact_sha256": "305e0babfec779b5f651f5f3be2236795aec68c603e3673943c6645c426ccc6c",
+        "dep_info_sha256": "fef738506c706e3a339061e63bd362ecca700e8732f7425f0aa895ac60813211",
+        "edges": [
+          {
+            "cargo_fingerprint": "910418eeb5d87ae0",
+            "package": "crypto-common",
+            "version": "0.1.7"
+          },
+          {
+            "cargo_fingerprint": "583a3666eda0b41f",
+            "package": "block-buffer",
+            "version": "0.10.4"
+          }
+        ],
+        "features": [
+          "alloc",
+          "block-buffer",
+          "core-api",
+          "default",
+          "std"
+        ],
+        "fingerprint_sha256": "6c8c6cd92fcff7476126c4d92ef5a5b58680a9d426f4ad7e979272cf827ea7c8",
+        "package": "digest",
+        "registry_checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+        "version": "0.10.7"
+      },
+      "libgeneric_array-58f7f65f9d3c4dae": {
+        "artifact_sha256": "d6a160c4ea874fa7028590ce6ea7bd29aaae19433f29e2600021231ae19c0952",
+        "dep_info_sha256": "14c4aefd87f6e0bc14529f67d31bbcc55910384a933c04a215910ce54999d461",
+        "edges": [
+          {
+            "cargo_fingerprint": "049af468419417f9",
+            "package": "typenum",
+            "version": "1.20.1"
+          },
+          {
+            "cargo_executed_build_script": "003e3e155dbd8241",
+            "marker_sha256": "66ca9e3a669f0328cf97d69f9910597156fd6b5e5a2c8811d9baa6be84e34d65",
+            "receipt_sha256": "a4a1c70864c6dbd4cec4739a6465123a269f41e9d0a9929b7f53e767522ff525"
+          }
+        ],
+        "features": [
+          "more_lengths"
+        ],
+        "fingerprint_sha256": "164cbc6e65df3f1af158895d40ed93a4ae86512938e39d903361febf4a451e9d",
+        "package": "generic-array",
+        "registry_checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+        "version": "0.14.7"
+      },
+      "libsha2-c796968df0a9f9dc": {
+        "artifact_sha256": "857a5766d7e0eb85ecdc020908d07ebf433eedf34404b10176547cad5e6b6f9b",
+        "dep_info_sha256": "4e0964c666ebd2caa84656d181313413257b6bb528284834765ecec8a3a82f09",
+        "edges": [
+          {
+            "cargo_fingerprint": "09f0f8c4c48285ca",
+            "package": "cfg-if",
+            "version": "1.0.4"
+          },
+          {
+            "cargo_fingerprint": "9e3a1357b4648e15",
+            "package": "digest",
+            "version": "0.10.7"
+          },
+          {
+            "cargo_fingerprint": "dc86f227429cee5b",
+            "package": "cpufeatures",
+            "version": "0.2.17"
+          }
+        ],
+        "features": [
+          "default",
+          "std"
+        ],
+        "fingerprint_sha256": "42081932181a45073c652c875c6c4bd6c3519d5406d87159e1ac907aaa296a83",
+        "package": "sha2",
+        "registry_checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+        "version": "0.10.9"
+      },
+      "libtypenum-1ca9fbd7b3f58327": {
+        "artifact_sha256": "e561772b4173b90dd92236d601a9729d5ce259c3f33b9ea10c8a55a66dbf87fa",
+        "dep_info_sha256": "19083848cab954edce7ee05b78ea0e47e61f3dae2fa93a515aa0fd388f86f15b",
+        "edges": [],
+        "features": [],
+        "fingerprint_sha256": "9fa2c3d4f4004262de4a5a54f47f604c1e2775b62fd2bfbd5adc7040cf9e905f",
+        "package": "typenum",
+        "registry_checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+        "version": "1.20.1"
+      }
+    },
+    "cargo_events_sha256": "eccd147ba02f5e97089f507be750f7067e0785fc411a0431a3c9b5384351bb53",
+    "projected_lock_sha256": "5ca0e68b27a7b306534635a87b6d509eb264f83f3a92b85021429d6543c61890"
+  },
+  "current_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "historical_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "private_raw_receipt_sha256": "189c25f9cf37ff40bc8e3b563fb5bd0bde62c5dc180d86edc886e91c2ef98eea",
+  "production_activation": false,
+  "projected_lock": {
+    "bytes": 2313,
+    "sha256": "5ca0e68b27a7b306534635a87b6d509eb264f83f3a92b85021429d6543c61890"
+  },
+  "same_projected_sha2_lock": true,
+  "schema": "trnm.m09.current-locked-ordinary-sha2-projection.serde157.v1"
+}

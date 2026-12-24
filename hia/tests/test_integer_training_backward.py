@@ -13,6 +13,7 @@ import unittest
 
 from hia.tests.native_support import NativeModule
 from hia.tests.original_locked_graph import project_original_lock
+from hia.tests.cell_original_source_v2 import read_frozen_cell, read_original_cell_lock, active_lock, original_cell_binding
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT/"hia/src/state/integer_training_backward.hepta"
@@ -35,7 +36,7 @@ def sha(raw):
 
 
 def original():
-    files={n:(NODE/n).read_bytes() for n in PINS}
+    files={n:read_frozen_cell(NODE/n,expected) for n,expected in PINS.items()}
     assert {n:sha(d) for n,d in files.items()}==PINS
     cell, exe, lib, err=(files[n] for n in ("cell_native_v1.rs","cell_native_v1/execution.rs","lib.rs","error.rs"))
 
@@ -127,7 +128,7 @@ def corpus():
 
 def old_rows(cases):
     raw, train_body=original()
-    lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+    lock=read_original_cell_lock()
     assert sha(lock)==LOCK_SHA
     allowed={(r["name"],r["version"],r.get("checksum")) for r in tomllib.loads(lock.decode())["package"]}
     assert subprocess.check_output(["rustc","--version"]).startswith(b"rustc 1.95.0 (59807616e ")
@@ -163,7 +164,8 @@ serde_json = "=1.0.149"
         return out,dict(original_artifact_sha256=sha(exe.read_bytes()), original_source_sha256=sha(raw),
                         original_train_body_sha256=train_body,original_stdout_sha256=sha(run.stdout),
                         original_registered_source_pins=PINS,original_cargo_lock_sha256=LOCK_SHA,
-                        projected_cargo_lock_sha256=sha(projected),dep_closure=closure)
+                        projected_cargo_lock_sha256=sha(projected),dep_closure=closure,
+                         original_cell_binding=original_cell_binding())
 
 
 def projection(stages, count):
@@ -182,7 +184,8 @@ def projection(stages, count):
 
 class LockedTrainingGraphTests(unittest.TestCase):
     def test_exact_original_graph_preserves_both_fixture_roots(self):
-        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        active_before=active_lock()
+        lock=read_original_cell_lock()
         originals={(r["name"],r["version"]):r
                    for r in tomllib.loads(lock.decode())["package"]}
         expected={"serde":"1.0.229","serde_core":"1.0.229","serde_derive":"1.0.229",
@@ -203,10 +206,11 @@ class LockedTrainingGraphTests(unittest.TestCase):
                                      {k:v for k,v in original.items() if k!="dependencies"})
                     self.assertEqual(row.get("dependencies",[]),
                                      [edge.split()[0] for edge in original.get("dependencies",[])])
-        self.assertEqual((ROOT/"trillionnium/Cargo.lock").read_bytes(),lock)
+        self.assertEqual(read_original_cell_lock(),lock)
+        self.assertEqual(active_lock(),active_before)
 
     def test_lock_mutations_and_unpinned_direct_dependencies_refuse(self):
-        lock=(ROOT/"trillionnium/Cargo.lock").read_bytes()
+        lock=read_original_cell_lock()
         for changed in (lock+b"\n",lock.replace(b'1.0.229',b'1.0.230')):
             with self.subTest(changed=sha(changed)),self.assertRaisesRegex(ValueError,"lock hash"):
                 project_original_lock(changed,LOCK_SHA,"inert-reference",ORACLE_DEPS)

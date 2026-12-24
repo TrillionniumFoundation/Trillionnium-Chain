@@ -1,0 +1,440 @@
+{
+  "actual_registry_and_compiled_artifacts": {
+    "itoa": {
+      "actual_link_edges": [],
+      "artifact": {
+        "bytes": 201784,
+        "sha256": "01780b8ecf470f0f27d764d2f9e1f0fbdfd93a1fda8caab055d68737b42bd67f"
+      },
+      "dep_info": {
+        "bytes": 1303,
+        "sha256": "3cac98c7f9579f5247eac4f5126e8ce85d39b2118bd1c67ce84be99af54a7b03"
+      },
+      "features": [],
+      "fingerprint": {
+        "bytes": 354,
+        "sha256": "ffab39b83491c46892f12824f2d02980c2e26da6d65f2036849c74d9f05a9774"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#itoa@1.0.18",
+      "registry_archive": {
+        "bytes": 15935,
+        "sha256": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
+      },
+      "registry_file_count": 14,
+      "registry_lib": {
+        "bytes": 16904,
+        "sha256": "e962338e1886873aa7c3399ec89aa5378ccbfed712b9690f043628079390a34f"
+      },
+      "registry_tree_sha256": "ddedd11d2f0855d6424c11757e13dfe7307ec1826999d30a4911505f321518ca",
+      "target_kind": [
+        "lib"
+      ]
+    },
+    "memchr": {
+      "actual_link_edges": [],
+      "artifact": {
+        "bytes": 2578916,
+        "sha256": "0d1240bf7d4b14a91113aeb43eaadc9a984b7b9251f6dc59fdbec8123c540107"
+      },
+      "dep_info": {
+        "bytes": 14886,
+        "sha256": "9752c39b9fc1c78c4f587c18ca871029f3ee0dbcfabdfe59a2b8e53271800387"
+      },
+      "features": [
+        "alloc",
+        "std"
+      ],
+      "fingerprint": {
+        "bytes": 463,
+        "sha256": "121c0cf97785bda120bf9dbea622b22b165611fc073c4afc168d9bd595443f51"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#memchr@2.8.0",
+      "registry_archive": {
+        "bytes": 97780,
+        "sha256": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79"
+      },
+      "registry_file_count": 57,
+      "registry_lib": {
+        "bytes": 8337,
+        "sha256": "614f778a41e88a29ea0ceb8e92c839dbb6b5a61c967f8bfd962975e18f932c71"
+      },
+      "registry_tree_sha256": "ebf7ff9dc4b9d986879b82b5ea93b9902cd28cfd022dfe946ea39d895ea63713",
+      "target_kind": [
+        "lib"
+      ]
+    },
+    "serde": {
+      "actual_link_edges": [
+        {
+          "edge": "build_script_build",
+          "fingerprint": {
+            "bytes": 324,
+            "sha256": "cae9644b0288b4c4a08998a522bf8bf0621e0e76f0b1078a568f20c65f322dec"
+          },
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "6a3388c163a0702f32e2064944a908e925cc322c35ff6373b9929884ab4a1d03"
+          }
+        },
+        {
+          "edge": "serde_core",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "cd5da017d17a037d8e1922ac2af3f49ffad7c7240dca7979a3676bb9e5cb7727"
+          }
+        },
+        {
+          "edge": "serde_derive",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "168549617e0bec0fdf6dd5def8c6214b870025e84b4bbc26c29e6350df897a65"
+          }
+        }
+      ],
+      "artifact": {
+        "bytes": 1149714,
+        "sha256": "1a50d665390645a541a885b89b828466df6e3388129c67bda7b9f7bb0f0b7bcb"
+      },
+      "dep_info": {
+        "bytes": 3475,
+        "sha256": "10359d9564c48a604ee23933b38654cc40c921ede72054b8ca70c40643dd7f7d"
+      },
+      "features": [
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "fingerprint": {
+        "bytes": 674,
+        "sha256": "53ef56275a2b0986b9ca57bf011fea9fd81fae4f12b3384ec186ee521fd9ba15"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229",
+      "registry_archive": {
+        "bytes": 83669,
+        "sha256": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+      },
+      "registry_file_count": 33,
+      "registry_lib": {
+        "bytes": 11673,
+        "sha256": "9fcd921cee5dc64077f4027a3b42347253fdc3f3d9b88660e8c872c316db3620"
+      },
+      "registry_tree_sha256": "12aa780859deca593cd0a72220f0b1dbb19fc51729d3921dfdf705003346d830",
+      "target_kind": [
+        "lib"
+      ]
+    },
+    "serde_core": {
+      "actual_link_edges": [
+        {
+          "edge": "build_script_build",
+          "fingerprint": {
+            "bytes": 330,
+            "sha256": "fe5f42a8f1c168433c741a1cd881127809db6a6fb1256b340f8dc588669c94a7"
+          },
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "2c3a227f6dc1daef689a198b18e62089470616325f0396e6008abdf4b9051287"
+          }
+        }
+      ],
+      "artifact": {
+        "bytes": 5281330,
+        "sha256": "5011872c6b4b8c46e3f01a4a6a76824b63c78a4651275c700c860e65f372dc4f"
+      },
+      "dep_info": {
+        "bytes": 10660,
+        "sha256": "990502c5a34c10ba7fca0390fd2a05ef7606e53592091614c392ba030d749cb6"
+      },
+      "features": [
+        "result",
+        "std"
+      ],
+      "fingerprint": {
+        "bytes": 506,
+        "sha256": "d1313f40534bcf3a2ee2236413eeebbe24e337dfd5be7c1394f31c1201e6d57b"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229",
+      "registry_archive": {
+        "bytes": 63100,
+        "sha256": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+      },
+      "registry_file_count": 27,
+      "registry_lib": {
+        "bytes": 4351,
+        "sha256": "4e5c396d38ff5d9abf45b826a67ec3444654ed0802d057f46400ebe26f5879f8"
+      },
+      "registry_tree_sha256": "a665ddd5e565f09e9b323e8c0dce351fcbb13b43d6874d13afc89ca3e01b00ff",
+      "target_kind": [
+        "lib"
+      ]
+    },
+    "serde_derive": {
+      "actual_link_edges": [
+        {
+          "edge": "proc_macro2",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "eb36daf369461579beb956bd1e2d366ea854abcf46332e55c4f6cf8b707b3750"
+          }
+        },
+        {
+          "edge": "syn",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "0f51c15abaee1433d3e1caac282f65b8b84ae0c90bf6746079c675f2a9a961a3"
+          }
+        },
+        {
+          "edge": "quote",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "696d9af24d83d8b4207396cee8c6b81524dc3c55f33b1c78964787262ea4b723"
+          }
+        }
+      ],
+      "artifact": {
+        "bytes": 9507048,
+        "sha256": "54370d1a0db5cce54a7f38023a0b0135e855fe9f9a5ee855977c6187f054f09e"
+      },
+      "dep_info": {
+        "bytes": 11885,
+        "sha256": "5466bdb76209550dfe6e8e0e10a7641daabb5eed30c8ad12c99432d3807c5383"
+      },
+      "features": [
+        "default"
+      ],
+      "fingerprint": {
+        "bytes": 577,
+        "sha256": "b7db97ef47201fa944ae13f11a3e125097e97ef0eab30b625eeedb4825d65d20"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_derive@1.0.229",
+      "registry_archive": {
+        "bytes": 59864,
+        "sha256": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+      },
+      "registry_file_count": 36,
+      "registry_lib": {
+        "bytes": 3642,
+        "sha256": "9c8efaaaad77caa41178ca4316bff1ccbb7a864673d88639d258b7c5619a4ad4"
+      },
+      "registry_tree_sha256": "45a3f4894a7b5b0c76f372e7ff1df700eca2386ff9d5b12f3fdafb27d2b799a5",
+      "target_kind": [
+        "proc-macro"
+      ]
+    },
+    "serde_json": {
+      "actual_link_edges": [
+        {
+          "edge": "build_script_build",
+          "fingerprint": {
+            "bytes": 328,
+            "sha256": "a195219899b55b70331e581b70579e261904cf5805e8f69095c1bc07f62c43cf"
+          },
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "90aa7e2f95aad5719b2f4858fe953f37e4a6bb5ee273197feae6022d107a90ae"
+          }
+        },
+        {
+          "edge": "memchr",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "68eef0882f7b997f2d250d9c5e490853433ee25e51cc9135a8bcf31cc75c93e0"
+          }
+        },
+        {
+          "edge": "itoa",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "53d0febc6f953a0a58eb305d3133528f3cf6a008a3960eb3498aed459c7c27a5"
+          }
+        },
+        {
+          "edge": "serde_core",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "cd5da017d17a037d8e1922ac2af3f49ffad7c7240dca7979a3676bb9e5cb7727"
+          }
+        },
+        {
+          "edge": "zmij",
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "79b1bece92ddd3581dcd821fd46a73deca58c42548b7140b66e37d1ba38831c7"
+          }
+        }
+      ],
+      "artifact": {
+        "bytes": 4482014,
+        "sha256": "04873270c562fb2cd975f3abec77c6b909672fcdaf9d3ee2d9b37bf794d7baec"
+      },
+      "dep_info": {
+        "bytes": 9366,
+        "sha256": "dfb8753c1d1f68e922c512ad114a0fc1301e0ab5ff053339cf5b22251feb6b87"
+      },
+      "features": [
+        "default",
+        "std"
+      ],
+      "fingerprint": {
+        "bytes": 821,
+        "sha256": "ff5b3072d9ca2766fafc00916d1767274d55862264d543e34e35cd2c852c5ea2"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157",
+      "registry_archive": {
+        "bytes": 160492,
+        "sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+      },
+      "registry_file_count": 91,
+      "registry_lib": {
+        "bytes": 14527,
+        "sha256": "87bed1dfddf867fd5a86bbb260e5e12e1a1d1586b4841c7456ead5c7611a4769"
+      },
+      "registry_tree_sha256": "5dd65d0ca7754f3c9ad7edc018bab53a7333abce4da2c451c985da83b535505c",
+      "target_kind": [
+        "lib"
+      ]
+    },
+    "zmij": {
+      "actual_link_edges": [
+        {
+          "edge": "build_script_build",
+          "fingerprint": {
+            "bytes": 324,
+            "sha256": "af0db3629f74115cd793d55e5389d86af739bc1cfd2cef93679925aeb8bab657"
+          },
+          "host": false,
+          "marker": {
+            "bytes": 16,
+            "sha256": "46207dce9b4d506d2827470b6fca2dd35ade661bde19cf9631c89884b22480ea"
+          }
+        }
+      ],
+      "artifact": {
+        "bytes": 652518,
+        "sha256": "7ca0d4a37e88314a866de7cce9ed7e2578229ba83d1ba16f92fe32e71c6cf4d8"
+      },
+      "dep_info": {
+        "bytes": 1812,
+        "sha256": "5d97ea91fe26072fab29095bea85240355acea073f864ca6b629add1eee78840"
+      },
+      "features": [],
+      "fingerprint": {
+        "bytes": 425,
+        "sha256": "ab76db17cfb73fb98b3a9a2c8e5f1a12e5c308cc54b00f51a8838b3e1058526f"
+      },
+      "package_id": "registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.21",
+      "registry_archive": {
+        "bytes": 26665,
+        "sha256": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa"
+      },
+      "registry_file_count": 18,
+      "registry_lib": {
+        "bytes": 47412,
+        "sha256": "d843c3c1c8a41a8cdaead2ee3a223a204bf2ed047c3f2892719248a0f10d9bef"
+      },
+      "registry_tree_sha256": "ab94ba224f102111ed7da026897024cf4da0880102308f638abcd0124555cf06",
+      "target_kind": [
+        "lib"
+      ]
+    }
+  },
+  "calls": [
+    {
+      "input": {
+        "bytes": 27378897,
+        "sha256": "61e6703122dcfe05cdd3c85fb81c0ae34577a7aa70cd8d6ee5ef151ed35fb1cd"
+      },
+      "output": {
+        "bytes": 10102336,
+        "sha256": "4cbd6747f5bfd8cd97685ce5b9c73ef349cc33e31e20d413553ae009ad6668e2"
+      }
+    },
+    {
+      "input": {
+        "bytes": 1494287,
+        "sha256": "2362bd5c209544b6273036fc5210d2058e673e06d119f5ed5eb23c99996959fd"
+      },
+      "output": {
+        "bytes": 144682,
+        "sha256": "4b7e479720a87c6ef451cc36f5205c7e40b7d188515f661a87da192d498f8213"
+      }
+    },
+    {
+      "input": {
+        "bytes": 8834349,
+        "sha256": "e0a5709c1c43582b8eb249b90b35f82bc1db8a2a168fb9e39ed841d2f5f2f6bf"
+      },
+      "output": {
+        "bytes": 2642839,
+        "sha256": "606a69b76f7817a58e92c1f50befdfe9f9321e83daaf471af11bee49705326e0"
+      }
+    },
+    {
+      "input": {
+        "bytes": 11169136,
+        "sha256": "db8c41489266637a4c858fdbacbd1a90b7a036a8bc2636b76384871e304e72be"
+      },
+      "output": {
+        "bytes": 2643149,
+        "sha256": "22ba715c64918d5bf7d31e30c3609b57f17b360232350e58028029edcd308d4d"
+      }
+    },
+    {
+      "input": {
+        "bytes": 5881125,
+        "sha256": "def11b43c9d635924b9784ea97eca6233a2fcd4934e9f30f04ae0821983193ea"
+      },
+      "output": {
+        "bytes": 4671666,
+        "sha256": "5c30e1368ae4443933104e17c1ffe9d291eab0187f5f2fbf2c1f28a422667679"
+      }
+    }
+  ],
+  "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+  "cargo_stderr": {
+    "bytes": 2977,
+    "sha256": "281bec3e4f24d6b5ff64c751aa4688a0b2a06a958e00364a8950066eacec9596"
+  },
+  "cargo_stdout": {
+    "bytes": 102841,
+    "sha256": "d065bc4e7630efaf97471fbe98a67c69f24593675a224f17765b5102be179d62"
+  },
+  "exact_adapter": {
+    "bytes": 1879,
+    "sha256": "a8750233ea93beae5dc86763970229cbf66027e7c1b55f67b9d1b82e2b65a9c3"
+  },
+  "historical_original_code_unchanged": true,
+  "original_probe": {
+    "bytes": 6552152,
+    "sha256": "d0a24a8ee8fd17ce4e10a0aa3ac27ca96458330a1e06f8d92647e9e619e7017f"
+  },
+  "original_visitor_extract": {
+    "bytes": 5712,
+    "sha256": "f5c678012c46fb9231e95f7441583a5b898bd0a25be2038fc3f47377cf94ddcd"
+  },
+  "production_activation": false,
+  "profile": {
+    "bytes": 11975,
+    "sha256": "0966a7610e90036080d2c6c1b7be0a3924495cfb8736fcc7492d50f81ab8ea52"
+  },
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "schema": "trnm.m09.tensor-header.original-serde157.actual.v1",
+  "workspace_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  }
+}

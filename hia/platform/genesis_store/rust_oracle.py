@@ -853,22 +853,50 @@ def safe_target(value, output, repository, bundle, isolated):
     return path
 
 
+def locked_serde_profile(lock_bytes):
+    """Select the immutable historical or current candidate from trusted lock bytes.
+
+    Report fields never choose a dependency profile.  Any different workspace
+    lock requires a new explicit qualification, rather than silently accepting
+    another version or reinterpreting historical evidence as current.
+    """
+    import hashlib
+    import tomllib
+    profiles = {
+        "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2":
+            ("historical-v1", "1.0.149", "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"),
+        "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae":
+            ("current-v2", "1.0.157", "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"),
+    }
+    need(type(lock_bytes) is bytes, "Expected trusted workspace Cargo.lock bytes")
+    profile = profiles.get(hashlib.sha256(lock_bytes).hexdigest())
+    need(profile is not None, "Unqualified workspace dependency lock")
+    role, version, checksum = profile
+    lock = tomllib.loads(lock_bytes.decode())
+    packages = [row for row in lock["package"] if row.get("name") == "serde_json"]
+    need(len(packages) == 1 and packages[0].get("version") == version
+         and packages[0].get("checksum") == checksum
+         and packages[0].get("source") == "registry+https://github.com/rust-lang/crates.io-index",
+         "Invalid locked serde package identity")
+    return role, packages[0]
+
+
 def capture_serde_graph(metadata, isolated, output):
     import io
     import tarfile
     import tomllib
     need(isinstance(metadata, dict) and isinstance(metadata.get("packages"), list)
          and isinstance(metadata.get("resolve"), dict), "Cargo metadata graph is missing")
+    _, selected_lock = locked_serde_profile(canonical_path(isolated, "trillionnium/Cargo.lock").read_bytes())
     packages = [row for row in metadata["packages"] if row.get("name") == "serde_json"]
-    need(len(packages) == 1 and packages[0].get("version") == "1.0.149",
+    need(len(packages) == 1 and packages[0].get("version") == selected_lock["version"],
          "The original locked serde_json package changed")
     package = packages[0]
     nodes = [row for row in metadata["resolve"].get("nodes", []) if row.get("id") == package["id"]]
     need(len(nodes) == 1 and {"default", "std"} <= set(nodes[0].get("features", [])),
          "The actual serde_json feature graph differs")
-    cargo_lock = tomllib.loads(canonical_path(isolated, "trillionnium/Cargo.lock").read_text())
-    locked = [row for row in cargo_lock["package"] if row.get("name") == "serde_json"]
-    need(len(locked) == 1 and locked[0].get("version") == "1.0.149"
+    locked = [selected_lock]
+    need(locked[0].get("version") == package.get("version")
          and locked[0].get("source") == package.get("source")
          and isinstance(package.get("source"), str) and package["source"].startswith("registry+"),
          "Serde package source differs from Cargo.lock")

@@ -1,0 +1,48 @@
+{
+  "active_ordinary_runtime_owner_changed": false,
+  "actual_direct_selfhost_artifacts": 8,
+  "actual_native_calls": 571,
+  "actual_native_tests": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 8,
+    "skipped": 0,
+    "wall_seconds": 199.239
+  },
+  "actual_standalone_native_tensor_families": 4,
+  "additive_native_foundation_row_required": false,
+  "current_profile_mutation_and_lock_mutation_controls": "refused",
+  "evidence_only_source_child": "838730c7859569cd116378aeee9060f521efb1ac",
+  "exact_current_profile_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+  "files": {
+    "native-current-parity.json": {
+      "bytes": 106148,
+      "sha256": "f79a5a35fd21c117c9f00aac10e39d5de4b73158080b7ad9b75af3108df930b7"
+    },
+    "ordinary-registry-oracle.json": {
+      "bytes": 13990,
+      "sha256": "05d6b0838701f701c30b5d9d52a9d6d2820c20728ebb0c8bd348a9e3a58b41d6"
+    }
+  },
+  "historical_source_custody": "10328 physically present tracked active source bytes individually verified against Git blobs; sparse unrelated paths not claimed",
+  "native_source_changed": false,
+  "old149_current157_exact_original_output_equal": true,
+  "old_current_public_fixture_input": {
+    "bytes": 27378897,
+    "sha256": "61e6703122dcfe05cdd3c85fb81c0ae34577a7aa70cd8d6ee5ef151ed35fb1cd"
+  },
+  "ordinary_original_current_registry_archive_and_full_source_trees_verified": 7,
+  "ordinary_original_current_registry_source_file_count": 276,
+  "original_historical_route_unchanged": true,
+  "original_output": {
+    "bytes": 10102336,
+    "sha256": "4cbd6747f5bfd8cd97685ce5b9c73ef349cc33e31e20d413553ae009ad6668e2"
+  },
+  "production_activation": false,
+  "schema": "trnm.m09.tensor-header.serde157.current-source-observation.v1",
+  "source_anchor": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "source_patch": {
+    "bytes": 29858,
+    "sha256": "4313d3632e0506076b24a5c2577aceb0303559296e1b3fb8668332d1bb24b35a"
+  }
+}

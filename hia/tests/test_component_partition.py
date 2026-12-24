@@ -3389,7 +3389,9 @@ class ComponentReadback(unittest.TestCase):
     def test_new_policy_helper_actual_bytes_are_bound_and_resealed_omissions_refuse(self):
         repository = Path(__file__).resolve().parents[2]
         names = ("scripts/ci/build_original_rust_core_policies.sh",
-                 "scripts/ci/build_original_rust_state_policies.sh")
+                 "scripts/ci/build_original_rust_state_policies.sh",
+                 "scripts/ci/build_original_rust_component_policies.sh",
+                 "scripts/ci/current_rust_policy_dependency_v2.py")
         live = ci.qualify.sources()
         bindings = {}
         for name in names:

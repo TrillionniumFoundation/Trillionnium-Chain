@@ -1,0 +1,5 @@
+# Node initialization source successor V9
+
+The exact immutable V8 source and native publications are independently verified from their published Git parent and complete physical source map. V9 updates only reviewed current source identities and produces the two real native initialization/directory artifacts with exact original machine archive bytes. Public receipts preserve only deterministic reviewed output locators; raw compiler receipts remain external.
+
+Current independent M04, M00/M05, M15 reserve-only, DA public crypto and schedule/auth static roles require genuine current locked source/artifact evidence. The current Worker pure Value parser has a separately bounded finite differential, but the old Worker selected owner/CLI source lock remains historically bound to the earlier dependency graph. It is retained as evidence only, not a current selected qualification. Current full PQ physical archival gate and ordinary full Node runtime remain open. No production, consensus authority, or retirement is accepted.

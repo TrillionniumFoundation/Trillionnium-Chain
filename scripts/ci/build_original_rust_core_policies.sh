@@ -7,16 +7,9 @@ cargo build --locked --manifest-path trillionnium/Cargo.toml -p trnm-protocol -p
 python3 - "$RUNNER_TEMP/original-rust-build.jsonl" "$RUNNER_TEMP" <<'PYCODE'
 import json, os, pathlib, subprocess, sys
 events = [json.loads(line) for line in pathlib.Path(sys.argv[1]).read_text().splitlines() if line.startswith('{')]
+from scripts.ci.current_rust_policy_dependency_v2 import admit_serde_artifact, admit_default_types
 serde = [row for row in events if row.get('reason') == 'compiler-artifact' and row['target']['name'] == 'serde_json']
-if len(serde) != 1:
-    raise SystemExit('one actual locked serde_json artifact required')
-if not serde[0]['package_id'].endswith('serde_json@1.0.149'):
-    raise SystemExit('unexpected serde_json package_id: ' + serde[0]['package_id'])
-if set(serde[0]['features']) != {'default', 'std'}:
-    raise SystemExit('unexpected serde_json features: ' + repr(serde[0]['features']))
-rlibs = [name for name in serde[0]['filenames'] if name.endswith('.rlib')]
-if len(rlibs) != 1:
-    raise SystemExit('one original serde_json rlib required')
+rlibs = [admit_serde_artifact(pathlib.Path.cwd(), serde)]
 sha2 = [row for row in events if row.get('reason') == 'compiler-artifact'
         and row['target']['name'] == 'sha2' and row['package_id'].endswith('sha2@0.10.9')]
 if len(sha2) != 1:
@@ -26,11 +19,7 @@ if len(sha2_rlibs) != 1:
     raise SystemExit('one original sha2 rlib required')
 types = [row for row in events if row.get('reason') == 'compiler-artifact'
          and row['target']['name'] == 'trnm_types']
-if len(types) != 1 or types[0]['features'] != []:
-    raise SystemExit('one unchanged original trnm-types dependency profile required')
-types_rlibs = [name for name in types[0]['filenames'] if name.endswith('.rlib')]
-if len(types_rlibs) != 1:
-    raise SystemExit('one original trnm-types rlib required')
+types_rlibs = [admit_default_types(pathlib.Path.cwd(), types)]
 with open(os.environ['GITHUB_ENV'], 'a') as out:
     out.write('HIA_CONTROL_PLANE_SHA2=' + sha2_rlibs[0] + '\n')
     out.write('TRNM_HIA_RUST_TYPES_RLIB=' + types_rlibs[0] + '\n')

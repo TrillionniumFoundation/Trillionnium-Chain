@@ -267,7 +267,7 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIs(before['tests_executed_by_identity_check'], False)
         # Explicitly synthetic final-consumer inputs, not project evidence.
         (out / 'lifetime-current.json').write_text(json.dumps({
-            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION5',
+            'schema': 'TRNM-W1-LIFETIME-CURRENT-OBSERVATION6',
             'status': 'CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD',
             'previous_store_transition': {'current': {'bytes': 403945,
                          'git_blob': 'efcc0e603583556eabb3879375307c9b2235afb7',
@@ -451,43 +451,36 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                      'git_blob': 'baa0c33724cd74ac86e7b3553f5ed57683d09753',
                                                      'sha256': '4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b'},
                                          'default_bridge_activation': False,
-                                         'exact_byte_edits': [{'after': '# Optional independent signing '
-                                                                        'adapter and differential verification '
-                                                                        'source.\n'
-                                                                        '# The canonical verifier is always '
-                                                                        'RustCrypto; this never enables '
-                                                                        'fallback.\n'
+                                         'exact_byte_edits': [{'after': '# Optional independent signing adapter and '
+                                                                        'differential verification source.\n'
+                                                                        '# The canonical verifier is always RustCrypto; '
+                                                                        'this never enables fallback.\n'
                                                                         'pq-native-openssl = ["dep:openssl"]\n'
-                                                                        '# Explicit offline second '
-                                                                        'verification; no change to the '
-                                                                        'canonical verifier.\n'
+                                                                        '# Explicit offline second verification; no '
+                                                                        'change to the canonical verifier.\n'
                                                                         'hia-pq-public-verify-native = '
                                                                         '["dep:trnm-pq-public-verify-bridge", '
                                                                         '"trnm-pq-public-verify-bridge/selfhost-linux-x64-v1"]\n'
                                                                         '\n'
                                                                         '[dependencies]\n'
-                                                                        'trnm-pq-public-verify-bridge = { '
-                                                                        'version = "=0.1.0", path = '
-                                                                        '"../trnm-pq-public-verify-bridge", '
-                                                                        'optional = true }\n'
-                                                                        'trnm-w1-tile-bridge = { version = '
+                                                                        'trnm-pq-public-verify-bridge = { version = '
                                                                         '"=0.1.0", path = '
-                                                                        '"../trnm-w1-tile-bridge", optional = '
+                                                                        '"../trnm-pq-public-verify-bridge", optional = '
+                                                                        'true }\n'
+                                                                        'trnm-w1-tile-bridge = { version = "=0.1.0", '
+                                                                        'path = "../trnm-w1-tile-bridge", optional = '
                                                                         'true }\n'
                                                                         'anyhow = "1"\n'
                                                                         'sha2 = "0.10"\n',
-                                                               'before': '# Optional independent signing '
-                                                                         'adapter and differential '
-                                                                         'verification source.\n'
-                                                                         '# The canonical verifier is always '
-                                                                         'RustCrypto; this never enables '
-                                                                         'fallback.\n'
+                                                               'before': '# Optional independent signing adapter and '
+                                                                         'differential verification source.\n'
+                                                                         '# The canonical verifier is always RustCrypto; '
+                                                                         'this never enables fallback.\n'
                                                                          'pq-native-openssl = ["dep:openssl"]\n'
                                                                          '\n'
                                                                          '[dependencies]\n'
-                                                                         'trnm-w1-tile-bridge = { version = '
-                                                                         '"=0.1.0", path = '
-                                                                         '"../trnm-w1-tile-bridge", optional = '
+                                                                         'trnm-w1-tile-bridge = { version = "=0.1.0", '
+                                                                         'path = "../trnm-w1-tile-bridge", optional = '
                                                                          'true }\n'
                                                                          'anyhow = "1"\n'
                                                                          'sha2 = "0.10"\n'}],
@@ -499,22 +492,65 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                          'prior_observation_is_current_acceptance': False,
                                          'schema': 'TRNM-W1-LIFETIME-CURRENT-CRYPTO-CARGO-TRANSITION1'},
              'current': {'bytes': 42774,
-                         'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
+                         'git_blob': '6427d6a15c34747ca49768ef271b6fd102e67e4f',
                          'previous_published_commit': 'b4d12adcfa597690113671e8f98801c07704645f',
                          'scope': 'V8_CURRENT_SELECTED_SOURCE_OBSERVATION_ONLY',
-                         'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
-             'exact_byte_edits': [],
-             'exact_package_version_transition': None,
+                         'sha256': '7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae'},
+             'exact_byte_edits': [{'after': '[[package]]\n'
+                                            'name = "serde_json"\n'
+                                            'version = "1.0.157"\n'
+                                            'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                                            'checksum = '
+                                            '"debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"\n'
+                                            'dependencies = [\n'
+                                            ' "itoa",\n'
+                                            ' "memchr",\n'
+                                            ' "serde",\n'
+                                            ' "serde_core",\n'
+                                            ' "zmij",\n'
+                                            ']\n',
+                                   'before': '[[package]]\n'
+                                             'name = "serde_json"\n'
+                                             'version = "1.0.149"\n'
+                                             'source = "registry+https://github.com/rust-lang/crates.io-index"\n'
+                                             'checksum = '
+                                             '"83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"\n'
+                                             'dependencies = [\n'
+                                             ' "itoa",\n'
+                                             ' "memchr",\n'
+                                             ' "serde",\n'
+                                             ' "serde_core",\n'
+                                             ' "zmij",\n'
+                                             ']\n'}],
+             'exact_package_version_transition': {'current': {'checksum': 'debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc',
+                                                              'dependencies': ['itoa',
+                                                                               'memchr',
+                                                                               'serde',
+                                                                               'serde_core',
+                                                                               'zmij'],
+                                                              'name': 'serde_json',
+                                                              'source': 'registry+https://github.com/rust-lang/crates.io-index',
+                                                              'version': '1.0.157'},
+                                                  'package': 'serde_json',
+                                                  'previous': {'checksum': '83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86',
+                                                               'dependencies': ['itoa',
+                                                                                'memchr',
+                                                                                'serde',
+                                                                                'serde_core',
+                                                                                'zmij'],
+                                                               'name': 'serde_json',
+                                                               'source': 'registry+https://github.com/rust-lang/crates.io-index',
+                                                               'version': '1.0.149'}},
              'path': 'trillionnium/Cargo.lock',
              'previous': {'bytes': 42774,
                           'fixture': 'tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock',
                           'git_blob': 'd48cfec61085e31989fe9198e8e013182d430e03',
                           'historical_commit': 'd0d9d686315dc8e34ecb1440b63794c990d36ac1',
                           'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'},
-             'previous_lock_transition_sha256': '53ff8937241e02cddfcc31429b95f35cb86dd2d5dd68842985553a602a50e0db',
-             'previous_reader_sha256': '3a7d53175c0bcfa9df0fae54882c22b047c83e54e4a0d7a348256deb8c8d2b46',
+             'previous_lock_transition_sha256': '82714bf4ac6735397d0a6ddccfee01acd61f523a8118d330c61d0de5ccc82205',
+             'previous_reader_sha256': 'f8770b4d8838e961f113b6cffdd93aac0fd846dd37cc186131fce25f418aab10',
              'prior_observation_is_current_acceptance': False,
-             'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION5',
+             'schema': 'TRNM-W1-LIFETIME-CURRENT-LOCK-TRANSITION6',
              'store_transition': {'current': {'bytes': 405273,
                                               'git_blob': 'f9717da87e7323b6be119c8a4886aaf43c9a6c46',
                                               'sha256': '46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85'},
@@ -523,15 +559,14 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                                  '        ) -> '
                                                                  "Result<Option<native_authenticated::PostWriteReadback<'db>>>,\n"
                                                                  '    ) -> Result<()> {\n'
-                                                                 "        // Retain the original wrapper's "
-                                                                 'exact ReorgStep selection, including\n'
-                                                                 '        // test-only callers. The fast '
-                                                                 'append opts in separately below.\n'
+                                                                 "        // Retain the original wrapper's exact "
+                                                                 'ReorgStep selection, including\n'
+                                                                 '        // test-only callers. The fast append opts in '
+                                                                 'separately below.\n'
                                                                  '        let reuse_legacy_pure_root =\n'
                                                                  '            matches!(commit_site, '
                                                                  'native_authenticated::SqlCommitSite::ReorgStep);\n'
-                                                                 '        '
-                                                                 'self.atomic_with_readback_with_root_reuse(\n'
+                                                                 '        self.atomic_with_readback_with_root_reuse(\n'
                                                                  '            progress,\n'
                                                                  '            commit_site,\n'
                                                                  '            reuse_legacy_pure_root,\n'
@@ -539,11 +574,9 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                                  '        )\n'
                                                                  '    }\n'
                                                                  '\n'
-                                                                 '    fn '
-                                                                 "atomic_with_readback_with_root_reuse<'db>(\n"
+                                                                 "    fn atomic_with_readback_with_root_reuse<'db>(\n"
                                                                  "        &'db self,\n"
-                                                                 '        progress: &mut dyn FnMut() -> '
-                                                                 'Result<()>,\n'
+                                                                 '        progress: &mut dyn FnMut() -> Result<()>,\n'
                                                                  '        commit_site: '
                                                                  'native_authenticated::SqlCommitSite,\n'
                                                                  '        reuse_legacy_pure_root: bool,\n'
@@ -570,20 +603,18 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                        {'after': '                            '
                                                                  '.observe(native_authenticated::HistoryStage::ReadActive)\n'
                                                                  '                    });\n'
-                                                                 '                let reorg = '
-                                                                 'matches!(commit_site, '
+                                                                 '                let reorg = matches!(commit_site, '
                                                                  'native_authenticated::SqlCommitSite::ReorgStep);\n'
-                                                                 '                // The explicit append/reorg '
-                                                                 'callers have already calculated\n'
-                                                                 '                // checked State arithmetic. '
-                                                                 'Reuse only the existing bounded\n'
-                                                                 '                // pure relation: the tail '
-                                                                 'still reads every fresh SQL row,\n'
-                                                                 '                // validates continuity, '
-                                                                 'compares the current record root and\n'
-                                                                 '                // checks '
-                                                                 'ancestry/generation at their original '
-                                                                 'boundaries.\n'
+                                                                 '                // The explicit append/reorg callers '
+                                                                 'have already calculated\n'
+                                                                 '                // checked State arithmetic. Reuse '
+                                                                 'only the existing bounded\n'
+                                                                 '                // pure relation: the tail still reads '
+                                                                 'every fresh SQL row,\n'
+                                                                 '                // validates continuity, compares the '
+                                                                 'current record root and\n'
+                                                                 '                // checks ancestry/generation at their '
+                                                                 'original boundaries.\n'
                                                                  '                let arithmetic = '
                                                                  'reuse_legacy_pure_root\n'
                                                                  '                    .then(|| '
@@ -594,8 +625,7 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                         'before': '                            '
                                                                   '.observe(native_authenticated::HistoryStage::ReadActive)\n'
                                                                   '                    });\n'
-                                                                  '                let reorg = '
-                                                                  'matches!(commit_site, '
+                                                                  '                let reorg = matches!(commit_site, '
                                                                   'native_authenticated::SqlCommitSite::ReorgStep);\n'
                                                                   '                let arithmetic = reorg\n'
                                                                   '                    .then(|| '
@@ -603,8 +633,7 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                                   '                    .flatten();\n'
                                                                   '                '
                                                                   'self.check_active_before_commit_with_root_role(\n'},
-                                                       {'after': '            let prior = '
-                                                                 'self.cached_parent(old)?;\n'
+                                                       {'after': '            let prior = self.cached_parent(old)?;\n'
                                                                  '            progress()?;\n'
                                                                  '            let mut staged = None;\n'
                                                                  '            '
@@ -613,30 +642,25 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                                  '                '
                                                                  'native_authenticated::SqlCommitSite::Atomic,\n'
                                                                  '                true,\n'
-                                                                 '                |progress, original_owner| '
-                                                                 '{\n'
+                                                                 '                |progress, original_owner| {\n'
                                                                  '                    '
-                                                                 'self.apply_delta_with_progress(target, slot, '
-                                                                 'false, progress)?;\n'
+                                                                 'self.apply_delta_with_progress(target, slot, false, '
+                                                                 'progress)?;\n'
                                                                  '                    let state = '
-                                                                 'self.slot_state_with_progress(slot, '
-                                                                 'progress)?;\n',
-                                                        'before': '            let prior = '
-                                                                  'self.cached_parent(old)?;\n'
+                                                                 'self.slot_state_with_progress(slot, progress)?;\n',
+                                                        'before': '            let prior = self.cached_parent(old)?;\n'
                                                                   '            progress()?;\n'
                                                                   '            let mut staged = None;\n'
                                                                   '            self.atomic_with_readback(\n'
                                                                   '                progress,\n'
                                                                   '                '
                                                                   'native_authenticated::SqlCommitSite::Atomic,\n'
-                                                                  '                |progress, original_owner| '
-                                                                  '{\n'
+                                                                  '                |progress, original_owner| {\n'
                                                                   '                    '
-                                                                  'self.apply_delta_with_progress(target, '
-                                                                  'slot, false, progress)?;\n'
+                                                                  'self.apply_delta_with_progress(target, slot, false, '
+                                                                  'progress)?;\n'
                                                                   '                    let state = '
-                                                                  'self.slot_state_with_progress(slot, '
-                                                                  'progress)?;\n'}],
+                                                                  'self.slot_state_with_progress(slot, progress)?;\n'}],
                                   'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
                                   'previous': {'bytes': 403945,
                                                'fixture': 'config/pon/pq128-v5-historical-event-source-fixture/store.rs.gz',
@@ -646,10 +670,10 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
                                                'sha256': 'ee9fa2d36ce33021803888625154079550634a7ba528c055547db1474d8ab4eb'},
                                   'prior_observation_is_current_acceptance': False,
                                   'schema': 'TRNM-W1-LIFETIME-CURRENT-STORE-TRANSITION3'}},
-            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v5.json',
-                                         'sha256': '82714bf4ac6735397d0a6ddccfee01acd61f523a8118d330c61d0de5ccc82205'},
+            'lock_transition_contract': {'path': 'config/pon/w1-lifetime-current-lock-transition-v6.json',
+                                         'sha256': '16506dd6b9dd876134f83b1ee89153db33e5069c4b9a70998e6354636982ad23'},
             'selected_source_survey': {'sources': [{'path': 'trillionnium/Cargo.lock', 'bytes': '42774',
-                    'sha256': '1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2'}, {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
+                    'sha256': '7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae'}, {'path': 'trillionnium/crates/trnm-pon-node/src/store.rs',
                     'bytes': '405273', 'sha256': '46b7f87cd3e5e0dff021aaa48fa9f328ce8cda5c68e774e51c7099cfef156a85'}, {'path': 'trillionnium/crates/trnm-crypto-primitives/Cargo.toml', 'bytes': '1475', 'sha256': '4fca192b152328f744bb7292ec53d5e6f37b9298d291e0d56b3c9d5c96fa5c8b'}]},
             'qualification': {'production_activation': False, 'consensus_admission': False,
                 'whole_chain_post_quantum_qualified': False, 'actual_lifetime_failure_bound': None,
@@ -872,7 +896,8 @@ class CurrentClosureWorkflowCompletionTests(unittest.TestCase):
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v3.py', current)
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v4.py', current)
         self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v5.py', current)
-        self.assertIn('python3 scripts/w1_lifetime_current_observation_v5.py --input', current)
+        self.assertIn('python3 scripts/ci/test_w1_lifetime_current_observation_v6.py', current)
+        self.assertIn('python3 scripts/w1_lifetime_current_observation_v6.py --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_current_observation_v3.py --input', current)
         self.assertNotIn('python3 scripts/w1_lifetime_current_observation.py --input', current)
         self.assertIn('python3 tests/fixtures/w1-lifetime-historical-7150/ledger.py --root . --input', current)

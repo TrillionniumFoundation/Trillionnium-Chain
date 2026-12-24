@@ -5,6 +5,167 @@
     "sha256": "143c65f248708c024288872e8cfe7e99094eaf59a294f3357cefea0fd1557b34"
   },
   "caller_extensions": {
+    "worker-agent/journal-stream-validate": [
+      "hia/qualification/worker-journal-stream-current-serde157-v9-dot/observation.json"
+    ],
+    "consensus/work-schedule-profile": [
+      "hia/qualification/schedule-auth-current-serde157-v9-dot/observation.json"
+    ],
+    "data-availability/cell-tensor-header-json": [
+      "hia/tests/tensor_header_json_original_serde157.py",
+      "hia/tests/fixtures/tensor_header_json_original_serde157_v1.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/observation.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/native-current-parity.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/ordinary-registry-oracle.json"
+    ],
+    "data-availability/cell-tensor-header-json-wide": [
+      "hia/tests/tensor_header_json_original_serde157.py",
+      "hia/tests/fixtures/tensor_header_json_original_serde157_v1.json",
+      "hia/tests/test_da_cell_tensor_header_json.py",
+      "hia/artifacts/m09-tensor-header-serde157-v1/observation.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/native-current-parity.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/ordinary-registry-oracle.json"
+    ],
+    "data-availability/cell-tensor-header-metadata": [
+      "hia/tests/tensor_header_json_original_serde157.py",
+      "hia/tests/fixtures/tensor_header_json_original_serde157_v1.json",
+      "hia/tests/test_da_cell_tensor_header_json.py",
+      "hia/artifacts/m09-tensor-header-serde157-v1/observation.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/native-current-parity.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/ordinary-registry-oracle.json"
+    ],
+    "data-availability/cell-tensor-header-spans": [
+      "hia/tests/tensor_header_json_original_serde157.py",
+      "hia/tests/fixtures/tensor_header_json_original_serde157_v1.json",
+      "hia/tests/test_da_cell_tensor_header_json.py",
+      "hia/artifacts/m09-tensor-header-serde157-v1/observation.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/native-current-parity.json",
+      "hia/artifacts/m09-tensor-header-serde157-v1/ordinary-registry-oracle.json"
+    ],
+    "state/integer-model-material": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "state/integer-model-select": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "state/integer-model-project": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "state/integer-model-load": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "state/integer-model-sealed-descriptor": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "platform/integer-model-handoff": [
+      "hia/qualification/m06-m09-current-oracle-provisioning-v9-dot/observation.json",
+      "hia/qualification/m06-model-current-serde157-v9-dot/observation.json"
+    ],
+    "state/integer-training-backward": [
+      "hia/tests/cell_original_source_v2.py",
+      "hia/tests/test_cell_original_source_v2.py",
+      "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
+    ],
+    "state/integer-training-batch-update": [
+      "hia/tests/cell_original_source_v2.py",
+      "hia/tests/test_cell_original_source_v2.py",
+      "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
+    ],
+    "state/cell-held-rows": [
+      "hia/tests/cell_original_source_v2.py",
+      "hia/tests/test_cell_original_source_v2.py",
+      "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
+    ],
+    "model/cell-training-coordinate": [
+      "hia/tests/cell_original_source_v2.py",
+      "hia/tests/test_cell_original_source_v2.py",
+      "hia/qualification/cell-historical-current-context-v9-dot/observation.json"
+    ],
+    "platform/execution-state": [
+      "hia/tests/test_execution_serde_lock_profiles.py",
+      "hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/execution-prepare": [
+      "hia/tests/test_execution_serde_lock_profiles.py",
+      "hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/execution-batch": [
+      "hia/tests/test_execution_serde_lock_profiles.py",
+      "hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/mempool-node": [
+      "hia/tests/test_execution_serde_lock_profiles.py",
+      "hia/qualification/execution-batch-node-pool-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/genesis-store": [
+      "hia/tests/test_genesis_node_serde_lock_profiles.py",
+      "hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/typed-store": [
+      "hia/tests/test_genesis_node_serde_lock_profiles.py",
+      "hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/continuity-store": [
+      "hia/tests/test_genesis_node_serde_lock_profiles.py",
+      "hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json"
+    ],
+    "platform/transport-request-caller": [
+      "hia/tests/test_genesis_node_serde_lock_profiles.py",
+      "hia/qualification/genesis-typed-continuity-transport-serde-lock-routing-20261224/observation.json"
+    ],
+    "node/native-delta-row": [
+      "hia/tests/node_history_binding_current_scope_v2.py",
+      "hia/tests/test_node_history_binding_current_scope_v2.py",
+      "hia/tests/test_node_history_native_delta_row_current_v2.py",
+      "hia/tools/node_history_binding_current_route_v2.py",
+      "hia/qualification/m15-public-binding-current-serde157-dot/observation.json"
+    ],
+    "release-bundle/m15-protected-owner-binding": [
+      "hia/tests/node_history_binding_current_scope_v2.py",
+      "hia/tests/test_m15_protected_owner_binding_current_v2.py",
+      "hia/tools/node_history_binding_current_route_v2.py",
+      "hia/qualification/m15-public-binding-current-serde157-dot/observation.json"
+    ],
+    "platform/node-authenticated-ingress": [
+      "hia/platform/node_authenticated_ingress/ready_current_dependency_v2.py",
+      "hia/platform/node_authenticated_ingress/ready_v2.py",
+      "hia/qualification/schedule-auth-current-serde157-v9-dot/observation.json"
+    ],
+    "node/resource-snapshot-projection": [
+      "hia/tests/node_resource_snapshot_live_pair_current_v2.py",
+      "hia/tests/test_node_resource_snapshot_fold_live_pair_current_v2.py",
+      "hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/observation.json",
+      "hia/tests/fixtures/node_resource_snapshot_fold_v2_historical_public_sources.tar.xz",
+      "hia/tests/node_resource_snapshot_fold_historical_current_v2.py",
+      "hia/tests/test_node_resource_snapshot_historical_source_v2.py",
+      "hia/qualification/node-resource-snapshot-live-pair-current-v9-dot/historical-projection-observation.json"
+    ],
+    "oracle/values": [
+      "hia/tests/test_oracle_current_v2.py",
+      "hia/tests/oracle_native_current_v2.py",
+      "hia/tools/oracle_current_scope_v2.py",
+      "hia/tests/test_oracle_current_scope_v2.py",
+      "hia/qualification/oracle-current-serde157-v9-dot/observation.json"
+    ],
+    "oracle/serde-json": [
+      "hia/tests/test_oracle_current_v2.py",
+      "hia/tests/oracle_native_current_v2.py",
+      "hia/tools/oracle_current_scope_v2.py",
+      "hia/tests/test_oracle_current_scope_v2.py",
+      "hia/qualification/oracle-current-serde157-v9-dot/observation.json"
+    ],
+    "mempool/local-pool-policy": [
+      "hia/tests/m05_local_pool_policy_current_v2.py",
+      "hia/tests/oracles/m05-local-pool-policy-lock-current-v2.json",
+      "hia/tools/oracle_current_scope_v2.py",
+      "hia/tests/test_oracle_current_scope_v2.py",
+      "hia/qualification/m05-local-policy-current-serde157-v9-dot/observation.json"
+    ],
     "platform/sqlite-node-init-marker-encode": [
       "hia/platform/node_init_io_v1/static_build.py",
       "hia/platform/node_init_io_v1/install_publication.py",
@@ -584,7 +745,8 @@
       "hia/platform/pq_public_verify_caller_v1/manifest-source-rebinding.json",
       "hia/platform/pq_combined_caller_v7/README.md",
       "hia/platform/pq_combined_caller_v7/qualification.json",
-      "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json"
+      "hia/qualification/da-pq-wave12-combined-c6cc-dot/report.json",
+      "hia/qualification/da-public-crypto-current-serde157-v9-dot/observation.json"
     ]
   },
   "native_foundations": [
@@ -3605,6 +3767,21 @@
         "hia/qualification/worker-journal-wave14-combined-b4d12-dot/report.json"
       ],
       "scope": "Import-free exact ordinary raw journal empty-or-final-LF predicate from the retained HIA framing branch. Native optional selection precedes unchanged Rust UTF-8 and record-count checks, after unchanged metadata/read byte limits; typed JSON, locks, filesystem, ownership, error ordering and default/feature-only Rust remain unchanged. Actual ordinary and independent native corpus qualification only, no whole Worker/Node, cross-target, production or retirement acceptance.",
+      "node_integration_complete": false,
+      "retirement_accepted": false
+    },
+    {
+      "id": "platform/worker-journal-value-serde157-current-v2",
+      "sources": [
+        "hia/src/worker_agent/journal_value_validate_current_v2.hepta",
+        "hia/platform/worker_journal_value_validate_current_v2/composed.hepta"
+      ],
+      "tests": [
+        "hia/platform/worker_journal_value_validate_current_v2/compose.py",
+        "hia/tests/test_worker_journal_value_validate_current_v2.py",
+        "hia/qualification/worker-journal-value-serde157-current-v2/observation.json"
+      ],
+      "scope": "Versioned compatibility of the pure Worker journal Value validator with pinned serde_json 1.0.157 default/std. Actual seven-test Direct/Selfhost benign corpus preserves exact admission, error reason/category and decoded-string suffix position semantics; deterministic composed source retains exact original component registry and historical 1.0.149 source/receipt. Only this pure parser qualification is asserted; no selected owner integration, whole Worker/Node/chain, cross-target, production activation or retirement acceptance.",
       "node_integration_complete": false,
       "retirement_accepted": false
     }

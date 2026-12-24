@@ -1,0 +1,215 @@
+{
+  "actual_commands": [
+    {
+      "actual_summaries": [
+        [
+          "FAILED",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "label": "inactive-history-page",
+      "returncode": 101,
+      "seconds": 4.228920616209507,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1035,
+        "sha256": "dc73f044f817b4e43af96e8b66a35593e99e3be5a733caa6f944d74e117dba49"
+      },
+      "timed_out": false
+    },
+    {
+      "actual_summaries": [
+        [
+          "ok",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "label": "guarded-npq6-restart",
+      "returncode": 0,
+      "seconds": 7.088027765974402,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36574,
+        "sha256": "fa8cd4b8172809092cc502741d316d47d9ddb796402f3514265beef3d7eeca44"
+      },
+      "timed_out": false
+    },
+    {
+      "actual_summaries": [
+        [
+          "ok",
+          "1",
+          "0",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "label": "resource-cas-witness",
+      "returncode": 0,
+      "seconds": 25.749455014243722,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 181710,
+        "sha256": "402678580fb97354190d5144b05b1a90fa5af3b836c77930c25c6c08e7de19a1"
+      },
+      "timed_out": false
+    }
+  ],
+  "actual_distinct_physical_temp_volume_verified": true,
+  "actual_original_unit_elf": {
+    "bytes": 669440528,
+    "sha256": "134d6d35f20b5c6c479dd4c818ca8846598b6fa59d45f3d1d88e333ad5b9e9ce"
+  },
+  "actual_outcomes": {
+    "guarded-npq6-restart": "PASS_EXACT_ORIGINAL_CASE",
+    "inactive-history-page": "FAIL_OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH (first original diagnostic getter, no completed page rows)",
+    "resource-cas-witness": "PASS_EXACT_ORIGINAL_CASE"
+  },
+  "actual_relevant_original_source": {
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "identity": {
+        "bytes": 232120,
+        "sha256": "661e69aeb334ee31089b9191c2f68cc3ea50cdabfc03f6f6f65de856ef15bdf4"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
+      "identity": {
+        "bytes": 27612,
+        "sha256": "79c092cfd3cddec2c72553619669df5e13208e69f4e6bbead016f4d3571cf884"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "identity": {
+        "bytes": 446331,
+        "sha256": "9b8abe32fa33e4144b4330e146877518d410941f0c8ba333516245e46a09733a"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": {
+      "identity": {
+        "bytes": 55792,
+        "sha256": "ae673ce5027eb5a1780ff85680d151a4a599ccd60a4c4bfdb184a59544c80f2e"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs": {
+      "identity": {
+        "bytes": 120278,
+        "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs": {
+      "identity": {
+        "bytes": 43883,
+        "sha256": "eed0decefc5b72224264abcab41aad0c38c73aadf0bede057c5268e65e5c5997"
+      },
+      "mode": 384
+    }
+  },
+  "actual_service_commit_phase_observations": [
+    {
+      "thread_cpu_ns": 1007251,
+      "wall_ns": 14550689
+    },
+    {
+      "thread_cpu_ns": 1260578,
+      "wall_ns": 31152925
+    },
+    {
+      "thread_cpu_ns": 860145,
+      "wall_ns": 32576716
+    },
+    {
+      "thread_cpu_ns": 1048936,
+      "wall_ns": 24046079
+    },
+    {
+      "thread_cpu_ns": 1265450,
+      "wall_ns": 19690819
+    },
+    {
+      "thread_cpu_ns": 1211594,
+      "wall_ns": 111957992
+    },
+    {
+      "thread_cpu_ns": 833412,
+      "wall_ns": 21586034
+    },
+    {
+      "thread_cpu_ns": 754818,
+      "wall_ns": 39455505
+    },
+    {
+      "thread_cpu_ns": 1204592,
+      "wall_ns": 15901395
+    },
+    {
+      "thread_cpu_ns": 1299333,
+      "wall_ns": 22879455
+    }
+  ],
+  "actual_short_private_temp_path_bytes": 10,
+  "actual_source_elf_interval_unchanged": true,
+  "actual_success_case_nested_local_phases": [
+    {
+      "phase": "request_sign_including_self_verify",
+      "thread_cpu_ns": 91131055,
+      "wall_ns": 92144039
+    },
+    {
+      "phase": "transport",
+      "thread_cpu_ns": 1790372,
+      "wall_ns": 85574449
+    },
+    {
+      "phase": "current",
+      "thread_cpu_ns": 38885263,
+      "wall_ns": 56150187
+    },
+    {
+      "phase": "advance_cas",
+      "thread_cpu_ns": 62126995,
+      "wall_ns": 129797725
+    },
+    {
+      "phase": "local_commit",
+      "thread_cpu_ns": 687719,
+      "wall_ns": 5309491
+    }
+  ],
+  "comparison_same_home_raw_result": {
+    "bytes": 5012,
+    "sha256": "65f5a66ae0ae12daea339e4d31706880111ba67a3f0d12f138c97070b3c8efdd"
+  },
+  "interpretation": "Both original selected PQ cases fail on same-home short temp but pass on distinct physical volume without changing feature, ELF, guard or authority. Service commit wall exceeds CPU substantially; volume sensitivity observed, sole causation not proven. Inactive-page unclean epoch remains failed on both volumes.",
+  "production_activation": false,
+  "raw_actual_result": {
+    "bytes": 5042,
+    "sha256": "c6a23e246023e92c6e559bf95ea701daa390f40f37444d4b2fa5c771a551a0df"
+  },
+  "schema": "trnm.node.v3.original-selected-three-focused-alternate-volume-actual-observation.v1",
+  "scope": "Same exact original selected libtest ELF, same original features/guards/authority and three exact prior failed cases, distinct alternate physical temp filesystem validated, short private TMPDIR. Condition-specific comparison only; original same-home and full selected failures retained, current V8 runtime separate. No held fixture retrieval, no optional provider selected.",
+  "unchanged_original_witness_exchange_ms": 250,
+  "whole_node_qualified": false
+}

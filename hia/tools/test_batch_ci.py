@@ -356,7 +356,7 @@ class EvidenceControls(unittest.TestCase):
         report = HELPER.safe.load(ARGUMENTS.original, "report.json")
         captured = ARGUMENTS.original / HELPER.SNAPSHOT
         accept("complete-captured-locked-registry", lambda: HELPER.check_captured_registry(
-            captured, report["serde_json_source"]))
+            captured, report["serde_json_source"], ARGUMENTS.repository))
         for name, mutate in [
             ("archive-digest", lambda s: s["registry_archive"].update(sha256="0" * 64)),
             ("empty-source-map", lambda s: s.update(archive_source_files={})),
@@ -367,7 +367,7 @@ class EvidenceControls(unittest.TestCase):
             changed = copy.deepcopy(report["serde_json_source"])
             mutate(changed)
             refuse("captured-registry-" + name, lambda changed=changed:
-                   HELPER.check_captured_registry(captured, changed))
+                   HELPER.check_captured_registry(captured, changed, ARGUMENTS.repository))
         raw, sources = HELPER.expected_adaptation(
             ARGUMENTS.repository, ARGUMENTS.profile, report["original_sources"])
         store = raw[HELPER.oracle.STORE]

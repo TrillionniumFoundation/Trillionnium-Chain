@@ -1,0 +1,70 @@
+{
+  "build_roles": {
+    "trillionnium/crates/trnm-data-availability/build.rs": {
+      "historical_git_blob": "b2ae2b0c07c33da62499fca9a429d86bdb9c12f0",
+      "historical_source": {
+        "bytes": 12773,
+        "sha256": "f137a1c33825dd0517ffa7098281c9f4c8d8a1557add23ef9d1e5315a218d8c8"
+      },
+      "nonlock_pin_rows": 29
+    },
+    "trillionnium/crates/trnm-pq-public-verify-bridge/build.rs": {
+      "historical_git_blob": "df994ba42fb0340acbdb10c6a6a65b31e7a75fa9",
+      "historical_source": {
+        "bytes": 6490,
+        "sha256": "0ca095fbd01fbef6c4d67bba37d50e3967fd1ed475e0725e8dfb597678a9b605"
+      },
+      "nonlock_pin_rows": 20
+    }
+  },
+  "current_lock": {
+    "bytes": 42774,
+    "path": "trillionnium/Cargo.lock",
+    "serde_json": {
+      "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+      "dependencies": [
+        "itoa",
+        "memchr",
+        "serde",
+        "serde_core",
+        "zmij"
+      ],
+      "name": "serde_json",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.157"
+    },
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "historical_lock": {
+    "bytes": 42774,
+    "path": "tests/fixtures/w1-lifetime-current-v4-lock-d0d9/Cargo.lock",
+    "serde_json": {
+      "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+      "dependencies": [
+        "itoa",
+        "memchr",
+        "serde",
+        "serde_core",
+        "zmij"
+      ],
+      "name": "serde_json",
+      "source": "registry+https://github.com/rust-lang/crates.io-index",
+      "version": "1.0.149"
+    },
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "historical_parent": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "other_package_rows_unchanged": true,
+  "public_native_archive_identity_retained": {
+    "signature": {
+      "bytes": 125204,
+      "sha256": "b4311a673d47ca6b6383dec282d086172a74a1ee2498a778029a6f5b1641a7e4"
+    },
+    "spki": {
+      "bytes": 186180,
+      "sha256": "e4fbee7fb578cf9a120b20280f1c28dd135356ea6abc9035425bdd8200c4d1a3"
+    }
+  },
+  "qualification": null,
+  "schema": "trnm.da-public-crypto-lock-transition.v2"
+}

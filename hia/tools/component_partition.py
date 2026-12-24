@@ -10,7 +10,8 @@ import unittest
 GROUPS = ("general", "crypto-types", "state-root", "oracle", "ml-dsa", "research")
 RESEARCH_MODULE_PREFIX = "hia.tests.test_research_"
 ROOT_TEST_MODULE = "hia.tests.test_state_root_adversarial."
-ORACLE_MODULES = ("hia.tests.test_oracle.", "hia.tests.test_oracle_preflight.")
+ORACLE_MODULES = ("hia.tests.test_oracle.", "hia.tests.test_oracle_preflight.",
+                  "hia.tests.test_oracle_current_v2.")
 ML_DSA_MODULES = ("hia.tests.test_ml_dsa.", "hia.tests.test_ml_dsa_qualification.",
                   "hia.tests.test_pq_content_checked.",
                   "hia.tests.test_pq_tuf.",
@@ -412,6 +413,22 @@ def group_for(identifier, plan=LEGACY_PLAN):
     need(type(identifier) is str and identifier.startswith("hia.tests.")
          and all(part.isidentifier() for part in identifier.split(".")),
          "Noncanonical component test identity")
+    from hia.tools.node_history_binding_current_route_v2 import historical_partition_identity
+    prior=historical_partition_identity(identifier)
+    if prior is not None:
+        return group_for(prior,plan)
+    if identifier.startswith("hia.tests.m05_local_pool_policy_current_v2."):
+        # Keep the exact successor in the old M05 policy's partition only.
+        # The discovered/executed test identity itself remains current.
+        return group_for(identifier.replace("hia.tests.m05_local_pool_policy_current_v2.",
+                                            "hia.tests.test_m05_local_pool_policy.",1),plan)
+    if identifier.startswith(("hia.tests.node_resource_snapshot_fold_historical_current_v2.",
+                              "hia.tests.test_node_resource_snapshot_fold_live_pair_current_v2.",
+                              "hia.tests.test_node_resource_snapshot_historical_source_v2.")):
+        # Preserve the existing historical projection's partition assignment,
+        # without relabeling any actual current or historical test identity.
+        return group_for("hia.tests.test_node_resource_snapshot_fold.NodeResourceSnapshotFold."
+                         "test_actual_original_projection_and_atomic_borrowed_buffers",plan)
     if plan == SNAPSHOT_PLAN:
         if identifier.split(".")[2] in SNAPSHOT_MODULES:
             return SNAPSHOT_SHARD

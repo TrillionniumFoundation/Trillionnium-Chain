@@ -5,16 +5,18 @@ import hashlib,json,shutil,subprocess,sys,tempfile,unittest
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
 import w1_lifetime_current_observation_v5 as current
+import w1_lifetime_current_observation_v6 as successor
 import w1_lifetime_historical_store_fixture as older_store
 class CurrentV5SourceTransitionTests(unittest.TestCase):
  @classmethod
  def setUpClass(cls):
-  cls.v4,cls.v3,cls.v2=current.prior_reader(ROOT)
-  cls.prior,cls.legacy,cls.contract,cls.sources,cls.pins,cls.doc=current.load(ROOT)
+  historical=successor.historical_v5_root(ROOT);cls.historical_root=historical.__enter__();cls.addClassCleanup(historical.__exit__,None,None,None)
+  cls.v4,cls.v3,cls.v2=current.prior_reader(cls.historical_root)
+  cls.prior,cls.legacy,cls.contract,cls.sources,cls.pins,cls.doc=current.load(cls.historical_root)
  def setUp(self):
   td=tempfile.TemporaryDirectory();self.addCleanup(td.cleanup);self.root=Path(td.name)
   for n in {current.PRIOR,current.TRANSITION,current.OLD,current.STORE_FIXTURE,current.STORE_MANIFEST,current.CRYPTO_OLD_FIXTURE,self.v4.PRIOR,self.v4.TRANSITION,self.v4.OLD,self.v4.STORE_HELPER,self.v3.PRIOR,self.v3.TRANSITION,self.v3.OLD,self.v2.LEGACY,self.v2.CONTRACT,older_store.FIXTURE,older_store.MANIFEST,*self.sources}:
-   q=self.root/n;q.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/n,q)
+   q=self.root/n;q.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(self.historical_root/n,q)
  def test_actual_current_all20_and_retained_unqualified_authority(self):
   j=current.report(self.root)
   self.assertEqual(j["schema"],current.SCHEMA);self.assertEqual(j["status"],"CURRENT_SELECTED_SOURCE_OBSERVED_SECURITY_HOLD")

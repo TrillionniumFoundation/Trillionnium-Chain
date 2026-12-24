@@ -1,0 +1,205 @@
+{
+  "actual_old_and_current_archive_admission": true,
+  "actual_stages": {
+    "component": {
+      "actual_artifacts": [
+        {
+          "actual_rlib_current_readback": {
+            "bytes": 4482350,
+            "sha256": "b601c7007fed4799dc3ba6e48ab4bca37ba6fe6f5d0955c59d47f0f00ab6e49c"
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "fresh": true,
+          "name": "serde_json",
+          "version": "1.0.157"
+        },
+        {
+          "actual_rlib_current_readback": {
+            "bytes": 6834642,
+            "sha256": "a2780c7bc8ed0051106263831f754d669ad3ea89acbba756ea4637172a300739"
+          },
+          "features": [
+            "default"
+          ],
+          "fresh": true,
+          "name": "trnm_types",
+          "version": "0.1.0"
+        }
+      ],
+      "exit_code": 0,
+      "original_retained_tests": 17,
+      "raw_identities": {
+        "build.jsonl": {
+          "bytes": 99036,
+          "sha256": "a2a7ff4f1a993af87f20c851c1bb4347f8f8593136f5cbc3c1ccf54266496747"
+        },
+        "exit": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "github-env": {
+          "bytes": 875,
+          "sha256": "e572b4678065bc7b67684421e8785517da424fd699dce61b0bda8aa6fc848c91"
+        },
+        "stderr.raw": {
+          "bytes": 205,
+          "sha256": "febf4677ff2476f1f7070fc033e50123d37f6d3aaf3a33301eef0b0473de3d87"
+        },
+        "stdout.raw": {
+          "bytes": 100705,
+          "sha256": "c6821c83c6858fa36c4fc18c97b1dccc9793ba706e0acea9d63a14551c1dfaa2"
+        }
+      }
+    },
+    "core": {
+      "actual_artifacts": [
+        {
+          "actual_rlib_current_readback": {
+            "bytes": 4482350,
+            "sha256": "b601c7007fed4799dc3ba6e48ab4bca37ba6fe6f5d0955c59d47f0f00ab6e49c"
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "fresh": false,
+          "name": "serde_json",
+          "version": "1.0.157"
+        },
+        {
+          "actual_rlib_current_readback": {
+            "bytes": 6834642,
+            "sha256": "a2780c7bc8ed0051106263831f754d669ad3ea89acbba756ea4637172a300739"
+          },
+          "features": [
+            "default"
+          ],
+          "fresh": false,
+          "name": "trnm_types",
+          "version": "0.1.0"
+        }
+      ],
+      "exit_code": 0,
+      "original_retained_tests": 17,
+      "raw_identities": {
+        "build.jsonl": {
+          "bytes": 98178,
+          "sha256": "041afbde026122191801ac03bf4d257b8beeb7442654480dc8303372db810794"
+        },
+        "exit": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "github-env": {
+          "bytes": 875,
+          "sha256": "e572b4678065bc7b67684421e8785517da424fd699dce61b0bda8aa6fc848c91"
+        },
+        "stderr.raw": {
+          "bytes": 3196,
+          "sha256": "a3fda2631d1af96d3c95d3d835d86927d8544cbca7420c3ba883959226ffe110"
+        },
+        "stdout.raw": {
+          "bytes": 99847,
+          "sha256": "b5e1ff97eb2a5617655ec5b9ef385c4384857758f8a593728daabe761d7cfb61"
+        }
+      }
+    },
+    "state": {
+      "actual_artifacts": [
+        {
+          "actual_rlib_current_readback": {
+            "bytes": 4482350,
+            "sha256": "b601c7007fed4799dc3ba6e48ab4bca37ba6fe6f5d0955c59d47f0f00ab6e49c"
+          },
+          "features": [
+            "default",
+            "std"
+          ],
+          "fresh": true,
+          "name": "serde_json",
+          "version": "1.0.157"
+        }
+      ],
+      "exit_code": 0,
+      "original_retained_tests": 17,
+      "raw_identities": {
+        "build.jsonl": {
+          "bytes": 96043,
+          "sha256": "d7bd3d71a212d7e8e670c26625944470db45bb25b50bcd8b62923ed0cc8577d8"
+        },
+        "exit": {
+          "bytes": 2,
+          "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+        },
+        "github-env": {
+          "bytes": 585,
+          "sha256": "bc64ff1c007159619de57fdcdca30c7af46c950c39fedfb390cce909c89c1d02"
+        },
+        "stderr.raw": {
+          "bytes": 72,
+          "sha256": "3e43b255d4b20a7b309afeb5012d5088aa471e53c75606d9df8a98bab335f40e"
+        },
+        "stdout.raw": {
+          "bytes": 97712,
+          "sha256": "8eaeb724418cd29ffc0deadb5802d3c1c7c9fd408d2eeabcce4d757476bab8a7"
+        }
+      }
+    }
+  },
+  "authority": "HOLD",
+  "physical_arm64_qualified": false,
+  "production_activation": false,
+  "production_authority": null,
+  "registry_archive_sha256": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+  "schema": "trnm.hia.current-rust-policy-serde157-observation.v2",
+  "scope": "All three actual original shell producers on patched current graph. Core fresh target; state and component share isolated Cargo target and actual graph rebuild/readback. No original commands or retained case budgets removed.",
+  "source_inputs": {
+    "hia/tests/rust_checkpoint_reference.rs": {
+      "bytes": 8560,
+      "sha256": "5af12025f238cfd92ebd478048cef7c8890d6014de911918cf3cacf3e1657203"
+    },
+    "hia/tests/rust_crypto_reference.rs": {
+      "bytes": 2226,
+      "sha256": "c38b709625c5efab3cb3a8b75442f2983d4417d72e998bdd62f3b1f996cb4145"
+    },
+    "hia/tests/rust_protocol_reference.rs": {
+      "bytes": 4491,
+      "sha256": "aa2a8e10e42c566ca461639dfafbff9e8e35a212775304623c380f1390f71ef6"
+    },
+    "hia/tests/rust_reference.rs": {
+      "bytes": 12586,
+      "sha256": "93c3bd28a5e46597aab5790ccd41fdb5adb81b26de7a9fa8b8b30de7e2cd2fef"
+    },
+    "hia/tests/rust_state_reference.rs": {
+      "bytes": 9155,
+      "sha256": "1dbcdd5c634f4dfc345c10689a9275bf9532d2bae7f5a2164ba4b11e70bc7ba6"
+    },
+    "scripts/ci/build_original_rust_component_policies.sh": {
+      "bytes": 3530,
+      "sha256": "d38c108a6f6c2c19811b020e2341f65867ad2e79a97cfca2c83b69525cb50557"
+    },
+    "scripts/ci/build_original_rust_core_policies.sh": {
+      "bytes": 3504,
+      "sha256": "50eafb94c9b58aa0d2794f9ad322c5a852fe1f658d73b17b4dfe86bfad3bed26"
+    },
+    "scripts/ci/build_original_rust_state_policies.sh": {
+      "bytes": 2670,
+      "sha256": "d3b0a0fff89c551f490915085ee62e1bd6a91d4e263e9ce7f6e78516119ea303"
+    },
+    "scripts/ci/current_rust_policy_dependency_v2.py": {
+      "bytes": 3290,
+      "sha256": "af097b33180be2432c5cad2fbedd1e42693f69fe8bedab8a2fd1b0ef3223eeed"
+    },
+    "trillionnium/Cargo.lock": {
+      "bytes": 42774,
+      "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+    }
+  },
+  "status": "ACTUAL_CURRENT_THREE_SHARED_RUST_POLICY_PRODUCERS_PASS",
+  "unit_negative_controls": 2,
+  "whole_chain_native": false,
+  "workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+}

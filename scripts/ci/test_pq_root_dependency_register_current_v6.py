@@ -2,6 +2,7 @@
 from pathlib import Path
 import hashlib,json,shutil,subprocess,sys,tempfile,unittest
 import pq_root_dependency_register_current_v6 as current
+import pq_root_dependency_register_current_v7 as successor
 import pq_root_dependency_register_current_v5 as previous
 import pq_root_dependency_register as frozen
 ROOT=Path(__file__).resolve().parents[2]
@@ -12,10 +13,11 @@ class CurrentRootV6Tests(unittest.TestCase):
  def setUp(self):
     tmp=tempfile.TemporaryDirectory(prefix="pq-root-current-v6-")
     self.addCleanup(tmp.cleanup);self.root=Path(tmp.name)
-    self.mapping=json.loads((ROOT/current.DEFAULT_MAP).read_bytes())
+    historical=successor.historical_v6_root(ROOT);historical_root=historical.__enter__();self.addCleanup(historical.__exit__,None,None,None)
+    self.mapping=json.loads((historical_root/current.DEFAULT_MAP).read_bytes())
     paths=set(self.mapping["current_source_files_sha256"])|{current.DEFAULT_MAP,previous.DEFAULT_MAP,previous.predecessor.DEFAULT_MAP,frozen.DEFAULT_MANIFEST}
     for n in paths:
-        p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(ROOT/n,p)
+        p=self.root/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(historical_root/n,p)
  def refuses(self):
     with self.assertRaises(frozen.RegisterError):current.inspect(self.root)
  def test_current_46_exact_five_reviewed_owner_graph_transition(self):

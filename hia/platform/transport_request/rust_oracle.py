@@ -16,6 +16,36 @@ import time
 
 from hia.platform.build import sha256, write_json
 
+def verify_locked_serde_library(artifact, lock_bytes):
+    """Bind the actual Cargo library to the trusted exact workspace lock role."""
+    import hashlib
+    import tomllib
+    profiles = {
+        "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2":
+            ("historical-v1", "1.0.149", "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"),
+        "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae":
+            ("current-v2", "1.0.157", "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"),
+    }
+    if type(lock_bytes) is not bytes:
+        raise ValueError("Expected trusted workspace Cargo.lock bytes")
+    profile = profiles.get(hashlib.sha256(lock_bytes).hexdigest())
+    if profile is None:
+        raise ValueError("Unqualified workspace dependency lock")
+    role, version, checksum = profile
+    packages = [row for row in tomllib.loads(lock_bytes.decode())["package"]
+                if row.get("name") == "serde_json"]
+    source = "registry+https://github.com/rust-lang/crates.io-index"
+    if (len(packages) != 1 or packages[0].get("version") != version
+            or packages[0].get("checksum") != checksum or packages[0].get("source") != source):
+        raise ValueError("Invalid locked serde package identity")
+    if (artifact.get("package_id") != source + "#serde_json@" + version
+            or artifact.get("target", {}).get("name") != "serde_json"
+            or artifact.get("target", {}).get("kind") != ["lib"]
+            or sorted(artifact.get("features", [])) != ["default", "std"]):
+        raise ValueError("Actual locked original serde library feature/source profile differs")
+    return role
+
+
 HERE = Path(__file__).resolve().parent
 INGRESS = "trillionnium/crates/trnm-pon-node/src/ingress.rs"
 DECLARATION = (b'\n#[cfg(test)]\n#[path = "hia_authenticated_request_oracle.rs"]\n'
@@ -209,16 +239,14 @@ class RustOracle:
         self.stages.append(row)
         events = [json.loads(line) for line in raw.splitlines() if line.startswith(b"{")]
         artifacts = [item for item in events if item.get("reason") == "compiler-artifact"]
-        serde = [item for item in artifacts if item["target"]["name"] == "serde_json"]
+        serde = [item for item in artifacts if item["target"]["name"] == "serde_json"
+                 and item["target"]["kind"] == ["lib"]]
         binaries = [item for item in artifacts if item["target"]["name"] == "trnm_pon_node"
                     and item.get("executable") and item["profile"].get("test")]
         if len(serde) != 1 or len(binaries) != 1:
             raise ValueError("Expected one actual serde_json artifact and one Node lib-test executable")
         self.serde = serde[0]
-        if (not str(self.serde["package_id"]).endswith("serde_json@1.0.149")
-                or set(self.serde["features"]) != {"default", "std"}):
-            raise ValueError("Original targeted Cargo serde_json profile differs: " +
-                             json.dumps(self.serde, sort_keys=True))
+        verify_locked_serde_library(self.serde, (self.isolated / "trillionnium/Cargo.lock").read_bytes())
         self.binary = Path(binaries[0]["executable"])
         self.binary_sha256 = sha256(self.binary.read_bytes())
         self.binary_profile = binaries[0]["profile"]

@@ -1,0 +1,51 @@
+{
+  "actual_reference": {
+    "native_observations": 24,
+    "seconds": 33.498,
+    "synthetic_valid_or_routine_invalid_cases": 12,
+    "unittest_failed": 0,
+    "unittest_passed": 1
+  },
+  "baseline_commit": "d0d9d686315dc8e34ecb1440b63794c990d36ac1",
+  "current_rust_artifacts": {
+    "serde": {
+      "features": [
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "sha256": "5e12819b07c89d83c2b8d9bffa16cc33678099a956d4504abc525bcb7f4fc887",
+      "version": "1.0.229"
+    },
+    "serde_json": {
+      "features": [
+        "arbitrary_precision",
+        "default",
+        "std"
+      ],
+      "sha256": "0d3d32db671aa4460f69679852ba849b5c4d8a78b0ba5f78e136ee6d65d9b997",
+      "version": "1.0.157"
+    }
+  },
+  "current_workspace_lock_git_oid": "6427d6a15c34747ca49768ef271b6fd102e67e4f",
+  "current_workspace_lock_sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae",
+  "historical_reference_changed": false,
+  "historical_reference_serde_json": "1.0.149",
+  "native_artifacts": {
+    "direct": "3464c8d9141d82fc3aec438cff8a752884e6be91238a93de4acc80df1ba0fed7",
+    "selfhost": "d78c5952076a7424a1b4c82c7c58f6c2dbcbcc66ea22aeb6ca53d9f18ff0307d"
+  },
+  "ordinary_rust_da_tensor_tests": {
+    "compile_and_test_seconds": 323.89,
+    "failed": 0,
+    "filtered": 993,
+    "passed": 10
+  },
+  "original_caller_sha256": "a8750233ea93beae5dc86763970229cbf66027e7c1b55f67b9d1b82e2b65a9c3",
+  "original_tensor_sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8",
+  "rust_version": "1.95.0",
+  "schema": "trnm.hia.da.tensor-header.serde157.current-observation.v1",
+  "scope": "Current patched actual private TensorHeader visitor on benign small synthetic values and routine schema failures only, no exploit reproduction, IO, owner, production, full parser equivalence or full DA suite claim. Native parser sources unchanged; old frozen reference retained.",
+  "source_test_sha256": "872e587df4ebc855d5665c001ba211180b621642a90de7ca24df9c6dc2fca274"
+}

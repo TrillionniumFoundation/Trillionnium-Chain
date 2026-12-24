@@ -3702,7 +3702,7 @@ jobs:
       - name: Build the complete original Node producer in the unchanged test profile
         run: |
           set -euo pipefail
-          python3 -B -m hia.platform.node_authenticated_ingress.ready_ci --stage original \
+          python3 -B -m hia.platform.node_authenticated_ingress.ready_v2 --stage original \
             --output "$RUNNER_TEMP/hia-node-ingress-original" \
             --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-original" \
             2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
@@ -3780,7 +3780,7 @@ jobs:
       - name: Build the complete default Node producer in the unchanged test profile
         run: |
           set -euo pipefail
-          python3 -B -m hia.platform.node_authenticated_ingress.ready_ci --stage default \
+          python3 -B -m hia.platform.node_authenticated_ingress.ready_v2 --stage default \
             --output "$RUNNER_TEMP/hia-node-ingress-default" \
             --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-default" \
             2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
@@ -3860,7 +3860,7 @@ jobs:
       - name: Build the complete native Node producer in the unchanged test profile
         run: |
           set -euo pipefail
-          python3 -B -m hia.platform.node_authenticated_ingress.ready_ci --stage native \
+          python3 -B -m hia.platform.node_authenticated_ingress.ready_v2 --stage native \
             --output "$RUNNER_TEMP/hia-node-ingress-native" \
             --cargo-target "$RUNNER_TEMP/hia-node-ingress-cargo-native" \
             2>&1 | tee "$RUNNER_TEMP/hia-node-ingress-observations/qualify.log"
@@ -3965,7 +3965,7 @@ jobs:
       - name: Independently admit all producers and execute complete owner comparisons
         run: |
           set -euo pipefail
-          python3 -B -m hia.platform.node_authenticated_ingress.ready_ci --stage compare \
+          python3 -B -m hia.platform.node_authenticated_ingress.ready_v2 --stage compare \
             --output "$RUNNER_TEMP/hia-node-ingress-compare" \
             --original-bundle "$RUNNER_TEMP/hia-node-ingress-bundle-original" \
             --default-bundle "$RUNNER_TEMP/hia-node-ingress-bundle-default" \

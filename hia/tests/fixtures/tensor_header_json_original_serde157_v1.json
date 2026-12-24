@@ -1,0 +1,368 @@
+{
+  "base_commit": "b11af5de1032a6aa6f5b3e8ff42b56c5e4ef4c41",
+  "current_candidate_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  },
+  "exact_original_inputs": {
+    "hia/components.json": {
+      "bytes": 1100655,
+      "sha256": "94ea0e1014f4cdec35990087d0226b33bd14c74b6df5f756d6256b9070b48b8b"
+    },
+    "hia/src/data_availability/cell_tensor_header_json.hepta": {
+      "bytes": 43189,
+      "sha256": "68dd05093634f59aac8aaf6db26fe49e54f51572a604055bed47c744b0bf27f5"
+    },
+    "hia/src/data_availability/cell_tensor_header_json_wide.hepta": {
+      "bytes": 30639,
+      "sha256": "c04a95b2cf93262414277c6108b0e516d676271136d44ba9c39e689abaa02e45"
+    },
+    "hia/src/data_availability/cell_tensor_header_metadata.hepta": {
+      "bytes": 35646,
+      "sha256": "943ad993247294bd73ddbe6a9b49f694aaf0e64448352bdc6abc0ebd15b47a41"
+    },
+    "hia/src/data_availability/cell_tensor_header_spans.hepta": {
+      "bytes": 19315,
+      "sha256": "e855b603237b450887904eac8e7b8cd32d7ae3d1e6fbe03098ab671e5e91a86a"
+    },
+    "hia/tests/rust_cell_tensor_header_json_reference.rs": {
+      "bytes": 1879,
+      "sha256": "a8750233ea93beae5dc86763970229cbf66027e7c1b55f67b9d1b82e2b65a9c3"
+    },
+    "hia/tests/tensor_header_metadata_derivation.py": {
+      "bytes": 2888,
+      "sha256": "f03e4263fe98f5ea043c6d253f8145219531618c2998372e7bd6129d1981bbaf"
+    },
+    "hia/tests/tensor_header_spans_derivation.py": {
+      "bytes": 5451,
+      "sha256": "703a4416a8a66e114d11eddbd2d55bb7ded6459ca7c1bccb7d9e7061adff08b8"
+    },
+    "hia/tests/tensor_header_wide_derivation.py": {
+      "bytes": 4094,
+      "sha256": "a1594e5103f84da65d28cf369ecbeddf963811a9d9497792271a918ec736467a"
+    },
+    "hia/tests/test_da_cell_tensor_header_json_wide.py": {
+      "bytes": 4843,
+      "sha256": "808fa63ef7b835cf503998c5bacd3775c705690e3203e9a99a0838fa2449a741"
+    },
+    "hia/tests/test_da_cell_tensor_header_metadata.py": {
+      "bytes": 5571,
+      "sha256": "f5f0f5991a116aa0e718e4643e34ca095238625fa34475e96c8be90e811ffc58"
+    },
+    "hia/tests/test_da_cell_tensor_header_spans.py": {
+      "bytes": 6734,
+      "sha256": "df0f23deb2832f66c51f8c2dc9228daf2ab932754b24e639161d7187114a561b"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 86,
+      "sha256": "24ef3b9d3edbd850aa386cb0a98e10450b0030991a4537cb359f54d49dbbb33a"
+    },
+    "trillionnium/Cargo.toml": {
+      "bytes": 2366,
+      "sha256": "8a28574f2a6050e1286fe455fc7795d9edb699adb3f1cc7fa370db7bb88aab7d"
+    },
+    "trillionnium/crates/trnm-data-availability/Cargo.toml": {
+      "bytes": 1623,
+      "sha256": "3827a0f22f91d12c7c1b4143a1a4258e5a09c69f504c17108095685f65968c96"
+    },
+    "trillionnium/crates/trnm-data-availability/src/cell/tensor.rs": {
+      "bytes": 27789,
+      "sha256": "73499faf43769355947c598040ddedf9139341bb1a1745924425cd5f11f6c5e8"
+    },
+    "trillionnium/crates/trnm-data-availability/src/lib.rs": {
+      "bytes": 3204,
+      "sha256": "ca4da489184f7d4a4b87b462463c264906e783eaf150342c0156530fd8ecacd9"
+    }
+  },
+  "historical_fixture_and_test_tail_sha256": "22d4c7356fa8610b6e2cc250c8c0fcc72ea377949996d2a3d62d2097b26bfb2d",
+  "historical_lock": {
+    "bytes": 42774,
+    "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+  },
+  "historical_original_test_source": {
+    "bytes": 9501,
+    "sha256": "75863cad4e77adee85106076b189b3408959a92e65342f89f3990aa773f7727b"
+  },
+  "native_source_changed": false,
+  "original_visitor_parts": [
+    [
+      "const MAX_TENSORS",
+      "const STREAM_BYTES",
+      "c949a0bdf23121c959d37b3c708519831860a0841290be0174e0ef1878b5a961"
+    ],
+    [
+      "fn valid_name(",
+      "fn read<const N",
+      "3da4a10f9bb6400ed50956da5ffe78f6c94ea3a414a9e01f344c02b9966e5ca7"
+    ],
+    [
+      "struct TensorEntry {",
+      null,
+      "41f2c32987a2535819bbe4d52d01ef9b007acbdc41c715c80ebfaef400d6d280"
+    ]
+  ],
+  "packages": {
+    "itoa": {
+      "current_expected_features": [],
+      "current_expected_fingerprint_edges": [],
+      "current_lock_row": {
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.18"
+      },
+      "current_registry_lib": {
+        "bytes": 16904,
+        "sha256": "e962338e1886873aa7c3399ec89aa5378ccbfed712b9690f043628079390a34f"
+      },
+      "historical_actual_features": [],
+      "historical_actual_fingerprint_edges": [],
+      "historical_lock_row": {
+        "checksum": "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682",
+        "name": "itoa",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.18"
+      }
+    },
+    "memchr": {
+      "current_expected_features": [
+        "alloc",
+        "std"
+      ],
+      "current_expected_fingerprint_edges": [],
+      "current_lock_row": {
+        "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.0"
+      },
+      "current_registry_lib": {
+        "bytes": 8337,
+        "sha256": "614f778a41e88a29ea0ceb8e92c839dbb6b5a61c967f8bfd962975e18f932c71"
+      },
+      "historical_actual_features": [
+        "alloc",
+        "std"
+      ],
+      "historical_actual_fingerprint_edges": [],
+      "historical_lock_row": {
+        "checksum": "f8ca58f447f06ed17d5fc4043ce1b10dd205e060fb3ce5b979b8ed8e59ff3f79",
+        "name": "memchr",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "2.8.0"
+      }
+    },
+    "serde": {
+      "current_expected_features": [
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "current_expected_fingerprint_edges": [
+        "build_script_build",
+        "serde_core",
+        "serde_derive"
+      ],
+      "current_lock_row": {
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "dependencies": [
+          "serde_core",
+          "serde_derive"
+        ],
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      "current_registry_lib": {
+        "bytes": 11673,
+        "sha256": "9fcd921cee5dc64077f4027a3b42347253fdc3f3d9b88660e8c872c316db3620"
+      },
+      "historical_actual_features": [
+        "default",
+        "derive",
+        "serde_derive",
+        "std"
+      ],
+      "historical_actual_fingerprint_edges": [
+        "build_script_build",
+        "serde_core",
+        "serde_derive"
+      ],
+      "historical_lock_row": {
+        "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+        "dependencies": [
+          "serde_core",
+          "serde_derive"
+        ],
+        "name": "serde",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      }
+    },
+    "serde_core": {
+      "current_expected_features": [
+        "result",
+        "std"
+      ],
+      "current_expected_fingerprint_edges": [
+        "build_script_build"
+      ],
+      "current_lock_row": {
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "dependencies": [
+          "serde_derive"
+        ],
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      "current_registry_lib": {
+        "bytes": 4351,
+        "sha256": "4e5c396d38ff5d9abf45b826a67ec3444654ed0802d057f46400ebe26f5879f8"
+      },
+      "historical_actual_features": [
+        "result",
+        "std"
+      ],
+      "historical_actual_fingerprint_edges": [
+        "build_script_build"
+      ],
+      "historical_lock_row": {
+        "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+        "dependencies": [
+          "serde_derive"
+        ],
+        "name": "serde_core",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      }
+    },
+    "serde_derive": {
+      "current_expected_features": [
+        "default"
+      ],
+      "current_expected_fingerprint_edges": [
+        "proc_macro2",
+        "quote",
+        "syn"
+      ],
+      "current_lock_row": {
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn 3.0.9"
+        ],
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      },
+      "current_registry_lib": {
+        "bytes": 3642,
+        "sha256": "9c8efaaaad77caa41178ca4316bff1ccbb7a864673d88639d258b7c5619a4ad4"
+      },
+      "historical_actual_features": [
+        "default"
+      ],
+      "historical_actual_fingerprint_edges": [
+        "proc_macro2",
+        "quote",
+        "syn"
+      ],
+      "historical_lock_row": {
+        "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+        "dependencies": [
+          "proc-macro2",
+          "quote",
+          "syn 3.0.9"
+        ],
+        "name": "serde_derive",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.229"
+      }
+    },
+    "serde_json": {
+      "current_expected_features": [
+        "default",
+        "std"
+      ],
+      "current_expected_fingerprint_edges": [
+        "build_script_build",
+        "itoa",
+        "memchr",
+        "serde_core",
+        "zmij"
+      ],
+      "current_lock_row": {
+        "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ],
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.157"
+      },
+      "current_registry_lib": {
+        "bytes": 14527,
+        "sha256": "87bed1dfddf867fd5a86bbb260e5e12e1a1d1586b4841c7456ead5c7611a4769"
+      },
+      "historical_actual_features": [
+        "default",
+        "std"
+      ],
+      "historical_actual_fingerprint_edges": [
+        "build_script_build",
+        "itoa",
+        "memchr",
+        "serde_core",
+        "zmij"
+      ],
+      "historical_lock_row": {
+        "checksum": "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86",
+        "dependencies": [
+          "itoa",
+          "memchr",
+          "serde",
+          "serde_core",
+          "zmij"
+        ],
+        "name": "serde_json",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.149"
+      }
+    },
+    "zmij": {
+      "current_expected_features": [],
+      "current_expected_fingerprint_edges": [
+        "build_script_build"
+      ],
+      "current_lock_row": {
+        "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.21"
+      },
+      "current_registry_lib": {
+        "bytes": 47412,
+        "sha256": "d843c3c1c8a41a8cdaead2ee3a223a204bf2ed047c3f2892719248a0f10d9bef"
+      },
+      "historical_actual_features": [],
+      "historical_actual_fingerprint_edges": [
+        "build_script_build"
+      ],
+      "historical_lock_row": {
+        "checksum": "b8848ee67ecc8aedbaf3e4122217aff892639231befc6a1b58d29fff4c2cabaa",
+        "name": "zmij",
+        "source": "registry+https://github.com/rust-lang/crates.io-index",
+        "version": "1.0.21"
+      }
+    }
+  },
+  "production_activation": false,
+  "schema": "trnm.m09.tensor-header.original-registry-profile.serde157.v1"
+}

@@ -1,0 +1,150 @@
+{
+  "actual_commands": [
+    {
+      "actual_error": "OWNER_PUBLIC_SERVICE_UNCLEAN_EPOCH",
+      "actual_error_scope": "first original getter unwrap at test line830:64; underlying last page return still hidden, no cause claimed",
+      "actual_summaries": [
+        [
+          "FAILED",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "elapsed_seconds": 4.134537727106363,
+      "label": "inactive-history-page",
+      "observed_completed_pages_before_original_diagnostic_getter_failure": [],
+      "returncode": 101,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1035,
+        "sha256": "92c68da6279d36759d99f8b73a12b7595555a3fb905392d67cbb3b5bdbbec2b6"
+      },
+      "timed_out": false
+    },
+    {
+      "actual_cleanup": {
+        "child_cleanup_error": null,
+        "child_exit_observed": true,
+        "child_exit_success": true,
+        "cleanup_complete": true,
+        "primary_error_preserved": true,
+        "worker_cleanup_error": null,
+        "worker_join_observed": true
+      },
+      "actual_error": "IO: Connection reset by peer (os error 104)",
+      "actual_summaries": [
+        [
+          "FAILED",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "elapsed_seconds": 3.634479198139161,
+      "label": "guarded-npq6-restart",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 28399,
+        "sha256": "26d7b1806f58921759f7b01a3940da87349cdcb701a8cdb30035958545ba38fa"
+      },
+      "timed_out": false
+    },
+    {
+      "actual_error": "PQ_WITNESS_DEADLINE",
+      "actual_summaries": [
+        [
+          "FAILED",
+          "0",
+          "1",
+          "0",
+          "0",
+          "1578"
+        ]
+      ],
+      "elapsed_seconds": 26.32180624920875,
+      "expected_original_case": "LOST_CAS_REPLY",
+      "label": "resource-cas-witness",
+      "returncode": 101,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 121966,
+        "sha256": "b11de437ebe295e4979dcfa84a0fb637c2c116f500767552f94403e566f80431"
+      },
+      "timed_out": false,
+      "unchanged_original_exchange_ms": 250
+    }
+  ],
+  "actual_original_unit_elf": {
+    "bytes": 669440528,
+    "sha256": "134d6d35f20b5c6c479dd4c818ca8846598b6fa59d45f3d1d88e333ad5b9e9ce"
+  },
+  "actual_relevant_original_source": {
+    "trillionnium/crates/trnm-pon-node/src/ingress.rs": {
+      "identity": {
+        "bytes": 232120,
+        "sha256": "661e69aeb334ee31089b9191c2f68cc3ea50cdabfc03f6f6f65de856ef15bdf4"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/history_import.rs": {
+      "identity": {
+        "bytes": 27612,
+        "sha256": "79c092cfd3cddec2c72553619669df5e13208e69f4e6bbead016f4d3571cf884"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/ingress/public_v3.rs": {
+      "identity": {
+        "bytes": 446331,
+        "sha256": "9b8abe32fa33e4144b4330e146877518d410941f0c8ba333516245e46a09733a"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/native_authenticated_tests.rs": {
+      "identity": {
+        "bytes": 55792,
+        "sha256": "ae673ce5027eb5a1780ff85680d151a4a599ccd60a4c4bfdb184a59544c80f2e"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/operator_continuous_owner.rs": {
+      "identity": {
+        "bytes": 120278,
+        "sha256": "59398375101f36e234001dbd5bb15cd767a7b8537f457ccb104c41b110dfef4a"
+      },
+      "mode": 384
+    },
+    "trillionnium/crates/trnm-pon-node/src/store/pq_rollback_witness/combined_tests.rs": {
+      "identity": {
+        "bytes": 43883,
+        "sha256": "eed0decefc5b72224264abcab41aad0c38c73aadf0bede057c5268e65e5c5997"
+      },
+      "mode": 384
+    }
+  },
+  "actual_short_private_temp_path_bytes": 18,
+  "actual_source_elf_interval_unchanged": true,
+  "production_activation": false,
+  "raw_actual_result": {
+    "bytes": 5012,
+    "sha256": "65f5a66ae0ae12daea339e4d31706880111ba67a3f0d12f138c97070b3c8efdd"
+  },
+  "schema": "trnm.node.v3.original-selected-three-focused-failure-replay-actual-observation.v1",
+  "scope": "Three separately replayed exact original selected unit libtest cases, original TCP+M15 features only, no optional OpenSSL provider, same physical home volume and shorter private TMPDIR, captured output retained. Not a re-run or relabel of original full selected suite; current V8 runtime still separate. No guard or authority changes and no held fixture retrieval.",
+  "whole_node_qualified": false
+}

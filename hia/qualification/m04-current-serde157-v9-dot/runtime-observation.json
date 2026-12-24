@@ -1,0 +1,177 @@
+{
+  "activation": null,
+  "authority": "HOLD",
+  "compiler_sha256": "87c247e4d1c3c9a449d2947fd4227fdc186d519bffd203a04cafce7861a4ed54",
+  "current_root_parent": "838730c7859569cd116378aeee9060f521efb1ac",
+  "exact_current_native_manifest_and_hex_pairs_recompared": 5,
+  "exact_public_parent_compile_time_fixture_restorations": {
+    "config/pon/work-profile-v1.json": {
+      "bytes": 1596,
+      "git_blob": "54e43139d3691b62f76f9e8976e1d2a974e8524b",
+      "sha256": "03f7537b2fc3fa0c2f7036dd73d7088ba1ce50eafe6f2c907087d30385320880"
+    },
+    "tests/fixtures/cpq1-content-v1/vectors.json": {
+      "bytes": 5079,
+      "git_blob": "b0efdbebad32de3b5081096a2b624a11605ff557",
+      "sha256": "b295ac507b880840176e5dc836dbb1773c13f16f4c4a60c0c89a0c57905dda5e"
+    }
+  },
+  "initial_sparse_fixture_failures": {
+    "all-five-strict": {
+      "exit": 101,
+      "reason": "isolated sparse compile-time fixture absent before tests",
+      "stderr": {
+        "bytes": 963,
+        "sha256": "340be6dcdab870c2b45a827c22053ad43070a343c1494968877db5a0a7d6eef4"
+      }
+    },
+    "all-five-test": {
+      "exit": 101,
+      "reason": "isolated sparse compile-time fixture absent before tests",
+      "stderr": {
+        "bytes": 767,
+        "sha256": "96cbb4cc66dad11711b863c422ac445abca111f8683624f35d20a229d5c330b1"
+      }
+    },
+    "default-strict": {
+      "exit": 101,
+      "reason": "isolated sparse compile-time fixture absent before tests",
+      "stderr": {
+        "bytes": 1855,
+        "sha256": "2ea00620aea1767a512703a720fd58f3913541675bb4fa62101d75bbbc258754"
+      }
+    },
+    "default-test": {
+      "exit": 101,
+      "reason": "isolated sparse compile-time fixture absent before tests",
+      "stderr": {
+        "bytes": 2294,
+        "sha256": "8444309f053726769b7fbba2429a1d7e79079c7f4ff8209df2b35707103a4d9e"
+      }
+    }
+  },
+  "ordinary_original_assertions_unchanged": true,
+  "physical_arm_qualified": false,
+  "production_activation": false,
+  "runtime_profiles": {
+    "all-five": {
+      "cargo_strict_clippy_exit": 0,
+      "cargo_strict_clippy_stderr": {
+        "bytes": 183,
+        "sha256": "2c01ed7d57550e249bf92fcbb58c0b50cb235ac8f408421116d006a51ac44b81"
+      },
+      "cargo_strict_clippy_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cargo_test_exit": 0,
+      "cargo_test_stderr": {
+        "bytes": 393,
+        "sha256": "21f41a7b39d372b0bd2bd28f18e52ebe0d6806824bf89e71f55ca4ddd8aba881"
+      },
+      "cargo_test_stdout": {
+        "bytes": 2833,
+        "sha256": "2dd506c4fec84102906783841b280cbac0026caa7ddf67637b02570cc0f7b18a"
+      },
+      "doc_tests": 0,
+      "failures": 0,
+      "ignored": 0,
+      "methods": [
+        "proof_admission::tests::duplicate_and_per_peer_bound_are_before_work",
+        "proof_admission::tests::exhausted_generation_cannot_resume_or_revive_permits",
+        "proof_admission::tests::panic_unwind_releases_capacity",
+        "proof_admission::tests::public_duplicate_cannot_pin_a_locally_requested_recovery_digest",
+        "proof_admission::tests::public_flood_cannot_consume_reserved_recovery_capacity",
+        "proof_admission::tests::stop_resume_does_not_erase_outstanding_work",
+        "socket_nodelay::tests::native_raw_faults_match_exact_std_kernel_errno_without_invalid_typed_owners",
+        "socket_nodelay::tests::native_request_terminal_errno_and_contract_refusal",
+        "socket_nodelay::tests::typed_ipv4_ipv6_nodelay_preserves_options_flags_and_borrowed_ownership",
+        "socket_nonblocking::tests::actual_native_terminal_errno_and_invalid_contract_no_retry",
+        "socket_nonblocking::tests::borrowed_listener_and_accepted_stream_preserve_actual_ipv4_ipv6_behavior",
+        "socket_nonblocking::tests::borrowed_stream_modes_preserve_addresses_timeouts_flags_and_reuse",
+        "socket_peer_addr::tests::all_errno_no_retry_and_contract_refuses_malformed_frames",
+        "socket_peer_addr::tests::cloned_fd_lifetime_half_close_then_real_ebadf",
+        "socket_peer_addr::tests::exact_one_getpeername_per_original_and_selected_query",
+        "socket_peer_addr::tests::ipv4_ipv6_typed_peer_addr_matches_original_and_preserves_data",
+        "socket_peer_addr::tests::original_sockaddr_byte_order_scope_flowinfo_and_family_controls",
+        "socket_peer_addr::tests::raw_real_faults_listener_udp_file_unix_socket_and_bad_fd",
+        "socket_timeout::tests::actual_native_zero_precedes_fd_error_and_kernel_errno_no_retry",
+        "socket_timeout::tests::exact_native_duration_request_and_terminal_geometry",
+        "socket_timeout::tests::fixed_timeout_actual_ipv4_ipv6_original_parity_options_and_zero_error",
+        "socket_timeout::tests::real_read_expiry_reset_keeps_native_borrowed_socket_usable",
+        "tests::contiguous_frame_is_admitted_and_acknowledged_exactly",
+        "tests::frame_and_session_bounds_are_closed",
+        "tests::pending_frame_survives_recovery_and_replays_without_nonce_movement",
+        "tests::recovery_source_and_inconsistent_pending_state_fail_closed",
+        "tests::source_rejection_and_wrong_acknowledgement_do_not_mutate_state",
+        "tests::verified_token_is_invalid_after_replay_state_moves",
+        "tests::wrong_session_stale_gap_and_pending_conflict_precede_source_authority"
+      ],
+      "test_artifact": {
+        "bytes": 9759624,
+        "sha256": "a417268e5473154573c96422c7320070c3900048bc34287b39b7e454ce31fdba"
+      },
+      "test_threads": 1,
+      "tests": 29
+    },
+    "default": {
+      "cargo_strict_clippy_exit": 0,
+      "cargo_strict_clippy_stderr": {
+        "bytes": 448,
+        "sha256": "f16d35876ee570422a2c1aedfa3f14e031d06226dfefd613389228c93cec3c20"
+      },
+      "cargo_strict_clippy_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "cargo_test_exit": 0,
+      "cargo_test_stderr": {
+        "bytes": 666,
+        "sha256": "c20f7940635669964bf10c72a36ea89ecf71da186d69c725343d3033579f0187"
+      },
+      "cargo_test_stdout": {
+        "bytes": 1269,
+        "sha256": "88e67c026bc74c64d108df41eec1e77668f86b190be772d270518cee47723aac"
+      },
+      "doc_tests": 0,
+      "failures": 0,
+      "ignored": 0,
+      "methods": [
+        "proof_admission::tests::duplicate_and_per_peer_bound_are_before_work",
+        "proof_admission::tests::exhausted_generation_cannot_resume_or_revive_permits",
+        "proof_admission::tests::panic_unwind_releases_capacity",
+        "proof_admission::tests::public_duplicate_cannot_pin_a_locally_requested_recovery_digest",
+        "proof_admission::tests::public_flood_cannot_consume_reserved_recovery_capacity",
+        "proof_admission::tests::stop_resume_does_not_erase_outstanding_work",
+        "tests::contiguous_frame_is_admitted_and_acknowledged_exactly",
+        "tests::frame_and_session_bounds_are_closed",
+        "tests::pending_frame_survives_recovery_and_replays_without_nonce_movement",
+        "tests::recovery_source_and_inconsistent_pending_state_fail_closed",
+        "tests::source_rejection_and_wrong_acknowledgement_do_not_mutate_state",
+        "tests::verified_token_is_invalid_after_replay_state_moves",
+        "tests::wrong_session_stale_gap_and_pending_conflict_precede_source_authority"
+      ],
+      "test_artifact": {
+        "bytes": 8252192,
+        "sha256": "c1d8c192adbd0cf7df947064bca00197fc57b2c5d5660b122b449132623dd062"
+      },
+      "test_threads": 1,
+      "tests": 13
+    }
+  },
+  "rust": "1.95.0",
+  "schema": "TRNM-M04-CURRENT-ORDINARY-TRANSPORT-RUNTIME-OBSERVATION-v1",
+  "selected_static_raw_role_observation": {
+    "bytes": 58525,
+    "sha256": "76aa4541434ac9525eea2a9534850181bde5d8c62d6ada1da8f39327e355d95f"
+  },
+  "source_identities_recompared": 91,
+  "status": "PASS_ACTUAL_CURRENT_DEFAULT_AND_ALL_FIVE_PACKAGE_TESTS_AND_STRICT_CLIPPY",
+  "target": "x86_64-unknown-linux-gnu",
+  "whole_chain_qualified": false,
+  "whole_node_qualified": false,
+  "workspace_lock": {
+    "bytes": 42774,
+    "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+  }
+}

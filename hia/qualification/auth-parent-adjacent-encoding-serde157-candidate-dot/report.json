@@ -1,0 +1,412 @@
+{
+  "actual_commands": {
+    "actual-serde157-candidate-unit-build": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-mvcc-fee",
+        "--no-default-features",
+        "--lib",
+        "--no-run",
+        "--message-format=json-render-diagnostics"
+      ],
+      "label": "actual-serde157-candidate-unit-build",
+      "returncode": 0,
+      "seconds": 170.450894148089,
+      "stderr": {
+        "bytes": 3441,
+        "sha256": "ad232b0284b24d050afbdafea60e22d74ee3830005b1745917aa9286c4423c29"
+      },
+      "stdout": {
+        "bytes": 111248,
+        "sha256": "2cb0a88e0a32c2ff9ee07968598cfcef95f9eab157afa2ba1871a9fa7249ba4d"
+      },
+      "timed_out": false
+    },
+    "actual-serde157-exact-helper-differential": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-mvcc-fee",
+        "--no-default-features",
+        "--lib",
+        "exact_adjacent_parent_encoding_regression::",
+        "--",
+        "--test-threads=1",
+        "--show-output"
+      ],
+      "label": "actual-serde157-exact-helper-differential",
+      "returncode": 0,
+      "seconds": 1.1675454583019018,
+      "stderr": {
+        "bytes": 238,
+        "sha256": "e9164f518c868578782b2d584f78ee43c256d4fe1aec1be486619eaf8ecf281a"
+      },
+      "stdout": {
+        "bytes": 550,
+        "sha256": "f62a9a10239208d5362e62e2f1049648637f0cac1e3d708b5b6d8425de7877d4"
+      },
+      "timed_out": false
+    },
+    "actual-serde157-original-mvcc-full-roster": {
+      "argv": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-mvcc-fee",
+        "--no-default-features",
+        "--no-fail-fast",
+        "--",
+        "--test-threads=1"
+      ],
+      "label": "actual-serde157-original-mvcc-full-roster",
+      "returncode": 0,
+      "seconds": 660.3884421167895,
+      "stderr": {
+        "bytes": 3707,
+        "sha256": "bd5cf4389f16ea3903dc9f18d0fe2f0a38d6a9ef83ef8ef687efbd3553750a60"
+      },
+      "stdout": {
+        "bytes": 37362,
+        "sha256": "facf5908bd0bffe64a4af277a2f21ffc283f519eb26decce844abfb6f40ddea5"
+      },
+      "timed_out": false
+    },
+    "actual-serde157-strict-clippy": {
+      "argv": [
+        "cargo",
+        "clippy",
+        "--locked",
+        "--offline",
+        "-p",
+        "trnm-mvcc-fee",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "label": "actual-serde157-strict-clippy",
+      "returncode": 0,
+      "seconds": 39.77261080639437,
+      "stderr": {
+        "bytes": 2558,
+        "sha256": "58b73b7b058e3dcab48b4cc13734ccbab8738a10de164d14cfa29d5bc7f6a760"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timed_out": false
+    }
+  },
+  "actual_compiled_serde_json_package_count": 1,
+  "actual_serde157_cache_receipt": {
+    "bytes": 371,
+    "sha256": "53323477c08acf4a6405ff41d75b5eb7a276839e769ec016a9794dacd13bb7c8"
+  },
+  "actual_sha256_bound_raw_receipt": {
+    "bytes": 9446,
+    "sha256": "8358d81f9f8cfafc8be811aa9af389639ea6c0a60d8409a206eaac327f7b5cc8"
+  },
+  "actual_source_elf_interval_unchanged": true,
+  "actual_test_elf": {
+    "bytes": 92400416,
+    "sha256": "cca65bc909d050c9211beb5133f586ae0226d7a5c39b9eae305b8e1819772bd5"
+  },
+  "candidate_source": {
+    "bytes": 117001,
+    "path": "trillionnium/crates/trnm-mvcc-fee/src/pon_commitment.rs",
+    "sha256": "06aad9bee19fee2eb5d1f69f76c6481a43c2ec2a74e2fe174aed9be2396f7537"
+  },
+  "exact_current_lock_patch": {
+    "bytes": 1677,
+    "sha256": "a6d4a8947e7c85b47bc9bd2115cbd93f3942f9f97842f346de032de1cf4d3abc"
+  },
+  "exact_source_delta": {
+    "tests/fuzz/Cargo.lock": {
+      "after": {
+        "identity": {
+          "bytes": 35547,
+          "sha256": "00d729611b9d2314630863472321e69c5cb7c7cdde643e4c0901c036d4e25694"
+        },
+        "mode": 384
+      },
+      "before": {
+        "identity": {
+          "bytes": 35547,
+          "sha256": "a04de14631d729ac7de8028d50ba29bb69925b49a493d53724661e4ee62c1b13"
+        },
+        "mode": 420
+      }
+    },
+    "tests/fuzz/Cargo.toml": {
+      "after": {
+        "identity": {
+          "bytes": 1122,
+          "sha256": "f79cc9c81e3e6d449a8288d4b676994b655e82eca842c71b5197e4f52423abe5"
+        },
+        "mode": 384
+      },
+      "before": {
+        "identity": {
+          "bytes": 1122,
+          "sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321"
+        },
+        "mode": 420
+      }
+    },
+    "trillionnium/Cargo.lock": {
+      "after": {
+        "identity": {
+          "bytes": 42774,
+          "sha256": "7e8cca8e3ffefe3892a2e896f5d518b9fce22ecbf696e54a6ea9b757e78a03ae"
+        },
+        "mode": 384
+      },
+      "before": {
+        "identity": {
+          "bytes": 42774,
+          "sha256": "1dc203690b40add73f5cb5a518d4a539af5394e2fe71d8371823947017d40af2"
+        },
+        "mode": 384
+      }
+    }
+  },
+  "final_combined_v9_graph_qualified": false,
+  "focused_summary": [
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "205"
+    ]
+  ],
+  "full_results": {
+    "failed": 0,
+    "ignored": 10,
+    "passed": 319
+  },
+  "full_unfiltered_summaries": [
+    [
+      "ok",
+      "196",
+      "0",
+      "10",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "5",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "16",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "2",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "9",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "17",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "8",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "4",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    [
+      "ok",
+      "3",
+      "0",
+      "0",
+      "0",
+      "0"
+    ]
+  ],
+  "historical_parent": {
+    "commit": "b4d12adcfa597690113671e8f98801c07704645f",
+    "tree": "d9743d50be87aa06b8e4609e66c207fecc7deb04"
+  },
+  "physical_source_after": {
+    "bytes": 279791334,
+    "canonical_map_sha256": "03e43f341882f979f6f6717eac8e85be44da52ebf3a525b33e803a9ec8d11429",
+    "files": 11150,
+    "mode_counts": {
+      "0600": 7493,
+      "0644": 3646,
+      "0700": 3,
+      "0755": 8
+    }
+  },
+  "physical_source_before": {
+    "bytes": 279790212,
+    "canonical_map_sha256": "e3c55fe0085bb5801d75d7254fd1a65605188834e6aacfd16bc1da4f9ac23d22",
+    "files": 11149,
+    "mode_counts": {
+      "0600": 7491,
+      "0644": 3647,
+      "0700": 3,
+      "0755": 8
+    }
+  },
+  "previous_attempts_retained_not_relabelled": [
+    "source admission refused missing fixture",
+    "source admission refused incorrect fixture identity",
+    "source admission refused offline missing serde_json 1.0.157"
+  ],
+  "prior_b4d12_candidate_receipt": {
+    "bytes": 7193,
+    "sha256": "68f50b1f88f2283df801b6ff528b328ec4c64e35c3d5d0f10f1fcdba1a56a4e1"
+  },
+  "production_activation": false,
+  "public_fuzz_source_restored": [
+    {
+      "bytes": 1122,
+      "git_blob": "a55d73741e6971601f1f3df6dec9b19a924d9a8e",
+      "git_mode": "100644",
+      "path": "tests/fuzz/Cargo.toml",
+      "sha256": "4c9521a3eacb98598cfc0b7c8f2b52cced5fa9b3eba3d0c41d9cb0594fe15321"
+    }
+  ],
+  "schema": "trnm.auth-parent-adjacent-encoding.serde157-lock-successor-qualification.v1",
+  "scope_limit": "Exact isolated candidate crate only: historical b4d12 source with one reviewed production candidate and exact 1.0.157 lock transition. Does not establish current combined V9 source graph or selected original authenticated supplementary Node CPU-budget closure. No authority/deadline/budget change.",
+  "status": "PASS_SERDE157_NARROW_PRODUCTION_CANDIDATE_CRATE_SCOPE",
+  "strict_clippy_pass": true,
+  "whole_node_qualified": false
+}
